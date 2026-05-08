@@ -1,27 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: rework premium
-Date: Fri, 08 May 2026 18:35:12 +0000
-Message-ID: <518110.rc3210631029@nixpkgs.nixlore.dev>
-In-Reply-To: <518110.rc3210519015@nixpkgs.nixlore.dev>
-References: <518110@nixpkgs.nixlore.dev> <518110.rc3210519015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-cd-graphical-calamares-plasm?= =?utf-8?q?a6:_disable_qt5_integr=E2=80=A6?=
+Date: Fri, 08 May 2026 18:35:20 +0000
+Message-ID: <518138.merged.1778265320@nixpkgs.nixlore.dev>
+In-Reply-To: <518138@nixpkgs.nixlore.dev>
+References: <518138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518110#discussion_r3210631029
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518138
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
-> @@ -58,13 +58,19 @@ let
-> [...]
-> -    url = "https://raw.githubusercontent.com/amnezia-vpn/amnezia-client-lite/f45d6b242c1ac635208a72914e8df76ccb3aa44c/macos-signed-build.sh";
-> -    hash = "sha256-PnaPVPlyglUphhknWwP7ziuwRz+WOz0k9WRw6Q0nG2c=";
-> -    postFetch = ''
-> -      sed -nri '/PROD_AGW_PUBLIC_KEY|PROD_S3_ENDPOINT/p' $out
-> -    '';
-> -  };
-> +  dev-agw-public-key = lib.replaceStrings [ "\n" ] [ "\\n" ] (builtins.readFile ./dev_agw_public_key);
-> +  dev-agw-endpoint = "http://gw.dev.amzsvc.com:80/";
-
-Done
+Merged into master as 12fc960cc4e7934d3f9b704f844a466052dad022.
