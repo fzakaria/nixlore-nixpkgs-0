@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauno-monitor: set meta.platforms & passthru.updateScript
-Date: Fri, 08 May 2026 15:50:39 +0000
-Message-ID: <509732.merged.1778255439@nixpkgs.nixlore.dev>
-In-Reply-To: <509732@nixpkgs.nixlore.dev>
-References: <509732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regreet: 0.2.0 -> 0.3.0
+Date: Fri, 08 May 2026 16:40:59 +0000
+Message-ID: <509861.merged.1778258459@nixpkgs.nixlore.dev>
+In-Reply-To: <509861@nixpkgs.nixlore.dev>
+References: <509861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509861
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 331f61aa1df6c6144a25089afd9cf372826f9780.
+Merged into master as 51f6c60188d1833b7291e463ed66471000c61d9a.
