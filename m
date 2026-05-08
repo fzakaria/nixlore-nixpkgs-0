@@ -1,160 +1,29 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monarchmoneycommunity: 1.3.0 -> 1.3.2
-Date: Thu, 07 May 2026 16:00:50 +0000
-Message-ID: <505682.c4398762490@nixpkgs.nixlore.dev>
-In-Reply-To: <505682@nixpkgs.nixlore.dev>
-References: <505682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtop: 0.6.14 -> 0.7.4
+Date: Fri, 08 May 2026 07:43:33 +0000
+Message-ID: <505979.c4404642066@nixpkgs.nixlore.dev>
+In-Reply-To: <505979@nixpkgs.nixlore.dev>
+References: <505979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505682#issuecomment-4398762490
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505979#issuecomment-4404642066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@kpbaks wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kpbaks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kpbaks is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 505682`
-Commit: [`006833d7c67adbae33dada4fd1125e4e41b864a4`](https://github.com/NixOS/nixpkgs/commit/006833d7c67adbae33dada4fd1125e4e41b864a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/006833d7c67adbae33dada4fd1125e4e41b864a4..pull/505682/head))
-Merge: [`f5854aa2e3e410046f7acc000599ec0594594e8f`](https://github.com/NixOS/nixpkgs/commit/f5854aa2e3e410046f7acc000599ec0594594e8f)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25506956535
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- tests.home-assistant-component-tests.monarch_money
-
-  :x: 4 packages failed to build:
-
-- python313Packages.typedmonarchmoney
-- python313Packages.typedmonarchmoney.dist
-- python314Packages.typedmonarchmoney
-- python314Packages.typedmonarchmoney.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.monarchmoneycommunity
-- python313Packages.monarchmoneycommunity.dist
-- python314Packages.monarchmoneycommunity
-- python314Packages.monarchmoneycommunity.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.typedmonarchmoney
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built typedmonarchmoney-0.7.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for typedmonarchmoney-0.7.0-py3-none-any.whl
-  - monarchmoneycommunity==1.3.0 not satisfied by version 1.3.1</pre>
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- tests.home-assistant-component-tests.monarch_money
-
-  :x: 4 packages failed to build:
-
-- python313Packages.typedmonarchmoney
-- python313Packages.typedmonarchmoney.dist
-- python314Packages.typedmonarchmoney
-- python314Packages.typedmonarchmoney.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.monarchmoneycommunity
-- python313Packages.monarchmoneycommunity.dist
-- python314Packages.monarchmoneycommunity
-- python314Packages.monarchmoneycommunity.dist
-
----
-
-Error logs: `aarch64-linux`
-
-python313Packages.typedmonarchmoney
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built typedmonarchmoney-0.7.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for typedmonarchmoney-0.7.0-py3-none-any.whl
-  - monarchmoneycommunity==1.3.0 not satisfied by version 1.3.1</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- python313Packages.typedmonarchmoney
-- python313Packages.typedmonarchmoney.dist
-- python314Packages.typedmonarchmoney
-- python314Packages.typedmonarchmoney.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.monarchmoneycommunity
-- python313Packages.monarchmoneycommunity.dist
-- python314Packages.monarchmoneycommunity
-- python314Packages.monarchmoneycommunity.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python313Packages.typedmonarchmoney
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built typedmonarchmoney-0.7.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for typedmonarchmoney-0.7.0-py3-none-any.whl
-  - monarchmoneycommunity==1.3.0 not satisfied by version 1.3.1</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
