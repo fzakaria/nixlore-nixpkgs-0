@@ -1,48 +1,42 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] batmon: 0.0.1 -> 0.2.0
-Date: Fri, 08 May 2026 12:47:47 +0000
-Message-ID: <518049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] batmon: 0.0.1 -> 0.2.0
+Date: Fri, 08 May 2026 12:47:48 +0000
+Message-ID: <518049.patch.bd89bb04d19f@nixpkgs.nixlore.dev>
+In-Reply-To: <518049@nixpkgs.nixlore.dev>
+References: <518049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518049/commits/bd89bb04d19f380dd6b8825c46a8992fa17a133d
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just bump to newest release
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518049
-base-commit: 76827427c5d8be43e2eafc7777b73e6688e2b4c2
+ pkgs/by-name/ba/batmon/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ba/batmon/package.nix b/pkgs/by-name/ba/batmon/package.nix
+index a9ce429333ac..992d31348105 100644
+--- a/pkgs/by-name/ba/batmon/package.nix
++++ b/pkgs/by-name/ba/batmon/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "batmon";
+-  version = "0.0.1";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "6543";
+     repo = "batmon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+kjDNQKlaoI5fQ5FqYF6IPCKeE92WKxIhVCKafqfE0o=";
++    hash = "sha256-3k788ckEkHi4jlSzKCebFyLJJ+UtkMERuvHInkXvSyQ=";
+   };
+ 
+-  cargoHash = "sha256-0SXb8jBAYKnNFguamSMosPE6gH9aUzydF16w3SLhOU4=";
++  cargoHash = "sha256-F0lC7ELvuRCnvTWrtTEedb9j8SF2Al6XXx0PJqa7E98=";
+ 
+   meta = {
+     description = "Interactive batteries viewer";
