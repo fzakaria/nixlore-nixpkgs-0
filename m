@@ -1,42 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] ty: use jemalloc from Nixpkgs
-Date: Fri, 08 May 2026 08:29:06 +0000
-Message-ID: <517979.patch.22ced6999a80@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] Merge master into staging-nixos
+Date: Fri, 08 May 2026 08:29:07 +0000
+Message-ID: <517979.patch.f882aa1a45d4@nixpkgs.nixlore.dev>
 In-Reply-To: <517979@nixpkgs.nixlore.dev>
 References: <517979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517979/commits/22ced6999a80a7eea620599c6c2465bfd02efcfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517979/commits/f882aa1a45d4fc5e0de30af63c0d0b84c15c53ae
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes, among other things, using ty on aarch64 with a kernel with
-16K or 64K pages.
----
- pkgs/by-name/ty/ty/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index a8653f65abb9..2357ae5216c6 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -7,6 +7,9 @@
-   # nativeBuildInputs
-   installShellFiles,
- 
-+  # buildInputs
-+  rust-jemalloc-sys,
-+
-   buildPackages,
-   versionCheckHook,
-   nix-update-script,
-@@ -38,6 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-8DaJWHFBoVzpbkd9QmJ72a5NeKuX99lfDq3uUp+wd5I=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-+  buildInputs = [ rust-jemalloc-sys ];
- 
-   # `ty`'s tests use `insta-cmd`, which depends on the structure of the `target/` directory,
-   # and also fails to find the environment variable `$CARGO_BIN_EXE_ty`, which leads to tests failing.
+[nixlore: commit f882aa1a45d4fc5e0de30af63c0d0b84c15c53ae is a merge and has no patch of its own.]
