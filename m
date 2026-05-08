@@ -1,39 +1,17 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gitpython: 3.1.46 -> 3.1.50
-Date: Fri, 08 May 2026 11:02:05 +0000
-Message-ID: <518027.patch.883945231a38@nixpkgs.nixlore.dev>
-In-Reply-To: <518027@nixpkgs.nixlore.dev>
-References: <518027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.4.11 -> 6.5.1
+Date: Fri, 08 May 2026 11:02:36 +0000
+Message-ID: <517919.r4251725338@nixpkgs.nixlore.dev>
+In-Reply-To: <517919@nixpkgs.nixlore.dev>
+References: <517919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518027/commits/883945231a387de7085d5fa2a13eff60634a3f9b
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517919#pullrequestreview-4251725338
+X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gitpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/gitpython/default.nix b/pkgs/development/python-modules/gitpython/default.nix
-index d49ad4f323c9..10486c955e8f 100644
---- a/pkgs/development/python-modules/gitpython/default.nix
-+++ b/pkgs/development/python-modules/gitpython/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gitpython";
--  version = "3.1.46";
-+  version = "3.1.50";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gitpython-developers";
-     repo = "GitPython";
-     tag = finalAttrs.version;
--    hash = "sha256-ymuJlxGEmWwvmVFYiIW23k5Gl2h09ugFLPosnUWg5S0=";
-+    hash = "sha256-oHJrN/iYaAZUNPgOLS+8Ekr1eLES8APfXynmR4OySwk=";
-   };
- 
-   postPatch = ''
+Reviewed-by: TerryGarcia <TerryGarcia@users.noreply.github.com>
