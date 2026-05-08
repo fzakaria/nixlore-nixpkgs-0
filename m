@@ -1,36 +1,29 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "BlueManCZ" <BlueManCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.autoskope-client: init at 1.4.1
-Date: Thu, 07 May 2026 16:41:02 +0000
-Message-ID: <505167.c4399094486@nixpkgs.nixlore.dev>
-In-Reply-To: <505167@nixpkgs.nixlore.dev>
-References: <505167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hyprmod: init at 0.4.0
+Date: Fri, 08 May 2026 07:56:54 +0000
+Message-ID: <505419.c4404733576@nixpkgs.nixlore.dev>
+In-Reply-To: <505419@nixpkgs.nixlore.dev>
+References: <505419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505167#issuecomment-4399094486
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505419#issuecomment-4404733576
+X-GitHub-Login: BlueManCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hey @sophronesis, thanks again for putting this together! 🙏
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Quick upstream heads-up: this PR is pinned to 0.1.0-unstable-2026-03-31, a pre-release commit. I've since tagged [**v0.1.0**](https://github.com/BlueManCZ/hyprmod/releases/tag/v0.1.0) (2026-04-21) and released [**v0.2.0**](https://github.com/BlueManCZ/hyprmod/releases/tag/v0.2.0) yesterday - see the [CHANGELOG](https://github.com/BlueManCZ/hyprmod/blob/main/CHANGELOG.md) for what changed in between. A few of the bundled Python deps got bumped too.
 
-Command: `nixpkgs-review pr 505167`
-Commit: [`740445e3ec268e58e1ae9f828cbf8e052f883c70`](https://github.com/NixOS/nixpkgs/commit/740445e3ec268e58e1ae9f828cbf8e052f883c70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/740445e3ec268e58e1ae9f828cbf8e052f883c70..pull/505167/head))
-Merge: [`31bd2fbc902c9b826c1cefbba95cfb1139b0184e`](https://github.com/NixOS/nixpkgs/commit/31bd2fbc902c9b826c1cefbba95cfb1139b0184e)
+Also worth noting - the repo now ships a `.desktop` entry, scalable icon, and AppStream metainfo under `data/`:
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25509048609
+```
+data/applications/io.github.bluemancz.hyprmod.desktop
+data/icons/hicolor/scalable/apps/io.github.bluemancz.hyprmod.svg
+data/metainfo/io.github.bluemancz.hyprmod.metainfo.xml
+```
 
+Would you be willing to rebase to **v0.2.0** and install those into their standard prefixes before this gets reviewed? That way NixOS users land on a tagged stable release rather than an old dev snapshot. Happy to help if anything on the upstream side is unclear.
 
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Thanks again for the work here - really appreciated. 💪
