@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Roitzsch" <reactorcontrol@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ollama: fix build on darwin
-Date: Fri, 08 May 2026 14:48:55 +0000
-Message-ID: <518095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: fix build on darwin
+Date: Fri, 08 May 2026 14:48:56 +0000
+Message-ID: <518095.patch.1b7b2be632b7@nixpkgs.nixlore.dev>
+In-Reply-To: <518095@nixpkgs.nixlore.dev>
+References: <518095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518095/commits/1b7b2be632b7967f8431061349896e7ae13c698d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #518062.
+remove test that fails due to sandboxing
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dd2c634af75c4d3a1252ccbd594164741316f652)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518095
-base-commit: 0fad4d1ae2c9a32b51568323e14da167bc9ff9a2
+ pkgs/by-name/ol/ollama/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index e6bd8d35ebe9..734daa1a3611 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -209,6 +209,7 @@ goBuild (finalAttrs: {
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     rm ml/backend/ggml/ggml_test.go
+     rm ml/nn/pooling/pooling_test.go
++    rm model/models/nemotronh/model_omni_test.go
+   '';
+ 
+   overrideModAttrs = (
