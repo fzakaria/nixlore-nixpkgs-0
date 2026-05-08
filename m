@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-openai: 1.2.0 -> 1.2.1
-Date: Fri, 08 May 2026 18:17:36 +0000
-Message-ID: <518146.patch.a1384a7191e4@nixpkgs.nixlore.dev>
-In-Reply-To: <518146@nixpkgs.nixlore.dev>
-References: <518146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yrba: init at 2.4.0
+Date: Fri, 08 May 2026 18:19:20 +0000
+Message-ID: <518130.rc3210558794@nixpkgs.nixlore.dev>
+In-Reply-To: <518130.patch.a68970f7f4dd@nixpkgs.nixlore.dev>
+References: <518130@nixpkgs.nixlore.dev> <518130.patch.a68970f7f4dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518146/commits/a1384a7191e41bdcad70df51d65d752dae962311
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518130#discussion_r3210558794
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-openai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/yr/yrba/package.nix b/pkgs/by-name/yr/yrba/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  cargoHash = "sha256-/JG9X5nteBUXtngZSnbQ1v6HcuFceoBo7vG4UDbmz50=";
+> +  nativeBuildInputs = [
+> +      pkg-config
+> +  ];
+> +  buildInputs = [
+> +      openssl
+> +  ];
+> +  PKG_CONFIG_PATH = "${openssl.dev}/lib/pkgconfig";
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index 4122a1d844c3..26605b6b4ec3 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -33,14 +33,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-openai";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-openai==${finalAttrs.version}";
--    hash = "sha256-EH4TZpo843m6/7oyFUxt4tkmCiCGD5+GFqM0gfgnWVQ=";
-+    hash = "sha256-0EmL+Ptuvu8CWaqeV9DJnRwstCkxo+XJxzgmPdU/VmA=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/openai";
+```suggestion
+  env.OPENSSL_NO_VENDOR = 1;
+```
