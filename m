@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lla: 0.5.4 -> 0.5.7
-Date: Fri, 08 May 2026 05:39:33 +0000
-Message-ID: <517929.patch.cb34dcc8e77f@nixpkgs.nixlore.dev>
-In-Reply-To: <517929@nixpkgs.nixlore.dev>
-References: <517929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-05-07
+Date: Fri, 08 May 2026 05:39:46 +0000
+Message-ID: <517930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517929/commits/cb34dcc8e77fe6497ceb1a7d9544e1215c57defa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/lla/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #517772.
 
-diff --git a/pkgs/by-name/ll/lla/package.nix b/pkgs/by-name/ll/lla/package.nix
-index 9d8c38b2578c..a344c29d7949 100644
---- a/pkgs/by-name/ll/lla/package.nix
-+++ b/pkgs/by-name/ll/lla/package.nix
-@@ -11,13 +11,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lla";
--  version = "0.5.4";
-+  version = "0.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "chaqchase";
-     repo = "lla";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pNm3IBt5Wlk3TMqIehJKhEdEw6i+PY+w4IPYh4pS9Qo=";
-+    hash = "sha256-XpnnKNTZMsbHBM6+zV04XZ29y3o4OzyJKM5ZBjuNsCQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Do not vendor Oniguruma
-   env.RUSTONIG_SYSTEM_LIBONIG = true;
- 
--  cargoHash = "sha256-gGa0NNcnUwnrBXHp609ShdmcyjjK7/dZ5T0MNYXz6z8=";
-+  cargoHash = "sha256-g241vUK6rO53yoEKnOt3UpqtOZfvp6ajb9JzWJfd+Qw=";
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517930
+base-commit: a35b1cccb724d26c428c1c5e0d3799e917b3ab7c
