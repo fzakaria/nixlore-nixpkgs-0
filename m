@@ -1,35 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-cim: remove darwin from meta.platforms
-Date: Fri, 08 May 2026 02:50:15 +0000
-Message-ID: <517897.patch.2f8ab4d83d6b@nixpkgs.nixlore.dev>
-In-Reply-To: <517897@nixpkgs.nixlore.dev>
-References: <517897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 147.0.7727.137-1 -> 148.0.7778.96-1
+Date: Fri, 08 May 2026 02:53:03 +0000
+Message-ID: <517879.merged.1778208783@nixpkgs.nixlore.dev>
+In-Reply-To: <517879@nixpkgs.nixlore.dev>
+References: <517879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517897/commits/2f8ab4d83d6be4cad77686381f78c620042d1972
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517879
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build failure: https://hydra.nixos.org/build/326979679
-
-aarch64-darwin was already a known problem.
----
- pkgs/by-name/gn/gnu-cim/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gn/gnu-cim/package.nix b/pkgs/by-name/gn/gnu-cim/package.nix
-index a2b81433c18f..e70d907538ed 100644
---- a/pkgs/by-name/gn/gnu-cim/package.nix
-+++ b/pkgs/by-name/gn/gnu-cim/package.nix
-@@ -44,8 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://www.gnu.org/software/cim/";
-     license = lib.licenses.gpl2;
--    platforms = lib.platforms.all;
--    badPlatforms = [ "aarch64-darwin" ];
-+    platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ pbsds ];
-   };
- })
+Merged into release-25.11 as be3012ac33e6f91c610925f47c63a1d595d18fe2.
