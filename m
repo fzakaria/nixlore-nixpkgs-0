@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Plamper" <Plamper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.bpg_proxmox: 0.104.0 -> 0.106.0
-Date: Fri, 08 May 2026 09:42:19 +0000
-Message-ID: <517995.patch.39580796fdd8@nixpkgs.nixlore.dev>
-In-Reply-To: <517995@nixpkgs.nixlore.dev>
-References: <517995@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.desktopManager.plasma6: Polkit rule for lockscreen fingerprint not correct
+Date: Fri, 08 May 2026 09:44:44 +0000
+Message-ID: <517804.c4405420766@nixpkgs.nixlore.dev>
+In-Reply-To: <517804@nixpkgs.nixlore.dev>
+References: <517804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517995/commits/39580796fdd875d3789dfd9db08df467502768d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517804#issuecomment-4405420766
+X-GitHub-Login: Plamper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+logind log seems normal to me:
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4444852e4c81..ce3165a90f40 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -110,13 +110,13 @@
-     "vendorHash": null
-   },
-   "bpg_proxmox": {
--    "hash": "sha256-nQIpxNiWYFHYgmiLjva+3tyOVdjrap35Zmy1nRWwpH4=",
-+    "hash": "sha256-RgyPVv3CWHgArDjmcz46j578hgleHFQ81MJ5OUWXnBk=",
-     "homepage": "https://registry.terraform.io/providers/bpg/proxmox",
-     "owner": "bpg",
-     "repo": "terraform-provider-proxmox",
--    "rev": "v0.104.0",
-+    "rev": "v0.106.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-pgFHrO71UGfH/w4Du7ocy437FNtptoDTWHmARQG/5A0="
-+    "vendorHash": "sha256-AxXZRn2D6iEIG6p00KGQi1kMkt2F/ZyeBsXHR345wag="
-   },
-   "brightbox_brightbox": {
-     "hash": "sha256-pwFbCP+qDL/4IUfbPRCkddkbsEEeAu7Wp12/mDL0ABA=",
+```
+May 08 11:05:59 notebook systemd[1]: Started User Login Management.
+May 08 11:06:01 notebook systemd-logind[1527]: New session 'c1' of user 'plasmalogin' with class 'greeter' and type 'wayland'.
+May 08 11:06:01 notebook systemd-logind[1527]: New session '1' of user 'plasmalogin' with class 'manager-early' and type 'unspecified'.
+May 08 11:06:20 notebook systemd-logind[1527]: New session '2' of user 'felix' with class 'user' and type 'wayland'.
+May 08 11:06:20 notebook systemd-logind[1527]: New session '3' of user 'felix' with class 'manager' and type 'unspecified'.
+May 08 11:06:25 notebook systemd-logind[1527]: Session c1 logged out. Waiting for processes to exit.
+May 08 11:06:25 notebook systemd-logind[1527]: Removed session c1.
+May 08 11:06:35 notebook systemd-logind[1527]: Removed session 1.
+May 08 11:33:01 notebook systemd-logind[1527]: The system will suspend now!
+May 08 11:40:12 notebook systemd-logind[1527]: Operation 'suspend' finished.
+```
