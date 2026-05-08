@@ -1,55 +1,38 @@
-From: "singhc7" <singhc7@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ac-library: fix tests on platforms where char is unsigned
-Date: Fri, 08 May 2026 21:50:01 +0000
-Message-ID: <518192.c4410111398@nixpkgs.nixlore.dev>
-In-Reply-To: <518192@nixpkgs.nixlore.dev>
-References: <518192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nomadnet: 0.9.11 -> 1.0.1, python3Packages.rns: 1.2.3 -> 1.2.4
+Date: Fri, 08 May 2026 21:51:19 +0000
+Message-ID: <518084.c4410117999@nixpkgs.nixlore.dev>
+In-Reply-To: <518084@nixpkgs.nixlore.dev>
+References: <518084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518192#issuecomment-4410111398
-X-GitHub-Login: singhc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518084#issuecomment-4410117999
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 518192`
-Commit: [`c6ddfcd3f6d5d37c5c8c36a6c8f842cbb55b0ec3`](https://github.com/NixOS/nixpkgs/commit/c6ddfcd3f6d5d37c5c8c36a6c8f842cbb55b0ec3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6ddfcd3f6d5d37c5c8c36a6c8f842cbb55b0ec3..pull/518192/head))
-Merge: [`25be4b8672f62e5ee50b32512d347229a54ca6d0`](https://github.com/NixOS/nixpkgs/commit/25be4b8672f62e5ee50b32512d347229a54ca6d0)
-
-Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/25580940679
+Command: `nixpkgs-review pr 518084`
+Commit: `ce8326d56341cf4f4d64aa2f8b576dd28c631c18`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 12 packages built:
 
-- ac-library
-- ac-library.dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ac-library
-- ac-library.dev
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ac-library
-- ac-library.dev
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ac-library
-- ac-library.dev
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist
+- rns (python313Packages.rns)
+- rns.dist (python313Packages.rns.dist)
+- python314Packages.lxmf
+- python314Packages.lxmf.dist
+- python314Packages.nomadnet
+- python314Packages.nomadnet.dist
+- python314Packages.rns
+- python314Packages.rns.dist
