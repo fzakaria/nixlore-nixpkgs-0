@@ -1,45 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] linux/common-config: leave FOU options to defaults
-Date: Fri, 08 May 2026 00:13:40 +0000
-Message-ID: <517864.patch.84e51fc351e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] linux_testing: 7.1-rc1 -> 7.1-rc2
+Date: Fri, 08 May 2026 00:13:41 +0000
+Message-ID: <517864.patch.67b3a13e699c@nixpkgs.nixlore.dev>
 In-Reply-To: <517864@nixpkgs.nixlore.dev>
 References: <517864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517864/commits/84e51fc351e680d4fee9fb2d714d2450d7345913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517864/commits/67b3a13e699c1409f0d0c0602604a2c4ba55eebd
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since IPV6_FOU_TUNNEL was set, I get an unexpected ip6tnl device at
-boot.  It was set to y to accomodate Linux 7.1 divergences between
-aacrh64 and x86_64, but by just not setting NET_FOU or
-IPV6_FOU_TUNNEL, I get everything built as modules on both platforms,
-like we presumably want.
-
-Fixes: be994ce8a873 ("linux/common-config: update for 7.1")
-(cherry picked from commit 933822f2a2fe0808ec5642095eee269afa0512e2)
+(cherry picked from commit 71ebf235dc4918f3541d7218b31d2048fffb6b26)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 6b5807e17ee1..a93ed902e1f1 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -317,14 +317,12 @@ let
-       IPV6_MROUTE = yes;
-       IPV6_MROUTE_MULTIPLE_TABLES = yes;
-       IPV6_PIMSM_V2 = yes;
--      IPV6_FOU_TUNNEL = yes;
-       IPV6_SEG6_LWTUNNEL = yes;
-       IPV6_SEG6_HMAC = yes;
-       IPV6_SEG6_BPF = yes;
-       NET_CLS_ACT = yes;
-       NET_CLS_BPF = module;
-       NET_ACT_BPF = module;
--      NET_FOU = yes;
-       NET_SCHED = yes;
-       NET_SCH_BPF = whenAtLeast "6.16" (whenPlatformHasEBPFJit yes);
-       L2TP_V3 = yes;
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 1855967df391..7ede2b1b8db3 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "7.1-rc1",
+-        "hash": "sha256:030ip35npihl5az979w2cqymj5hl8h9na2930fa4ar4zkny83jzk",
++        "version": "7.1-rc2",
++        "hash": "sha256:10021wpq8pqss25d2y2rhxps88vf8akx8p4xgcx5s5xhk9bfabzw",
+         "lts": false
+     },
+     "6.1": {
