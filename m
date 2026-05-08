@@ -1,60 +1,37 @@
-From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_anki_25.09.2_=E2=86=92_25.09.3?=
-Date: Fri, 08 May 2026 12:27:15 +0000
-Message-ID: <518043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.77.0 -> 1.77.1
+Date: Fri, 08 May 2026 12:32:07 +0000
+Message-ID: <517909.c4406418932@nixpkgs.nixlore.dev>
+In-Reply-To: <517909@nixpkgs.nixlore.dev>
+References: <517909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518043
-X-GitHub-Login: s9gf4ult
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517909#issuecomment-4406418932
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+@NixOS/nixpkgs-merge-bot merge
 
-- Unstable (26.05)
+On Fri, May 8, 2026, 5:06 AM nixpkgs-ci[bot] ***@***.***>
+wrote:
 
-### Package name
-
-anki
-
-### Upstream version
-
-25.09.3
-
-### Nixpkgs version
-
-25.09.2
-
-### Changelog
-
-https://github.com/ankitects/anki/releases/tag/25.09.3
-
-### Additional context
-
-Fixed vulnerability leading to data leak.
-
-### Notify maintainers
-
-@euank @junestepp @oxij
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/518043
+> @nixpkgs-ci[bot] requested your review on: NixOS/nixpkgs#517909
+> <https://github.com/NixOS/nixpkgs/pull/517909> autobrr: 1.77.0 -&gt;
+> 1.77.1.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/517909#event-25290117154>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AHV6NDT2UQXTQ54AF2JZGNL4ZVMMNAVCNFSM6AAAAACYVO7W6OVHI2DSMVQWIX3LMV45UABCJFZXG5LFIV3GK3TUJZXXI2LGNFRWC5DJN5XDWMRVGI4TAMJRG4YTKNA>
+> .
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
+>
+> You are receiving this because your review was requested.Message ID:
+> ***@***.***>
+>
