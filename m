@@ -1,29 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.1.6 -> 1.1.7
+Subject: [PATCH 06/22] python314Packages.python-bsblan: 5.2.0 -> 5.2.1
 Date: Fri, 08 May 2026 23:41:38 +0000
-Message-ID: <518209.c4410613454@nixpkgs.nixlore.dev>
-In-Reply-To: <518209@nixpkgs.nixlore.dev>
-References: <518209@nixpkgs.nixlore.dev>
+Message-ID: <518219.patch.b33abb7eb88b@nixpkgs.nixlore.dev>
+In-Reply-To: <518219@nixpkgs.nixlore.dev>
+References: <518219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518209#issuecomment-4410613454
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518219/commits/b33abb7eb88bbf1e7bd5cde8a4e36ac4debf31c2
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 518209`
-Commit: `2f715416cc4103a9921ef0ac000af4d627660a57`
-
+https://github.com/liudger/python-bsblan/releases/tag/v5.2.1
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/python-bsblan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
+diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
+index 59b44dfbec9a..efcce1b04d49 100644
+--- a/pkgs/development/python-modules/python-bsblan/default.nix
++++ b/pkgs/development/python-modules/python-bsblan/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "python-bsblan";
+-  version = "5.2.0";
++  version = "5.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "liudger";
+     repo = "python-bsblan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rp75cUDlciibMCpEEXn6zta6kquwCwXstRkA9A7JJYc=";
++    hash = "sha256-wK6r1fWXpbPVpUqLaLRjKKB2beXftdHujRL4pq3bhjc=";
+   };
+ 
+   postPatch = ''
