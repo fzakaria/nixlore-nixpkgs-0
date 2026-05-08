@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jj-vine: 0.3.6 -> 0.5.0
-Date: Fri, 08 May 2026 15:55:52 +0000
-Message-ID: <508609.c4407823665@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 15:59:48 +0000
+Message-ID: <508609.c4407846812@nixpkgs.nixlore.dev>
 In-Reply-To: <508609@nixpkgs.nixlore.dev>
 References: <508609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508609#issuecomment-4407823665
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508609#issuecomment-4407846812
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's recommended in `pkgs/README.md` + it allows automatic updates to happen for Codeberg-based repos. (@r-ryantm [wasn't trying at all before](https://nixpkgs-update-logs.nix-community.org/jj-vine), AFAICT.)
+great to know, makes sense. looks good to me then
