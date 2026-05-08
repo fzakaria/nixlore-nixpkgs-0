@@ -1,50 +1,50 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Weblate's API Token Not Invalidated on Password Change
-Date: Fri, 08 May 2026 10:35:11 +0000
-Message-ID: <518006@nixpkgs.nixlore.dev>
+Subject: GitPython: Newline injection in config_writer().set_value() enables RCE via core.hooksPath
+Date: Fri, 08 May 2026 10:35:13 +0000
+Message-ID: <518007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518007
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41519](https://nvd.nist.gov/vuln/detail/CVE-2026-41519)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1431)
-- affected package maintainers: cc @erictapen
+- [CVE-2026-44244](https://nvd.nist.gov/vuln/detail/CVE-2026-44244)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1432)
+- affected package maintainers: cc @fabaff
 
 ## Description
 
-Weblate is a web based localization tool. Prior to version 5.17.1, when a user changes their password, browser sessions are correctly invalidated via "cycle_session_keys()", but DRF API tokens ("wlu_*" prefix) stored in "authtoken_token" are not revoked. This issue has been patched in version 5.17.1.
+GitPython is a python library used to interact with Git repositories. Prior to version 3.1.49, GitConfigParser.set_value() passes values to Python's configparser without validating for newlines. GitPython's own _write() converts embedded newlines into indented continuation lines (e.g. \n becomes \n\t), but Git still accepts an indented [core] stanza as a section header — so the injected core.hooksPath becomes effective configuration. Any Git operation that invokes hooks (commit, merge, checkout) will then execute scripts from the attacker-controlled path. This issue has been patched in version 3.1.49.
 
 ## References
 
-- [https://github.com/WeblateOrg/weblate/security/advisories/GHSA-6j8j-4qp3-36p2](https://github.com/WeblateOrg/weblate/security/advisories/GHSA-6j8j-4qp3-36p2) (`x_refsource_CONFIRM`)
-- [https://github.com/WeblateOrg/weblate/pull/19057](https://github.com/WeblateOrg/weblate/pull/19057) (`x_refsource_MISC`)
-- [https://github.com/WeblateOrg/weblate/commit/649a2da81700542f95c0807b3c625fc3bb0eaf95](https://github.com/WeblateOrg/weblate/commit/649a2da81700542f95c0807b3c625fc3bb0eaf95) (`x_refsource_MISC`)
+- [https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-v87r-6q3f-2j67](https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-v87r-6q3f-2j67) (`x_refsource_CONFIRM`, `exploit`)
 
-**4.2 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
 Affected packages
-- `weblate` (5.15.1@nixos-25.11, 5.17@nixos-unstable)
+- `python312Packages.gitpython` (3.1.45@nixos-25.11)
+- `python313Packages.gitpython` (3.1.45@nixos-25.11, 3.1.46@nixos-unstable)
+- `python314Packages.gitpython` (3.1.46@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518006
+GitHub: https://github.com/NixOS/nixpkgs/issues/518007
