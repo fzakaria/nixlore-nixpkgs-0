@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan3: 3.11.1 -> 3.12.0
-Date: Fri, 08 May 2026 17:34:17 +0000
-Message-ID: <517674.closed.1778261657@nixpkgs.nixlore.dev>
-In-Reply-To: <517674@nixpkgs.nixlore.dev>
-References: <517674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzpfms: init
+Date: Fri, 08 May 2026 17:34:30 +0000
+Message-ID: <517991.c4408536434@nixpkgs.nixlore.dev>
+In-Reply-To: <517991@nixpkgs.nixlore.dev>
+References: <517991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517674
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#issuecomment-4408536434
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I agree with @ElvishJerricco that it would be best to _not_ continue adding these to the zfs module. Can you do everything you need externally to it?
