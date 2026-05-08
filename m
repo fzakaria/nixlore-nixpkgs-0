@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pomerium: 0.32.6 -> 0.32.7
-Date: Fri, 08 May 2026 18:30:22 +0000
-Message-ID: <518148.patch.019b49699fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <518148@nixpkgs.nixlore.dev>
-References: <518148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] botan3: 3.11.1 -> 3.12.0; haskellPackages.botan-low: 0.1.0.0 -> 0.2.0.1; haskellPackages.botan-bindings: 0.2.0.0 -> 0.3.0.0
+Date: Fri, 08 May 2026 18:30:43 +0000
+Message-ID: <518140.rc3210611329@nixpkgs.nixlore.dev>
+In-Reply-To: <518140.rc3210483997@nixpkgs.nixlore.dev>
+References: <518140@nixpkgs.nixlore.dev> <518140.rc3210483997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518148/commits/019b49699fa9ff11eebd8767e0e23f0b948b139e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518140#discussion_r3210611329
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pomerium/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
 
-diff --git a/pkgs/by-name/po/pomerium/package.nix b/pkgs/by-name/po/pomerium/package.nix
-index a93e9924255a..194b1c65ef8b 100644
---- a/pkgs/by-name/po/pomerium/package.nix
-+++ b/pkgs/by-name/po/pomerium/package.nix
-@@ -16,14 +16,14 @@ let
-     mapAttrsToList
-     ;
- 
--  version = "0.32.6";
-+  version = "0.32.7";
-   src = fetchFromGitHub {
-     owner = "pomerium";
-     repo = "pomerium";
-     rev = "v${version}";
--    hash = "sha256-VwmjuXlYsh2dGKf7ux8DyLZec7xMISuQ7SSb9+LwzfU=";
-+    hash = "sha256-JPRyLQzQmC3EiIp+rOMx24JVneFUN7ovC2eYrKxf3ik=";
-   };
--  vendorHash = "sha256-b4H7gAMG7DXEbvkZFsoEZrKpuvPW0vkfv1qqBPBaGAM=";
-+  vendorHash = "sha256-ST33a/YNJiE70ORWNxS9gFNfHcNGGiQhOpUwqgbEJiQ=";
- 
-   getEnvoy = buildGoModule {
-     pname = "pomerium-get-envoy";
+I tried to do this, but I'm no expert in the haskell ecosystem under nix.
