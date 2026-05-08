@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing: 7.0-rc7 -> 7.1-rc1
-Date: Fri, 08 May 2026 00:13:59 +0000
-Message-ID: <514062.c4402094389@nixpkgs.nixlore.dev>
-In-Reply-To: <514062@nixpkgs.nixlore.dev>
-References: <514062@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fix incorrect changelogs
+Date: Fri, 08 May 2026 04:05:02 +0000
+Message-ID: <514132.c4403244656@nixpkgs.nixlore.dev>
+In-Reply-To: <514132@nixpkgs.nixlore.dev>
+References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514062#issuecomment-4402094389
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4403244656
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/517864
+`fichub-cli` fixed by coordinating with upstream so that the latest release has a tag on GitHub.
