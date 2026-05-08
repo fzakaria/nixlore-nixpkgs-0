@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf4: move libhdf4.settings to dev output
-Date: Fri, 08 May 2026 08:27:58 +0000
-Message-ID: <517513.c4404922569@nixpkgs.nixlore.dev>
-In-Reply-To: <517513@nixpkgs.nixlore.dev>
-References: <517513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-rain: init at 0-unstable-2026-04-30
+Date: Fri, 08 May 2026 09:00:04 +0000
+Message-ID: <517059.c4405133434@nixpkgs.nixlore.dev>
+In-Reply-To: <517059@nixpkgs.nixlore.dev>
+References: <517059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517513#issuecomment-4404922569
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517059#issuecomment-4405133434
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, I built GDAL on x86_64-linux and didn't see that. Maybe a flaky test or something system-specific?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6870
