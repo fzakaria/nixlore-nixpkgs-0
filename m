@@ -1,31 +1,101 @@
-From: "Electrostasy" <Electrostasy@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/zswap: Address multiple issues with zswap configuration
-Date: Fri, 08 May 2026 10:52:13 +0000
-Message-ID: <517915.rc3208165637@nixpkgs.nixlore.dev>
-In-Reply-To: <517915.rc3207322219@nixpkgs.nixlore.dev>
-References: <517915@nixpkgs.nixlore.dev> <517915.rc3207322219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskhound: 1.0.0 -> 1.1.5
+Date: Fri, 08 May 2026 10:54:58 +0000
+Message-ID: <517952.c4405856999@nixpkgs.nixlore.dev>
+In-Reply-To: <517952@nixpkgs.nixlore.dev>
+References: <517952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517915#discussion_r3208165637
-X-GitHub-Login: Electrostasy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517952#issuecomment-4405856999
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/zswap.nix b/nixos/modules/system/boot/zswap.nix
-> @@ -108,18 +115,33 @@ in
-> [...]
-> +      defaultText = literalExpression "config.services.swapspace.enable";
-> +      description = ''
-> +        Zswap requires a swap device to work properly. By default, the zswap
-> +        module checks for an entry in 'swapDevices' to ensure this condition
-> +        is met. However, some setups add swap devices dynamically, such as with
-> +        GPT partition auto discovery or 'services.swapspace'.
-> +
-> +        Set this value to true to assert that a swap device will be added
+## `nixpkgs-review` result
 
-Would that not leave users that have GPT partition auto discovery or `services.swapspace` enabled with warnings on every rebuild?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The `boot.zswap.dynamicSwap` option reminds me of [`boot.initrd.luks.forceLuksSupportInInitrd`](https://github.com/NixOS/nixpkgs/blob/1c61a202a8f2407f15a647f5f2c68f828970bb97/nixos/modules/system/boot/luksroot.nix#L669), which is tangentially related - if no LUKS devices are configured, when enabled, it adds the necessary kernel modules etc. to the initrd anyway. It is useful if GPT partition auto discovery is used with a LUKS encrypted root partition, but it certainly does not seem to be intended for that usecase.
+Command: `nixpkgs-review pr 517952`
+Commit: [`f79a8405b424bca432896026af76b0dcb823a54a`](https://github.com/NixOS/nixpkgs/commit/f79a8405b424bca432896026af76b0dcb823a54a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f79a8405b424bca432896026af76b0dcb823a54a..pull/517952/head))
+Merge: [`1bcfdbd468d9290b03f0ce02faa30c157c7bc59c`](https://github.com/NixOS/nixpkgs/commit/1bcfdbd468d9290b03f0ce02faa30c157c7bc59c)
 
-That being said, I'm not sure if replacing the assertion with another option is a good idea either. Maybe keep it hidden/internal as a workaround for more niche setups?
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25551371070
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-517952-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/08pj6ak12g56rdy84x821yn2jjifdlhw-taskhound-1.1.5 \
+  /nix/store/ymi35iqahpy5193ib42h7spbd9n3jskd-taskhound-1.1.5-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-517952-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/kc0wcabjc9k6xd7v0x5j4da6x99hvx8k-taskhound-1.1.5 \
+  /nix/store/3lds74r9j5a3rp9lz7crkd64lscrk3s6-taskhound-1.1.5-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-517952-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/drpn3ayk41lp9gbid7lmb8cnprdr043g-taskhound-1.1.5 \
+  /nix/store/spams9gx82jncswkrgisjzip182xc9pf-taskhound-1.1.5-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-517952-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/qxrl67h16kk66kpwykpy8ysn3l9jf2w0-taskhound-1.1.5 \
+  /nix/store/ixr3lfvpds6bs04lssbibygv585gfar4-taskhound-1.1.5-dist
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- taskhound
+- taskhound.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- taskhound
+- taskhound.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- taskhound
+- taskhound.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- taskhound
+- taskhound.dist
