@@ -1,23 +1,80 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karabiner-{dk,elements}: update both
-Date: Fri, 08 May 2026 18:00:42 +0000
-Message-ID: <517113.c4408725705@nixpkgs.nixlore.dev>
-In-Reply-To: <517113@nixpkgs.nixlore.dev>
-References: <517113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] paperless-ngx-beta: init at 3.0.0-beta.rc1
+Date: Fri, 08 May 2026 18:03:24 +0000
+Message-ID: <517478.c4408750568@nixpkgs.nixlore.dev>
+In-Reply-To: <517478@nixpkgs.nixlore.dev>
+References: <517478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517113#issuecomment-4408725705
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517478#issuecomment-4408750568
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this now, and while it seems to work, there seem to be a few rough edges:
+## `nixpkgs-review` result
 
-- While the app shows version 16.0.0, the update checker still finds 16.0.0 as an "update"
-- In Setup, I can't get past "Please enable background services", even though they are enabled, other components still say "Please configure Background Services first"
-- After I restarted my macbook, I can't open "Settings" from the Karabiner menu icon any more, but opening it from spotlight search or directly from app still works
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-That said, all my previous key mappings continued to work. I tried a full uninstall from the UI, then uninstall via `environment.systemPackages`, then reinstall via `environment.systemPackages`, and the problem was not solved…
+Command: `nixpkgs-review pr 517478`
+Commit: [`fecf5776361f81cf93c8a9c8d1505d20814b0a8c`](https://github.com/NixOS/nixpkgs/commit/fecf5776361f81cf93c8a9c8d1505d20814b0a8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fecf5776361f81cf93c8a9c8d1505d20814b0a8c..pull/517478/head))
+Merge: [`ab72a8857cc47196c19048c49db60abf5e826afe`](https://github.com/NixOS/nixpkgs/commit/ab72a8857cc47196c19048c49db60abf5e826afe)
 
-However maybe I messed up my state with previous brew-based installations. I ended up removing this version (with a heavy sigh), and adding it to the brew list of casks.
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/25569841023
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- paperless-ngx-beta
+- paperless-ngx-beta.dist
+
+  :white_check_mark: 6 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-embeddings-openai-like.dist
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-faiss.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- paperless-ngx-beta
+- paperless-ngx-beta.dist
+
+  :white_check_mark: 6 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-embeddings-openai-like.dist
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-faiss.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 4 packages failed to build:
+
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-embeddings-openai-like.dist
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-faiss.dist
+
+  :white_check_mark: 2 packages built:
+
+- paperless-ngx
+- paperless-ngx.dist
