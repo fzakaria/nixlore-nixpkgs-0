@@ -1,52 +1,53 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strobealign: fix build with gcc 15
-Date: Fri, 08 May 2026 08:02:02 +0000
-Message-ID: <517973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strobealign: fix build with gcc 15
+Date: Fri, 08 May 2026 08:02:03 +0000
+Message-ID: <517973.patch.6402fc286fbc@nixpkgs.nixlore.dev>
+In-Reply-To: <517973@nixpkgs.nixlore.dev>
+References: <517973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517973/commits/6402fc286fbc8b71ae067bb8b07cf1e8a94c7c22
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 15 Regression Tracking: #475479
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327186102)](https://hydra.nixos.org/build/327186102)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517973
-base-commit: df81b1566e69bd3bbcbcbca96eabb0408532f04d
+ pkgs/by-name/st/strobealign/include-cstdint.patch | 12 ++++++++++++
+ pkgs/by-name/st/strobealign/package.nix           |  4 ++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/st/strobealign/include-cstdint.patch
+
+diff --git a/pkgs/by-name/st/strobealign/include-cstdint.patch b/pkgs/by-name/st/strobealign/include-cstdint.patch
+new file mode 100644
+index 000000000000..6b0536d588d4
+--- /dev/null
++++ b/pkgs/by-name/st/strobealign/include-cstdint.patch
+@@ -0,0 +1,12 @@
++diff --git a/ext/robin_hood.h b/ext/robin_hood.h
++index a8f3a78..1c1b1d8 100644
++--- a/ext/robin_hood.h
+++++ b/ext/robin_hood.h
++@@ -41,6 +41,7 @@
++
++ #include <algorithm>
++ #include <cstdlib>
+++#include <cstdint>
++ #include <cstring>
++ #include <functional>
++ #include <memory> // only to support hash of smart pointers
+diff --git a/pkgs/by-name/st/strobealign/package.nix b/pkgs/by-name/st/strobealign/package.nix
+index 54f6e6ab866b..891544b36c54 100644
+--- a/pkgs/by-name/st/strobealign/package.nix
++++ b/pkgs/by-name/st/strobealign/package.nix
+@@ -18,6 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ah21ptyfZbgdJrtCCftYhGh1hfcJ9JpXNsXUp8pZDJw=";
+   };
+ 
++  patches = [
++    ./include-cstdint.patch
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
