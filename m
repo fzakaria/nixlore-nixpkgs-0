@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 8.2.30 -> 8.2.31, 8.3.30 -> 8.3.31
-Date: Fri, 08 May 2026 13:13:12 +0000
-Message-ID: <518054.r4252470098@nixpkgs.nixlore.dev>
-In-Reply-To: <518054@nixpkgs.nixlore.dev>
-References: <518054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] php85: 8.5.5 -> 8.5.6
+Date: Fri, 08 May 2026 13:25:56 +0000
+Message-ID: <518052.merged.1778246756@nixpkgs.nixlore.dev>
+In-Reply-To: <518052@nixpkgs.nixlore.dev>
+References: <518052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518054#pullrequestreview-4252470098
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518052
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 564 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into release-25.11 as d199f5f6c69350b5513dc3a671a45b9f20429292.
