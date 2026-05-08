@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wabt: 1.0.40 -> 1.0.41
-Date: Fri, 08 May 2026 14:41:47 +0000
-Message-ID: <517726.merged.1778251307@nixpkgs.nixlore.dev>
-In-Reply-To: <517726@nixpkgs.nixlore.dev>
-References: <517726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskhound: 1.0.0 -> 1.1.5
+Date: Fri, 08 May 2026 14:42:14 +0000
+Message-ID: <517952.r4253060339@nixpkgs.nixlore.dev>
+In-Reply-To: <517952@nixpkgs.nixlore.dev>
+References: <517952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517726
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517952#pullrequestreview-4253060339
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a610f5b4fb2bd64d8c57ae50daf820e93f47026.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
