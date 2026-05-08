@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] projectable: add nix-update-script
-Date: Fri, 08 May 2026 16:13:04 +0000
-Message-ID: <513725.merged.1778256784@nixpkgs.nixlore.dev>
-In-Reply-To: <513725@nixpkgs.nixlore.dev>
-References: <513725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: 1.8.2.4 -> 1.8.2.5
+Date: Fri, 08 May 2026 17:41:22 +0000
+Message-ID: <514048.merged.1778262082@nixpkgs.nixlore.dev>
+In-Reply-To: <514048@nixpkgs.nixlore.dev>
+References: <514048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513725
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514048
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9306cbaacbabc0f08cd78200b2991b07df791f7.
+Merged into master as e7a04ec043002d48aa0028c19a426bb2f9e39149.
