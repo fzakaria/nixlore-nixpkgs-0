@@ -1,45 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] andcli: 2.6.1 -> 2.6.2
-Date: Fri, 08 May 2026 20:43:08 +0000
-Message-ID: <518180.patch.04a34b3455a8@nixpkgs.nixlore.dev>
-In-Reply-To: <518180@nixpkgs.nixlore.dev>
-References: <518180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wasmtime: mark as Linux-only
+Date: Fri, 08 May 2026 20:44:36 +0000
+Message-ID: <518181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518180/commits/04a34b3455a854750c5c8517d88f98299f211681
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518181
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 537bdf5826c6f87199a484a09ff012c3eea111dc)
----
- pkgs/by-name/an/andcli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#516443 introduced `python3Packages.wasmtime` and it has been broken on Darwin since the beginning, because its build scripts explicitly enumerate the two platforms (`x86_64-linux` and `aarch64-linux`) that it supports. This PR reflects that in `meta.platforms` so that Hydra stops trying to build this package for Darwin.
 
-diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
-index 57911d81439e..8995ce7429e0 100644
---- a/pkgs/by-name/an/andcli/package.nix
-+++ b/pkgs/by-name/an/andcli/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "andcli";
--  version = "2.6.1";
-+  version = "2.6.2";
- 
-   subPackages = [ "cmd/andcli" ];
- 
-@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
-     owner = "tjblackheart";
-     repo = "andcli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iNquGZfnXIo/UcTcRYdw+reV5TEPymHsX3kZdT66IPw=";
-+    hash = "sha256-EtfsSLyZs5hADJRE5xvn2mu6A04Sz9e21Y4+VkopCY0=";
-   };
- 
--  vendorHash = "sha256-ZfU8Sf9M2dz9aIhwiK58zGIrcpmaw8wMAdcpxxvkUsQ=";
-+  vendorHash = "sha256-CHWypAA2BpHop5LGkjZVTBL4dGzWfrwDJcFrtGTBAb4=";
- 
-   ldflags = [
-     "-s"
+ZHF: #516381
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518181
+base-commit: ba04c0efd40af270a3a9172106e00c47dc515b94
