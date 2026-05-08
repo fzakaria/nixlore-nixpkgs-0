@@ -1,18 +1,19 @@
-From: "olive007" <olive007@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-boot: add options for entry naming and date format
-Date: Fri, 08 May 2026 06:13:53 +0000
-Message-ID: <516959.c4403926895@nixpkgs.nixlore.dev>
-In-Reply-To: <516959@nixpkgs.nixlore.dev>
-References: <516959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC stable 1.0.12
+Date: Fri, 08 May 2026 06:16:35 +0000
+Message-ID: <517052.r4249936577@nixpkgs.nixlore.dev>
+In-Reply-To: <517052@nixpkgs.nixlore.dev>
+References: <517052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516959#issuecomment-4403926895
-X-GitHub-Login: olive007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052#pullrequestreview-4249936577
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JulienMalka this is ready for review and I would appreciate a look when you have time.
-It's always impossible to see the date. I created those options to shorten the entry name and allow us to see the build date at the end.
+Changes requested.
 
-https://github.com/user-attachments/assets/32b018f4-cb4f-4996-9c2a-a7835d6c5ff4
+Looks good! Lines up 1:1 with the changes my update script did locally.
+
+Please switch this PR to `Ready for review`. Once that's done, I'll test it out and then review it.
