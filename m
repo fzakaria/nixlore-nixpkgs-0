@@ -1,39 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "gnutls: fix cross-compilation failure since 3.8.12"
-Date: Fri, 08 May 2026 14:34:30 +0000
-Message-ID: <518086.patch.177c8b88a955@nixpkgs.nixlore.dev>
-In-Reply-To: <518086@nixpkgs.nixlore.dev>
-References: <518086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: fix build on darwin
+Date: Fri, 08 May 2026 14:35:43 +0000
+Message-ID: <518062.c4407272595@nixpkgs.nixlore.dev>
+In-Reply-To: <518062@nixpkgs.nixlore.dev>
+References: <518062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518086/commits/177c8b88a955dfde4dd671dfd36f345b5e0bbaac
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518062#issuecomment-4407272595
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 34e34f6971444724542f921764a525efd2323bd7.
+## `nixpkgs-review` result
 
-No longer needed with gnutls 3.8.13.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518062`
+Commit: [`dd2c634af75c4d3a1252ccbd594164741316f652`](https://github.com/NixOS/nixpkgs/commit/dd2c634af75c4d3a1252ccbd594164741316f652) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd2c634af75c4d3a1252ccbd594164741316f652..pull/518062/head))
+Merge: [`cc71efe6a838ade4333b4c36418a180d2333da08`](https://github.com/NixOS/nixpkgs/commit/cc71efe6a838ade4333b4c36418a180d2333da08)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25560947310
+
 ---
- pkgs/by-name/gn/gnutls/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
+### `aarch64-darwin` (sandbox = relaxed)
 
-diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index aba0f7388bb2..3230a79bbbd3 100644
---- a/pkgs/by-name/gn/gnutls/package.nix
-+++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -112,13 +112,6 @@ stdenv.mkDerivation rec {
-   # https://gitlab.com/gnutls/gnutls/-/issues/1721
-   + ''
-     sed '2iexit 77' -i tests/system-override-compress-cert.sh
--  ''
--  # Upstream packaging bug: stamp_error_codes is missing from EXTRA_DIST in
--  # the release tarball, causing the build to try regenerating it by compiling
--  # and running `errcodes` — which fails when cross-compiling since the binary
--  # is for the target architecture. https://gitlab.com/gnutls/gnutls/-/issues/1797
--  + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
--    touch doc/stamp_error_codes
-   '';
- 
-   preConfigure = "patchShebangs .";
+  :white_check_mark: 2 packages built:
+
+- chatd
+- ollama (ollama-cpu)
