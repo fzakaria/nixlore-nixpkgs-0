@@ -1,36 +1,86 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapv: 0.2.1.2 -> 0.2.1.3
-Date: Fri, 08 May 2026 19:07:54 +0000
-Message-ID: <514552.rc3210781369@nixpkgs.nixlore.dev>
-In-Reply-To: <514552.patch.02d2fdd68611@nixpkgs.nixlore.dev>
-References: <514552@nixpkgs.nixlore.dev> <514552.patch.02d2fdd68611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pymupdf: 1.27.2.2 -> 1.27.2.3
+Date: Fri, 08 May 2026 19:11:03 +0000
+Message-ID: <514261.c4409147006@nixpkgs.nixlore.dev>
+In-Reply-To: <514261@nixpkgs.nixlore.dev>
+References: <514261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514552#discussion_r3210781369
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514261#issuecomment-4409147006
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openapv/package.nix b/pkgs/by-name/op/openapv/package.nix
-> @@ -12,13 +12,13 @@ let
-> [...]
->    pname = "openapv";
-> -  version = "0.2.1.2";
-> +  version = "0.2.1.3-fix";
->  
->    src = fetchFromGitHub {
->      owner = "AcademySoftwareFoundation";
->      repo = "openapv";
->      tag = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-Given that this is the only tag in the OpenAPV repo that uses this "-fix" suffix, and given that [the GitHub release](https://github.com/AcademySoftwareFoundation/openapv/releases/tag/v0.2.1.3-fix) is just titled "v0.2.1.3" without the "-fix" suffix, it seems like probably we shouldn't include it in the Nixpkgs version either:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-  version = "0.2.1.3";
+Command: `nixpkgs-review pr 514261`
+Commit: `9a5c7d5e0d39a96c5a2a012cff75a491e0b1459a`
 
-  src = fetchFromGitHub {
-    owner = "AcademySoftwareFoundation";
-    repo = "openapv";
-    tag = "v${finalAttrs.version}-fix"; # Remove "-fix" for the next version.
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 60 packages built:
+
+- babeldoc
+- babeldoc.dist
+- browsr
+- browsr.dist
+- cardimpose (python313Packages.cardimpose)
+- cardimpose.dist (python313Packages.cardimpose.dist)
+- censor
+- kcc
+- kcc.dist
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- lue
+- lue.dist
+- mcomix
+- mcomix.dist
+- newelle
+- plakativ
+- plakativ.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-pdf-to-images.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.pdf2docx
+- python313Packages.pdf2docx.dist
+- python313Packages.pipcl
+- python313Packages.pipcl.dist
+- python313Packages.pymupdf
+- python313Packages.pymupdf.dist
+- python313Packages.pymupdf4llm
+- python313Packages.pymupdf4llm.dist
+- python313Packages.pytikz-allefeld
+- python313Packages.pytikz-allefeld.dist
+- python313Packages.svgdigitizer
+- python313Packages.svgdigitizer.dist
+- python314Packages.cardimpose
+- python314Packages.cardimpose.dist
+- python314Packages.llm-pdf-to-images
+- python314Packages.llm-pdf-to-images.dist
+- python314Packages.pdf2docx
+- python314Packages.pdf2docx.dist
+- python314Packages.pipcl
+- python314Packages.pipcl.dist
+- python314Packages.pymupdf
+- python314Packages.pymupdf.dist
+- python314Packages.pymupdf4llm
+- python314Packages.pymupdf4llm.dist
+- python314Packages.pytikz-allefeld
+- python314Packages.pytikz-allefeld.dist
+- python314Packages.svgdigitizer
+- python314Packages.svgdigitizer.dist
+- termpdfpy
+- termpdfpy.dist
+- typ2docx
+- typ2docx.dist
