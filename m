@@ -1,56 +1,53 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/39] alerta: switch to python3Packages set from python3.pkgs
-Date: Fri, 08 May 2026 15:49:47 +0000
-Message-ID: <518115.patch.c0675383e427@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/39] almonds: switch to python3Packages set from python3.pkgs
+Date: Fri, 08 May 2026 15:49:48 +0000
+Message-ID: <518115.patch.68beeea9fc9c@nixpkgs.nixlore.dev>
 In-Reply-To: <518115@nixpkgs.nixlore.dev>
 References: <518115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/c0675383e427522633e0c2864791b43a859cce89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/68beeea9fc9cf74529ef2c23b0072074352213c3
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alerta/package.nix | 10 +++++-----
+ pkgs/by-name/al/almonds/package.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/al/alerta/package.nix b/pkgs/by-name/al/alerta/package.nix
-index 807cff91afe5..c1a59b6ec497 100644
---- a/pkgs/by-name/al/alerta/package.nix
-+++ b/pkgs/by-name/al/alerta/package.nix
-@@ -1,10 +1,10 @@
+diff --git a/pkgs/by-name/al/almonds/package.nix b/pkgs/by-name/al/almonds/package.nix
+index 87b3b2c3fead..38d40a1657ac 100644
+--- a/pkgs/by-name/al/almonds/package.nix
++++ b/pkgs/by-name/al/almonds/package.nix
+@@ -1,11 +1,11 @@
  {
    lib,
 -  python3,
 +  python3Packages,
-   fetchPypi,
+   fetchFromGitHub,
+   ncurses,
  }:
  
 -python3.pkgs.buildPythonApplication (finalAttrs: {
 +python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "alerta";
-   version = "8.5.3";
+   pname = "almonds";
+   version = "1.25b";
    pyproject = true;
-@@ -14,9 +14,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     hash = "sha256-ePvT2icsgv+io5aDDUr1Zhfodm4wlqh/iqXtNkFhS10=";
+@@ -17,13 +17,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     sha256 = "0j8d8jizivnfx8lpc4w6sbqj5hq35nfz0vdg7ld80sc5cs7jr3ws";
    };
  
 -  build-system = with python3.pkgs; [ setuptools ];
 +  build-system = with python3Packages; [ setuptools ];
  
--  dependencies = with python3.pkgs; [
-+  dependencies = with python3Packages; [
-     click
-     requests
-     requests-hawk
-@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+-  dependencies = with python3.pkgs; [ pillow ];
++  dependencies = with python3Packages; [ pillow ];
  
-   pythonImportsCheck = [ "alertaclient" ];
+   buildInputs = [ ncurses ];
  
--  nativeCheckInputs = with python3.pkgs; [
-+  nativeCheckInputs = with python3Packages; [
-     pytestCheckHook
-     requests-mock
-   ];
+-  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
+ 
+   meta = {
+     description = "Terminal Mandelbrot fractal viewer";
