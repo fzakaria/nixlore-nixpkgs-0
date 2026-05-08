@@ -1,31 +1,45 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgcenter: update homepage
-Date: Fri, 08 May 2026 11:00:50 +0000
-Message-ID: <518026.patch.9030f4965bda@nixpkgs.nixlore.dev>
-In-Reply-To: <518026@nixpkgs.nixlore.dev>
-References: <518026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river-tag-overlay: fix build with gcc 15
+Date: Fri, 08 May 2026 11:01:48 +0000
+Message-ID: <517997.c4405896213@nixpkgs.nixlore.dev>
+In-Reply-To: <517997@nixpkgs.nixlore.dev>
+References: <517997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518026/commits/9030f4965bda26696bb84574abc1f9f7b893d3dd
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517997#issuecomment-4405896213
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgcenter/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pg/pgcenter/package.nix b/pkgs/by-name/pg/pgcenter/package.nix
-index 32c3ef8454f7..16d718c020c1 100644
---- a/pkgs/by-name/pg/pgcenter/package.nix
-+++ b/pkgs/by-name/pg/pgcenter/package.nix
-@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
-   doCheck = false;
- 
-   meta = {
--    homepage = "https://pgcenter.org/";
-+    homepage = "https://github.com/lesovsky/pgcenter";
-     changelog = "https://github.com/lesovsky/pgcenter/raw/v${finalAttrs.version}/doc/Changelog";
-     description = "Command-line admin tool for observing and troubleshooting PostgreSQL";
-     license = lib.licenses.bsd3;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517997`
+Commit: [`d8a506dddb93f93db4cf790371385e10c90860b8`](https://github.com/NixOS/nixpkgs/commit/d8a506dddb93f93db4cf790371385e10c90860b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8a506dddb93f93db4cf790371385e10c90860b8..pull/517997/head))
+Merge: [`ab7cd43c5e3ac6c2721cd5a66984c824bd7c3fde`](https://github.com/NixOS/nixpkgs/commit/ab7cd43c5e3ac6c2721cd5a66984c824bd7c3fde)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25551779074
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- river-tag-overlay
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- river-tag-overlay
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
