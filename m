@@ -1,67 +1,52 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lc0: 0.31.2 -> 0.32.1
-Date: Fri, 08 May 2026 21:30:01 +0000
-Message-ID: <518190.c4410011507@nixpkgs.nixlore.dev>
-In-Reply-To: <518190@nixpkgs.nixlore.dev>
-References: <518190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdupes: fix Darwin build
+Date: Fri, 08 May 2026 21:35:53 +0000
+Message-ID: <518193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518190#issuecomment-4410011507
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518193
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR fixes the `jdupes` package build on `aarch64-darwin` (broken since the bump to version 1.29.0 in #434233, caused by [this](https://codeberg.org/jbruchon/jdupes/commit/8a75e66f80bdf9fbc6eacacebab4cf7d285f8f0c) and [this](https://codeberg.org/jbruchon/jdupes/commit/de36869653f0ee692dbb20e93d5a37fe063eaa46)) by pulling in [an unreleased patch from upstream](https://codeberg.org/jbruchon/jdupes/commit/464f72c82f2ce81dd33bfb5381f1bcf148da4091).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Disclosure: I was assisted in finding the upstream commits by GPT-5.5 via Codex.
 
-Command: `nixpkgs-review pr 518190`
-Commit: [`63b5d39440b087498fa511697165bcf7d534c164`](https://github.com/NixOS/nixpkgs/commit/63b5d39440b087498fa511697165bcf7d534c164) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63b5d39440b087498fa511697165bcf7d534c164..pull/518190/head))
-Merge: [`a385fc8d0d36cc137e2d515b8d14ee1ad0f9381d`](https://github.com/NixOS/nixpkgs/commit/a385fc8d0d36cc137e2d515b8d14ee1ad0f9381d)
+ZHF: #516381
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25580195490
+## Things done
 
-Download packages from cache:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-518190-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/c894xwdxvajp446cnwy3sagf2yfs7q1c-lc0-0.32.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-518190-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/v7ac2pxliaflxn52k5g0h000bzhfacyp-lc0-0.32.1
-```
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- lc0
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lc0
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/518193
+base-commit: b3da656039dc7a6240f27b2ef8cc6a3ef3bccae7
