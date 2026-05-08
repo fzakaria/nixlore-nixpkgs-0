@@ -1,59 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/manual-file-edits: skip on PRs from one dev branch to another
-Date: Fri, 08 May 2026 17:38:17 +0000
-Message-ID: <518136.patch.f5ee5762f0d7@nixpkgs.nixlore.dev>
-In-Reply-To: <518136@nixpkgs.nixlore.dev>
-References: <518136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: 6.4.11 -> 6.5.1
+Date: Fri, 08 May 2026 17:39:35 +0000
+Message-ID: <518137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518136/commits/f5ee5762f0d76ccb3908a83f397ac182e16977e7
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same logic as in lint-commits.
+Bot-based backport to `release-25.11`, triggered by a label in #517919.
 
-Fixes https://matrix.to/#/!EoslJfrUGMtQOAfnht:lassul.us/$govFR3OHnME2TZh7tcDSJfXAEfnMVUevnv4l5y4qFD0?via=nixos.org&via=matrix.org&via=catgirl.cloud
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- ci/github-script/manual-file-edits.js | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
-
-diff --git a/ci/github-script/manual-file-edits.js b/ci/github-script/manual-file-edits.js
-index 84235d44752c..2f8d5caeb528 100644
---- a/ci/github-script/manual-file-edits.js
-+++ b/ci/github-script/manual-file-edits.js
-@@ -1,4 +1,5 @@
- // @ts-check
-+const { classify } = require('../supportedBranches.js')
- const { getCommitDetailsForPR } = require('./get-pr-commit-details')
- 
- /**
-@@ -32,6 +33,27 @@ async function checkManualFileEdits({ github, context, core, repoPath, dry }) {
-     return
-   }
- 
-+  const baseBranchType = classify(
-+    pr.base.ref.replace(/^refs\/heads\//, ''),
-+  ).type
-+  const headBranchType = classify(
-+    pr.head.ref.replace(/^refs\/heads\//, ''),
-+  ).type
-+
-+  if (
-+    baseBranchType.includes('development') &&
-+    headBranchType.includes('development') &&
-+    pr.base.repo.id === pr.head.repo?.id
-+  ) {
-+    // This matches, for example, PRs from NixOS:staging-next to NixOS:master, or vice versa.
-+    // Ignore them: we should only care about PRs introducing *new* commits.
-+    // We still want to run on PRs from, e.g., Someone:master to NixOS:master, though.
-+    core.info(
-+      'This PR is from one development branch to another. Skipping checks.',
-+    )
-+    return
-+  }
-+
-   const details = await getCommitDetailsForPR({ core, pr, repoPath })
- 
-   if (
+GitHub: https://github.com/NixOS/nixpkgs/pull/518137
+base-commit: bfd7de5c6131f1db567cdb84cf66f34a5367ba1e
