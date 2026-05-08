@@ -1,31 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-05-08
-Date: Fri, 08 May 2026 06:27:52 +0000
-Message-ID: <517946@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_decibels:_49.0_=E2=86=92_49.6.1?=
+Date: Fri, 08 May 2026 06:27:53 +0000
+Message-ID: <517946.patch.0eb64a446bff@nixpkgs.nixlore.dev>
+In-Reply-To: <517946@nixpkgs.nixlore.dev>
+References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/0eb64a446bff62a9ecac69056d0cc8691708f8d5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the last one to reach NixOS 26.05, given the release timeline: https://github.com/NixOS/nixpkgs/issues/503391
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/507470
-##### Important breakages
-_nothing so far :-)_
-
+https://gitlab.gnome.org/GNOME/decibels/-/compare/49.0...49.6.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517946
-base-commit: e1dbbfb25a77250412a6443bafec67871ad024c9
+ pkgs/by-name/de/decibels/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/de/decibels/package.nix b/pkgs/by-name/de/decibels/package.nix
+index 2f629f9d17ff..a0d7d71818a5 100644
+--- a/pkgs/by-name/de/decibels/package.nix
++++ b/pkgs/by-name/de/decibels/package.nix
+@@ -17,11 +17,11 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "decibels";
+-  version = "49.0";
++  version = "49.6.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/decibels/${lib.versions.major finalAttrs.version}/decibels-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-KbebouKWfmkUHjnwrSxnfjj+P/ufug+lx1MflNP2c8o=";
++    hash = "sha256-mme6FN8jUXyEn8/ep2THOiQeWQVSmbEl6YrqsqeAGtU=";
+   };
+ 
+   nativeBuildInputs = [
