@@ -1,50 +1,50 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenEXR is Vulnerable to Integer overflow in ImageChannel::resize leads to heap OOB write via OpenEXRUtil public API
-Date: Fri, 08 May 2026 10:35:41 +0000
-Message-ID: <518011@nixpkgs.nixlore.dev>
+Subject: Incus: Nil-Pointer Dereference via S3 Bucket Import
+Date: Fri, 08 May 2026 10:35:46 +0000
+Message-ID: <518012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518012
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41142](https://nvd.nist.gov/vuln/detail/CVE-2026-41142)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1435)
-- affected package maintainers: cc @paperdigits
+- [CVE-2026-41647](https://nvd.nist.gov/vuln/detail/CVE-2026-41647)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1436)
+- affected package maintainers: cc @adamcstephens, @aanderse, @herbetom, @megheaiulian
 
 ## Description
 
-OpenEXR provides the specification and reference implementation of the EXR file format, an image storage format for the motion picture industry. From versions 3.0.0 to before 3.2.9, 3.3.0 to before 3.3.11, and 3.4.0 to before 3.4.11, there is an integer overflow in ImageChannel::resize that leads to heap OOB write via OpenEXRUtil public API. This issue has been patched in versions 3.2.9, 3.3.11, and 3.4.11.
+Incus is a system container and virtual machine manager. Prior to version 7.0.0, a missing error handling could lead an authenticated Incus user to cause a daemon crash through the import of a truncated storage bucket backup file. This issue has been patched in version 7.0.0.
 
 ## References
 
-- [https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-m25w-72cj-q6mg](https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-m25w-72cj-q6mg) (`x_refsource_CONFIRM`)
-- [https://github.com/AcademySoftwareFoundation/openexr/pull/2367](https://github.com/AcademySoftwareFoundation/openexr/pull/2367) (`x_refsource_MISC`)
-- [https://github.com/AcademySoftwareFoundation/openexr/commit/0592ee539f33c122c90f09238579b902d838afb4](https://github.com/AcademySoftwareFoundation/openexr/commit/0592ee539f33c122c90f09238579b902d838afb4) (`x_refsource_MISC`)
+- [https://github.com/lxc/incus/security/advisories/GHSA-fwj8-62r8-8p8m](https://github.com/lxc/incus/security/advisories/GHSA-fwj8-62r8-8p8m) (`x_refsource_CONFIRM`)
+- [https://github.com/lxc/incus/releases/tag/v7.0.0](https://github.com/lxc/incus/releases/tag/v7.0.0) (`x_refsource_MISC`)
 
-**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
 - Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
+- Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
 Affected packages
-- `openexr` (3.3.8@nixos-25.11, 3.3.8@nixos-unstable)
+- `incus` (6.23.0@nixos-25.11, 6.23.0@nixos-unstable)
+- `incus-lts` (6.0.6-unstable-2026-03-27@nixos-25.11, 6.0.6-unstable-2026-03-27@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518011
+GitHub: https://github.com/NixOS/nixpkgs/issues/518012
