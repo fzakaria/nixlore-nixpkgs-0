@@ -1,44 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stringzilla: 4.6.0 -> 4.6.1
-Date: Fri, 08 May 2026 15:02:04 +0000
-Message-ID: <517505.c4407447854@nixpkgs.nixlore.dev>
-In-Reply-To: <517505@nixpkgs.nixlore.dev>
-References: <517505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-04-22 -> 0-unstable-2026-05-06
+Date: Fri, 08 May 2026 15:05:51 +0000
+Message-ID: <517372.c4407472699@nixpkgs.nixlore.dev>
+In-Reply-To: <517372@nixpkgs.nixlore.dev>
+References: <517372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517505#issuecomment-4407447854
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517372#issuecomment-4407472699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@marcin-serwin wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 517505`
-Commit: `bb16ddb71c852e54a8b3e6dcaac05ccc9f5f7708`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- immich-machine-learning
-- immich-machine-learning.dist
-- python313Packages.albucore
-- python313Packages.albucore.dist
-- python313Packages.albumentations
-- python313Packages.albumentations.dist
-- python313Packages.insightface
-- python313Packages.insightface.dist
-- python313Packages.stringzilla
-- python313Packages.stringzilla.dist
-- python314Packages.albucore
-- python314Packages.albucore.dist
-- python314Packages.albumentations
-- python314Packages.albumentations.dist
-- python314Packages.insightface
-- python314Packages.insightface.dist
-- python314Packages.stringzilla
-- python314Packages.stringzilla.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
