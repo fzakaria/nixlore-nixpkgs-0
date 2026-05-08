@@ -1,29 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan3: 3.11.1 -> 3.12.0; haskellPackages.botan-low: 0.1.0.0 -> 0.2.0.1; haskellPackages.botan-bindings: 0.2.0.0 -> 0.3.0.0
-Date: Fri, 08 May 2026 18:52:04 +0000
-Message-ID: <518140.rc3210711308@nixpkgs.nixlore.dev>
-In-Reply-To: <518140@nixpkgs.nixlore.dev>
-References: <518140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] traccar: 6.12.2 -> 6.13.0
+Date: Fri, 08 May 2026 18:53:57 +0000
+Message-ID: <518157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518140#discussion_r3210711308
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518157
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -2248,7 +2248,19 @@ builtins.intersectAttrs super {
-> [...]
-> +
-> +  # Remove version bump again, when hackage bump is recent enough
-> +  botan-bindings =
-> +    (overrideCabal {
-> +      version = "0.3.0.0";
-> +      sha256 = "sha256-tsarIc3LcUKPgSWZ+xcGPWGO2f9OF6SWHB6nmX/vJYw=";
-> +    } super.botan-bindings).override
-> +      { botan = pkgs.botan3; };
+Bot-based backport to `release-25.11`, triggered by a label in #516024.
 
-These changes need to be in `configuration-common.nix`, not `configuration-nix.nix`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-In that file you can then also make use of `warnAfterVersion`, which reminds us of the "remove again" part.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518157
+base-commit: bdd94d3156c5868a4f7a464bc67d5548ce164c7c
