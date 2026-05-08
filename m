@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap: 2.77 -> 2.78
-Date: Fri, 08 May 2026 15:04:42 +0000
-Message-ID: <517737.merged.1778252682@nixpkgs.nixlore.dev>
-In-Reply-To: <517737@nixpkgs.nixlore.dev>
-References: <517737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.xdg-desktop-portal-pantheon: 8.1.0 -> 8.2.0
+Date: Fri, 08 May 2026 15:05:00 +0000
+Message-ID: <517571.merged.1778252700@nixpkgs.nixlore.dev>
+In-Reply-To: <517571@nixpkgs.nixlore.dev>
+References: <517571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517737
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517571
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as aa90f52c517a478e1a2cdf0f67bc3569ba018bc9.
+Merged into master as de0addde33bd2e5642a2e9c128485803eb703772.
