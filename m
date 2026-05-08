@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.lovelace_gen: 0.1.3 -> 6
-Date: Fri, 08 May 2026 12:57:31 +0000
-Message-ID: <518050.patch.405075203c9e@nixpkgs.nixlore.dev>
-In-Reply-To: <518050@nixpkgs.nixlore.dev>
-References: <518050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.license: add JSON, vimPlugins.barbar-nvim: set license
+Date: Fri, 08 May 2026 12:58:08 +0000
+Message-ID: <518023.rc3208786178@nixpkgs.nixlore.dev>
+In-Reply-To: <518023.rc3208247494@nixpkgs.nixlore.dev>
+References: <518023@nixpkgs.nixlore.dev> <518023.rc3208247494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518050/commits/405075203c9e1469f1a2b4053f45df93735ef028
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518023#discussion_r3208786178
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/lovelace_gen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+> @@ -870,6 +865,12 @@ lib.mapAttrs mkLicense (
+>        fullName = "ISC License";
+>      };
+>  
+> +    json = {
+> +      spdxId = "JSON";
+> +      fullName = "JSON License";
+> +      free = false;
 
-diff --git a/pkgs/servers/home-assistant/custom-components/lovelace_gen/package.nix b/pkgs/servers/home-assistant/custom-components/lovelace_gen/package.nix
-index 792f8d33f8a6..4a41e989eba6 100644
---- a/pkgs/servers/home-assistant/custom-components/lovelace_gen/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/lovelace_gen/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "thomasloven";
-   domain = "lovelace_gen";
--  version = "0.1.3";
-+  version = "6";
- 
-   src = fetchFromGitHub {
-     owner = "thomasloven";
-     repo = "hass-lovelace_gen";
-     tag = version;
--    hash = "sha256-YGqvdoOs9/Etfldoee3mgDQjtveLa/LovwX/IduYyjg=";
-+    hash = "sha256-GYchomeY9NuQXqBWC0y1G/a+aYTIseatF6UHi/6wN9Q=";
-   };
- 
-   dependencies = [ jinja2 ];
+Yeah, ["The Software shall be used for Good, not Evil"](https://www.json.org/license.html) is an infamous example of a use restriction that discriminates against field of endeavour, and so it is essentially universally considered a non-Free licence.
+
+Which is, of course, very funny (and gave us [maybe the all-time greatest exchange in software licensing](https://youtu.be/-C-JoyNuQJs?t=39m45s)), but also a great way to end up arguing about what counts as evil in court. So this needs to be marked as unfree and probably not redistributable (because what if you are redistributing it for Evil?).
