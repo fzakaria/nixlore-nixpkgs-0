@@ -1,29 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
-Date: Fri, 08 May 2026 10:06:40 +0000
-Message-ID: <515962.rc3207939774@nixpkgs.nixlore.dev>
-In-Reply-To: <515962.patch.8b6f1f024b15@nixpkgs.nixlore.dev>
-References: <515962@nixpkgs.nixlore.dev> <515962.patch.8b6f1f024b15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 147.0.3912.60 -> 147.0.3912.98
+Date: Fri, 08 May 2026 12:22:46 +0000
+Message-ID: <515813.c4406361165@nixpkgs.nixlore.dev>
+In-Reply-To: <515813@nixpkgs.nixlore.dev>
+References: <515813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#discussion_r3207939774
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515813#issuecomment-4406361165
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-cli/libsignal-jni.nix b/pkgs/by-name/si/signal-cli/libsignal-jni.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    protobuf
-> +    perl # needed by boring-sys/BoringSSL
-> +    jdk # for JNI headers
-> +    git # needed by boring-sys build script
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-    gitMinimal # needed by boring-sys build script
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-515813-to-release-25.11 origin/release-25.11
+cd .worktree/backport-515813-to-release-25.11
+git switch --create backport-515813-to-release-25.11
+git cherry-pick -x 78a57646bb71fb04ffefa964012f3049d0a237ae
 ```
