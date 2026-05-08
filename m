@@ -1,39 +1,41 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] lib.modules: inline several variables in definition merge
-Date: Fri, 08 May 2026 01:08:21 +0000
-Message-ID: <517881.patch.2abe9edb0b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] lib.modules: beta reduce mergeOptionDecls for free
+Date: Fri, 08 May 2026 01:08:22 +0000
+Message-ID: <517881.patch.be514e8dad27@nixpkgs.nixlore.dev>
 In-Reply-To: <517881@nixpkgs.nixlore.dev>
 References: <517881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517881/commits/2abe9edb0b56e599e1039fed8890e747ce15e14e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517881/commits/be514e8dad27a137ea0c2ce47e9b48c8d11cacc7
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ lib/modules.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 2fcbb1102d3e..cf44e3c66854 100644
+index cf44e3c66854..00d7605e9d9d 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1043,14 +1043,11 @@ let
+@@ -1038,7 +1038,7 @@ let
+     : 2\. Function argument
+   */
+   mergeOptionDecls =
+-    loc: opts:
++    loc:
+     foldl'
        (
          res: opt:
-         let
--          t = res.type;
--          t' = opt.options.type;
--          mergedType = t.typeMerge t'.functor;
--          typesMergeable = mergedType != null;
-+          mergedType = res.type.typeMerge opt.options.type.functor;
+@@ -1103,8 +1103,7 @@ let
+         declarations = [ ];
+         declarationPositions = [ ];
+         options = [ ];
+-      }
+-      opts;
++      };
  
-           typeSet =
-             if opt.options ? type && res ? type then
--              if typesMergeable then
-+              if mergedType != null then
-                 {
-                   type = mergedType;
-                 }
+   /**
+     Merge all the definitions of an option to produce the final
