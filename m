@@ -1,27 +1,29 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tzpfms: init
-Date: Fri, 08 May 2026 16:52:44 +0000
-Message-ID: <517991.rc3210098751@nixpkgs.nixlore.dev>
-In-Reply-To: <517991.rc3209545448@nixpkgs.nixlore.dev>
-References: <517991@nixpkgs.nixlore.dev> <517991.rc3209545448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpls: 0.21.0 -> 0.21.1
+Date: Fri, 08 May 2026 16:56:40 +0000
+Message-ID: <517885.c4408232533@nixpkgs.nixlore.dev>
+In-Reply-To: <517885@nixpkgs.nixlore.dev>
+References: <517885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#discussion_r3210098751
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517885#issuecomment-4408232533
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -194,21 +194,21 @@ let
-> [...]
-> +              poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
-> +            fi
-> +            if poolImported "${pool}"; then
-> +            ${lib.optionalString config.boot.initrd.clevis.enable (
-> +              lib.concatMapStringsSep "\n" (
-> +                elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key -L prompt ${elem} || true "
-> +              ) (lib.filter (p: (lib.elemAt (lib.splitString "/" p) 0) == pool) clevisDatasets)
-> +            )}
+@jervw wants to merge this PR.
 
-#518131
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jervw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jervw is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
