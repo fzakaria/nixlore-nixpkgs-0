@@ -1,15 +1,15 @@
-From: "tymscar" <tymscar@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daktari: 0.0.319 -> 0.0.321
-Date: Fri, 08 May 2026 14:56:27 +0000
-Message-ID: <518055.c4407411383@nixpkgs.nixlore.dev>
-In-Reply-To: <518055@nixpkgs.nixlore.dev>
-References: <518055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 25.09.2 -> 25.09.3
+Date: Fri, 08 May 2026 15:01:24 +0000
+Message-ID: <517686.c4407443662@nixpkgs.nixlore.dev>
+In-Reply-To: <517686@nixpkgs.nixlore.dev>
+References: <517686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518055#issuecomment-4407411383
-X-GitHub-Login: tymscar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517686#issuecomment-4407443662
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The aarch64-darwin fail seems to be from `ki` failing, so I don't think that's related to this PR specifically.
