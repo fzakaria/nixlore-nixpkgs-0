@@ -1,15 +1,23 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {python3Packages.,}catboost: 1.2.7 -> 1.2.10
-Date: Fri, 08 May 2026 20:54:16 +0000
-Message-ID: <505428.merged.1778273656@nixpkgs.nixlore.dev>
-In-Reply-To: <505428@nixpkgs.nixlore.dev>
-References: <505428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-qs: 0.0.10 -> 0.0.12
+Date: Fri, 08 May 2026 21:37:27 +0000
+Message-ID: <505125.rc3211500064@nixpkgs.nixlore.dev>
+In-Reply-To: <505125.patch.3e8e73b859a0@nixpkgs.nixlore.dev>
+References: <505125@nixpkgs.nixlore.dev> <505125.patch.3e8e73b859a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505428
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505125#discussion_r3211500064
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86a537121a2d43c96cada531bf27290d173c1c3f.
+> diff --git a/pkgs/by-name/no/noctalia-qs/package.nix b/pkgs/by-name/no/noctalia-qs/package.nix
+> @@ -74,11 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "DISTRIBUTOR_DEBUGINFO_AVAILABLE" true)
+>      (lib.cmakeFeature "INSTALL_QML_PREFIX" qt6.qtbase.qtQmlPrefix)
+>      (lib.cmakeFeature "GIT_REVISION" "tag-v${finalAttrs.version}")
+> +    (lib.cmakeBool "NIX_STORE_DIR_SKIP_WATCH" true)
+> +    (lib.cmakeFeature "NIX_STORE_DIR" builtins.storeDir)
+
+nice
