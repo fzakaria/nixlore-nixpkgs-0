@@ -1,50 +1,39 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "Casey Link" <14830+Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hacompanion: 1.0.27 -> 1.0.30
-Date: Fri, 08 May 2026 15:02:13 +0000
-Message-ID: <518101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hacompanion: 1.0.27 -> 1.0.30
+Date: Fri, 08 May 2026 15:02:14 +0000
+Message-ID: <518101.patch.44ada94b292b@nixpkgs.nixlore.dev>
+In-Reply-To: <518101@nixpkgs.nixlore.dev>
+References: <518101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518101/commits/44ada94b292b6ad8c72f2af28c0ed7f878062730
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/tobias-kuendig/hacompanion/releases/tag/v1.0.30
-
-Updates `hacompanion` from 1.0.27 to 1.0.30.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518101
-base-commit: b791c197a4b5a7bf05d46a5c62908b8e8f7a2706
+ pkgs/by-name/ha/hacompanion/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hacompanion/package.nix b/pkgs/by-name/ha/hacompanion/package.nix
+index f6ec236e6102..e381c07c3c8e 100644
+--- a/pkgs/by-name/ha/hacompanion/package.nix
++++ b/pkgs/by-name/ha/hacompanion/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "hacompanion";
+-  version = "1.0.27";
++  version = "1.0.30";
+ 
+   src = fetchFromGitHub {
+     owner = "tobias-kuendig";
+     repo = "hacompanion";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-tm9qx2SPkyzxP7fHXAzlk/iMn/67zMJlmeTq9veRg98=";
++    hash = "sha256-TC1ZnYT5WGbKP2Y2pOKaLj8Hmr3lU+LShkNV2DpcyDk=";
+   };
+ 
+   vendorHash = "sha256-SohjueM0DwSuh7XVClYiWA/5d0V6x2vmp5aPxgmIJYY=";
