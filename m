@@ -1,27 +1,19 @@
 From: "TureBentzin" <TureBentzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xprin: init at 0.2.0
-Date: Fri, 08 May 2026 07:51:20 +0000
-Message-ID: <500985.c4404695552@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 07:57:44 +0000
+Message-ID: <500985.r4250601404@nixpkgs.nixlore.dev>
 In-Reply-To: <500985@nixpkgs.nixlore.dev>
 References: <500985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500985#issuecomment-4404695552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500985#pullrequestreview-4250601404
 X-GitHub-Login: TureBentzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Feel free to request me as a reviewer for updates to xprin in the future. Let's hope it gets merged soon
 
-Command: `nixpkgs-review pr 500985`
-Commit: `aa286def5dafebe4b4f1518bb957883352b57d7d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xprin
+Reviewed-by: TureBentzin <TureBentzin@users.noreply.github.com>
