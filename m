@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gitpython: 3.1.46 -> 3.1.50
-Date: Fri, 08 May 2026 15:10:52 +0000
-Message-ID: <518027.rc3209564656@nixpkgs.nixlore.dev>
-In-Reply-To: <518027.patch.883945231a38@nixpkgs.nixlore.dev>
-References: <518027@nixpkgs.nixlore.dev> <518027.patch.883945231a38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kine: 0.14.16 -> 0.15.0
+Date: Fri, 08 May 2026 15:11:35 +0000
+Message-ID: <517891.merged.1778253095@nixpkgs.nixlore.dev>
+In-Reply-To: <517891@nixpkgs.nixlore.dev>
+References: <517891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518027#discussion_r3209564656
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517891
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gitpython/default.nix b/pkgs/development/python-modules/gitpython/default.nix
-> @@ -10,14 +10,14 @@
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "gitpython";
-> -  version = "3.1.46";
-> +  version = "3.1.49";
-
-```suggestion
-  version = "3.1.50";
-```
+Merged into master as b17a7864c29b8fb1294109cbe84953be3fe21d26.
