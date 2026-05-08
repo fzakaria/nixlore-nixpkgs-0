@@ -1,50 +1,50 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GitPython: Newline injection in config_writer().set_value() enables RCE via core.hooksPath
-Date: Fri, 08 May 2026 10:35:13 +0000
-Message-ID: <518007@nixpkgs.nixlore.dev>
+Subject: Weblate: Private Translation Enumeration via Screenshot API
+Date: Fri, 08 May 2026 10:35:17 +0000
+Message-ID: <518008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518008
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44244](https://nvd.nist.gov/vuln/detail/CVE-2026-44244)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1432)
-- affected package maintainers: cc @fabaff
+- [CVE-2026-44263](https://nvd.nist.gov/vuln/detail/CVE-2026-44263)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1433)
+- affected package maintainers: cc @erictapen
 
 ## Description
 
-GitPython is a python library used to interact with Git repositories. Prior to version 3.1.49, GitConfigParser.set_value() passes values to Python's configparser without validating for newlines. GitPython's own _write() converts embedded newlines into indented continuation lines (e.g. \n becomes \n\t), but Git still accepts an indented [core] stanza as a section header — so the injected core.hooksPath becomes effective configuration. Any Git operation that invokes hooks (commit, merge, checkout) will then execute scripts from the attacker-controlled path. This issue has been patched in version 3.1.49.
+Weblate is a web based localization tool. Prior to version 5.17.1, the screenshots, tasks, and component link API allowed for the enumeration of translations in a project inaccessible to the user. This issue has been patched in version 5.17.1.
 
 ## References
 
-- [https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-v87r-6q3f-2j67](https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-v87r-6q3f-2j67) (`x_refsource_CONFIRM`, `exploit`)
+- [https://github.com/WeblateOrg/weblate/security/advisories/GHSA-gcg5-86jr-f7jg](https://github.com/WeblateOrg/weblate/security/advisories/GHSA-gcg5-86jr-f7jg) (`x_refsource_CONFIRM`)
+- [https://github.com/WeblateOrg/weblate/pull/19258](https://github.com/WeblateOrg/weblate/pull/19258) (`x_refsource_MISC`)
+- [https://github.com/WeblateOrg/weblate/commit/6cf892c7bd50b667a65a99d716a90694f7d9f203](https://github.com/WeblateOrg/weblate/commit/6cf892c7bd50b667a65a99d716a90694f7d9f203) (`x_refsource_MISC`)
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
+- Modified Confidentiality (MC): Low (L)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
 Affected packages
-- `python312Packages.gitpython` (3.1.45@nixos-25.11)
-- `python313Packages.gitpython` (3.1.45@nixos-25.11, 3.1.46@nixos-unstable)
-- `python314Packages.gitpython` (3.1.46@nixos-unstable)
+- `weblate` (5.15.1@nixos-25.11, 5.17@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518007
+GitHub: https://github.com/NixOS/nixpkgs/issues/518008
