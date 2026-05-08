@@ -1,45 +1,31 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "Electrostasy" <Electrostasy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.barbar-nvim: set license
-Date: Fri, 08 May 2026 10:51:53 +0000
-Message-ID: <518023.patch.f38f299750d1@nixpkgs.nixlore.dev>
-In-Reply-To: <518023@nixpkgs.nixlore.dev>
-References: <518023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zswap: Address multiple issues with zswap configuration
+Date: Fri, 08 May 2026 10:52:13 +0000
+Message-ID: <517915.rc3208165637@nixpkgs.nixlore.dev>
+In-Reply-To: <517915.rc3207322219@nixpkgs.nixlore.dev>
+References: <517915@nixpkgs.nixlore.dev> <517915.rc3207322219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518023/commits/f38f299750d1a39a7a7698a28e3198d6d5d408cb
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517915#discussion_r3208165637
+X-GitHub-Login: Electrostasy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref. https://github.com/romgrk/barbar.nvim/#license
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/zswap.nix b/nixos/modules/system/boot/zswap.nix
+> @@ -108,18 +115,33 @@ in
+> [...]
+> +      defaultText = literalExpression "config.services.swapspace.enable";
+> +      description = ''
+> +        Zswap requires a swap device to work properly. By default, the zswap
+> +        module checks for an entry in 'swapDevices' to ensure this condition
+> +        is met. However, some setups add swap devices dynamically, such as with
+> +        GPT partition auto discovery or 'services.swapspace'.
+> +
+> +        Set this value to true to assert that a swap device will be added
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 84d5eac84a7e..be651038a183 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -314,7 +314,7 @@ assertNoAdditions {
-     };
-   });
- 
--  barbar-nvim = super.barbar-nvim.overrideAttrs {
-+  barbar-nvim = super.barbar-nvim.overrideAttrs (old: {
-     # Optional integrations
-     checkInputs = with self; [
-       bufferline-nvim
-@@ -322,7 +322,11 @@ assertNoAdditions {
-     ];
-     # E5108: Error executing lua ...implugin-barbar.nvim-2025-04-28/lua/bufferline/utils.lua:10: module 'barbar.utils.hl' not found:
-     nvimSkipModules = [ "bufferline.utils" ];
--  };
-+
-+    meta = old.meta // {
-+      license = lib.licenses.json;
-+    };
-+  });
- 
-   barbecue-nvim = super.barbecue-nvim.overrideAttrs (old: {
-     dependencies = with self; [
+Would that not leave users that have GPT partition auto discovery or `services.swapspace` enabled with warnings on every rebuild?
+
+The `boot.zswap.dynamicSwap` option reminds me of [`boot.initrd.luks.forceLuksSupportInInitrd`](https://github.com/NixOS/nixpkgs/blob/1c61a202a8f2407f15a647f5f2c68f828970bb97/nixos/modules/system/boot/luksroot.nix#L669), which is tangentially related - if no LUKS devices are configured, when enabled, it adds the necessary kernel modules etc. to the initrd anyway. It is useful if GPT partition auto discovery is used with a LUKS encrypted root partition, but it certainly does not seem to be intended for that usecase.
+
+That being said, I'm not sure if replacing the assertion with another option is a good idea either. Maybe keep it hidden/internal as a workaround for more niche setups?
