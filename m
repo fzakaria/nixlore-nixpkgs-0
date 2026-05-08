@@ -1,15 +1,24 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_25: 1.25.9 -> 1.25.10
-Date: Fri, 08 May 2026 05:52:35 +0000
-Message-ID: <517760.merged.1778219555@nixpkgs.nixlore.dev>
-In-Reply-To: <517760@nixpkgs.nixlore.dev>
-References: <517760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] go_1_25: 1.25.9 -> 1.25.10
+Date: Fri, 08 May 2026 05:53:13 +0000
+Message-ID: <517933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517760
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517933
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 574e4e218b2ce14df9bd80a9ced0f6ec0062ff15.
+Bot-based backport to `staging-25.11`, triggered by a label in #517760.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517933
+base-commit: 00e253ce0349f9717b1da1d3c1af4a9861fe942b
