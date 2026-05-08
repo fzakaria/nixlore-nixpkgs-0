@@ -1,12 +1,12 @@
 From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bleur: init at 0.0.7
-Date: Fri, 08 May 2026 15:39:48 +0000
-Message-ID: <518042.rc3209722458@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 15:40:13 +0000
+Message-ID: <518042.rc3209724609@nixpkgs.nixlore.dev>
 In-Reply-To: <518042.patch.5dfaead13cf5@nixpkgs.nixlore.dev>
 References: <518042@nixpkgs.nixlore.dev> <518042.patch.5dfaead13cf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#discussion_r3209722458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#discussion_r3209724609
 X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,9 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,41 @@
 > +{
 > +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
 
 ```suggestion
 ```
-`stdenv` is unused here
+`fetchFromGitHub` is unused here
