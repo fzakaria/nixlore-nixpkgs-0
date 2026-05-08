@@ -1,17 +1,17 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryubing: migrate to forgejo
-Date: Fri, 08 May 2026 19:33:25 +0000
-Message-ID: <518159.r4254826722@nixpkgs.nixlore.dev>
-In-Reply-To: <518159@nixpkgs.nixlore.dev>
-References: <518159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andcli: 2.6.1 -> 2.6.2
+Date: Fri, 08 May 2026 19:33:33 +0000
+Message-ID: <518056.r4254827715@nixpkgs.nixlore.dev>
+In-Reply-To: <518056@nixpkgs.nixlore.dev>
+References: <518056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518159#pullrequestreview-4254826722
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518056#pullrequestreview-4254827715
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Kek5chen <Kek5chen@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
