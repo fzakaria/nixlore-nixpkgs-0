@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ownserver: fix build
-Date: Fri, 08 May 2026 21:05:41 +0000
-Message-ID: <517215.merged.1778274341@nixpkgs.nixlore.dev>
-In-Reply-To: <517215@nixpkgs.nixlore.dev>
-References: <517215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumqttd: fix build
+Date: Fri, 08 May 2026 21:49:15 +0000
+Message-ID: <517246.merged.1778276955@nixpkgs.nixlore.dev>
+In-Reply-To: <517246@nixpkgs.nixlore.dev>
+References: <517246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517215
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517246
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5ab30edcb21b9c1e8ee44d01f383b3d542b86f9.
+Merged into master as 9ba8cce59197b3eb1aa34a0d92853341154310f8.
