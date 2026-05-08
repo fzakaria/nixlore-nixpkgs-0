@@ -1,44 +1,47 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/39] adenum: switch to python3Packages set from python3.pkgs
-Date: Fri, 08 May 2026 15:49:41 +0000
-Message-ID: <518115.patch.68bc9a2d136a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/39] adidnsdump: switch to python3Packages set from python3.pkgs
+Date: Fri, 08 May 2026 15:49:42 +0000
+Message-ID: <518115.patch.e2bb8ed84c55@nixpkgs.nixlore.dev>
 In-Reply-To: <518115@nixpkgs.nixlore.dev>
 References: <518115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/68bc9a2d136a6506660e2efa2a7171b7e6dd4f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/e2bb8ed84c554346d1241c061cdfb17a7eae9d02
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adenum/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ad/adidnsdump/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ad/adenum/package.nix b/pkgs/by-name/ad/adenum/package.nix
-index c44a4e2d37bf..91a4bc149b30 100644
---- a/pkgs/by-name/ad/adenum/package.nix
-+++ b/pkgs/by-name/ad/adenum/package.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/by-name/ad/adidnsdump/package.nix b/pkgs/by-name/ad/adidnsdump/package.nix
+index e79814dbe4f5..9e8597af4e10 100644
+--- a/pkgs/by-name/ad/adidnsdump/package.nix
++++ b/pkgs/by-name/ad/adidnsdump/package.nix
+@@ -1,10 +1,10 @@
+ {
    lib,
    fetchFromGitHub,
-   john,
 -  python3,
 +  python3Packages,
  }:
  
--python3.pkgs.buildPythonApplication {
-+python3Packages.buildPythonApplication {
-   pname = "adenum";
-   version = "0-unstable-2022-04-01";
-   pyproject = false;
-@@ -18,7 +18,7 @@ python3.pkgs.buildPythonApplication {
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "adidnsdump";
+   version = "1.4.0";
+   pyproject = true;
+@@ -16,9 +16,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-gKOIZuXYm8ltaajmOZXulPX5dI4fWz4xiZ8W0kPpcRk=";
    };
  
-   propagatedBuildInputs =
--    with python3.pkgs;
-+    with python3Packages;
-     [
-       impacket
-       pwntools
+-  build-system = with python3.pkgs; [ setuptools ];
++  build-system = with python3Packages; [ setuptools ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     impacket
+     ldap3
+   ];
