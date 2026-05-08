@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kty: use system oniguruma to fix build
-Date: Fri, 08 May 2026 15:09:45 +0000
-Message-ID: <518097.c4407498528@nixpkgs.nixlore.dev>
-In-Reply-To: <518097@nixpkgs.nixlore.dev>
-References: <518097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuiohook: fix build with gcc 15
+Date: Fri, 08 May 2026 15:10:44 +0000
+Message-ID: <518080.c4407504767@nixpkgs.nixlore.dev>
+In-Reply-To: <518080@nixpkgs.nixlore.dev>
+References: <518080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518097#issuecomment-4407498528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518080#issuecomment-4407504767
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 518097`
-Commit: [`bfb59334d051ae7c497b2f42771b616cb4d6667f`](https://github.com/NixOS/nixpkgs/commit/bfb59334d051ae7c497b2f42771b616cb4d6667f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bfb59334d051ae7c497b2f42771b616cb4d6667f..pull/518097/head))
-Merge: [`771241a254526ad7c4ec8b9e005bc514277544bc`](https://github.com/NixOS/nixpkgs/commit/771241a254526ad7c4ec8b9e005bc514277544bc)
+Command: `nixpkgs-review pr 518080`
+Commit: [`f8637ce0f82482c6d2922646c8f410356b3c2929`](https://github.com/NixOS/nixpkgs/commit/f8637ce0f82482c6d2922646c8f410356b3c2929) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8637ce0f82482c6d2922646c8f410356b3c2929..pull/518080/head))
+Merge: [`d789475e4ff9f4dc9afd7deffb6e4a94980de369`](https://github.com/NixOS/nixpkgs/commit/d789475e4ff9f4dc9afd7deffb6e4a94980de369)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25562207261
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25563055150
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- kty
+- libuiohook
+- libuiohook.test
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- kty
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kty
+- libuiohook
+- libuiohook.test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 1 package built:
-
-- kty
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
