@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.sonos-card: init at 10.6.1; home-assistant-custom-components.mass-queue: init at 0.10.1
-Date: Fri, 08 May 2026 14:18:24 +0000
-Message-ID: <508814.merged.1778249904@nixpkgs.nixlore.dev>
-In-Reply-To: <508814@nixpkgs.nixlore.dev>
-References: <508814@nixpkgs.nixlore.dev>
+Subject: Re: COSMIC - Wallpaper page in `cosmic-settings` is black
+Date: Fri, 08 May 2026 14:49:40 +0000
+Message-ID: <508831.c4407367244@nixpkgs.nixlore.dev>
+In-Reply-To: <508831@nixpkgs.nixlore.dev>
+References: <508831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508831#issuecomment-4407367244
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bad415c9d9d0b2b8d4723678cef2067e7f085ed6.
+Note to self: related to https://github.com/NixOS/nixpkgs/pull/517052
