@@ -1,19 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crab-hole: 0.1.12 -> 0.2.0
-Date: Fri, 08 May 2026 13:26:55 +0000
-Message-ID: <509370.c4406773961@nixpkgs.nixlore.dev>
-In-Reply-To: <509370@nixpkgs.nixlore.dev>
-References: <509370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webull-desktop: 8.9.0 -> 9.3.0
+Date: Fri, 08 May 2026 14:20:35 +0000
+Message-ID: <509428.rc3209277910@nixpkgs.nixlore.dev>
+In-Reply-To: <509428.patch.acf258e41abb@nixpkgs.nixlore.dev>
+References: <509428@nixpkgs.nixlore.dev> <509428.patch.acf258e41abb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509370#issuecomment-4406773961
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509428#discussion_r3209277910
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NiklasVousten you can close this PR and open a new one with two commits: one for the package update and one for the NixOS module update. Feel free to ping me for a review.
+> diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
+> @@ -80,17 +130,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    wrapProgram $out/usr/local/WebullDesktop/WebullDesktop --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs}:$out:$out/usr/local/WebullDesktop/platforms:$out/usr/local/WebullDesktop/platformsbearer:$out/usr/local/WebullDesktop/platformsiconengines:$out/usr/local/WebullDesktop/platformsimageformats:$out/usr/local/WebullDesktop/platformsplatforminputcontexts:$out/usr/local/WebullDesktop/platformsplatforms:$out/usr/local/WebullDesktop/platformsposition:$out/usr/local/WebullDesktop/platformsprintsupport:$out/usr/local/WebullDesktop/platformssqldrivers:$out/usr/local/WebullDesktop/platformsxcbglintegrations
+> +    wrapProgram $out/usr/local/WebullDesktop/WebullDesktop --prefix LD_LIBRARY_PATH : $out:$out/usr/local/WebullDesktop/platforms:$out/usr/local/WebullDesktop/platformsbearer:$out/usr/local/WebullDesktop/platformsiconengines:$out/usr/local/WebullDesktop/platformsimageformats:$out/usr/local/WebullDesktop/platformsplatforminputcontexts:$out/usr/local/WebullDesktop/platformsplatforms:$out/usr/local/WebullDesktop/platformsposition:$out/usr/local/WebullDesktop/platformsprintsupport:$out/usr/local/WebullDesktop/platformssqldrivers:$out/usr/local/WebullDesktop/platformsxcbglintegrations:${lib.makeLibraryPath finalAttrs.buildInputs}
+>  
+>      runHook postInstall
+>    '';
+>  
+> -  meta = {
+> +  meta = with lib; {
 
-> I played around in adapting the service file, renaming affected settings, and raising warnings. So something similar to mkRenamedOptionModule, but this would not be applied if the config File option would be used.
-
-If the `configFile` option is used, it’s the user’s responsibility to keep it up to date, so don’t worry about it.
+please revert this change
