@@ -1,45 +1,59 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.18.1 -> 1.19.1
-Date: Fri, 08 May 2026 18:44:07 +0000
-Message-ID: <518154.patch.26f9094d7ca7@nixpkgs.nixlore.dev>
-In-Reply-To: <518154@nixpkgs.nixlore.dev>
-References: <518154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] om: init at 0.1.6
+Date: Fri, 08 May 2026 18:45:55 +0000
+Message-ID: <518126.c4409001829@nixpkgs.nixlore.dev>
+In-Reply-To: <518126@nixpkgs.nixlore.dev>
+References: <518126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518154/commits/26f9094d7ca7ee7acdee201a415465ed297869bb
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518126#issuecomment-4409001829
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.18.1...v1.19.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.19.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518126`
+Commit: [`bc46b9163c6fa34458cef6e9a7cad02b674d8359`](https://github.com/NixOS/nixpkgs/commit/bc46b9163c6fa34458cef6e9a7cad02b674d8359) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc46b9163c6fa34458cef6e9a7cad02b674d8359..pull/518126/head))
+Merge: [`f6e887cd1a2125f406269a360dc410e1c44cb16b`](https://github.com/NixOS/nixpkgs/commit/f6e887cd1a2125f406269a360dc410e1c44cb16b)
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/25573050336
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-518126-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
+  ' \
+  /nix/store/a0mfqjmhvk0ml7xrzn9vd39nxb7crwlb-om-0.1.6
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-518126-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
+  ' \
+  /nix/store/fwr6yw4xgl8k40vl0gasbwa4valwdv3j-om-0.1.6
+```
 ---
- pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index 2475d673e5b0..11b0186ba992 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-binstall";
--  version = "1.18.1";
-+  version = "1.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SOiwme6MIOzro5/85rgEP90odXUUqeTDzn1ZsKDS4Z4=";
-+    hash = "sha256-b4S8oPK1U84Oy3hhJSxJxToaFF5l4V2Tea0kGn3hW0A=";
-   };
- 
--  cargoHash = "sha256-UW960ls3O+0CiQHoFvkhieL+t0dG9RJ3zi/Pu37kvbY=";
-+  cargoHash = "sha256-E+exhtfJiOTQIZm44WyA0yptUn7wymXFRlDyAsshcKA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  :white_check_mark: 1 package built:
+
+- om
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- om
