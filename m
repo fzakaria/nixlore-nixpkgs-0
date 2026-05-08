@@ -1,122 +1,26 @@
-From: "repparw" <ubritos@gmail.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tasks-org: init at 15.14.2
-Date: Fri, 08 May 2026 23:51:55 +0000
-Message-ID: <518221.patch.8588739a76d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasks-org: init at 15.14.2
+Date: Fri, 08 May 2026 23:57:04 +0000
+Message-ID: <518221.r4256051314@nixpkgs.nixlore.dev>
 In-Reply-To: <518221@nixpkgs.nixlore.dev>
 References: <518221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221/commits/8588739a76d05a22880ee366ebdbbef49942d6b8
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221#pullrequestreview-4256051314
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: opencode (deepseek-v4-flash-free)
-Assisted-by: ChatGPT (GPT-6)
-Assisted-by: Codex (gpt-6.2-sol)
----
- pkgs/by-name/ta/tasks-org/package.nix | 94 +++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/ta/tasks-org/package.nix
+## Pull request overview
 
-diff --git a/pkgs/by-name/ta/tasks-org/package.nix b/pkgs/by-name/ta/tasks-org/package.nix
-new file mode 100644
-index 000000000000..79211adb08fc
---- /dev/null
-+++ b/pkgs/by-name/ta/tasks-org/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  zlib,
-+  libgcc,
-+  libGL,
-+  fontconfig,
-+  freetype,
-+  wayland,
-+  alsa-lib,
-+  libx11,
-+  libxext,
-+  libxrender,
-+  libxtst,
-+  libxi,
-+  glib,
-+  libxkbcommon,
-+  dbus,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "tasks-org";
-+  version = "15.14.2";
-+
-+  src = fetchurl {
-+    url = "https://github.com/tasks/tasks/releases/download/${version}/tasks-org-${version}-linux-amd64.tar.gz";
-+    hash = "sha256-LebX75/bnlQhwuMABK2fosf/u7svBX/V7zGQopg678w=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    zlib
-+    libgcc
-+    stdenv.cc.cc.lib
-+    libGL
-+    fontconfig
-+    freetype
-+    wayland
-+    alsa-lib
-+    libx11
-+    libxext
-+    libxrender
-+    libxtst
-+    libxi
-+    glib
-+    libxkbcommon
-+  ];
-+
-+  sourceRoot = ".";
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/lib $out/share
-+
-+    cp -r tasks-org-${version}/bin/tasks-org $out/bin/
-+    cp -r tasks-org-${version}/lib/* $out/lib/
-+    cp -r tasks-org-${version}/share/* $out/share/
-+
-+    # Fix hardcoded path in desktop entry
-+    substituteInPlace $out/share/applications/org.tasks.desktop \
-+      --replace-fail "/usr/lib/tasksorg-llc/tasks-org/bin/tasks-org" "$out/bin/tasks-org"
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/tasks-org \
-+      --prefix LD_LIBRARY_PATH : "$out/lib/runtime/lib:$out/lib/runtime/lib/server:${lib.makeLibraryPath [ dbus ]}"
-+  '';
-+
-+  meta = {
-+    description = "Tasks.org - Astrid Tasks successor, task management app";
-+    homepage = "https://tasks.org";
-+    license = lib.licenses.gpl3Only;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = [ ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "tasks-org";
-+  };
-+}
+Adds a new Nixpkgs package for the Tasks.org Linux desktop release (Compose Desktop/JVM), enabling installation and launching via Nix/NixOS.
+
+**Changes:**
+- Introduces `pkgs/by-name/ta/tasks-org/package.nix` to fetch and install the upstream prebuilt `linux-amd64` tarball for version 15.4.1.
+- Uses `autoPatchelfHook` plus a wrapper to help the bundled runtime find required shared libraries.
+- Patches the upstream desktop entry to point at the Nix store-installed executable path.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
