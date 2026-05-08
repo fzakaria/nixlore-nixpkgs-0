@@ -1,56 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] python314Packages.holidays: 0.95 -> 0.96
-Date: Fri, 08 May 2026 23:41:36 +0000
-Message-ID: <518219.patch.bc262def4661@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] python314Packages.pyoverkiz: 1.20.2 -> 1.20.3
+Date: Fri, 08 May 2026 23:41:37 +0000
+Message-ID: <518219.patch.4ff944d580a1@nixpkgs.nixlore.dev>
 In-Reply-To: <518219@nixpkgs.nixlore.dev>
 References: <518219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518219/commits/bc262def46615a95773624917eef6beef572ed48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518219/commits/4ff944d580a1f5f2a935ecc4287e67653c26eeb5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vacanza/holidays/blob/v0.96/CHANGES.md
+https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.20.3
 ---
- pkgs/development/python-modules/holidays/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 6784d9b15084..38aea828a10b 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   chameleon,
-   fetchFromGitHub,
-+  gitpython,
-   importlib-metadata,
-   lingva,
-   numpy,
-@@ -15,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+index 1375a365b892..5de8ce6263ff 100644
+--- a/pkgs/development/python-modules/pyoverkiz/default.nix
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "holidays";
--  version = "0.95";
-+  version = "0.96";
+   pname = "pyoverkiz";
+-  version = "1.20.2";
++  version = "1.20.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "vacanza";
-     repo = "python-holidays";
+     owner = "iMicknl";
+     repo = "python-overkiz-api";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-MyTOCHQw/TYvH9Xm3UcXHjza2f/2ICbb3vcTGt1Cpgg=";
-+    hash = "sha256-tsDGtNAF69EzE4cs0j1PeLZBITvy04kG8MUKD2aNWx0=";
+-    hash = "sha256-6KcxtHO+mwyKyb2MGGY80M40o2OKwLYPBANipb3ySAY=";
++    hash = "sha256-pl7SL0lE/+eWTv6jmoilDVtaI2TB42YSpIbrY0fcptk=";
    };
  
-   build-system = [
-@@ -31,6 +32,7 @@ buildPythonPackage (finalAttrs: {
-     # l10n
-     lingva
-     chameleon
-+    gitpython
-     polib
-   ];
- 
+   build-system = [ hatchling ];
