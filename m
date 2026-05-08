@@ -1,51 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wrapt: 1.17.2 -> 2.1.2
-Date: Fri, 08 May 2026 14:45:32 +0000
-Message-ID: <518094.patch.1382fd0321d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.debtcollector: 3.0.0 -> 3.1.0
+Date: Fri, 08 May 2026 14:45:33 +0000
+Message-ID: <518094.patch.dc8b8e78bc15@nixpkgs.nixlore.dev>
 In-Reply-To: <518094@nixpkgs.nixlore.dev>
 References: <518094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518094/commits/1382fd0321d2695d719717ad9ff219920daddbab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518094/commits/dc8b8e78bc15235fb435f8dae8e97dc92efa87a4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/GrahamDumpleton/wrapt/releases/tag/2.1.2
 ---
- pkgs/development/python-modules/wrapt/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/debtcollector/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
-index 18a6607fbf5a..b59b7d485ec3 100644
---- a/pkgs/development/python-modules/wrapt/default.nix
-+++ b/pkgs/development/python-modules/wrapt/default.nix
-@@ -8,7 +8,7 @@
-   sphinx-rtd-theme,
- }:
+diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
+index 250805c7bfbe..ea69f38ac13f 100644
+--- a/pkgs/development/python-modules/debtcollector/default.nix
++++ b/pkgs/development/python-modules/debtcollector/default.nix
+@@ -13,12 +13,12 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "wrapt";
-   version = "2.2.2";
+ buildPythonPackage rec {
+   pname = "debtcollector";
+-  version = "3.0.0";
++  version = "3.1.0";
    pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "GrahamDumpleton";
-     repo = "wrapt";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-m3vjzV2aM4P+PoH3w9f8swLnp4DBLz5vfCz4An/XoMQ=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-KokX0lsOHx0NNl08HG7Px6UiselxbooaSpFRJvfM6m8=";
++    hash = "sha256-J4pFYIzxbnnArhCFHYaRhca3j4ZhDfjyekUaGMH+xzI=";
    };
  
-@@ -39,7 +39,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module for decorators, wrappers and monkey patching";
-     homepage = "https://github.com/GrahamDumpleton/wrapt";
-+    changelog = "https://github.com/GrahamDumpleton/wrapt/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd2;
-     maintainers = [ ];
-   };
--}
-+})
+   build-system = [
