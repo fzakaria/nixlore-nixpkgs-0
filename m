@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 150.0.1-1 -> 150.0.2-1
-Date: Fri, 08 May 2026 23:04:40 +0000
-Message-ID: <518215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: 150.0.1-1 -> 150.0.2-1
+Date: Fri, 08 May 2026 23:04:41 +0000
+Message-ID: <518215.patch.7ac69cf5581b@nixpkgs.nixlore.dev>
+In-Reply-To: <518215@nixpkgs.nixlore.dev>
+References: <518215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518215/commits/7ac69cf5581b44850193b1ac71ef6c5c8bd67678
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #517815.
+diff: https://codeberg.org/librewolf/source/compare/150.0.1-1...150.0.2-1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+mfsa: https://www.mozilla.org/en-US/security/advisories/mfsa2026-40/
+(cherry picked from commit 054392b92a85b63e7cbec87659e0df24ea2e21b7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518215
-base-commit: c1ec2de016b6400fc7aeae17fab9271485b56895
+ pkgs/by-name/li/librewolf-unwrapped/src.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
+index c4e33d934e6c..5016d5a46ca5 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/src.json
++++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "150.0.1-1",
++  "packageVersion": "150.0.2-1",
+   "source": {
+-    "rev": "150.0.1-1",
+-    "hash": "sha256-9+NiNv6uAxdj3zFurH3dBDWk4SJxdgJaHAm67aOmJAk="
++    "rev": "150.0.2-1",
++    "hash": "sha256-eEdLG9hBTRH8UIoclGJaJ4rNcTDrXbeUWZPM+Y6WXTw="
+   },
+   "firefox": {
+-    "version": "150.0.1",
+-    "hash": "sha512-s3EOGzUAIxK/JI6CJoEDm3XsEZb40BTIiwN3ybBvNHgEaRUqmK2WdEClGkoMpFQYumI5Q4+GmuVkzILAI2RReQ=="
++    "version": "150.0.2",
++    "hash": "sha512-4i/Gb3+uub70A20KkK9MJ9q8RaPcWccpBTa/5Gx2JNcziNKbNqiZnjZAZfoxpfoWdZZjIimwr5vBuvQTX6KaTQ=="
+   }
+ }
