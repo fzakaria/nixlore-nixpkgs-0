@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 4.36.1 -> 4.37.1
-Date: Fri, 08 May 2026 13:12:47 +0000
-Message-ID: <517839.merged.1778245967@nixpkgs.nixlore.dev>
-In-Reply-To: <517839@nixpkgs.nixlore.dev>
-References: <517839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 8.2.30 -> 8.2.31, 8.3.30 -> 8.3.31
+Date: Fri, 08 May 2026 13:13:12 +0000
+Message-ID: <518054.r4252470098@nixpkgs.nixlore.dev>
+In-Reply-To: <518054@nixpkgs.nixlore.dev>
+References: <518054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517839
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518054#pullrequestreview-4252470098
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a0b504d5c3f4e6fa800810e4d7157a368c8c939.
+The PR's base branch is set to `master`, and this PR causes 564 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
