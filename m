@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] your_spotify: 1.16.0 -> 1.19.0
-Date: Fri, 08 May 2026 15:43:42 +0000
-Message-ID: <508734.c4407738151@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 15:49:10 +0000
+Message-ID: <508734.merged.1778255350@nixpkgs.nixlore.dev>
 In-Reply-To: <508734@nixpkgs.nixlore.dev>
 References: <508734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508734#issuecomment-4407738151
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508734
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 508734`
-Commit: `2ca0abd7eccc13d25e8aa26a96e0148128c63c0e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- your_spotify
+Merged into master as 448666cab3f2debba89c84ed0d7d574d0c69660d.
