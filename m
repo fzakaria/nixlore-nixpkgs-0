@@ -1,27 +1,29 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcporter: 0.8.1 -> 0.10.1
-Date: Fri, 08 May 2026 11:34:01 +0000
-Message-ID: <517634.c4406083011@nixpkgs.nixlore.dev>
-In-Reply-To: <517634@nixpkgs.nixlore.dev>
-References: <517634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.4.11 -> 6.5.1
+Date: Fri, 08 May 2026 11:35:42 +0000
+Message-ID: <517919.c4406092458@nixpkgs.nixlore.dev>
+In-Reply-To: <517919@nixpkgs.nixlore.dev>
+References: <517919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517634#issuecomment-4406083011
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517919#issuecomment-4406092458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@TerryGarcia wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: TerryGarcia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TerryGarcia is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 517634`
-Commit: `613d413c93f666ba58c10c8f0707c18c36b6ab3c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcporter
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
