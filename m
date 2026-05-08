@@ -1,37 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_008/100]_gnome-maps:_50.0_=E2=86=92_50.1?=
-Date: Fri, 08 May 2026 06:28:00 +0000
-Message-ID: <517946.patch.1507e505a5d4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_gnome-online-accounts:_3.58.0_=E2=86=92_3.58.1?=
+Date: Fri, 08 May 2026 06:28:01 +0000
+Message-ID: <517946.patch.ca7060269f27@nixpkgs.nixlore.dev>
 In-Reply-To: <517946@nixpkgs.nixlore.dev>
 References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/1507e505a5d430ab8cdfd1882dab13210b53f134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/ca7060269f27b4a5a7455891e08c3b66c17c8ee0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/50.0...50.1
+https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.58.0...3.58.1
 ---
- pkgs/by-name/gn/gnome-maps/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-online-accounts/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
-index 9e3456043be0..c44e9313cb15 100644
---- a/pkgs/by-name/gn/gnome-maps/package.nix
-+++ b/pkgs/by-name/gn/gnome-maps/package.nix
-@@ -31,11 +31,11 @@
+diff --git a/pkgs/by-name/gn/gnome-online-accounts/package.nix b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+index af9ebb761030..5057c8686831 100644
+--- a/pkgs/by-name/gn/gnome-online-accounts/package.nix
++++ b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+@@ -32,7 +32,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-maps";
--  version = "50.0";
-+  version = "50.1";
+   pname = "gnome-online-accounts";
+-  version = "3.58.0";
++  version = "3.58.1";
+ 
+   outputs = [
+     "out"
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
--    hash = "sha256-CmbgGr0s8Eink7D4OrKkFWAGB18n4bKJb9gohpTRNm4=";
-+    hash = "sha256-Qs3wNn+UXOPbEgOmvP0dX1822crDYcgcGFZ7kxMN6es=";
+     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-NE1N/5FJoa3EU5QXGT4ezML3bvQKwk4QTM9YByvlWZk=";
++    hash = "sha256-nsGQDMUUCcIGfAfIKMEL4G/jv2jSmZu3LX1e0yXtm7w=";
    };
  
-   doCheck = !stdenv.hostPlatform.isDarwin;
+   mesonFlags = [
