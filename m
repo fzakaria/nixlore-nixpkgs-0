@@ -1,33 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jj-vine: 0.3.6 -> 0.5.0
-Date: Fri, 08 May 2026 16:55:52 +0000
-Message-ID: <508609.c4408224649@nixpkgs.nixlore.dev>
-In-Reply-To: <508609@nixpkgs.nixlore.dev>
-References: <508609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioq3-scion: fix build with gcc15
+Date: Fri, 08 May 2026 17:02:49 +0000
+Message-ID: <508852.c4408297480@nixpkgs.nixlore.dev>
+In-Reply-To: <508852@nixpkgs.nixlore.dev>
+References: <508852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508609#issuecomment-4408224649
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508852#issuecomment-4408297480
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lunagl wants to merge this PR.
+> @wishstudio If you wanna test it real quick, you can cherry-pick this into your tree #417792
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :x: lunagl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: lunagl is a maintainer of all touched packages on the master branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - winterqt
-
-:x: Pull Request could not be merged (#305350)
+I've tried the trial level and found it works without problems.
