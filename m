@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruijn: 0-unstable-2025-12-07 -> 0-unstable-2026-05-02
-Date: Fri, 08 May 2026 11:07:06 +0000
-Message-ID: <517994.merged.1778238426@nixpkgs.nixlore.dev>
-In-Reply-To: <517994@nixpkgs.nixlore.dev>
-References: <517994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtfutil: 0.46.1 -> 0.49.1
+Date: Fri, 08 May 2026 11:08:18 +0000
+Message-ID: <517987.r4251754025@nixpkgs.nixlore.dev>
+In-Reply-To: <517987@nixpkgs.nixlore.dev>
+References: <517987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517994
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517987#pullrequestreview-4251754025
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8554fb1b7455107dda8184fff913e601254ab527.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
