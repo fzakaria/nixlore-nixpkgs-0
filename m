@@ -1,56 +1,66 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffsubsync: switch to python3Packages set, fix formatting
-Date: Fri, 08 May 2026 14:43:40 +0000
-Message-ID: <518092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffsubsync: switch to python3Packages set, fix formatting
+Date: Fri, 08 May 2026 14:43:41 +0000
+Message-ID: <518092.patch.61a321f9a754@nixpkgs.nixlore.dev>
+In-Reply-To: <518092@nixpkgs.nixlore.dev>
+References: <518092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518092/commits/61a321f9a754409b93a2702bb53fb06cd8f51e7e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the `ffsubsync` package definition to use `python3Packages` instead of `python3.pkgs` throughout the file. This change improves consistency with Nixpkgs best practices and simplifies dependency management.
-
-Dependency management improvements:
-
-* Switched from using `python3.pkgs` to `python3Packages` for all Python-related functions and dependencies, including `buildPythonApplication`, `build-system`, `dependencies`, and `nativeCheckInputs` in `pkgs/by-name/ff/ffsubsync/package.nix`.
-
-Code style and consistency:
-
-* Reformatted list definitions for `build-system`, `dependencies`, `nativeCheckInputs`, and `pythonImportsCheck` to use one item per line, improving readability.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518092
-base-commit: 0c8312f77153c462f361b9ab4f4909f350b3af63
+ pkgs/by-name/ff/ffsubsync/package.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ff/ffsubsync/package.nix b/pkgs/by-name/ff/ffsubsync/package.nix
+index d68121e4b43a..2402f6305ca6 100644
+--- a/pkgs/by-name/ff/ffsubsync/package.nix
++++ b/pkgs/by-name/ff/ffsubsync/package.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+   ffmpeg,
+ }:
+ 
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "ffsubsync";
+   version = "0.4.31";
+   pyproject = true;
+@@ -17,9 +17,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-j9E4h2de2EOtYpuxKFbPOxZ5FBRO0EkbZhJdx5RiPn8=";
+   };
+ 
+-  build-system = with python3.pkgs; [ setuptools ];
++  build-system = with python3Packages; [
++    setuptools
++  ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     auditok
+     charset-normalizer
+     faust-cchardet
+@@ -36,9 +38,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     webrtcvad
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++  ];
+ 
+-  pythonImportsCheck = [ "ffsubsync" ];
++  pythonImportsCheck = [
++    "ffsubsync"
++  ];
+ 
+   makeWrapperArgs = [
+     "--prefix"
