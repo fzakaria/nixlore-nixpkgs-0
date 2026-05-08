@@ -1,15 +1,31 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.rememberwindowpositions: init at 6.0.0
-Date: Fri, 08 May 2026 06:25:47 +0000
-Message-ID: <517939.c4404024397@nixpkgs.nixlore.dev>
-In-Reply-To: <517939@nixpkgs.nixlore.dev>
-References: <517939@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-05-08
+Date: Fri, 08 May 2026 06:27:52 +0000
+Message-ID: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517939#issuecomment-4404024397
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not need to go into kdePackages.
+This is the last one to reach NixOS 26.05, given the release timeline: https://github.com/NixOS/nixpkgs/issues/503391
+
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/507470
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517946
+base-commit: e1dbbfb25a77250412a6443bafec67871ad024c9
