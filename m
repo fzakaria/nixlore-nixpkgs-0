@@ -1,44 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svix-server: 1.92.2 -> 1.96.1
-Date: Fri, 08 May 2026 11:39:40 +0000
-Message-ID: <518035.patch.4f3bc1eb8b98@nixpkgs.nixlore.dev>
-In-Reply-To: <518035@nixpkgs.nixlore.dev>
-References: <518035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciinema: 2.4.0 -> 3.2.0; asciinema_3 -> asciinema
+Date: Fri, 08 May 2026 11:40:02 +0000
+Message-ID: <517748.c4406117071@nixpkgs.nixlore.dev>
+In-Reply-To: <517748@nixpkgs.nixlore.dev>
+References: <517748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518035/commits/4f3bc1eb8b988c0c428a2f5648a0c917d6cad43b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517748#issuecomment-4406117071
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svix-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tried anyway. The conditions for the bot should be:
 
-diff --git a/pkgs/by-name/sv/svix-server/package.nix b/pkgs/by-name/sv/svix-server/package.nix
-index f9ae52dea816..e2c67a77aab1 100644
---- a/pkgs/by-name/sv/svix-server/package.nix
-+++ b/pkgs/by-name/sv/svix-server/package.nix
-@@ -10,18 +10,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "svix-server";
--  version = "1.92.2";
-+  version = "1.96.1";
- 
-   src = fetchFromGitHub {
-     owner = "svix";
-     repo = "svix-webhooks";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6PFD/b2Jc9VQIO+9LTkNldc+eq/6eG/2ZyixkSUh11U=";
-+    hash = "sha256-NRzumAmgpqCfoLC0s6cAUcQYCFMFD6MElhDFpW79CQs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/server";
- 
--  cargoHash = "sha256-n+VY0C8ekJu3JRhUCMiiBS/PeMJoqM054CkrD+LEq2o=";
-+  cargoHash = "sha256-IZ3YPEU4QpTia3ekvr1AQDZCrg4xUmEj82ZU0y/dDzM=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+> - the PR author should be @r-ryantm or a Nixpkgs committer;
+> - the invoker should be among the package maintainers on the targeted branch;
+> - the package should reside in pkgs/by-name.
+
+Since there are modifications in `pkgs/top-level` and `doc/release-notes` it won't merge it. If those two weren't there it would most likely merge it.
