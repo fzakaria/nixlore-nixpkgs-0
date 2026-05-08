@@ -1,15 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.62.0 -> 4.90.0
-Date: Fri, 08 May 2026 10:20:13 +0000
-Message-ID: <511684.merged.1778235613@nixpkgs.nixlore.dev>
-In-Reply-To: <511684@nixpkgs.nixlore.dev>
-References: <511684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joystickwake: 0.4.2 -> 0.5.1
+Date: Fri, 08 May 2026 12:58:32 +0000
+Message-ID: <511666.r4252378782@nixpkgs.nixlore.dev>
+In-Reply-To: <511666@nixpkgs.nixlore.dev>
+References: <511666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511684
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511666#pullrequestreview-4252378782
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6db228fc80f7ad5d027f9eae260c941dea530bce.
+Approved.
+
+LGTM
+
+Reviewed-by: bertof <bertof@users.noreply.github.com>
