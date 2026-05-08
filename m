@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nomadnet: 0.9.11 -> 1.0.1, python3Packages.rns: 1.2.3 -> 1.2.4
-Date: Fri, 08 May 2026 23:00:14 +0000
-Message-ID: <518084.merged.1778281214@nixpkgs.nixlore.dev>
-In-Reply-To: <518084@nixpkgs.nixlore.dev>
-References: <518084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] kernel updates for 2025-05-08 (part 2)
+Date: Fri, 08 May 2026 23:04:28 +0000
+Message-ID: <518212.merged.1778281468@nixpkgs.nixlore.dev>
+In-Reply-To: <518212@nixpkgs.nixlore.dev>
+References: <518212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518084
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518212
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d5f21b89dacdccf085e8da3e63b95f5c11c2361.
+Merged into release-25.11 as c1ec2de016b6400fc7aeae17fab9271485b56895.
