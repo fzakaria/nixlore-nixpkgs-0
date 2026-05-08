@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcporter: 0.8.1 -> 0.9.0
-Date: Fri, 08 May 2026 10:41:54 +0000
-Message-ID: <512464.closed.1778236914@nixpkgs.nixlore.dev>
-In-Reply-To: <512464@nixpkgs.nixlore.dev>
-References: <512464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensrc: init at 0.7.2
+Date: Fri, 08 May 2026 12:54:27 +0000
+Message-ID: <512080.c4406558366@nixpkgs.nixlore.dev>
+In-Reply-To: <512080@nixpkgs.nixlore.dev>
+References: <512080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512464
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512080#issuecomment-4406558366
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6872
