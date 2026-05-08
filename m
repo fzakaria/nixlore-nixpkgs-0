@@ -1,40 +1,29 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zfs: fix indentation
-Date: Fri, 08 May 2026 16:51:41 +0000
-Message-ID: <518131.patch.29c41af60ec2@nixpkgs.nixlore.dev>
-In-Reply-To: <518131@nixpkgs.nixlore.dev>
-References: <518131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2026-04-27 -> 0-unstable-2026-05-08
+Date: Fri, 08 May 2026 16:56:42 +0000
+Message-ID: <518059.c4408232988@nixpkgs.nixlore.dev>
+In-Reply-To: <518059@nixpkgs.nixlore.dev>
+References: <518059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518131/commits/29c41af60ec25de27b7ca476848a11bbca49c42a
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518059#issuecomment-4408232988
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this block was off
----
- nixos/modules/tasks/filesystems/zfs.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@eljamm wants to merge this PR.
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 7fcbde36087c..91df1388a191 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -204,11 +204,11 @@ let
-             poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
-           fi
-           if poolImported "${pool}"; then
--          ${lib.optionalString config.boot.initrd.clevis.enable (
--            lib.concatMapStringsSep "\n" (
--              elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key -L prompt ${elem} || true "
--            ) (lib.filter (p: (lib.elemAt (lib.splitString "/" p) 0) == pool) clevisDatasets)
--          )}
-+            ${lib.optionalString config.boot.initrd.clevis.enable (
-+              lib.concatMapStringsSep "\n" (
-+                elem: "clevis decrypt < /etc/clevis/${elem}.jwe | zfs load-key -L prompt ${elem} || true "
-+              ) (lib.filter (p: (lib.elemAt (lib.splitString "/" p) 0) == pool) clevisDatasets)
-+            )}
- 
- 
-             ${lib.optionalString keyLocations.hasKeys ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
