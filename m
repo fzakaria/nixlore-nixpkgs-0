@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ani-cli: 4.11 -> 4.14
-Date: Fri, 08 May 2026 16:06:56 +0000
-Message-ID: <515933.merged.1778256416@nixpkgs.nixlore.dev>
-In-Reply-To: <515933@nixpkgs.nixlore.dev>
-References: <515933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: skip flaky syncreplication tests
+Date: Fri, 08 May 2026 16:07:10 +0000
+Message-ID: <515956.r4253582476@nixpkgs.nixlore.dev>
+In-Reply-To: <515956@nixpkgs.nixlore.dev>
+References: <515956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515933
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515956#pullrequestreview-4253582476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2792114f30bc7d4986e3b5eb034b4f81389255fc.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
