@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.altair: 6.0.0 -> 6.1.0
-Date: Fri, 08 May 2026 05:23:30 +0000
-Message-ID: <517924.patch.a9b2e2497ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <517924@nixpkgs.nixlore.dev>
-References: <517924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shopware-cli: update url
+Date: Fri, 08 May 2026 05:25:13 +0000
+Message-ID: <517925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517924/commits/a9b2e2497ecb05ca58796873f89f5a1b0a9be9b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517925
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/altair/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The project moved organisations from `FriendsOfShopware` to `shopware`, so the GitHub owner, homepage, changelog URL and the `-X cmd.version` ldflag's Go module path are updated accordingly. Source `hash` and `vendorHash` refreshed.
 
-diff --git a/pkgs/development/python-modules/altair/default.nix b/pkgs/development/python-modules/altair/default.nix
-index c5f26a64d1d4..233064e6cff0 100644
---- a/pkgs/development/python-modules/altair/default.nix
-+++ b/pkgs/development/python-modules/altair/default.nix
-@@ -32,14 +32,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "altair";
--  version = "6.0.0";
-+  version = "6.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "altair-viz";
-     repo = "altair";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+Qc51L4tL1pRDpWwadxPpTE4tDH3FTO/wH67FtXMN7k=";
-+    hash = "sha256-6507I+4ItjZezbprKn4r/oeaS1U7CF8+JKkHRmDC8js=";
-   };
- 
-   build-system = [ hatchling ];
+Release notes: https://github.com/shopware/shopware-cli/releases
+
+I am the upstream maintainer of shopware-cli and the listed nixpkgs maintainer for this package.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (`shopware-cli --version` reports `0.14.7`.)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517925
+base-commit: 31aff50659ba56fd16df1d3a1a2185ff0eb72eb6
