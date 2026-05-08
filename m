@@ -1,55 +1,63 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspa: fix build with gcc 15
-Date: Fri, 08 May 2026 12:06:58 +0000
-Message-ID: <518001.c4406270428@nixpkgs.nixlore.dev>
-In-Reply-To: <518001@nixpkgs.nixlore.dev>
-References: <518001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-25.11] weblate: mark as vulnerable
+Date: Fri, 08 May 2026 12:12:00 +0000
+Message-ID: <518039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518001#issuecomment-4406270428
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518039
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Most of these issues are fixed on 5.17 (which we have on unstable).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Closes https://github.com/NixOS/nixpkgs/issues/510510
+Closes https://github.com/NixOS/nixpkgs/issues/494757
+Closes https://github.com/NixOS/nixpkgs/issues/510512
+Closes https://github.com/NixOS/nixpkgs/issues/510520
+Closes https://github.com/NixOS/nixpkgs/issues/510519
+Closes https://github.com/NixOS/nixpkgs/issues/510516
+Closes https://github.com/NixOS/nixpkgs/issues/510517
+Closes https://github.com/NixOS/nixpkgs/issues/510511
+Closes https://github.com/NixOS/nixpkgs/issues/510515
+Closes https://github.com/NixOS/nixpkgs/issues/510513
+Closes https://github.com/NixOS/nixpkgs/issues/510509
+Closes https://github.com/NixOS/nixpkgs/issues/510518
 
-Command: `nixpkgs-review pr 518001 -a raspa.tests`
-Commit: [`250534797c3887e7637c730c5b0e466588ed7b49`](https://github.com/NixOS/nixpkgs/commit/250534797c3887e7637c730c5b0e466588ed7b49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/250534797c3887e7637c730c5b0e466588ed7b49..pull/518001/head))
-Merge: [`0c3190d94ce49644c8ce156b51d9b821c09ef9b3`](https://github.com/NixOS/nixpkgs/commit/0c3190d94ce49644c8ce156b51d9b821c09ef9b3)
+The last three need to be fixed addressed on unstable as well.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25554242807
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- raspa
-- raspa.tests.run-an-example
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- raspa
-- raspa.tests.run-an-example
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- raspa
-- raspa.tests.run-an-example
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- raspa
-- raspa.tests.run-an-example
+GitHub: https://github.com/NixOS/nixpkgs/pull/518039
+base-commit: 4e1eb8c14e33d362825959a7845d6bcfaf1e73f8
