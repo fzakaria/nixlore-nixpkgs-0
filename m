@@ -1,27 +1,26 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn-bin: init at 4.8.15.4
-Date: Fri, 08 May 2026 19:02:01 +0000
-Message-ID: <517679.rc3210755317@nixpkgs.nixlore.dev>
-In-Reply-To: <517679.rc3210556407@nixpkgs.nixlore.dev>
-References: <517679@nixpkgs.nixlore.dev> <517679.rc3210556407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reflex: 0.9.1 -> 0.9.2
+Date: Fri, 08 May 2026 19:10:54 +0000
+Message-ID: <517883.c4409146256@nixpkgs.nixlore.dev>
+In-Reply-To: <517883@nixpkgs.nixlore.dev>
+References: <517883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517679#discussion_r3210755317
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517883#issuecomment-4409146256
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amnezia-vpn-bin/package.nix b/pkgs/by-name/am/amnezia-vpn-bin/package.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +      --set QML2_IMPORT_PATH "$out/share/amnezia-vpn/service/qml" \
-> +      --set QT_PLUGIN_PATH "$out/share/amnezia-vpn/service/plugins" \
-> +      --set QT_QPA_PLATFORM_PLUGIN_PATH "$out/share/amnezia-vpn/service/plugins/platforms" \
-> +      --set QTDIR "$out/share/amnezia-vpn/service" \
-> +      --set CQT_PKG_ROOT "$out/share/amnezia-vpn/service"
-> +
-> +    sed -i "s|ExecStart=/opt/AmneziaVPN/service/AmneziaVPN-service.sh|ExecStart=$out/bin/AmneziaVPN-service|g" $out/share/amnezia-vpn/AmneziaVPN.service
-> +    sed -i '\|^Environment=LD_LIBRARY_PATH=/opt/AmneziaVPN/client/lib$|d' $out/share/amnezia-vpn/AmneziaVPN.service
-
-Done
+```
+       > Executing pypaBuildPhase
+       > Setting UV_DYNAMIC_VERSIONING_BYPASS to 0.9.2
+       > Creating a wheel...
+       > pypa build flags: --no-isolation --outdir dist/ --wheel
+       > * Getting build dependencies for wheel...
+       >
+       > ERROR Missing dependencies:
+       >    reflex-integrations-docs
+       For full logs, run:
+         nix log /nix/store/0ilmgxc32fmg0yq4arhxcdjh9dif7ckf-python3.13-reflex-site-shared-0.9.2.drv
+```
