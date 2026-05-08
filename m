@@ -1,19 +1,15 @@
-From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gping: fix ipv6 use
-Date: Fri, 08 May 2026 12:42:05 +0000
-Message-ID: <513871.r4252287355@nixpkgs.nixlore.dev>
-In-Reply-To: <513871@nixpkgs.nixlore.dev>
-References: <513871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pdfium: init at 7749; pdfium-binaries: alias to pdfium; pdfium-binaries-v8: drop
+Date: Fri, 08 May 2026 14:29:22 +0000
+Message-ID: <513864.c4407228503@nixpkgs.nixlore.dev>
+In-Reply-To: <513864@nixpkgs.nixlore.dev>
+References: <513864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513871#pullrequestreview-4252287355
-X-GitHub-Login: Kruemmelspalter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513864#issuecomment-4407228503
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: Kruemmelspalter <Kruemmelspalter@users.noreply.github.com>
+Thanks! Very much appreciated!
