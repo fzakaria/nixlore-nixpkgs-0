@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moosefs: 4.59.0 -> 4.59.1
-Date: Fri, 08 May 2026 08:05:39 +0000
-Message-ID: <517965.merged.1778227539@nixpkgs.nixlore.dev>
-In-Reply-To: <517965@nixpkgs.nixlore.dev>
-References: <517965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-fetch: 2026.1.26-unstable-2026-05-17 -> 2026.1.26
+Date: Fri, 08 May 2026 08:05:44 +0000
+Message-ID: <517947.closed.1778227544@nixpkgs.nixlore.dev>
+In-Reply-To: <517947@nixpkgs.nixlore.dev>
+References: <517947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517965
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517947
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a297ec8cde15b74d7ca39e5df35d1fb76a22420.
+Closed without merging.
