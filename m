@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.4.11 -> 6.5.1
-Date: Fri, 08 May 2026 11:40:57 +0000
-Message-ID: <517919.merged.1778240457@nixpkgs.nixlore.dev>
-In-Reply-To: <517919@nixpkgs.nixlore.dev>
-References: <517919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cachix: 1.11.0 -> 1.11.1
+Date: Fri, 08 May 2026 11:43:27 +0000
+Message-ID: <517758.c4406137912@nixpkgs.nixlore.dev>
+In-Reply-To: <517758@nixpkgs.nixlore.dev>
+References: <517758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517919
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517758#issuecomment-4406137912
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b42bb1d76b9810bbaaebebffda081acd86e6594e.
+Thank you!
