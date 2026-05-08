@@ -1,12 +1,12 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Fri, 08 May 2026 23:09:00 +0000
-Message-ID: <514876.rc3211812454@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 23:09:54 +0000
+Message-ID: <514876.rc3211814461@nixpkgs.nixlore.dev>
 In-Reply-To: <514876.patch.12538cf64146@nixpkgs.nixlore.dev>
 References: <514876@nixpkgs.nixlore.dev> <514876.patch.12538cf64146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3211812454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3211814461
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
 > @@ -0,0 +1,248 @@
 > [...]
-> +  normaliz,
-> +  ntl,
-> +  onetbb,
-> +  openblasCompat,
-> +  openssl,
-> +  pkg-config,
-> +  python3,
-> +  readline,
+> +          msolve
+> +          nauty
+> +          normaliz
+> +          openssl
+> +          singular
+> +          topcom
+> +        ]
+> +      }
 
 ```suggestion
-  R,
-  rWrapper,
+      } \
+      --prefix R_LIBS_SITE : ${lib.makeSearchPath "library" rWrapper.recommendedPackages}
 ```
+To make `RInterface.m2` work. (Edit: But again, as above with adding `R` to `$PATH`, I'm having second thoughts.)
