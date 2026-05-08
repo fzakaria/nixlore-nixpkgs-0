@@ -1,60 +1,103 @@
-From: "Soliprem" <Soliprem@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_remarkable-mouse_unstable-2024-02-23_=E2=86=92_?= =?utf-8?q?7.2.0?=
-Date: Fri, 08 May 2026 10:11:05 +0000
-Message-ID: <518002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspa: fix build with gcc 15
+Date: Fri, 08 May 2026 10:12:23 +0000
+Message-ID: <518001.c4405593316@nixpkgs.nixlore.dev>
+In-Reply-To: <518001@nixpkgs.nixlore.dev>
+References: <518001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518002
-X-GitHub-Login: Soliprem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518001#issuecomment-4405593316
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 518001`
+Commit: [`1b7e2bf6b290ceb8ecdffcd97fbc9b5e66d31416`](https://github.com/NixOS/nixpkgs/commit/1b7e2bf6b290ceb8ecdffcd97fbc9b5e66d31416) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b7e2bf6b290ceb8ecdffcd97fbc9b5e66d31416..pull/518001/head))
+Merge: [`7a93174be288176f5c3124e2dd28b945bc67b6a7`](https://github.com/NixOS/nixpkgs/commit/7a93174be288176f5c3124e2dd28b945bc67b6a7)
 
-remarkable-mouse
-
-### Upstream version
-
-7.2.0
-
-### Nixpkgs version
-
-unstable-2024-02-23
-
-### Changelog
-
-https://github.com/Evidlo/remarkable_mouse/compare/v7.1.0...v7.2.0
-
-### Additional context
-
-adds, among other things, support for rmpro and fixes to evdev. There's an open PR, but it targets 7.1.0 which is almost four years old
-
-### Notify maintainers
-
-
-@NickHu 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25549642853
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518002
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- raspa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- raspa
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- raspa
+
+---
+
+Error logs: `x86_64-darwin`
+
+raspa
+<pre>checking for -force_load linker flag... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if clang supports -fno-rtti -fno-exceptions... yes
+checking for clang option to produce PIC... -fno-common -DPIC
+checking if clang PIC flag -fno-common -DPIC works... yes
+checking if clang static flag -static works... no
+checking if clang supports -c -o file.o... yes
+checking if clang supports -c -o file.o... (cached) yes
+checking whether the clang linker (ld) supports shared libraries... yes
+checking dynamic linker characteristics... darwin24.6.0 dyld
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... no
+checking how to run the C++ preprocessor... /lib/cpp
+configure: error: in &#x27;/nix/build/nix-5416-587919219/source&#x27;:
+configure: error: C++ preprocessor &quot;/lib/cpp&quot; fails sanity check
+See &#x27;config.log&#x27; for more details</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- raspa
+
+---
+
+Error logs: `aarch64-darwin`
+
+raspa
+<pre>checking for -force_load linker flag... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if clang supports -fno-rtti -fno-exceptions... yes
+checking for clang option to produce PIC... -fno-common -DPIC
+checking if clang PIC flag -fno-common -DPIC works... yes
+checking if clang static flag -static works... no
+checking if clang supports -c -o file.o... yes
+checking if clang supports -c -o file.o... (cached) yes
+checking whether the clang linker (ld) supports shared libraries... yes
+checking dynamic linker characteristics... darwin24.6.0 dyld
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... no
+checking how to run the C++ preprocessor... /lib/cpp
+configure: error: in &#x27;/nix/build/nix-8588-658960382/source&#x27;:
+configure: error: C++ preprocessor &quot;/lib/cpp&quot; fails sanity check
+See &#x27;config.log&#x27; for more details</pre>
