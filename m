@@ -1,27 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tzpfms: init
-Date: Fri, 08 May 2026 15:32:40 +0000
-Message-ID: <517991.rc3209682741@nixpkgs.nixlore.dev>
-In-Reply-To: <517991.patch.a7be344fe775@nixpkgs.nixlore.dev>
-References: <517991@nixpkgs.nixlore.dev> <517991.patch.a7be344fe775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutecosmic: 0.1-unstable-2026-03-25 -> 0-unstable-2026-03-25
+Date: Fri, 08 May 2026 15:35:23 +0000
+Message-ID: <517685.r4253394424@nixpkgs.nixlore.dev>
+In-Reply-To: <517685@nixpkgs.nixlore.dev>
+References: <517685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#discussion_r3209682741
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517685#pullrequestreview-4253394424
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/tzpfms.nix b/nixos/modules/system/boot/tzpfms.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +            // lib.optionalAttrs (lib.elem "TPM1.X" cfg.backends) {
-> +              zfs-tpm1x-load-key = "${lib.getBin cfg.package}/bin/zfs-tpm1x-load-key";
-> +            };
-> +            systemd.storePaths =
-> +              lib.optional (lib.elem "TPM2" cfg.backends) pkgs.tpm2-tss
-> +              ++ lib.optional (lib.elem "TPM1.X" cfg.backends) pkgs.trousers;
-> +          })
-> +          (lib.mkIf (!config.boot.initrd.systemd.enable) {
+Changes requested.
 
-tbh, scripted stage 1is deprecated. Just don't implement it.
+No changes in src indicates a bug in the updater (nix-update).
