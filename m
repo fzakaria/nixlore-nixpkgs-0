@@ -1,29 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] traccar: 6.12.2 -> 6.13.0
-Date: Fri, 08 May 2026 19:19:26 +0000
-Message-ID: <518157.c4409194255@nixpkgs.nixlore.dev>
-In-Reply-To: <518157@nixpkgs.nixlore.dev>
-References: <518157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sops: 3.12.2 -> 3.13.0
+Date: Fri, 08 May 2026 19:20:27 +0000
+Message-ID: <518160.c4409200545@nixpkgs.nixlore.dev>
+In-Reply-To: <518160@nixpkgs.nixlore.dev>
+References: <518160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518157#issuecomment-4409194255
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518160#issuecomment-4409200545
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frederictobiasc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: frederictobiasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: frederictobiasc is a maintainer of all touched packages on the release-25.11 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 518160`
+Commit: [`16ccd7307bb82d3617ec2195805ce75fa2a7dcd5`](https://github.com/NixOS/nixpkgs/commit/16ccd7307bb82d3617ec2195805ce75fa2a7dcd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16ccd7307bb82d3617ec2195805ce75fa2a7dcd5..pull/518160/head))
+Merge: [`622148fb183537bb4a9bea584859e444e0618610`](https://github.com/NixOS/nixpkgs/commit/622148fb183537bb4a9bea584859e444e0618610)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25574366819
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- github-to-sops
+- github-to-sops.dist
+- kubernetes-helmPlugins.helm-secrets
+- sops
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- github-to-sops
+- github-to-sops.dist
+- kubernetes-helmPlugins.helm-secrets
+- sops
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- github-to-sops
+- github-to-sops.dist
+- kubernetes-helmPlugins.helm-secrets
+- sops
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- github-to-sops
+- github-to-sops.dist
+- kubernetes-helmPlugins.helm-secrets
+- sops
