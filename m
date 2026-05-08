@@ -1,31 +1,46 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
-Date: Fri, 08 May 2026 13:51:31 +0000
-Message-ID: <508784.c4406937362@nixpkgs.nixlore.dev>
-In-Reply-To: <508784@nixpkgs.nixlore.dev>
-References: <508784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.sonos-card: init at 10.6.1; home-assistant-custom-components.mass-queue: init at 0.10.1
+Date: Fri, 08 May 2026 14:03:32 +0000
+Message-ID: <508814.c4407016107@nixpkgs.nixlore.dev>
+In-Reply-To: <508814@nixpkgs.nixlore.dev>
+References: <508814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4406937362
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508814#issuecomment-4407016107
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This feels like there are multiple independent regional servers that have different snapshotted versions?..
+## `nixpkgs-review` result
 
-Somehow we end up with differing files at least. The version with the hash from the PR reports `15.78M` vs. `15.77M` from your latest GHA for the `curl` download.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-For `sha256-aNbAGeDBICDYigVjPgNTivAearFA6CJ9Oi32M9wQbf4=`:
+Command: `nixpkgs-review pr 508814`
+Commit: [`f93d4c36767a4ddeb6a08549883c4e6831b2d0f4`](https://github.com/NixOS/nixpkgs/commit/f93d4c36767a4ddeb6a08549883c4e6831b2d0f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f93d4c36767a4ddeb6a08549883c4e6831b2d0f4..pull/508814/head))
+Merge: [`2411db47cf9e918090accf70aba07efb627920fb`](https://github.com/NixOS/nixpkgs/commit/2411db47cf9e918090accf70aba07efb627920fb)
 
-```
-  File: netdata-agent.tar.gz
-  Size: 16549441  	Blocks: 32328      IO Block: 4096   regular file
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25559650677
 
-sha256sum 
-68d6c019e0c12020d88a05633e03538af01e6ab140e8227d3a2df633dc106dfe  netdata-agent.tar.gz
-sha1sum
-b1a389fe8366f7cd7a5e1a38b661d36d5f4ce74f  netdata-agent.tar.gz
-md5sum
-dd7054ccb0410e887f4e6192a2527e4a  netdata-agent.tar.gz
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- home-assistant-custom-components.mass-queue
+- home-assistant-custom-lovelace-modules.sonos-card
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- home-assistant-custom-components.mass-queue
+- home-assistant-custom-lovelace-modules.sonos-card
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.sonos-card
