@@ -1,34 +1,52 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqmi: disable gtk_doc meson flag in cross case
-Date: Fri, 08 May 2026 10:04:03 +0000
-Message-ID: <518000.patch.cfaaffdf5457@nixpkgs.nixlore.dev>
-In-Reply-To: <518000@nixpkgs.nixlore.dev>
-References: <518000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raspa: fix build with gcc 15
+Date: Fri, 08 May 2026 10:04:46 +0000
+Message-ID: <518001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518000/commits/cfaaffdf54579312e03691d715d9f09d177956d1
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518001
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This unbreaks the ModemManager (and by this, NetworkManager) cross
-build, which is used in the nixos-apple-silicon installer if building
-on x86_64-linux.
----
- pkgs/by-name/li/libqmi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+GCC 15 Regression Tracking: #475479
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/li/libqmi/package.nix b/pkgs/by-name/li/libqmi/package.nix
-index 9496dfd36be8..9df560b9e466 100644
---- a/pkgs/by-name/li/libqmi/package.nix
-+++ b/pkgs/by-name/li/libqmi/package.nix
-@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   mesonFlags = [
-     "-Dudevdir=${placeholder "out"}/lib/udev"
--    (lib.mesonBool "gtk_doc" withIntrospection)
-+    (lib.mesonBool "gtk_doc" (stdenv.hostPlatform == stdenv.buildPlatform))
-     (lib.mesonBool "introspection" withIntrospection)
-     (lib.mesonBool "man" withMan)
-     (lib.mesonBool "qrtr" withIntrospection)
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327169825)](https://hydra.nixos.org/build/327169825)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518001
+base-commit: 1c61a202a8f2407f15a647f5f2c68f828970bb97
