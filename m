@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-toggle-popup: 0.4.4 -> 0.5.1
-Date: Thu, 07 May 2026 21:23:54 +0000
-Message-ID: <512684.merged.1778189034@nixpkgs.nixlore.dev>
-In-Reply-To: <512684@nixpkgs.nixlore.dev>
-References: <512684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lazr-uri: 1.0.7 -> 1.0.8
+Date: Fri, 08 May 2026 00:12:56 +0000
+Message-ID: <512595.merged.1778199176@nixpkgs.nixlore.dev>
+In-Reply-To: <512595@nixpkgs.nixlore.dev>
+References: <512595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512684
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512595
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a912c2f25cdfcff0471500e6fc1a4d1dedbc3f1e.
+Merged into master as 4acb3c0ae7b250d47a08a1e9d2ae4f39b06b652a.
