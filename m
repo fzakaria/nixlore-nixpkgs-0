@@ -1,25 +1,25 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/39] awslimitchecker: switch to python3Packages set from python3.pkgs
-Date: Fri, 08 May 2026 15:50:11 +0000
-Message-ID: <518115.patch.88352eddfee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/39] awslogs: switch to python3Packages set from python3.pkgs
+Date: Fri, 08 May 2026 15:50:12 +0000
+Message-ID: <518115.patch.1e92d3e780a7@nixpkgs.nixlore.dev>
 In-Reply-To: <518115@nixpkgs.nixlore.dev>
 References: <518115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/88352eddfee63b296a30d21778cf51b6ec89842a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/1e92d3e780a76d897974e979789a11f2abeaa23a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awslimitchecker/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/aw/awslogs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awslimitchecker/package.nix b/pkgs/by-name/aw/awslimitchecker/package.nix
-index e3706181e3cf..e12cd1b613e0 100644
---- a/pkgs/by-name/aw/awslimitchecker/package.nix
-+++ b/pkgs/by-name/aw/awslimitchecker/package.nix
+diff --git a/pkgs/by-name/aw/awslogs/package.nix b/pkgs/by-name/aw/awslogs/package.nix
+index a44cfd52444d..4507308eafdb 100644
+--- a/pkgs/by-name/aw/awslogs/package.nix
++++ b/pkgs/by-name/aw/awslogs/package.nix
 @@ -1,10 +1,10 @@
  {
    lib,
@@ -30,27 +30,24 @@ index e3706181e3cf..e12cd1b613e0 100644
  
 -python3.pkgs.buildPythonApplication (finalAttrs: {
 +python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "awslimitchecker";
-   version = "12.0.0";
+   pname = "awslogs";
+   version = "0.15.0";
    pyproject = true;
-@@ -21,9 +21,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     ./version.patch
-   ];
+@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     sha256 = "sha256-o6xZqwlqAy01P+TZ0rB5rpEddWNUBzzHp7/cycpcwes=";
+   };
  
--  build-system = with python3.pkgs; [ setuptools ];
-+  build-system = with python3Packages; [ setuptools ];
- 
--  dependencies = with python3.pkgs; [
-+  dependencies = with python3Packages; [
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with python3Packages; [
      boto3
-     botocore
-     pytz
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     versionfinder
-   ];
+     termcolor
+     python-dateutil
+@@ -30,7 +30,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+       --replace "boto3>=1.34.75" "boto3>=1.34.58"
+   '';
  
 -  nativeCheckInputs = with python3.pkgs; [
 +  nativeCheckInputs = with python3Packages; [
-     freezegun
-     onetimepass
-     pyotp
+     pytestCheckHook
+   ];
+ 
