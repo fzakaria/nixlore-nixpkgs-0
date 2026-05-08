@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.25.0 -> 6.26.0
-Date: Fri, 08 May 2026 16:23:29 +0000
-Message-ID: <518121.merged.1778257409@nixpkgs.nixlore.dev>
-In-Reply-To: <518121@nixpkgs.nixlore.dev>
-References: <518121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] pihole-ftl: 6.2.3 -> 6.6.1
+Date: Fri, 08 May 2026 16:24:35 +0000
+Message-ID: <518117.c4408004555@nixpkgs.nixlore.dev>
+In-Reply-To: <518117@nixpkgs.nixlore.dev>
+References: <518117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518121
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518117#issuecomment-4408004555
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31b31814e8b1ac17fc489da2da3d2e4758a42d75.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518117 --additional-package nixosTests.pihole-ftl`
+Commit: `73dcdc09f169f78918e46c4cb31d848c7fcb8163`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.pihole-ftl.basic
+- nixosTests.pihole-ftl.dnsmasq
+
+  :white_check_mark: 3 packages built:
+
+- pihole
+- pihole-ftl
+- pihole-web
