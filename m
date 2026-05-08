@@ -1,50 +1,53 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wtfutil: 0.46.1 -> 0.49.1
-Date: Fri, 08 May 2026 08:45:34 +0000
-Message-ID: <517987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wtfutil: 0.46.1 -> 0.49.1
+Date: Fri, 08 May 2026 08:45:35 +0000
+Message-ID: <517987.patch.383e54818742@nixpkgs.nixlore.dev>
+In-Reply-To: <517987@nixpkgs.nixlore.dev>
+References: <517987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517987/commits/383e54818742de1aa4d254141b61db9ae67ab12a
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update to 0.49.1
-
-update substitution to fix version output
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517987
-base-commit: 82e656b9553b70e259ebe94506cef5357a456e50
+ pkgs/by-name/wt/wtfutil/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wt/wtfutil/package.nix b/pkgs/by-name/wt/wtfutil/package.nix
+index dbee99d4d2a8..4246b93b0ea4 100644
+--- a/pkgs/by-name/wt/wtfutil/package.nix
++++ b/pkgs/by-name/wt/wtfutil/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "wtfutil";
+-  version = "0.46.1";
++  version = "0.49.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wtfutil";
+     repo = "wtf";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-GLLTI/hxlkt3OvtTWRNdzQ9jzO4xzJV9RruiJUyWD5g=";
++    sha256 = "sha256-b7g/EWr8M99jc0BJcu+JTfifuWK/oeFsOi9vkI9RIA0=";
+   };
+ 
+-  vendorHash = "sha256-OSoQkBAx0kJKiKq0pRGrkkSowTynw/MJvYSdhd1Jt/k=";
++  vendorHash = "sha256-AjrpcP6K937HteHdIyXwEx5srTMWYq4v1Dmd5cch5Pc=";
+   proxyVendor = true;
+ 
+   doCheck = false;
+@@ -35,7 +35,9 @@ buildGoModule (finalAttrs: {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postPatch = ''
+-    substituteInPlace flags/flags.go --replace-fail 'version := "dev"' 'version := "v${finalAttrs.version}"'
++    substituteInPlace flags/flags.go \
++      --replace-fail 'version := info.Main.Version' 'version := "v${finalAttrs.version}"' \
++      --replace-fail 'var official bool' 'official := true'
+   '';
+ 
+   postInstall = ''
