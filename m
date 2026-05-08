@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] kernel updates for 2025-05-08 (part 2)
-Date: Fri, 08 May 2026 22:55:09 +0000
-Message-ID: <518212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_6_1: 6.1.171 -> 6.1.172
+Date: Fri, 08 May 2026 22:55:10 +0000
+Message-ID: <518212.patch.c3164d96e50c@nixpkgs.nixlore.dev>
+In-Reply-To: <518212@nixpkgs.nixlore.dev>
+References: <518212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518212/commits/c3164d96e50c47950fbe26660d4460ca3ba346ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #518203.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 58cbdfee0c74194bf5cf57f25aadf9a913664f7e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518212
-base-commit: 5fa6e26540e8574c2b4df688ff6b077ce7c55934
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index c9b92127d2b9..ccbe1d26c936 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -5,8 +5,8 @@
+         "lts": false
+     },
+     "6.1": {
+-        "version": "6.1.171",
+-        "hash": "sha256:132i30w25p2zq30flnb1ahyrjfqcv5awn2ch6y33i06i32pszgk0",
++        "version": "6.1.172",
++        "hash": "sha256:16dlfdzjcsc21m5sfbhamg8y3ay54rz8a0qqvqrmxq691mhjwrzi",
+         "lts": true
+     },
+     "5.15": {
