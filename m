@@ -1,30 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yrba: init at 2.4.0
-Date: Fri, 08 May 2026 18:20:07 +0000
-Message-ID: <518130.rc3210562183@nixpkgs.nixlore.dev>
-In-Reply-To: <518130.patch.a68970f7f4dd@nixpkgs.nixlore.dev>
-References: <518130@nixpkgs.nixlore.dev> <518130.patch.a68970f7f4dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: rework premium
+Date: Fri, 08 May 2026 18:20:31 +0000
+Message-ID: <518110.rc3210563911@nixpkgs.nixlore.dev>
+In-Reply-To: <518110.rc3210512435@nixpkgs.nixlore.dev>
+References: <518110@nixpkgs.nixlore.dev> <518110.rc3210512435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518130#discussion_r3210562183
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518110#discussion_r3210563911
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yr/yrba/package.nix b/pkgs/by-name/yr/yrba/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +      pkg-config
-> +  ];
-> +  buildInputs = [
-> +      openssl
-> +  ];
-> +  PKG_CONFIG_PATH = "${openssl.dev}/lib/pkgconfig";
-> +  meta = {
-> +    description = "Incremental remote backups made easy!";
+> diff --git a/pkgs/by-name/am/amnezia-vpn/prod_agw_public_key b/pkgs/by-name/am/amnezia-vpn/prod_agw_public_key
+> @@ -0,0 +1,14 @@
+> +-----BEGIN PUBLIC KEY-----
 
-```suggestion
-    description = "Incremental remote backups made easy";
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+(not a blocker)
