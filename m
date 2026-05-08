@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-feature-combinations: init at 0.0.52
-Date: Fri, 08 May 2026 21:13:40 +0000
-Message-ID: <518134.rc3211386011@nixpkgs.nixlore.dev>
-In-Reply-To: <518134.rc3210604753@nixpkgs.nixlore.dev>
-References: <518134@nixpkgs.nixlore.dev> <518134.rc3210604753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.14.11 -> 1.14.13
+Date: Fri, 08 May 2026 21:14:10 +0000
+Message-ID: <518186.r4255428032@nixpkgs.nixlore.dev>
+In-Reply-To: <518186@nixpkgs.nixlore.dev>
+References: <518186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518134#discussion_r3211386011
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518186#pullrequestreview-4255428032
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-feature-combinations/package.nix b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Cargo plugin to run commands against all combinations of features";
-> +    homepage = "https://github.com/romnn/cargo-feature-combinations";
-> +    license = lib.licenses.mit;
-> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+Approved.
 
-not "not preferable", just redundant
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
