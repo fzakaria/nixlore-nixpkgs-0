@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpupad: 3.4.0 -> 3.4.1
-Date: Fri, 08 May 2026 00:10:15 +0000
-Message-ID: <517862.patch.043f3fe16dc8@nixpkgs.nixlore.dev>
-In-Reply-To: <517862@nixpkgs.nixlore.dev>
-References: <517862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] podofo_0_10: 0.10.5 -> 0.10.6
+Date: Fri, 08 May 2026 00:10:22 +0000
+Message-ID: <517863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517862/commits/043f3fe16dc855bff908549b104514f287e600ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpupad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #517642.
 
-diff --git a/pkgs/by-name/gp/gpupad/package.nix b/pkgs/by-name/gp/gpupad/package.nix
-index 91858873a9de..9efdcebf43c2 100644
---- a/pkgs/by-name/gp/gpupad/package.nix
-+++ b/pkgs/by-name/gp/gpupad/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpupad";
--  version = "3.4.0";
-+  version = "3.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "houmain";
-     repo = "gpupad";
-     tag = finalAttrs.version;
--    hash = "sha256-7WdEdVe2lkCDHKkZpN3QTdQtsVWXdcQ3tdKd8vd1xAc=";
-+    hash = "sha256-8kDJRZPDzZA6ofaXWQ55VZfuXdOHvTCssoe64qgNrbU=";
-     fetchSubmodules = true;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517863
+base-commit: f3533bff66e5c8b9a51f1b7f795c95ccd37196ff
