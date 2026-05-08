@@ -1,30 +1,29 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bleur: init at 0.0.7
-Date: Fri, 08 May 2026 15:42:03 +0000
-Message-ID: <518042.rc3209733541@nixpkgs.nixlore.dev>
-In-Reply-To: <518042.patch.5dfaead13cf5@nixpkgs.nixlore.dev>
-References: <518042@nixpkgs.nixlore.dev> <518042.patch.5dfaead13cf5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headlamp: 0.41.0 -> 0.42.0
+Date: Fri, 08 May 2026 15:42:10 +0000
+Message-ID: <517699.c4407727287@nixpkgs.nixlore.dev>
+In-Reply-To: <517699@nixpkgs.nixlore.dev>
+References: <517699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#discussion_r3209733541
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517699#issuecomment-4407727287
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bleur/package.nix b/pkgs/by-name/bl/bleur/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    hash = "sha256-xbdAFdy/r34dyXX5B2iHjLWJaDx0Taj+hHW3Nw8g+TQ=";
-> +
-> +  };
-> +
-> +  cargoHash = "sha256-edeegm0QeXqj0E46+BHcmJMU1Ewn6p9hi3WArDtyVnI=";
-> +
-> +  nativeBuildInputs = [ pkgs.pkg-config ];
-> +  buildInputs = [ pkgs.openssl ];
+## `nixpkgs-review` result
 
-```suggestion
-  buildInputs = [ openssl ];
-```
-see above
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517699`
+Commit: `2d578721e3d79495d4058732de400511f0ee29d3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- headlamp
+- headlamp-frontend
+- headlamp-server
