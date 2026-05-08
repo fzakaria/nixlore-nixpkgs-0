@@ -1,42 +1,51 @@
-From: "Edgar Pireyn" <edgar@pireyn.be>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snyk: remove nodejs version pin
-Date: Fri, 08 May 2026 14:16:24 +0000
-Message-ID: <518072.patch.e8ede596c884@nixpkgs.nixlore.dev>
-In-Reply-To: <518072@nixpkgs.nixlore.dev>
-References: <518072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lifelines: fix autoreconf failure from missing m4 dir
+Date: Fri, 08 May 2026 14:19:46 +0000
+Message-ID: <518073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518072/commits/e8ede596c884f504d94996f2e9dcf514372969e8
-X-GitHub-Login: epireyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518073
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #515284.
+ZHF: #516381 (Part of)
 
-I did not update the package because of build errors. We should wait on upstream to update their dependencies. It may also be needed to pin nodejs again after upstream update.
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327030533)](https://hydra.nixos.org/build/327030533)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sn/snyk/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/by-name/sn/snyk/package.nix b/pkgs/by-name/sn/snyk/package.nix
-index 0f7125798c45..191095e39362 100644
---- a/pkgs/by-name/sn/snyk/package.nix
-+++ b/pkgs/by-name/sn/snyk/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   testers,
-   snyk,
--  nodejs_20,
- }:
- 
- let
-@@ -33,8 +32,6 @@ buildNpmPackage {
-     find -L $out -type l -print -delete
-   '';
- 
--  nodejs = nodejs_20;
--
-   npmBuildScript = "build:prod";
- 
-   passthru.tests.version = testers.testVersion {
+GitHub: https://github.com/NixOS/nixpkgs/pull/518073
+base-commit: 318499110a3306144d6dbee0c422d2a1d40e15b8
