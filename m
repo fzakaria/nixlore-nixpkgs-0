@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgmt: 1.0.1 -> 1.0.2
-Date: Fri, 08 May 2026 17:43:14 +0000
-Message-ID: <515384.merged.1778262194@nixpkgs.nixlore.dev>
-In-Reply-To: <515384@nixpkgs.nixlore.dev>
-References: <515384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.125.0 -> 0.128.0
+Date: Fri, 08 May 2026 18:28:12 +0000
+Message-ID: <515153.c4408895042@nixpkgs.nixlore.dev>
+In-Reply-To: <515153@nixpkgs.nixlore.dev>
+References: <515153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515384
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153#issuecomment-4408895042
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dbc2bfa97d00ede8a9f7da791ced9e10e7182e6.
+Seems to reach timeout on Hydra for darwin. Do we actually hit the limits as stated in the comment?
+
+Times out after 5h 25m https://hydra.nixos.org/build/327866711
