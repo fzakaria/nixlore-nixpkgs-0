@@ -1,25 +1,31 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.license: add JSON, vimPlugins.barbar-nvim: set license
-Date: Fri, 08 May 2026 11:09:39 +0000
-Message-ID: <518023.rc3208247494@nixpkgs.nixlore.dev>
-In-Reply-To: <518023.patch.1a3f63b09c8d@nixpkgs.nixlore.dev>
-References: <518023@nixpkgs.nixlore.dev> <518023.patch.1a3f63b09c8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.4.1 -> 2.5.1
+Date: Fri, 08 May 2026 11:11:39 +0000
+Message-ID: <517996.c4405952602@nixpkgs.nixlore.dev>
+In-Reply-To: <517996@nixpkgs.nixlore.dev>
+References: <517996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518023#discussion_r3208247494
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517996#issuecomment-4405952602
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-> @@ -870,6 +865,12 @@ lib.mapAttrs mkLicense (
->        fullName = "ISC License";
->      };
->  
-> +    json = {
-> +      spdxId = "JSON";
-> +      fullName = "JSON License";
-> +      free = false;
+## `nixpkgs-review` result
 
-Reading through the license text I would mark this as a free license.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517996`
+Commit: `ac7fc5fc4c57ad1d6fd3e73ef0f419cb04e4c94b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- fluffychat
+- fluffychat-web
+- fluffychat-web.pubcache
+- fluffychat.debug
+- fluffychat.pubcache
