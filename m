@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: 0.20260428.0 -> 0.20260504.0
-Date: Fri, 08 May 2026 04:30:54 +0000
-Message-ID: <517847.c4403347818@nixpkgs.nixlore.dev>
-In-Reply-To: <517847@nixpkgs.nixlore.dev>
-References: <517847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlights: 2026.07 -> 2026.08
+Date: Fri, 08 May 2026 04:30:55 +0000
+Message-ID: <517902.c4403347910@nixpkgs.nixlore.dev>
+In-Reply-To: <517902@nixpkgs.nixlore.dev>
+References: <517902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517847#issuecomment-4403347818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517902#issuecomment-4403347910
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn wants to merge this PR.
+@kashw2 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
