@@ -1,49 +1,82 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sylkserver: 6.5.0 -> 6.6.0
-Date: Fri, 08 May 2026 07:21:06 +0000
-Message-ID: <517960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sylkserver: 6.5.0 -> 6.6.0
+Date: Fri, 08 May 2026 07:21:07 +0000
+Message-ID: <517960.patch.1147b90b92ac@nixpkgs.nixlore.dev>
+In-Reply-To: <517960@nixpkgs.nixlore.dev>
+References: <517960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517960/commits/1147b90b92ac96fbd2cca55480b53d45b447eead
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/AGProjects/sylkserver/compare/6.5.0...6.6.0
-Changelog: https://github.com/AGProjects/sylkserver/blob/refs/tags/6.6.0/debian/changelog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/AGProjects/sylkserver/releases/tag/6.6.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517960
-base-commit: 2e5f3187bc98e805a7bbd15da29562790891b003
+ pkgs/by-name/sy/sylkserver/package.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/sy/sylkserver/package.nix b/pkgs/by-name/sy/sylkserver/package.nix
+index 41a80e9f68f0..847cd5c83aab 100644
+--- a/pkgs/by-name/sy/sylkserver/package.nix
++++ b/pkgs/by-name/sy/sylkserver/package.nix
+@@ -3,41 +3,37 @@
+   fetchFromGitHub,
+   python3Packages,
+   versionCheckHook,
+-  fetchpatch2,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "sylkserver";
+-  version = "6.5.0";
++  version = "6.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "AGProjects";
+     repo = "sylkserver";
+     tag = finalAttrs.version;
+-    hash = "sha256-A15EJs35ZgXy9db3+XC0q5fTlemLJsA945nvIY50Pa4=";
++    hash = "sha256-FeoyQWM4dvO1FJ6q5uXczPCtX2Aocm+jIkAy88uvPFI=";
+   };
+ 
+-  patches = [
+-    # should be removed with next release
+-    (fetchpatch2 {
+-      url = "https://github.com/AGProjects/sylkserver/commit/c0d943b4ff4401b2892b84d66e7cd27db7e6a927.patch";
+-      hash = "sha256-U0a8mRbt8c4lUcN2xYDfvXTt/sWcvi7F3/Vw5sIQPrU=";
+-    })
++  build-system = with python3Packages; [
++    setuptools
+   ];
+ 
+-  build-system = [ python3Packages.setuptools ];
+-
+   dependencies = with python3Packages; [
+     autobahn
++    cassandra-driver
+     cement
+     dnspython
+     klein
+     lxml
++    lxml-html-clean
+     msrplib
+     python3-eventlib
+     python3-gnutls
+     python3-sipsimple
++    systemd-python
+     wokkel
+     xcaplib
+   ];
+@@ -53,7 +49,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     description = "SIP/XMPP/WebRTC Application Server";
+     homepage = "https://sylkserver.com/";
+     downloadPage = "https://github.com/AGProjects/sylkserver";
+-    changelog = "https://github.com/AGProjects/sylkserver/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/AGProjects/sylkserver/blob/${finalAttrs.src.rev}/debian/changelog";
+     license = lib.licenses.gpl3Plus;
+     teams = [ lib.teams.ngi ];
+     mainProgram = "sylk-server";
