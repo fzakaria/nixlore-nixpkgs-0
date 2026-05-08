@@ -1,19 +1,15 @@
-From: "epireyn" <epireyn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nodejs 20 EOL
-Date: Fri, 08 May 2026 15:27:48 +0000
-Message-ID: <515284.c4407627895@nixpkgs.nixlore.dev>
-In-Reply-To: <515284@nixpkgs.nixlore.dev>
-References: <515284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: 6.3.10->6.7.8
+Date: Fri, 08 May 2026 16:16:19 +0000
+Message-ID: <515532.c4407954162@nixpkgs.nixlore.dev>
+In-Reply-To: <515532@nixpkgs.nixlore.dev>
+References: <515532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515284#issuecomment-4407627895
-X-GitHub-Login: epireyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515532#issuecomment-4407954162
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e-search has been dropped alongside KF5 support ([db0a717](https://github.com/NixOS/nixpkgs/commit/db0a71717be408244fdf36864333e8e1768e39eb)).
-
-lemmy-ui has never pinned the version as far as I can see (https://github.com/NixOS/nixpkgs/blame/master/pkgs/servers/web-apps/lemmy/ui.nix#L5).
-
-matrix-appservice-discord doesn't seem to be maintained anymore, last commit from 3 years ago. It must either be patched for compatibility with nodejs > 20 or dropped.
+please update the hashes
