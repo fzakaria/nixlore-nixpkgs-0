@@ -1,34 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] home-assistant-custom-components.midea_ac: disable failing tests
-Date: Fri, 08 May 2026 23:41:44 +0000
-Message-ID: <518219.patch.712968f943df@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] home-assistant-custom-components.dreo: ignore pytest9 deprecations
+Date: Fri, 08 May 2026 23:41:45 +0000
+Message-ID: <518219.patch.766c09803fec@nixpkgs.nixlore.dev>
 In-Reply-To: <518219@nixpkgs.nixlore.dev>
 References: <518219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518219/commits/712968f943df7373849c1f5baf93c57a3ba715d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518219/commits/766c09803fec880a41e2adba80d61919907c4ff1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../home-assistant/custom-components/midea_ac/package.nix    | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../servers/home-assistant/custom-components/dreo/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
-index e4c2cc79fdd9..8565ff7b7d1f 100644
---- a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
-@@ -30,6 +30,11 @@ buildHomeAssistantComponent rec {
-     # tests try to open sockets
-     "test_manual_flow_ac_device"
-     "test_manual_flow_cc_device"
-+    # lingering datacoordinator timer on test teardown
-+    "test_refresh_apply_race_condition"
-+    "test_refresh_apply_race_condition_with_proxy"
-+    "test_group5_entity_request_enable"
-+    "test_energy_sensor_request_enable"
+diff --git a/pkgs/servers/home-assistant/custom-components/dreo/package.nix b/pkgs/servers/home-assistant/custom-components/dreo/package.nix
+index f87f1e76f1a5..1835c4fee487 100644
+--- a/pkgs/servers/home-assistant/custom-components/dreo/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/dreo/package.nix
+@@ -28,6 +28,10 @@ buildHomeAssistantComponent rec {
+     pytestCheckHook
    ];
+ 
++  pytestFlags = [
++    "-Wignore::pytest.PytestRemovedIn9Warning"
++  ];
++
+   passthru.updateScript = nix-update-script { };
  
    meta = {
