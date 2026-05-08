@@ -1,15 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newflasher: init at 59
-Date: Wed, 06 May 2026 23:53:55 +0000
-Message-ID: <499564.merged.1778111635@nixpkgs.nixlore.dev>
-In-Reply-To: <499564@nixpkgs.nixlore.dev>
-References: <499564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pecan: 1.7.0 -> 1.8.0
+Date: Fri, 08 May 2026 15:56:16 +0000
+Message-ID: <499585.c4407825949@nixpkgs.nixlore.dev>
+In-Reply-To: <499585@nixpkgs.nixlore.dev>
+References: <499585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499585#issuecomment-4407825949
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc96308c06476edad8e354554d5c4706817b0e17.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 499585`
+Commit: `21992f8177db733f8a184f1f5bf5c694b23096f4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pecan
+- python313Packages.pecan.dist
+- python313Packages.wsme
+- python313Packages.wsme.dist
+- python314Packages.pecan
+- python314Packages.pecan.dist
+- python314Packages.wsme
+- python314Packages.wsme.dist
