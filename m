@@ -1,30 +1,50 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] awscli2: loosen jmespath version constraint
-Date: Fri, 08 May 2026 06:29:32 +0000
-Message-ID: <517946.patch.cad2b94e6056@nixpkgs.nixlore.dev>
-In-Reply-To: <517946@nixpkgs.nixlore.dev>
-References: <517946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.131 -> 2.1.133
+Date: Fri, 08 May 2026 06:32:16 +0000
+Message-ID: <517950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/cad2b94e6056a6f2bd02249664055e79433b873b
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517950
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awscli2/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Update claude-code and vscode-extensions.anthropic.claude-code to 2.1.133.
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index 1d82e222f293..68c4209fb501 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -70,6 +70,7 @@ py.pkgs.buildPythonApplication rec {
-       --replace-fail 'awscrt==' 'awscrt>=' \
-       --replace-fail 'distro>=1.5.0,<1.9.0' 'distro>=1.5.0' \
-       --replace-fail 'docutils>=0.10,<0.20' 'docutils>=0.10' \
-+      --replace-fail 'jmespath>=0.7.1,<1.1.0' 'jmespath>=0.7.1' \
-       --replace-fail 'prompt-toolkit>=3.0.24,<3.0.52' 'prompt-toolkit>=3.0.24' \
-       --replace-fail 'ruamel_yaml>=0.15.0,<=0.19.1' 'ruamel_yaml>=0.15.0' \
-       --replace-fail 'ruamel_yaml_clib>=0.2.0,<=0.2.15' 'ruamel_yaml_clib>=0.2.0' \
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517950
+base-commit: 0a8d309190b8b15815624d65966ffb9074625481
