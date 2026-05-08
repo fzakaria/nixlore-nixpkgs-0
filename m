@@ -1,42 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.appimage: 1.0.0 -> 1.2.0
-Date: Fri, 08 May 2026 14:30:52 +0000
-Message-ID: <518083.patch.45de457e570d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.appimage: migrate to finalAttrs
+Date: Fri, 08 May 2026 14:30:53 +0000
+Message-ID: <518083.patch.3d39855fb256@nixpkgs.nixlore.dev>
 In-Reply-To: <518083@nixpkgs.nixlore.dev>
 References: <518083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518083/commits/45de457e570dad1f8e8e0dd3ae024751e5f57f81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518083/commits/3d39855fb256af9202d99e1086d1f5c46ea021a6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ssh-mitm/appimage/compare/1.0.0...1.2.0
-
-Changelog: https://github.com/ssh-mitm/appimage/blob/refs/tags/1.2.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/appimage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/appimage/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/appimage/default.nix b/pkgs/development/python-modules/appimage/default.nix
-index aad575380e85..9add94c48624 100644
+index 9add94c48624..51038e0652e2 100644
 --- a/pkgs/development/python-modules/appimage/default.nix
 +++ b/pkgs/development/python-modules/appimage/default.nix
-@@ -7,14 +7,14 @@
+@@ -5,7 +5,7 @@
+   hatchling,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "appimage";
--  version = "1.0.0";
-+  version = "1.2.0";
+   version = "1.2.0";
    pyproject = true;
- 
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "ssh-mitm";
      repo = "appimage";
-     tag = version;
--    hash = "sha256-d8LwZ4iZ+fwFaBP/IFoKImI/TsYtVD0rllbYN9XP/es=";
-+    hash = "sha256-aL0JcA6R2FUMcXykbXaSaUEz1ERs3iKh4c0cbRAClSY=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-aL0JcA6R2FUMcXykbXaSaUEz1ERs3iKh4c0cbRAClSY=";
    };
  
-   build-system = [ hatchling ];
+@@ -27,8 +27,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "AppImage start scripts";
+     homepage = "https://github.com/ssh-mitm/appimage";
+-    changelog = "https://github.com/ssh-mitm/appimage/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/ssh-mitm/appimage/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
