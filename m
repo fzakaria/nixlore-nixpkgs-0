@@ -1,48 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.pytest-mypy-plugins: 3.2.0 -> 4.0.2
-Date: Fri, 08 May 2026 06:29:31 +0000
-Message-ID: <517946.patch.165113434aaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] awscli2: loosen jmespath version constraint
+Date: Fri, 08 May 2026 06:29:32 +0000
+Message-ID: <517946.patch.cad2b94e6056@nixpkgs.nixlore.dev>
 In-Reply-To: <517946@nixpkgs.nixlore.dev>
 References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/165113434aaa2e7013dc1dbc014bb86cbbe35d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/cad2b94e6056a6f2bd02249664055e79433b873b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes most tests, skips a few that are still broken.
 ---
- .../python-modules/pytest-mypy-plugins/default.nix           | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/aw/awscli2/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-index 4d18d61f7078..4c073d30e042 100644
---- a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-+++ b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-mypy-plugins";
--  version = "3.2.0";
-+  version = "4.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "typeddjango";
-     repo = "pytest-mypy-plugins";
-     tag = version;
--    hash = "sha256-60VxMUUCIP+Mp+OsgdyRTPZVLGC/3iaMxxhw02ABB9k=";
-+    hash = "sha256-py6sspmhQ2vjXEEn+X6kx1+fTiS1M0P8z+kbgVItW/k=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -54,6 +54,7 @@ buildPythonPackage rec {
-   '';
- 
-   disabledTestPaths = [ "pytest_mypy_plugins/tests/test_explicit_configs.py" ];
-+  disabledTests = [ "test_no_silence_site_packages" ];
- 
-   meta = {
-     description = "Pytest plugin for testing mypy types, stubs, and plugins";
+diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+index 1d82e222f293..68c4209fb501 100644
+--- a/pkgs/by-name/aw/awscli2/package.nix
++++ b/pkgs/by-name/aw/awscli2/package.nix
+@@ -70,6 +70,7 @@ py.pkgs.buildPythonApplication rec {
+       --replace-fail 'awscrt==' 'awscrt>=' \
+       --replace-fail 'distro>=1.5.0,<1.9.0' 'distro>=1.5.0' \
+       --replace-fail 'docutils>=0.10,<0.20' 'docutils>=0.10' \
++      --replace-fail 'jmespath>=0.7.1,<1.1.0' 'jmespath>=0.7.1' \
+       --replace-fail 'prompt-toolkit>=3.0.24,<3.0.52' 'prompt-toolkit>=3.0.24' \
+       --replace-fail 'ruamel_yaml>=0.15.0,<=0.19.1' 'ruamel_yaml>=0.15.0' \
+       --replace-fail 'ruamel_yaml_clib>=0.2.0,<=0.2.15' 'ruamel_yaml_clib>=0.2.0' \
