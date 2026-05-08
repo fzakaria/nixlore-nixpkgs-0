@@ -1,101 +1,52 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskhound: 1.0.0 -> 1.1.5
-Date: Fri, 08 May 2026 10:54:58 +0000
-Message-ID: <517952.c4405856999@nixpkgs.nixlore.dev>
-In-Reply-To: <517952@nixpkgs.nixlore.dev>
-References: <517952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mainsail: update nodejs to version 22
+Date: Fri, 08 May 2026 10:56:16 +0000
+Message-ID: <518024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517952#issuecomment-4405856999
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518024
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+See #515284.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I pinned the version because it does not build with nodejs 24, and is known to have had issues in the past (#477516).
 
-Command: `nixpkgs-review pr 517952`
-Commit: [`f79a8405b424bca432896026af76b0dcb823a54a`](https://github.com/NixOS/nixpkgs/commit/f79a8405b424bca432896026af76b0dcb823a54a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f79a8405b424bca432896026af76b0dcb823a54a..pull/517952/head))
-Merge: [`1bcfdbd468d9290b03f0ce02faa30c157c7bc59c`](https://github.com/NixOS/nixpkgs/commit/1bcfdbd468d9290b03f0ce02faa30c157c7bc59c)
+Would be awesome if maintainers could open an issue upstream for them to update their requirements :).
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25551371070
+## Things done
 
-Download packages from cache:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-517952-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/08pj6ak12g56rdy84x821yn2jjifdlhw-taskhound-1.1.5 \
-  /nix/store/ymi35iqahpy5193ib42h7spbd9n3jskd-taskhound-1.1.5-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-517952-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/kc0wcabjc9k6xd7v0x5j4da6x99hvx8k-taskhound-1.1.5 \
-  /nix/store/3lds74r9j5a3rp9lz7crkd64lscrk3s6-taskhound-1.1.5-dist
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-517952-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/drpn3ayk41lp9gbid7lmb8cnprdr043g-taskhound-1.1.5 \
-  /nix/store/spams9gx82jncswkrgisjzip182xc9pf-taskhound-1.1.5-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-517952-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/qxrl67h16kk66kpwykpy8ysn3l9jf2w0-taskhound-1.1.5 \
-  /nix/store/ixr3lfvpds6bs04lssbibygv585gfar4-taskhound-1.1.5-dist
-```
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 2 packages built:
-
-- taskhound
-- taskhound.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- taskhound
-- taskhound.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- taskhound
-- taskhound.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- taskhound
-- taskhound.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/518024
+base-commit: 77d60beab2e1ba63b8bc5774beae222efeb24942
