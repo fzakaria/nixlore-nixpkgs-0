@@ -1,48 +1,29 @@
-From: "Allen Liao" <wcliaw610@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pywalfox-native: fix src for version 2.9.0
-Date: Fri, 08 May 2026 00:31:28 +0000
-Message-ID: <517868.patch.cbf5c3a8359b@nixpkgs.nixlore.dev>
-In-Reply-To: <517868@nixpkgs.nixlore.dev>
-References: <517868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remarshal_0_17: fix repo, use finalAttrs, use __structuredAttrs
+Date: Fri, 08 May 2026 00:32:57 +0000
+Message-ID: <517812.rc3205468780@nixpkgs.nixlore.dev>
+In-Reply-To: <517812.patch.eef66bb462ac@nixpkgs.nixlore.dev>
+References: <517812@nixpkgs.nixlore.dev> <517812.patch.eef66bb462ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517868/commits/cbf5c3a8359b7d00f78b9ee68d83fada8d3f1609
-X-GitHub-Login: allen-liaoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517812#discussion_r3205468780
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pywalfox-native/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/re/remarshal_0_17/package.nix b/pkgs/by-name/re/remarshal_0_17/package.nix
+> @@ -30,15 +30,17 @@ let
+> [...]
+>    version = "0.17.1"; # last version with YAML 1.1 support, do not update
+>    pyproject = true;
+>  
+> +  __structuredAttrs = true;
+> +
+>    src = fetchFromGitHub {
+> -    owner = "dbohdan";
+> +    owner = "rmarshal-project";
 
-diff --git a/pkgs/by-name/py/pywalfox-native/package.nix b/pkgs/by-name/py/pywalfox-native/package.nix
-index 254aae3766ce..134313b53dd6 100644
---- a/pkgs/by-name/py/pywalfox-native/package.nix
-+++ b/pkgs/by-name/py/pywalfox-native/package.nix
-@@ -3,7 +3,7 @@
-   fetchFromGitHub,
-   python3,
- }:
--python3.pkgs.buildPythonApplication {
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "pywalfox-native";
-   version = "2.9.0";
-   pyproject = true;
-@@ -11,8 +11,8 @@ python3.pkgs.buildPythonApplication {
-   src = fetchFromGitHub {
-     owner = "Frewacom";
-     repo = "pywalfox-native";
--    rev = "7ecbbb193e6a7dab424bf3128adfa7e2d0fa6ff9";
--    hash = "sha256-i1DgdYmNVvG+mZiFiBmVHsQnFvfDFOFTGf0GEy81lpE=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-8qMDwK4TgMqtGVGUnH3hyoyVlR3cQv28i7O4de+iuqU=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
-@@ -26,4 +26,4 @@ python3.pkgs.buildPythonApplication {
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [ tsandrini ];
-   };
--}
-+})
+```suggestion
+    owner = "remarshal-project";
+```
