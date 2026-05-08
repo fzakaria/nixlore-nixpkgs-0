@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipenv-poetry-migrate: relax typer bound to fix build
-Date: Fri, 08 May 2026 14:49:41 +0000
-Message-ID: <518031.merged.1778251781@nixpkgs.nixlore.dev>
-In-Reply-To: <518031@nixpkgs.nixlore.dev>
-References: <518031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apipkg: support pytest 9 (fix build)
+Date: Fri, 08 May 2026 14:51:32 +0000
+Message-ID: <517989.merged.1778251892@nixpkgs.nixlore.dev>
+In-Reply-To: <517989@nixpkgs.nixlore.dev>
+References: <517989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517989
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f6f36fc510096f83bf77e0794b8e032ce3b60ed.
+Merged into master as 8bde909b0857cfbe51e4e6fba2821f5030bed0b3.
