@@ -1,47 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] python314Packages.deebot-client: 18.2.0 -> 18.3.0
-Date: Fri, 08 May 2026 23:41:35 +0000
-Message-ID: <518219.patch.ddc1009c732d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] python314Packages.holidays: 0.95 -> 0.96
+Date: Fri, 08 May 2026 23:41:36 +0000
+Message-ID: <518219.patch.bc262def4661@nixpkgs.nixlore.dev>
 In-Reply-To: <518219@nixpkgs.nixlore.dev>
 References: <518219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518219/commits/ddc1009c732d49d800fc33cba7c2574c6f380f77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518219/commits/bc262def46615a95773624917eef6beef572ed48
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DeebotUniverse/client.py/releases/tag/18.3.0
+https://github.com/vacanza/holidays/blob/v0.96/CHANGES.md
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/holidays/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 7ccba3536c87..6357af360a4f 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+index 6784d9b15084..38aea828a10b 100644
+--- a/pkgs/development/python-modules/holidays/default.nix
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   chameleon,
+   fetchFromGitHub,
++  gitpython,
+   importlib-metadata,
+   lingva,
+   numpy,
+@@ -15,14 +16,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "deebot-client";
--  version = "18.2.0";
-+  version = "18.3.0";
+   pname = "holidays";
+-  version = "0.95";
++  version = "0.96";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -31,12 +31,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = finalAttrs.version;
--    hash = "sha256-t9ODbQhbJvnXfdWbnmjAqO6DQnJ+MzM8TD24KAs7NZ4=";
-+    hash = "sha256-dQh98CIEbxpRga2BbB8X1KtGZ18jvVv4DhyJ1LFNNuw=";
+   src = fetchFromGitHub {
+     owner = "vacanza";
+     repo = "python-holidays";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MyTOCHQw/TYvH9Xm3UcXHjza2f/2ICbb3vcTGt1Cpgg=";
++    hash = "sha256-tsDGtNAF69EzE4cs0j1PeLZBITvy04kG8MUKD2aNWx0=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-9GitKi4NEsXiKXN1cV2NDpOydUkOsAjIWo4QaL254y0=";
-+    hash = "sha256-MNMLOF3j+bGEhDeRln5wLOG6gY+ssSQqrb8vdmyJdtA=";
-   };
+   build-system = [
+@@ -31,6 +32,7 @@ buildPythonPackage (finalAttrs: {
+     # l10n
+     lingva
+     chameleon
++    gitpython
+     polib
+   ];
  
-   nativeBuildInputs = [
