@@ -1,49 +1,223 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gplates: 2.5 -> 2.5.0-dev3 (fixing build); migrate to by-name
-Date: Fri, 08 May 2026 06:13:44 +0000
-Message-ID: <517941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gplates: migrate to by-name
+Date: Fri, 08 May 2026 06:13:45 +0000
+Message-ID: <517941.patch.dd4cf940e60a@nixpkgs.nixlore.dev>
+In-Reply-To: <517941@nixpkgs.nixlore.dev>
+References: <517941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517941/commits/dd4cf940e60a3b65cd69b9b297f0bd0e6d45f8e2
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381
-![I'm doing my part!](https://media1.tenor.com/m/p_J3gkVOvK8AAAAd/starship-troopers-im-doing-my-part.gif)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517941
-base-commit: 6719870f0771cd9cd28a6514e9f8ceb71c8b5a5e
+ .../science/misc/gplates/default.nix          | 89 -------------------
+ pkgs/by-name/gp/gplates/package.nix           | 87 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 87 insertions(+), 91 deletions(-)
+ delete mode 100644 pkgs/applications/science/misc/gplates/default.nix
+ create mode 100644 pkgs/by-name/gp/gplates/package.nix
+
+diff --git a/pkgs/applications/science/misc/gplates/default.nix b/pkgs/applications/science/misc/gplates/default.nix
+deleted file mode 100644
+index 353600b8cc90..000000000000
+--- a/pkgs/applications/science/misc/gplates/default.nix
++++ /dev/null
+@@ -1,89 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  cmake,
+-  doxygen,
+-  graphviz,
+-  boost,
+-  cgal,
+-  gdal,
+-  glew,
+-  gmp,
+-  libGL,
+-  libGLU,
+-  libsm,
+-  mpfr,
+-  proj,
+-  python3,
+-  qtxmlpatterns,
+-  qwt,
+-  wrapQtAppsHook,
+-}:
+-
+-let
+-  python = python3.withPackages (
+-    ps: with ps; [
+-      numpy
+-    ]
+-  );
+-  boost' = boost.override {
+-    enablePython = true;
+-    inherit python;
+-  };
+-  cgal' = cgal.override {
+-    boost = boost';
+-  };
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gplates";
+-  version = "2.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "GPlates";
+-    repo = "GPlates";
+-    rev = "GPlates-${finalAttrs.version}";
+-    hash = "sha256-3fEwm5EKK9RcRbnyUejgwfjdsXaujjZjoMbq/BbVMeM=";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "qwt-6.3-compile-error-fix.patch";
+-      url = "https://github.com/GPlates/GPlates/commit/c4680ebe54f4535909085feacecd66410a91ff98.patch";
+-      hash = "sha256-mw5+GLayMrmcSDd1ai+0JTuY3iedHT9u2kx5Dd2wMjg=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    doxygen
+-    graphviz
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    boost'
+-    cgal'
+-    gdal
+-    glew
+-    gmp
+-    libGL
+-    libGLU
+-    libsm
+-    mpfr
+-    proj
+-    python
+-    qtxmlpatterns
+-    qwt
+-  ];
+-
+-  meta = {
+-    description = "Desktop software for the interactive visualisation of plate-tectonics";
+-    mainProgram = "gplates";
+-    homepage = "https://www.gplates.org";
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.all;
+-    broken = stdenv.hostPlatform.isDarwin; # FIX: this check: https://github.com/GPlates/GPlates/blob/gplates/cmake/modules/Config_h.cmake#L72
+-  };
+-})
+diff --git a/pkgs/by-name/gp/gplates/package.nix b/pkgs/by-name/gp/gplates/package.nix
+new file mode 100644
+index 000000000000..ba6fcc3ff565
+--- /dev/null
++++ b/pkgs/by-name/gp/gplates/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  doxygen,
++  graphviz,
++  boost,
++  cgal,
++  gdal,
++  glew,
++  gmp,
++  libGL,
++  libGLU,
++  libsm,
++  mpfr,
++  proj,
++  python3,
++  libsForQt5,
++}:
++
++let
++  python = python3.withPackages (
++    ps: with ps; [
++      numpy
++    ]
++  );
++  boost' = boost.override {
++    enablePython = true;
++    inherit python;
++  };
++  cgal' = cgal.override {
++    boost = boost';
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gplates";
++  version = "2.5";
++
++  src = fetchFromGitHub {
++    owner = "GPlates";
++    repo = "GPlates";
++    rev = "GPlates-${finalAttrs.version}";
++    hash = "sha256-3fEwm5EKK9RcRbnyUejgwfjdsXaujjZjoMbq/BbVMeM=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "qwt-6.3-compile-error-fix.patch";
++      url = "https://github.com/GPlates/GPlates/commit/c4680ebe54f4535909085feacecd66410a91ff98.patch";
++      hash = "sha256-mw5+GLayMrmcSDd1ai+0JTuY3iedHT9u2kx5Dd2wMjg=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    graphviz
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    boost'
++    cgal'
++    gdal
++    glew
++    gmp
++    libGL
++    libGLU
++    libsm
++    mpfr
++    proj
++    python
++    libsForQt5.qtxmlpatterns
++    libsForQt5.qwt
++  ];
++
++  meta = {
++    description = "Desktop software for the interactive visualisation of plate-tectonics";
++    mainProgram = "gplates";
++    homepage = "https://www.gplates.org";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.all;
++    broken = stdenv.hostPlatform.isDarwin; # FIX: this check: https://github.com/GPlates/GPlates/blob/gplates/cmake/modules/Config_h.cmake#L72
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e04af46a5ff5..f547448adeaa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11619,8 +11619,6 @@ with pkgs;
+     cudaSupport = true;
+   };
+ 
+-  gplates = libsForQt5.callPackage ../applications/science/misc/gplates { };
+-
+   megam = callPackage ../applications/science/misc/megam {
+     inherit (ocaml-ng.ocamlPackages_4_14) ocaml;
+   };
