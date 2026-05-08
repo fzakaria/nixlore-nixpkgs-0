@@ -1,35 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.canary: 2026.1.1.2 -> 2026.1.1.4
-Date: Fri, 08 May 2026 06:48:18 +0000
-Message-ID: <517954.patch.5f469d868c1a@nixpkgs.nixlore.dev>
-In-Reply-To: <517954@nixpkgs.nixlore.dev>
-References: <517954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lulu: init at 4.3.1
+Date: Fri, 08 May 2026 06:50:34 +0000
+Message-ID: <517792.c4404191797@nixpkgs.nixlore.dev>
+In-Reply-To: <517792@nixpkgs.nixlore.dev>
+References: <517792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517954/commits/5f469d868c1a6cff09b617c091e97150b6d947a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517792#issuecomment-4404191797
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 9c77e9a27eac..9a65321396b5 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -26,9 +26,9 @@ let
-     url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2025.3.4.5/android-studio-panda4-rc1-linux.tar.gz";
-   };
-   latestVersion = {
--    version = "2026.1.1.2"; # "Android Studio Quail 1 | 2026.1.1 Canary 2"
--    sha256Hash = "sha256-jdbxyK7V4EJI5sCk31oo77lH6uXTM0QjljUgWn5Bl3M=";
--    url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.1.1.2/android-studio-quail1-canary2-linux.tar.gz";
-+    version = "2026.1.1.4"; # "Android Studio Quail 1 | 2026.1.1 Canary 4"
-+    sha256Hash = "sha256-aKbyRwgY4Z2W9hF3YY64dLLF5wUGIrdtGySYrV57lNQ=";
-+    url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.1.1.4/android-studio-quail1-canary4-linux.tar.gz";
-   };
- in
- {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517792`
+Commit: [`097bc92dee5a3acc370b19c4356fc8533891884d`](https://github.com/NixOS/nixpkgs/commit/097bc92dee5a3acc370b19c4356fc8533891884d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/097bc92dee5a3acc370b19c4356fc8533891884d..pull/517792/head))
+Merge: [`f0aa1790dd84262f9ec9b1d611d3789d6c9111b3`](https://github.com/NixOS/nixpkgs/commit/f0aa1790dd84262f9ec9b1d611d3789d6c9111b3)
+
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/25541378430
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- lulu
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lulu
