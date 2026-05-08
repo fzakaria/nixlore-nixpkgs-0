@@ -1,17 +1,17 @@
-From: "c6rg0" <c6rg0@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 25.09.2 -> 25.09.3
-Date: Fri, 08 May 2026 13:53:08 +0000
-Message-ID: <517686.rc3209113034@nixpkgs.nixlore.dev>
-In-Reply-To: <517686.rc3206322402@nixpkgs.nixlore.dev>
-References: <517686@nixpkgs.nixlore.dev> <517686.rc3206322402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.3.2 -> 0.3.5
+Date: Fri, 08 May 2026 13:54:19 +0000
+Message-ID: <517901.r4252747428@nixpkgs.nixlore.dev>
+In-Reply-To: <517901@nixpkgs.nixlore.dev>
+References: <517901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517686#discussion_r3209113034
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517901#pullrequestreview-4252747428
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+Approved.
 
-Done
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
