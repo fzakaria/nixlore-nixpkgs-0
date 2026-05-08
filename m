@@ -1,42 +1,29 @@
-From: "6543" <6543@obermui.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batmon: 0.0.1 -> 0.2.0
-Date: Fri, 08 May 2026 12:47:48 +0000
-Message-ID: <518049.patch.bd89bb04d19f@nixpkgs.nixlore.dev>
-In-Reply-To: <518049@nixpkgs.nixlore.dev>
-References: <518049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.66.2 -> 2.66.3
+Date: Fri, 08 May 2026 12:48:01 +0000
+Message-ID: <517707.c4406520709@nixpkgs.nixlore.dev>
+In-Reply-To: <517707@nixpkgs.nixlore.dev>
+References: <517707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518049/commits/bd89bb04d19f380dd6b8825c46a8992fa17a133d
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517707#issuecomment-4406520709
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/batmon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Daholli wants to merge this PR.
 
-diff --git a/pkgs/by-name/ba/batmon/package.nix b/pkgs/by-name/ba/batmon/package.nix
-index a9ce429333ac..992d31348105 100644
---- a/pkgs/by-name/ba/batmon/package.nix
-+++ b/pkgs/by-name/ba/batmon/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "batmon";
--  version = "0.0.1";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "6543";
-     repo = "batmon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+kjDNQKlaoI5fQ5FqYF6IPCKeE92WKxIhVCKafqfE0o=";
-+    hash = "sha256-3k788ckEkHi4jlSzKCebFyLJJ+UtkMERuvHInkXvSyQ=";
-   };
- 
--  cargoHash = "sha256-0SXb8jBAYKnNFguamSMosPE6gH9aUzydF16w3SLhOU4=";
-+  cargoHash = "sha256-F0lC7ELvuRCnvTWrtTEedb9j8SF2Al6XXx0PJqa7E98=";
- 
-   meta = {
-     description = "Interactive batteries viewer";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Daholli is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
