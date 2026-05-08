@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.navbar-card: use finalAttrs, add update script, support aarch64-linux
-Date: Fri, 08 May 2026 01:40:01 +0000
-Message-ID: <508170.rc3205698084@nixpkgs.nixlore.dev>
-In-Reply-To: <508170.patch.3559bcc40a08@nixpkgs.nixlore.dev>
-References: <508170@nixpkgs.nixlore.dev> <508170.patch.3559bcc40a08@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 17:02:23 +0000
+Message-ID: <508170.rc3210146947@nixpkgs.nixlore.dev>
+In-Reply-To: <508170.rc3205698084@nixpkgs.nixlore.dev>
+References: <508170@nixpkgs.nixlore.dev> <508170.rc3205698084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508170#discussion_r3205698084
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508170#discussion_r3210146947
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      .${stdenv.hostPlatform.system}
 > +        or (throw "navbar-card: unsupported platform ${stdenv.hostPlatform.system}");
 
-Does nix-update support updating hashes like that?
+Yeah, that's a no. I updated the `buildPhase` to add `--omit=optional`, which should give us an architecture independent hash. Let's see 🤞
