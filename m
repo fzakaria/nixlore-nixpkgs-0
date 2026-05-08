@@ -1,67 +1,39 @@
 From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lokinet: fix build, 0.9.13 -> 0.9.14
-Date: Fri, 08 May 2026 21:21:41 +0000
-Message-ID: <518187.c4409954087@nixpkgs.nixlore.dev>
-In-Reply-To: <518187@nixpkgs.nixlore.dev>
-References: <518187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lc0: 0.31.2 -> 0.32.1
+Date: Fri, 08 May 2026 21:21:56 +0000
+Message-ID: <518190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518187#issuecomment-4409954087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518190
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update to 0.32.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+add abseil dependency
 
-Command: `nixpkgs-review pr 518187`
-Commit: [`81c9c36f5f8acf4df976e32d2fe44d4960bfc065`](https://github.com/NixOS/nixpkgs/commit/81c9c36f5f8acf4df976e32d2fe44d4960bfc065) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81c9c36f5f8acf4df976e32d2fe44d4960bfc065..pull/518187/head))
-Merge: [`3b8e4ec3f156f722ec0f8a8d3aa8693b91110309`](https://github.com/NixOS/nixpkgs/commit/3b8e4ec3f156f722ec0f8a8d3aa8693b91110309)
+## Things done
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25579692628
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-518187-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/iv4akka5s6rcmavknfswywjbliv9c995-lokinet-0.9.14
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-518187-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/6d3rx1sbiswbpkh25jcbqmij818z8zlg-lokinet-0.9.14
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lokinet
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lokinet
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/518190
+base-commit: b3da656039dc7a6240f27b2ef8cc6a3ef3bccae7
