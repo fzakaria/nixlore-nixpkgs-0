@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.agent-client-protocol: 0.9.0 -> 0.10.0
-Date: Fri, 08 May 2026 08:34:36 +0000
-Message-ID: <517935.merged.1778229276@nixpkgs.nixlore.dev>
-In-Reply-To: <517935@nixpkgs.nixlore.dev>
-References: <517935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] staging-nixos merge for 2026-05-08
+Date: Fri, 08 May 2026 08:35:07 +0000
+Message-ID: <517979.merged.1778229307@nixpkgs.nixlore.dev>
+In-Reply-To: <517979@nixpkgs.nixlore.dev>
+References: <517979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517935
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517979
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17e782527233fb24624e231ca36ed46eb597ec08.
+Merged into master as 1c5503ba41146fb6b49ed9706823b30de7f3a78f.
