@@ -1,12 +1,12 @@
 From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dublin-traceroute: fix build against jsoncpp 1.9.7
-Date: Fri, 08 May 2026 03:55:33 +0000
-Message-ID: <517584.r4249381346@nixpkgs.nixlore.dev>
-In-Reply-To: <517584@nixpkgs.nixlore.dev>
-References: <517584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugarit-manifest-maker: drop
+Date: Fri, 08 May 2026 03:58:21 +0000
+Message-ID: <517611.r4249391630@nixpkgs.nixlore.dev>
+In-Reply-To: <517611@nixpkgs.nixlore.dev>
+References: <517611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517584#pullrequestreview-4249381346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517611#pullrequestreview-4249391630
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
