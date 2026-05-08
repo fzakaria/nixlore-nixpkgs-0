@@ -1,43 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.backports-zstd: 1.3.0 -> 1.4.0
-Date: Fri, 08 May 2026 19:47:27 +0000
-Message-ID: <518168.patch.58dd96f4c1c7@nixpkgs.nixlore.dev>
-In-Reply-To: <518168@nixpkgs.nixlore.dev>
-References: <518168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-feature-combinations: init at 0.0.52
+Date: Fri, 08 May 2026 19:47:34 +0000
+Message-ID: <518134.rc3210966304@nixpkgs.nixlore.dev>
+In-Reply-To: <518134.rc3210604753@nixpkgs.nixlore.dev>
+References: <518134@nixpkgs.nixlore.dev> <518134.rc3210604753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518168/commits/58dd96f4c1c734c3039fde8ec884df8c1a7849c8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518134#discussion_r3210966304
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rogdham/backports.zstd/compare/v1.3.0...v1.4.0
+> diff --git a/pkgs/by-name/ca/cargo-feature-combinations/package.nix b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Cargo plugin to run commands against all combinations of features";
+> +    homepage = "https://github.com/romnn/cargo-feature-combinations";
+> +    license = lib.licenses.mit;
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
 
-Changelog: https://github.com/rogdham/backports.zstd/blob/v1.4.0/CHANGELOG.md
----
- pkgs/development/python-modules/backports-zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/backports-zstd/default.nix b/pkgs/development/python-modules/backports-zstd/default.nix
-index e8567cb41465..13c28638361f 100644
---- a/pkgs/development/python-modules/backports-zstd/default.nix
-+++ b/pkgs/development/python-modules/backports-zstd/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "backports-zstd";
--  version = "1.3.0";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm -r "$out/src/c/zstd"
-     '';
--    hash = "sha256-AF2Id4U2++RMCFICxz0E3DrgEVgGNsph4sIZ9YC87fE=";
-+    hash = "sha256-dOzaenKu3sf1qaTWZfJ6W1l3KV4BYklUardpiPnSQWU=";
-   };
- 
-   postPatch = ''
+Why it is not preferable to be explicit ?
