@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/home-assistant: open sonos component specific ports when in use and openFirewall is true
-Date: Thu, 07 May 2026 17:30:40 +0000
-Message-ID: <497705.r4246029092@nixpkgs.nixlore.dev>
-In-Reply-To: <497705@nixpkgs.nixlore.dev>
-References: <497705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker-registry: fix mkIf misuse and OCI manifest test
+Date: Fri, 08 May 2026 20:37:49 +0000
+Message-ID: <497827.c4409674634@nixpkgs.nixlore.dev>
+In-Reply-To: <497827@nixpkgs.nixlore.dev>
+References: <497827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497705#pullrequestreview-4246029092
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497827#issuecomment-4409674634
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3008
