@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapserver: 8.6.2 -> 8.6.3
-Date: Fri, 08 May 2026 16:12:11 +0000
-Message-ID: <517876.c4407928170@nixpkgs.nixlore.dev>
-In-Reply-To: <517876@nixpkgs.nixlore.dev>
-References: <517876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turtle-build: add nix-update-script
+Date: Fri, 08 May 2026 16:12:28 +0000
+Message-ID: <517644.merged.1778256748@nixpkgs.nixlore.dev>
+In-Reply-To: <517644@nixpkgs.nixlore.dev>
+References: <517644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517876#issuecomment-4407928170
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517644
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64-darwin https://hydra.nixos.org/build/327835292
+Merged into master as 531decfcb4be6b4fca2a5eefa6ad42957a2fc711.
