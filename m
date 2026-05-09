@@ -1,32 +1,15 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kafka-delta-ingest: cap lints to warn to fix build
-Date: Sat, 09 May 2026 13:00:54 +0000
-Message-ID: <518375.patch.f26c6ca69137@nixpkgs.nixlore.dev>
-In-Reply-To: <518375@nixpkgs.nixlore.dev>
-References: <518375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/manual-file-edits: skip on PRs from one dev branch to another
+Date: Sat, 09 May 2026 13:01:29 +0000
+Message-ID: <518136.merged.1778331689@nixpkgs.nixlore.dev>
+In-Reply-To: <518136@nixpkgs.nixlore.dev>
+References: <518136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518375/commits/f26c6ca69137525f7a52c76c5a30452308f496f1
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518136
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kafka-delta-ingest/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ka/kafka-delta-ingest/package.nix b/pkgs/by-name/ka/kafka-delta-ingest/package.nix
-index 072e50ebcc7b..9a397afcf8dc 100644
---- a/pkgs/by-name/ka/kafka-delta-ingest/package.nix
-+++ b/pkgs/by-name/ka/kafka-delta-ingest/package.nix
-@@ -40,6 +40,9 @@ rustPlatform.buildRustPackage {
-     rdkafka
-   ];
- 
-+  # #![deny(warnings)] breaks the build when newer rustc emits new lints.
-+  env.RUSTFLAGS = "--cap-lints warn";
-+
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-   };
+Merged into master as cf14c41e9a28c07ea860caf678153cdb9c0adedf.
