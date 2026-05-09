@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-anthropic: 1.4.2 -> 1.4.3
-Date: Sat, 09 May 2026 11:24:39 +0000
-Message-ID: <518356.patch.43cea72263ed@nixpkgs.nixlore.dev>
-In-Reply-To: <518356@nixpkgs.nixlore.dev>
-References: <518356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitkraken: 12.1.0 -> 12.1.1
+Date: Sat, 09 May 2026 11:27:28 +0000
+Message-ID: <518332.r4257706956@nixpkgs.nixlore.dev>
+In-Reply-To: <518332@nixpkgs.nixlore.dev>
+References: <518332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518356/commits/43cea72263ed9b8e4e4cfa3cfda8d11e9df8e44c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518332#pullrequestreview-4257706956
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langchain-anthropic/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langchain-anthropic/default.nix b/pkgs/development/python-modules/langchain-anthropic/default.nix
-index af748fb30dea..cbe36704cd57 100644
---- a/pkgs/development/python-modules/langchain-anthropic/default.nix
-+++ b/pkgs/development/python-modules/langchain-anthropic/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-anthropic";
--  version = "1.4.2";
-+  version = "1.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-anthropic==${finalAttrs.version}";
--    hash = "sha256-V0unqMEfUTTNOxupBjStWD7JUCn1BQe25RIxSC/i4zI=";
-+    hash = "sha256-u0Ur2SZFI8NkiVMBFieZIkc3cJL2IvrFvB4ueCvGMEU=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/anthropic";
+Hi, Can you separate your commit for adding maintainer and adding your username in the maintainer list?
+Like:
+maintainers: add [Username]
+gitkraken: add [Username] to maintainers
