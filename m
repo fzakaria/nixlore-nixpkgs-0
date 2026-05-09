@@ -1,97 +1,83 @@
-From: "Plamper" <Plamper@users.noreply.github.com>
+From: "Sandesh282" <Sandesh282@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/plasma6: Auto rotate screen does not work
-Date: Sat, 09 May 2026 17:30:46 +0000
-Message-ID: <518448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qbittorrent: pre-seed QueueingSystemEnabled to prevent legacy mode
+Date: Sat, 09 May 2026 17:31:22 +0000
+Message-ID: <518449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518448
-X-GitHub-Login: Plamper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518449
+X-GitHub-Login: Sandesh282
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Fixes #516998
 
-- Unstable (26.05)
+## Problem
 
-### Describe the bug
+When `services.qbittorrent.serverConfig` is non-empty, qBittorrent reads
+a non-empty on-disk config at first start and activates its "legacy default
+mode". This silently sets `BitTorrent/Session/QueueingSystemEnabled=true`
+regardless of the current upstream default (`false` since qBittorrent 4.3.0,
+[upstream PR](https://github.com/qbittorrent/qBittorrent/pull/11847),
+merged 2020-02-11, shipped in release-4.3.0 on 2020-10-18).
 
-My 2 in 1 won't auto rotate. monitor-sensor outputs correct orientation and display settings are configured correctly. The ui will enter tablet mode but not rotate.
-```nix
-  services.displayManager.plasma-login-manager.enable = true;
-  services.desktopManager.plasma6.enable = true;
-  hardware.sensor.iio.enable = true;
-```
+The root cause: qBittorrent checks whether the in-memory config is empty on
+load — if non-empty → old user → legacy defaults. The NixOS module writes
+the config file *before* qBittorrent starts via `ExecStartPre`, so qBittorrent
+always sees a non-empty config and applies legacy defaults.
 
-### Steps to reproduce
+## Fix
 
-Enable iio-sensor-proxy and plasma6
+Pre-seed `BitTorrent/Session/QueueingSystemEnabled = lib.mkDefault false`
+when `serverConfig != {}`. This mirrors the current upstream default and
+prevents the legacy-mode override. Users who want queueing enabled must set
+it explicitly.
 
-### Expected behaviour
+Only applied when `serverConfig` is non-empty (users who do not use
+declarative config are unaffected).
 
-Rotate works like on gnome.
+## Changes
 
-### Screenshots
+- `nixos/modules/services/torrent/qbittorrent.nix`: `mkIf cfg.enable (mkMerge
+  [...])` structure with a `mkIf (serverConfig != {})` block pre-seeding
+  `QueueingSystemEnabled = mkDefault false`; comment links upstream
+  `changedDefaults[]` table in `upgrade.cpp`; option description updated
+- `nixos/tests/qbittorrent.nix`: differential `legacyDefaultsBlocked`
+  subtest — restarts `simple` (no serverConfig) to get a fresh-install
+  baseline config, then switches `declarative` to a non-empty serverConfig,
+  and asserts `QueueingSystemEnabled=true` is absent in both
+- `nixos/doc/manual/release-notes/rl-2605.section.md`: backward
+  incompatibility note
 
-_No response_
+## Things done
 
-### Relevant log output
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```console
-➜ monitor-sensor
-    Waiting for iio-sensor-proxy to appear
-+++ iio-sensor-proxy appeared
-=== Has accelerometer (orientation: undefined, tilt: undefined)
-=== No ambient light sensor
-=== No proximity sensor
-=== No compass
-    Accelerometer orientation changed: normal
-    Tilt changed: tilted-down
-    Tilt changed: face-down
-    Tilt changed: tilted-down
-    Accelerometer orientation changed: right-up
-    Tilt changed: vertical
-    Tilt changed: tilted-down
-    Accelerometer orientation changed: left-up
-    Tilt changed: face-down
-    Accelerometer orientation changed: normal
-    Tilt changed: tilted-down
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.3, NixOS, 26.05 (Yarara), 26.05.20260505.549bd84`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/h9wn92hv33sizprch7fcp16lfs1k3w5j-source`
-
-### Notify maintainers
-
-@NixOS/qt-kde 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518448
+GitHub: https://github.com/NixOS/nixpkgs/pull/518449
+base-commit: af1a8d62234447807bf1f56149fa3d71d0a5c98e
