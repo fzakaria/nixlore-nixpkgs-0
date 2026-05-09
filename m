@@ -1,52 +1,32 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dictu: fix build with gcc 15
-Date: Sat, 09 May 2026 08:43:18 +0000
-Message-ID: <518323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dictu: fix build with gcc 15
+Date: Sat, 09 May 2026 08:43:19 +0000
+Message-ID: <518323.patch.dfc48a357233@nixpkgs.nixlore.dev>
+In-Reply-To: <518323@nixpkgs.nixlore.dev>
+References: <518323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518323/commits/dfc48a3572339daf5564db908ba73d9793038b90
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we were to patch it, we'd need to poke into `hashlib`, which I don't think is appropriate here.
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/326968597)](https://hydra.nixos.org/build/326968597)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518323
-base-commit: e4d84e0e4293e6ca35481a57530ea9680e7d93d1
+ pkgs/by-name/di/dictu/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/di/dictu/package.nix b/pkgs/by-name/di/dictu/package.nix
+index b8b99593affc..96758a7d0802 100644
+--- a/pkgs/by-name/di/dictu/package.nix
++++ b/pkgs/by-name/di/dictu/package.nix
+@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+         -e 's/-flto/${lib.optionalString stdenv.cc.isGNU "-Wno-error=format-truncation"}/'
+   '';
+ 
++  # bcrypt magic value triggers gcc 15 -Wunterminated-string-initialization.
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=unterminated-string-initialization";
++
+   cmakeFlags = [
+     "-DBUILD_CLI=${if cliSupport then "ON" else "OFF"}"
+     "-DDISABLE_HTTP=${if httpSupport then "OFF" else "ON"}"
