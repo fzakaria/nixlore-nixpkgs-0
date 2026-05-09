@@ -1,16 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
-Date: Sat, 09 May 2026 18:33:31 +0000
-Message-ID: <518355.c4413365223@nixpkgs.nixlore.dev>
-In-Reply-To: <518355@nixpkgs.nixlore.dev>
-References: <518355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.5.6 -> 2026.5.7
+Date: Sat, 09 May 2026 18:33:40 +0000
+Message-ID: <518433.merged.1778351620@nixpkgs.nixlore.dev>
+In-Reply-To: <518433@nixpkgs.nixlore.dev>
+References: <518433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#issuecomment-4413365223
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518433
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the PR name as the wrong package name. 
-And the commit message is missing init at
+Merged into master as acaf35d8213ea9d02a445aa39521a2c01f4e2d1d.
