@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joystickwake: 0.4.2 -> 0.5.1
-Date: Fri, 08 May 2026 21:54:14 +0000
-Message-ID: <511666.merged.1778277254@nixpkgs.nixlore.dev>
-In-Reply-To: <511666@nixpkgs.nixlore.dev>
-References: <511666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace stdenv.is* with stdenv.hostPlatform.is*
+Date: Sat, 09 May 2026 14:43:05 +0000
+Message-ID: <511765.c4412777236@nixpkgs.nixlore.dev>
+In-Reply-To: <511765@nixpkgs.nixlore.dev>
+References: <511765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511666
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511765#issuecomment-4412777236
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 951d0371bc7f95ee5c87c823eda7de6481f05dc5.
+Done, this pr needs rebase
