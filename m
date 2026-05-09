@@ -1,37 +1,55 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: llama-cpp: upstream and nixpkgs repo inconsistencies
-Date: Sat, 09 May 2026 14:11:57 +0000
-Message-ID: <518404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kord: drop concat_idents feature gate to fix build with rust 1.90
+Date: Sat, 09 May 2026 14:12:34 +0000
+Message-ID: <518380.c4412717504@nixpkgs.nixlore.dev>
+In-Reply-To: <518380@nixpkgs.nixlore.dev>
+References: <518380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518404
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518380#issuecomment-4412717504
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There can be sometimes pretty major inconsistencies with our nixpkgs and the upstream repo.
+## `nixpkgs-review` result
 
-The upstream maintains it's own separate nix files which can fall out of sync with our repo.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I would like to discuss how we can unify or at least mitigate some of these syncronisation issues with the upstream and our repo.
+Command: `nixpkgs-review pr 518380`
+Commit: [`37a1c65f54b4c715a8ccc431ccff57b81bf349bf`](https://github.com/NixOS/nixpkgs/commit/37a1c65f54b4c715a8ccc431ccff57b81bf349bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37a1c65f54b4c715a8ccc431ccff57b81bf349bf..pull/518380/head))
+Merge: [`d82607fe26ae214e3888025fbe783e6575de9baf`](https://github.com/NixOS/nixpkgs/commit/d82607fe26ae214e3888025fbe783e6575de9baf)
 
-I personally run the flake directly from upstream and maintain that along with the package in this repo.
-
-This allows me to run the latest commits from upstream so when I need to update nixpkgs it is very simple and smooth for me.
-
-What if we could just pull the upstream flake or other nix files and just use nixpkgs to wrap them? This way we can simply update upstream and this repo will be stripped down a bit to be just a wrapper to call upstream?
-
-I'm open to other suggestions but as it currently stands there is often breaking changes that have to not only be fixed twice, but often not caught until it's merged and causing issues.
-
-examples of this:
-https://github.com/ggml-org/llama.cpp/pull/22869
-https://github.com/NixOS/nixpkgs/pull/515820
-
-@booxter
-@dit7ya
-@philiptaron
-@xddxdd
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25602963161
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518404
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kord
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kord
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- kord
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- kord
+- tests.config-nix-unit
