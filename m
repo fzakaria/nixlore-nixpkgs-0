@@ -1,15 +1,15 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "nyx-lyb3ra" <nyx-lyb3ra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.reviewer-refocus-card: 0.3.0-unstable-2022-12-24 -> 0.1.0-temp-unstable-2022-12-24
-Date: Sat, 09 May 2026 23:30:57 +0000
-Message-ID: <518459.closed.1778369457@nixpkgs.nixlore.dev>
-In-Reply-To: <518459@nixpkgs.nixlore.dev>
-References: <518459@nixpkgs.nixlore.dev>
+Subject: Re: Request to remove: Highscore
+Date: Sat, 09 May 2026 23:39:29 +0000
+Message-ID: <518423.c4413962795@nixpkgs.nixlore.dev>
+In-Reply-To: <518423@nixpkgs.nixlore.dev>
+References: <518423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518459
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518423#issuecomment-4413962795
+X-GitHub-Login: nyx-lyb3ra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+i think that when submitting the initial PR, it would have been polite to check whether upstream was comfortable with distributing the software in its current state. additionally, consulting with them could have helped achieve optimal packaging by fine-tuning details that might not be entirely obvious to people who weren't involved in the development
