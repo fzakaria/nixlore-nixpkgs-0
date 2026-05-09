@@ -1,17 +1,30 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] steam-devices-udev-rules: 2025-10-18 -> 2026-04-16
-Date: Sat, 09 May 2026 11:48:05 +0000
-Message-ID: <518361.r4257731171@nixpkgs.nixlore.dev>
-In-Reply-To: <518361@nixpkgs.nixlore.dev>
-References: <518361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubal: init at 0.7.2
+Date: Sat, 09 May 2026 11:48:09 +0000
+Message-ID: <518335.rc3213100601@nixpkgs.nixlore.dev>
+In-Reply-To: <518335.patch.34f8ced5b3aa@nixpkgs.nixlore.dev>
+References: <518335@nixpkgs.nixlore.dev> <518335.patch.34f8ced5b3aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518361#pullrequestreview-4257731171
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518335#discussion_r3213100601
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+> diff --git a/pkgs/by-name/yu/yubal/web.nix b/pkgs/by-name/yu/yubal/web.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  nodejs,
+> +  git,
+> +  yubal,
+> +}:
+> +
+> +with builtins;
+> +with lib.sources;
+> +with lib.fetchers;
 
-Please target `release-25.11` instead.
+```suggestion
+```
+
+You should drop the first two as they don't seem to be needed and bring `lib.fetchers` down to its only use.
