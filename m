@@ -1,50 +1,42 @@
 From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aube: 1.8.0 -> 1.9.1
-Date: Sat, 09 May 2026 05:06:41 +0000
-Message-ID: <518270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aube: 1.8.0 -> 1.9.1
+Date: Sat, 09 May 2026 05:06:42 +0000
+Message-ID: <518270.patch.ace7cbee2f5d@nixpkgs.nixlore.dev>
+In-Reply-To: <518270@nixpkgs.nixlore.dev>
+References: <518270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518270/commits/ace7cbee2f5d624aefd7d42ee479764f80dc4927
 X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump aube to `1.9.1`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-@chillcicada
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518270
-base-commit: d043344a571d679dee9bec94b39c4648aea78d48
+ pkgs/by-name/au/aube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/au/aube/package.nix b/pkgs/by-name/au/aube/package.nix
+index ad4b6408c1e9..5a0aae0299f2 100644
+--- a/pkgs/by-name/au/aube/package.nix
++++ b/pkgs/by-name/au/aube/package.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "aube";
+-  version = "1.8.0";
++  version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "endevco";
+     repo = "aube";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GiWg0f1LMGH0yEr97w2+p6CpC9zv4ZmP19gMsBlc+8w=";
++    hash = "sha256-uwOEou6DH+bePNupYKmTc82xQV9T08bDmSPG9RU9yBk=";
+   };
+ 
+-  cargoHash = "sha256-0L8bPxICB816zjZ6k98gg9isHocbb2oSAtDi8o7rG3U=";
++  cargoHash = "sha256-CBI44O2iMwdMym+ZOO9MvJQ73n+12J6FjzIXAOQTGT0=";
+ 
+   nativeBuildInputs = [ cmake ]; # libz-ng-sys
+ 
