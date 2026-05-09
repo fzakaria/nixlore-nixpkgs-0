@@ -1,34 +1,29 @@
-From: "Plamper" <Plamper@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/plasma6: Auto rotate screen does not work
-Date: Sat, 09 May 2026 21:30:38 +0000
-Message-ID: <518448.c4413715221@nixpkgs.nixlore.dev>
-In-Reply-To: <518448@nixpkgs.nixlore.dev>
-References: <518448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcdps-log-manager: 1.15 -> 1.15.1
+Date: Sat, 09 May 2026 21:31:17 +0000
+Message-ID: <518484.c4413716439@nixpkgs.nixlore.dev>
+In-Reply-To: <518484@nixpkgs.nixlore.dev>
+References: <518484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518448#issuecomment-4413715221
-X-GitHub-Login: Plamper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518484#issuecomment-4413716439
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is related with the polkit thing I reported earlier https://github.com/NixOS/nixpkgs/issues/517804 
+@Blu3SoulsIT wants to merge this PR.
 
-I noticed these messages in my logs
-```
-‣ Type=error  Endian=l  Flags=1  Version=1 Cookie=2193  ReplyCookie=656  Timestamp="Sat 2026-05-09 21:26:10.693459 UTC"
-  Sender=:1.2  Destination=:1.11
-  ErrorName=org.freedesktop.systemd1.NoUnitForPID  ErrorMessage="PID 7263 does not belong to any loaded unit."
-  UniqueName=:1.2
-  MESSAGE "s" {
-          STRING "PID 7263 does not belong to any loaded unit.";
-  };
-```
-```
-‣ Type=error  Endian=l  Flags=1  Version=1 Cookie=33  ReplyCookie=78  Timestamp="Sat 2026-05-09 21:26:20.466958 UTC"
-  Sender=:1.5  Destination=:1.48
-  ErrorName=org.freedesktop.DBus.Error.AccessDenied  ErrorMessage="Not Authorized: Sensor claim not allowed"
-  UniqueName=:1.5
-  MESSAGE "s" {
-          STRING "Not Authorized: Sensor claim not allowed";
-  };```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Blu3SoulsIT is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Blu3SoulsIT is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
