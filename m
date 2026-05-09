@@ -1,17 +1,17 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
-Date: Sat, 09 May 2026 19:10:55 +0000
-Message-ID: <518355.c4413452911@nixpkgs.nixlore.dev>
-In-Reply-To: <518355@nixpkgs.nixlore.dev>
-References: <518355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_zen: 7.0.3-zen1 -> 7.0.5-zen1
+Date: Sat, 09 May 2026 19:15:40 +0000
+Message-ID: <518463.r4258385914@nixpkgs.nixlore.dev>
+In-Reply-To: <518463@nixpkgs.nixlore.dev>
+References: <518463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#issuecomment-4413452911
-X-GitHub-Login: Ra77a3l3-jar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518463#pullrequestreview-4258385914
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm unsure of the utility of this package manager. What does it do that nix doesn't?
+Approved.
 
-I found it usefull for some smaller repositories that not always have a flake
+Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
