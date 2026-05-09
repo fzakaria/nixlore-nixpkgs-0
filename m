@@ -1,94 +1,50 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "nerusuki" <nerusuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/iscsi-initiator: add option discoverType
-Date: Sat, 09 May 2026 19:00:59 +0000
-Message-ID: <518475.patch.519ddf2b0a08@nixpkgs.nixlore.dev>
-In-Reply-To: <518475@nixpkgs.nixlore.dev>
-References: <518475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] thcrap-steam-proton-wrapper: 0-unstable-2024-04-03 -> 0-unstable-2026-02-11
+Date: Sat, 09 May 2026 19:02:44 +0000
+Message-ID: <518476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518475/commits/519ddf2b0a0896af3ad80b96bab1540a1b9356a6
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518476
+X-GitHub-Login: nerusuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/iscsi/initiator.nix   | 20 ++++++++++++++++++-
- .../networking/iscsi/root-initiator.nix       | 19 +++++++++++++++++-
- 2 files changed, 37 insertions(+), 2 deletions(-)
+- Update to 0-unstable-2026-02-11
+- Update repo owner
+- Remove zenity dependency (see nerusuki/thcrap-steam-proton-wrapper#14)
 
-diff --git a/nixos/modules/services/networking/iscsi/initiator.nix b/nixos/modules/services/networking/iscsi/initiator.nix
-index 7a4ca5d58254..d7ebe927aea6 100644
---- a/nixos/modules/services/networking/iscsi/initiator.nix
-+++ b/nixos/modules/services/networking/iscsi/initiator.nix
-@@ -20,6 +20,24 @@ in
-       default = null;
-       description = "Portal to discover targets on";
-     };
-+
-+    discoverType = mkOption {
-+      description = ''
-+        Target discovery type.
-+        Change this if you want to discover your targes via an iSNS server
-+        or use the targets provided via firmware settings.
-+        See {manpage}`iscsiadm(8)`.
-+      '';
-+      default = "sendtargets";
-+      example = "sendtargets";
-+      type = enum [
-+        "st"
-+        "sendtargets"
-+        "isns"
-+        "fw"
-+      ];
-+    };
-+
-     name = mkOption {
-       type = str;
-       description = "Name of this iscsi initiator";
-@@ -81,7 +99,7 @@ in
-       wantedBy = [ "remote-fs.target" ];
-       serviceConfig.ExecStartPre =
-         mkIf (cfg.discoverPortal != null)
--          "${cfg.package}/bin/iscsiadm --mode discoverydb --type sendtargets --portal ${escapeShellArg cfg.discoverPortal} --discover";
-+          "${cfg.package}/bin/iscsiadm --mode discoverydb --type ${cfg.discoverType} --portal ${escapeShellArg cfg.discoverPortal} --discover";
-     };
- 
-     environment.systemPackages = [ cfg.package ];
-diff --git a/nixos/modules/services/networking/iscsi/root-initiator.nix b/nixos/modules/services/networking/iscsi/root-initiator.nix
-index 86396ae1e24f..9a93bfc0ed4f 100644
---- a/nixos/modules/services/networking/iscsi/root-initiator.nix
-+++ b/nixos/modules/services/networking/iscsi/root-initiator.nix
-@@ -43,6 +43,23 @@ in
-       type = nullOr str;
-     };
- 
-+    discoverType = mkOption {
-+      description = ''
-+        Target discovery type.
-+        Change this if you want to discover your targes via an iSNS server
-+        or use the targets provided via firmware settings.
-+        See {manpage}`iscsiadm(8)`.
-+      '';
-+      default = "sendtargets";
-+      example = "sendtargets";
-+      type = enum [
-+        "st"
-+        "sendtargets"
-+        "isns"
-+        "fw"
-+      ];
-+    };
-+
-     target = mkOption {
-       description = ''
-         Name of the iSCSI target to boot from.
-@@ -168,7 +185,7 @@ in
- 
-           iscsid --foreground --no-pid-file --debug ${toString cfg.logLevel} &
-           iscsiadm --mode discoverydb \
--            --type sendtargets \
-+            --type ${cfg.discoverType} \
-             --discover \
-             --portal ${escapeShellArg cfg.discoverPortal} \
-             --debug ${toString cfg.logLevel}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518476
+base-commit: 2e8afb433747d87eba54496f93f90f41ee1adeab
