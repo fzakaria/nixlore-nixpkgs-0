@@ -1,15 +1,15 @@
-From: "yuifm" <yuifm@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_steam:_Proton_11_(Wine_11)_DX12_games_fail_=E2=80=94_"Direc?= =?utf-8?q?tX_12_is_not_supported"?=
-Date: Sat, 09 May 2026 16:33:13 +0000
-Message-ID: <515660.c4413004293@nixpkgs.nixlore.dev>
-In-Reply-To: <515660@nixpkgs.nixlore.dev>
-References: <515660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: remove vendored Linux binaries on Darwin
+Date: Sat, 09 May 2026 19:21:44 +0000
+Message-ID: <515817.c4413473482@nixpkgs.nixlore.dev>
+In-Reply-To: <515817@nixpkgs.nixlore.dev>
+References: <515817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515660#issuecomment-4413004293
-X-GitHub-Login: yuifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515817#issuecomment-4413473482
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be fixed for me after updating.
+We're already on 0.73.0 in the latest master. I'm not sure what the problem is with koffi, can you elaborate and perhaps do that fix in a separate PR?
