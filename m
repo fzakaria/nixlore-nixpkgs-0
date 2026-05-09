@@ -1,27 +1,27 @@
 From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Sat, 09 May 2026 15:19:33 +0000
-Message-ID: <486412.c4412851198@nixpkgs.nixlore.dev>
-In-Reply-To: <486412@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 15:20:07 +0000
+Message-ID: <486412.rc3213342248@nixpkgs.nixlore.dev>
+In-Reply-To: <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev> <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-4412851198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r3213342248
 X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall;
+> +
+> +    install -Dm 0755 build/bin/spotiflac $out/bin/spotiflac
+> +
+> +    wrapProgram $out/bin/spotiflac \
+> +      --prefix PATH : ${lib.makeBinPath [ ffmpeg_7-headless ]}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486412`
-Commit: `67dba1864d0f9d4de52d65565011b1d4a59dd3de`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spotiflac
+does this not support the latest ffmpeg?
