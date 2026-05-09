@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyopen-wakeword: mark broken on aarch64-linux
-Date: Sat, 09 May 2026 13:52:29 +0000
-Message-ID: <518379.merged.1778334749@nixpkgs.nixlore.dev>
-In-Reply-To: <518379@nixpkgs.nixlore.dev>
-References: <518379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adlfs: 2026.4.0 -> 2026.5.0
+Date: Sat, 09 May 2026 13:56:15 +0000
+Message-ID: <518118.r4257860041@nixpkgs.nixlore.dev>
+In-Reply-To: <518118@nixpkgs.nixlore.dev>
+References: <518118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518379
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518118#pullrequestreview-4257860041
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0b24847db0bf84c2e7fa7bbc983b4c5847cf619.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
