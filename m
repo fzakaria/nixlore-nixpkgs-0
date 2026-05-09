@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-pinyin-minecraft: 0.1.20260325 -> 0.1.20260507
-Date: Sat, 09 May 2026 17:28:02 +0000
-Message-ID: <518446.patch.34e56569460e@nixpkgs.nixlore.dev>
-In-Reply-To: <518446@nixpkgs.nixlore.dev>
-References: <518446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 25.09.3 -> 25.09.4
+Date: Sat, 09 May 2026 17:28:17 +0000
+Message-ID: <518430.c4413125494@nixpkgs.nixlore.dev>
+In-Reply-To: <518430@nixpkgs.nixlore.dev>
+References: <518430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518446/commits/34e56569460eb6af66bf27a405a7113391693b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518430#issuecomment-4413125494
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-pinyin-minecraft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> 
+> Command: `nixpkgs-review pr 518430` Commit: [`f7c91d08f14a9aa2ff610a8b67d9a6638c4b2785`](https://github.com/NixOS/nixpkgs/commit/f7c91d08f14a9aa2ff610a8b67d9a6638c4b2785) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7c91d08f14a9aa2ff610a8b67d9a6638c4b2785..pull/518430/head)) Merge: [`18bbaaa97ef32531ed9c8d2831f2f1ca8c8e48db`](https://github.com/NixOS/nixpkgs/commit/18bbaaa97ef32531ed9c8d2831f2f1ca8c8e48db)
+> 
+> Logs: https://github.com/euank/nixpkgs-review-gha/actions/runs/25605606401
+> ### `x86_64-linux`
+> ✅ 10 packages built:
+> 
+> 
+> ### `aarch64-linux`
+> ✅ 10 packages built:
+> 
+> 
+> ### `x86_64-darwin` (sandbox = relaxed)
+> ❌ 8 packages failed to build:
+> 
+> 
+> ✅ 6 packages built:
+> 
+> 
+> ### `aarch64-darwin` (sandbox = relaxed)
+> ❌ 8 packages failed to build:
+> 
+> 
+> ✅ 6 packages built:
 
-diff --git a/pkgs/by-name/fc/fcitx5-pinyin-minecraft/package.nix b/pkgs/by-name/fc/fcitx5-pinyin-minecraft/package.nix
-index 4f5593c330e6..3768e285994b 100644
---- a/pkgs/by-name/fc/fcitx5-pinyin-minecraft/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-pinyin-minecraft/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "fcitx5-pinyin-minecraft";
--  version = "0.1.20260325";
-+  version = "0.1.20260507";
- 
-   src = fetchurl {
-     url = "https://github.com/oldherl/fcitx5-pinyin-minecraft/releases/download/${finalAttrs.version}/minecraft-cn.dict";
--    hash = "sha256-FjBqxj7VzzbZZCUIJHTBGoVZRDNvX/qQMPn0uaQHgDU=";
-+    hash = "sha256-5/bYexDb3lHuPZ4VpxruR0Aw9eKytfpk+S8mSGYiYEs=";
-   };
- 
-   dontUnpack = true;
+@euank  How did you make nixpkgs-review review the other architectures ? I used `nixpkgs-review pr --post-result 518430` and it only showed x86_64-linux
