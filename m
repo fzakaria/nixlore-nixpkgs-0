@@ -1,50 +1,40 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] steam-devices-udev-rules: 2025-10-18 -> 2026-04-16
-Date: Sat, 09 May 2026 11:47:48 +0000
-Message-ID: <518361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-14 -> 1.0.0.61-unstable-2026-04-16
+Date: Sat, 09 May 2026 11:47:49 +0000
+Message-ID: <518361.patch.39e85acdf124@nixpkgs.nixlore.dev>
+In-Reply-To: <518361@nixpkgs.nixlore.dev>
+References: <518361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518361/commits/39e85acdf124866d7762fa57e848fa09f88acd6d
 X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as request by @xela-zone in https://github.com/NixOS/nixpkgs/pull/512787
-
 (cherry picked from commit 04ac3a4d827c2c707f5eda9cff5ebd9e1ea115d1)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518361
-base-commit: 70b3fec1977b6b8438a1a1207a55169569a80cbe
+ pkgs/by-name/st/steam-devices-udev-rules/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
+index 8cbada2aa9ef..20a77335b614 100644
+--- a/pkgs/by-name/st/steam-devices-udev-rules/package.nix
++++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "steam-devices-udev-rules";
+-  version = "1.0.0.61-unstable-2025-10-18";
++  version = "1.0.0.61-unstable-2026-04-16";
+ 
+   src = fetchFromGitHub {
+     owner = "ValveSoftware";
+     repo = "steam-devices";
+-    rev = "4d7e6c1d8c54ec10fdb29daca679307ac5194825";
+-    hash = "sha256-KzDzZ03g1xil4G6yw67KGEHnWIWg6VZIkMy8n/kSgMs=";
++    rev = "39e7bd00f7a322e5165fd8f416b31d23daf6d385";
++    hash = "sha256-QjFyzSwqwzPz06Wcj7in91tlhaxgw0DydLgsjC+i6Lo=";
+   };
+ 
+   nativeBuildInputs = [
