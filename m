@@ -1,27 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] still: init at 0.0.9
-Date: Sat, 09 May 2026 15:18:43 +0000
-Message-ID: <518410.rc3213339745@nixpkgs.nixlore.dev>
-In-Reply-To: <518410.rc3213337547@nixpkgs.nixlore.dev>
-References: <518410@nixpkgs.nixlore.dev> <518410.rc3213337547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] steam-devices-udev-rules: 2025-10-18 -> 2026-04-16
+Date: Sat, 09 May 2026 15:20:18 +0000
+Message-ID: <518361.merged.1778340018@nixpkgs.nixlore.dev>
+In-Reply-To: <518361@nixpkgs.nixlore.dev>
+References: <518361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518410#discussion_r3213339745
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518361
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/still/package.nix b/pkgs/by-name/st/still/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    wayland
-> +    wayland-protocols
-> +  ];
-> +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  postInstallPhase = ''
-
-corrected
+Merged into release-25.11 as 46bcfbb218edd264ce091c602005e2e93fb8c600.
