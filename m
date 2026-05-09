@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.odc-stac: 0.5.2 -> .0.5.0
-Date: Sat, 09 May 2026 10:49:33 +0000
-Message-ID: <518352.patch.67d8b710d9b3@nixpkgs.nixlore.dev>
-In-Reply-To: <518352@nixpkgs.nixlore.dev>
-References: <518352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-04-08 -> 0-unstable-2026-05-07
+Date: Sat, 09 May 2026 10:57:20 +0000
+Message-ID: <518255.c4412356509@nixpkgs.nixlore.dev>
+In-Reply-To: <518255@nixpkgs.nixlore.dev>
+References: <518255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518352/commits/67d8b710d9b3c290b033d6423626cebc1e55bedb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518255#issuecomment-4412356509
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/odc-stac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@AndrewBastin wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/odc-stac/default.nix b/pkgs/development/python-modules/odc-stac/default.nix
-index e55ad75b3486..7a1be5d91684 100644
---- a/pkgs/development/python-modules/odc-stac/default.nix
-+++ b/pkgs/development/python-modules/odc-stac/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "odc-stac";
--  version = "0.5.2";
-+  version = ".0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "opendatacube";
-     repo = "odc-stac";
-     tag = "v${version}";
--    hash = "sha256-OlqUFyysbteZ+Ek48+F4U0YLrTx624974O7DnnUuxag=";
-+    hash = "sha256-1CKFIcBptbBDsOcRJMtrtw6usF4M75lDYtGml/71mKM=";
-   };
- 
-   build-system = [ flit-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: AndrewBastin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AndrewBastin is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
