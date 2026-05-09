@@ -1,32 +1,60 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdp-tools: enable parallel building
-Date: Sat, 09 May 2026 07:18:28 +0000
-Message-ID: <518296.patch.f61ec2773ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <518296@nixpkgs.nixlore.dev>
-References: <518296@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pi-coding-agent_=E2=86=92_0.70.5_=E2=86=92_0.73?= =?utf-8?q?.1?=
+Date: Sat, 09 May 2026 07:27:46 +0000
+Message-ID: <518297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518296/commits/f61ec2773ff5d21158b81109c6072a8d3f522c1d
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518297
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested at -j8.
----
- pkgs/by-name/xd/xdp-tools/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/xd/xdp-tools/package.nix b/pkgs/by-name/xd/xdp-tools/package.nix
-index 55284f9c2bab..1e5e8067a0a0 100644
---- a/pkgs/by-name/xd/xdp-tools/package.nix
-+++ b/pkgs/by-name/xd/xdp-tools/package.nix
-@@ -74,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "LIBDIR=$(lib)/lib"
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   postInstall = ''
-     # Note that even the static libxdp would refer to BPF_OBJECT_DIR ?=$(LIBDIR)/bpf
-     rm "$lib"/lib/*.a
+- Unstable (26.05)
+
+### Package name
+
+pi-coding-agent
+
+### Upstream version
+
+0.73.1
+
+### Nixpkgs version
+
+0.70.5
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Munksgaard 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/518297
