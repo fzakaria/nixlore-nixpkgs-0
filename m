@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] primesieve: 12.13 -> 12.14
-Date: Sat, 09 May 2026 12:15:32 +0000
-Message-ID: <518364.patch.cdbabe3a829a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] primecount: 8.2 -> 8.5
+Date: Sat, 09 May 2026 12:15:33 +0000
+Message-ID: <518364.patch.dc0051110e89@nixpkgs.nixlore.dev>
 In-Reply-To: <518364@nixpkgs.nixlore.dev>
 References: <518364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518364/commits/cdbabe3a829aa0aef2b13b3558b74c9c4101f473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518364/commits/dc0051110e89e53cf8908b1d2a705de1d1b954a4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/primesieve/package.nix | 4 ++--
+ pkgs/by-name/pr/primecount/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/primesieve/package.nix b/pkgs/by-name/pr/primesieve/package.nix
-index a275167e425a..6244932249dd 100644
---- a/pkgs/by-name/pr/primesieve/package.nix
-+++ b/pkgs/by-name/pr/primesieve/package.nix
+diff --git a/pkgs/by-name/pr/primecount/package.nix b/pkgs/by-name/pr/primecount/package.nix
+index efc9baf9a372..b567a09eecaf 100644
+--- a/pkgs/by-name/pr/primecount/package.nix
++++ b/pkgs/by-name/pr/primecount/package.nix
 @@ -9,13 +9,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "primesieve";
--  version = "12.13";
-+  version = "12.14";
+   pname = "primecount";
+-  version = "8.2";
++  version = "8.5";
  
    src = fetchFromGitHub {
      owner = "kimwalisch";
-     repo = "primesieve";
+     repo = "primecount";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-BO+hhTSF2KdkC8ctwHZQQeI/biF1yEDyR4lCi4QOB/I=";
-+    hash = "sha256-kokJJI1CdmKVEq/d+dRI3Q/n/3CiVdY6FKZFjx/hZpk=";
+-    hash = "sha256-Otf3+Gaq3g0JXnU/G+++eQCBHPOmed3YpUdp1G8ky2Y=";
++    hash = "sha256-o+oMC5Lnh1eCHj2gT0njyf6GNO1MfxjTrACQNePCjJ0=";
    };
  
    outputs = [
