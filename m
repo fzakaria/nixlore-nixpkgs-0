@@ -1,27 +1,55 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: 3.0.0 -> 3.1.0
-Date: Sat, 09 May 2026 20:29:36 +0000
-Message-ID: <518489.rc3213847926@nixpkgs.nixlore.dev>
-In-Reply-To: <518489.rc3213844253@nixpkgs.nixlore.dev>
-References: <518489@nixpkgs.nixlore.dev> <518489.rc3213844253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgformatter: 5.9 -> 5.10
+Date: Sat, 09 May 2026 20:35:29 +0000
+Message-ID: <518491.c4413615686@nixpkgs.nixlore.dev>
+In-Reply-To: <518491@nixpkgs.nixlore.dev>
+References: <518491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518489#discussion_r3213847926
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518491#issuecomment-4413615686
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-> @@ -36,16 +36,15 @@ buildNpmPackage (finalAttrs: {
-> [...]
->      # install proper version and branch info
->      echo "${finalAttrs.version}-nix" > apps/draupnir/version.txt
->      echo "main" > apps/draupnir/branch.txt
->  
->      # we already set the version and branch above
-> -    substituteInPlace apps/draupnir/package.json \
-> -      --replace-fail " && npm run describe-version && npm run describe-branch" ""
-> +    sed -i "/build:assets/d" apps/draupnir/package.json
+## `nixpkgs-review` result for [#518491](https://github.com/NixOS/nixpkgs/pull/518491)
 
-Particularly, i'm solely patching out the one place it's being called from, rather than making the entire key itself empty (which i'm surprised doesnt seem to make npm throw an error?)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518491`
+Commit: [`e2d94963a40b6c99fe92d1495f61dcacf6015d1e`](https://github.com/NixOS/nixpkgs/commit/e2d94963a40b6c99fe92d1495f61dcacf6015d1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e2d94963a40b6c99fe92d1495f61dcacf6015d1e..pull/518491/head))
+Merge: [`80dad398844fd15480cffb4c70008c7264e3510c`](https://github.com/NixOS/nixpkgs/commit/80dad398844fd15480cffb4c70008c7264e3510c)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/25611008375
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pgformatter
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pgformatter
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pgformatter
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pgformatter
+- tests.config-nix-unit
