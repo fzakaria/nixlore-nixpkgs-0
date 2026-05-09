@@ -1,33 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php82: 8.2.30 -> 8.2.31
-Date: Sat, 09 May 2026 00:34:55 +0000
-Message-ID: <518229.patch.5c91796d71ce@nixpkgs.nixlore.dev>
-In-Reply-To: <518229@nixpkgs.nixlore.dev>
-References: <518229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.plant: 2026.3.2 -> 2026.5.0
+Date: Sat, 09 May 2026 00:35:06 +0000
+Message-ID: <518226.c4410789653@nixpkgs.nixlore.dev>
+In-Reply-To: <518226@nixpkgs.nixlore.dev>
+References: <518226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518229/commits/5c91796d71cea600cdde91856fdbfc4443b7c21a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518226#issuecomment-4410789653
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 1ba5fb6976fb..48fbdf49da00 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -69,8 +69,8 @@ let
- in
- {
-   php82 = mkPhp {
--    version = "8.2.30";
--    hash = "sha256-EEggtsj8lZ3eSzNCE19CvavyRuhpGKFjgaF9hEfIZvo=";
-+    version = "8.2.31";
-+    hash = "sha256-lIGD+gTPJhybk2PAL0KJd7nd+MC/3/jo4fuoFu1XCAM=";
-   };
-   php83 = mkPhp {
-     version = "8.3.30";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518226`
+Commit: [`fde15f53336e3559ad072909ba6c584554b15e01`](https://github.com/NixOS/nixpkgs/commit/fde15f53336e3559ad072909ba6c584554b15e01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fde15f53336e3559ad072909ba6c584554b15e01..pull/518226/head))
+Merge: [`a8654e3fd12ff2759c5b862cefbc729491d63770`](https://github.com/NixOS/nixpkgs/commit/a8654e3fd12ff2759c5b862cefbc729491d63770)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25586250599
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.plant
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.plant
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
