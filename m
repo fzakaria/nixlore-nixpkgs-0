@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] perlPackages.CatalystPluginSession: 0.43 -> 0.44
-Date: Sat, 09 May 2026 11:04:52 +0000
-Message-ID: <518354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.CatalystPluginSession: 0.43 -> 0.44
+Date: Sat, 09 May 2026 11:04:53 +0000
+Message-ID: <518354.patch.368c9a3fdb8c@nixpkgs.nixlore.dev>
+In-Reply-To: <518354@nixpkgs.nixlore.dev>
+References: <518354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518354/commits/368c9a3fdb8c0c12c65efff64a97b56e0418e662
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #518339.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 205133dc07d74d876248c61937e51daba08a7c9d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518354
-base-commit: 70b3fec1977b6b8438a1a1207a55169569a80cbe
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d58e3ed08848..76dec0df365e 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -3955,10 +3955,10 @@ with self;
+ 
+   CatalystPluginSession = buildPerlPackage {
+     pname = "Catalyst-Plugin-Session";
+-    version = "0.43";
++    version = "0.44";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Plugin-Session-0.43.tar.gz";
+-      hash = "sha256-Xn180rlbH8IkS8buuPRPg11gPqB/WjkRCIHbYJKLFMQ=";
++      url = "mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Plugin-Session-0.44.tar.gz";
++      hash = "sha256-CSyNgOA1D5Jdx2XycsDuKPmSMAsU9bhphBIgTmyFfEI=";
+     };
+     buildInputs = [
+       TestDeep
+@@ -3967,6 +3967,7 @@ with self;
+     ];
+     propagatedBuildInputs = [
+       CatalystRuntime
++      CryptSysRandom
+       ObjectSignature
+     ];
+     meta = {
