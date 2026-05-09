@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 7.0.3-zen1 -> 7.0.5-zen1
-Date: Sat, 09 May 2026 18:22:55 +0000
-Message-ID: <518427.merged.1778350975@nixpkgs.nixlore.dev>
-In-Reply-To: <518427@nixpkgs.nixlore.dev>
-References: <518427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] php84: 8.4.20 -> 8.4.21
+Date: Sat, 09 May 2026 18:23:15 +0000
+Message-ID: <518461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518427
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 207379549134af31a799c1c584408bc90c65e24f.
+Bot-based backport to `release-25.11`, triggered by a label in #518057.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518461
+base-commit: 91b21cb845cd669bf332b21d06e560232a813d64
