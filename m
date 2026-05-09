@@ -1,46 +1,29 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddhx: add meta.mainProgram
-Date: Sat, 09 May 2026 05:17:17 +0000
-Message-ID: <518272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddhx: add meta.mainProgram
+Date: Sat, 09 May 2026 05:17:18 +0000
+Message-ID: <518272.patch.7a0d58a094f4@nixpkgs.nixlore.dev>
+In-Reply-To: <518272@nixpkgs.nixlore.dev>
+References: <518272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518272/commits/7a0d58a094f48fda68506d4b5c91028833b58138
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518272
-base-commit: d043344a571d679dee9bec94b39c4648aea78d48
+ pkgs/by-name/dd/ddhx/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/dd/ddhx/package.nix b/pkgs/by-name/dd/ddhx/package.nix
+index cae4b6a32653..efdeef33c25e 100644
+--- a/pkgs/by-name/dd/ddhx/package.nix
++++ b/pkgs/by-name/dd/ddhx/package.nix
+@@ -31,5 +31,6 @@ buildDubPackage (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.ryand56 ];
+     platforms = lib.platforms.unix;
++    mainProgram = "ddhx";
+   };
+ })
