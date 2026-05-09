@@ -1,20 +1,29 @@
-From: "lnk3" <lnk3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webeep-sync: 1.0.3-unstable-2026-03-24 -> 1.0.3
-Date: Sat, 09 May 2026 21:30:35 +0000
-Message-ID: <508522.c4413715112@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 21:55:41 +0000
+Message-ID: <508522.c4413759250@nixpkgs.nixlore.dev>
 In-Reply-To: <508522@nixpkgs.nixlore.dev>
 References: <508522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508522#issuecomment-4413715112
-X-GitHub-Login: lnk3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508522#issuecomment-4413759250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I compiled it, checked it and it works.
-It opens, logins and fetches the files.
+@lnk3 wants to merge this PR.
 
-New version didn't change the warnings on my setup.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :x: PR is not a draft
+- :x: lnk3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lnk3 is a maintainer of all touched packages on the master branch.
 
-@NixOS/nixpkgs-merge-bot merge
+:x: Pull Request could not be merged (#305350)
