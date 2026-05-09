@@ -1,39 +1,47 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goimapnotify: 2.5.4 -> 2.5.5
-Date: Sat, 09 May 2026 18:32:53 +0000
-Message-ID: <518464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goimapnotify: 2.5.4 -> 2.5.5
+Date: Sat, 09 May 2026 18:32:54 +0000
+Message-ID: <518464.patch.03962f8d79c0@nixpkgs.nixlore.dev>
+In-Reply-To: <518464@nixpkgs.nixlore.dev>
+References: <518464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518464/commits/03962f8d79c0c689f445763e6efdc049f5210904
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 2.5.5
-
-Adjust source file paths for substitutions.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518464
-base-commit: aeb1679075972bf4acc8866c60994a76f1ed0d62
+ pkgs/by-name/go/goimapnotify/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/goimapnotify/package.nix b/pkgs/by-name/go/goimapnotify/package.nix
+index 74691cb85186..7a467144d0d7 100644
+--- a/pkgs/by-name/go/goimapnotify/package.nix
++++ b/pkgs/by-name/go/goimapnotify/package.nix
+@@ -7,20 +7,20 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "goimapnotify";
+-  version = "2.5.4";
++  version = "2.5.5";
+ 
+   src = fetchFromGitLab {
+     owner = "shackra";
+     repo = "goimapnotify";
+     tag = finalAttrs.version;
+-    hash = "sha256-6hsepgXdG+BSSKTVics2459qUxYPIHKNqm2yq8UJXks=";
++    hash = "sha256-kPyL6sObr1WvCjjGJZk2Rk4YsY4rH836OzXP/MEgpL0=";
+   };
+ 
+   vendorHash = "sha256-5cZzaCoOR1R7iST0q3GaJbYIbKKEigeWqhp87maOL04=";
+ 
+   postPatch = ''
+-    for f in command.go command_test.go; do
+-      substituteInPlace $f --replace '"sh"' '"${runtimeShell}"'
++    for f in internal/util/command.go internal/util/command_test.go; do
++      substituteInPlace $f --replace-fail '"sh"' '"${runtimeShell}"'
+     done
+   '';
+ 
