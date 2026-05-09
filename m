@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chainsaw: 2.15.0 -> 2.16.0
-Date: Sat, 09 May 2026 14:24:22 +0000
-Message-ID: <518389.merged.1778336662@nixpkgs.nixlore.dev>
-In-Reply-To: <518389@nixpkgs.nixlore.dev>
-References: <518389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deebot-client: 18.2.0 -> 18.3.0
+Date: Sat, 09 May 2026 14:25:19 +0000
+Message-ID: <518382.merged.1778336719@nixpkgs.nixlore.dev>
+In-Reply-To: <518382@nixpkgs.nixlore.dev>
+References: <518382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518382
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd5d55e015067e24250f8ff8204de696b5e09b54.
+Merged into master as b172e47de6d8012253fdba74d2af8c2b45a51a3d.
