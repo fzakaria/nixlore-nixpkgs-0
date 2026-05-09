@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 7.9.3970.60 -> 7.9.3970.64
-Date: Sat, 09 May 2026 19:42:27 +0000
-Message-ID: <518481.patch.de8d9b21bb6b@nixpkgs.nixlore.dev>
-In-Reply-To: <518481@nixpkgs.nixlore.dev>
-References: <518481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sourmash: fix build by using system rocksdb
+Date: Sat, 09 May 2026 19:44:15 +0000
+Message-ID: <518451.c4413519509@nixpkgs.nixlore.dev>
+In-Reply-To: <518451@nixpkgs.nixlore.dev>
+References: <518451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518481/commits/de8d9b21bb6b1dbd1943e47cc5e87d150846bcb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518451#issuecomment-4413519509
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index dd18a2d425b8..0e6a6aba443c 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -67,7 +67,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "7.9.3970.60";
-+  version = "7.9.3970.64";
- 
-   suffix =
-     {
-@@ -80,8 +80,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-2ZI1M1G/l5wRd+vfcc189NWURyVQp05mTCtwk+cEYpU=";
--        x86_64-linux = "sha256-nZn51rotZ8s/tu86OXbBb7LMwqcZPhEvLtfqIOJM1qg=";
-+        aarch64-linux = "sha256-51Lsbs1Vv8Qy9aBUxPzfadpKia+PHnBjptHY4LSN1Mo=";
-+        x86_64-linux = "sha256-WJn7vmIPJ7/e0UG2uoNedji/Vd0QTY2LNJMBNqTF9Po=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518451`
+Commit: [`a2c95b29b6c3428f6d494d63a6fa20da06ebf84a`](https://github.com/NixOS/nixpkgs/commit/a2c95b29b6c3428f6d494d63a6fa20da06ebf84a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a2c95b29b6c3428f6d494d63a6fa20da06ebf84a..pull/518451/head))
+Merge: [`d654a0e3745b78eea0076361f59038f11aedc497`](https://github.com/NixOS/nixpkgs/commit/d654a0e3745b78eea0076361f59038f11aedc497)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25609757425
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.sourmash
+- python313Packages.sourmash.dist
+- python314Packages.sourmash
+- python314Packages.sourmash.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.sourmash
+- python313Packages.sourmash.dist
+- python314Packages.sourmash
+- python314Packages.sourmash.dist
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.sourmash
+- python313Packages.sourmash.dist
+- python314Packages.sourmash
+- python314Packages.sourmash.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.sourmash
+- python313Packages.sourmash.dist
+- python314Packages.sourmash
+- python314Packages.sourmash.dist
+- tests.config-nix-unit
