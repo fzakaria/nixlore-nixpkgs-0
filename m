@@ -1,15 +1,27 @@
-From: "cappuccinocosmico" <cappuccinocosmico@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
-Date: Fri, 08 May 2026 23:06:54 +0000
-Message-ID: <510027.c4410494503@nixpkgs.nixlore.dev>
-In-Reply-To: <510027@nixpkgs.nixlore.dev>
-References: <510027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mas: add updateScript
+Date: Sat, 09 May 2026 12:15:42 +0000
+Message-ID: <509753.rc3213129240@nixpkgs.nixlore.dev>
+In-Reply-To: <509753.patch.cb0155c34e05@nixpkgs.nixlore.dev>
+References: <509753@nixpkgs.nixlore.dev> <509753.patch.cb0155c34e05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#issuecomment-4410494503
-X-GitHub-Login: cappuccinocosmico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509753#discussion_r3213129240
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah sorry, I was able to get a PR merged into emissary that lets us have a single binary with both webui and the native UI installed. However, that fix probably won't be availible until the next 0.4.1 or 0.5.0 release, So I was planning on waiting for that to drop then add the nixos modules after that. Although one alternative would just be to disable the Native UI, add the options now, and enable it after the patch drops
+> diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
+> @@ -8,31 +8,27 @@
+> [...]
+> +        # nix store prefetch-file https://github.com/mas-cli/mas/releases/download/v$VERSION/mas-$VERSION-$ARCH.pkg
+> +        x86_64-darwin = fetchurl {
+> +          url = "https://github.com/mas-cli/mas/releases/download/v${finalAttrs.version}/mas-${finalAttrs.version}-x86_64.pkg";
+> +          hash = "sha256-7+iDBr4GG5bdTuAlAmMQkEkIzVgLo2+DEdravClaLtQ=";
+> +        };
+> +        aarch64-darwin = fetchurl {
+> +          url = "https://github.com/mas-cli/mas/releases/download/v${finalAttrs.version}/mas-${finalAttrs.version}-arm64.pkg";
+> +          hash = "sha256-BZ9UE8H28kjqiMNdLDUUyC9madR4rBV1mLUGyj6ol3Y=";
+
+why does your version have the URL in this bit? isn't the previous one dryer?
