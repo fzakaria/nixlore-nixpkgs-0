@@ -1,15 +1,15 @@
-From: "StealthBadger747" <StealthBadger747@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] headplane: 0.6.1 -> 0.6.2
-Date: Sat, 09 May 2026 02:26:32 +0000
-Message-ID: <515299.c4411127386@nixpkgs.nixlore.dev>
-In-Reply-To: <515299@nixpkgs.nixlore.dev>
-References: <515299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: 2026.03.18 -> 2026.04.27
+Date: Sat, 09 May 2026 03:02:18 +0000
+Message-ID: <515198.c4411223013@nixpkgs.nixlore.dev>
+In-Reply-To: <515198@nixpkgs.nixlore.dev>
+References: <515198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515299#issuecomment-4411127386
-X-GitHub-Login: StealthBadger747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515198#issuecomment-4411223013
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edwtjo since you reviewed the last one
+Mergable and works but on linux only. Darwin is still broken since it would need #505834
