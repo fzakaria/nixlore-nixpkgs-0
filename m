@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 13.7.0 -> 13.8.2
-Date: Sat, 09 May 2026 13:57:40 +0000
-Message-ID: <518392.c4412687185@nixpkgs.nixlore.dev>
-In-Reply-To: <518392@nixpkgs.nixlore.dev>
-References: <518392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dalfox: 2.12.0 -> 2.13.0
+Date: Sat, 09 May 2026 13:59:59 +0000
+Message-ID: <518391.c4412691575@nixpkgs.nixlore.dev>
+In-Reply-To: <518391@nixpkgs.nixlore.dev>
+References: <518391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518392#issuecomment-4412687185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518391#issuecomment-4412691575
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 518392`
-Commit: `8608306fb48f16e453aa817540c6f7800fffe835`
+Command: `nixpkgs-review pr 518391`
+Commit: `1d6b342ccdf71e2e12fed6789a83810afe9f5d57`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- cnspec
+- dalfox
 - tests.config-nix-unit
