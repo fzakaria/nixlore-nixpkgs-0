@@ -1,48 +1,53 @@
-From: "timasoft" <timasoft@users.noreply.github.com>
+From: "timasoft" <tima.klester@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprviz: 0.8.4 -> 0.9.0
-Date: Sat, 09 May 2026 19:45:35 +0000
-Message-ID: <518482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprviz: 0.8.4 -> 0.9.0
+Date: Sat, 09 May 2026 19:45:36 +0000
+Message-ID: <518482.patch.abd7d84ee147@nixpkgs.nixlore.dev>
+In-Reply-To: <518482@nixpkgs.nixlore.dev>
+References: <518482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518482/commits/abd7d84ee147dd7aac6a030e24362ec4427eab51
 X-GitHub-Login: timasoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/timasoft/hyprviz/releases/tag/v0.9.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518482
-base-commit: 79426d72f3d218120a7d018a754a027033c186ad
+ pkgs/by-name/hy/hyprviz/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hyprviz/package.nix b/pkgs/by-name/hy/hyprviz/package.nix
+index 59414bac320b..eae6af039dd8 100644
+--- a/pkgs/by-name/hy/hyprviz/package.nix
++++ b/pkgs/by-name/hy/hyprviz/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hyprviz";
+-  version = "0.8.4";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "timasoft";
+     repo = "hyprviz";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UvFtZzQuUgqxY/pMfFaMEM/5VRJuMjSBOXiViwLB0TE=";
++    hash = "sha256-d1JNCCzCpJw646VrwSdrj175F4w4AsAfvGv4CnCEEv4=";
+   };
+ 
+-  cargoHash = "sha256-QuwxJw77ccUnvHcPNrPD5EwgZ3MJV4VvGb7MtUnYu88=";
++  cargoHash = "sha256-Wjk1nqSoqeHvdTRzoRl3NTJIB5Chp14Cm/6weniVwiI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -35,7 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   postInstall = ''
+-    install -Dm644 hyprviz.desktop -t $out/share/applications
++    install -Dm644 assets/hyprviz.desktop -t $out/share/applications
++    install -Dm644 assets/hyprviz.svg -t $out/share/icons/hicolor/scalable/apps
++    install -Dm644 assets/hyprviz.png -t $out/share/icons/hicolor/256x256/apps
+   '';
+ 
+   meta = {
