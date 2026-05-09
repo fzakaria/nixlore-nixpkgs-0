@@ -1,51 +1,23 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {rizin,cutter}: migrate to by-name
-Date: Sat, 09 May 2026 15:05:50 +0000
-Message-ID: <518409.c4412823890@nixpkgs.nixlore.dev>
-In-Reply-To: <518409@nixpkgs.nixlore.dev>
-References: <518409@nixpkgs.nixlore.dev>
+Subject: Re: llama-cpp: upstream and nixpkgs repo inconsistencies
+Date: Sat, 09 May 2026 15:06:17 +0000
+Message-ID: <518404.c4412824751@nixpkgs.nixlore.dev>
+In-Reply-To: <518404@nixpkgs.nixlore.dev>
+References: <518404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518409#issuecomment-4412823890
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518404#issuecomment-4412824751
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> As a side note, even if our derivation were to be a verbatim copy of the upstream one, I'd still expect our maintainers to validate the quality of the package in nixpkgs context, which may be different from the upstream one.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This is a given, this is a shortcut not a cure all. I test all the packages I maintain directly before I push the changes for review.
 
-Command: `nixpkgs-review pr 518409`
-Commit: [`3ee2e78c0d681ffd02481770c98c72c69d49d9f6`](https://github.com/NixOS/nixpkgs/commit/3ee2e78c0d681ffd02481770c98c72c69d49d9f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ee2e78c0d681ffd02481770c98c72c69d49d9f6..pull/518409/head))
-Merge: [`d6c6166714e7d5447f5c296872bee771698cab93`](https://github.com/NixOS/nixpkgs/commit/d6c6166714e7d5447f5c296872bee771698cab93)
+Current cards on the table, we don't have a clear path forward. There is compromises no matter which one we pick.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/25604131627
+I've also opened an issue here to hear what the upstream maintainers think about this issue: https://github.com/ggml-org/llama.cpp/issues/22872
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
+I presume neither repo wants to be on the short end of the stick so to speak.
