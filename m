@@ -1,91 +1,46 @@
-From: "John Chadwick" <john@jchw.io>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deadbeefPlugins.vgmstream: init at 2026-05-09.1
-Date: Sat, 09 May 2026 06:15:09 +0000
-Message-ID: <518283.patch.2c292acccc51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadbeefPlugins.vgmstream: init at 2026-05-09.1
+Date: Sat, 09 May 2026 06:21:40 +0000
+Message-ID: <518283.c4411705910@nixpkgs.nixlore.dev>
 In-Reply-To: <518283@nixpkgs.nixlore.dev>
 References: <518283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518283/commits/2c292acccc512d5f46e5ce5001670ed1bb3f79de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518283#issuecomment-4411705910
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/deadbeef/plugins/vgmstream.nix      | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix b/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
-new file mode 100644
-index 000000000000..a1f12f970a93
---- /dev/null
-+++ b/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  deadbeef,
-+  vgmstream,
-+  mpg123,
-+  libvorbis,
-+  ffmpeg,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "deadbeef-vgmstream-plugin";
-+  version = "2026-05-09.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "jchv";
-+    repo = "deadbeef-vgmstream";
-+    rev = finalAttrs.version;
-+    hash = "sha256-dR1TEx61jnprEQokHRX/mi3WvbS+CVp4VIMlutX6uS8=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    deadbeef
-+    mpg123
-+    libvorbis
-+    ffmpeg.dev
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  makeFlags = [ "DEADBEEF_ROOT=${deadbeef}" ];
-+  installFlags = [ "DEADBEEF_ROOT=$(out)" ];
-+
-+  postUnpack = ''
-+    rm -rf $sourceRoot/vgmstream
-+    cp --no-preserve=mode,ownership -LR ${vgmstream.src} $sourceRoot/vgmstream
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Streaming video game music decoder plugin for the DeaDBeeF music player";
-+    homepage = "https://github.com/jchv/deadbeef-vgmstream";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.jchw ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a92df04ddae7..a0d0a347ea7c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9114,6 +9114,7 @@ with pkgs;
-     musical-spectrum = callPackage ../applications/audio/deadbeef/plugins/musical-spectrum.nix { };
-     statusnotifier = callPackage ../applications/audio/deadbeef/plugins/statusnotifier.nix { };
-     playlist-manager = callPackage ../applications/audio/deadbeef/plugins/playlist-manager.nix { };
-+    vgmstream = callPackage ../applications/audio/deadbeef/plugins/vgmstream.nix { };
-     waveform-seekbar = callPackage ../applications/audio/deadbeef/plugins/waveform-seekbar.nix { };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518283`
+Commit: [`4f7333b37bd9d3129880ae617fde994695327dda`](https://github.com/NixOS/nixpkgs/commit/4f7333b37bd9d3129880ae617fde994695327dda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f7333b37bd9d3129880ae617fde994695327dda..pull/518283/head))
+Merge: [`a0f6145d105558e3a999770162fc9a70b5b4f7c5`](https://github.com/NixOS/nixpkgs/commit/a0f6145d105558e3a999770162fc9a70b5b4f7c5)
+
+Logs: https://github.com/jchw-forks/nixpkgs-review-gha/actions/runs/25593888443
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-518283-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-jchw.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs-review-gha-jchw.cachix.org-1:byUGMejZX29xJwAi/bE1KTC0CQs6QVGAMb4g/kFGsYk=
+  ' \
+  /nix/store/ssbnm4m0z3m8sacgcmbyv5ps1lxl3ynm-deadbeef-vgmstream-plugin-2026-05-09
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- deadbeefPlugins.vgmstream
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
