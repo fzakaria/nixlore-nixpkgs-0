@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hx-lsp: 0.2.11 -> 0.3.0
-Date: Sat, 09 May 2026 20:16:31 +0000
-Message-ID: <518490.patch.392335f00937@nixpkgs.nixlore.dev>
-In-Reply-To: <518490@nixpkgs.nixlore.dev>
-References: <518490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pgformatter: 5.9 -> 5.10
+Date: Sat, 09 May 2026 20:23:20 +0000
+Message-ID: <518491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518490/commits/392335f00937948841dde11a18877b084a9f5e34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518491
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hx/hx-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/darold/pgFormatter/releases/tag/v5.10
+Diff: https://github.com/darold/pgFormatter/compare/v5.9...v5.10
 
-diff --git a/pkgs/by-name/hx/hx-lsp/package.nix b/pkgs/by-name/hx/hx-lsp/package.nix
-index 3d2a23d3883c..65a837577621 100644
---- a/pkgs/by-name/hx/hx-lsp/package.nix
-+++ b/pkgs/by-name/hx/hx-lsp/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hx-lsp";
--  version = "0.2.11";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "erasin";
-     repo = "hx-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-wTilbEK3BZehklAd+3SS2tW/vc8WEeMPUsYdDVRC/Ho=";
-+    hash = "sha256-EsyGOIPRE39tPWzybcFLNymb+n9ZCdK/zyOgPYOHf+8=";
-   };
- 
--  cargoHash = "sha256-dcGInrfWftClvzrxYZvrazm+IWWRfOZmxDJPKwu7GwM=";
-+  cargoHash = "sha256-fR5KUm1o10xHrwBv5pPWYe5hpGOp4QKoHZ2dQYlhDCY=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518491
+base-commit: 79426d72f3d218120a7d018a754a027033c186ad
