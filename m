@@ -1,13 +1,13 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Thu, 07 May 2026 10:23:26 +0000
-Message-ID: <486412.c4396273903@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 15:19:33 +0000
+Message-ID: <486412.c4412851198@nixpkgs.nixlore.dev>
 In-Reply-To: <486412@nixpkgs.nixlore.dev>
 References: <486412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-4396273903
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-4412851198
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
