@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "StealthBadger747" <StealthBadger747@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-cli: 3.32.2 -> 3.40.0
-Date: Sat, 09 May 2026 02:18:18 +0000
-Message-ID: <515287.merged.1778293098@nixpkgs.nixlore.dev>
-In-Reply-To: <515287@nixpkgs.nixlore.dev>
-References: <515287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] headplane: 0.6.1 -> 0.6.2
+Date: Sat, 09 May 2026 02:26:32 +0000
+Message-ID: <515299.c4411127386@nixpkgs.nixlore.dev>
+In-Reply-To: <515299@nixpkgs.nixlore.dev>
+References: <515299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515287
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515299#issuecomment-4411127386
+X-GitHub-Login: StealthBadger747
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4717a10e3017054f3fde18c132aeaeb63fa6597.
+@edwtjo since you reviewed the last one
