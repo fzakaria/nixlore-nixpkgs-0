@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.virtualjaguar: 0-unstable-2026-05-01 -> 0-unstable-2026-05-09
-Date: Sat, 09 May 2026 18:34:22 +0000
-Message-ID: <518467.patch.088ecfbd8d56@nixpkgs.nixlore.dev>
-In-Reply-To: <518467@nixpkgs.nixlore.dev>
-References: <518467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogihome: 1.27.1 -> 1.27.2
+Date: Sat, 09 May 2026 18:34:30 +0000
+Message-ID: <518447.c4413368876@nixpkgs.nixlore.dev>
+In-Reply-To: <518447@nixpkgs.nixlore.dev>
+References: <518447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518467/commits/088ecfbd8d5694f1a26a949ff8de8ba327daf005
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518447#issuecomment-4413368876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/emulators/libretro/cores/virtualjaguar.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix b/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix
-index d33c0938c749..642318609d7b 100644
---- a/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix
-+++ b/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "virtualjaguar";
--  version = "0-unstable-2026-05-01";
-+  version = "0-unstable-2026-05-09";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "virtualjaguar-libretro";
--    rev = "e04f953915731c15f5f9cb9b8ae44630c901f23f";
--    hash = "sha256-jjF3vyVuxViyZP1wbxZduBhURYylGdS3BKxzKnPBm7Q=";
-+    rev = "18828045f76a803206ebffc9b8d57842287b7552";
-+    hash = "sha256-lHQsApSoZNvyTp6D3lOBHyLCQ321cirUVXZRHXvIdP4=";
-   };
- 
-   makefile = "Makefile";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
