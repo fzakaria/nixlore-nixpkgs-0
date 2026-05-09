@@ -1,51 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] d-seams: fix missing cstdint include
-Date: Sat, 09 May 2026 08:32:31 +0000
-Message-ID: <518319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] d-seams: fix missing cstdint include
+Date: Sat, 09 May 2026 08:32:32 +0000
+Message-ID: <518319.patch.6d7ba26b22b2@nixpkgs.nixlore.dev>
+In-Reply-To: <518319@nixpkgs.nixlore.dev>
+References: <518319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518319/commits/6d7ba26b22b2892b7631f3e837becdae103136d9
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/326967267)](https://hydra.nixos.org/build/326967267)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518319
-base-commit: e4d84e0e4293e6ca35481a57530ea9680e7d93d1
+ pkgs/by-name/d-/d-seams/cxxopts-cstdint.patch | 11 +++++++++++
+ pkgs/by-name/d-/d-seams/package.nix           |  2 ++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/by-name/d-/d-seams/cxxopts-cstdint.patch
+
+diff --git a/pkgs/by-name/d-/d-seams/cxxopts-cstdint.patch b/pkgs/by-name/d-/d-seams/cxxopts-cstdint.patch
+new file mode 100644
+index 000000000000..0ffb08bfab16
+--- /dev/null
++++ b/pkgs/by-name/d-/d-seams/cxxopts-cstdint.patch
+@@ -0,0 +1,11 @@
++diff --git a/src/include/external/cxxopts.hpp b/src/include/external/cxxopts.hpp
++--- a/src/include/external/cxxopts.hpp
+++++ b/src/include/external/cxxopts.hpp
++@@ -26,6 +26,7 @@ THE SOFTWARE.
++ #define CXXOPTS_HPP_INCLUDED
++
++ #include <cctype>
+++#include <cstdint>
++ #include <cstring>
++ #include <exception>
++ #include <iostream>
+diff --git a/pkgs/by-name/d-/d-seams/package.nix b/pkgs/by-name/d-/d-seams/package.nix
+index fdb927462723..7c325f0571f2 100644
+--- a/pkgs/by-name/d-/d-seams/package.nix
++++ b/pkgs/by-name/d-/d-seams/package.nix
+@@ -36,6 +36,8 @@ clangStdenv.mkDerivation rec {
+       url = "https://github.com/d-SEAMS/seams-core/commit/f6156057e43d0aa1a0df9de67d8859da9c30302d.patch";
+       hash = "sha256-PLbT1lqdw+69lIHH96MPcGRjfIeZyb88vc875QLYyqw=";
+     })
++    # Add missing <cstdint> include for uint8_t in vendored cxxopts.
++    ./cxxopts-cstdint.patch
+   ];
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
