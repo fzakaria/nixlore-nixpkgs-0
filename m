@@ -1,29 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.26.0 -> 1.26.8
-Date: Sat, 09 May 2026 16:57:13 +0000
-Message-ID: <518419.c4413053550@nixpkgs.nixlore.dev>
-In-Reply-To: <518419@nixpkgs.nixlore.dev>
-References: <518419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: fix cross compilation
+Date: Sat, 09 May 2026 16:57:14 +0000
+Message-ID: <518426.c4413053584@nixpkgs.nixlore.dev>
+In-Reply-To: <518426@nixpkgs.nixlore.dev>
+References: <518426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518419#issuecomment-4413053550
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518426#issuecomment-4413053584
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chewblacka wants to merge this PR.
+The darwin failures are due to a failing dependency (open-policy-agent)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chewblacka is a maintainer of all touched packages on the master branch.
+## `nixpkgs-review` result
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518426`
+Commit: [`b35ccea051c8e1193e322640c879bc8484634846`](https://github.com/NixOS/nixpkgs/commit/b35ccea051c8e1193e322640c879bc8484634846) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b35ccea051c8e1193e322640c879bc8484634846..pull/518426/head))
+Merge: [`9f16252e51ada65cbba7b982d63298665b80db83`](https://github.com/NixOS/nixpkgs/commit/9f16252e51ada65cbba7b982d63298665b80db83)
+
+Logs: https://github.com/flashonfire/nixpkgs-review-gha/actions/runs/25605404914
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- matrix-authentication-service
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- matrix-authentication-service
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
