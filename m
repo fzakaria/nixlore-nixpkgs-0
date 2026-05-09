@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ultrastardx: 2026.4.0 -> 2026.5.0
-Date: Sat, 09 May 2026 09:01:42 +0000
-Message-ID: <518329.patch.876ed91b2288@nixpkgs.nixlore.dev>
-In-Reply-To: <518329@nixpkgs.nixlore.dev>
-References: <518329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komari-agent: 1.1.93 -> 1.2.0
+Date: Sat, 09 May 2026 09:03:25 +0000
+Message-ID: <518327.c4412108005@nixpkgs.nixlore.dev>
+In-Reply-To: <518327@nixpkgs.nixlore.dev>
+References: <518327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518329/commits/876ed91b2288f9f7046468bbafe3981a48172637
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518327#issuecomment-4412108005
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ul/ultrastardx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@mlyxshi wants to merge this PR.
 
-diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
-index 3d593a3c0a46..49896127df7f 100644
---- a/pkgs/by-name/ul/ultrastardx/package.nix
-+++ b/pkgs/by-name/ul/ultrastardx/package.nix
-@@ -45,13 +45,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ultrastardx";
--  version = "2026.4.0";
-+  version = "2026.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "UltraStar-Deluxe";
-     repo = "USDX";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/FT5UP+Usd1vyAyRnXOBs5iT76sqdiSBhoyC4bGKmEw=";
-+    hash = "sha256-67tWYCN2dRtll/XgG8uqqoRUoiNl4/Ne/MHmL7Y3j40=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: mlyxshi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mlyxshi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
