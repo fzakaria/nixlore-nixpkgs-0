@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.plant: 2026.3.2 -> 2026.5.0
-Date: Sat, 09 May 2026 12:21:52 +0000
-Message-ID: <518226.merged.1778329312@nixpkgs.nixlore.dev>
-In-Reply-To: <518226@nixpkgs.nixlore.dev>
-References: <518226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubal: init at 0.7.2
+Date: Sat, 09 May 2026 12:22:01 +0000
+Message-ID: <518335.rc3213135571@nixpkgs.nixlore.dev>
+In-Reply-To: <518335.patch.34f8ced5b3aa@nixpkgs.nixlore.dev>
+References: <518335@nixpkgs.nixlore.dev> <518335.patch.34f8ced5b3aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518226
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518335#discussion_r3213135571
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8375b2a831d62f2ddab0d65fb376d1b095116a0.
+> diff --git a/pkgs/by-name/yu/yubal/cli.nix b/pkgs/by-name/yu/yubal/cli.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  sourceRoot = "source/packages/yubal";
+> +  pyproject = true;
+> +
+> +  build-system = [
+> +    uv-build
+> +  ];
+> +
+> +  dontUsePythonImportsCheck = true;
+
+```suggestion
+  pythonImportsCheck = [ "yubal" ];
+```
