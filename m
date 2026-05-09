@@ -1,15 +1,17 @@
-From: "Sandesh282" <Sandesh282@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fanwood, aileron, go-font: use installFonts hook
-Date: Sat, 09 May 2026 22:42:14 +0000
-Message-ID: <518127.c4413875494@nixpkgs.nixlore.dev>
-In-Reply-To: <518127@nixpkgs.nixlore.dev>
-References: <518127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.3.0 -> 2.3.2
+Date: Sat, 09 May 2026 22:42:38 +0000
+Message-ID: <518429.r4258586068@nixpkgs.nixlore.dev>
+In-Reply-To: <518429@nixpkgs.nixlore.dev>
+References: <518429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518127#issuecomment-4413875494
-X-GitHub-Login: Sandesh282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518429#pullrequestreview-4258586068
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient Done.
+Approved.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
