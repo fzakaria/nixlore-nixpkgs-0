@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-14 -> 1.0.0.61-unstable-2026-04-16
-Date: Sat, 09 May 2026 11:40:27 +0000
-Message-ID: <512787.c4412433939@nixpkgs.nixlore.dev>
-In-Reply-To: <512787@nixpkgs.nixlore.dev>
-References: <512787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anydesk: add missing aarch64 dependencies (wayland, libepoxy, libxkbcommon) and package update
+Date: Sat, 09 May 2026 21:35:58 +0000
+Message-ID: <513039.merged.1778362558@nixpkgs.nixlore.dev>
+In-Reply-To: <513039@nixpkgs.nixlore.dev>
+References: <513039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512787#issuecomment-4412433939
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513039
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-512787-to-release-25.11 origin/release-25.11
-cd .worktree/backport-512787-to-release-25.11
-git switch --create backport-512787-to-release-25.11
-git cherry-pick -x 04ac3a4d827c2c707f5eda9cff5ebd9e1ea115d1
-```
+Merged into master as c03cf7e71b92ea2d752234f436e3719c03250ee6.
