@@ -1,12 +1,12 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Sat, 09 May 2026 13:41:03 +0000
-Message-ID: <514876.rc3213220758@nixpkgs.nixlore.dev>
-In-Reply-To: <514876.patch.12538cf64146@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev> <514876.patch.12538cf64146@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 14:58:56 +0000
+Message-ID: <514876.rc3213309657@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.rc3211848679@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.rc3211848679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3213220758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3213309657
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
 > @@ -0,0 +1,248 @@
 > [...]
-> +    singular
-> +    texinfo
-> +    time
-> +    topcom
-> +    xz
-> +  ];
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +    $out/bin/M2 --check 1
+> +    runHook postInstallCheck
+> +  '';
 > +
-> +  nativeBuildInputs = [
+> +  doInstallCheck = true;
+> +
 
-```suggestion
-  nativeBuildInputs = [
-    emacs-nox
-```
-I don't use Emacs so I can't test it, but adding it here lets the build install a bunch of files under `$out/share/emacs/site-lisp`.
+Oops these fail if `M2` can't create the `$HOME/.Macaulay2` directory.
+
+Adding `writableTmpDirAsHomeHook` should fix that.
