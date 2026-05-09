@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.onedrive-personal-sdk: 0.1.7 -> 1.1.1
+Subject: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_zen: 7.0.3-zen1 -> 7.0.5-zen1
 Date: Sat, 09 May 2026 18:23:26 +0000
-Message-ID: <518462.patch.cb4d5db0fcbf@nixpkgs.nixlore.dev>
-In-Reply-To: <518462@nixpkgs.nixlore.dev>
-References: <518462@nixpkgs.nixlore.dev>
+Message-ID: <518463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518462/commits/cb4d5db0fcbffa23d3ba3efb9137b6245eb37d66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/onedrive-personal-sdk/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #518427.
 
-diff --git a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-index a8c0e4075e5b..cac560705d2b 100644
---- a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-+++ b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "onedrive-personal-sdk";
--  version = "0.1.7";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "onedrive-personal-sdk";
-     tag = "v${version}";
--    hash = "sha256-V95lfq8GnuitdFbY8MPpX0kyvj8Gx24W2NFeKp0FsSo=";
-+    hash = "sha256-wWFqK3JlwZRQ8l36AWR/QQccn3lEayylOs1CYuuCRro=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518463
+base-commit: 91b21cb845cd669bf332b21d06e560232a813d64
