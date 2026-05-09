@@ -1,35 +1,34 @@
-From: "beauremus" <beauremus@users.noreply.github.com>
+From: "Beau Harrison" <3767966+beauremus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] porymap: init at 6.3.1
-Date: Sat, 09 May 2026 04:41:45 +0000
-Message-ID: <518264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add beauremus
+Date: Sat, 09 May 2026 04:41:46 +0000
+Message-ID: <518264.patch.c06386bc4a31@nixpkgs.nixlore.dev>
+In-Reply-To: <518264@nixpkgs.nixlore.dev>
+References: <518264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518264/commits/c06386bc4a31154bdfaf86d77ab44efa3bf8091a
 X-GitHub-Login: beauremus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Porymap is a custom map editor for the Pokémon generation 3 decompilation projects (pokeruby, pokeemerald, pokefirered).
-
-https://github.com/huderlem/porymap
-
-## Features:
-- Built with Qt 6.
-- Automatically extracts the application icon from project resources during build.
-- Includes a desktop entry for application launchers.
-- Wrapped with GTK 3 schemas to ensure native file dialogs work correctly on Linux.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Manual verification of the GUI and file dialogs (fixed GIO/GTK schema errors).
-- [ ] Ran `nixpkgs-review` on this PR. (Optional, but recommended if you have it installed).
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits `CONTRIBUTING.md`, `pkgs/README.md`, `maintainers/README.md` and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518264
-base-commit: f9a6e62010275d2f3d721b775554340bf7cb8c8d
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 612d969dccb8..40490cd0b507 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3250,6 +3250,11 @@
+     email = "close.line3633@fastmail.com";
+     keys = [ { fingerprint = "FAD9F10819FA179515CD1B9FAFD359B057CEEE04"; } ];
+   };
++  beauremus = {
++    github = "beauremus";
++    githubId = 3767966;
++    name = "Beau Harrison";
++  };
+   beeb = {
+     name = "Valentin Bersier";
+     email = "hi@beeb.li";
