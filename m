@@ -1,15 +1,15 @@
-From: "gediminasel" <gediminasel@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbdd: unstable-2021-04-26 -> unstable-2025-08-10
-Date: Sat, 09 May 2026 22:20:13 +0000
-Message-ID: <518514.closed.1778365213@nixpkgs.nixlore.dev>
-In-Reply-To: <518514@nixpkgs.nixlore.dev>
-References: <518514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.newrelic_newrelic: 3.85.1 -> 3.87.1
+Date: Sat, 09 May 2026 22:23:56 +0000
+Message-ID: <518499.merged.1778365436@nixpkgs.nixlore.dev>
+In-Reply-To: <518499@nixpkgs.nixlore.dev>
+References: <518499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518514
-X-GitHub-Login: gediminasel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518499
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as eb27ee023747501ac176536a2605e19e9142eb24.
