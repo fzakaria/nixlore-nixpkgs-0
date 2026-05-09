@@ -1,33 +1,33 @@
-From: "singhc7" <singhc7@users.noreply.github.com>
+From: "timasoft" <timasoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apftool-rs: 0-unstable-2024-01-05 -> 1.2.3
-Date: Sat, 09 May 2026 20:14:59 +0000
-Message-ID: <518486.c4413576948@nixpkgs.nixlore.dev>
-In-Reply-To: <518486@nixpkgs.nixlore.dev>
-References: <518486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprviz: 0.8.4 -> 0.9.0
+Date: Sat, 09 May 2026 20:16:19 +0000
+Message-ID: <518482.c4413579655@nixpkgs.nixlore.dev>
+In-Reply-To: <518482@nixpkgs.nixlore.dev>
+References: <518482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518486#issuecomment-4413576948
-X-GitHub-Login: singhc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518482#issuecomment-4413579655
+X-GitHub-Login: timasoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#518482](https://github.com/NixOS/nixpkgs/pull/518482)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 518486`
-Commit: [`113b30e9ddb31f6b04daf127b0a408821a45f671`](https://github.com/NixOS/nixpkgs/commit/113b30e9ddb31f6b04daf127b0a408821a45f671) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/113b30e9ddb31f6b04daf127b0a408821a45f671..pull/518486/head))
-Merge: [`699845efa4485db25212c9533af66e749ee80081`](https://github.com/NixOS/nixpkgs/commit/699845efa4485db25212c9533af66e749ee80081)
+Command: `nixpkgs-review pr 518482`
+Commit: [`abd7d84ee147dd7aac6a030e24362ec4427eab51`](https://github.com/NixOS/nixpkgs/commit/abd7d84ee147dd7aac6a030e24362ec4427eab51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abd7d84ee147dd7aac6a030e24362ec4427eab51..pull/518482/head))
+Merge: [`1967176f3ec136b5dc5beaa8a93d8d071e7d202d`](https://github.com/NixOS/nixpkgs/commit/1967176f3ec136b5dc5beaa8a93d8d071e7d202d)
 
-Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/25610612887
+Logs: https://github.com/timasoft/nixpkgs-review-gha/actions/runs/25610589734
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- apftool-rs
+- hyprviz
 - tests.config-nix-unit
 
 ---
@@ -35,19 +35,5 @@ Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/25610612887
 
   :white_check_mark: 2 packages built:
 
-- apftool-rs
-- tests.config-nix-unit
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
+- hyprviz
 - tests.config-nix-unit
