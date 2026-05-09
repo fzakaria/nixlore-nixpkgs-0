@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.parametrize-from-file: 0.20.0 -> 0.21.0
-Date: Sat, 09 May 2026 16:41:10 +0000
-Message-ID: <518437.patch.227821fcf7a2@nixpkgs.nixlore.dev>
-In-Reply-To: <518437@nixpkgs.nixlore.dev>
-References: <518437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zebrafy: drop
+Date: Sat, 09 May 2026 16:42:12 +0000
+Message-ID: <518435.c4413022344@nixpkgs.nixlore.dev>
+In-Reply-To: <518435@nixpkgs.nixlore.dev>
+References: <518435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518437/commits/227821fcf7a238ba79b6d62379b0c8f3910c3364
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518435#issuecomment-4413022344
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/parametrize-from-file/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/parametrize-from-file/default.nix b/pkgs/development/python-modules/parametrize-from-file/default.nix
-index c57aa21ffd47..5357b0b5bc4b 100644
---- a/pkgs/development/python-modules/parametrize-from-file/default.nix
-+++ b/pkgs/development/python-modules/parametrize-from-file/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "parametrize-from-file";
--  version = "0.20.0";
-+  version = "0.21.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "parametrize_from_file";
--    hash = "sha256-t4WLNDkC/ErBnOGK6FoYIfjoL/zF9MxPThJtGM1nUL4=";
-+    hash = "sha256-keKsnkMyk9du7TGvJhZXP2EpLqOKkz8vxrRzWXyGg0U=";
-   };
- 
-   # patch out coveralls since it doesn't provide us value
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518435`
+Commit: [`3e46f3f12cb7cc8670a8a5a9804daae277999521`](https://github.com/NixOS/nixpkgs/commit/3e46f3f12cb7cc8670a8a5a9804daae277999521) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e46f3f12cb7cc8670a8a5a9804daae277999521..pull/518435/head))
+Merge: [`e85e6f6072889715f21aa0991530758bf73e0094`](https://github.com/NixOS/nixpkgs/commit/e85e6f6072889715f21aa0991530758bf73e0094)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25606121835
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python314Packages.zebrafy
+- python314Packages.zebrafy.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python314Packages.zebrafy
+- python314Packages.zebrafy.dist
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python314Packages.zebrafy
+- python314Packages.zebrafy.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python314Packages.zebrafy
+- python314Packages.zebrafy.dist
+- tests.config-nix-unit
