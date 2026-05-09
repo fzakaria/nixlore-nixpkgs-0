@@ -1,49 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deebot-client: 18.2.0 -> 18.3.0
-Date: Sat, 09 May 2026 13:28:20 +0000
-Message-ID: <518382.patch.312117d9fba2@nixpkgs.nixlore.dev>
-In-Reply-To: <518382@nixpkgs.nixlore.dev>
-References: <518382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cf-xarray: 0.10.11 -> 0.11.0
+Date: Sat, 09 May 2026 13:28:29 +0000
+Message-ID: <518383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518382/commits/312117d9fba29862e8631be2d6479104076afd43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518383
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DeebotUniverse/client.py/compare/18.2.0...18.3.0
+Diff: https://github.com/xarray-contrib/cf-xarray/compare/v0.10.11...v0.11.0
 
-Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/18.3.0
+Changelog: https://github.com/xarray-contrib/cf-xarray/releases/tag/v0.11.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 7ccba3536c87..6357af360a4f 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "deebot-client";
--  version = "18.2.0";
-+  version = "18.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -31,12 +31,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = finalAttrs.version;
--    hash = "sha256-t9ODbQhbJvnXfdWbnmjAqO6DQnJ+MzM8TD24KAs7NZ4=";
-+    hash = "sha256-dQh98CIEbxpRga2BbB8X1KtGZ18jvVv4DhyJ1LFNNuw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-9GitKi4NEsXiKXN1cV2NDpOydUkOsAjIWo4QaL254y0=";
-+    hash = "sha256-MNMLOF3j+bGEhDeRln5wLOG6gY+ssSQqrb8vdmyJdtA=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/518383
+base-commit: d267c298846e3915361dffb343d8525df99a6b34
