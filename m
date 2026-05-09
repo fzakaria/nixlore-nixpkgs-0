@@ -1,19 +1,22 @@
-From: "coolGi69" <coolGi69@users.noreply.github.com>
+From: "techouse" <techouse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nirimod: init at 0-unstable-2026-07-27
-Date: Sat, 09 May 2026 03:34:43 +0000
-Message-ID: <511328.r4256590920@nixpkgs.nixlore.dev>
-In-Reply-To: <511328@nixpkgs.nixlore.dev>
-References: <511328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envq: init at 0.1.3
+Date: Sat, 09 May 2026 07:18:20 +0000
+Message-ID: <511164.rc3212715792@nixpkgs.nixlore.dev>
+In-Reply-To: <511164.rc3209343897@nixpkgs.nixlore.dev>
+References: <511164@nixpkgs.nixlore.dev> <511164.rc3209343897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511328#pullrequestreview-4256590920
-X-GitHub-Login: coolGi69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511164#discussion_r3212715792
+X-GitHub-Login: techouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -26867,6 +26818,12 @@
+>      githubId = 4541968;
+>      name = "Nova King";
+>    };
+> +  techouse = {
 
-LGTM, and works on my computer!
-
-Reviewed-by: coolGi69 <coolGi69@users.noreply.github.com>
+Done! :)
