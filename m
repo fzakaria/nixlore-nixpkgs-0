@@ -1,50 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyopen-wakeword: mark broken on aarch64-linux
-Date: Sat, 09 May 2026 13:07:01 +0000
-Message-ID: <518379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyopen-wakeword: mark broken on aarch64-linux
+Date: Sat, 09 May 2026 13:07:02 +0000
+Message-ID: <518379.patch.e7a51bcfc04c@nixpkgs.nixlore.dev>
+In-Reply-To: <518379@nixpkgs.nixlore.dev>
+References: <518379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518379/commits/e7a51bcfc04c28808e8ea38e7adb08eebe5c6206
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Breaks in the tests when calling into libtensorflowlite.so.
-
-https://cache.nixos.org/log/mzgmdnlmfpscpxfw7krxv6y9dpm23gz0-python3.13-pyopen-wakeword-1.1.0.drv
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518379
-base-commit: f0b9b0dacd9ba64605b1dba20907c6141ee1c144
+ .../python-modules/pyopen-wakeword/default.nix           | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyopen-wakeword/default.nix b/pkgs/development/python-modules/pyopen-wakeword/default.nix
+index ba225efb1611..9c005c2640bd 100644
+--- a/pkgs/development/python-modules/pyopen-wakeword/default.nix
++++ b/pkgs/development/python-modules/pyopen-wakeword/default.nix
+@@ -22,6 +22,7 @@ buildPythonPackage rec {
+   };
+ 
+   postPatch = ''
++    # install pre-compiled libtensorflowlite
+     python ./script/copy_lib
+   '';
+ 
+@@ -46,8 +47,12 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    # elftools.common.exceptions.ELFError: Magic number does not match
+-    broken = stdenv.hostPlatform.isDarwin;
++    broken =
++      # elftools.common.exceptions.ELFError: Magic number does not match
++      stdenv.hostPlatform.isDarwin
++      ||
++        # segfaults when calling into libtensorflowlite
++        stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
+     description = "Alternative Python library for openWakeWord";
+     homepage = "https://github.com/rhasspy/pyopen-wakeword";
+     changelog = "https://github.com/rhasspy/pyopen-wakeword/blob/${src.tag}/CHANGELOG.md";
