@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-mcp: 2.19.0 -> 2.21.0
-Date: Sat, 09 May 2026 17:10:32 +0000
-Message-ID: <518441.patch.fb895c95ab2c@nixpkgs.nixlore.dev>
-In-Reply-To: <518441@nixpkgs.nixlore.dev>
-References: <518441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: fix cross compilation
+Date: Sat, 09 May 2026 17:11:27 +0000
+Message-ID: <518426.c4413082264@nixpkgs.nixlore.dev>
+In-Reply-To: <518426@nixpkgs.nixlore.dev>
+References: <518426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518441/commits/fb895c95ab2cf2646aec9b7417fa0c4f261715eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518426#issuecomment-4413082264
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo-mcp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Cross-compile nixpkgs-review:
 
-diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
-index e500e2e981d7..427d28139dff 100644
---- a/pkgs/by-name/fo/forgejo-mcp/package.nix
-+++ b/pkgs/by-name/fo/forgejo-mcp/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "forgejo-mcp";
--  version = "2.19.0";
-+  version = "2.21.0";
- 
-   src = fetchFromCodeberg {
-     owner = "goern";
-     repo = "forgejo-mcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5bFqM2SGKexB9DvS6NYeuRZ/xiPGQcKgKf8Il62y09Q=";
-+    hash = "sha256-LXO9x9TdDGu00/9OiFtMyknn8gq56QKn68+KzQRaZOo=";
-   };
- 
-   vendorHash = "sha256-5CV4drUaYKtZ/RoydAatblhsqU8VWYzYByjhcb9KZVY=";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518426 --pkgs=pkgsCross.aarch64-multiplatform --package matrix-authentication-service`
+Commit: `b35ccea051c8e1193e322640c879bc8484634846`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsCross.aarch64-multiplatform.matrix-authentication-service
