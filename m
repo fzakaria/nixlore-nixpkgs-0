@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] constructium: 2026-04-12 -> 2026-09-21
-Date: Sat, 09 May 2026 06:43:22 +0000
-Message-ID: <518288.patch.d9550d537aab@nixpkgs.nixlore.dev>
-In-Reply-To: <518288@nixpkgs.nixlore.dev>
-References: <518288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.rchitect: 0.4.9 -> 0.4.10
+Date: Sat, 09 May 2026 06:43:56 +0000
+Message-ID: <518289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518288/commits/d9550d537aab1c0c3263bfb62d7359bba9403e99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/open-relay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #516576.
 
-diff --git a/pkgs/data/fonts/open-relay/default.nix b/pkgs/data/fonts/open-relay/default.nix
-index 7ba7ecca9749..310461aab4db 100644
---- a/pkgs/data/fonts/open-relay/default.nix
-+++ b/pkgs/data/fonts/open-relay/default.nix
-@@ -11,13 +11,13 @@ let
-     { directory, meta }:
-     stdenvNoCC.mkDerivation (finalAttrs: {
-       pname = "open-relay-${name}";
--      version = "2026-04-12";
-+      version = "2026-09-21";
- 
-       src = fetchFromGitHub {
-         owner = "kreativekorp";
-         repo = "open-relay";
-         tag = finalAttrs.version;
--        hash = "sha256-UI3JP/5Os7xWB07dwlEpWuDMG1awpsOr0itmZpxGtyg=";
-+        hash = "sha256-1xNZHN0WaQQ/HYsDrq1JEsybMLTcsqJUJIvMnJCYSV8=";
-       };
- 
-       sourceRoot = "${finalAttrs.src.name}/${directory}";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518289
+base-commit: b24034905ce412ed8ff35425cfbee3ed309b241d
