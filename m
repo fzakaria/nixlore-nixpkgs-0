@@ -1,15 +1,60 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Green-D-683" <Green-D-683@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
-Date: Sat, 09 May 2026 23:05:46 +0000
-Message-ID: <518519.r4258601424@nixpkgs.nixlore.dev>
-In-Reply-To: <518519@nixpkgs.nixlore.dev>
-References: <518519@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_textidote_0.8.3_=E2=86=92_0.9?=
+Date: Sat, 09 May 2026 23:07:30 +0000
+Message-ID: <518522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519#pullrequestreview-4258601424
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518522
+X-GitHub-Login: Green-D-683
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @alyssais wrt Musl 1.2.6.
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+textidote
+
+### Upstream version
+
+0.9
+
+### Nixpkgs version
+
+0.8.3
+
+### Changelog
+
+https://github.com/sylvainhalle/textidote/releases/tag/v0.9
+
+### Additional context
+
+Current packaged version is from 2021, v0.9 was released in March, providing several years of bugfixes and new features. It also supports newer versions of java.
+
+### Notify maintainers
+
+@magneticflux- 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/518522
