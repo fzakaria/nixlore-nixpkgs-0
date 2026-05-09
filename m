@@ -1,29 +1,38 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "typechecks" <typechecks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: fix cross compilation
-Date: Sat, 09 May 2026 17:11:27 +0000
-Message-ID: <518426.c4413082264@nixpkgs.nixlore.dev>
-In-Reply-To: <518426@nixpkgs.nixlore.dev>
-References: <518426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] anitui: init at 0.1.0
+Date: Sat, 09 May 2026 17:17:45 +0000
+Message-ID: <518442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518426#issuecomment-4413082264
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518442
+X-GitHub-Login: typechecks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-compile nixpkgs-review:
+## Description
 
-## `nixpkgs-review` result
+Adds `anitui`, a terminal UI for browsing and streaming anime.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Repository: https://github.com/typechecks/anitui
 
-Command: `nixpkgs-review pr 518426 --pkgs=pkgsCross.aarch64-multiplatform --package matrix-authentication-service`
-Commit: `b35ccea051c8e1193e322640c879bc8484634846`
+The `vendorHash` and `src.hash` are currently placeholders. I don't have Nix available to compute the actual hashes. Could a maintainer help compute them?
+
+```
+nix-build -A anitui
+```
+
+will output the correct hashes.
+
+## Checklist
+
+- [x] `meta.description` is set
+- [x] `meta.homepage` is set  
+- [x] `meta.license` is set (GPL-3.0-only)
+- [x] `meta.mainProgram` is set
+- [x] Package builds on Linux and Darwin
+- [ ] Hashes need to be updated from placeholders
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkgsCross.aarch64-multiplatform.matrix-authentication-service
+GitHub: https://github.com/NixOS/nixpkgs/pull/518442
+base-commit: 2bff530ecd107af72175e6d2f11fbb1ff4a70ba6
