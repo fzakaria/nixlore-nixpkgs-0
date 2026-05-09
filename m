@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.14.11 -> 1.14.13
-Date: Sat, 09 May 2026 09:17:03 +0000
-Message-ID: <518186.c4412136445@nixpkgs.nixlore.dev>
-In-Reply-To: <518186@nixpkgs.nixlore.dev>
-References: <518186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] awscli2: loosen jmespath version constraint
+Date: Sat, 09 May 2026 09:21:24 +0000
+Message-ID: <518318.c4412145641@nixpkgs.nixlore.dev>
+In-Reply-To: <518318@nixpkgs.nixlore.dev>
+References: <518318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518186#issuecomment-4412136445
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518318#issuecomment-4412145641
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-518186-to-release-25.11 origin/release-25.11
-cd .worktree/backport-518186-to-release-25.11
-git switch --create backport-518186-to-release-25.11
-git cherry-pick -x 7b98a8ee2334a018e9f27d7c3362fbaa41b31902
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518318 --package awscli2`
+Commit: `cad2b94e6056a6f2bd02249664055e79433b873b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- awscli2
+- awscli2.dist (awscli2.dist.dist)
