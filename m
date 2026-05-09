@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Plamper" <Plamper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.opentelekomcloud_opentelekomcloud: 1.36.64 -> 1.36.65
-Date: Sat, 09 May 2026 22:23:56 +0000
-Message-ID: <518488.merged.1778365436@nixpkgs.nixlore.dev>
-In-Reply-To: <518488@nixpkgs.nixlore.dev>
-References: <518488@nixpkgs.nixlore.dev>
+Subject: Re: nixos/plasma6: Auto rotate screen does not work
+Date: Sat, 09 May 2026 22:27:39 +0000
+Message-ID: <518448.c4413850921@nixpkgs.nixlore.dev>
+In-Reply-To: <518448@nixpkgs.nixlore.dev>
+References: <518448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518488
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518448#issuecomment-4413850921
+X-GitHub-Login: Plamper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44079e07b69fb3f3f8ba634eef3d853d86d1de5a.
+My kwin somehow seems not owned by my session
+
+```
+gdbus call --system \
+        --dest org.freedesktop.login1 \
+        --object-path /org/freedesktop/login1 \
+        --method org.freedesktop.login1.Manager.GetSessionByPID \
+        "$(pgrep kwin_wayland | head -1)"
+Error: GDBus.Error:org.freedesktop.login1.NoSessionForPID: PID 2685 does not belong to any known session
+```
