@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 150.0 -> 150.0.1
-Date: Sat, 09 May 2026 06:31:43 +0000
-Message-ID: <517761.c4411730031@nixpkgs.nixlore.dev>
-In-Reply-To: <517761@nixpkgs.nixlore.dev>
-References: <517761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.128.0 -> 0.130.0
+Date: Sat, 09 May 2026 06:47:42 +0000
+Message-ID: <517953.c4411766423@nixpkgs.nixlore.dev>
+In-Reply-To: <517953@nixpkgs.nixlore.dev>
+References: <517953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517761#issuecomment-4411730031
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517953#issuecomment-4411766423
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #518287
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517953`
+Commit: `569c783e73ef5067bd1a225f20ac5d5102219345`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
