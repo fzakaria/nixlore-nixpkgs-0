@@ -1,15 +1,27 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: 14.3.0 -> 15.2.0
-Date: Sat, 09 May 2026 20:54:20 +0000
-Message-ID: <513783.c4413650067@nixpkgs.nixlore.dev>
-In-Reply-To: <513783@nixpkgs.nixlore.dev>
-References: <513783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv.mkDerivation: follow-up performance improvements
+Date: Sat, 09 May 2026 20:56:05 +0000
+Message-ID: <513858.rc3213880914@nixpkgs.nixlore.dev>
+In-Reply-To: <513858.rc3213730344@nixpkgs.nixlore.dev>
+References: <513858@nixpkgs.nixlore.dev> <513858.rc3213730344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513783#issuecomment-4413650067
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858#discussion_r3213880914
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like [v15.2](https://github.com/TechnitiumSoftware/DnsServer/blob/master/CHANGELOG.md#version-152) got released with some further fixes.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -468,24 +468,44 @@ let
+> [...]
+> -        );
+> +        buildBuildOutputs =
+> +          if depsBuildBuild == [ ] then
+> +            [ ]
+> +          else
+> +            map (drv: getDev drv.__spliced.buildBuild or drv) (
+> +              checkDependencyList "depsBuildBuild" depsBuildBuild
+> +            );
+
+If `!isSingularDependency dep`, then `getDev (dep.__spliced.${splicedName} or dep)` isn’t right?
