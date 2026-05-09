@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmsquic: 2.5.7 -> 2.5.8
-Date: Sat, 09 May 2026 01:55:48 +0000
-Message-ID: <518246.patch.c24eb315d2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <518246@nixpkgs.nixlore.dev>
-References: <518246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.linode_linode: 3.11.0 -> 3.12.0
+Date: Sat, 09 May 2026 01:58:33 +0000
+Message-ID: <518240.merged.1778291913@nixpkgs.nixlore.dev>
+In-Reply-To: <518240@nixpkgs.nixlore.dev>
+References: <518240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518246/commits/c24eb315d2fcbc390015adfa1d611fb6ba5bf7e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518240
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmsquic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libmsquic/package.nix b/pkgs/by-name/li/libmsquic/package.nix
-index 10976ba9c5e7..7ccd441c975e 100644
---- a/pkgs/by-name/li/libmsquic/package.nix
-+++ b/pkgs/by-name/li/libmsquic/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmsquic";
--  version = "2.5.7";
-+  version = "2.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "msquic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BLqCilX6B2yinLJB5zTnIU9q6QK/7lWhEe7VgTerB1E=";
-+    hash = "sha256-IOPKIjJVZUBU13YkL7C7c9Y6cA9L62FYRKvFiXWTeLE=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as 67d18561bfe53cee9d84a19cb5c0be3c8ef5c186.
