@@ -1,52 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] windsurf: 2.1.32 -> 2.2.17
-Date: Sat, 09 May 2026 23:03:59 +0000
-Message-ID: <518521.patch.f0307e3717d4@nixpkgs.nixlore.dev>
-In-Reply-To: <518521@nixpkgs.nixlore.dev>
-References: <518521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
+Date: Sat, 09 May 2026 23:05:33 +0000
+Message-ID: <518519.rc3214017942@nixpkgs.nixlore.dev>
+In-Reply-To: <518519.patch.c87a95cbd3a3@nixpkgs.nixlore.dev>
+References: <518519@nixpkgs.nixlore.dev> <518519.patch.c87a95cbd3a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518521/commits/f0307e3717d472c810fe132e131b3bffddaf3ed8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519#discussion_r3214017942
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/windsurf/info.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -351,7 +351,18 @@ let
+> [...]
+> +    # In clang the support for -mtls-dialect has been added in 19.1.0, x86's gnu2 added in the same version:
+> +    #   https://github.com/llvm/llvm-project/commit/36b4a9ccd9f7e04010476e6b2a311f2052a4ac20
+> +    # This could be enabled in default in GCC via --with-tls since https://gcc.gnu.org/cgit/gcc/commit/?id=96a291c4bb0b8a00b0a125e6a60f60072ffe53a7 (GCC 16). No equivalent build-time option for LLVM yet.
+> +    ++ optional (
+> +      (targetPlatform ? gcc.tls-dialect)
+> +      && (isClang -> versionAtLeast ccVersion "19.1")
+> +      && (targetPlatform.isRiscV && isGNU -> versionAtLeast ccVersion "15.1")
+> +    ) "-mtls-dialect=${targetPlatform.gcc.tls-dialect}";
 
-diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
-index f7fc93208281..08a8e1f7c79d 100644
---- a/pkgs/by-name/wi/windsurf/info.json
-+++ b/pkgs/by-name/wi/windsurf/info.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "version": "2.1.32",
-+    "version": "2.2.17",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/63e54ba26dd2a1b975c172966dff80bad8ae74c7/Windsurf-darwin-arm64-2.1.32.zip",
--    "sha256": "0d7ee912cc619678b5d68115f3dfa11a2581d134032410a887babbb595b613fd"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/a65d6c4e1fd335336d7a0b601099811667e184ca/Windsurf-darwin-arm64-2.2.17.zip",
-+    "sha256": "af7b195ab35e88a34be38edebabd8adedc6fa53cb67955571d86f338ba47f6bc"
-   },
-   "x86_64-darwin": {
--    "version": "2.1.32",
-+    "version": "2.2.17",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/63e54ba26dd2a1b975c172966dff80bad8ae74c7/Windsurf-darwin-x64-2.1.32.zip",
--    "sha256": "b33d23e38ed15aa11570086c95d1fadddb47635b81571fa82612000c3d5f8d22"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/a65d6c4e1fd335336d7a0b601099811667e184ca/Windsurf-darwin-x64-2.2.17.zip",
-+    "sha256": "6799fa251e55c0860b61867835b0258cb0bf8f7e47f5804893734571380f7740"
-   },
-   "x86_64-linux": {
--    "version": "2.1.32",
-+    "version": "2.2.17",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/63e54ba26dd2a1b975c172966dff80bad8ae74c7/Windsurf-linux-x64-2.1.32.tar.gz",
--    "sha256": "b2b8d1644f8684feaa21326d93829f79319381c439fd88663ee570966954d626"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/a65d6c4e1fd335336d7a0b601099811667e184ca/Windsurf-linux-x64-2.2.17.tar.gz",
-+    "sha256": "9593de6b22e85190788185b033d1f4f1ad013c36e1cc737c3696f430fbbeeb54"
-   }
- }
+I wonder if it makes sense to just hardcode the platform logic here if we’re hoping that we can make it a compiler default in future. If we could fully abstract it away it would be one thing, but `targetPlatform.isRiscV && isGNU` isn’t fun.
