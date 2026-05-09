@@ -1,21 +1,51 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbb-tui: 1.13.4 -> 1.14.2
-Date: Sat, 09 May 2026 17:58:55 +0000
-Message-ID: <518412.c4413219676@nixpkgs.nixlore.dev>
-In-Reply-To: <518412@nixpkgs.nixlore.dev>
-References: <518412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.scipy-stubs: fix build by updating uv_build pin pattern
+Date: Sat, 09 May 2026 18:00:46 +0000
+Message-ID: <518454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518412#issuecomment-4413219676
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518454
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change log
-## [1.14.2](https://github.com/Necrom4/sbb-tui/compare/v1.14.1...v1.14.2) (2026-05-09)
+ZHF: #516381 (Part of)
 
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327160385)](https://hydra.nixos.org/build/327160385)
 
-### Bug Fixes
+## Things done
 
-* **ui:** add removed icons ([80ce1c4](https://github.com/Necrom4/sbb-tui/commit/80ce1c471b9f913d5ccf4a0938e7005a7fc8dbda))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518454
+base-commit: 3ac379d7981fbe8bd4d22c25f9df4b7e56f53f71
