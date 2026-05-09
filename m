@@ -1,30 +1,19 @@
 From: "koffydrop" <koffydrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord: add Krisp patcher
-Date: Sat, 09 May 2026 19:38:00 +0000
-Message-ID: <506089.c4413507021@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 19:38:01 +0000
+Message-ID: <506089.r4258411865@nixpkgs.nixlore.dev>
 In-Reply-To: <506089@nixpkgs.nixlore.dev>
 References: <506089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506089#issuecomment-4413507021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506089#pullrequestreview-4258411865
 X-GitHub-Login: koffydrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 506089`
-Commit: `3327261e53f551e4b4393ef3d6ac660976c19a1d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
+Reviewed-by: koffydrop <koffydrop@users.noreply.github.com>
