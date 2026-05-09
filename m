@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m1n1: add enableRelease arg
-Date: Sat, 09 May 2026 08:22:37 +0000
-Message-ID: <517632.closed.1778314957@nixpkgs.nixlore.dev>
-In-Reply-To: <517632@nixpkgs.nixlore.dev>
-References: <517632@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_anki_25.09.2_=E2=86=92_25.09.3?=
+Date: Sat, 09 May 2026 08:33:26 +0000
+Message-ID: <518043.c4412049212@nixpkgs.nixlore.dev>
+In-Reply-To: <518043@nixpkgs.nixlore.dev>
+References: <518043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517632
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518043#issuecomment-4412049212
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing since https://github.com/NixOS/nixpkgs/pull/517686 merged. It'll be in [the various channels eventually](https://nixpk.gs/pr-tracker.html?pr=517686).
