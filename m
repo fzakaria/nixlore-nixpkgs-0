@@ -1,30 +1,29 @@
-From: "azban" <me@azban.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: add cmake flag to not build shared libs
-Date: Sat, 09 May 2026 06:28:19 +0000
-Message-ID: <518285.patch.88261e706fc9@nixpkgs.nixlore.dev>
-In-Reply-To: <518285@nixpkgs.nixlore.dev>
-References: <518285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyfa: 2.66.2 -> 2.66.3
+Date: Sat, 09 May 2026 06:31:07 +0000
+Message-ID: <518276.c4411728856@nixpkgs.nixlore.dev>
+In-Reply-To: <518276@nixpkgs.nixlore.dev>
+References: <518276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518285/commits/88261e706fc9c551b82c4131f1649b682b3dd057
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518276#issuecomment-4411728856
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpcs3/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index b5d5c085f865..b4518e0a27b6 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -76,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" false)
-     (lib.cmakeBool "USE_SYSTEM_ZLIB" true)
-     (lib.cmakeBool "USE_SYSTEM_LIBUSB" true)
-     (lib.cmakeBool "USE_SYSTEM_LIBPNG" true)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
