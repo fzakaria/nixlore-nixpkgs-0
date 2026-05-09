@@ -1,17 +1,21 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] various: reduce // merges, optimize ++ chains across hot paths
-Date: Sat, 09 May 2026 13:18:54 +0000
-Message-ID: <506793.c4412613765@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 14:08:59 +0000
+Message-ID: <506793.c4412710289@nixpkgs.nixlore.dev>
 In-Reply-To: <506793@nixpkgs.nixlore.dev>
 References: <506793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793#issuecomment-4412613765
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793#issuecomment-4412710289
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The one crucial thing that's missing here is wall time. Those stats don't necessarily translate into meaningful improvements and themselves skew the perf. All I'm seeing here is that the number of attrset updates goes down (which are specifically made to be fast when adding a small number of attributes to an existing attribute set) and a inconsequential memory usage drop. Summing stats for a chunk is also not a sound way of accumulating those numbers. The one actually meaningful number is forcing all drvPath values and that does pretty much nothing for the total memory usage.
+@xokdvium fair point. Wall-time, merge-base (`8d92991`) vs tip (`a80e110`), hyperfine 1.20, Nix 2.34.6, `nix-instantiate --eval --strict --readonly-mode --option eval-cache false`:
 
-Did you answer @xokdvium’s question up here?
+**`hello.drvPath`** (n=100): median 378.3 → 375.9 ms (**-0.6%**), min 368.8 → 367.9 ms.
+
+**`python3Packages.*` drvPath force** (10,216 derivations, n=10): mean 20.238 → 20.084 s (**-0.76%**), min 20.085 → 19.966 s.
+
+So you're right — the wall-time delta is well below what `nrOpUpdates -8.96%` suggests. Skipped full top-level forcing (~3 min/run); extrapolating I'd expect ≤1% there too.
