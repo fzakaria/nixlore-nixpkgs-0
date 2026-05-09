@@ -1,18 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: awscli2
-Date: Sat, 09 May 2026 07:11:03 +0000
-Message-ID: <517670.c4411824666@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 07:13:59 +0000
+Message-ID: <517670.c4411831987@nixpkgs.nixlore.dev>
 In-Reply-To: <517670@nixpkgs.nixlore.dev>
 References: <517670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517670#issuecomment-4411824666
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517670#issuecomment-4411831987
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy jmespath is different in master / staging
+ah sorry, i didn't read description properly, no point of checking staging though ( here are docs re workflow https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging).
 
-https://github.com/NixOS/nixpkgs/blob/staging/pkgs/development/python-modules/jmespath/default.nix#L12
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/jmespath/default.nix#L11
+does it build on staging-next ? https://github.com/NixOS/nixpkgs/pull/517946
