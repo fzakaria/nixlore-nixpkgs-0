@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi: 0.67.2 -> 0.68.0
-Date: Sat, 09 May 2026 09:26:19 +0000
-Message-ID: <518284.c4412156820@nixpkgs.nixlore.dev>
-In-Reply-To: <518284@nixpkgs.nixlore.dev>
-References: <518284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.133 -> 2.1.137
+Date: Sat, 09 May 2026 09:26:20 +0000
+Message-ID: <518277.c4412156849@nixpkgs.nixlore.dev>
+In-Reply-To: <518277@nixpkgs.nixlore.dev>
+References: <518277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518284#issuecomment-4412156820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518277#issuecomment-4412156849
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
