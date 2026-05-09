@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] php: 8.2.30 -> 8.2.31, 8.3.30 -> 8.3.31
-Date: Sat, 09 May 2026 12:25:27 +0000
-Message-ID: <518367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php82: 8.2.30 -> 8.2.31
+Date: Sat, 09 May 2026 12:25:28 +0000
+Message-ID: <518367.patch.460ae3cbd32a@nixpkgs.nixlore.dev>
+In-Reply-To: <518367@nixpkgs.nixlore.dev>
+References: <518367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518367/commits/460ae3cbd32aec3dfeaae3aede88e55afbaffab0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #518054.
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.2.31
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-6735, CVE-2026-7259, CVE-2025-14179, CVE-2026-6722,
+       CVE-2026-7261, CVE-2026-7262, CVE-2026-7568, CVE-2026-7258
+(cherry picked from commit d18aee9ca8e4e84d0068f6b9adeaa8b3e1333daf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518367
-base-commit: 70b3fec1977b6b8438a1a1207a55169569a80cbe
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 1ba5fb6976fb..48fbdf49da00 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -69,8 +69,8 @@ let
+ in
+ {
+   php82 = mkPhp {
+-    version = "8.2.30";
+-    hash = "sha256-EEggtsj8lZ3eSzNCE19CvavyRuhpGKFjgaF9hEfIZvo=";
++    version = "8.2.31";
++    hash = "sha256-lIGD+gTPJhybk2PAL0KJd7nd+MC/3/jo4fuoFu1XCAM=";
+   };
+   php83 = mkPhp {
+     version = "8.3.30";
