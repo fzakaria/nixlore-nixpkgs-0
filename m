@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.rchitect: 0.4.9 -> 0.4.10
-Date: Sat, 09 May 2026 06:43:56 +0000
-Message-ID: <518289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rchitect: 0.4.9 -> 0.4.10
+Date: Sat, 09 May 2026 06:43:57 +0000
+Message-ID: <518289.patch.e538cda24424@nixpkgs.nixlore.dev>
+In-Reply-To: <518289@nixpkgs.nixlore.dev>
+References: <518289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518289/commits/e538cda24424161a7f5f7ffd187d09139fd8f464
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #516576.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 058e80d2183e5fe170a200e9c7a4151a015d9bca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518289
-base-commit: b24034905ce412ed8ff35425cfbee3ed309b241d
+ pkgs/development/python-modules/rchitect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
+index 629ce0e96c7f..c7853ee3c34a 100644
+--- a/pkgs/development/python-modules/rchitect/default.nix
++++ b/pkgs/development/python-modules/rchitect/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "rchitect";
+-  version = "0.4.9";
++  version = "0.4.10";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "randy3k";
+     repo = "rchitect";
+     tag = "v${version}";
+-    hash = "sha256-xIBDPYuEdYrwpHQBSXfZcEkLra+b0bKy5ILNDCS2Vz0=";
++    hash = "sha256-CTXvca687RL1aFxf7jptcNIKPUcugzFdVTSyApcaWS4=";
+   };
+ 
+   postPatch = ''
