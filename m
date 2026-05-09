@@ -1,17 +1,15 @@
-From: "Plamper" <Plamper@users.noreply.github.com>
+From: "geraldog" <geraldog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/plasma6: Auto rotate screen does not work
-Date: Sat, 09 May 2026 21:03:20 +0000
-Message-ID: <518448.c4413665722@nixpkgs.nixlore.dev>
-In-Reply-To: <518448@nixpkgs.nixlore.dev>
-References: <518448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiosonic: 0.30.1 -> 0.31.1
+Date: Sat, 09 May 2026 21:04:15 +0000
+Message-ID: <518399.c4413667443@nixpkgs.nixlore.dev>
+In-Reply-To: <518399@nixpkgs.nixlore.dev>
+References: <518399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518448#issuecomment-4413665722
-X-GitHub-Login: Plamper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518399#issuecomment-4413667443
+X-GitHub-Login: geraldog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am on wayland. It also says so in the settings and hdr works as well.
-
-https://github.com/user-attachments/assets/dbb3af9b-84a7-4d15-a220-12503a36e411
+Thanks @fabaff !
