@@ -1,17 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Mustlane" <Mustlane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scantpaper: init at 3.0.6
-Date: Fri, 08 May 2026 22:29:08 +0000
-Message-ID: <504660.rc3211690883@nixpkgs.nixlore.dev>
-In-Reply-To: <504660.patch.b59d920e2bec@nixpkgs.nixlore.dev>
-References: <504660@nixpkgs.nixlore.dev> <504660.patch.b59d920e2bec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.9.2 -> 0.11.1
+Date: Sat, 09 May 2026 13:26:31 +0000
+Message-ID: <504583.c4412627788@nixpkgs.nixlore.dev>
+In-Reply-To: <504583@nixpkgs.nixlore.dev>
+References: <504583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660#discussion_r3211690883
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504583#issuecomment-4412627788
+X-GitHub-Login: Mustlane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
-
-please use pytest-cov-stub if it works
+I think there is a mistake in the title.
+The latest commit pushes the version up to 0.10.5, not 0.10.4
