@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarshal_0_17: fix repo, use finalAttrs, use __structuredAttrs
-Date: Sat, 09 May 2026 12:21:01 +0000
-Message-ID: <517812.merged.1778329261@nixpkgs.nixlore.dev>
-In-Reply-To: <517812@nixpkgs.nixlore.dev>
-References: <517812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog_trace: 1.16.0 -> 1.19.2
+Date: Sat, 09 May 2026 12:24:22 +0000
+Message-ID: <517733.r4257772872@nixpkgs.nixlore.dev>
+In-Reply-To: <517733@nixpkgs.nixlore.dev>
+References: <517733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517812
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517733#pullrequestreview-4257772872
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cac5af24d67382fc9001fa0917d559bce9972fd.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
