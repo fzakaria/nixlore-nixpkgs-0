@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zbus-xmlgen: 5.3.0 -> 5.3.1
-Date: Sat, 09 May 2026 12:58:33 +0000
-Message-ID: <518372.patch.c2d5cec0ccac@nixpkgs.nixlore.dev>
-In-Reply-To: <518372@nixpkgs.nixlore.dev>
-References: <518372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebook: 0.3.38 -> 0.3.39
+Date: Sat, 09 May 2026 12:59:20 +0000
+Message-ID: <518368.c4412576004@nixpkgs.nixlore.dev>
+In-Reply-To: <518368@nixpkgs.nixlore.dev>
+References: <518368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518372/commits/c2d5cec0ccac97c8076b7546f086e2650fdedd6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518368#issuecomment-4412576004
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zb/zbus-xmlgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@jpds wants to merge this PR.
 
-diff --git a/pkgs/by-name/zb/zbus-xmlgen/package.nix b/pkgs/by-name/zb/zbus-xmlgen/package.nix
-index 364ab19da1a1..08d15a7b9994 100644
---- a/pkgs/by-name/zb/zbus-xmlgen/package.nix
-+++ b/pkgs/by-name/zb/zbus-xmlgen/package.nix
-@@ -8,14 +8,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zbus_xmlgen";
--  version = "5.3.0";
-+  version = "5.3.1";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-lFgYGzc0+VIwiXZrKKc+cVwj2U8Y1mg4BMIuG0S/8+g=";
-+    hash = "sha256-STwci4PaleJc7TBK1dth2uHuXEVb1wDOSWOV+8RznmU=";
-   };
- 
--  cargoHash = "sha256-//0cJF47E58tkubXRrJcUcqHkhzp3zdshxj9VQ5Zrgw=";
-+  cargoHash = "sha256-w5l6cUIA8vZmChLzjDF7UVf/ExeLnzo+Yd24LzAd+ss=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
-   nativeCheckInputs = [ rustfmt ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
