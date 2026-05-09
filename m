@@ -1,27 +1,20 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Sat, 09 May 2026 15:23:08 +0000
-Message-ID: <486412.c4412859166@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 15:27:34 +0000
+Message-ID: <486412.c4412868164@nixpkgs.nixlore.dev>
 In-Reply-To: <486412@nixpkgs.nixlore.dev>
 References: <486412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-4412859166
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-4412868164
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds and runs but the UI is seriously glitched out:
-https://github.com/user-attachments/assets/17ed6151-c096-4fb9-8399-d51852326a88
+> It builds and runs but the UI is seriously glitched out: https://private-user-images.githubusercontent.com/8006928/590004642-17ed6151-c096-4fb9-8399-d51852326a88.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NzgzNDA0OTAsIm5iZiI6MTc3ODM0MDE5MCwicGF0aCI6Ii84MDA2OTI4LzU5MDAwNDY0Mi0xN2VkNjE1MS1jMDk2LTRmYjktODM5OS1kNTE4NTIzMjZhODgucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MDUwOSUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjA1MDlUMTUyMzEwWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9NjY0ZGQ1MzdkZDFiY2JkZTFjMjViMTI4OWVmOWMyYmQ1ODA3MDlhZTUwZjMyYjk0ZDg2NGMzZjk1ZjcwZGYzNSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.4A5H2gEiqe78HJP6h85JUih-BU2WynX20y3laryYah4
+>
+> none of the buttons work and I cannot type into the search box.
+https://github.com/user-attachments/assets/246d9404-ed06-4634-8943-ac7108386da6
 
-none of the buttons work and I cannot type into the search box.
-
-terminal output:
-```
-Gtk-Message: 16:21:19.960: Failed to load module "appmenu-gtk-module": 'gtk_module_display_init': /run/current-system/sw/lib/gtk-3.0/modules/libwindow-decorations-gtk-module.so: undefined symbol: gtk_module_display_init
-Overriding existing handler for signal 10. Set JSC_SIGNAL_FOR_GC if you want WebKit to use a different signal
-Warning: failed to refresh Tidal API list from gist: tidal api gist returned no valid urls
-Failed to prime Tidal API list: tidal api cache is empty
-GStreamer element appsink not found. Please install it.
-```
+That's strange, not the same behaviour that i get. Maybe because of some cache?
