@@ -1,23 +1,85 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/qbittorrent: nonempty `serverConfig` silently triggers legacy default mode
-Date: Sat, 09 May 2026 01:32:14 +0000
-Message-ID: <516998.c4410977449@nixpkgs.nixlore.dev>
-In-Reply-To: <516998@nixpkgs.nixlore.dev>
-References: <516998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.colorcet: 3.1.0 -> 3.2.1
+Date: Sat, 09 May 2026 01:55:04 +0000
+Message-ID: <516653.c4411030910@nixpkgs.nixlore.dev>
+In-Reply-To: <516653@nixpkgs.nixlore.dev>
+References: <516653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516998#issuecomment-4410977449
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516653#issuecomment-4411030910
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess in theory we could track additions to the changedDefaults[] somehow. But, given that it's been over 5 years since the last addition, it seems way more reasonable to me to just seed BitTorrent/Session/QueueingSystemEnabled = false via lib.mkDefault. That would be enough to block the legacy default from overwriting it.
+## `nixpkgs-review` result
 
-Agree, though we would need to do so properly to not mess with users expecting it to be enabled, my first assumption is that it'd be fairly important though not immediately noticeable.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
->  I'm not necessarily against making a breaking change. As long as we communicate it clearly in the release notes etc.
+Command: `nixpkgs-review pr 516653`
+Commit: `4212cf4a7e6b925125e8afccb9b036ed388bf5c6`
 
-Agree, assuming we first check `serverConfig` isn't empty as suggested above.
+---
+### `x86_64-linux`
 
-a test might be helpful here, just comparing to the result of qbittorrent left to make the initial config, in case upstream does ever add another change like this.
+  :white_check_mark: 12 packages built:
+
+- python313Packages.colorcet
+- python313Packages.datashader
+- python313Packages.holoviews
+- python313Packages.hvplot
+- python313Packages.intake
+- python313Packages.nbsmoke
+- python314Packages.colorcet
+- python314Packages.datashader
+- python314Packages.holoviews
+- python314Packages.hvplot
+- python314Packages.intake
+- python314Packages.nbsmoke
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.colorcet
+- python313Packages.datashader
+- python313Packages.holoviews
+- python313Packages.hvplot
+- python313Packages.intake
+- python313Packages.nbsmoke
+- python314Packages.colorcet
+- python314Packages.datashader
+- python314Packages.holoviews
+- python314Packages.hvplot
+- python314Packages.intake
+- python314Packages.nbsmoke
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.colorcet
+- python314Packages.colorcet
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.hvplot
+- python313Packages.intake
+- python314Packages.hvplot
+- python314Packages.intake
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.colorcet
+- python313Packages.datashader
+- python313Packages.holoviews
+- python313Packages.nbsmoke
+- python314Packages.colorcet
+- python314Packages.datashader
+- python314Packages.holoviews
+- python314Packages.nbsmoke
