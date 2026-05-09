@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kak-tree-sitter: add option to prebuild and bundle parsers
-Date: Sat, 09 May 2026 09:49:16 +0000
-Message-ID: <518336.closed.1778320156@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 09:49:17 +0000
+Message-ID: <518336.reopened.1778320157@nixpkgs.nixlore.dev>
 In-Reply-To: <518336@nixpkgs.nixlore.dev>
 References: <518336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
