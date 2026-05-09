@@ -1,23 +1,50 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llama-cpp: upstream and nixpkgs repo inconsistencies
-Date: Sat, 09 May 2026 15:06:17 +0000
-Message-ID: <518404.c4412824751@nixpkgs.nixlore.dev>
-In-Reply-To: <518404@nixpkgs.nixlore.dev>
-References: <518404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-render-docs: add --nix-shell-command-hint
+Date: Sat, 09 May 2026 15:07:24 +0000
+Message-ID: <518415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518404#issuecomment-4412824751
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518415
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As a side note, even if our derivation were to be a verbatim copy of the upstream one, I'd still expect our maintainers to validate the quality of the package in nixpkgs context, which may be different from the upstream one.
+This way we can show the correct command.
+Before this commit it would present both variations, which is annoying and a bit error prone.
+(At least 2 people have got it wrong, including me :upside_down_face: )
 
-This is a given, this is a shortcut not a cure all. I test all the packages I maintain directly before I push the changes for review.
+## Things done
 
-Current cards on the table, we don't have a clear path forward. There is compromises no matter which one we pick.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I've also opened an issue here to hear what the upstream maintainers think about this issue: https://github.com/ggml-org/llama.cpp/issues/22872
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I presume neither repo wants to be on the short end of the stick so to speak.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518415
+base-commit: 01034fd08c6aad113072d983cc35746828dd2517
