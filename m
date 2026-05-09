@@ -1,48 +1,41 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] darwin.text_cmds: 197 -> 199
-Date: Sat, 09 May 2026 01:55:13 +0000
-Message-ID: <518245.patch.976af9cac6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] ld64: 956.6 -> 957.1
+Date: Sat, 09 May 2026 01:55:14 +0000
+Message-ID: <518245.patch.127450a4fc91@nixpkgs.nixlore.dev>
 In-Reply-To: <518245@nixpkgs.nixlore.dev>
 References: <518245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518245/commits/976af9cac6bf77cea6594526473cdf68df3fc5bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518245/commits/127450a4fc9134531b214aa72d467232fc7e4e0f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/text_cmds/compare/text_cmds-197...text_cmds-199
+https://github.com/apple-oss-distributions/ld64/compare/ld64-956.6...ld64-957.1
 ---
- pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix | 2 +-
- pkgs/os-specific/darwin/sourceRelease/versions.json      | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ld/ld64/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix b/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix
-index 8a757030dd9b..d91a37359c32 100644
---- a/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix
-@@ -45,7 +45,7 @@ mkAppleDerivation {
-     "man"
-   ];
+diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+index 8699a4132d4a..f21f90a37929 100644
+--- a/pkgs/by-name/ld/ld64/package.nix
++++ b/pkgs/by-name/ld/ld64/package.nix
+@@ -47,7 +47,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ld64";
+-  version = "956.6";
++  version = "957.1";
  
--  xcodeHash = "sha256-4nwDGUBSx5jjeLQ3EGQFdPZE2MfNGcBvlTU/Sye6OIk=";
-+  xcodeHash = "sha256-8Z6Goz94xP3HqAaSnFUurhZE8l3G1mK5KviXtxSPQhI=";
+   outputs = [
+     "out"
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "apple-oss-distributions";
+     repo = "ld64";
+     tag = "ld64-${finalAttrs.version}";
+-    hash = "sha256-2VlBjlCZ+ZPKGZ0f5UuG3jJTLZIBXf8IZOiD6snheh4=";
++    hash = "sha256-KUkEKz2jQq815ls25u0JMYmad4cN9PS/nC3E5eV19co=";
+   };
  
-   postPatch = ''
-     # Improve compatiblity with libmd in nixpkgs.
-diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
-index dca0e584e990..78e9ad87a6bf 100644
---- a/pkgs/os-specific/darwin/sourceRelease/versions.json
-+++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
-@@ -268,8 +268,8 @@
-     "version": "1042.100.6.0.1"
-   },
-   "text_cmds": {
--    "hash": "sha256-SDH74Pwy/kPiApisuUFBrDVQ7swCsinMK7zkpm82rnw=",
--    "version": "197"
-+    "hash": "sha256-Z2SKmsmCRX/CnRC9kkgCb8ozK+nit4GYsv1rrEWL3qs=",
-+    "version": "199"
-   },
-   "top": {
-     "hash": "sha256-F+P7yRQw4qa73JmQrMVgy3lVQRDBrFDy9kkOUJ135ys=",
+   patches = [
