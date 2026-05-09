@@ -1,26 +1,38 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Sat, 09 May 2026 02:29:30 +0000
-Message-ID: <514876.r4248046695@nixpkgs.nixlore.dev>
-In-Reply-To: <514876@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 04:00:19 +0000
+Message-ID: <514876.rc3212396565@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.rc3211064886@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.rc3211064886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#pullrequestreview-4248046695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3212396565
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
+> @@ -0,0 +1,248 @@
+> [...]
+> +    msolve
+> +    nauty
+> +    normaliz
+> +    pkg-config
+> +    python3
+> +    texinfo
+> +    topcom
+> +    which
 
-That took a while! I made a lot of comments. I think the most important are:
+> ### `_4ti2`, `cohomcalg`, `csdp`, `gfan`, `lrs`, `msolve`, `nauty`, `normaliz`, `topcom` -> :/
+> It's a bit annoying that these provide binaries needed only at runtime but the configure script wants them to be in `$PATH`. I tried adding
+> ```
+>   configureFlagsArray = [
+>     "--with-unbuilt-programs=4ti2 cohomcalg csdp gfan lrslib msolve nauty topcom"
+>   ];
+> ```
+> but even then it still decides it needs to build `cddlib` ([via `gfan`](https://github.com/Macaulay2/M2/blob/release-1.25.11/M2/configure.ac#L1016)), and `normaliz`, since it is not supported by the `--with-unbuilt-programs` flag.
 
-- `ForeignFunctions.m2` is fine I don't think we need to drop it.
-- `buildInputs` / `nativeBuildInputs` should be cleaned up.
-- We should include the more extensive tests under `passthru.tests` so they are easily accessible but don't block builds.
-- `enableParallelBuilding = true;` does nothing on my end :(
+Actually, these *are* needed in `$PATH` when building the documentation from source are they not? (Or we can try [wrapping the `M2` binary in the staging area somehow...](https://github.com/NixOS/nixpkgs/pull/251814/changes#diff-e51c1adcdc829656b035c61edf5816cee04ed6a7eff36346236c5b1b9014ed2fR130))
 
-Other questions / possible changes:
-- It might be good to add an `updateScript` under `passthru`, I think I know how to deal with updating the hash for the docs tarball.
-- Maybe switching from Autotools to CMake would speed up the build? I'm not sure what is recommended by upstream. (Also I don't see the analogue of `--enable-documentation=download` for the CMake build.)
+And as noted in the linked prior art we would also need some libraries in `$LD_LIBRARY_PATH` to build the docs for e.g. `ForeignInterface.m2`.
