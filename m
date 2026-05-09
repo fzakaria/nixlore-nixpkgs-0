@@ -1,25 +1,22 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghui: vendor package-lock.json and auto-regenerate via nix-update
-Date: Sat, 09 May 2026 11:44:55 +0000
-Message-ID: <518359.r4257725708@nixpkgs.nixlore.dev>
-In-Reply-To: <518359@nixpkgs.nixlore.dev>
-References: <518359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchPnpmDeps: deprecate fetcherVersion = 2, schedule removal for 26.11
+Date: Sat, 09 May 2026 11:47:10 +0000
+Message-ID: <518360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518359#pullrequestreview-4257725708
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518360
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+Depends on #514075 and #515082
 
-This PR fixes `ghui`’s `npmDeps` fixed-output derivation build failure caused by `SSL_CERT_FILE` being set to a dummy path under fetcher-v3, which breaks the `npm install --package-lock-only` step executed in `npmDeps.prePatch`.
+Tracking #494184
 
-**Changes:**
-- Add `cacert` to `npmDeps.nativeBuildInputs` so its setup hook exports a valid `SSL_CERT_FILE` during the `npmDeps` build.
-- Update `npmDeps` hash to match the output produced by a clean build with the corrected TLS environment.
+## Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
 
 ---
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+GitHub: https://github.com/NixOS/nixpkgs/pull/518360
+base-commit: 6443f9dfb27aa6defabd6104784332020a319af1
