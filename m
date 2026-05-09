@@ -1,28 +1,32 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
-Date: Sat, 09 May 2026 17:05:43 +0000
-Message-ID: <518355.c4413071029@nixpkgs.nixlore.dev>
-In-Reply-To: <518355@nixpkgs.nixlore.dev>
-References: <518355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: fix fts_flatcurve linking errors on darwin
+Date: Sat, 09 May 2026 17:07:16 +0000
+Message-ID: <518214.c4413073973@nixpkgs.nixlore.dev>
+In-Reply-To: <518214@nixpkgs.nixlore.dev>
+References: <518214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#issuecomment-4413071029
-X-GitHub-Login: Ra77a3l3-jar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518214#issuecomment-4413073973
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# nixpkgs-review result
+## `nixpkgs-review` result
 
-Generated using nixpkgs-review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Command: `nixpkgs-review pr 518355`
-- Commit: `e0f87cab3c9765b4d5ee78c080215e2444188a3d`
-- System: `x86_64-linux`
+Command: `nixpkgs-review pr 518214`
+Commit: `ba57d31e925bd5e8f3a5d136cc4339ed74c217e0`
+
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- pkgit
+- dovecot (dovecot_2_4)
+- dovecot-fts-flatcurve
+- dovecot_2_3
+- dovecot_pigeonhole (dovecot_pigeonhole_2_4)
+- dovecot_pigeonhole_0_5
 - tests.config-nix-unit
