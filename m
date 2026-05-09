@@ -1,10 +1,12 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
-Date: Sat, 09 May 2026 23:00:30 +0000
-Message-ID: <518519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
+Date: Sat, 09 May 2026 23:00:31 +0000
+Message-ID: <518519.patch.c87a95cbd3a3@nixpkgs.nixlore.dev>
+In-Reply-To: <518519@nixpkgs.nixlore.dev>
+References: <518519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519/commits/c87a95cbd3a3b06d829d86bf30c093016a47e2bb
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -47,38 +49,44 @@ See: https://groups.google.com/g/x86-64-abi/c/0tjmaQx6nZ0
 [2]: https://src.fedoraproject.org/rpms/gcc/c/8f8d2ea9c326784bce044ff86547107611dda338?branch=rawhide
 [3]: https://sourceware.org/bugzilla/show_bug.cgi?id=31372
 [4]: https://github.com/riscv-non-isa/riscv-elf-psabi-doc/issues/494
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518519
-base-commit: 35072876b99ef31ae6269527fce5324bcf972013
+ pkgs/build-support/cc-wrapper/default.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index d95fbddc4e89..617bd299a41d 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -316,6 +316,17 @@ let
+   tune =
+     if targetPlatform ? gcc.tune then findBestTuneApproximation targetPlatform.gcc.tune else null;
+ 
++  tlsDialect =
++    if
++      # Support status on non-Linux systems is a bit unclear.
++      targetPlatform.isLinux
++      # Support added in https://github.com/llvm/llvm-project/commit/36b4a9ccd9f7e04010476e6b2a311f2052a4ac20 (19.1.0)
++      && (isClang -> versionAtLeast ccVersion "19.1")
++    then
++      (if targetPlatform.isx86 then "gnu2" else null)
++    else
++      null;
++
+   # Machine flags. These are necessary to support
+ 
+   # TODO: We should make a way to support miscellaneous machine
+@@ -353,7 +364,13 @@ let
+         # TODO: clang on powerpcspe also needs a condition: https://github.com/llvm/llvm-project/issues/71356
+         # https://releases.llvm.org/18.1.6/tools/clang/docs/ReleaseNotes.html#loongarch-support
+         ((targetPlatform.isLoongArch64 && isClang) -> versionAtLeast ccVersion "18.1")
+-    ) "-mcmodel=${targetPlatform.gcc.cmodel}";
++    ) "-mcmodel=${targetPlatform.gcc.cmodel}"
++    # Enable TLSDESC. This needs to be supported by the libc and bintools.
++    # See: https://maskray.me/blog/2021-02-14-all-about-thread-local-storage
++    # Aarch64 uses TLSDESC by default and the option is completely ignored (at least on LLVM).
++    # TODO: Enable by default in GCC via --with-tls since https://gcc.gnu.org/cgit/gcc/commit/?id=96a291c4bb0b8a00b0a125e6a60f60072ffe53a7 (GCC 16).
++    # No equivalent build-time option for LLVM yet.
++    ++ optional (tlsDialect != null) "-mtls-dialect=${tlsDialect}";
+ 
+   defaultHardeningFlags = bintools.defaultHardeningFlags or [ ];
+ 
