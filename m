@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chainsaw: 2.15.0 -> 2.16.0
-Date: Sat, 09 May 2026 19:34:47 +0000
-Message-ID: <518421.r4258406530@nixpkgs.nixlore.dev>
-In-Reply-To: <518421@nixpkgs.nixlore.dev>
-References: <518421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mustang-cli: init at 2.23.1
+Date: Sat, 09 May 2026 19:35:20 +0000
+Message-ID: <518374.rc3213786227@nixpkgs.nixlore.dev>
+In-Reply-To: <518374.rc3213674779@nixpkgs.nixlore.dev>
+References: <518374@nixpkgs.nixlore.dev> <518374.rc3213674779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518421#pullrequestreview-4258406530
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518374#discussion_r3213786227
+X-GitHub-Login: angelodlfrtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mu/mustang-cli/package.nix b/pkgs/by-name/mu/mustang-cli/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +maven.buildMavenPackage {
+> +  version = "2.23.0";
+> +  pname = "mustang-cli";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ZUGFeRD";
+> +    repo = "mustangproject";
+> +    rev = "core-2.23.0";
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Fixed in 0424d94
