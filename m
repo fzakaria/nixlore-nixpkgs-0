@@ -1,23 +1,51 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llama-cpp-vulkan
-Date: Sat, 09 May 2026 14:44:40 +0000
-Message-ID: <515815.c4412780516@nixpkgs.nixlore.dev>
-In-Reply-To: <515815@nixpkgs.nixlore.dev>
-References: <515815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golines: 0.13.0 -> 0.15.0
+Date: Sat, 09 May 2026 14:55:56 +0000
+Message-ID: <515943.c4412803758@nixpkgs.nixlore.dev>
+In-Reply-To: <515943@nixpkgs.nixlore.dev>
+References: <515943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515815#issuecomment-4412780516
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515943#issuecomment-4412803758
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HiroseKoichi I move the build in this pr: https://github.com/ggml-org/llama.cpp/pull/22869 thanks for your suggestions, I didn't notice it until you said so :)
+## `nixpkgs-review` result
 
-It's quite simple to test PRs that haven't been merged, you just need to install or enter a shell with the package `nixpkgs-review`. If you don't want to install it permanantly you can just do `nix-shell -p nixpkgs-review`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-After this is in your PATH you can just do `nixpkgs-review pr 515820` while inside a local nixpkgs repo that you've cloned,  you can also do  `nixpkgs-review pr --post-result 515820` if you have set it up to do so.
+Command: `nixpkgs-review pr 515943`
+Commit: [`3b97b0e489c7f91052cd752d3d22dac7a0a1c4d4`](https://github.com/NixOS/nixpkgs/commit/3b97b0e489c7f91052cd752d3d22dac7a0a1c4d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b97b0e489c7f91052cd752d3d22dac7a0a1c4d4..pull/515943/head))
+Merge: [`c7dcdd447e1ee9f389ee288282f40fbe6af80304`](https://github.com/NixOS/nixpkgs/commit/c7dcdd447e1ee9f389ee288282f40fbe6af80304)
 
-You can read up more about this util and how to set this up at: https://github.com/Mic92/nixpkgs-review
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/25603922179
 
-I'd appreciate if you can test this on your machine as I think GHA doesn't have enough RAM to build a binary of this size and dependency tree.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golines
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golines
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- golines
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- golines
