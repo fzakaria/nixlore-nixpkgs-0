@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfv: 3.2.0 -> 3.2.0.dev0
-Date: Sat, 09 May 2026 15:12:13 +0000
-Message-ID: <518417.patch.8548541ef9c1@nixpkgs.nixlore.dev>
-In-Reply-To: <518417@nixpkgs.nixlore.dev>
-References: <518417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canaille: fix tests with authlib 1.7
+Date: Sat, 09 May 2026 15:12:56 +0000
+Message-ID: <518413.c4412838389@nixpkgs.nixlore.dev>
+In-Reply-To: <518413@nixpkgs.nixlore.dev>
+References: <518413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518417/commits/8548541ef9c150a4b74c95473b38408e0367f381
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518413#issuecomment-4412838389
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cf/cfv/package.nix b/pkgs/by-name/cf/cfv/package.nix
-index 68d455265510..958b8252e46d 100644
---- a/pkgs/by-name/cf/cfv/package.nix
-+++ b/pkgs/by-name/cf/cfv/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "cfv";
--  version = "3.2.0";
-+  version = "3.2.0.dev0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cfv-project";
-     repo = "cfv";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-vKlnW6Z0Rg2bptU5fxIKDaOY2b+WY/fgaYZQu5tBU44=";
-+    sha256 = "sha256-2ESNQJZ3oKSf/xa1PsUd5lQN8CMdfR6cjB9CcAtkvBY=";
-   };
- 
-   build-system = with python3.pkgs; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518413`
+Commit: [`38a6fd89ca841dc8c479f1f93282abfa69dc025f`](https://github.com/NixOS/nixpkgs/commit/38a6fd89ca841dc8c479f1f93282abfa69dc025f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38a6fd89ca841dc8c479f1f93282abfa69dc025f..pull/518413/head))
+Merge: [`a3fe6dae5439b26fa9a4a2dc38635967896cd2fa`](https://github.com/NixOS/nixpkgs/commit/a3fe6dae5439b26fa9a4a2dc38635967896cd2fa)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25604195894
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- canaille
+- canaille.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- canaille
+- canaille.dist
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
