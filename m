@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "TurnrDev" <TurnrDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] awscli2: loosen jmespath version constraint
-Date: Sat, 09 May 2026 09:21:24 +0000
-Message-ID: <518318.c4412145641@nixpkgs.nixlore.dev>
-In-Reply-To: <518318@nixpkgs.nixlore.dev>
-References: <518318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitkraken: 12.1.0 -> 12.1.1
+Date: Sat, 09 May 2026 09:21:55 +0000
+Message-ID: <518332.c4412146393@nixpkgs.nixlore.dev>
+In-Reply-To: <518332@nixpkgs.nixlore.dev>
+References: <518332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518318#issuecomment-4412145641
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518332#issuecomment-4412146393
+X-GitHub-Login: TurnrDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 518318 --package awscli2`
-Commit: `cad2b94e6056a6f2bd02249664055e79433b873b`
+Command: `nixpkgs-review pr 518332`
+Commit: `f49f6b255bfff85b5ea21d205d829a87cfbb0bbb`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- awscli2
-- awscli2.dist (awscli2.dist.dist)
+- gitkraken
