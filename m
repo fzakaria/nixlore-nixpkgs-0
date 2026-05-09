@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-14 -> 1.0.0.61-unstable-2026-04-16
-Date: Sat, 09 May 2026 11:47:49 +0000
-Message-ID: <518361.patch.39e85acdf124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] steam-devices-udev-rules: 2025-10-18 -> 2026-04-16
+Date: Sat, 09 May 2026 11:48:05 +0000
+Message-ID: <518361.r4257731171@nixpkgs.nixlore.dev>
 In-Reply-To: <518361@nixpkgs.nixlore.dev>
 References: <518361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518361/commits/39e85acdf124866d7762fa57e848fa09f88acd6d
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518361#pullrequestreview-4257731171
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04ac3a4d827c2c707f5eda9cff5ebd9e1ea115d1)
----
- pkgs/by-name/st/steam-devices-udev-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-index 8cbada2aa9ef..20a77335b614 100644
---- a/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-+++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "steam-devices-udev-rules";
--  version = "1.0.0.61-unstable-2025-10-18";
-+  version = "1.0.0.61-unstable-2026-04-16";
- 
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "steam-devices";
--    rev = "4d7e6c1d8c54ec10fdb29daca679307ac5194825";
--    hash = "sha256-KzDzZ03g1xil4G6yw67KGEHnWIWg6VZIkMy8n/kSgMs=";
-+    rev = "39e7bd00f7a322e5165fd8f416b31d23daf6d385";
-+    hash = "sha256-QjFyzSwqwzPz06Wcj7in91tlhaxgw0DydLgsjC+i6Lo=";
-   };
- 
-   nativeBuildInputs = [
+Please target `release-25.11` instead.
