@@ -1,41 +1,16 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 7.0.3-zen1 -> 7.0.5-zen1
-Date: Sat, 09 May 2026 18:23:27 +0000
-Message-ID: <518463.patch.135095bd0e2f@nixpkgs.nixlore.dev>
-In-Reply-To: <518463@nixpkgs.nixlore.dev>
-References: <518463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 7.0.3-zen1 -> 7.0.5-zen1
+Date: Sat, 09 May 2026 18:23:28 +0000
+Message-ID: <518427.c4413326822@nixpkgs.nixlore.dev>
+In-Reply-To: <518427@nixpkgs.nixlore.dev>
+References: <518427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518463/commits/135095bd0e2ff1b8a2fdd3950ab15a92d6966151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518427#issuecomment-4413326822
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 077419755bcf010c13465fd44733729e2e93cc74)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 8f07e6479bb3..ca2ca6fbb412 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -18,7 +18,7 @@ in
- buildLinux (
-   args
-   // rec {
--    version = "7.0.3";
-+    version = "7.0.5";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "16qbgrqq8wkp5gyy60n6rabpbyv47imaw9pnndg2mzisbb3cb808";
-+      sha256 = "1xnxjknlsx4fr6jf62ncvnad7r7nxkjpkaj9fdj0fqq8h4bpkhh1";
-     };
- 
-     # This is based on the following source:
+Successfully created backport PR for `release-25.11`:
+- #518463
