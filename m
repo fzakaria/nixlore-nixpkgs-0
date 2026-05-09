@@ -1,32 +1,37 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pgformatter: enable `strictDeps` and `__structuredAttrs`
-Date: Sat, 09 May 2026 20:23:23 +0000
-Message-ID: <518491.patch.e2d94963a40b@nixpkgs.nixlore.dev>
-In-Reply-To: <518491@nixpkgs.nixlore.dev>
-References: <518491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draupnir: 3.0.0 -> 3.1.0
+Date: Sat, 09 May 2026 20:26:15 +0000
+Message-ID: <518489.rc3213844253@nixpkgs.nixlore.dev>
+In-Reply-To: <518489.patch.873efc6d1019@nixpkgs.nixlore.dev>
+References: <518489@nixpkgs.nixlore.dev> <518489.patch.873efc6d1019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518491/commits/e2d94963a40b6c99fe92d1495f61dcacf6015d1e
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518489#discussion_r3213844253
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgformatter/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+> @@ -36,16 +36,15 @@ buildNpmPackage (finalAttrs: {
+> [...]
+>      # install proper version and branch info
+>      echo "${finalAttrs.version}-nix" > apps/draupnir/version.txt
+>      echo "main" > apps/draupnir/branch.txt
+>  
+>      # we already set the version and branch above
+> -    substituteInPlace apps/draupnir/package.json \
+> -      --replace-fail " && npm run describe-version && npm run describe-branch" ""
+> +    sed -i "/build:assets/d" apps/draupnir/package.json
 
-diff --git a/pkgs/by-name/pg/pgformatter/package.nix b/pkgs/by-name/pg/pgformatter/package.nix
-index 3833cf85004f..142acea85995 100644
---- a/pkgs/by-name/pg/pgformatter/package.nix
-+++ b/pkgs/by-name/pg/pgformatter/package.nix
-@@ -17,6 +17,9 @@ perlPackages.buildPerlPackage rec {
-     hash = "sha256-OWw47okAs8x4Ri8+IJHPhy6YSkSN2sBlJ0v8h6GlhfU=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   outputs = [ "out" ];
- 
-   makeMakerFlags = [ "INSTALLDIRS=vendor" ];
+I was about to open a PR myself, waiting for tests to run locally - seems we ended up with slightly different solution here?
+
+```diff
+     # we already set the version and branch above
+-    substituteInPlace apps/draupnir/package.json \
+-      --replace-fail " && npm run describe-version && npm run describe-branch" ""
++    substituteInPlace apps/draupnir/package.json --replace-fail " && npm run build:assets" ""
+   '';
+```
+
+One thing I worry about with your replacement, is that it seems to leave an empty key for the `scripts` entry?
