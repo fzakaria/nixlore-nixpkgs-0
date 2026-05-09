@@ -1,44 +1,24 @@
-From: "Angelo Delefortrie" <angelo.delefortrie@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swagger-typescript-api: 13.7.2 -> 13.9.1
-Date: Sat, 09 May 2026 12:24:45 +0000
-Message-ID: <518366.patch.8ba1b756f49f@nixpkgs.nixlore.dev>
-In-Reply-To: <518366@nixpkgs.nixlore.dev>
-References: <518366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] php: 8.2.30 -> 8.2.31, 8.3.30 -> 8.3.31
+Date: Sat, 09 May 2026 12:25:27 +0000
+Message-ID: <518367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518366/commits/8ba1b756f49ff2acc210f650dd3eece269c07ba9
-X-GitHub-Login: angelodlfrtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swagger-typescript-api/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #518054.
 
-diff --git a/pkgs/by-name/sw/swagger-typescript-api/package.nix b/pkgs/by-name/sw/swagger-typescript-api/package.nix
-index 564483ef58f0..609e16f551d5 100644
---- a/pkgs/by-name/sw/swagger-typescript-api/package.nix
-+++ b/pkgs/by-name/sw/swagger-typescript-api/package.nix
-@@ -9,10 +9,10 @@
- }:
- let
-   pname = "swagger-typescript-api";
--  version = "13.7.2";
-+  version = "13.9.1";
- 
-   node-modules-hash = {
--    "x86_64-linux" = "sha256-1Wy9RWNvMmxSY72Qcam/jCVwurGk4ms9PTR5tt6t03I=";
-+    "x86_64-linux" = "sha256-QxnqTaV5oN5WoYvLzTckWrYAZVAUxTSLYHVTmmqhmgM=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "acacode";
-     repo = "swagger-typescript-api";
-     rev = "v${version}";
--    hash = "sha256-2sAE3wD/vUjaxvlhfrBRSErB3PsjQfi4UAcc4tU0le4=";
-+    hash = "sha256-PnQ2aTj8oVUqoqM9voupfBqPu7MZSVflUtuGrXznifo=";
-   };
- 
-   node_modules = stdenv.mkDerivation {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518367
+base-commit: 70b3fec1977b6b8438a1a1207a55169569a80cbe
