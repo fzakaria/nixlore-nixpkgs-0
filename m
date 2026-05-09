@@ -1,31 +1,59 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stumpwm: switch from rev to tag
-Date: Sat, 09 May 2026 13:38:06 +0000
-Message-ID: <518398.patch.9c3cafeebcff@nixpkgs.nixlore.dev>
-In-Reply-To: <518398@nixpkgs.nixlore.dev>
-References: <518398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolt: 1.86.2 -> 2.0.1, adopt
+Date: Sat, 09 May 2026 13:41:52 +0000
+Message-ID: <518373.c4412656982@nixpkgs.nixlore.dev>
+In-Reply-To: <518373@nixpkgs.nixlore.dev>
+References: <518373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518398/commits/9c3cafeebcff186b776f81b650b9094bc9059ca4
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518373#issuecomment-4412656982
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stumpwm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stumpwm/package.nix b/pkgs/by-name/st/stumpwm/package.nix
-index 6a2a56f9db0a..7a51145dffad 100644
---- a/pkgs/by-name/st/stumpwm/package.nix
-+++ b/pkgs/by-name/st/stumpwm/package.nix
-@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "stumpwm";
-     repo = "stumpwm";
--    rev = "${finalAttrs.version}";
-+    tag = "${finalAttrs.version}";
-     hash = "sha256-Ba2HcAmNcZvnqU0jpLTxsBe8L+4aHbO/oM4Bp/IYEC0=";
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518373`
+Commit: [`fb6920bf087c156756b89094662d727910cc6025`](https://github.com/NixOS/nixpkgs/commit/fb6920bf087c156756b89094662d727910cc6025) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb6920bf087c156756b89094662d727910cc6025..pull/518373/head))
+Merge: [`726ffa4c54d1666bfc9280d86e65270b5654d4f5`](https://github.com/NixOS/nixpkgs/commit/726ffa4c54d1666bfc9280d86e65270b5654d4f5)
+
+Logs: https://github.com/atlarator/nixpkgs-review-gha/actions/runs/25601989243
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- beads
+- dolt
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- beads
+- dolt
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- beads
+- dolt
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- beads
+- dolt
+- tests.config-nix-unit
