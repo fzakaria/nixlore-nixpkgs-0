@@ -1,24 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honggfuzz: 2.6 -> 2.6-unstable-2026-04-13
-Date: Sat, 09 May 2026 13:01:41 +0000
-Message-ID: <518179.r4257808098@nixpkgs.nixlore.dev>
-In-Reply-To: <518179@nixpkgs.nixlore.dev>
-References: <518179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/manual-file-edits: skip on PRs from one dev branch to another
+Date: Sat, 09 May 2026 13:02:12 +0000
+Message-ID: <518376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518179#pullrequestreview-4257808098
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #518136.
 
-- Diff LGTM
-- Verified that the package builds
-- Verified basic functionality of the `honggfuzz` and `hfuzz-gcc` binaries
-- Verified that the update script manages to correctly update from https://github.com/google/honggfuzz/commit/de82cde506c4f2efa7d00d993eaf0a559ecb790f to https://github.com/google/honggfuzz/commit/48790f7b18f30ba4a95272ea290b720662ed56c9 (the latest commit at the time of writing)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Thanks!
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518376
+base-commit: 70b3fec1977b6b8438a1a1207a55169569a80cbe
