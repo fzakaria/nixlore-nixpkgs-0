@@ -1,17 +1,15 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goimapnotify: 2.5.4 -> 2.5.5
-Date: Sat, 09 May 2026 23:17:05 +0000
-Message-ID: <518464.r4258610130@nixpkgs.nixlore.dev>
-In-Reply-To: <518464@nixpkgs.nixlore.dev>
-References: <518464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.reviewer-refocus-card: 0.3.0-unstable-2022-12-24 -> 0.1.0-temp-unstable-2022-12-24
+Date: Sat, 09 May 2026 23:30:57 +0000
+Message-ID: <518459.closed.1778369457@nixpkgs.nixlore.dev>
+In-Reply-To: <518459@nixpkgs.nixlore.dev>
+References: <518459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518464#pullrequestreview-4258610130
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518459
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rafaelrc7 <rafaelrc7@users.noreply.github.com>
+Closed without merging.
