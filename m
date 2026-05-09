@@ -1,30 +1,39 @@
-From: "taimoorzaeem" <taimoorzaeem@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgrest: 14.8 -> 14.11
-Date: Sat, 09 May 2026 09:11:27 +0000
-Message-ID: <518322.c4412125261@nixpkgs.nixlore.dev>
-In-Reply-To: <518322@nixpkgs.nixlore.dev>
-References: <518322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adalanche: 2024.1.11 -> 2025.2.6
+Date: Sat, 09 May 2026 09:16:01 +0000
+Message-ID: <518334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518322#issuecomment-4412125261
-X-GitHub-Login: taimoorzaeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518334
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update package.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Add -checklinkname=0 for compatibility with go > 1.223
 
-Command: `nixpkgs-review pr 518322`
-Commit: `2df1d67602f6d0ff4544dbc06e60eef17c3f2622`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- haskell.package-list
-- haskellPackages.postgrest
-- postgrest (haskellPackages.postgrest.bin, postgrest.bin, postgrest.doc)
-- haskellPackages.postgrest.doc
+GitHub: https://github.com/NixOS/nixpkgs/pull/518334
+base-commit: 681954700d4717f02d3947f349f098683f930462
