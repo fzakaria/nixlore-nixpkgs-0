@@ -1,15 +1,28 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.av: 16.1.0 -> 17.0.1
-Date: Sat, 09 May 2026 11:13:03 +0000
-Message-ID: <513194.c4412385294@nixpkgs.nixlore.dev>
-In-Reply-To: <513194@nixpkgs.nixlore.dev>
-References: <513194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immichframe: refactor, add updateScript, and 1.0.29.0 -> 1.0.33.0
+Date: Sat, 09 May 2026 11:59:50 +0000
+Message-ID: <513463.rc3213112805@nixpkgs.nixlore.dev>
+In-Reply-To: <513463.rc3209178476@nixpkgs.nixlore.dev>
+References: <513463@nixpkgs.nixlore.dev> <513463.rc3209178476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513194#issuecomment-4412385294
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513463#discussion_r3213112805
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy no, the issue turned out to be with OpenAPV specifically; see https://github.com/NixOS/nixpkgs/pull/514552#issuecomment-4409158589. My earlier comment wasn't a criticism of this PR, just a note while I was debugging the issue.
+> diff --git a/pkgs/by-name/im/immichframe/package.nix b/pkgs/by-name/im/immichframe/package.nix
+> @@ -71,10 +53,20 @@ writeShellApplication {
+> [...]
+> -    exec ${lib.getExe publishApi} "$@"
+> +    exec ${lib.getExe api} "$@"
+>    '';
+>  
+> -  passthru.tests = { inherit (nixosTests) immichframe; };
+> +  passthru = {
+> +    inherit api frontend;
+> +    updateScript = _experimental-update-script-combinators.sequence [
+
+Oh, I didn't know we could update this way
+Thanks for the link !
