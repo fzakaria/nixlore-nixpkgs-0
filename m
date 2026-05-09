@@ -1,17 +1,31 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_fooyin_0.9.2_=E2=86=92_0.11.1?=
-Date: Sat, 09 May 2026 13:18:43 +0000
-Message-ID: <504440.c4412613433@nixpkgs.nixlore.dev>
-In-Reply-To: <504440@nixpkgs.nixlore.dev>
-References: <504440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpantom-lsp: init at 0.7.0
+Date: Sat, 09 May 2026 22:06:51 +0000
+Message-ID: <504192.rc3213959588@nixpkgs.nixlore.dev>
+In-Reply-To: <504192.patch.0b46bb1b0a91@nixpkgs.nixlore.dev>
+References: <504192@nixpkgs.nixlore.dev> <504192.patch.0b46bb1b0a91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504440#issuecomment-4412613433
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504192#discussion_r3213959588
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, working on it.
+> diff --git a/pkgs/by-name/ph/phpantom-lsp/package.nix b/pkgs/by-name/ph/phpantom-lsp/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  cargoHash = "sha256-oRjXf1zR0Ajot6l6ljNAfT7o9yi8m9v8Iwc2xBlTxHM=";
+> +
+> +  checkFlags = [
+> +    "--test"
+> +    "completion_inheritance"
+> +  ];
+> +
 
-(edit) done
+Personally I'd add `stubsSrc` to `passthru` so it is easily overridable if needed.
+
+```suggestion
+passthru = { inherit stubsSrc; };
+```
