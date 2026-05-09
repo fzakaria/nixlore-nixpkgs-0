@@ -1,41 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cue: test improvements
-Date: Sat, 09 May 2026 21:56:07 +0000
-Message-ID: <517565.c4413759976@nixpkgs.nixlore.dev>
-In-Reply-To: <517565@nixpkgs.nixlore.dev>
-References: <517565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dawarich: add Prometheus exporter configuration
+Date: Sat, 09 May 2026 22:14:59 +0000
+Message-ID: <517957.rc3213967406@nixpkgs.nixlore.dev>
+In-Reply-To: <517957.patch.74d17e5439ab@nixpkgs.nixlore.dev>
+References: <517957@nixpkgs.nixlore.dev> <517957.patch.74d17e5439ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517565#issuecomment-4413759976
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517957#discussion_r3213967406
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says `cue.tests` now fails to eval in `master` as:
+> diff --git a/nixos/modules/services/web-apps/dawarich.nix b/nixos/modules/services/web-apps/dawarich.nix
+> @@ -508,6 +513,32 @@ in
+> [...]
+> +          type = lib.types.port;
+> +          default = 9394;
+> +        };
+> +
+> +        metricPrefix = lib.mkOption {
+> +          description = "Prefix prepended to the exported metrics";
+> +          type = lib.types.str;
+> +          default = "ruby_";
 
-```
-$ nix-instantiate -A cue.tests
-error:
-       … while evaluating the attribute 'validation'
-         at pkgs/by-name/cu/cue/package.nix:51:9:
-           50|       tests = {
-           51|         validation = tests.cue-validation.override {
-             |         ^
-           52|           callPackage = (path: attrs: callPackage path (attrs // { inherit writeCueValidator; }));
+Is there any other field in the metrics that can be used to filter them from dawarich? I know that with node_exporter I can filter by `nodename`, at least in Grafana.
 
-       … while calling a functor (an attribute set with a '__functor' attribute)
-         at pkgs/by-name/cu/cue/package.nix:51:22:
-           50|       tests = {
-           51|         validation = tests.cue-validation.override {
-             |                      ^
-           52|           callPackage = (path: attrs: callPackage path (attrs // { inherit writeCueValidator; }));
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: function 'anonymous lambda' called with unexpected argument 'callPackage'
-       at pkgs/test/default.nix:1:1:
-            1| { pkgs }:
-             | ^
-            2| let
-```
+If not, I think I'm happy with defaulting this to `dawarich_` even though it's different than upstream. It might make sense to open an issue upstream asking to change the default as well.
