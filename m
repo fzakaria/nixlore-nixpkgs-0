@@ -1,48 +1,30 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] awscli2: loosen jmespath version constraint
-Date: Sat, 09 May 2026 08:29:10 +0000
-Message-ID: <518318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awscli2: loosen jmespath version constraint
+Date: Sat, 09 May 2026 08:29:11 +0000
+Message-ID: <518318.patch.cad2b94e6056@nixpkgs.nixlore.dev>
+In-Reply-To: <518318@nixpkgs.nixlore.dev>
+References: <518318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518318/commits/cad2b94e6056a6f2bd02249664055e79433b873b
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/517670
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518318
-base-commit: 165113434aaa2e7013dc1dbc014bb86cbbe35d99
+ pkgs/by-name/aw/awscli2/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
+index 1d82e222f293..68c4209fb501 100644
+--- a/pkgs/by-name/aw/awscli2/package.nix
++++ b/pkgs/by-name/aw/awscli2/package.nix
+@@ -70,6 +70,7 @@ py.pkgs.buildPythonApplication rec {
+       --replace-fail 'awscrt==' 'awscrt>=' \
+       --replace-fail 'distro>=1.5.0,<1.9.0' 'distro>=1.5.0' \
+       --replace-fail 'docutils>=0.10,<0.20' 'docutils>=0.10' \
++      --replace-fail 'jmespath>=0.7.1,<1.1.0' 'jmespath>=0.7.1' \
+       --replace-fail 'prompt-toolkit>=3.0.24,<3.0.52' 'prompt-toolkit>=3.0.24' \
+       --replace-fail 'ruamel_yaml>=0.15.0,<=0.19.1' 'ruamel_yaml>=0.15.0' \
+       --replace-fail 'ruamel_yaml_clib>=0.2.0,<=0.2.15' 'ruamel_yaml_clib>=0.2.0' \
