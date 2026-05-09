@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "vikhik" <vikhik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lessc: 4.2.2 -> 4.6.3
-Date: Fri, 08 May 2026 17:06:18 +0000
-Message-ID: <490440.merged.1778259978@nixpkgs.nixlore.dev>
-In-Reply-To: <490440@nixpkgs.nixlore.dev>
-References: <490440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goaccess: 1.9.4 -> 1.10.2
+Date: Sat, 09 May 2026 15:26:01 +0000
+Message-ID: <490098.c4412864926@nixpkgs.nixlore.dev>
+In-Reply-To: <490098@nixpkgs.nixlore.dev>
+References: <490098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490440
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490098#issuecomment-4412864926
+X-GitHub-Login: vikhik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0811cbc53585e5cdd8de52c1bf608124a177f004.
+Any movement on this? There are some bugs in goaccess 1.9 that I'd like to move past.
