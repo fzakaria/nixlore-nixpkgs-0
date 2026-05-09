@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdupes: fix Darwin build
-Date: Sat, 09 May 2026 22:47:43 +0000
-Message-ID: <518193.c4413884532@nixpkgs.nixlore.dev>
-In-Reply-To: <518193@nixpkgs.nixlore.dev>
-References: <518193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fanwood, aileron, go-font: use installFonts hook
+Date: Sat, 09 May 2026 22:51:57 +0000
+Message-ID: <518127.rc3214005390@nixpkgs.nixlore.dev>
+In-Reply-To: <518127.patch.54b1986d4e2d@nixpkgs.nixlore.dev>
+References: <518127@nixpkgs.nixlore.dev> <518127.patch.54b1986d4e2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518193#issuecomment-4413884532
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518127#discussion_r3214005390
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-authentic is a known failure https://hydra.nixos.org/build/328075270
+> diff --git a/pkgs/by-name/fa/fanwood/package.nix b/pkgs/by-name/fa/fanwood/package.nix
+
+`fanwood` does not build:
+
+> Consider adding "webfont" to outputs to install woff/woff2 files.
+> Alternatively, set dontInstallWebfonts to silence this.
