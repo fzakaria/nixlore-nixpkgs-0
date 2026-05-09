@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evlli" <evlli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fickling: 0.1.10 -> 0.1.11
-Date: Sat, 09 May 2026 05:56:27 +0000
-Message-ID: <518278.patch.e79d9de3d28c@nixpkgs.nixlore.dev>
-In-Reply-To: <518278@nixpkgs.nixlore.dev>
-References: <518278@nixpkgs.nixlore.dev>
+Subject: Re: steam: firmware updater can not update steam controller (2026)
+Date: Sat, 09 May 2026 05:56:36 +0000
+Message-ID: <518150.c4411646763@nixpkgs.nixlore.dev>
+In-Reply-To: <518150@nixpkgs.nixlore.dev>
+References: <518150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518278/commits/e79d9de3d28ce7c69285becc09c0fc98a92bcda1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518150#issuecomment-4411646763
+X-GitHub-Login: evlli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fickling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I noticed the udev rules too, which wasn't a problem in my case because I already set udev rules that give my user the right permissions for different reasons.
 
-diff --git a/pkgs/development/python-modules/fickling/default.nix b/pkgs/development/python-modules/fickling/default.nix
-index 660493e306de..01a636295843 100644
---- a/pkgs/development/python-modules/fickling/default.nix
-+++ b/pkgs/development/python-modules/fickling/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fickling";
--  version = "0.1.10";
-+  version = "0.1.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "trailofbits";
-     repo = "fickling";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hpVcYWoIH9sCQDha2aX0kzYHwpNcZ6US+4N/q70tQyA=";
-+    hash = "sha256-0tY7zmMW5zt1Cl+Id5BejcLCQmjeqwCJS/CbKijqXNQ=";
-   };
- 
-   build-system = [
+Steam support sent me something helpful while I was sleeping though
+> I saw similar symptoms for another user. You may be experiencing the same bug.
+  The firmware update tool is failing to start due to missing library dependencies. In particular, it can't find libhidapi-hidraw and libhidapi-libusb.
+  We will be releasing an update to correctly bundle these libraries alongside the firmware tool. Until then, if you'd like a workaround you can install those dependencies manually.
+  If you try the workaround and it fixes the problem on your side, please let me know.
+
+and that does the trick:
+
+`programs.steam.extraPackages = with pkgs; [ hidapi ];
+
+I've been able to update the device firmware now.
+
+thanks @jakefwoods and `CG` from steam support <3
