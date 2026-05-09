@@ -1,24 +1,19 @@
-From: "Plamper" <Plamper@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/plasma6: Auto rotate screen does not work
-Date: Sat, 09 May 2026 22:31:07 +0000
-Message-ID: <518448.c4413856846@nixpkgs.nixlore.dev>
-In-Reply-To: <518448@nixpkgs.nixlore.dev>
-References: <518448@nixpkgs.nixlore.dev>
+Subject: Re: Request to remove: Highscore
+Date: Sat, 09 May 2026 22:35:48 +0000
+Message-ID: <518423.c4413865078@nixpkgs.nixlore.dev>
+In-Reply-To: <518423@nixpkgs.nixlore.dev>
+References: <518423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518448#issuecomment-4413856846
-X-GitHub-Login: Plamper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518423#issuecomment-4413865078
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok this seems to be the problem the session scope of logind and kwin is different. I don't know what causes this or how to fix it tho.
+I feel like dropping at this point is a little silly, if we have them here it means that the aforementioned packaging problems could be found/reported easier.
 
-```
-➜ cat /proc/$(pgrep kwin_wayland | head -1)/cgroup
-0::/user.slice/user-1000.slice/user@1000.service/session.slice/plasma-kwin_wayland.service
-~
-➜ cat /proc/$(loginctl session-status 2 | grep "Leader:" | awk '{print $2}')/cgroup
-0::/user.slice/user-1000.slice/session-2.scope
+what if we just have an opt-in flag you have to accept, the same way that some licensing for other packages works? that way users would be mindful of issues and maybe prompted to report any issues.
 
-```
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/dy/dyalog/package.nix is one package i found that does this for license compliance, but we could just make a disclaimer type thing in the same way
