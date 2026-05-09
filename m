@@ -1,33 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php83: 8.3.30 -> 8.3.31
-Date: Sat, 09 May 2026 00:37:19 +0000
-Message-ID: <518230.patch.670864ec978a@nixpkgs.nixlore.dev>
-In-Reply-To: <518230@nixpkgs.nixlore.dev>
-References: <518230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsshd: 0.1.6 -> 0.1.7
+Date: Sat, 09 May 2026 00:38:57 +0000
+Message-ID: <518172.c4410804934@nixpkgs.nixlore.dev>
+In-Reply-To: <518172@nixpkgs.nixlore.dev>
+References: <518172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518230/commits/670864ec978a5e96b7fbcb6a76bca1173d1c4433
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518172#issuecomment-4410804934
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 1ba5fb6976fb..a9ffe3fbf630 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -73,8 +73,8 @@ in
-     hash = "sha256-EEggtsj8lZ3eSzNCE19CvavyRuhpGKFjgaF9hEfIZvo=";
-   };
-   php83 = mkPhp {
--    version = "8.3.30";
--    hash = "sha256-gAt7btULc8jueETuXy98xhL6p4daCqfEUp6O1YZqUDA=";
-+    version = "8.3.31";
-+    hash = "sha256-5phrH9N+slQCEn/kpyeKPgO3+QJbt6S9KSonG9+TD7k=";
-   };
-   php84 = mkPhp {
-     version = "8.4.20";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518172`
+Commit: [`80cb4d6d45812bcf5fd0cd63de4f7cd3230d541b`](https://github.com/NixOS/nixpkgs/commit/80cb4d6d45812bcf5fd0cd63de4f7cd3230d541b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80cb4d6d45812bcf5fd0cd63de4f7cd3230d541b..pull/518172/head))
+Merge: [`8a5e6c7f55dae14b406b164037ddf57803859257`](https://github.com/NixOS/nixpkgs/commit/8a5e6c7f55dae14b406b164037ddf57803859257)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/25586273457
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsshd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsshd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tsshd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tsshd
