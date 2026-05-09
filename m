@@ -1,38 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php83: 8.3.30 -> 8.3.31
-Date: Sat, 09 May 2026 12:25:29 +0000
-Message-ID: <518367.patch.ee0847658768@nixpkgs.nixlore.dev>
-In-Reply-To: <518367@nixpkgs.nixlore.dev>
-References: <518367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jrsonnet: 0.4.2 -> 0.5.0-pre98
+Date: Sat, 09 May 2026 12:25:55 +0000
+Message-ID: <518363.r4257774177@nixpkgs.nixlore.dev>
+In-Reply-To: <518363@nixpkgs.nixlore.dev>
+References: <518363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518367/commits/ee08476587689b12ba6782b731ca7f27c271ce4e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518363#pullrequestreview-4257774177
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://www.php.net/ChangeLog-8.php#8.3.31
+Approved.
 
-Fixes: CVE-2026-6735, CVE-2026-7259, CVE-2025-14179, CVE-2026-6722,
-       CVE-2026-7261, CVE-2026-7262, CVE-2026-7568, CVE-2026-7258
-(cherry picked from commit 61d1912a476bcca12f3cf34dd533d1d80f409464)
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LGTM
+(I forgot that I have packaged it in nixpkgs, 0.4.2 is ancient and unusable)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 48fbdf49da00..9908a0b3d1e8 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -73,8 +73,8 @@ in
-     hash = "sha256-lIGD+gTPJhybk2PAL0KJd7nd+MC/3/jo4fuoFu1XCAM=";
-   };
-   php83 = mkPhp {
--    version = "8.3.30";
--    hash = "sha256-gAt7btULc8jueETuXy98xhL6p4daCqfEUp6O1YZqUDA=";
-+    version = "8.3.31";
-+    hash = "sha256-5phrH9N+slQCEn/kpyeKPgO3+QJbt6S9KSonG9+TD7k=";
-   };
-   php84 = mkPhp {
-     version = "8.4.20";
+Reviewed-by: CertainLach <CertainLach@users.noreply.github.com>
