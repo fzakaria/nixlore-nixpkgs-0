@@ -1,17 +1,62 @@
-From: "ashuramaruzxc" <ashuramaruzxc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] thcrap-steam-proton-wrapper: 0-unstable-2024-04-03 -> 0-unstable-2026-02-11
-Date: Sat, 09 May 2026 20:19:15 +0000
-Message-ID: <518476.r4258457114@nixpkgs.nixlore.dev>
-In-Reply-To: <518476@nixpkgs.nixlore.dev>
-References: <518476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uriparser: 1.0.1 -> 1.0.2
+Date: Sat, 09 May 2026 20:22:16 +0000
+Message-ID: <518466.c4413590317@nixpkgs.nixlore.dev>
+In-Reply-To: <518466@nixpkgs.nixlore.dev>
+References: <518466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518476#pullrequestreview-4258457114
-X-GitHub-Login: ashuramaruzxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518466#issuecomment-4413590317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ashuramaruzxc <ashuramaruzxc@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518466`
+Commit: `b496b03511ca9f05544dcb6f3afb61f8498f5b80`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 36 packages built:
+
+- boca
+- brutespray
+- crowbar
+- crowbar.dist
+- freac
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-remote-desktop
+- gtk-frdp
+- guacamole-server
+- kdePackages.krdc
+- kdePackages.krdc.debug
+- kdePackages.krdc.dev
+- kdePackages.krdc.devtools
+- kdePackages.krdp
+- kdePackages.krdp.debug
+- kdePackages.krdp.dev
+- kdePackages.krdp.devtools
+- librenms
+- medusa
+- medusa.man
+- miktex
+- monitoring-plugins
+- nagiosPlugins.check_wmi_plus
+- phosh
+- phosh-mobile-settings
+- remmina
+- tests.config-nix-unit
+- uriparser
+- weston
+- winboat
+- x11docker
+- xwayland-run
+- xwayland-run.man
