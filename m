@@ -1,15 +1,15 @@
-From: "Sandesh282" <Sandesh282@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fanwood, aileron, go-font: use installFonts hook
-Date: Sat, 09 May 2026 23:02:06 +0000
-Message-ID: <518127.c4413906234@nixpkgs.nixlore.dev>
-In-Reply-To: <518127@nixpkgs.nixlore.dev>
-References: <518127@nixpkgs.nixlore.dev>
+Subject: Re: Request to remove: Highscore
+Date: Sat, 09 May 2026 23:04:00 +0000
+Message-ID: <518423.c4413909120@nixpkgs.nixlore.dev>
+In-Reply-To: <518423@nixpkgs.nixlore.dev>
+References: <518423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518127#issuecomment-4413906234
-X-GitHub-Login: Sandesh282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518423#issuecomment-4413909120
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient Done.
+Alice wants it dropped entirely until release, and she will not find a compromise. It's up to you what you want to do with this, I find it quite unreasonable but it is the upstream's wish.
