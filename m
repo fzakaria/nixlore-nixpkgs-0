@@ -1,61 +1,29 @@
-From: "jjtt" <3908945+jjtt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfv: nix-update-script version-regex
-Date: Sat, 09 May 2026 17:55:54 +0000
-Message-ID: <518453.patch.11125592bde7@nixpkgs.nixlore.dev>
-In-Reply-To: <518453@nixpkgs.nixlore.dev>
-References: <518453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 2.1.0 -> 2.2.0
+Date: Sat, 09 May 2026 17:56:13 +0000
+Message-ID: <518217.c4413207558@nixpkgs.nixlore.dev>
+In-Reply-To: <518217@nixpkgs.nixlore.dev>
+References: <518217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518453/commits/11125592bde71f74678f988f22c26c0d24e59038
-X-GitHub-Login: jjtt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518217#issuecomment-4413207558
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guide nix-update-script to only react to real versions. (inspired by #518417)
+@akotro wants to merge this PR.
 
-Minor tidying up.
----
- pkgs/by-name/cf/cfv/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: akotro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: akotro is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/cf/cfv/package.nix b/pkgs/by-name/cf/cfv/package.nix
-index 68d455265510..ad9c373cc5f9 100644
---- a/pkgs/by-name/cf/cfv/package.nix
-+++ b/pkgs/by-name/cf/cfv/package.nix
-@@ -2,7 +2,8 @@
-   lib,
-   fetchFromGitHub,
-   python3,
--  pkgs,
-+  nix-update-script,
-+  cksfv,
- }:
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-@@ -25,14 +26,23 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     runHook preCheck
-     cd test
-     ulimit -n 4096
--    python3 test.py
-+    ${python3.interpreter} test.py
-     runHook postCheck
-   '';
- 
-   nativeCheckInputs = [
--    pkgs.cksfv
-+    cksfv
-   ];
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "^v([0-9.]+)$"
-+      ];
-+    };
-+  };
-+
-   meta = {
-     description = "Utility to verify and create a wide range of checksums";
-     homepage = "https://github.com/cfv-project/cfv";
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
