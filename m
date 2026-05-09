@@ -1,15 +1,15 @@
-From: "Blu3SoulsIT" <Blu3SoulsIT@users.noreply.github.com>
+From: "Plamper" <Plamper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcdps-log-manager: 1.15 -> 1.15.1
-Date: Sat, 09 May 2026 21:09:02 +0000
-Message-ID: <518484.c4413676609@nixpkgs.nixlore.dev>
-In-Reply-To: <518484@nixpkgs.nixlore.dev>
-References: <518484@nixpkgs.nixlore.dev>
+Subject: Re: nixos/plasma6: Auto rotate screen does not work
+Date: Sat, 09 May 2026 21:09:07 +0000
+Message-ID: <518448.c4413676765@nixpkgs.nixlore.dev>
+In-Reply-To: <518448@nixpkgs.nixlore.dev>
+References: <518448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518484#issuecomment-4413676609
-X-GitHub-Login: Blu3SoulsIT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518448#issuecomment-4413676765
+X-GitHub-Login: Plamper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Manually works but you obviously need to confirm it every time. I also just booted into an old gnome generation that wasn't garbage collected yet and rotate works there.
