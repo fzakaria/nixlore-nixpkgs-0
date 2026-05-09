@@ -1,55 +1,105 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "FraioVeio" <fraiomobile@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] anydesk: fix broken updateScript, fix multi-arch hash update, update 8.0.2 -> 8.0.3
-Date: Sat, 09 May 2026 23:25:33 +0000
-Message-ID: <518524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] anydesk: fix broken updateScript, fix multi-arch hash update
+Date: Sat, 09 May 2026 23:25:34 +0000
+Message-ID: <518524.patch.7adb433f3577@nixpkgs.nixlore.dev>
+In-Reply-To: <518524@nixpkgs.nixlore.dev>
+References: <518524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518524/commits/7adb433f357744311548fa36d158191539165628
 X-GitHub-Login: FraioVeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous `updateScript` was broken for two reasons:
-
-1. **Cloudflare protection**: it scraped `anydesk.com/en/downloads/linux` to find the latest version, which is protected by Cloudflare and fails in automated environments.
-2. **Multi-arch hash update**: the script used `genericUpdater` which relies on `update-source-version`, which only updates the hash for the platform it runs on — leaving the other arch with a stale hash.
-
-This rewrites the `updateScript` as a standalone `update.sh` following the pattern used by other packages in nixpkgs:
-- Fetches the latest version from `rpm.anydesk.com/rhel/x86_64/Packages/`, a plain nginx directory listing with no Cloudflare protection
-- Explicitly declares its dependencies via the `nix shell` shebang
-- Updates both `x86_64-linux` and `aarch64-linux` hashes in `pin.json` in a single run, regardless of the host platform
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518524
-base-commit: 4a29d733e8a7d5b824c3d8c958a946a9867b3eb2
+ pkgs/by-name/an/anydesk/package.nix | 21 ++--------------
+ pkgs/by-name/an/anydesk/update.sh   | 39 +++++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+), 19 deletions(-)
+ create mode 100755 pkgs/by-name/an/anydesk/update.sh
+
+diff --git a/pkgs/by-name/an/anydesk/package.nix b/pkgs/by-name/an/anydesk/package.nix
+index 5e0d5804dbf2..28c2e9e83788 100644
+--- a/pkgs/by-name/an/anydesk/package.nix
++++ b/pkgs/by-name/an/anydesk/package.nix
+@@ -4,8 +4,8 @@
+   fetchurl,
+   makeWrapper,
+   makeDesktopItem,
+-  genericUpdater,
+   writeShellScript,
++  jq,
+   atk,
+   cairo,
+   gdk-pixbuf,
+@@ -164,24 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    updateScript = genericUpdater {
+-      versionLister =
+-        let
+-          arch =
+-            if system == "x86_64-linux" then
+-              "amd64"
+-            else if system == "aarch64-linux" then
+-              "arm64"
+-            else
+-              throw "cannot update AnyDesk on ${system}";
+-        in
+-        writeShellScript "anydesk-versionLister" ''
+-          curl -s https://anydesk.com/en/downloads/linux \
+-            | grep "https://[a-z0-9._/-]*-${arch}.tar.gz" -o \
+-            | uniq \
+-            | sed 's,.*/anydesk-\(.*\)-${arch}.tar.gz,\1,g'
+-        '';
+-    };
++    updateScript = ./update.sh;
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/an/anydesk/update.sh b/pkgs/by-name/an/anydesk/update.sh
+new file mode 100755
+index 000000000000..166540cf7b8b
+--- /dev/null
++++ b/pkgs/by-name/an/anydesk/update.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env -S nix shell nixpkgs#curl nixpkgs#jq nixpkgs#nix --command bash
++
++set -euo pipefail
++
++directory="$(dirname $0 | xargs realpath)"
++
++new_version=$(
++  curl -s https://rpm.anydesk.com/rhel/x86_64/Packages/ \
++    | grep -oP 'anydesk_\K[0-9]+\.[0-9]+\.[0-9]+(?=-[0-9]+_x86_64\.rpm)' \
++    | sort -V \
++    | tail -1
++)
++
++old_version=$(jq -r '.version' "$directory/pin.json")
++
++if [[ "$new_version" == "$old_version" ]]; then
++  echo "anydesk is already up to date ($old_version)"
++  exit 0
++fi
++
++echo "Updating anydesk: $old_version -> $new_version"
++
++hash_amd64=$(nix hash to-sri --type sha256 \
++  "$(nix-prefetch-url --type sha256 \
++    "https://download.anydesk.com/linux/anydesk-${new_version}-amd64.tar.gz")")
++
++hash_arm64=$(nix hash to-sri --type sha256 \
++  "$(nix-prefetch-url --type sha256 \
++    "https://download.anydesk.com/rpi/anydesk-${new_version}-arm64.tar.gz")")
++
++cat > "$directory/pin.json" << EOF
++{
++  "version": "$new_version",
++  "x86_64-linux": "$hash_amd64",
++  "aarch64-linux": "$hash_arm64"
++}
++EOF
++
++cat "$directory/pin.json"
