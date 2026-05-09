@@ -1,17 +1,17 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
-Date: Sat, 09 May 2026 07:49:16 +0000
-Message-ID: <507424.c4411946790@nixpkgs.nixlore.dev>
-In-Reply-To: <507424@nixpkgs.nixlore.dev>
-References: <507424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gccrs, gcobol, ga68: improve support and package
+Date: Sat, 09 May 2026 08:14:30 +0000
+Message-ID: <507407.c4412010622@nixpkgs.nixlore.dev>
+In-Reply-To: <507407@nixpkgs.nixlore.dev>
+References: <507407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424#issuecomment-4411946790
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507407#issuecomment-4412010622
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #518301 for revert.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Update: Is now merged.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6876
