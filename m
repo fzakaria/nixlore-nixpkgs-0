@@ -1,53 +1,21 @@
-From: "timasoft" <tima.klester@yandex.ru>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprviz: 0.8.4 -> 0.9.0
-Date: Sat, 09 May 2026 19:45:36 +0000
-Message-ID: <518482.patch.abd7d84ee147@nixpkgs.nixlore.dev>
-In-Reply-To: <518482@nixpkgs.nixlore.dev>
-References: <518482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: pre-seed QueueingSystemEnabled to prevent legacy mode
+Date: Sat, 09 May 2026 19:51:29 +0000
+Message-ID: <518449.r4258369513@nixpkgs.nixlore.dev>
+In-Reply-To: <518449@nixpkgs.nixlore.dev>
+References: <518449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518482/commits/abd7d84ee147dd7aac6a030e24362ec4427eab51
-X-GitHub-Login: timasoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518449#pullrequestreview-4258369513
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprviz/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Thanks for picking this up. Flagging up front that I'd been [planning to take this PR myself](https://github.com/NixOS/nixpkgs/issues/516998#issuecomment-4409227314) based on the issue thread, where @fsnkty, @undefined-landmark, and I were still working through the design when this opened. Since the design is largely lifted from that thread, I want to make sure the implementation is sound.
 
-diff --git a/pkgs/by-name/hy/hyprviz/package.nix b/pkgs/by-name/hy/hyprviz/package.nix
-index 59414bac320b..eae6af039dd8 100644
---- a/pkgs/by-name/hy/hyprviz/package.nix
-+++ b/pkgs/by-name/hy/hyprviz/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hyprviz";
--  version = "0.8.4";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "timasoft";
-     repo = "hyprviz";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UvFtZzQuUgqxY/pMfFaMEM/5VRJuMjSBOXiViwLB0TE=";
-+    hash = "sha256-d1JNCCzCpJw646VrwSdrj175F4w4AsAfvGv4CnCEEv4=";
-   };
- 
--  cargoHash = "sha256-QuwxJw77ccUnvHcPNrPD5EwgZ3MJV4VvGb7MtUnYu88=";
-+  cargoHash = "sha256-Wjk1nqSoqeHvdTRzoRl3NTJIB5Chp14Cm/6weniVwiI=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -35,7 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   postInstall = ''
--    install -Dm644 hyprviz.desktop -t $out/share/applications
-+    install -Dm644 assets/hyprviz.desktop -t $out/share/applications
-+    install -Dm644 assets/hyprviz.svg -t $out/share/icons/hicolor/scalable/apps
-+    install -Dm644 assets/hyprviz.png -t $out/share/icons/hicolor/256x256/apps
-   '';
- 
-   meta = {
+The substantive concerns are below as inline comments. The biggest one is the test. As written, it only catches a regression in this specific fix, not the bug class the fix is meant to address.
+
+Also, the PR description says "false since qBittorrent ~5.0", but the default actually flipped in qBittorrent 4.3.0. qbittorrent/qBittorrent#11847 was merged 2020-02-11 (commit `0c6c65f`) and shipped 2020-10-18 (`release-4.3.0`). This is worth correcting since the PR description gets baked into the squash-merge commit message.
+
+I'm happy to take this over if the scope is more than you want to invest. Otherwise, the items below should be addressed before this is ready.
