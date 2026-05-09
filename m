@@ -1,44 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lakectl: 1.80.0 -> 1.82.0
-Date: Sat, 09 May 2026 17:23:47 +0000
-Message-ID: <518445.patch.93a032f57995@nixpkgs.nixlore.dev>
-In-Reply-To: <518445@nixpkgs.nixlore.dev>
-References: <518445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gitpython: 3.1.46 -> 3.1.50
+Date: Sat, 09 May 2026 17:24:10 +0000
+Message-ID: <518443.r4258113578@nixpkgs.nixlore.dev>
+In-Reply-To: <518443@nixpkgs.nixlore.dev>
+References: <518443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518445/commits/93a032f57995686c189489644720c58356a02bb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518443#pullrequestreview-4258113578
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lakectl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
-index 5364e13cc26d..f4805328c3d8 100644
---- a/pkgs/by-name/la/lakectl/package.nix
-+++ b/pkgs/by-name/la/lakectl/package.nix
-@@ -7,18 +7,18 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "lakectl";
--  version = "1.80.0";
-+  version = "1.82.0";
- 
-   src = fetchFromGitHub {
-     owner = "treeverse";
-     repo = "lakeFS";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fco+t73cmoXc3Irf6owloxtldAVfBHCNfYRMitiGeTY=";
-+    hash = "sha256-78M0625BhNPx8q2+x2tVzngmF5OmYa9ACDIeRr0qNrc=";
-   };
- 
-   subPackages = [ "cmd/lakectl" ];
-   proxyVendor = true;
--  vendorHash = "sha256-7sQMvpY+1RT2m1B14UPGCb60HQ9De5rErvoyj95Fkbc=";
-+  vendorHash = "sha256-VjFfzVf2cmS+ZYdAnouLejQwwCbkv/mgHAcrTQ6taZE=";
- 
-   ldflags = [
-     "-s"
+The PR's base branch is set to `master`, and this PR causes 590 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
