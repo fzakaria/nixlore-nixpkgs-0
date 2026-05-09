@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy for closing abandoned PRs
-Date: Fri, 08 May 2026 15:01:54 +0000
-Message-ID: <484075.c4407446802@nixpkgs.nixlore.dev>
-In-Reply-To: <484075@nixpkgs.nixlore.dev>
-References: <484075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: set config group for service user
+Date: Sat, 09 May 2026 21:38:38 +0000
+Message-ID: <484438.merged.1778362718@nixpkgs.nixlore.dev>
+In-Reply-To: <484438@nixpkgs.nixlore.dev>
+References: <484438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484075#issuecomment-4407446802
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484438
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's easy to reopen a closed PR and I would prefer to avoid spamming reviewers too much. If the closing comment is well written then it shouldn't come off as rude.
+Merged into master as e8c32edb37d9b662de7f383bed4faa754fea86e9.
