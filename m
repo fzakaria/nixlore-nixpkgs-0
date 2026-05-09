@@ -1,19 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kevinpita" <kevinpita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghdump: 0.1.2 -> 0.2.2
-Date: Sat, 09 May 2026 08:22:51 +0000
-Message-ID: <518311.r4257420937@nixpkgs.nixlore.dev>
-In-Reply-To: <518311@nixpkgs.nixlore.dev>
-References: <518311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] herdr: init at 0.7.0
+Date: Sat, 09 May 2026 08:24:47 +0000
+Message-ID: <518310.c4412032326@nixpkgs.nixlore.dev>
+In-Reply-To: <518310@nixpkgs.nixlore.dev>
+References: <518310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518311#pullrequestreview-4257420937
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518310#issuecomment-4412032326
+X-GitHub-Login: kevinpita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 518310`
+Commit: `cdebbd89f988c3d3cf77f5653eeb70acaede50a4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- herdr
