@@ -1,19 +1,28 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to remove: Highscore
-Date: Sat, 09 May 2026 16:53:49 +0000
-Message-ID: <518423.c4413045592@nixpkgs.nixlore.dev>
-In-Reply-To: <518423@nixpkgs.nixlore.dev>
-References: <518423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.5.6 -> 2026.5.7
+Date: Sat, 09 May 2026 16:54:57 +0000
+Message-ID: <518433.c4413048003@nixpkgs.nixlore.dev>
+In-Reply-To: <518433@nixpkgs.nixlore.dev>
+References: <518433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518423#issuecomment-4413045592
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518433#issuecomment-4413048003
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since it (mostly) works, I guess we should fix the issues, not dropping it.
-> 
-> Arguing "don't ship work in progress" doesn't make much sense here since it's shipped through Flatpak anyway
+## `nixpkgs-review` result
 
-I think the distinction here is its not on flathub, its a standalone flatpak. That would be akin to having a nix flake, not having a standalone nixpkgs package. It will be hard to keep a nixpkgs package up to date for every commit as is.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518433`
+Commit: `52dfa81427026af7630bf141e7d131cab2f71dde`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- openclaw
+- tests.config-nix-unit
