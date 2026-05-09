@@ -1,41 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsonschema-cli: 0.46.3 -> 0.46.4
-Date: Sat, 09 May 2026 01:20:40 +0000
-Message-ID: <518239.patch.ba83e354e435@nixpkgs.nixlore.dev>
-In-Reply-To: <518239@nixpkgs.nixlore.dev>
-References: <518239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.1.6 -> 1.1.7
+Date: Sat, 09 May 2026 01:27:16 +0000
+Message-ID: <518209.c4410963217@nixpkgs.nixlore.dev>
+In-Reply-To: <518209@nixpkgs.nixlore.dev>
+References: <518209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518239/commits/ba83e354e435c5333fae878a53206c2a3a1f4540
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518209#issuecomment-4410963217
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/jsonschema-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
-index 37e61e88a66a..9a698fb4fe8a 100644
---- a/pkgs/by-name/js/jsonschema-cli/package.nix
-+++ b/pkgs/by-name/js/jsonschema-cli/package.nix
-@@ -9,15 +9,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jsonschema-cli";
--  version = "0.46.3";
-+  version = "0.46.4";
- 
-   src = fetchCrate {
-     pname = "jsonschema-cli";
-     inherit (finalAttrs) version;
--    hash = "sha256-/Tebhwn+H8HFTUelaQ33kuU6np3QKCrZpKfpvm7buWI=";
-+    hash = "sha256-Yze2iL+4SAR3WUgypGM94OKKFlD4PTLrvsP+nJz9Kho=";
-   };
- 
--  cargoHash = "sha256-XP8IphAprOmwqHMzkcJN4rOjMZ3yNEhpvwO3tAD203Y=";
-+  cargoHash = "sha256-28OtvYDv7OpIio7WghkuVA8t+d0b91bQ9U/llJEFzmw=";
- 
-   preCheck = ''
-     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518209`
+Commit: [`2f715416cc4103a9921ef0ac000af4d627660a57`](https://github.com/NixOS/nixpkgs/commit/2f715416cc4103a9921ef0ac000af4d627660a57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f715416cc4103a9921ef0ac000af4d627660a57..pull/518209/head))
+Merge: [`2ab342c821bd3b19b1ec8422992f01e451a43e8a`](https://github.com/NixOS/nixpkgs/commit/2ab342c821bd3b19b1ec8422992f01e451a43e8a)
+
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/25583194060
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server
