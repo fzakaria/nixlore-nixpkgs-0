@@ -1,42 +1,83 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
-Date: Sat, 09 May 2026 00:12:09 +0000
-Message-ID: <508784.c4410710304@nixpkgs.nixlore.dev>
-In-Reply-To: <508784@nixpkgs.nixlore.dev>
-References: <508784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.19.0 -> 0.21.2
+Date: Sat, 09 May 2026 01:54:41 +0000
+Message-ID: <508740.c4411029923@nixpkgs.nixlore.dev>
+In-Reply-To: <508740@nixpkgs.nixlore.dev>
+References: <508740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4410710304
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508740#issuecomment-4411029923
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the same hash with `if_` :pray: :
-```
-~ ❯ nix-build -E 'with import <nixpkgs> {}; pkgs.fetchzip { url = "https://web.archive.org/web/20251210212517if_/https://app.netdata.cloud/agent.tar.gz"; hash = lib.fakeHash; }'
-this derivation will be built:
-  /nix/store/mrn0zlqz9gaqadjdng5y14pxkqci40d0-source.drv
-building '/nix/store/mrn0zlqz9gaqadjdng5y14pxkqci40d0-source.drv'...
-structuredAttrs is enabled
+## `nixpkgs-review` result
 
-trying https://web.archive.org/web/20251210212517if_/https://app.netdata.cloud/agent.tar.gz
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-100 15.78M   0 15.78M   0      0  2.35M      0           00:06          2.69M
-unpacking source archive /build/agent.tar.gz
-error: hash mismatch in fixed-output derivation '/nix/store/mrn0zlqz9gaqadjdng5y14pxkqci40d0-source.drv':
-         specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-            got:    sha256-8ovYkvt324l6f0YT6wTG+Y2u7VaVqotAdssnNTtHIEk=
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-`id_` also fails for me with:
-```
-       > unpacking source archive /build/agent.tar.gz
-       > tar: This does not look like a tar archive
-       > tar: Skipping to next header
-       > tar: Exiting with failure status due to previous errors
-```
+Command: `nixpkgs-review pr 508740`
+Commit: `6f44f7e5e421f2f8e62bc16704b7777e5e0c161f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- boundary
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- boundary
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- boundary
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- boundary
+
 ---
 
-We could avoid repacking and IFD if we patch the Makefile and remove unpacking phase from there: https://github.com/netdata/netdata/blob/4eed4709942b72aad20dcaa162e5d9347e63ca08/packaging/cmake/Modules/NetdataDashboard.cmake#L50-L53
+boundary
+<pre>Running phase: unpackPhase
+unpacking source archive /nix/store/6lyhs4gq59z1d42l5ssj3by33bdhbkrc-source
+source root is source
+Running phase: patchPhase
+Running phase: installPhase
+Running phase: fixupPhase
+checking for references to /nix/var/nix/builds/nix-60084-3232376399/ in /nix/store/b248pixn69phjjwdqvh17y2w3qqpigcv-boundary-0.21.2...
+Running phase: installCheckPhase
+panic: open /etc/protocols: operation not permitted
+
+goroutine 1 [running]:
+modernc.org/libc/honnef.co/go/netdb.init.0()
+        modernc.org/libc@v1.41.0/honnef.co/go/netdb/netdb.go:700 +0x713</pre>
+
+---
+
+boundary
+<pre>Running phase: unpackPhase
+unpacking source archive /nix/store/likrs93hzjzx9mmha5hxlbr7ahyybx7x-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: installPhase
+Running phase: fixupPhase
+checking for references to /nix/var/nix/builds/nix-57869-3086291812/ in /nix/store/887bx9c6ivapjkvwayap0g6r9dy8q0pc-boundary-0.21.2...
+Running phase: installCheckPhase
+panic: open /etc/protocols: operation not permitted
+
+goroutine 1 [running]:
+modernc.org/libc/honnef.co/go/netdb.init.0()
+        modernc.org/libc@v1.41.0/honnef.co/go/netdb/netdb.go:700 +0x5b8</pre>
