@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vunnel: 0.56.0 -> 0.57.0
-Date: Sat, 09 May 2026 14:09:32 +0000
-Message-ID: <518282.r4257879413@nixpkgs.nixlore.dev>
-In-Reply-To: <518282@nixpkgs.nixlore.dev>
-References: <518282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.speechrecognition: 3.16.0 -> 3.16.1
+Date: Sat, 09 May 2026 14:10:45 +0000
+Message-ID: <518370.r4257880547@nixpkgs.nixlore.dev>
+In-Reply-To: <518370@nixpkgs.nixlore.dev>
+References: <518370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518282#pullrequestreview-4257879413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518370#pullrequestreview-4257880547
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
