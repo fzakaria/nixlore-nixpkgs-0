@@ -1,19 +1,31 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llama-cpp: upstream and nixpkgs repo inconsistencies
-Date: Sat, 09 May 2026 14:22:18 +0000
-Message-ID: <518404.c4412735935@nixpkgs.nixlore.dev>
-In-Reply-To: <518404@nixpkgs.nixlore.dev>
-References: <518404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolt: 1.86.2 -> 2.0.1, adopt
+Date: Sat, 09 May 2026 14:23:42 +0000
+Message-ID: <518373.rc3213268794@nixpkgs.nixlore.dev>
+In-Reply-To: <518373.patch.fb6920bf087c@nixpkgs.nixlore.dev>
+References: <518373@nixpkgs.nixlore.dev> <518373.patch.fb6920bf087c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518404#issuecomment-4412735935
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518373#discussion_r3213268794
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What if we could just pull the upstream flake or other nix files and just use nixpkgs to wrap them? This way we can simply update upstream and this repo will be stripped down a bit to be just a wrapper to call upstream?
+> diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
+> @@ -3,32 +3,35 @@
+> [...]
+> -  vendorHash = "sha256-JdpPKao8LOGzKzzLtfiYh3rUn1OLLcA7YIrztHwTLmU=";
+> +  vendorHash = "sha256-SbgjbR10VTMtPyGfTw/85/dTW74nW2HUw77slXEympc=";
+>    proxyVendor = true;
+>    doCheck = false;
+>  
+>    buildInputs = [ icu ];
+>  
+> +  passthru.updateScript = nix-update-script { };
 
-That is not an option. There have been discussions of pulling in various flakes as dependencies for Nixpkgs, but the general consensus is that Nixpkgs must not depend on externally hosted `.nix` files to evaluate. Importing `llama-cpp`'s flake through the input system would mean that every single system that pulls in Nixpkgs will also pull `llama-cpp`. Fetching it separately without the inputs system would be IFD.
+Shouldnt this change be splitted into a separate commit?
 
-That's to say nothing of the major security and maintainability issues with breaking up the monorepo like this.
+I think this one commit should be splitted into 3: update package, add update script, adopt.
+
+Feel free to dismiss if you think this is too nitpicking.
