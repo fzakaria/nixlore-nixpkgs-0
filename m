@@ -1,15 +1,28 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to remove: Highscore
-Date: Sat, 09 May 2026 17:03:57 +0000
-Message-ID: <518423.c4413067423@nixpkgs.nixlore.dev>
-In-Reply-To: <518423@nixpkgs.nixlore.dev>
-References: <518423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
+Date: Sat, 09 May 2026 17:05:43 +0000
+Message-ID: <518355.c4413071029@nixpkgs.nixlore.dev>
+In-Reply-To: <518355@nixpkgs.nixlore.dev>
+References: <518355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518423#issuecomment-4413067423
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#issuecomment-4413071029
+X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it can be fixed up, plus auto update fixed / used, plus maybe we should put that its a development version in the description of the package, i dont see much harm in it, though Alice may still want it removed.
+# nixpkgs-review result
+
+Generated using nixpkgs-review.
+
+- Command: `nixpkgs-review pr 518355`
+- Commit: `e0f87cab3c9765b4d5ee78c080215e2444188a3d`
+- System: `x86_64-linux`
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pkgit
+- tests.config-nix-unit
