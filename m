@@ -1,17 +1,17 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "ashuramaruzxc" <ashuramaruzxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parametrize-from-file: 0.20.0 -> 0.21.0
-Date: Sat, 09 May 2026 20:18:33 +0000
-Message-ID: <518437.r4258456537@nixpkgs.nixlore.dev>
-In-Reply-To: <518437@nixpkgs.nixlore.dev>
-References: <518437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thcrap-steam-proton-wrapper: 0-unstable-2024-04-03 -> 0-unstable-2026-02-11
+Date: Sat, 09 May 2026 20:19:15 +0000
+Message-ID: <518476.r4258457114@nixpkgs.nixlore.dev>
+In-Reply-To: <518476@nixpkgs.nixlore.dev>
+References: <518476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518437#pullrequestreview-4258456537
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518476#pullrequestreview-4258457114
+X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jpetrucciani <jpetrucciani@users.noreply.github.com>
+Reviewed-by: ashuramaruzxc <ashuramaruzxc@users.noreply.github.com>
