@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p2pool: 4.14 -> 4.15.1
-Date: Sat, 09 May 2026 07:08:16 +0000
-Message-ID: <518294.patch.8f4ce8a00fc8@nixpkgs.nixlore.dev>
-In-Reply-To: <518294@nixpkgs.nixlore.dev>
-References: <518294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: add cmake flag to not build shared libs
+Date: Sat, 09 May 2026 07:10:12 +0000
+Message-ID: <518285.c4411822476@nixpkgs.nixlore.dev>
+In-Reply-To: <518285@nixpkgs.nixlore.dev>
+References: <518285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518294/commits/8f4ce8a00fc83ae794a0fa29d4da9f6252992c6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518285#issuecomment-4411822476
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/p2/p2pool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
-index 04a838876267..6df8b436a939 100644
---- a/pkgs/by-name/p2/p2pool/package.nix
-+++ b/pkgs/by-name/p2/p2pool/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "p2pool";
--  version = "4.14";
-+  version = "4.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-osVzCx5h52qbSG4iwd3r7lsxtkqakGDJp6W3Xfs0t4E=";
-+    hash = "sha256-/TqcofZ+ST2+mEunkcUip6TS082DaYjOQnXGvki9HGw=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518285`
+Commit: [`7ea474e420a478d345d502f933f652b8084cbe01`](https://github.com/NixOS/nixpkgs/commit/7ea474e420a478d345d502f933f652b8084cbe01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ea474e420a478d345d502f933f652b8084cbe01..pull/518285/head))
+Merge: [`d14d3aaebc3e3e3f73d8a05feceb6295dca3a442`](https://github.com/NixOS/nixpkgs/commit/d14d3aaebc3e3e3f73d8a05feceb6295dca3a442)
+
+Logs: https://github.com/azban/nixpkgs-review-gha/actions/runs/25594442632
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rpcs3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rpcs3
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
