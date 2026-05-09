@@ -1,12 +1,12 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv.mkDerivation: follow-up performance improvements
-Date: Sat, 09 May 2026 22:11:14 +0000
-Message-ID: <513858.rc3213963657@nixpkgs.nixlore.dev>
+Date: Sat, 09 May 2026 22:25:05 +0000
+Message-ID: <513858.rc3213978045@nixpkgs.nixlore.dev>
 In-Reply-To: <513858.rc3213722287@nixpkgs.nixlore.dev>
 References: <513858@nixpkgs.nixlore.dev> <513858.rc3213722287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858#discussion_r3213963657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858#discussion_r3213978045
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,49 +22,41 @@ Content-Transfer-Encoding: 8bit
 > -      };
 > +      env' = if meta ? mainProgram then env // { NIX_MAIN_PROGRAM = meta.mainProgram; } else env;
 
-Just tried using `all` - it actually seems to cause a large regression.
+I did find a savings on the same line, though - rather than doing
 ```nix
-        if all (v: isString v || isBool v || isInt v || isDerivation v) (attrValues env') then
-          env'
-        else
-          foldl' (
-            acc: n:
-            let
-              v = env'.${n};
-            in
-            if isString v || isBool v || isInt v || isDerivation v then
-              acc
-            else
-              throw "The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `${n}` attribute is of type ${builtins.typeOf v}." v
-          ) env';
+  env' = if meta ? mainProgram then env // { NIX_MAIN_PROGRAM = meta.mainProgram; } else env;
 ```
+Doing:
+```nix
+  env' = if attrs ? meta.mainProgram then env // { NIX_MAIN_PROGRAM = attrs.meta.mainProgram; } else env;
+```
+Gives a great diff. Since we define `meta` in the same let block as the result of calling commonMeta, the reference to it here means we have to actually evaluate it to check the names. Avoiding this means we can keep it as an uncalled thunk most of the time.
 ```json
 {
   "attrset": {
-    "lookups": "+23.23%",
-    "merges": "+17.5%",
-    "mergeCopies": "+6.11%"
+    "lookups": "-4.98%",
+    "merges": "-5.38%",
+    "mergeCopies": "-0.85%"
   },
   "list": {
-    "concats": "+27.78%"
+    "concats": null
   },
   "parser": {
-    "expressions": "+4.75%"
+    "expressions": null
   },
   "memory": {
-    "envs": "+20.33%",
-    "list": "+21.18%",
-    "sets": "+7.93%",
-    "symbols": "+0.69%",
-    "values": "+10.36%",
-    "total": "+9.85%"
+    "envs": "-1.51%",
+    "list": "-0.06%",
+    "sets": "-1.78%",
+    "symbols": null,
+    "values": "-2.55%",
+    "total": "-1.91%"
   },
   "speed": {
-    "primops": "+21.14%",
-    "functionCalls": "+21.08%",
-    "thunksMade": "+16.67%",
-    "thunksAvoided": "+18.99%"
+    "primops": "-2.23%",
+    "functionCalls": "-0.53%",
+    "thunksMade": "-4.25%",
+    "thunksAvoided": "-2.07%"
   }
 }
 ```
-Adding a trace to the foldl', it never gets triggered, so that's not the problem. I think the need to make an `attrValues` causes a large amount of extra memory to be allocated, while `mapAttrs` seems to be intelligent about preserving the old value.
