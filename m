@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puppet: remove empty changelog
-Date: Sat, 09 May 2026 05:23:42 +0000
-Message-ID: <518271.merged.1778304222@nixpkgs.nixlore.dev>
-In-Reply-To: <518271@nixpkgs.nixlore.dev>
-References: <518271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: 2.2.0 -> 2.2.2
+Date: Sat, 09 May 2026 05:32:17 +0000
+Message-ID: <518197.r4256931636@nixpkgs.nixlore.dev>
+In-Reply-To: <518197@nixpkgs.nixlore.dev>
+References: <518197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518197#pullrequestreview-4256931636
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e036a78dd7d408bf02e3f6e9ccebdd06cb33e26c.
+Approved.
+
+Reviewed-by: jamesward <jamesward@users.noreply.github.com>
