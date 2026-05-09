@@ -1,27 +1,18 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.128.0 -> 0.130.0
-Date: Sat, 09 May 2026 06:47:42 +0000
-Message-ID: <517953.c4411766423@nixpkgs.nixlore.dev>
-In-Reply-To: <517953@nixpkgs.nixlore.dev>
-References: <517953@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Sat, 09 May 2026 07:11:03 +0000
+Message-ID: <517670.c4411824666@nixpkgs.nixlore.dev>
+In-Reply-To: <517670@nixpkgs.nixlore.dev>
+References: <517670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517953#issuecomment-4411766423
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517670#issuecomment-4411824666
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@kirillrdy jmespath is different in master / staging
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 517953`
-Commit: `569c783e73ef5067bd1a225f20ac5d5102219345`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codex
+https://github.com/NixOS/nixpkgs/blob/staging/pkgs/development/python-modules/jmespath/default.nix#L12
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/jmespath/default.nix#L11
