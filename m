@@ -1,48 +1,76 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] music-assistant: 2.8.6 -> 2.8.7
-Date: Sat, 09 May 2026 16:39:57 +0000
-Message-ID: <518436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] music-assistant: 2.8.6 -> 2.8.7
+Date: Sat, 09 May 2026 16:39:58 +0000
+Message-ID: <518436.patch.d150776c3cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <518436@nixpkgs.nixlore.dev>
+References: <518436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518436/commits/d150776c3cd21df10fbc3371cb0b7d2799016d0c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/music-assistant/server/releases/tag/2.8.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518436
-base-commit: 73e0dc64cdab44eafb5a7bf8f9e56366cd46fa88
+ pkgs/by-name/mu/music-assistant/package.nix   | 19 +++++++++++--------
+ pkgs/by-name/mu/music-assistant/providers.nix |  2 +-
+ 2 files changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index 3e08a4e8f0c7..b83e5b43f137 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -38,14 +38,14 @@ assert
+ 
+ python.pkgs.buildPythonApplication rec {
+   pname = "music-assistant";
+-  version = "2.8.6";
++  version = "2.8.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "server";
+     tag = version;
+-    hash = "sha256-//SR7UhaDgT6zNBZ6/B0tBQ88fWkHtrr9Ds0KwH6xzs=";
++    hash = "sha256-m91q/8XYoZ5Azu79fKD0euRCuf29w3vj5cxdFheDsmI=";
+   };
+ 
+   patches = [
+@@ -176,12 +176,15 @@ python.pkgs.buildPythonApplication rec {
+       pytestCheckHook
+     ]
+     ++ lib.concatAttrValues optional-dependencies
+-    ++ (providerPackages.audible python.pkgs)
+-    ++ (providerPackages.dlna python.pkgs)
+-    ++ (providerPackages.jellyfin python.pkgs)
+-    ++ (providerPackages.opensubsonic python.pkgs)
+-    ++ (providerPackages.sendspin python.pkgs)
+-    ++ (providerPackages.tidal python.pkgs);
++    ++ (map (provider: providerPackages.${provider} python.pkgs) [
++      "audible"
++      "dlna"
++      "jellyfin"
++      "opensubsonic"
++      "sendspin"
++      "snapcast"
++      "tidal"
++    ]);
+ 
+   disabledTestPaths = [
+     # no multicast support in build sandbox:
+diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
+index c5051d6d857c..4acb6678c682 100644
+--- a/pkgs/by-name/mu/music-assistant/providers.nix
++++ b/pkgs/by-name/mu/music-assistant/providers.nix
+@@ -1,7 +1,7 @@
+ # Do not edit manually, run ./update-providers.py
+ 
+ {
+-  version = "2.8.6";
++  version = "2.8.7";
+   providers = {
+     airplay =
+       ps: with ps; [
