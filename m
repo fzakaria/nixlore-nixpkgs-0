@@ -1,16 +1,19 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.6.6 -> 3.7.0
-Date: Sat, 09 May 2026 15:21:50 +0000
-Message-ID: <516971.c4412856518@nixpkgs.nixlore.dev>
-In-Reply-To: <516971@nixpkgs.nixlore.dev>
-References: <516971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC stable 1.0.12
+Date: Sat, 09 May 2026 16:40:01 +0000
+Message-ID: <517052.r4258058869@nixpkgs.nixlore.dev>
+In-Reply-To: <517052@nixpkgs.nixlore.dev>
+References: <517052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516971#issuecomment-4412856518
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052#pullrequestreview-4258058869
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-basically, except this has been added: https://github.com/jixxed/ed-odyssey-materials-helper/blob/master/TRADEMARKS.MD
-So if this is enforceable,  I guess packaging this from source is illegal 🤷
+Approved.
+
+Built an ISO with the newly merged module and tested it out. Nothing seems broken. Thank you for working on this!
+
+Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>
