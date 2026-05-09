@@ -1,15 +1,33 @@
-From: "xela-zone" <xela-zone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: firmware updater can not update steam controller (2026)
-Date: Sat, 09 May 2026 05:34:53 +0000
-Message-ID: <518150.c4411605521@nixpkgs.nixlore.dev>
-In-Reply-To: <518150@nixpkgs.nixlore.dev>
-References: <518150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] excalidraw_export: fix builds on nodejs24
+Date: Sat, 09 May 2026 05:37:50 +0000
+Message-ID: <518250.c4411611316@nixpkgs.nixlore.dev>
+In-Reply-To: <518250@nixpkgs.nixlore.dev>
+References: <518250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518150#issuecomment-4411605521
-X-GitHub-Login: xela-zone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518250#issuecomment-4411611316
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my entirely uneducated best guess: stable (25.11) is still using the steam udev rules from 3+ months ago, getting those added would likely allow the steam client the permissiosn to talk directly to the puck.
+@baloo wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: baloo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: baloo is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - venikx
+
+:x: Pull Request could not be merged (#305350)
