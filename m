@@ -1,28 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkip: 0.53.1 -> 0.53.3
-Date: Sat, 09 May 2026 14:34:20 +0000
-Message-ID: <518388.c4412759754@nixpkgs.nixlore.dev>
-In-Reply-To: <518388@nixpkgs.nixlore.dev>
-References: <518388@nixpkgs.nixlore.dev>
+Subject: Re: llama-cpp: upstream and nixpkgs repo inconsistencies
+Date: Sat, 09 May 2026 14:36:33 +0000
+Message-ID: <518404.c4412764221@nixpkgs.nixlore.dev>
+In-Reply-To: <518404@nixpkgs.nixlore.dev>
+References: <518404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518388#issuecomment-4412759754
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518404#issuecomment-4412764221
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for starting this discussion and maintaining the upstream flake.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+A flake is not an option, but I would consider aligning the nixpkgs derivation with upstream to simplify synchronisation of useful changes. (I haven't looked at the flake, so it's a general statement about the direction, not specific changes.)
 
-Command: `nixpkgs-review pr 518388`
-Commit: `85e6a2ab27734c27244ccfbd4ea28d9a3ddd7a5f`
+For example, I adopted a bunch of changes from the upstream flake of `gpclient` recently. 
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkip
-- tests.config-nix-unit
+As a side note, even if our derivation were to be a verbatim copy of the upstream one, I'd still expect our maintainers to validate the quality of the package in nixpkgs context, which may be different from the upstream one.
