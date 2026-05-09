@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 8.2.30 -> 8.2.31, 8.3.30 -> 8.3.31
-Date: Sat, 09 May 2026 12:25:29 +0000
-Message-ID: <518054.c4412513284@nixpkgs.nixlore.dev>
-In-Reply-To: <518054@nixpkgs.nixlore.dev>
-References: <518054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.blueprints-updater: init at 2.4.0
+Date: Sat, 09 May 2026 12:38:19 +0000
+Message-ID: <517869.merged.1778330299@nixpkgs.nixlore.dev>
+In-Reply-To: <517869@nixpkgs.nixlore.dev>
+References: <517869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518054#issuecomment-4412513284
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517869
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #518367
+Merged into master as 2447a6c2224ba7b30c4ac4b4aa1dd8cbce361fef.
