@@ -1,62 +1,67 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arti: 2.2.0 -> 2.3.0
-Date: Sat, 09 May 2026 18:10:53 +0000
-Message-ID: <518456.patch.48c1a3054793@nixpkgs.nixlore.dev>
-In-Reply-To: <518456@nixpkgs.nixlore.dev>
-References: <518456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scipy-stubs: fix build by updating uv_build pin pattern
+Date: Sat, 09 May 2026 18:10:56 +0000
+Message-ID: <518454.c4413274226@nixpkgs.nixlore.dev>
+In-Reply-To: <518454@nixpkgs.nixlore.dev>
+References: <518454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518456/commits/48c1a30547938b2d03afcb3ea76588985cad3b7e
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518454#issuecomment-4413274226
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://blog.torproject.org/arti_2_3_0_released/
-Changelog: https://gitlab.torproject.org/tpo/core/arti/-/blob/arti-v2.3.0/CHANGELOG.md
----
- pkgs/by-name/ar/arti/package.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arti/package.nix b/pkgs/by-name/ar/arti/package.nix
-index 184b5c37e262..71b8f3225149 100644
---- a/pkgs/by-name/ar/arti/package.nix
-+++ b/pkgs/by-name/ar/arti/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arti";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-@@ -21,10 +21,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "core";
-     repo = "arti";
-     tag = "arti-v${finalAttrs.version}";
--    hash = "sha256-yV+8P6V9QDDmIekJsa3kUt8Qv2Y/Zfeq2aqcQIGNubg=";
-+    hash = "sha256-OEGKjYJ3p4g0ZfeK6k8IJJPjgSBMrSlKlxsCw1OwyaI=";
-   };
- 
--  cargoHash = "sha256-bqJ9beO+AZlz9GZkO5cAk45B4bxyfYq+pLMFWj8pWwg=";
-+  # Working around a bug in cargo that appears with cargo-auditable, see
-+  # https://github.com/rust-secure-code/cargo-auditable/issues/124.
-+  postPatch = ''
-+    substituteInPlace crates/arti/Cargo.toml \
-+      --replace-fail '"tor-rpcbase"' '"dep:tor-rpcbase"'
-+  '';
-+
-+  cargoHash = "sha256-OJgrIXL185W9rcQd7XZsgiqN4in74Oc2jDT1ZmcCC6E=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
- 
-@@ -68,7 +75,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   doInstallCheck = true;
- 
-   passthru = {
--    inherit (nixosTests) tor;
-+    tests = { inherit (nixosTests) tor; };
-     updateScript = nix-update-script { extraArgs = [ "--version-regex=^arti-v(.*)$" ]; };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518454`
+Commit: [`e313d248e1435b5b010bb10723f143bb887485f8`](https://github.com/NixOS/nixpkgs/commit/e313d248e1435b5b010bb10723f143bb887485f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e313d248e1435b5b010bb10723f143bb887485f8..pull/518454/head))
+Merge: [`8cd4d739b0636d2749ab12b1a88e731ae9ef2f2a`](https://github.com/NixOS/nixpkgs/commit/8cd4d739b0636d2749ab12b1a88e731ae9ef2f2a)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25608016919
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.scipy-stubs
+- python313Packages.scipy-stubs.dist
+- python314Packages.scipy-stubs
+- python314Packages.scipy-stubs.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.scipy-stubs
+- python313Packages.scipy-stubs.dist
+- python314Packages.scipy-stubs
+- python314Packages.scipy-stubs.dist
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.scipy-stubs
+- python313Packages.scipy-stubs.dist
+- python314Packages.scipy-stubs
+- python314Packages.scipy-stubs.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.scipy-stubs
+- python313Packages.scipy-stubs.dist
+- python314Packages.scipy-stubs
+- python314Packages.scipy-stubs.dist
+- tests.config-nix-unit
