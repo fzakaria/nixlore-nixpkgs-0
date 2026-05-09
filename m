@@ -1,40 +1,39 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pgformatter: 5.9 -> 5.10
-Date: Sat, 09 May 2026 20:23:21 +0000
-Message-ID: <518491.patch.4b835e1ec3c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pgformatter: use compound license
+Date: Sat, 09 May 2026 20:23:22 +0000
+Message-ID: <518491.patch.6542dad56758@nixpkgs.nixlore.dev>
 In-Reply-To: <518491@nixpkgs.nixlore.dev>
 References: <518491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518491/commits/4b835e1ec3c1b2f5f665dbfd1262a247141e57cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518491/commits/6542dad56758616566be463eecef02bd4949591a
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/darold/pgFormatter/releases/tag/v5.10
-Diff: https://github.com/darold/pgFormatter/compare/v5.9...v5.10
 ---
- pkgs/by-name/pg/pgformatter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pg/pgformatter/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pg/pgformatter/package.nix b/pkgs/by-name/pg/pgformatter/package.nix
-index e8f2e449bcfe..ffce37761ff8 100644
+index ffce37761ff8..3833cf85004f 100644
 --- a/pkgs/by-name/pg/pgformatter/package.nix
 +++ b/pkgs/by-name/pg/pgformatter/package.nix
-@@ -8,13 +8,13 @@
- 
- perlPackages.buildPerlPackage rec {
-   pname = "pgformatter";
--  version = "5.9";
-+  version = "5.10";
- 
-   src = fetchFromGitHub {
-     owner = "darold";
-     repo = "pgFormatter";
-     tag = "v${version}";
--    hash = "sha256-G4Bbg8tNlwV8VCVKCamhlQ/pGf8hWCkABm6f8i5doos=";
-+    hash = "sha256-OWw47okAs8x4Ri8+IJHPhy6YSkSN2sBlJ0v8h6GlhfU=";
+@@ -54,10 +54,12 @@ perlPackages.buildPerlPackage rec {
+       thunze
+       mfairley
+     ];
+-    license = [
+-      lib.licenses.postgresql
+-      lib.licenses.artistic2
+-    ];
++    license =
++      with lib.licenses;
++      AND [
++        postgresql
++        artistic2
++      ];
+     mainProgram = "pg_format";
    };
- 
-   outputs = [ "out" ];
+ }
