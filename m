@@ -1,26 +1,27 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.types: small performance improvements
-Date: Sun, 10 May 2026 18:14:45 +0000
-Message-ID: <517843.rc3215295932@nixpkgs.nixlore.dev>
-In-Reply-To: <517843.rc3214829925@nixpkgs.nixlore.dev>
-References: <517843@nixpkgs.nixlore.dev> <517843.rc3214829925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lib.modules: small optimizations
+Date: Sun, 10 May 2026 18:15:45 +0000
+Message-ID: <517881.rc3215297051@nixpkgs.nixlore.dev>
+In-Reply-To: <517881.rc3214568128@nixpkgs.nixlore.dev>
+References: <517881@nixpkgs.nixlore.dev> <517881.rc3214568128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517843#discussion_r3215295932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517881#discussion_r3215297051
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -107,10 +112,15 @@ let
->  
->    checkDefsForError =
->      check: loc: defs:
-> -    let
-> -      invalidDefs = filter (def: !check def.value) defs;
-> -    in
-> -    if invalidDefs != [ ] then { message = "Definition values: ${showDefs invalidDefs}"; } else null;
-> +    if all (def: check def.value) defs then
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -1509,23 +1508,21 @@ let
+> [...]
+> -              }
+> -            )) (pushDownProperties value)
+> -          ) opt.definitionsWithLocations
+> -        )
+> +      defsByAttr = concatLists (
+> +        concatMap (
+> +          { value, ... }@def:
+> +          map (mapAttrsToList (
 
-Wouldn't it be identical? With the current version, if one def fails, I would expect it to exit early.
+Still seems smart to use concatMap. Will do when I get home.
