@@ -1,37 +1,27 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] still: init at 0.0.9
-Date: Sun, 10 May 2026 05:27:12 +0000
-Message-ID: <518410.rc3214362092@nixpkgs.nixlore.dev>
-In-Reply-To: <518410.patch.8407ffe708bf@nixpkgs.nixlore.dev>
-References: <518410@nixpkgs.nixlore.dev> <518410.patch.8407ffe708bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
+Date: Sun, 10 May 2026 06:49:15 +0000
+Message-ID: <518355.rc3214456129@nixpkgs.nixlore.dev>
+In-Reply-To: <518355.rc3213354584@nixpkgs.nixlore.dev>
+References: <518355@nixpkgs.nixlore.dev> <518355.rc3213354584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518410#discussion_r3214362092
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#discussion_r3214456129
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/still/package.nix b/pkgs/by-name/st/still/package.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/pk/pkgit/package.nix b/pkgs/by-name/pk/pkgit/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
 > +
-> +  meta = {
-> +    description = "Freeze the screen of a Wayland compositor until a provided command exits";
-> +    homepage = "https://github.com/faergeek/still";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = [ lib.maintainers.fazzi ];
-> +  };
+> +  pname = "pkgit";
+> +  version = "unstable-2025-11-03";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dacctal";
+> +    repo = "pkgit";
+> +    rev = "71a8f694c860b2c5a47fe2969d7ab0c0eed48252";
 
-```suggestion
-  meta = {
-    description = "Freeze the screen of a Wayland compositor until a provided command exits";
-    homepage = "https://github.com/faergeek/still";
-    license = lib.licenses.mit;
-    platforms = lib.platforms.linux;
-    mainProgram = "still";
-    maintainers = [ lib.maintainers.fazzi ];
-  };
-```
-consider adding a `mainProgram` - this will allow getting the binary with `lib.getExe` and running it via `nix run nixpkgs#still`
+Specially because this release is one day after the commit you provided
