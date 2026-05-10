@@ -1,47 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "m4r1vs" <m4r1vs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betteralign: 0.9.1 -> 0.9.2
-Date: Sun, 10 May 2026 19:32:46 +0000
-Message-ID: <518815.patch.1b6d2228d2d7@nixpkgs.nixlore.dev>
-In-Reply-To: <518815@nixpkgs.nixlore.dev>
-References: <518815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clippy-copy: init at 1.6.9
+Date: Sun, 10 May 2026 19:32:48 +0000
+Message-ID: <518816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518815/commits/1b6d2228d2d72b0840e58f35af22a47c3e030680
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518816
+X-GitHub-Login: m4r1vs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/betteralign/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Based on #456824
 
-diff --git a/pkgs/by-name/be/betteralign/package.nix b/pkgs/by-name/be/betteralign/package.nix
-index 6d2f6a5f7dfe..7ba2a042f75f 100644
---- a/pkgs/by-name/be/betteralign/package.nix
-+++ b/pkgs/by-name/be/betteralign/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "betteralign";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "dkorunic";
-     repo = "betteralign";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WoT1/MpL4Q26u5X8n7N128apnP8D4QJSkyAYmBzb4EM=";
-+    hash = "sha256-I3LSWpAZlLWalrx6B78Ni9EO/iqUpsKXA1PjO1/i8PY=";
- 
-     # Trick for getting accurate commit, source date and timestamp for ldflags
-     # Required by upstream https://github.com/dkorunic/betteralign/blob/346baa9c9dd024bfe55302c9d7d0ca46b2734c1c/.goreleaser.yml
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-BfHxti4jILEvAamwMht6PQmWlR8PMzO2aywGAE/trIA=";
-+  vendorHash = "sha256-JIInHtRrdCA0sevYpjVbljvEhTZLbC+Le3NEj9ULICg=";
- 
-   env.CGO_ENABLED = 0;
- 
+[Clippy](https://github.com/neilberkman/clippy) allows easily copy/pasting files and text on macos (more extensive than native pbcopy). I use it mainly to copy files from yazi into the browser, gimp, etc.
+
+I've used clippy for a long time through nix-darwin and finally came around packaging it. The references PR does the same but the author seems a little busy so I'm suggesting this.
+
+`doCheck = false` is set because clipboard related tests fail in the sandbox during build.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518816
+base-commit: 27198194e52129ccd8e845e7d5911911e7fea7d7
