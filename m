@@ -1,39 +1,48 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opencode: 1.14.35 -> 1.14.46
-Date: Sun, 10 May 2026 21:32:37 +0000
-Message-ID: <518858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opencode: 1.14.35 -> 1.14.46
+Date: Sun, 10 May 2026 21:32:38 +0000
+Message-ID: <518858.patch.11ae7d83b22a@nixpkgs.nixlore.dev>
+In-Reply-To: <518858@nixpkgs.nixlore.dev>
+References: <518858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518858/commits/11ae7d83b22a3ddbcb8bc661953de44fbf11636e
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/anomalyco/opencode/releases/tag/v1.14.46
-
-Fixes #517698
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
-  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
-  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR (launched async, results will post as comment). See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
-- [x] Tested basic functionality of all binary files (`./result/bin/opencode --version` verified).
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518858
-base-commit: 1d84065a2c9ca0c0c4610f66195ac66b1b8e55f7
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 1c3d1a2b63ac..84de3068b877 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "1.14.35";
++  version = "1.14.46";
+ 
+   src = fetchFromGitHub {
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-i2Ct4QC0Tf+UWNWAQoW/IPtRKrVyZSC1/FTzQNpou2g=";
++    hash = "sha256-4qyCmYDTNnWuSgDYQuvawhRj2Nh06sAAjSVp78aTKlI=";
+   };
+ 
+   node_modules = stdenvNoCC.mkDerivation {
+@@ -75,7 +75,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     # NOTE: Required else we get errors that our fixed-output derivation references store paths
+     dontFixup = true;
+ 
+-    outputHash = "sha256-JwkXBlXS4AG0rquzdOSE5Atzm0Hm9UVEBmDMAnTlbyg=";
++    outputHash = "sha256-R6jVIeuv2IikSAuTMOjzn8N8+GS6USSG9+cTBUseBNg=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
