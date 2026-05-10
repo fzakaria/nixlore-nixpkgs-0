@@ -1,64 +1,171 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pypaMetadataHook: init
-Date: Sun, 10 May 2026 00:21:58 +0000
-Message-ID: <518530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pypaMetadataHook: init
+Date: Sun, 10 May 2026 00:21:59 +0000
+Message-ID: <518530.patch.939fd5542905@nixpkgs.nixlore.dev>
+In-Reply-To: <518530@nixpkgs.nixlore.dev>
+References: <518530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518530/commits/939fd5542905d2473be7fd78162c4101b705eb4a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-This introduce `pypaMetadataHook`.
-
-Standard python packages can use `pypaBuildHook` and `pypaInstallHook`, to use pypa tooling to build and install the package.
-
-For packages which rely on another build system (like cmake), which is less well integrated in the python ecosystem, but better integrated in nixpkgs, upstreams tend to try to bend pypa tools to proxy the real build system.
-
-This make sense to distribute a cmake package on PyPI, because basically there are no other choices but to put everything in `lib/python3.XX/site-packages`, including what the real build system would usually expect in eg. `share/` or `include/`.
-
-Therefore, in nixpkgs, I think it is preferable to directly use the real build system. For example, nanobind cmake exports would then be installed in the standard place, and all other cmake projects that need nanobind will just find it.
-
-But pypa tools add some useful `${name}-${version}.dist-info/METADATA` file which can help other packages eg. to check their dependencies.
-
-Hopefully, pypa also provide a standalone way to generate this file with the `pyproject-metadata` package. This PR thus add the simple glue for that in `pypaMetadataHook`, and allow its activation trough the `pypaMetadataOnly` option in `mk-python-derivation.nix`, without the need to artificially build and install a wheel.
-
-While here, `python3Packages.nanobind` is rebuild with this and without scikit-build (IMO we should never have to use sckit-build inside nixpkgs), and a few packages are cleaned accordingly.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518530
-base-commit: 3aa292bb1668179eac9f15a99b25ea224716faab
+ .../interpreters/python/hooks/default.nix     | 12 +++++++
+ .../python/hooks/generate-metadata.py         | 34 +++++++++++++++++++
+ .../python/hooks/pypa-metadata-hook.sh        | 14 ++++++++
+ .../python/mk-python-derivation.nix           | 16 +++++++--
+ 4 files changed, 73 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/interpreters/python/hooks/generate-metadata.py
+ create mode 100644 pkgs/development/interpreters/python/hooks/pypa-metadata-hook.sh
+
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 1006172c9945..14da26bc6801 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -143,6 +143,18 @@ in
+         inherit (pythonOnBuildForHost.pkgs) installer;
+       };
+ 
++  pypaMetadataHook = callPackage (
++    { makePythonHook, pyproject-metadata }:
++    makePythonHook {
++      name = "pypa-metadata-hook";
++      propagatedBuildInputs = [ pyproject-metadata ];
++      substitutions = {
++        inherit pythonInterpreter pythonSitePackages;
++        generateMetadata = ./generate-metadata.py;
++      };
++    } ./pypa-metadata-hook.sh
++  ) { };
++
+   pytestCheckHook = callPackage (
+     {
+       makePythonHook,
+diff --git a/pkgs/development/interpreters/python/hooks/generate-metadata.py b/pkgs/development/interpreters/python/hooks/generate-metadata.py
+new file mode 100644
+index 000000000000..e72e8e233260
+--- /dev/null
++++ b/pkgs/development/interpreters/python/hooks/generate-metadata.py
+@@ -0,0 +1,34 @@
++#!/usr/bin/env python3
++"""
++Generate PEP 643 metadata from PEP 621 pyproject.toml
++
++ref. https://packaging.python.org/en/latest/specifications/recording-installed-packages/
++"""
++
++from argparse import ArgumentParser
++from pathlib import Path
++from tomllib import load
++
++from pyproject_metadata import StandardMetadata
++
++
++parser = ArgumentParser()
++parser.add_argument("pyproject", type=Path, help="Path to source pyproject.toml")
++parser.add_argument("site_packages", type=Path, help="Path to $out/$pythonSitePackages")
++
++
++def generate_metadata(pyproject: Path, site_packages: Path):
++    with pyproject.open("rb") as f:
++        metadata = StandardMetadata.from_pyproject(load(f))
++
++    dist = f"{metadata.name.replace('-', '_')}-{metadata.version}"
++    dist_info = site_packages / f"{dist}.dist-info"
++    dist_info.mkdir(parents=True)
++
++    with (dist_info / "METADATA").open("w") as f:
++        print(metadata.as_rfc822(), file=f)
++
++
++if __name__ == "__main__":
++    args = parser.parse_args()
++    generate_metadata(args.pyproject, args.site_packages)
+diff --git a/pkgs/development/interpreters/python/hooks/pypa-metadata-hook.sh b/pkgs/development/interpreters/python/hooks/pypa-metadata-hook.sh
+new file mode 100644
+index 000000000000..caaffb3aa266
+--- /dev/null
++++ b/pkgs/development/interpreters/python/hooks/pypa-metadata-hook.sh
+@@ -0,0 +1,14 @@
++# Setup hook to generate PyPA metadata
++# shellcheck shell=bash
++
++echo "Sourcing pypa-metadata-hook"
++
++pypaMetadataPhase() {
++  echo "Generate dist-info metadata"
++  @pythonInterpreter@ @generateMetadata@ $src/pyproject.toml $out/@pythonSitePackages@
++}
++
++if [ -z "${dontUsePypaMetadata-}" ]; then
++    echo "Using pypaMetadataPhase"
++    appendToVar preInstallPhases pypaMetadataPhase
++fi
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 5f4ac7b84645..d644e2849289 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -16,6 +16,7 @@
+   setuptools,
+   pypaBuildHook,
+   pypaInstallHook,
++  pypaMetadataHook,
+   pythonCatchConflictsHook,
+   pythonImportsCheckHook,
+   pythonNamespacesHook,
+@@ -193,6 +194,10 @@ lib.extendMkDerivation {
+       # "other" : Provide your own buildPhase and installPhase.
+       format ? null,
+ 
++      # Generate and install PEP 643 metadata from ``pyproject.toml``
++      # without using pypa build or install phases.
++      pypaMetadataOnly ? false,
++
+       meta ? { },
+ 
+       doCheck ? true,
+@@ -224,7 +229,7 @@ lib.extendMkDerivation {
+         else
+           throw "${name} does not configure a `format`. To build with setuptools as before, set `pyproject = true` and `build-system = [ setuptools ]`.";
+ 
+-      withDistOutput = withDistOutput' format';
++      withDistOutput = withDistOutput' format' && !pypaMetadataOnly;
+ 
+       validatePythonMatches =
+         let
+@@ -323,10 +328,13 @@ lib.extendMkDerivation {
+       ++ optionals (hasSuffix "zip" (finalAttrs.src.name or "")) [
+         unzip
+       ]
++      ++ optionals pypaMetadataOnly [
++        pypaMetadataHook
++      ]
+       ++ optionals (format' == "setuptools") [
+         setuptoolsBuildHook
+       ]
+-      ++ optionals (format' == "pyproject") [
++      ++ optionals (format' == "pyproject" && !pypaMetadataOnly) [
+         (
+           if isBootstrapPackage then
+             pypaBuildHook.override {
+@@ -336,6 +344,8 @@ lib.extendMkDerivation {
+           else
+             pypaBuildHook
+         )
++      ]
++      ++ optionals (format' == "pyproject") [
+         runtimeDepsCheckHook
+       ]
+       ++ optionals (format' == "wheel") [
+@@ -347,7 +357,7 @@ lib.extendMkDerivation {
+         eggBuildHook
+         eggInstallHook
+       ]
+-      ++ optionals (format' != "other") [
++      ++ optionals (format' != "other" && !pypaMetadataOnly) [
+         (
+           if isBootstrapInstallPackage then
+             pypaInstallHook.override {
