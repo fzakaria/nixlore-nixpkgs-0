@@ -1,49 +1,38 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] stdenv.mkDerivation: cache output checks to avoid reallocating
-Date: Sun, 10 May 2026 18:29:11 +0000
-Message-ID: <518790.patch.152d862bb082@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] bitrise: 2.39.4 -> 2.39.5
+Date: Sun, 10 May 2026 18:29:12 +0000
+Message-ID: <518790.patch.b1e9fb0d2efa@nixpkgs.nixlore.dev>
 In-Reply-To: <518790@nixpkgs.nixlore.dev>
 References: <518790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/152d862bb0828e191863a66c1319a83b59795932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/b1e9fb0d2efadbe710170f8aacdf2be0825e758f
 X-GitHub-Login: Ansh-Sonkusare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/make-derivation.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/bi/bitrise/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 701c1a1b0c93..e6df0134b234 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -250,6 +250,14 @@ let
-     );
-   gccArchFeature = [ "gccarch-${buildPlatform.gcc.arch}" ];
+diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
+index 271122ea8ca1..d8b09698aee7 100644
+--- a/pkgs/by-name/bi/bitrise/package.nix
++++ b/pkgs/by-name/bi/bitrise/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "bitrise";
+-  version = "2.39.4";
++  version = "2.39.5";
  
-+  cachedOutputChecks = {
-+    out = { };
-+  };
-+  debugCachedOutputChecks = {
-+    out = { };
-+    debug = { };
-+  };
-+
-   # Turn a derivation into its outPath without a string context attached.
-   # See the comment at the usage site.
-   unsafeDerivationToUntrackedOutpath =
-@@ -784,10 +792,7 @@ let
-               && !attrs ? outputChecks
-               && (attrsOutputChecks == { } || attrsOutputChecksFiltered == { })
-             then
--              {
--                out = { };
--                ${if separateDebugInfo' then "debug" else null} = { };
--              }
-+              if separateDebugInfo' then debugCachedOutputChecks else cachedOutputChecks
-             else
-               builtins.listToAttrs (
-                 map (name: {
+   src = fetchFromGitHub {
+     owner = "bitrise-io";
+     repo = "bitrise";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Sg7Os1HqxyGQ7WngCFmV0s8HsFHLt/IgX79nd1tBciU=";
++    hash = "sha256-2AT6coAJFXt0eZicXABojGOHay2oU7pe70IKJX/dyk8=";
+   };
+ 
+   # many tests rely on writable $HOME/.bitrise and require network access
