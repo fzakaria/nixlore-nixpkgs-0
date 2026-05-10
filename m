@@ -1,13 +1,13 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Sun, 10 May 2026 04:00:53 +0000
-Message-ID: <514876.rc3214276506@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2026 04:03:00 +0000
+Message-ID: <514876.rc3214280498@nixpkgs.nixlore.dev>
 In-Reply-To: <514876.rc3212231505@nixpkgs.nixlore.dev>
 References: <514876@nixpkgs.nixlore.dev> <514876.rc3212231505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3214276506
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3214280498
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  configureFlags = [
 
-I did test it (and it worked). But I think it's important to have the `make -C libraries all-in-Macaulay2-docs` line from [over here](https://github.com/NixOS/nixpkgs/pull/514876/changes#r3212229059) for it to work.
-
-I hope I didn't overlook some other change I made locally.
+Yeah, I added that `preBuild` hook as well.  Maybe there's another change somewhere in the file that I'm missing.
