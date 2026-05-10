@@ -1,48 +1,204 @@
 From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencode: 1.14.35 -> 1.14.46
-Date: Sun, 10 May 2026 21:32:38 +0000
-Message-ID: <518858.patch.11ae7d83b22a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opencode-desktop: rewrite from Tauri to Electron
+Date: Sun, 10 May 2026 21:32:39 +0000
+Message-ID: <518858.patch.ba8e8e1f9a98@nixpkgs.nixlore.dev>
 In-Reply-To: <518858@nixpkgs.nixlore.dev>
 References: <518858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518858/commits/11ae7d83b22a3ddbcb8bc661953de44fbf11636e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518858/commits/ba8e8e1f9a989237bb1a12ced2b25399dcc7bbd4
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anomalyco/opencode/releases/tag/v1.14.46
+The upstream desktop app was completely rewritten from Tauri/Rust to
+Electron. Rewrite the Nix packaging to match:
+- Replace rustPlatform.buildRustPackage with stdenvNoCC.mkDerivation
+- Use electron_41 instead of cargo-tauri
+- Build with electron-vite and package with electron-builder
+- Embed opencode CLI as sidecar binary
 ---
- pkgs/by-name/op/opencode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/opencode-desktop/package.nix | 149 +++++++++++--------
+ 1 file changed, 84 insertions(+), 65 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 1c3d1a2b63ac..84de3068b877 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+index 24b16ea6f866..abfffc9ed778 100644
+--- a/pkgs/by-name/op/opencode-desktop/package.nix
++++ b/pkgs/by-name/op/opencode-desktop/package.nix
+@@ -1,35 +1,22 @@
+ {
+   bun,
+-  cargo,
+-  cargo-tauri,
+-  dbus,
+-  glib,
+-  glib-networking,
+-  gst_all_1,
+-  gtk4,
+-  jq,
++  copyDesktopItems,
++  electron_41,
+   lib,
+-  libappindicator,
+-  librsvg,
+-  libsoup_3,
+   makeBinaryWrapper,
++  models-dev,
+   nodejs,
+   opencode,
+-  openssl,
+-  pkg-config,
+-  rustPlatform,
+-  rustc,
+   stdenvNoCC,
+-  webkitgtk_4_1,
+-  wrapGAppsHook4,
++  writableTmpDirAsHomeHook,
++
++  commandLineArgs ? "",
+ }:
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.14.35";
-+  version = "1.14.46";
+ let
+-  gtk = gtk4;
+-  libsoup = libsoup_3;
+-  webkitgtk = webkitgtk_4_1;
++  electron = electron_41;
+ in
+-rustPlatform.buildRustPackage (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode-desktop";
+   inherit (opencode)
+     version
+@@ -38,55 +25,87 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     patches
+     ;
  
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-i2Ct4QC0Tf+UWNWAQoW/IPtRKrVyZSC1/FTzQNpou2g=";
-+    hash = "sha256-4qyCmYDTNnWuSgDYQuvawhRj2Nh06sAAjSVp78aTKlI=";
-   };
+-  cargoRoot = "packages/desktop/src-tauri";
+-  cargoHash = "sha256-WI48iYdxmizF1YgOQtk05dvrBEMqFjHP9s3+zBFAat0=";
+-  buildAndTestSubdir = finalAttrs.cargoRoot;
+-
+   nativeBuildInputs = [
+-    pkg-config
+-    cargo-tauri.hook
+     bun
+-    nodejs # for patchShebangs node_modules
+-    cargo
+-    rustc
+-    jq
++    nodejs
+     makeBinaryWrapper
+-  ]
+-  ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ wrapGAppsHook4 ];
+-
+-  buildInputs = (
+-    lib.optionals stdenvNoCC.isLinux [
+-      dbus
+-      glib
+-      glib-networking
+-      gtk
+-      libappindicator
+-      librsvg
+-      libsoup
+-      openssl
+-      webkitgtk
+-    ]
+-    ++ (with gst_all_1; [
+-      gst-plugins-bad # fakevideosink
+-      gst-plugins-base # appsink and autoaudiosink
+-      gst-plugins-good # autoaudiosink
+-    ])
+-  );
+-
+-  tauriBuildFlags = [
+-    "--config"
+-    "tauri.conf.json"
+-    "--config"
+-    "tauri.prod.conf.json"
+-    "--no-sign"
++    writableTmpDirAsHomeHook
++    copyDesktopItems
+   ];
  
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -75,7 +75,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
+-  preBuild = ''
+-    cp -a ${finalAttrs.node_modules}/{node_modules,packages} .
+-    chmod -R u+w node_modules packages
+-    patchShebangs node_modules packages/desktop/node_modules
+-    install -D ${lib.getExe opencode} \
+-      packages/desktop/src-tauri/sidecars/opencode-cli-${stdenvNoCC.hostPlatform.rust.rustcTarget}
++  env = {
++    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++    OPENCODE_CHANNEL = "prod";
++    MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
++    OPENCODE_DISABLE_MODELS_FETCH = true;
++  };
++
++  configurePhase = ''
++    runHook preConfigure
++
++    cp -R ${finalAttrs.node_modules}/. .
++    patchShebangs node_modules
++    patchShebangs packages/*/node_modules
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Build the opencode node bundle (needed by the desktop sidecar)
++    cd packages/opencode
++    bun --bun ./script/build-node.ts --skip-install
++    cd ../..
++
++    # Prepare desktop app
++    cd packages/desktop
++
++    # Copy prod icons
++    cp -R icons/prod resources/icons
++
++    # Build with electron-vite
++    node_modules/.bin/electron-vite build
++
++    # Copy opencode CLI as sidecar
++    sidecar_name="opencode-cli"
++    install -D ${lib.getExe opencode} "resources/$sidecar_name"
++
++    # Package with electron-builder (unpacked directory mode)
++    cp -r "${electron.dist}" $HOME/.electron-dist
++    chmod -R u+w $HOME/.electron-dist
++
++    node_modules/.bin/electron-builder --dir \
++      --config=electron-builder.config.ts \
++      --config.electronDist="$HOME/.electron-dist" \
++      --config.electronVersion=${electron.version}
++
++    cd ../..
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++  ''
++  + lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
++    mkdir -p $out/Applications
++    mv packages/desktop/dist/mac-*/OpenCode.app "$out/Applications/OpenCode.app"
++  ''
++  + lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
++    mkdir -p $out/opt/opencode-desktop
++    cp -r packages/desktop/dist/linux-unpacked/resources $out/opt/opencode-desktop/
++
++    install -Dm644 packages/desktop/resources/icons/icon.png $out/share/icons/opencode-desktop.png
++
++    makeWrapper ${lib.getExe electron} $out/bin/opencode-desktop \
++      --inherit-argv0 \
++      --add-flags $out/opt/opencode-desktop/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
++      --add-flags ${lib.escapeShellArg commandLineArgs}
++  ''
++  + ''
++    runHook postInstall
+   '';
  
--    outputHash = "sha256-JwkXBlXS4AG0rquzdOSE5Atzm0Hm9UVEBmDMAnTlbyg=";
-+    outputHash = "sha256-R6jVIeuv2IikSAuTMOjzn8N8+GS6USSG9+cTBUseBNg=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+   meta = {
