@@ -1,42 +1,59 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfr: 0.9.11 -> 0.9.14
-Date: Sun, 10 May 2026 11:00:54 +0000
-Message-ID: <518657.patch.f19f0c21ab0d@nixpkgs.nixlore.dev>
-In-Reply-To: <518657@nixpkgs.nixlore.dev>
-References: <518657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycyphal: fix doctests on python 3.14
+Date: Sun, 10 May 2026 11:02:03 +0000
+Message-ID: <518654.c4415120358@nixpkgs.nixlore.dev>
+In-Reply-To: <518654@nixpkgs.nixlore.dev>
+References: <518654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518657/commits/f19f0c21ab0d5e8d793099004997948ee161fa8c
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518654#issuecomment-4415120358
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xfr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
-index 0fd909f2b978..05a371c6fcd8 100644
---- a/pkgs/by-name/xf/xfr/package.nix
-+++ b/pkgs/by-name/xf/xfr/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xfr";
--  version = "0.9.11";
-+  version = "0.9.14";
- 
-   src = fetchFromGitHub {
-     owner = "lance0";
-     repo = "xfr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m41hICpbx8aZprKrjdAdvoDEzCi8gLoLia6TTi/AThY=";
-+    hash = "sha256-6+kjpa6zgCXjXK1s3VrOksXFyLAbnqkNOhD50r5zyMA=";
-   };
- 
--  cargoHash = "sha256-uUKAjq8jj/NPpi5DHktNGBLWvecSPUwYdMQF/4o7JnM=";
-+  cargoHash = "sha256-U/XOlUo/zHsZCPW6lG87BKaM7xSQgineO2rH+JBx6x4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518654`
+Commit: [`495ba1ae1e875070eec81479fd8bb65acee49ee3`](https://github.com/NixOS/nixpkgs/commit/495ba1ae1e875070eec81479fd8bb65acee49ee3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/495ba1ae1e875070eec81479fd8bb65acee49ee3..pull/518654/head))
+Merge: [`8ca519851e86e644378599db5afbedb3ba113420`](https://github.com/NixOS/nixpkgs/commit/8ca519851e86e644378599db5afbedb3ba113420)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25626826914
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python314Packages.pycyphal
+- python314Packages.pycyphal.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python314Packages.pycyphal
+- python314Packages.pycyphal.dist
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- python314Packages.pycyphal
+- python314Packages.pycyphal.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- python314Packages.pycyphal
+- python314Packages.pycyphal.dist
+- tests.config-nix-unit
