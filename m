@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: fix indentation
-Date: Sun, 10 May 2026 01:49:56 +0000
-Message-ID: <518131.merged.1778377796@nixpkgs.nixlore.dev>
-In-Reply-To: <518131@nixpkgs.nixlore.dev>
-References: <518131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitkraken: 12.1.0 -> 12.1.1
+Date: Sun, 10 May 2026 02:18:34 +0000
+Message-ID: <518332.r4258745989@nixpkgs.nixlore.dev>
+In-Reply-To: <518332@nixpkgs.nixlore.dev>
+References: <518332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518131
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518332#pullrequestreview-4258745989
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43405b1bc7ec2bee246e3a968b5f683506d596f6.
+Approved.
+
+Reviewed-by: Rishik-Y <Rishik-Y@users.noreply.github.com>
