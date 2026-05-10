@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nexusd: init at 3.3.0
-Date: Sun, 10 May 2026 05:15:39 +0000
-Message-ID: <516083.c4414502688@nixpkgs.nixlore.dev>
-In-Reply-To: <516083@nixpkgs.nixlore.dev>
-References: <516083@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2026 05:35:50 +0000
+Message-ID: <516083.rc3214372046@nixpkgs.nixlore.dev>
+In-Reply-To: <516083.patch.2a20600f69a6@nixpkgs.nixlore.dev>
+References: <516083@nixpkgs.nixlore.dev> <516083.patch.2a20600f69a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516083#issuecomment-4414502688
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516083#discussion_r3214372046
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ne/nexusd/package.nix b/pkgs/by-name/ne/nexusd/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +buildGoModule rec {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6883
+Consider using `finalAttrs` and `finalAttrs.version` instead of `rec`
