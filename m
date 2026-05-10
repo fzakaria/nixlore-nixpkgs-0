@@ -1,48 +1,696 @@
-From: "Bilgi Lovelace" <bilgirei@protonmail.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sone: 0.14.1 -> 0.15.0
-Date: Sun, 10 May 2026 23:56:06 +0000
-Message-ID: <518888.patch.48584f00e3ff@nixpkgs.nixlore.dev>
-In-Reply-To: <518888@nixpkgs.nixlore.dev>
-References: <518888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pillow-heif: 1.2.0 -> 1.3.0
+Date: Sun, 10 May 2026 23:58:34 +0000
+Message-ID: <518798.c4416679315@nixpkgs.nixlore.dev>
+In-Reply-To: <518798@nixpkgs.nixlore.dev>
+References: <518798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518888/commits/48584f00e3ff96b4afa76c094bcf2ec3279decf4
-X-GitHub-Login: bilgi42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518798#issuecomment-4416679315
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sone/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sone/package.nix b/pkgs/by-name/so/sone/package.nix
-index f0b13accff4b..2ee76a73c3a6 100644
---- a/pkgs/by-name/so/sone/package.nix
-+++ b/pkgs/by-name/so/sone/package.nix
-@@ -22,21 +22,21 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sone";
--  version = "0.14.1";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "lullabyX";
-     repo = "sone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8vdpEjo2UP3vh/PL8+lhLPDfuHeI9kI2/AQvVsWlR1w=";
-+    hash = "sha256-QxA9ab/BVmYvsZb++ykWZ80TDpIMWQb5LJazdUab+pM=";
-   };
- 
--  cargoHash = "sha256-zsEO/YnipPNm7TSWcM3tQ+oOF8M5VK5BiUMhsvPcGwQ=";
-+  cargoHash = "sha256-zWW/x92/HAa6AsXe0fIQmQrGKtsR2sX/vyG7uwsl3Bc=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-npm-deps-${finalAttrs.version}";
-     inherit (finalAttrs) src;
--    hash = "sha256-EOmoryKKWCttpOpIAOpdIz7yOA5hm/Hg1WFbcXWr5tc=";
-+    hash = "sha256-MORNCIA/LC6DTNUqXvKk4hHnoKDZEC+poANcNOHQPyM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518798`
+Commit: `db84b4591ca87dfc692cba4f10c9f164a71cd975`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- picosnitch
+- picosnitch.dist
+- tartube
+- tartube.dist
+
+  :x: 12 packages failed to build:
+
+- python313Packages.arviz-plots
+- python313Packages.arviz-plots.dist
+- python313Packages.bambi
+- python313Packages.bambi.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.viser
+- python313Packages.viser.dist
+- python314Packages.arviz-plots
+- python314Packages.arviz-plots.dist
+- python314Packages.viser
+- python314Packages.viser.dist
+
+  :white_check_mark: 578 packages built:
+
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- alpaca
+- apkleaks
+- apkleaks.dist
+- babeldoc
+- babeldoc.dist
+- backgroundremover
+- backgroundremover.dist
+- checkov
+- checkov.dist
+- contact
+- contact.dist
+- copyparty
+- copyparty-full-buggy
+- copyparty-full-buggy.dist
+- copyparty-most
+- copyparty-most.dist
+- copyparty.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- das
+- das.dist
+- deeptools
+- deeptools.dist
+- deface
+- deface.dist
+- easyocr (python313Packages.easyocr)
+- easyocr.dist (python313Packages.easyocr.dist)
+- flatten-references-graph
+- flatten-references-graph.dist
+- heretic (python313Packages.heretic-llm)
+- heretic.dist (python313Packages.heretic-llm.dist)
+- hp2p
+- hydrus
+- hydrus.doc
+- immich-machine-learning
+- immich-machine-learning.dist
+- jadx
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- mealie
+- mealie.dist
+- meshtastic
+- meshtastic.dist
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- multiqc
+- multiqc.dist
+- napari
+- napari.dist
+- newelle
+- ocrmypdf (python313Packages.ocrmypdf)
+- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
+- ome_zarr (python313Packages.ome-zarr)
+- ome_zarr.dist (python313Packages.ome-zarr.dist)
+- openmotor
+- openmotor.dist
+- owocr
+- owocr.dist
+- paperless-ngx
+- paperless-ngx.dist
+- prowler
+- prowler.dist
+- python313Packages.albumentations
+- python313Packages.albumentations.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.amd-quark
+- python313Packages.amd-quark.dist
+- python313Packages.aplpy
+- python313Packages.aplpy.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.baselines
+- python313Packages.baselines.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.bumps
+- python313Packages.bumps.dist
+- python313Packages.catboost
+- python313Packages.catboost.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.clu
+- python313Packages.clu.dist
+- python313Packages.color-matcher
+- python313Packages.color-matcher.dist
+- python313Packages.compressai
+- python313Packages.compressai.dist
+- python313Packages.dash
+- python313Packages.dash-bootstrap-components
+- python313Packages.dash-bootstrap-components.dist
+- python313Packages.dash-bootstrap-templates
+- python313Packages.dash-bootstrap-templates.dist
+- python313Packages.dash.dist
+- python313Packages.dask-image
+- python313Packages.dask-image.dist
+- python313Packages.dm-sonnet
+- python313Packages.dm-sonnet.dist
+- python313Packages.dremel3dpy
+- python313Packages.dremel3dpy.dist
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.env-canada
+- python313Packages.env-canada.dist
+- python313Packages.experiment-utilities
+- python313Packages.experiment-utilities.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.gdsfactory
+- python313Packages.gdsfactory.dist
+- python313Packages.glymur
+- python313Packages.glymur.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.gym
+- python313Packages.gym.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.halide (python313Packages.halide.lib)
+- python313Packages.handout
+- python313Packages.handout.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.imagecorruptions
+- python313Packages.imagecorruptions.dist
+- python313Packages.imageio
+- python313Packages.imageio.dist
+- python313Packages.insightface
+- python313Packages.insightface.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.itables
+- python313Packages.itables.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.lime
+- python313Packages.lime.dist
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-google-genai.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.moviepy
+- python313Packages.moviepy.dist
+- python313Packages.multiscale-spatial-image
+- python313Packages.multiscale-spatial-image.dist
+- python313Packages.mung
+- python313Packages.mung.dist
+- python313Packages.muscima
+- python313Packages.muscima.dist
+- python313Packages.napari
+- python313Packages.napari-svg
+- python313Packages.napari-svg.dist
+- python313Packages.napari.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+- python313Packages.ngff-zarr
+- python313Packages.ngff-zarr.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.niworkflows
+- python313Packages.niworkflows.dist
+- python313Packages.ocrmypdf_16
+- python313Packages.ocrmypdf_16.dist
+- python313Packages.omrdatasettools
+- python313Packages.omrdatasettools.dist
+- python313Packages.open-clip-torch
+- python313Packages.open-clip-torch.dist
+- python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python313Packages.optuna.dist
+- python313Packages.paddleocr
+- python313Packages.paddleocr.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.pillow-heif
+- python313Packages.pillow-heif.dist
+- python313Packages.pims
+- python313Packages.pims.dist
+- python313Packages.plopp
+- python313Packages.plopp.dist
+- python313Packages.plotly
+- python313Packages.plotly.dist
+- python313Packages.plotpy
+- python313Packages.plotpy.dist
+- python313Packages.psd-tools
+- python313Packages.psd-tools.dist
+- python313Packages.pvextractor
+- python313Packages.pvextractor.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+- python313Packages.pyrender
+- python313Packages.pyrender.dist
+- python313Packages.rawpy
+- python313Packages.rawpy.dist
+- python313Packages.reflex
+- python313Packages.reflex.dist
+- python313Packages.rembg
+- python313Packages.rembg.dist
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.reproject
+- python313Packages.reproject.dist
+- python313Packages.sasmodels
+- python313Packages.sasmodels.dist
+- python313Packages.scikit-image
+- python313Packages.scikit-image.dist
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.skytemple-dtef
+- python313Packages.skytemple-dtef.dist
+- python313Packages.skytemple-files
+- python313Packages.skytemple-files.dist
+- python313Packages.skytemple-ssb-debugger
+- python313Packages.skytemple-ssb-debugger.dist
+- python313Packages.slicedimage
+- python313Packages.slicedimage.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.spectral-cube
+- python313Packages.spectral-cube.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.sunpy
+- python313Packages.sunpy.dist
+- python313Packages.synergy
+- python313Packages.synergy.dist
+- python313Packages.tcia-utils
+- python313Packages.tcia-utils.dist
+- python313Packages.tensorflow-datasets
+- python313Packages.tensorflow-datasets.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vegafusion
+- python313Packages.vegafusion.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- python313Packages.webdataset
+- python313Packages.webdataset.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- python313Packages.willow
+- python313Packages.willow.dist
+- python314Packages.albumentations
+- python314Packages.albumentations.dist
+- python314Packages.amd-quark
+- python314Packages.amd-quark.dist
+- python314Packages.aplpy
+- python314Packages.aplpy.dist
+- python314Packages.ax-platform
+- python314Packages.ax-platform.dist
+- python314Packages.bsuite
+- python314Packages.bsuite.dist
+- python314Packages.bumps
+- python314Packages.bumps.dist
+- python314Packages.catboost
+- python314Packages.catboost.dist
+- python314Packages.color-matcher
+- python314Packages.color-matcher.dist
+- python314Packages.compressai
+- python314Packages.compressai.dist
+- python314Packages.dash
+- python314Packages.dash-bootstrap-components
+- python314Packages.dash-bootstrap-components.dist
+- python314Packages.dash-bootstrap-templates
+- python314Packages.dash-bootstrap-templates.dist
+- python314Packages.dash.dist
+- python314Packages.dask-image
+- python314Packages.dask-image.dist
+- python314Packages.dremel3dpy
+- python314Packages.dremel3dpy.dist
+- python314Packages.easyocr
+- python314Packages.easyocr.dist
+- python314Packages.env-canada
+- python314Packages.env-canada.dist
+- python314Packages.experiment-utilities
+- python314Packages.experiment-utilities.dist
+- python314Packages.explorerscript
+- python314Packages.explorerscript.dist
+- python314Packages.fastmri
+- python314Packages.fastmri.dist
+- python314Packages.glymur
+- python314Packages.glymur.dist
+- python314Packages.gradio
+- python314Packages.gradio.dist
+- python314Packages.gym
+- python314Packages.gym.dist
+- python314Packages.halide (python314Packages.halide.lib)
+- python314Packages.handout
+- python314Packages.handout.dist
+- python314Packages.heretic-llm
+- python314Packages.heretic-llm.dist
+- python314Packages.hvplot
+- python314Packages.hvplot.dist
+- python314Packages.igraph
+- python314Packages.igraph.dist
+- python314Packages.imagecorruptions
+- python314Packages.imagecorruptions.dist
+- python314Packages.imageio
+- python314Packages.imageio.dist
+- python314Packages.insightface
+- python314Packages.insightface.dist
+- python314Packages.intake
+- python314Packages.intake.dist
+- python314Packages.iplotx
+- python314Packages.iplotx.dist
+- python314Packages.itables
+- python314Packages.itables.dist
+- python314Packages.k-diffusion
+- python314Packages.k-diffusion.dist
+- python314Packages.kmapper
+- python314Packages.kmapper.dist
+- python314Packages.leidenalg
+- python314Packages.leidenalg.dist
+- python314Packages.lida
+- python314Packages.lida.dist
+- python314Packages.lime
+- python314Packages.lime.dist
+- python314Packages.meshtastic
+- python314Packages.meshtastic.dist
+- python314Packages.moviepy
+- python314Packages.moviepy.dist
+- python314Packages.multiscale-spatial-image
+- python314Packages.multiscale-spatial-image.dist
+- python314Packages.mung
+- python314Packages.mung.dist
+- python314Packages.muscima
+- python314Packages.muscima.dist
+- python314Packages.napari
+- python314Packages.napari-svg
+- python314Packages.napari-svg.dist
+- python314Packages.napari.dist
+- python314Packages.neurokit2
+- python314Packages.neurokit2.dist
+- python314Packages.ngff-zarr
+- python314Packages.ngff-zarr.dist
+- python314Packages.niaarm
+- python314Packages.niaarm.dist
+- python314Packages.niworkflows
+- python314Packages.niworkflows.dist
+- python314Packages.ocrmypdf
+- python314Packages.ocrmypdf.dist
+- python314Packages.ocrmypdf_16
+- python314Packages.ocrmypdf_16.dist
+- python314Packages.omrdatasettools
+- python314Packages.omrdatasettools.dist
+- python314Packages.open-clip-torch
+- python314Packages.open-clip-torch.dist
+- python314Packages.optuna
+- python314Packages.optuna-dashboard
+- python314Packages.optuna-dashboard.dist
+- python314Packages.optuna.dist
+- python314Packages.pillow-heif
+- python314Packages.pillow-heif.dist
+- python314Packages.pims
+- python314Packages.pims.dist
+- python314Packages.plopp
+- python314Packages.plopp.dist
+- python314Packages.plotly
+- python314Packages.plotly.dist
+- python314Packages.psd-tools
+- python314Packages.psd-tools.dist
+- python314Packages.pvextractor
+- python314Packages.pvextractor.dist
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-audio.dist
+- python314Packages.pyannote-pipeline
+- python314Packages.pyannote-pipeline.dist
+- python314Packages.pymoo
+- python314Packages.pymoo.dist
+- python314Packages.pyrender
+- python314Packages.pyrender.dist
+- python314Packages.rawpy
+- python314Packages.rawpy.dist
+- python314Packages.reflex
+- python314Packages.reflex.dist
+- python314Packages.rembg
+- python314Packages.rembg.dist
+- python314Packages.rendercanvas
+- python314Packages.rendercanvas.dist
+- python314Packages.reproject
+- python314Packages.reproject.dist
+- python314Packages.sasmodels
+- python314Packages.sasmodels.dist
+- python314Packages.scikit-image
+- python314Packages.scikit-image.dist
+- python314Packages.scikit-tda
+- python314Packages.scikit-tda.dist
+- python314Packages.skytemple-dtef
+- python314Packages.skytemple-dtef.dist
+- python314Packages.skytemple-files
+- python314Packages.skytemple-files.dist
+- python314Packages.skytemple-ssb-debugger
+- python314Packages.skytemple-ssb-debugger.dist
+- python314Packages.slicedimage
+- python314Packages.slicedimage.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.spacy-loggers
+- python314Packages.spacy-loggers.dist
+- python314Packages.spectral-cube
+- python314Packages.spectral-cube.dist
+- python314Packages.stytra
+- python314Packages.stytra.dist
+- python314Packages.sunpy
+- python314Packages.sunpy.dist
+- python314Packages.synergy
+- python314Packages.synergy.dist
+- python314Packages.tcia-utils
+- python314Packages.tcia-utils.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- python314Packages.vegafusion
+- python314Packages.vegafusion.dist
+- python314Packages.wagtail
+- python314Packages.wagtail-factories
+- python314Packages.wagtail-factories.dist
+- python314Packages.wagtail-localize
+- python314Packages.wagtail-localize.dist
+- python314Packages.wagtail-modeladmin
+- python314Packages.wagtail-modeladmin.dist
+- python314Packages.wagtail.dist
+- python314Packages.wandb
+- python314Packages.wandb.dist
+- python314Packages.webdataset
+- python314Packages.webdataset.dist
+- python314Packages.whisperx
+- python314Packages.whisperx.dist
+- python314Packages.willow
+- python314Packages.willow.dist
+- quark-engine
+- quark-engine.dist
+- rclip
+- rclip.dist
+- rembg
+- rembg.dist
+- rimsort
+- sasview
+- sasview.dist
+- serenityos-emoji-font
+- skytemple
+- skytemple.dist
+- sptk
+- streamcontroller
+- strictdoc
+- strictdoc.dist
+- szurubooru.server
+- szurubooru.server.dist
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tests.home-assistant-components.dremel_3d_printer
+- tests.home-assistant-components.environment_canada
+- theharvester
+- theharvester.dist
+- tts
+- tts.dist
+- waypaper
+- waypaper.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.arviz-plots
+<pre>FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[True-False-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[True-False-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[True-False-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-True-matplotlib] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-True-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-True-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-True-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-False-matplotlib] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-False-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-False-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-False-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[True-matplotlib] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[True-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[True-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[True-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[False-matplotlib] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[False-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[False-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[False-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+============ 72 failed, 540 passed, 4 skipped in 526.20s (0:08:46) =============</pre>
+
+python313Packages.viser
+<pre>Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/aw54p6zhmy3dgs3jcbv0g4p159im5c8c-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 1741483796 of file &quot;source/src/viser/py.typed&quot;
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+cp: cannot stat &#x27;yarn.lock&#x27;: No such file or directory</pre>
+
+python314Packages.arviz-plots
+<pre>FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[True-False-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[True-False-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[True-False-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-True-matplotlib] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-True-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-True-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-True-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-False-matplotlib] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-False-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-False-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist[False-False-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[True-matplotlib] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[True-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[True-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[True-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[False-matplotlib] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[False-bokeh] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[False-plotly] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+FAILED tests/test_plots.py::TestPlots::test_plot_trace_dist_sample[False-none] - TypeError: Passing a Dataset as `data_vars` to the Dataset constructor is not supported. Use `ds.copy()` to create a copy of a Dataset.
+============ 72 failed, 540 passed, 4 skipped in 375.62s (0:06:15) =============</pre>
