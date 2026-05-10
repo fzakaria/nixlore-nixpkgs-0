@@ -1,41 +1,34 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Sun, 10 May 2026 04:39:49 +0000
-Message-ID: <518572.patch.dc51a6dcc5e5@nixpkgs.nixlore.dev>
-In-Reply-To: <518572@nixpkgs.nixlore.dev>
-References: <518572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: 2.53.0 -> 2.54.0
+Date: Sun, 10 May 2026 04:41:50 +0000
+Message-ID: <518571.r4258860346@nixpkgs.nixlore.dev>
+In-Reply-To: <518571@nixpkgs.nixlore.dev>
+References: <518571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518572/commits/dc51a6dcc5e523597db213718d98440b6f3d8eb4
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518571#pullrequestreview-4258860346
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Pull request overview
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 1d6ef8b616ab..04af0a467488 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -6346,8 +6346,9 @@
-     "teleinfo" =
-       ps: with ps; [
-         aiousbwatcher
-+        pyteleinfo
-         serialx
--      ]; # missing inputs: pyteleinfo
-+      ];
-     "tellduslive" =
-       ps: with ps; [
-         tellduslive
-@@ -8376,6 +8377,7 @@
-     "tedee"
-     "telegram"
-     "telegram_bot"
-+    "teleinfo"
-     "tellduslive"
-     "teltonika"
-     "temper"
+Updates the `git` package derivation in nixpkgs to Git 2.54.0 and drops a previously carried Darwin `osxkeychain` patch that is now upstream.
+
+**Changes:**
+- Bump Git from 2.53.0 to 2.54.0 (including source hash update).
+- Remove the `osxkeychain`-related patching (including deleting the now-unneeded local Rust-link patch file).
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/gi/git/package.nix | Updates Git version/hash and removes `osxkeychain` patch usage. |
+| pkgs/by-name/gi/git/osxkeychain-link-rust_lib.patch | Removes an obsolete downstream patch file (no longer referenced). |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
