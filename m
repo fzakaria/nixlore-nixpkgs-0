@@ -1,13 +1,13 @@
-From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] schedctl: init at 1.2.1
-Date: Sun, 10 May 2026 19:05:18 +0000
-Message-ID: <518782.c4416092269@nixpkgs.nixlore.dev>
-In-Reply-To: <518782@nixpkgs.nixlore.dev>
-References: <518782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-mistralai: 1.1.2 -> 1.1.4
+Date: Sun, 10 May 2026 19:06:00 +0000
+Message-ID: <518606.c4416093818@nixpkgs.nixlore.dev>
+In-Reply-To: <518606@nixpkgs.nixlore.dev>
+References: <518606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518782#issuecomment-4416092269
-X-GitHub-Login: koalalorenzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518606#issuecomment-4416093818
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 518782`
-Commit: `d128257168c837ad74012c3a79c86365417c648d`
+Command: `nixpkgs-review pr 518606`
+Commit: `56914e252427a5ea480ab710cf7e8c941c72acd9`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- schedctl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schedctl
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mistralai.dist
+- tests.config-nix-unit
