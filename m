@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] exiftool: 13.52 -> 13.58
-Date: Sun, 10 May 2026 19:42:01 +0000
-Message-ID: <518822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exiftool: 13.52 -> 13.58
+Date: Sun, 10 May 2026 19:42:02 +0000
+Message-ID: <518822.patch.3b0a140edaab@nixpkgs.nixlore.dev>
+In-Reply-To: <518822@nixpkgs.nixlore.dev>
+References: <518822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518822/commits/3b0a140edaab4d01d99351304f46a3ed719dd4bb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #515897.
+changelog: https://exiftool.org/history.html
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+diff: https://github.com/exiftool/exiftool/compare/13.52...13.58
+(cherry picked from commit d6bd52239b607904feb26ffa35abaa8529fe042b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518822
-base-commit: 8fd9daa3db09ced9700431c5b7ad0e8ba199b575
+ pkgs/development/perl-modules/ImageExifTool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
+index 115b7546f77a..866a241730a2 100644
+--- a/pkgs/development/perl-modules/ImageExifTool/default.nix
++++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildPerlPackage rec {
+   pname = "Image-ExifTool";
+-  version = "13.52";
++  version = "13.58";
+ 
+   src = fetchFromGitHub {
+     owner = "exiftool";
+     repo = "exiftool";
+     tag = version;
+-    hash = "sha256-vsIktUk93fA8lqmphl2xk0Hqgh7VJ08LCP98NnD2o/Q=";
++    hash = "sha256-Mzn1m26uBlulwlfkW+CSRBR8CVqy5oL8cv+85NGgwRc=";
+   };
+ 
+   postPatch = ''
