@@ -1,55 +1,49 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "pan93412" <pan93412@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.9.2-> 0.9.4
-Date: Sun, 10 May 2026 04:31:28 +0000
-Message-ID: <518569.c4414433754@nixpkgs.nixlore.dev>
-In-Reply-To: <518569@nixpkgs.nixlore.dev>
-References: <518569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git: 2.53.0 -> 2.54.0
+Date: Sun, 10 May 2026 04:39:17 +0000
+Message-ID: <518571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518569#issuecomment-4414433754
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518571
+X-GitHub-Login: pan93412
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Upgrade Git 2.53.0 to Git 2.54.0
+- Remove the `osxkeychain` patch since it has been merged into upstream: https://github.com/git/git/commit/3e9cc24e68
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 518569`
-Commit: [`be503645aa125b6568e29375262f6f54f32a900c`](https://github.com/NixOS/nixpkgs/commit/be503645aa125b6568e29375262f6f54f32a900c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be503645aa125b6568e29375262f6f54f32a900c..pull/518569/head))
-Merge: [`a064cac3c098840e2250623c193167c3f4309264`](https://github.com/NixOS/nixpkgs/commit/a064cac3c098840e2250623c193167c3f4309264)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/codgician/nixpkgs-review-gha/actions/runs/25619683121
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- open-webui
-- open-webui.dist
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- open-webui
-- open-webui.dist
-- tests.config-nix-unit
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
+GitHub: https://github.com/NixOS/nixpkgs/pull/518571
+base-commit: e8c3e414a6aacd8733fbeeca5791ecee0642e5f9
