@@ -1,42 +1,92 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-warp: 1.4.1 -> 1.5.0
-Date: Sun, 10 May 2026 20:16:52 +0000
-Message-ID: <518833.patch.e6146fedd999@nixpkgs.nixlore.dev>
-In-Reply-To: <518833@nixpkgs.nixlore.dev>
-References: <518833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.34 -> 0.0.35
+Date: Sun, 10 May 2026 20:20:30 +0000
+Message-ID: <518806.c4416255298@nixpkgs.nixlore.dev>
+In-Reply-To: <518806@nixpkgs.nixlore.dev>
+References: <518806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518833/commits/e6146fedd999a6370aa3fe48b393f290e2ff1e4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518806#issuecomment-4416255298
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-warp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/minio-warp/package.nix b/pkgs/by-name/mi/minio-warp/package.nix
-index d8de36df7a37..78b4b41f4244 100644
---- a/pkgs/by-name/mi/minio-warp/package.nix
-+++ b/pkgs/by-name/mi/minio-warp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "minio-warp";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "warp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4TOlxyF45m6agRnaCW8DsGvhAD0NP0gWRLCdk1sWuYw=";
-+    hash = "sha256-8MLn6ykfF8Ib1lNACFD5ALzGFdDWu0fE/dXLcHWFL4k=";
-   };
- 
--  vendorHash = "sha256-PS06nM2cglw+xT1DoXkonLy1FIXViiDGNXWdFJI+qKc=";
-+  vendorHash = "sha256-tEy0nTueTGs3lZY1lX7e6XPnbL5mxsvLpfdDRE7A3EI=";
- 
-   # See .goreleaser.yml
-   ldflags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518806`
+Commit: `7724c0132f7fb7a79a7bbb6464dc3a7f26fb0741`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple
+
+  :white_check_mark: 12 packages built:
+
+- nixos-test-driver
+- nixos-test-driver.dist
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- tests.config-nix-unit
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple
+
+  :white_check_mark: 12 packages built:
+
+- nixos-test-driver
+- nixos-test-driver.dist
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- tests.config-nix-unit
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- ty
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- nixos-test-driver
+- nixos-test-driver.dist
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- tests.config-nix-unit
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- nixos-test-driver
+- nixos-test-driver.dist
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- tests.config-nix-unit
+- ty
