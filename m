@@ -1,47 +1,50 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyomie: init at 1.1.1
-Date: Sun, 10 May 2026 05:11:18 +0000
-Message-ID: <518578.c4414495719@nixpkgs.nixlore.dev>
-In-Reply-To: <518578@nixpkgs.nixlore.dev>
-References: <518578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.kiosker-python-api: init at 1.2.9
+Date: Sun, 10 May 2026 05:11:41 +0000
+Message-ID: <518582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518578#issuecomment-4414495719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518582
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- https://www.home-assistant.io/integrations/kiosker/
+- https://pypi.org/project/kiosker-python-api/
+- https://github.com/Top-North/kiosker-python
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 518578`
-Commit: [`2d26de2d1f882168826d1899c73b23e7cf252b21`](https://github.com/NixOS/nixpkgs/commit/2d26de2d1f882168826d1899c73b23e7cf252b21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d26de2d1f882168826d1899c73b23e7cf252b21..pull/518578/head))
-Merge: [`9f5a4cf1919a0d9a8123e942e09e8bb932cb4725`](https://github.com/NixOS/nixpkgs/commit/9f5a4cf1919a0d9a8123e942e09e8bb932cb4725)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25620405296
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.pyomie
-- python313Packages.pyomie.dist
-- python314Packages.pyomie
-- python314Packages.pyomie.dist
-- tests.config-nix-unit
-- tests.home-assistant-components.omie
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.pyomie
-- python313Packages.pyomie.dist
-- python314Packages.pyomie
-- python314Packages.pyomie.dist
-- tests.config-nix-unit
-- tests.home-assistant-components.omie
+GitHub: https://github.com/NixOS/nixpkgs/pull/518582
+base-commit: af1a8d62234447807bf1f56149fa3d71d0a5c98e
