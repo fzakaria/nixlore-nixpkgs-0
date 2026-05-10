@@ -1,44 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commitlint: 20.5.3 -> 21.0.0
-Date: Sun, 10 May 2026 19:29:48 +0000
-Message-ID: <518812.patch.c0c842272d99@nixpkgs.nixlore.dev>
-In-Reply-To: <518812@nixpkgs.nixlore.dev>
-References: <518812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonar: init at v0.3.0
+Date: Sun, 10 May 2026 19:29:51 +0000
+Message-ID: <518813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518812/commits/c0c842272d99eb11b614f444cd5bbdeb83dbf46e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518813
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commitlint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- CLI tool for inspecting and managing services listening on localhost ports
+- dependency free, static binary, first release v0.1.0 March 2018, current release v0.3.0 2 weeks ago, 940 gh stars
+- https://github.com/RasKrebs/sonar
 
-diff --git a/pkgs/by-name/co/commitlint/package.nix b/pkgs/by-name/co/commitlint/package.nix
-index fcd755eac4b5..2b5481a76839 100644
---- a/pkgs/by-name/co/commitlint/package.nix
-+++ b/pkgs/by-name/co/commitlint/package.nix
-@@ -12,18 +12,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "commitlint";
--  version = "20.5.3";
-+  version = "21.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "conventional-changelog";
-     repo = "commitlint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mdylzB/60wuSmlBpNu96n+mxbkq18AmtUcy4kvMkzEs=";
-+    hash = "sha256-i1Nom/piZHBPV7d8DwBsu/42CCopAu2OAOzlJTwNFP8=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-XHtWaXVCdDuulrQY24/6XvDoqGOFQFSc6COmpIxbPvs=";
-+    hash = "sha256-e51t2ODoBU19ADUZ4IJBsRs92XipmWCywJWMJ4EzRf8=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518813
+base-commit: 628a3810d423dc7e7cdf0c3282e408847fe662f8
