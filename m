@@ -1,39 +1,38 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] firefoxpwa-unwrapped: 2.18.2 -> 2.18.4
-Date: Sun, 10 May 2026 01:16:17 +0000
-Message-ID: <518546.patch.2ddfb9f9347a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] spi-tools: 1.0.2 -> 1.1.0
+Date: Sun, 10 May 2026 01:16:18 +0000
+Message-ID: <518546.patch.41a6a2f0ce45@nixpkgs.nixlore.dev>
 In-Reply-To: <518546@nixpkgs.nixlore.dev>
 References: <518546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518546/commits/2ddfb9f9347a7abb4aaf6343ca1d9bf4e0f25ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518546/commits/41a6a2f0ce4556c809ad908b380e8d62a3be5286
 X-GitHub-Login: juancnuno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi coding agent / Mika (OpenAI GPT-5.5)
 ---
- pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 4 ++--
+ pkgs/by-name/sp/spi-tools/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-index ffd28d2e605b..297083d0e04f 100644
---- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/sp/spi-tools/package.nix b/pkgs/by-name/sp/spi-tools/package.nix
+index 269d933f3f61..5c5ac3f55536 100644
+--- a/pkgs/by-name/sp/spi-tools/package.nix
++++ b/pkgs/by-name/sp/spi-tools/package.nix
+@@ -7,13 +7,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "firefoxpwa-unwrapped";
--  version = "2.18.2";
-+  version = "2.18.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "spi-tools";
+-  version = "1.0.2";
++  version = "1.1.0";
  
    src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
-     rev = "v${version}";
--    hash = "sha256-eNJKR6dmG4dDKwvWjC0Nbzk5ixNJtnRXjWJgxc9W5i8=";
-+    hash = "sha256-Rz0H6dpeTnKHRnmBUZicjgzRSrcpamuGDJRw/lqD/7k=";
+     owner = "cpb-";
+     repo = "spi-tools";
+     tag = finalAttrs.version;
+-    hash = "sha256-lrdoO4ZsZCf0pt1SSL5w4rXVuYzlkJZQpditYt61nUw=";
++    hash = "sha256-mlOpgzJ8YFX+2y8+V3A2WjsnOzzj+fF8lJHqzoEP30s=";
    };
  
-   sourceRoot = "${src.name}/native";
+   nativeBuildInputs = [
