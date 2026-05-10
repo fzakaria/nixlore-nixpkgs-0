@@ -1,47 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fumis: init at 0.4.0
-Date: Sun, 10 May 2026 17:22:23 +0000
-Message-ID: <518583.c4415884639@nixpkgs.nixlore.dev>
-In-Reply-To: <518583@nixpkgs.nixlore.dev>
-References: <518583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qbittorrent: fix legacy default mode on declarative installs
+Date: Sun, 10 May 2026 17:23:51 +0000
+Message-ID: <518616.rc3215233653@nixpkgs.nixlore.dev>
+In-Reply-To: <518616.rc3214665388@nixpkgs.nixlore.dev>
+References: <518616@nixpkgs.nixlore.dev> <518616.rc3214665388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518583#issuecomment-4415884639
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518616#discussion_r3215233653
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+> @@ -53,7 +54,17 @@ let
+> [...]
+> +  # Currently contains only QueueingSystemEnabled. If upstream adds entries,
+> +  # this seed needs to be expanded to match.
+> +  # Context: https://github.com/NixOS/nixpkgs/issues/516998
+> +  legacyDefaultsSeed = {
+> +    BitTorrent.Session.QueueingSystemEnabled = false;
+> +  };
+> +  configFile = pkgs.writeText "qBittorrent.conf" (
+> +    gendeepINI (recursiveUpdate legacyDefaultsSeed cfg.serverConfig)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 518583`
-Commit: [`e6490ee13ebb5834ebac29b0f3cd7425e291b9c0`](https://github.com/NixOS/nixpkgs/commit/e6490ee13ebb5834ebac29b0f3cd7425e291b9c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6490ee13ebb5834ebac29b0f3cd7425e291b9c0..pull/518583/head))
-Merge: [`3a9beca3bc49cae1647d9389ee150bb2bf5fff60`](https://github.com/NixOS/nixpkgs/commit/3a9beca3bc49cae1647d9389ee150bb2bf5fff60)
-
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25634883724
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.fumis
-- python313Packages.fumis.dist
-- python314Packages.fumis
-- python314Packages.fumis.dist
-- tests.config-nix-unit
-- tests.home-assistant-components.fumis
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.fumis
-- python313Packages.fumis.dist
-- python314Packages.fumis
-- python314Packages.fumis.dist
-- tests.config-nix-unit
-- tests.home-assistant-components.fumis
+Thanks! I hadn't thought of using a submodule, but it's a good idea. I tested it out and everything is working correctly. The tradeoff seems to be a few more lines of code vs. leaning into the module system + discoverability. I pushed the rewrite, but I'm happy to flip back if you prefer the smaller diff.
