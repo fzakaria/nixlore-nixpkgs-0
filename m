@@ -1,31 +1,39 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.pyorc: fix changelog
-Date: Sun, 10 May 2026 22:55:35 +0000
-Message-ID: <518874.patch.09a4de51d22d@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.elkm1-lib: 2.2.14 -> 2.2.15
+Date: Sun, 10 May 2026 22:55:36 +0000
+Message-ID: <518874.patch.49f4ea55213c@nixpkgs.nixlore.dev>
 In-Reply-To: <518874@nixpkgs.nixlore.dev>
 References: <518874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/09a4de51d22d4a39303950b8cabc3fe4b015ea42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/49f4ea55213c2882c5af8e5f2d9f39b22a6c844e
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyorc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/elkm1-lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyorc/default.nix b/pkgs/development/python-modules/pyorc/default.nix
-index bd55a275fca2..690915665be5 100644
---- a/pkgs/development/python-modules/pyorc/default.nix
-+++ b/pkgs/development/python-modules/pyorc/default.nix
-@@ -71,7 +71,7 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/elkm1-lib/default.nix b/pkgs/development/python-modules/elkm1-lib/default.nix
+index dbc358e6ad3c..a1351eecbac6 100644
+--- a/pkgs/development/python-modules/elkm1-lib/default.nix
++++ b/pkgs/development/python-modules/elkm1-lib/default.nix
+@@ -10,14 +10,14 @@
  
-   meta = {
--    changelog = "https://github.com/noirello/pyorc/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/noirello/pyorc/blob/v${version}/CHANGELOG.rst";
-     description = "Python module for Apache ORC file format";
-     homepage = "https://github.com/noirello/pyorc";
-     license = lib.licenses.asl20;
+ buildPythonPackage (finalAttrs: {
+   pname = "elkm1-lib";
+-  version = "2.2.14";
++  version = "2.2.15";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "gwww";
+     repo = "elkm1";
+     tag = finalAttrs.version;
+-    hash = "sha256-lejeRHteVMO7qz8qMPCG5d8V/rj550FL+WuogM/Lcbw=";
++    hash = "sha256-LDzc/njgPGjc9uhNMHG4NOn9P2Sy3lFHgwV9oJJLl2o=";
+   };
+ 
+   build-system = [ hatchling ];
