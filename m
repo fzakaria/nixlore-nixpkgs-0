@@ -1,27 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmylua-formatter: init at 0.23.0
-Date: Sun, 10 May 2026 19:39:52 +0000
-Message-ID: <518802.c4416169096@nixpkgs.nixlore.dev>
-In-Reply-To: <518802@nixpkgs.nixlore.dev>
-References: <518802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] exiftool: 13.52 -> 13.58
+Date: Sun, 10 May 2026 19:42:01 +0000
+Message-ID: <518822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518802#issuecomment-4416169096
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #515897.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 518802`
-Commit: `adfae866a8db270b9eb5da4600f2e58c615b2710`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- emmylua-formatter
+GitHub: https://github.com/NixOS/nixpkgs/pull/518822
+base-commit: 8fd9daa3db09ced9700431c5b7ad0e8ba199b575
