@@ -1,31 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python3Packages.pythonocc-core: fix changelog
-Date: Sun, 10 May 2026 10:43:14 +0000
-Message-ID: <518650.patch.7fadc23d3454@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python3Packages.seaborn: fix changelog
+Date: Sun, 10 May 2026 10:43:15 +0000
+Message-ID: <518650.patch.e41a89731a43@nixpkgs.nixlore.dev>
 In-Reply-To: <518650@nixpkgs.nixlore.dev>
 References: <518650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/7fadc23d3454d8570b799735d1a49e869339e968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/e41a89731a43c8ecfa39b75ef1d483e0761b73c8
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pythonocc-core/default.nix | 2 +-
+ pkgs/development/python-modules/seaborn/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pythonocc-core/default.nix b/pkgs/development/python-modules/pythonocc-core/default.nix
-index 9b441a73b899..7e2b087c44e0 100644
---- a/pkgs/development/python-modules/pythonocc-core/default.nix
-+++ b/pkgs/development/python-modules/pythonocc-core/default.nix
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
+index 290631786c57..13cc74ab3897 100644
+--- a/pkgs/development/python-modules/seaborn/default.nix
++++ b/pkgs/development/python-modules/seaborn/default.nix
+@@ -84,7 +84,7 @@ buildPythonPackage rec {
    meta = {
-     description = "Python wrapper for the OpenCASCADE 3D modeling kernel";
-     homepage = "https://github.com/tpaviot/pythonocc-core";
--    changelog = "https://github.com/tpaviot/pythonocc-core/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/tpaviot/pythonocc-core/blob/${finalAttrs.src.rev}/NEWS";
-     license = lib.licenses.lgpl3;
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
+     description = "Statistical data visualization";
+     homepage = "https://seaborn.pydata.org/";
+-    changelog = "https://github.com/mwaskom/seaborn/blob/master/doc/whatsnew/${src.rev}.rst";
++    changelog = "https://github.com/mwaskom/seaborn/blob/v${version}/doc/whatsnew/v${version}.rst";
+     license = with lib.licenses; [ bsd3 ];
+   };
+ }
