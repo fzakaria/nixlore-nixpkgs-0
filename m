@@ -1,38 +1,29 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-7_0: 7.0.31 -> 7.0.32
-Date: Sun, 10 May 2026 09:47:33 +0000
-Message-ID: <518631.patch.1d3dd5448438@nixpkgs.nixlore.dev>
-In-Reply-To: <518631@nixpkgs.nixlore.dev>
-References: <518631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jackett: 0.24.1807 -> 0.24.1831
+Date: Sun, 10 May 2026 09:50:26 +0000
+Message-ID: <518627.c4414990079@nixpkgs.nixlore.dev>
+In-Reply-To: <518627@nixpkgs.nixlore.dev>
+References: <518627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518631/commits/1d3dd5448438d1d931d5761fd342da613d145adf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518627#issuecomment-4414990079
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/#7.0.32-changelog
+@nyanloutre wants to merge this PR.
 
-Fixes: CVE-2026-6914
-Fixes: CVE-2026-6915
-(cherry picked from commit 3149e24583ae8f8f426208535888714f79b3d5d7)
----
- pkgs/servers/nosql/mongodb/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-25.11 branch.
 
-diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
-index 169b829cc7b8..de1fc7d8e3ec 100644
---- a/pkgs/servers/nosql/mongodb/7.0.nix
-+++ b/pkgs/servers/nosql/mongodb/7.0.nix
-@@ -21,8 +21,8 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "7.0.31";
--  hash = "sha256-Vk/XsnYut0Hfad/X6LZw6gJX1NHc4/6XT8y1KehpLMk=";
-+  version = "7.0.32";
-+  hash = "sha256-1jK7MhYF+61sa5jAqPpJwmYcXebIZgk/8gFn0037I+E=";
-   patches = [
-     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
-     # NameError: name 'SConsToolingMetrics' is not defined:
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
