@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] terraform-providers.opentelekomcloud_opentelekomcloud: 1.36.64 -> 1.36.65
-Date: Sun, 10 May 2026 18:28:37 +0000
-Message-ID: <518790.patch.e20090240e00@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] draupnir: 3.0.0 -> 3.1.0
+Date: Sun, 10 May 2026 18:28:38 +0000
+Message-ID: <518790.patch.873efc6d1019@nixpkgs.nixlore.dev>
 In-Reply-To: <518790@nixpkgs.nixlore.dev>
 References: <518790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/e20090240e00ae7e511de57f2a126eeb9ca52327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/873efc6d10190b45a0f773028e4b25eab8c08ac7
 X-GitHub-Login: Ansh-Sonkusare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/the-draupnir-project/Draupnir/releases/tag/v3.1.0
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dr/draupnir/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f27c14412f99..3f4705dea44c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1031,13 +1031,13 @@
-     "vendorHash": "sha256-ofzbDmivXgH1i1Gjhpyp0bk3FDs5SnxwoRuNAWyMqyI="
-   },
-   "opentelekomcloud_opentelekomcloud": {
--    "hash": "sha256-rhufSDVO6Yu5EXwduREFg3dkA/SkjzTyW3rR+Tqivbg=",
-+    "hash": "sha256-NQ8yB4maHOF/sfFSSeCW9MNnAo/PgYrXAPRuM4NNti0=",
-     "homepage": "https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud",
-     "owner": "opentelekomcloud",
-     "repo": "terraform-provider-opentelekomcloud",
--    "rev": "v1.36.64",
-+    "rev": "v1.36.65",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-qtH6jjhzGRGaHYKjpJLPWjwRL5PQIyOPvI33BVf4cO4="
-+    "vendorHash": "sha256-NOsmv0G+tfNwqbPF8U4vihp3cd5Kn9N0dJBWh9m5X+Y="
-   },
-   "opsgenie_opsgenie": {
-     "hash": "sha256-Y67kcg/ovvZc22l1CBz0Mqu7DAIit5F0jQNfQrl2EGI=",
+diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+index a02eef927117..4152c07609d2 100644
+--- a/pkgs/by-name/dr/draupnir/package.nix
++++ b/pkgs/by-name/dr/draupnir/package.nix
+@@ -20,13 +20,13 @@ in
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "draupnir";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "the-draupnir-project";
+     repo = "Draupnir";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WrMYak6ztIy3KqjcVuN2OmIy1uxlIVNvHPGw7e3LRw0=";
++    hash = "sha256-e6d9z5dkJg4ZpkN+yJFr8J8RWl9tcAhEYTOM+9413Ok=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -36,7 +36,7 @@ buildNpmPackage (finalAttrs: {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin cctools.libtool;
+ 
+-  npmDepsHash = "sha256-CnSeg7sGFzPD+VQl8sWXtiBfuSdeieNhDrLFjWlHcUs=";
++  npmDepsHash = "sha256-DvQM9Kr9Hc7/1OEZadZ1GvpAjfRmbdIcA6UDuFBQ+vo=";
+ 
+   preBuild = ''
+     # install proper version and branch info
+@@ -44,8 +44,7 @@ buildNpmPackage (finalAttrs: {
+     echo "main" > apps/draupnir/branch.txt
+ 
+     # we already set the version and branch above
+-    substituteInPlace apps/draupnir/package.json \
+-      --replace-fail " && npm run describe-version && npm run describe-branch" ""
++    sed -i "/build:assets/d" apps/draupnir/package.json
+   '';
+ 
+   postInstall = ''
