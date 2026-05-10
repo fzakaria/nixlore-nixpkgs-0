@@ -1,45 +1,29 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant/tests: re-enable sensor, vacuum, ecovacs, roborock tests
-Date: Sun, 10 May 2026 17:49:14 +0000
-Message-ID: <518780.c4415938775@nixpkgs.nixlore.dev>
-In-Reply-To: <518780@nixpkgs.nixlore.dev>
-References: <518780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainflow: 5.21.0 -> 5.22.0
+Date: Sun, 10 May 2026 17:56:42 +0000
+Message-ID: <518662.c4415953720@nixpkgs.nixlore.dev>
+In-Reply-To: <518662@nixpkgs.nixlore.dev>
+References: <518662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518780#issuecomment-4415938775
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518662#issuecomment-4415953720
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Pandapip1 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Pandapip1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Pandapip1 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 518780`
-Commit: [`aecc49aeb2c1409753da3a31c404d3d85483c0b1`](https://github.com/NixOS/nixpkgs/commit/aecc49aeb2c1409753da3a31c404d3d85483c0b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aecc49aeb2c1409753da3a31c404d3d85483c0b1..pull/518780/head))
-Merge: [`5366014782886fe6819ce8a4ea99adeabd08412c`](https://github.com/NixOS/nixpkgs/commit/5366014782886fe6819ce8a4ea99adeabd08412c)
-
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25635425227
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- tests.config-nix-unit
-- tests.home-assistant-components.ecovacs
-- tests.home-assistant-components.roborock
-- tests.home-assistant-components.sensor
-- tests.home-assistant-components.vacuum
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- tests.config-nix-unit
-- tests.home-assistant-components.ecovacs
-- tests.home-assistant-components.roborock
-- tests.home-assistant-components.sensor
-- tests.home-assistant-components.vacuum
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
