@@ -1,39 +1,49 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] crossmacro: remove unused mesa dependency
-Date: Sun, 10 May 2026 07:45:59 +0000
-Message-ID: <518611.patch.3ac147b5abbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] playwright: remove hardcoded mesa dependency
+Date: Sun, 10 May 2026 07:46:00 +0000
+Message-ID: <518611.patch.e264b7c63a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <518611@nixpkgs.nixlore.dev>
 References: <518611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518611/commits/3ac147b5abbcb730405751f128b217c9bdac2670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518611/commits/e264b7c63a6c843a6b1beaa419f462dcd1be9374
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs perfectly fine without it.
+Things that rely on this should use llvmpipeHook instead.
 ---
- pkgs/by-name/cr/crossmacro/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/web/playwright/webkit.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/cr/crossmacro/package.nix b/pkgs/by-name/cr/crossmacro/package.nix
-index 07856440a205..d1252016121d 100644
---- a/pkgs/by-name/cr/crossmacro/package.nix
-+++ b/pkgs/by-name/cr/crossmacro/package.nix
-@@ -18,7 +18,6 @@
-   libxfixes,
-   libxtst,
-   libglvnd,
--  mesa,
-   wayland,
+diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
+index 5100bdfc2e02..250c815a24b0 100644
+--- a/pkgs/development/web/playwright/webkit.nix
++++ b/pkgs/development/web/playwright/webkit.nix
+@@ -41,7 +41,6 @@
    libxkbcommon,
-   glib,
-@@ -71,7 +70,6 @@ buildDotnetModule rec {
-     libxtst
-     glib
-     libglvnd
--    mesa
-     wayland
-     libxkbcommon
-   ];
+   libxml2_13,
+   libxslt,
+-  mesa,
+   libgbm,
+   sqlite,
+   systemdLibs,
+@@ -187,16 +186,7 @@ let
+ 
+       wrapProgram $out/minibrowser-wpe/bin/MiniBrowser \
+         --prefix GIO_EXTRA_MODULES ":" "${glib-networking}/lib/gio/modules/" \
+-        --prefix LD_LIBRARY_PATH ":" $out/minibrowser-wpe/lib \
+-        --run '
+-          # Use Mesa as EGL vendor fallback when no system EGL vendor is configured.
+-          # libglvnd discovers vendors via JSON files https://github.com/NVIDIA/libglvnd/blob/master/src/EGL/icd_enumeration.md
+-          if [ -z "$__EGL_VENDOR_LIBRARY_DIRS" ] && [ -z "$__EGL_VENDOR_LIBRARY_FILENAMES" ] && \
+-             ! [ -d /usr/share/glvnd/egl_vendor.d ] && ! [ -d /etc/glvnd/egl_vendor.d ] && \
+-             ! [ -d /run/opengl-driver/share/glvnd/egl_vendor.d ]; then
+-            export __EGL_VENDOR_LIBRARY_FILENAMES="${mesa}/share/glvnd/egl_vendor.d/50_mesa.json"
+-          fi
+-        '
++        --prefix LD_LIBRARY_PATH ":" $out/minibrowser-wpe/lib
+     '';
+   };
+   webkit-darwin = fetchzip {
