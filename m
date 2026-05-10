@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] openexr: 3.3.8 -> 3.4.10
-Date: Sun, 10 May 2026 13:25:57 +0000
-Message-ID: <518700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openexr: 3.3.8 -> 3.4.10
+Date: Sun, 10 May 2026 13:25:58 +0000
+Message-ID: <518700.patch.e9477add3746@nixpkgs.nixlore.dev>
+In-Reply-To: <518700@nixpkgs.nixlore.dev>
+References: <518700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518700/commits/e9477add3746e2dce996faa3feee055222d32491
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #513704.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1c511cda0ff7a81418ad8b5ca09f8518cad85122)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518700
-base-commit: 5abe9ab5d062462a8a3b1fa86aeede2986899955
+ pkgs/development/libraries/openexr/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index 70353953b642..11d5c376c025 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = "3.3.8";
++  version = "3.4.10";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "openexr";
+     rev = "v${version}";
+-    hash = "sha256-bJJdfr+OybCl8L27m1uRynGaU1V8D70bSzQjkDuqMDU=";
++    hash = "sha256-jXio+PvagKTR8NjcYIQ/j8LOMNc/0sQBuaixKk/0V3k=";
+   };
+ 
+   outputs = [
