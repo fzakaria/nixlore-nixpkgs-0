@@ -1,52 +1,46 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 0.50.0 -> 0.51.0
-Date: Sun, 10 May 2026 10:12:09 +0000
-Message-ID: <518640.patch.0899228da382@nixpkgs.nixlore.dev>
-In-Reply-To: <518640@nixpkgs.nixlore.dev>
-References: <518640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mago: install shell completions
+Date: Sun, 10 May 2026 10:20:54 +0000
+Message-ID: <518641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518640/commits/0899228da382826f6b257ae656d08daf838fe6e6
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518641
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casey/just/compare/1.50.0...1.51.0
-Changelog: https://github.com/casey/just/releases/tag/1.51.0
----
- pkgs/by-name/ju/just/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 5abbadc5b51b..045f45d4e8d2 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -17,7 +17,7 @@
-   withDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
- }:
- let
--  version = "1.50.0";
-+  version = "1.51.0";
- in
- rustPlatform.buildRustPackage {
-   inherit version;
-@@ -30,14 +30,16 @@ rustPlatform.buildRustPackage {
-   ]
-   ++ lib.optionals withDocumentation [ "doc" ];
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = "just";
-     tag = version;
--    hash = "sha256-2hq7lgjL4XbcaaWxuDfqU0UcC4DRYKL6WFjdnb5AmjY=";
-+    hash = "sha256-urD9R/qn7rwtzaVP65angk7z4bwxlP3w5G5Aa5tVmuw=";
-   };
- 
--  cargoHash = "sha256-tKeVE5BpDvElnpN/CO6lOqDUwhWD1dGm7k51Z3wAviE=";
-+  cargoHash = "sha256-war9yybsyfsm/wNlY+/fiN8pxxQwNLMogqe5u+jHNaw=";
- 
-   nativeBuildInputs =
-     lib.optionals (installShellCompletions || installManPages) [ installShellFiles ]
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518641
+base-commit: b4772dcc67fccc328f54cd4c252845991158226c
