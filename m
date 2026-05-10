@@ -1,26 +1,27 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lib.types: small performance improvements
-Date: Sun, 10 May 2026 18:16:37 +0000
-Message-ID: <517843.rc3215298019@nixpkgs.nixlore.dev>
-In-Reply-To: <517843.rc3214834121@nixpkgs.nixlore.dev>
-References: <517843@nixpkgs.nixlore.dev> <517843.rc3214834121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.options: several small performance cleanups
+Date: Sun, 10 May 2026 18:18:23 +0000
+Message-ID: <517802.rc3215299987@nixpkgs.nixlore.dev>
+In-Reply-To: <517802.rc3214857674@nixpkgs.nixlore.dev>
+References: <517802@nixpkgs.nixlore.dev> <517802.rc3214857674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517843#discussion_r3215298019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517802#discussion_r3215299987
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -653,10 +663,7 @@ rec {
->        let
->          res = mergeOneOption loc defs;
->        in
-> -      if builtins.isPath res || (builtins.isString res && !builtins.hasContext res) then
-> -        toDerivation res
-> -      else
-> -        res;
-> +      if isDerivation res then res else toDerivation res;
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -498,26 +508,33 @@ rec {
+> [...]
+> -        else
+> -          first
+> -      ) (head defs) (tail defs)).value;
+> +      let
+> +        first = (head defs).value;
+> +      in
+> +      # Only fold to find the error if any of the values aren't equal
+> +      if all (def: def.value == first) (tail defs) then
 
-Gotcha, I assumed check would always go through. I'll revert it.
+Like I said in my other message, won't these be equivalent? I assume `all` would exit early if any of the elementa returned false.
