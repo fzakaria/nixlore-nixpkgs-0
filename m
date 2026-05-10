@@ -1,29 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piliplus: 2.0.6 -> 2.0.7
-Date: Sun, 10 May 2026 01:20:08 +0000
-Message-ID: <518545.c4414130322@nixpkgs.nixlore.dev>
-In-Reply-To: <518545@nixpkgs.nixlore.dev>
-References: <518545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
+Date: Sun, 10 May 2026 01:20:49 +0000
+Message-ID: <518519.rc3214134506@nixpkgs.nixlore.dev>
+In-Reply-To: <518519.rc3214016391@nixpkgs.nixlore.dev>
+References: <518519@nixpkgs.nixlore.dev> <518519.rc3214016391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518545#issuecomment-4414130322
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519#discussion_r3214134506
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -351,7 +351,18 @@ let
+>          # TODO: clang on powerpcspe also needs a condition: https://github.com/llvm/llvm-project/issues/71356
+>          # https://releases.llvm.org/18.1.6/tools/clang/docs/ReleaseNotes.html#loongarch-support
+>          ((targetPlatform.isLoongArch64 && isClang) -> versionAtLeast ccVersion "18.1")
+> -    ) "-mcmodel=${targetPlatform.gcc.cmodel}";
+> +    ) "-mcmodel=${targetPlatform.gcc.cmodel}"
+> +    # Enable TLSDESC. This needs to be supported by the libc and bintools.
+> +    # See: https://maskray.me/blog/2021-02-14-all-about-thread-local-storage, https://maskray.me/blog/2024-01-23-riscv-tlsdesc-works
+> +    # Aarch64 uses TLSDESC by default and the option is completely ignored (at least on LLVM).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Yeah I’m just checking whether GCC actually defaults to it.
