@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci-cli: 3.81.0 -> 3.81.1
-Date: Sun, 10 May 2026 21:17:51 +0000
-Message-ID: <518855.patch.fd887e2f0117@nixpkgs.nixlore.dev>
-In-Reply-To: <518855@nixpkgs.nixlore.dev>
-References: <518855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-plugin-countdown: 2.1.1 -> 2.2.0
+Date: Sun, 10 May 2026 21:21:46 +0000
+Message-ID: <518820.c4416380985@nixpkgs.nixlore.dev>
+In-Reply-To: <518820@nixpkgs.nixlore.dev>
+References: <518820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518855/commits/fd887e2f0117b599b57d6c0c0a07adab2f112ec7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518820#issuecomment-4416380985
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/oci-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
-index 220c7c292dbb..de12c9c98be7 100644
---- a/pkgs/by-name/oc/oci-cli/package.nix
-+++ b/pkgs/by-name/oc/oci-cli/package.nix
-@@ -26,14 +26,14 @@ in
- 
- py.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "oci-cli";
--  version = "3.81.0";
-+  version = "3.81.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oracle";
-     repo = "oci-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8fZxGvgk46BDeNraEfzA4V/Lptk4QpjlZ+2mvfsWMb0=";
-+    hash = "sha256-c4aWIgJ3LJ2a+e6mXJif112oIhEmU//zPYQQguOmqhU=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518820`
+Commit: `8ee0ab022064d719ee7f302d4a0a0c34d3446f8e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-plugin-countdown
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-plugin-countdown
