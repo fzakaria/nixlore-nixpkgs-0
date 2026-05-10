@@ -1,57 +1,15 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbo-unwrapped: 2.9.6 -> 2.9.14
-Date: Sun, 10 May 2026 10:54:58 +0000
-Message-ID: <518655.patch.37910ef0d83b@nixpkgs.nixlore.dev>
-In-Reply-To: <518655@nixpkgs.nixlore.dev>
-References: <518655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free42: 3.3.11 -> 3.3.12
+Date: Sun, 10 May 2026 10:55:09 +0000
+Message-ID: <518632.merged.1778410509@nixpkgs.nixlore.dev>
+In-Reply-To: <518632@nixpkgs.nixlore.dev>
+References: <518632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518655/commits/37910ef0d83bf8a02dbcc6facbaa815b5c2e61e5
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518632
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/vercel/turborepo/releases/tag/v2.9.14
-
-diff: https://github.com/vercel/turborepo/compare/v2.9.6...v2.9.14
----
- pkgs/by-name/tu/turbo-unwrapped/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-index 526147fe0248..c1ef21df92f4 100644
---- a/pkgs/by-name/tu/turbo-unwrapped/package.nix
-+++ b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   capnproto,
--  kdePackages,
-   fetchFromGitHub,
-   fontconfig,
-   installShellFiles,
-@@ -18,20 +17,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "turbo-unwrapped";
--  version = "2.9.6";
-+  version = "2.9.14";
- 
-   src = fetchFromGitHub {
-     owner = "vercel";
-     repo = "turborepo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-baERDG5/r64Tn1Ay6ikFJfZLeR//88Fl42TPbLj6IrQ=";
-+    hash = "sha256-4854TMHj6mqzWnCcSwRcbkBQQlLaevwP63gk9IXBUhA=";
-   };
- 
--  cargoHash = "sha256-+ptA25gdZfZwr8+6qUSzYvc66WyaBwvXFRlhUiYSNVA=";
-+  cargoHash = "sha256-3iFUpt33oyMnY/NomIz0mvYqRPK1ltyr8wSd9DMfB/Q=";
- 
-   nativeBuildInputs = [
-     capnproto
--    kdePackages.extra-cmake-modules
-     installShellFiles
-     pkg-config
-     protobuf
+Merged into master as bca5eaade7e23bcf1ba3a48734d1307a61263b5e.
