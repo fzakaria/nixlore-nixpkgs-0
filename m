@@ -1,17 +1,15 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove Mesa dependencies
-Date: Sun, 10 May 2026 16:23:44 +0000
-Message-ID: <518611.c4415763733@nixpkgs.nixlore.dev>
-In-Reply-To: <518611@nixpkgs.nixlore.dev>
-References: <518611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: Add geospatial team
+Date: Sun, 10 May 2026 16:25:04 +0000
+Message-ID: <518723.merged.1778430304@nixpkgs.nixlore.dev>
+In-Reply-To: <518723@nixpkgs.nixlore.dev>
+References: <518723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518611#issuecomment-4415763733
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518723
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kalekseev does llvmpipeHook resolve your issue?
-
-I agree that this is the correct way to do it, but the user experience will suffer. I don’t have a strong opinion on it, but I would prefer to wait for @phaer’s opinion.
+Merged into master as bbe0b2926e89a08f0ee63974be9b7ea47021afd3.
