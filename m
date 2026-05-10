@@ -1,17 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
-Date: Sun, 10 May 2026 06:54:22 +0000
-Message-ID: <518355.r4257976448@nixpkgs.nixlore.dev>
-In-Reply-To: <518355@nixpkgs.nixlore.dev>
-References: <518355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 150.0 -> 150.0.1
+Date: Sun, 10 May 2026 07:41:30 +0000
+Message-ID: <518287.merged.1778398890@nixpkgs.nixlore.dev>
+In-Reply-To: <518287@nixpkgs.nixlore.dev>
+References: <518287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#pullrequestreview-4257976448
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518287
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I'm dumb 🤦 . I thought my comments were published but it's just pending. Sorry for the waste of time.
+Merged into release-25.11 as 1e0ace4e6109d3fc351c50172e91f90e31891dc3.
