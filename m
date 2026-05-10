@@ -1,15 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 3.5.0-unstable-2026-05-01 -> 3.5.0-unstable-2026-05-09
-Date: Sun, 10 May 2026 16:03:19 +0000
-Message-ID: <518720.merged.1778428999@nixpkgs.nixlore.dev>
-In-Reply-To: <518720@nixpkgs.nixlore.dev>
-References: <518720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pyhanko-cli: 0.3.1 -> 0.4.0
+Date: Sun, 10 May 2026 16:05:39 +0000
+Message-ID: <518739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518720
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518739
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91f79ea8e80df82260443ef730cb687801807d30.
+All three of `python3Packages.pyhanko-certvalidator`, `python3Packages.pyhanko` and `pyhanko-cli` need to be updated together to prevent the update breaking `pyhanko-cli` or the update being broken itself.
+This PR depends on changes currently in `staging-next`, hence I will undraft the PR once it has been merged.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518739
+base-commit: 00e16e88fac47cb8da7d0ba82fdc6f3e169c3354
