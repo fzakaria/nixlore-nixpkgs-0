@@ -1,31 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] python3Packages.seaborn: fix changelog
-Date: Sun, 10 May 2026 10:43:15 +0000
-Message-ID: <518650.patch.e41a89731a43@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] python3Packages.smpplib: remove changelog
+Date: Sun, 10 May 2026 10:43:16 +0000
+Message-ID: <518650.patch.3f529e1f8a8a@nixpkgs.nixlore.dev>
 In-Reply-To: <518650@nixpkgs.nixlore.dev>
 References: <518650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/e41a89731a43c8ecfa39b75ef1d483e0761b73c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/3f529e1f8a8a598e0e13d7fa86131861df2bcec0
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+current version is not tagged and is not documented in the changelog
 ---
- pkgs/development/python-modules/seaborn/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/smpplib/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-index 290631786c57..13cc74ab3897 100644
---- a/pkgs/development/python-modules/seaborn/default.nix
-+++ b/pkgs/development/python-modules/seaborn/default.nix
-@@ -84,7 +84,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/smpplib/default.nix b/pkgs/development/python-modules/smpplib/default.nix
+index 91747f2dc663..be98151d4f81 100644
+--- a/pkgs/development/python-modules/smpplib/default.nix
++++ b/pkgs/development/python-modules/smpplib/default.nix
+@@ -34,7 +34,6 @@ buildPythonPackage rec {
    meta = {
-     description = "Statistical data visualization";
-     homepage = "https://seaborn.pydata.org/";
--    changelog = "https://github.com/mwaskom/seaborn/blob/master/doc/whatsnew/${src.rev}.rst";
-+    changelog = "https://github.com/mwaskom/seaborn/blob/v${version}/doc/whatsnew/v${version}.rst";
-     license = with lib.licenses; [ bsd3 ];
+     description = "SMPP library for Python";
+     homepage = "https://github.com/python-smpplib/python-smpplib";
+-    changelog = "https://github.com/python-smpplib/python-smpplib/releases/tag/${version}";
+     license = lib.licenses.lgpl3Plus;
+     maintainers = [ ];
    };
- }
