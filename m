@@ -1,41 +1,34 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/69] exiftool: 13.52 -> 13.58
-Date: Sun, 10 May 2026 23:09:48 +0000
-Message-ID: <518877.patch.882755cb140a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/69] luaPackages.luaossl: mark broken for lua 5.5
+Date: Sun, 10 May 2026 23:09:49 +0000
+Message-ID: <518877.patch.1fb6f3dd7bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/882755cb140a9109a5c673bfacba556477fbd299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/1fb6f3dd7bc19f3ec1fe22119b1168f0aeb55d81
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://exiftool.org/history.html
-
-diff: https://github.com/exiftool/exiftool/compare/13.52...13.58
 ---
- pkgs/development/perl-modules/ImageExifTool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/lua-modules/overrides.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
-index 938de51ee095..faf5b87a8a6e 100644
---- a/pkgs/development/perl-modules/ImageExifTool/default.nix
-+++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 4022df1b5342..ec2553a8a6ce 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -693,6 +693,11 @@ in
+     env = old.env // {
+       NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types"; # for gcc15
+     };
++
++    meta = (old.meta or { }) // {
++      # https://github.com/wahern/luaossl/pull/221
++      broken = luaAtLeast "5.5";
++    };
+   });
  
- buildPerlPackage rec {
-   pname = "Image-ExifTool";
--  version = "13.52";
-+  version = "13.58";
- 
-   src = fetchFromGitHub {
-     owner = "exiftool";
-     repo = "exiftool";
-     tag = version;
--    hash = "sha256-vsIktUk93fA8lqmphl2xk0Hqgh7VJ08LCP98NnD2o/Q=";
-+    hash = "sha256-Mzn1m26uBlulwlfkW+CSRBR8CVqy5oL8cv+85NGgwRc=";
-   };
- 
-   postPatch = ''
+   luaposix = prev.luaposix.overrideAttrs (old: {
