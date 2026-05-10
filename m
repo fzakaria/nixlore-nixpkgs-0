@@ -1,50 +1,80 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.eurotronic-cometblue-ha: init at 1.4.0
-Date: Sun, 10 May 2026 05:26:49 +0000
-Message-ID: <518585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.eurotronic-cometblue-ha: init at 1.4.0
+Date: Sun, 10 May 2026 05:26:50 +0000
+Message-ID: <518585.patch.29df146b4e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <518585@nixpkgs.nixlore.dev>
+References: <518585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518585/commits/29df146b4e8dc0cfcb376edfeac2be6e1f518fb4
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://www.home-assistant.io/integrations/eurotronic_cometblue/
-- https://pypi.org/project/eurotronic-cometblue-ha/
-- https://github.com/rikroe/eurotronic-cometblue
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518585
-base-commit: af1a8d62234447807bf1f56149fa3d71d0a5c98e
+ .../eurotronic-cometblue-ha/default.nix       | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/eurotronic-cometblue-ha/default.nix
+
+diff --git a/pkgs/development/python-modules/eurotronic-cometblue-ha/default.nix b/pkgs/development/python-modules/eurotronic-cometblue-ha/default.nix
+new file mode 100644
+index 000000000000..ad6b99a36788
+--- /dev/null
++++ b/pkgs/development/python-modules/eurotronic-cometblue-ha/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pdm-backend,
++  bleak,
++  bleak-retry-connector,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "eurotronic-cometblue-ha";
++  version = "1.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rikroe";
++    repo = "eurotronic-cometblue";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-j3UuN0Cmb2mOo3QGqy0wu19+vRyMahclXKyka2Vy10w=";
++  };
++
++  build-system = [ pdm-backend ];
++
++  dependencies = [
++    bleak
++    bleak-retry-connector
++  ];
++
++  # Tests require a real Bluetooth Comet Blue device.
++  doCheck = false;
++
++  pythonImportsCheck = [ "eurotronic_cometblue_ha" ];
++
++  meta = {
++    description = "Python client for Eurotronic GmbH BLE Comet (and rebranded) Radiator TRVs";
++    homepage = "https://github.com/rikroe/eurotronic-cometblue";
++    changelog = "https://github.com/rikroe/eurotronic-cometblue/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6764c6b7795e..9c8c4ff95139 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5184,6 +5184,8 @@ self: super: with self; {
+ 
+   euporie = callPackage ../development/python-modules/euporie { };
+ 
++  eurotronic-cometblue-ha = callPackage ../development/python-modules/eurotronic-cometblue-ha { };
++
+   eval-type-backport = callPackage ../development/python-modules/eval-type-backport { };
+ 
+   evaluate = callPackage ../development/python-modules/evaluate { };
