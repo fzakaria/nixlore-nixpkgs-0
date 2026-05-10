@@ -1,31 +1,55 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] python3Packages.smpplib: remove changelog
-Date: Sun, 10 May 2026 10:43:16 +0000
-Message-ID: <518650.patch.3f529e1f8a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] python3Packages.sqlalchemy_1_{3,4}: fix changelog
+Date: Sun, 10 May 2026 10:43:17 +0000
+Message-ID: <518650.patch.67442ffe599e@nixpkgs.nixlore.dev>
 In-Reply-To: <518650@nixpkgs.nixlore.dev>
 References: <518650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/3f529e1f8a8a598e0e13d7fa86131861df2bcec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/67442ffe599e00ead4efb0e395e5ed8c18d5bc22
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-current version is not tagged and is not documented in the changelog
 ---
- pkgs/development/python-modules/smpplib/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/sqlalchemy/1_3.nix | 6 +++++-
+ pkgs/development/python-modules/sqlalchemy/1_4.nix | 8 +++++---
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smpplib/default.nix b/pkgs/development/python-modules/smpplib/default.nix
-index 91747f2dc663..be98151d4f81 100644
---- a/pkgs/development/python-modules/smpplib/default.nix
-+++ b/pkgs/development/python-modules/smpplib/default.nix
-@@ -34,7 +34,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/sqlalchemy/1_3.nix b/pkgs/development/python-modules/sqlalchemy/1_3.nix
+index 19f181bae1cb..b57cd123a030 100644
+--- a/pkgs/development/python-modules/sqlalchemy/1_3.nix
++++ b/pkgs/development/python-modules/sqlalchemy/1_3.nix
+@@ -76,7 +76,11 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "sqlalchemy" ];
+ 
    meta = {
-     description = "SMPP library for Python";
-     homepage = "https://github.com/python-smpplib/python-smpplib";
--    changelog = "https://github.com/python-smpplib/python-smpplib/releases/tag/${version}";
-     license = lib.licenses.lgpl3Plus;
-     maintainers = [ ];
-   };
+-    changelog = "https://github.com/sqlalchemy/sqlalchemy/releases/tag/${finalAttrs.src.tag})";
++    changelog =
++      let
++        shortVersion = lib.replaceString "." "" (lib.versions.majorMinor finalAttrs.version);
++      in
++      "https://github.com/sqlalchemy/sqlalchemy/blob/${finalAttrs.src.rev}/doc/build/changelog/changelog_${shortVersion}.rst";
+     description = "Database Toolkit for Python";
+     homepage = "https://github.com/sqlalchemy/sqlalchemy";
+     license = lib.licenses.mit;
+diff --git a/pkgs/development/python-modules/sqlalchemy/1_4.nix b/pkgs/development/python-modules/sqlalchemy/1_4.nix
+index 15f939786f4c..c4d71b8624e3 100644
+--- a/pkgs/development/python-modules/sqlalchemy/1_4.nix
++++ b/pkgs/development/python-modules/sqlalchemy/1_4.nix
+@@ -100,9 +100,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "sqlalchemy" ];
+ 
+   meta = {
+-    changelog = "https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_${
+-      builtins.replaceStrings [ "." ] [ "_" ] version
+-    }";
++    changelog =
++      let
++        shortVersion = lib.replaceString "." "" (lib.versions.majorMinor version);
++      in
++      "https://github.com/sqlalchemy/sqlalchemy/blob/${src.rev}/doc/build/changelog/changelog_${shortVersion}.rst";
+     description = "Database Toolkit for Python";
+     homepage = "https://github.com/sqlalchemy/sqlalchemy";
+     license = lib.licenses.mit;
