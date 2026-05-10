@@ -1,49 +1,39 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pyhanko-cli: 0.3.1 -> 0.4.0
-Date: Sun, 10 May 2026 16:05:39 +0000
-Message-ID: <518739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyhanko-certvalidator: 0.29.1 -> 0.31.1
+Date: Sun, 10 May 2026 16:05:40 +0000
+Message-ID: <518739.patch.7b626f20b3b6@nixpkgs.nixlore.dev>
+In-Reply-To: <518739@nixpkgs.nixlore.dev>
+References: <518739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518739/commits/7b626f20b3b6b68e484d354ab5e9c834351977ee
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All three of `python3Packages.pyhanko-certvalidator`, `python3Packages.pyhanko` and `pyhanko-cli` need to be updated together to prevent the update breaking `pyhanko-cli` or the update being broken itself.
-This PR depends on changes currently in `staging-next`, hence I will undraft the PR once it has been merged.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518739
-base-commit: 00e16e88fac47cb8da7d0ba82fdc6f3e169c3354
+ .../python-modules/pyhanko-certvalidator/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
+index 2429eefee5ff..396d7eb277c5 100644
+--- a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
++++ b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyhanko-certvalidator";
+-  version = "0.29.1";
++  version = "0.31.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "MatthiasValvekens";
+     repo = "pyhanko";
+     tag = "pyhanko-certvalidator/v${version}";
+-    hash = "sha256-+576MAbtWFGaPu/HqhdeeRNHi84pLnDaMDa0e/J/CUs=";
++    hash = "sha256-mZ9u3mQ8JZIq+G1iwNQST8r7/rCWi/UW0j1xfeV9zFM=";
+   };
+ 
+   sourceRoot = "${src.name}/pkgs/pyhanko-certvalidator";
