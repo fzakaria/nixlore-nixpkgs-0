@@ -1,48 +1,35 @@
-From: "stellarskylark" <stellarskylark@users.noreply.github.com>
+From: "Skylar Hill" <stellarskylark@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rrc-tui: Init at 0.1.0-unstable-2026-01-17
-Date: Sun, 10 May 2026 20:08:47 +0000
-Message-ID: <518831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add stellarskylark
+Date: Sun, 10 May 2026 20:08:48 +0000
+Message-ID: <518831.patch.6cb8147dbf5c@nixpkgs.nixlore.dev>
+In-Reply-To: <518831@nixpkgs.nixlore.dev>
+References: <518831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518831/commits/6cb8147dbf5c52783d3d13e4e85c40f7ce947058
 X-GitHub-Login: stellarskylark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `rrc-tui`, a terminal client for the Reticulum Relay Chat protocol.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518831
-base-commit: 393d781d78e39df597df37773f8ae73c2a5e8044
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8d804af54824..2d46074b92bd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26222,6 +26222,12 @@
+     githubId = 55607356;
+     name = "Stephan Heßelmann";
+   };
++  stellarskylark = {
++    email = "stellarskylark@posteo.net";
++    github = "stellarskylark";
++    githubId = 2815515;
++    name = "Skylar Hill";
++  };
+   stelcodes = {
+     email = "stel@stel.codes";
+     github = "stelcodes";
