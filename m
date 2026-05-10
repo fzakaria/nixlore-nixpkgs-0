@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-completion-sync: 0.3.3 -> 0.4.0
-Date: Sun, 10 May 2026 14:36:20 +0000
-Message-ID: <518714.patch.62215888bd2c@nixpkgs.nixlore.dev>
-In-Reply-To: <518714@nixpkgs.nixlore.dev>
-References: <518714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polyphone: 2.4.1 -> 2.5.1
+Date: Sun, 10 May 2026 14:37:13 +0000
+Message-ID: <518715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518714/commits/62215888bd2c130955a944bfcb1de63e7f976f13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518715
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-completion-sync/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to 2.5.1
 
-diff --git a/pkgs/by-name/zs/zsh-completion-sync/package.nix b/pkgs/by-name/zs/zsh-completion-sync/package.nix
-index 5d309f3cb4c0..fde4c3bb8522 100644
---- a/pkgs/by-name/zs/zsh-completion-sync/package.nix
-+++ b/pkgs/by-name/zs/zsh-completion-sync/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zsh-completion-sync";
--  version = "0.3.3";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "BronzeDeer";
-     repo = "zsh-completion-sync";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-GTW4nLVW1/09aXNnZJuKs12CoalzWGKB79VsQ2a2Av4=";
-+    sha256 = "sha256-GMZ0W8d0Qd5EhrwA/SkeOqDzoUchxDermcTR0iKYP8M=";
-   };
- 
-   strictDeps = true;
+Add libsndfile dependency which is required in 2.5.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518715
+base-commit: 7f2d0a352efa6695d91cdd6374d88ff0fc62b963
