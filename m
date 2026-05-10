@@ -1,76 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] music-assistant: 2.8.6 -> 2.8.7
-Date: Sun, 10 May 2026 18:27:54 +0000
-Message-ID: <518790.patch.d150776c3cd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] zettlr: 4.4.0 -> 4.5.0
+Date: Sun, 10 May 2026 18:27:55 +0000
+Message-ID: <518790.patch.6192646a8015@nixpkgs.nixlore.dev>
 In-Reply-To: <518790@nixpkgs.nixlore.dev>
 References: <518790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/d150776c3cd21df10fbc3371cb0b7d2799016d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/6192646a8015be157ca0dda07273050a754b37cc
 X-GitHub-Login: Ansh-Sonkusare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/music-assistant/server/releases/tag/2.8.7
 ---
- pkgs/by-name/mu/music-assistant/package.nix   | 19 +++++++++++--------
- pkgs/by-name/mu/music-assistant/providers.nix |  2 +-
- 2 files changed, 12 insertions(+), 9 deletions(-)
+ pkgs/by-name/ze/zettlr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-index 3e08a4e8f0c7..b83e5b43f137 100644
---- a/pkgs/by-name/mu/music-assistant/package.nix
-+++ b/pkgs/by-name/mu/music-assistant/package.nix
-@@ -38,14 +38,14 @@ assert
+diff --git a/pkgs/by-name/ze/zettlr/package.nix b/pkgs/by-name/ze/zettlr/package.nix
+index 1899d2d99ead..81d0dbf51145 100644
+--- a/pkgs/by-name/ze/zettlr/package.nix
++++ b/pkgs/by-name/ze/zettlr/package.nix
+@@ -9,11 +9,11 @@
+ # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
+ let
+   pname = "zettlr";
+-  version = "4.4.0";
++  version = "4.5.0";
  
- python.pkgs.buildPythonApplication rec {
-   pname = "music-assistant";
--  version = "2.8.6";
-+  version = "2.8.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "server";
-     tag = version;
--    hash = "sha256-//SR7UhaDgT6zNBZ6/B0tBQ88fWkHtrr9Ds0KwH6xzs=";
-+    hash = "sha256-m91q/8XYoZ5Azu79fKD0euRCuf29w3vj5cxdFheDsmI=";
+   src = fetchurl {
+     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
+-    hash = "sha256-Swic0hKZowOQasv5VAhT/1Gc3I03Zpw4c1FIQE1qsCQ=";
++    hash = "sha256-JE1BOGHOyzcHz7zFxDRtU2faqCfaXqCPs/O8K2J20jk=";
    };
- 
-   patches = [
-@@ -176,12 +176,15 @@ python.pkgs.buildPythonApplication rec {
-       pytestCheckHook
-     ]
-     ++ lib.concatAttrValues optional-dependencies
--    ++ (providerPackages.audible python.pkgs)
--    ++ (providerPackages.dlna python.pkgs)
--    ++ (providerPackages.jellyfin python.pkgs)
--    ++ (providerPackages.opensubsonic python.pkgs)
--    ++ (providerPackages.sendspin python.pkgs)
--    ++ (providerPackages.tidal python.pkgs);
-+    ++ (map (provider: providerPackages.${provider} python.pkgs) [
-+      "audible"
-+      "dlna"
-+      "jellyfin"
-+      "opensubsonic"
-+      "sendspin"
-+      "snapcast"
-+      "tidal"
-+    ]);
- 
-   disabledTestPaths = [
-     # no multicast support in build sandbox:
-diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
-index c5051d6d857c..4acb6678c682 100644
---- a/pkgs/by-name/mu/music-assistant/providers.nix
-+++ b/pkgs/by-name/mu/music-assistant/providers.nix
-@@ -1,7 +1,7 @@
- # Do not edit manually, run ./update-providers.py
- 
- {
--  version = "2.8.6";
-+  version = "2.8.7";
-   providers = {
-     airplay =
-       ps: with ps; [
+   appimageContents = appimageTools.extractType2 {
+     inherit pname version src;
