@@ -1,38 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] nerva: 1.3.0 -> 1.4.0
-Date: Sun, 10 May 2026 22:55:08 +0000
-Message-ID: <518874.patch.e6823e8808c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] fmit: 1.2.14 -> 1.3.3
+Date: Sun, 10 May 2026 22:55:09 +0000
+Message-ID: <518874.patch.6ec979239e3f@nixpkgs.nixlore.dev>
 In-Reply-To: <518874@nixpkgs.nixlore.dev>
 References: <518874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/e6823e8808c1484f1f5b5e0e39abd0fa612cb451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/6ec979239e3f2ea9556b828846286a65ab291cce
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fm/fmit/package.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index ea31916fdfb4..ff5043275208 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/fm/fmit/package.nix b/pkgs/by-name/fm/fmit/package.nix
+index b49b60e60747..5889b19bfd53 100644
+--- a/pkgs/by-name/fm/fmit/package.nix
++++ b/pkgs/by-name/fm/fmit/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  libsForQt5,
++  qt6,
+   fftw,
+   itstool,
+   alsaSupport ? true,
+@@ -19,31 +19,34 @@ assert portaudioSupport -> portaudio != null;
  
- buildGoModule (finalAttrs: {
-   pname = "nerva";
--  version = "1.3.0";
-+  version = "1.4.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fmit";
+-  version = "1.2.14";
++  version = "1.3.3";
  
    src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ojm4we7mI02Y1MT9uWDpu1tp0QRo4VvGrvezUb+Lxcc=";
-+    hash = "sha256-9Vb7hUyJJZ/zKv+nhoX0HX2njCqU49LhM8ihm7Or/xE=";
+     owner = "gillesdegottex";
+     repo = "fmit";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "1q062pfwz2vr9hbfn29fv54ip3jqfd9r99nhpr8w7mn1csy38azx";
++    sha256 = "sha256-fi5/JCgum+TYexUuTRZNFWPPsR87P73gfYhozQYx3Rw=";
    };
  
-   vendorHash = "sha256-j+8KZxHnYrtxwdBxpAXZ+Q5Sm1REluUEmD69tKYTCag=";
+   nativeBuildInputs = [
+-    libsForQt5.qmake
++    qt6.qmake
+     itstool
+-    libsForQt5.wrapQtAppsHook
++    qt6.wrapQtAppsHook
+   ];
+   buildInputs = [
+     fftw
+-    libsForQt5.qtbase
+-    libsForQt5.qtmultimedia
++    qt6.qtbase
++    qt6.qtmultimedia
++    qt6.qtsvg
+   ]
+   ++ lib.optionals alsaSupport [ alsa-lib ]
+   ++ lib.optionals jackSupport [ libjack2 ]
+   ++ lib.optionals portaudioSupport [ portaudio ];
+ 
+   postPatch = ''
+-    substituteInPlace fmit.pro --replace '$$FMITVERSIONGITPRO' '${finalAttrs.version}'
++    substituteInPlace fmit.pro \
++      --replace-fail 'FMITVERSIONPRO = $$system(git describe --tags --always)' 'FMITVERSIONPRO = ${finalAttrs.version}' \
++      --replace-fail 'FMITBRANCHGITPRO = $$system(git rev-parse --abbrev-ref HEAD)' 'FMITBRANCHGITPRO = master'
+   '';
+ 
+   qmakeFlags = [
