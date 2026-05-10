@@ -1,31 +1,67 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] python3Packages.pyorc: fix changelog
-Date: Sun, 10 May 2026 10:43:26 +0000
-Message-ID: <518650.patch.09a4de51d22d@nixpkgs.nixlore.dev>
-In-Reply-To: <518650@nixpkgs.nixlore.dev>
-References: <518650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygsl: fix build with gcc 15
+Date: Sun, 10 May 2026 10:44:30 +0000
+Message-ID: <518644.c4415087150@nixpkgs.nixlore.dev>
+In-Reply-To: <518644@nixpkgs.nixlore.dev>
+References: <518644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/09a4de51d22d4a39303950b8cabc3fe4b015ea42
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518644#issuecomment-4415087150
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyorc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyorc/default.nix b/pkgs/development/python-modules/pyorc/default.nix
-index bd55a275fca2..690915665be5 100644
---- a/pkgs/development/python-modules/pyorc/default.nix
-+++ b/pkgs/development/python-modules/pyorc/default.nix
-@@ -71,7 +71,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/noirello/pyorc/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/noirello/pyorc/blob/v${version}/CHANGELOG.rst";
-     description = "Python module for Apache ORC file format";
-     homepage = "https://github.com/noirello/pyorc";
-     license = lib.licenses.asl20;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518644`
+Commit: [`b9d96e3c8ff93976d95ba070d6d22a1c8d1c83f2`](https://github.com/NixOS/nixpkgs/commit/b9d96e3c8ff93976d95ba070d6d22a1c8d1c83f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9d96e3c8ff93976d95ba070d6d22a1c8d1c83f2..pull/518644/head))
+Merge: [`daaf739d7d7f14b246256ab191e5757927d7069e`](https://github.com/NixOS/nixpkgs/commit/daaf739d7d7f14b246256ab191e5757927d7069e)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25626389819
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pygsl
+- python313Packages.pygsl.dist
+- python314Packages.pygsl
+- python314Packages.pygsl.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pygsl
+- python313Packages.pygsl.dist
+- python314Packages.pygsl
+- python314Packages.pygsl.dist
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pygsl
+- python313Packages.pygsl.dist
+- python314Packages.pygsl
+- python314Packages.pygsl.dist
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pygsl
+- python313Packages.pygsl.dist
+- python314Packages.pygsl
+- python314Packages.pygsl.dist
+- tests.config-nix-unit
