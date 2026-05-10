@@ -1,18 +1,16 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gimp2: fix build
-Date: Sun, 10 May 2026 23:42:10 +0000
-Message-ID: <518518.r4260072163@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2026 23:54:40 +0000
+Message-ID: <518518.c4416671456@nixpkgs.nixlore.dev>
 In-Reply-To: <518518@nixpkgs.nixlore.dev>
 References: <518518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518518#pullrequestreview-4260072163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518518#issuecomment-4416671456
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
@@ -22,9 +20,9 @@ Command: `nixpkgs-review pr 518518`
 Commit: `69bb196372c81c16c30f1da42ab2dda85a2b2e52`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 15 packages built:
 
 - gimp2 (gimp2Plugins.gimp)
 - gimp2-with-plugins
@@ -41,6 +39,3 @@ Commit: `69bb196372c81c16c30f1da42ab2dda85a2b2e52`
 - gimp2Plugins.texturize
 - gimp2Plugins.waveletSharpen
 - tests.config-nix-unit
-- toppler
-
-Reviewed-by: samestep <samestep@users.noreply.github.com>
