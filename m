@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rstcheck-core: 1.2.2 -> 1.3.0
-Date: Sun, 10 May 2026 23:43:39 +0000
-Message-ID: <518884.patch.b0a3afef76b8@nixpkgs.nixlore.dev>
-In-Reply-To: <518884@nixpkgs.nixlore.dev>
-References: <518884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.luarocks_bootstrap: properly configure luarocks to set LUA_LIBDIR
+Date: Sun, 10 May 2026 23:48:29 +0000
+Message-ID: <518885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518884/commits/b0a3afef76b8558dc9a0642f514ec37886e205d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518885
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rstcheck-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/luarocks/luarocks/blob/main/docs/creating_a_makefile_that_plays_nice_with_luarocks.md#creating-a-makefile-that-plays-nice-with-luarocks
 
-diff --git a/pkgs/development/python-modules/rstcheck-core/default.nix b/pkgs/development/python-modules/rstcheck-core/default.nix
-index 912d1b52c390..b883214e1efe 100644
---- a/pkgs/development/python-modules/rstcheck-core/default.nix
-+++ b/pkgs/development/python-modules/rstcheck-core/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "rstcheck-core";
--  version = "1.2.2";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rstcheck";
-     repo = "rstcheck-core";
-     tag = "v${version}";
--    hash = "sha256-D17I6pncTnrRjA/vt4lt/Bfkko3Lx58Xyti3sM0sC3s=";
-+    hash = "sha256-ZQgbraIQgfhJM4JYfZjPZcMswOddGQb8pdHjTBo53jk=";
-   };
- 
-   build-system = [
+It cannot set LUA_LIBDIR as it says that it should be able to.
+
+This is because we are not providing the correct configureFlags https://github.com/luarocks/luarocks/blob/fc402072fca856f05e8ae09799cd6c2a2352dd17/configure#L131
+
+I cannot figure out how to get it to set LUALIB either, but it says that LUALIB is not always provided, and there is no such configure flag, or makefile directive to include it in the bootstrap config like there is for LUA_LIBDIR https://github.com/luarocks/luarocks/blob/fc402072fca856f05e8ae09799cd6c2a2352dd17/GNUmakefile#L55
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518885
+base-commit: 662aab8cd33fbf24f3dd63b80976820930b29e7b
