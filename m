@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elkm1-lib: 2.2.14 -> 2.2.15
-Date: Sun, 10 May 2026 11:42:25 +0000
-Message-ID: <518663.patch.49f4ea55213c@nixpkgs.nixlore.dev>
-In-Reply-To: <518663@nixpkgs.nixlore.dev>
-References: <518663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygsl: fix build with gcc 15
+Date: Sun, 10 May 2026 11:43:42 +0000
+Message-ID: <518644.c4415199817@nixpkgs.nixlore.dev>
+In-Reply-To: <518644@nixpkgs.nixlore.dev>
+References: <518644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518663/commits/49f4ea55213c2882c5af8e5f2d9f39b22a6c844e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518644#issuecomment-4415199817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elkm1-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/elkm1-lib/default.nix b/pkgs/development/python-modules/elkm1-lib/default.nix
-index dbc358e6ad3c..a1351eecbac6 100644
---- a/pkgs/development/python-modules/elkm1-lib/default.nix
-+++ b/pkgs/development/python-modules/elkm1-lib/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "elkm1-lib";
--  version = "2.2.14";
-+  version = "2.2.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gwww";
-     repo = "elkm1";
-     tag = finalAttrs.version;
--    hash = "sha256-lejeRHteVMO7qz8qMPCG5d8V/rj550FL+WuogM/Lcbw=";
-+    hash = "sha256-LDzc/njgPGjc9uhNMHG4NOn9P2Sy3lFHgwV9oJJLl2o=";
-   };
- 
-   build-system = [ hatchling ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
