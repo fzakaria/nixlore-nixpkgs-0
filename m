@@ -1,15 +1,15 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin-cli: 0.8.0 -> 0.8.1
-Date: Sun, 10 May 2026 07:41:48 +0000
-Message-ID: <518321.c4414755399@nixpkgs.nixlore.dev>
-In-Reply-To: <518321@nixpkgs.nixlore.dev>
-References: <518321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: pre-seed QueueingSystemEnabled to prevent legacy mode
+Date: Sun, 10 May 2026 08:26:46 +0000
+Message-ID: <518449.c4414834745@nixpkgs.nixlore.dev>
+In-Reply-To: <518449@nixpkgs.nixlore.dev>
+References: <518449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518321#issuecomment-4414755399
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518449#issuecomment-4414834745
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks @Sandesh282. As discussed on #516998, I've opened #518616 with a different implementation approach, and rewrites the test as a real differential. Appreciate the work you put in here.
