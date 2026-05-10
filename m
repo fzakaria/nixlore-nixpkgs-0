@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snakemake-interface-common: fix build
-Date: Sun, 10 May 2026 05:08:34 +0000
-Message-ID: <518357.merged.1778389714@nixpkgs.nixlore.dev>
-In-Reply-To: <518357@nixpkgs.nixlore.dev>
-References: <518357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anitui: init at 0.1.0
+Date: Sun, 10 May 2026 05:10:53 +0000
+Message-ID: <518442.c4414494987@nixpkgs.nixlore.dev>
+In-Reply-To: <518442@nixpkgs.nixlore.dev>
+References: <518442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518357
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518442#issuecomment-4414494987
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 1042719aa7c25bff8d81db99c93bef11932c85ad.
+Please review [pkgs/README.md](<https://github.com/nixos/nixpkgs/blob/master/pkgs/README.md>). This project seems to have been created two days ago.
+
+> Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
+
+> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.
