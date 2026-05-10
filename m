@@ -1,15 +1,17 @@
-From: "Sandesh282" <Sandesh282@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: pre-seed QueueingSystemEnabled to prevent legacy mode
-Date: Sun, 10 May 2026 19:57:28 +0000
-Message-ID: <518449.closed.1778443048@nixpkgs.nixlore.dev>
-In-Reply-To: <518449@nixpkgs.nixlore.dev>
-References: <518449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] podofo: refactor version naming, drop 0.9, make scribus use up-to-date podofo, join config into one, use lib.cmakeBool, nixpkgs-vet
+Date: Sun, 10 May 2026 20:24:38 +0000
+Message-ID: <518091.r4259865938@nixpkgs.nixlore.dev>
+In-Reply-To: <518091@nixpkgs.nixlore.dev>
+References: <518091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518449
-X-GitHub-Login: Sandesh282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518091#pullrequestreview-4259865938
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
