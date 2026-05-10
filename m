@@ -1,69 +1,41 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.gitpython: modernize
-Date: Sun, 10 May 2026 21:45:48 +0000
-Message-ID: <518862.patch.a31d53a90c3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.gitpython: 3.1.45 -> 3.1.46
+Date: Sun, 10 May 2026 21:45:49 +0000
+Message-ID: <518862.patch.92ef6468a948@nixpkgs.nixlore.dev>
 In-Reply-To: <518862@nixpkgs.nixlore.dev>
 References: <518862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518862/commits/a31d53a90c3b77ddb171265cac7f62f347907611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518862/commits/92ef6468a948b173b8daa0a959cc94bf6a4442ae
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8e5a6dec539ac9b83e9ceaa5c07554c2cabf252)
+https://github.com/gitpython-developers/GitPython/blob/3.1.46/doc/source/changes.rst
+(cherry picked from commit 712ed12a6edd75bee1359f6f29992f480acf7008)
 ---
- .../python-modules/gitpython/default.nix      | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/gitpython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gitpython/default.nix b/pkgs/development/python-modules/gitpython/default.nix
-index 50e762e24ca0..b3b9a81a027e 100644
+index b3b9a81a027e..31d79fc7167e 100644
 --- a/pkgs/development/python-modules/gitpython/default.nix
 +++ b/pkgs/development/python-modules/gitpython/default.nix
-@@ -5,16 +5,13 @@
-   fetchFromGitHub,
-   gitdb,
-   pkgs,
--  pythonOlder,
--  typing-extensions,
-+  setuptools,
- }:
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
    pname = "gitpython";
-   version = "3.1.45";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
-+  pyproject = true;
+-  version = "3.1.45";
++  version = "3.1.46";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "gitpython-developers";
-@@ -23,18 +20,19 @@ buildPythonPackage rec {
-     hash = "sha256-VHnuHliZEc/jiSo/Zi9J/ipAykj7D6NttuzPZiE8svM=";
+     repo = "GitPython";
+     tag = version;
+-    hash = "sha256-VHnuHliZEc/jiSo/Zi9J/ipAykj7D6NttuzPZiE8svM=";
++    hash = "sha256-ymuJlxGEmWwvmVFYiIW23k5Gl2h09ugFLPosnUWg5S0=";
    };
  
--  propagatedBuildInputs = [
--    ddt
--    gitdb
--    pkgs.gitMinimal
--  ]
--  ++ lib.optionals (pythonOlder "3.10") [ typing-extensions ];
--
    postPatch = ''
-     substituteInPlace git/cmd.py \
-       --replace 'git_exec_name = "git"' 'git_exec_name = "${pkgs.gitMinimal}/bin/git"'
-   '';
- 
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    ddt
-+    gitdb
-+    pkgs.gitMinimal
-+  ];
-+
-   # Tests require a git repo
-   doCheck = false;
- 
