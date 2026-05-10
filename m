@@ -1,15 +1,15 @@
-From: "Sandesh282" <Sandesh282@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: pre-seed QueueingSystemEnabled to prevent legacy mode
-Date: Sun, 10 May 2026 09:15:26 +0000
-Message-ID: <518449.c4414924780@nixpkgs.nixlore.dev>
-In-Reply-To: <518449@nixpkgs.nixlore.dev>
-References: <518449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 4.4.0 -> 4.5.0
+Date: Sun, 10 May 2026 09:17:55 +0000
+Message-ID: <518438.merged.1778404675@nixpkgs.nixlore.dev>
+In-Reply-To: <518438@nixpkgs.nixlore.dev>
+References: <518438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518449#issuecomment-4414924780
-X-GitHub-Login: Sandesh282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@connor-grady Thankss for opening #518616. If your approach is cleaner, I'm happy to defer to it. Should I close this one?
+Merged into master as 139ec9b91e4f218ca6509252654451295b302a16.
