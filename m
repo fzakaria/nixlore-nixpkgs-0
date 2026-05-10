@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rns: 1.2.4 -> 1.2.5
-Date: Sun, 10 May 2026 09:56:17 +0000
-Message-ID: <518635.patch.c64fff91b751@nixpkgs.nixlore.dev>
-In-Reply-To: <518635@nixpkgs.nixlore.dev>
-References: <518635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.19.0 -> 1.23.0; adopt
+Date: Sun, 10 May 2026 09:59:55 +0000
+Message-ID: <518622.merged.1778407195@nixpkgs.nixlore.dev>
+In-Reply-To: <518622@nixpkgs.nixlore.dev>
+References: <518622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518635/commits/c64fff91b751f8af1605e174898a89f064ced8b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518622
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 803e41dea896..a82a7a88bdd9 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rns";
--  version = "1.2.4";
-+  version = "1.2.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "Reticulum";
-     tag = finalAttrs.version;
--    hash = "sha256-HuHMRdwyA1A7JwhE7OcipZs3Ey952Y4TFa791AjdTD8=";
-+    hash = "sha256-FEpQiq6pnFGCMEGOikkf8QFRVPhlTf0X40foqCBfGpU=";
-   };
- 
-   patches = [
+Merged into master as d530fd55774df5bbfdf90f60d06d38389a863555.
