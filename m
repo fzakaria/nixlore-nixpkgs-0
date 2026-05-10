@@ -1,48 +1,34 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] home-assistant.tests.components.conversation: disable test_error_no_device_on_floor only on aarch64
-Date: Sun, 10 May 2026 17:33:22 +0000
-Message-ID: <518777.patch.f4d69a71a9cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] home-assistant.tests.components.shell_command: re-enable test_non_text_stdout_capture
+Date: Sun, 10 May 2026 17:33:23 +0000
+Message-ID: <518777.patch.fb45929bc97e@nixpkgs.nixlore.dev>
 In-Reply-To: <518777@nixpkgs.nixlore.dev>
 References: <518777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518777/commits/f4d69a71a9cb99be9fbcb404176b9bbed5c8c382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518777/commits/fb45929bc97e7f41f5b07e619e85ca10e78f43a1
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passes on x86_64 after the intents bump to 2026.2.13 in
-home-assistant/core#162959.
+Fixed upstream in home-assistant/core#167466.
 ---
- pkgs/servers/home-assistant/tests.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/tests.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index c202dbeccc18..1b90ac5b1005 100644
+index 1b90ac5b1005..c32984813dca 100644
 --- a/pkgs/servers/home-assistant/tests.nix
 +++ b/pkgs/servers/home-assistant/tests.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   home-assistant,
- }:
- 
-@@ -135,10 +136,14 @@ let
-   };
- 
-   extraDisabledTests = {
--    conversation = [
--      # intent fixture mismatch
-+    conversation = lib.optionals stdenv.hostPlatform.isAarch64 [
-+      # intent fixture mismatch on aarch64
-       "test_error_no_device_on_floor"
-     ];
-+    ecovacs = [
-+      # Translation not found for vacuum
-+      "test_raise_segment_changed_issue"
-+    ];
-     homeassistant_sky_connect = [
+@@ -152,10 +152,6 @@ let
        # 2026.5.0: after reload device is in loaded state instead of retry state
        "test_usb_device_reactivity"
+     ];
+-    shell_command = [
+-      # tries to retrieve file from github
+-      "test_non_text_stdout_capture"
+-    ];
+     zeroconf = [
+       # multicast socket bind, not possible in the sandbox
+       "test_subscribe_discovery"
