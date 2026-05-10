@@ -1,12 +1,12 @@
 From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
-Date: Sun, 10 May 2026 06:52:54 +0000
-Message-ID: <518355.rc3214459916@nixpkgs.nixlore.dev>
-In-Reply-To: <518355.patch.a103ad9dd8b2@nixpkgs.nixlore.dev>
-References: <518355@nixpkgs.nixlore.dev> <518355.patch.a103ad9dd8b2@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2026 06:53:29 +0000
+Message-ID: <518355.rc3214460447@nixpkgs.nixlore.dev>
+In-Reply-To: <518355.rc3214459916@nixpkgs.nixlore.dev>
+References: <518355@nixpkgs.nixlore.dev> <518355.rc3214459916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#discussion_r3214459916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#discussion_r3214460447
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PATH : ${lib.makeBinPath [ git ]}
 > +  '';
 
-```suggestion
-  '';
-  
-passthru.updateScript = nix-update-script { };
-```
-The updater script would be nice.
+This means passing `nix-update-script` as an input
