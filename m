@@ -1,45 +1,52 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumgizmo: fix non ascii characters rendering
-Date: Sun, 10 May 2026 18:50:43 +0000
-Message-ID: <518795.c4416064166@nixpkgs.nixlore.dev>
-In-Reply-To: <518795@nixpkgs.nixlore.dev>
-References: <518795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdal: 3.12.4 -> 3.13.1
+Date: Sun, 10 May 2026 18:51:43 +0000
+Message-ID: <518799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518795#issuecomment-4416064166
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/OSGeo/gdal/compare/v3.12.4...v3.13.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/OSGeo/gdal/blob/v3.13.1/NEWS.md
 
-Command: `nixpkgs-review pr 518795`
-Commit: [`3f2703710a0bba7f51646949b608f9fe4518c8ef`](https://github.com/NixOS/nixpkgs/commit/3f2703710a0bba7f51646949b608f9fe4518c8ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f2703710a0bba7f51646949b608f9fe4518c8ef..pull/518795/head))
-Merge: [`fc0e604cd53a3a0875a434b5e8a805288f402363`](https://github.com/NixOS/nixpkgs/commit/fc0e604cd53a3a0875a434b5e8a805288f402363)
+fixes CVE-2026-8084, CVE-2026-8086, CVE-2026-8087, CVE-2026-8088
 
-Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/25636737439
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- drumgizmo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- drumgizmo
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/518799
+base-commit: 40bc98e2f9e15e605c112bc555c06be8946951f4
