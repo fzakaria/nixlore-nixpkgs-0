@@ -1,15 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pcscd: fix permissions on pcscd user
-Date: Sat, 09 May 2026 21:43:31 +0000
-Message-ID: <501325.c4413738479@nixpkgs.nixlore.dev>
-In-Reply-To: <501325@nixpkgs.nixlore.dev>
-References: <501325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gnome: 49.4 -> 50.0
+Date: Sun, 10 May 2026 10:22:06 +0000
+Message-ID: <501286.c4415046534@nixpkgs.nixlore.dev>
+In-Reply-To: <501286@nixpkgs.nixlore.dev>
+References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501325#issuecomment-4413738479
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286#issuecomment-4415046534
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be an issue specific to my system. I seem to have assigned all usb devices to a group `usb` and forgotten about it.
+Sure, feel free to ask https://matrix.to/#/#infra:nixos.org for such things (and not just for GNOME).  I'd also recommend to send independently mergeable large rebuilds early to `staging` (glib, gtk etc.).  Then the rebuild amount for the in-progress gnome branch will get smaller.
