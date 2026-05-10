@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/i18n: allow imperative locale management via localectl
-Date: Tue, 05 May 2026 16:15:48 +0000
-Message-ID: <502971.merged.1777997748@nixpkgs.nixlore.dev>
-In-Reply-To: <502971@nixpkgs.nixlore.dev>
-References: <502971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: 3.3.5 -> 3.4.7
+Date: Sun, 10 May 2026 13:14:22 +0000
+Message-ID: <502834.c4415374353@nixpkgs.nixlore.dev>
+In-Reply-To: <502834@nixpkgs.nixlore.dev>
+References: <502834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502971
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502834#issuecomment-4415374353
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c5e6f5caf8bcd556b2258c51eab1c3a9003ad53a.
+Superseded by #494981 and #513704.
