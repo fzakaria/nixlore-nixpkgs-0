@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.24.1807 -> 0.24.1831
-Date: Sun, 10 May 2026 09:19:38 +0000
-Message-ID: <518627.patch.7a7eeecf6e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <518627@nixpkgs.nixlore.dev>
-References: <518627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-flake8: drop deprecated py.path.local hook arg
+Date: Sun, 10 May 2026 09:20:47 +0000
+Message-ID: <518628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518627/commits/7a7eeecf6e0aa9359e7f5cc860f2d0c22ffc7904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518628
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21b2bffaaec2c2a4a722283d35713c29ba82feee)
----
- pkgs/by-name/ja/jackett/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/ja/jackett/package.nix b/pkgs/by-name/ja/jackett/package.nix
-index d76f793242f1..c70ac28154c5 100644
---- a/pkgs/by-name/ja/jackett/package.nix
-+++ b/pkgs/by-name/ja/jackett/package.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "jackett";
--  version = "0.24.1807";
-+  version = "0.24.1831";
- 
-   src = fetchFromGitHub {
-     owner = "jackett";
-     repo = "jackett";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HkhjHIMZCTzbxaZNb4wFRDAaDJVD9WPS+lNMnM34rEM=";
-+    hash = "sha256-ipOlkUz1DK0U01OUI2Kd3gQTF2/MULkk5CVu4EfELmI=";
-   };
- 
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327156682)](https://hydra.nixos.org/build/327156682)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518628
+base-commit: e018f21eb57b7453fbc9c7f4c1c2c9e5541874e1
