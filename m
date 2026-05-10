@@ -1,39 +1,38 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/69] cue: fix test
-Date: Sun, 10 May 2026 23:10:08 +0000
-Message-ID: <518877.patch.08639657d307@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/69] freshrss: 1.28.1 -> 1.29.0
+Date: Sun, 10 May 2026 23:10:09 +0000
+Message-ID: <518877.patch.7dfc836e4798@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/08639657d3073ae7208f00b23cf7f2d5745b1c48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/7dfc836e47983f5f7355e4f83a57bda7179ffdbe
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cue/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/web-apps/freshrss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
-index a7e5e3fa0d11..45e51e985f56 100644
---- a/pkgs/by-name/cu/cue/package.nix
-+++ b/pkgs/by-name/cu/cue/package.nix
-@@ -7,6 +7,7 @@
-   testers,
-   tests,
-   callPackage,
-+  pkgs,
- }:
+diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
+index 1ee5ca762e79..7f19be8681fa 100644
+--- a/pkgs/servers/web-apps/freshrss/default.nix
++++ b/pkgs/servers/web-apps/freshrss/default.nix
+@@ -9,13 +9,13 @@
  
- buildGoModule (finalAttrs: {
-@@ -49,7 +50,7 @@ buildGoModule (finalAttrs: {
+ stdenvNoCC.mkDerivation rec {
+   pname = "FreshRSS";
+-  version = "1.28.1";
++  version = "1.29.0";
  
-       tests = {
-         validation = tests.cue-validation.override {
--          callPackage = (path: attrs: callPackage path (attrs // { inherit writeCueValidator; }));
-+          pkgs = pkgs.extend (_: _: { inherit writeCueValidator; });
-         };
+   src = fetchFromGitHub {
+     owner = "FreshRSS";
+     repo = "FreshRSS";
+     rev = version;
+-    hash = "sha256-T9I3tZOxAzbQxeNa77VcN+HuMmDlDrZvdncBeplui6c=";
++    hash = "sha256-8OWEo+X0+MuS5/74BNIOOXXnDQjeo209UfwTMqRe8ek=";
+   };
  
-         test-001-all-good = callPackage ./tests/001-all-good.nix { inherit cue; };
+   postPatch = ''
