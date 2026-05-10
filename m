@@ -1,34 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsign: 0.15.0 -> 0.16.0
-Date: Sun, 10 May 2026 11:51:37 +0000
-Message-ID: <518658.r4259322936@nixpkgs.nixlore.dev>
-In-Reply-To: <518658@nixpkgs.nixlore.dev>
-References: <518658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.repmgr: 5.5.0 -> 5.5.1
+Date: Sun, 10 May 2026 11:51:39 +0000
+Message-ID: <518586.c4415214292@nixpkgs.nixlore.dev>
+In-Reply-To: <518586@nixpkgs.nixlore.dev>
+References: <518586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518658#pullrequestreview-4259322936
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518586#issuecomment-4415214292
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 518658`
-Commit: `b110b28606e188a34410c036791140b0d0c87c9a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gitsign
-- tests.config-nix-unit
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Looking at github.com/EnterpriseDB/repmgr/releases/tag/v5.5.0%2Bdebpgdg there's not much value in doing this update I guess.
