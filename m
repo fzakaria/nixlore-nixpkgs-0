@@ -1,30 +1,62 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove tmountain
-Date: Sun, 10 May 2026 10:34:30 +0000
-Message-ID: <518646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove tmountain
+Date: Sun, 10 May 2026 10:34:31 +0000
+Message-ID: <518646.patch.dc8b9727dba2@nixpkgs.nixlore.dev>
+In-Reply-To: <518646@nixpkgs.nixlore.dev>
+References: <518646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518646/commits/dc8b9727dba22194d558404497bbec2ce79827d3
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Reasons
-
-- Last commented in [July 2021](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Atmountain)
-- Hasn't created any PRs / Issues since [April 2021](https://github.com/NixOS/nixpkgs/issues?q=author%3Atmountain)
-- About 0 [unanswered ](https://github.com/NixOS/nixpkgs/issues?q=involves%3Atmountain%20-commenter%3Atmountain%20-author%3Atmountain%20-reviewed-by%3Atmountain) PRs / Issues
-
-See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
-
-## Packages
-
-Those packages only have them as their maintainer and would need at least one new maintainer.
-
-- [ ] maelstrom
-- [ ] uchess
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518646
-base-commit: 135936480f84f5608aebe498db260ce5b4d45ef0
+ maintainers/maintainer-list.nix       | 6 ------
+ pkgs/by-name/ma/maelstrom/package.nix | 2 +-
+ pkgs/by-name/uc/uchess/package.nix    | 2 +-
+ 3 files changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8d804af54824..9452891a06df 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27803,12 +27803,6 @@
+     githubId = 3159881;
+     name = "Tobias Markus";
+   };
+-  tmountain = {
+-    email = "tinymountain@gmail.com";
+-    github = "tmountain";
+-    githubId = 135297;
+-    name = "Travis Whitton";
+-  };
+   tmplt = {
+     email = "v@tmplt.dev";
+     github = "tmplt";
+diff --git a/pkgs/by-name/ma/maelstrom/package.nix b/pkgs/by-name/ma/maelstrom/package.nix
+index 3a58566d423a..6d7ba6cfb41b 100644
+--- a/pkgs/by-name/ma/maelstrom/package.nix
++++ b/pkgs/by-name/ma/maelstrom/package.nix
+@@ -51,6 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "maelstrom";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ tmountain ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/uc/uchess/package.nix b/pkgs/by-name/uc/uchess/package.nix
+index 2091d5aa7190..3208bc3de6d2 100644
+--- a/pkgs/by-name/uc/uchess/package.nix
++++ b/pkgs/by-name/uc/uchess/package.nix
+@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
+     description = "Play chess against UCI engines in your terminal";
+     mainProgram = "uchess";
+     homepage = "https://tmountain.github.io/uchess/";
+-    maintainers = with lib.maintainers; [ tmountain ];
++    maintainers = [ ];
+     license = lib.licenses.mit;
+   };
+ })
