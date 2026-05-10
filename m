@@ -1,25 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pillow: Integer overflow when processing fonts
-Date: Sun, 10 May 2026 16:18:31 +0000
-Message-ID: <518765@nixpkgs.nixlore.dev>
+Subject: Pillow: PDF Parsing Trailer Infinite Loop (DoS)
+Date: Sun, 10 May 2026 16:18:37 +0000
+Message-ID: <518766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518766
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-42308](https://nvd.nist.gov/vuln/detail/CVE-2026-42308)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1469)
+- [CVE-2026-42310](https://nvd.nist.gov/vuln/detail/CVE-2026-42310)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1470)
 
 ## Description
 
-Pillow is a Python imaging library. Prior to version 12.2.0, if a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer overflow. This issue has been patched in version 12.2.0.
+Pillow is a Python imaging library. From version 4.2.0 to before version 12.2.0, an attacker can supply a malicious PDF that causes the process to hang indefinitely, consuming 100% CPU and making the application unresponsive. This issue has been patched in version 12.2.0.
 
 ## References
 
-- [https://github.com/python-pillow/Pillow/security/advisories/GHSA-wjx4-4jcj-g98j](https://github.com/python-pillow/Pillow/security/advisories/GHSA-wjx4-4jcj-g98j) (`x_refsource_CONFIRM`)
+- [https://github.com/python-pillow/Pillow/security/advisories/GHSA-r73j-pqj5-w3x7](https://github.com/python-pillow/Pillow/security/advisories/GHSA-r73j-pqj5-w3x7) (`x_refsource_CONFIRM`)
+- [https://github.com/python-pillow/Pillow/pull/9519](https://github.com/python-pillow/Pillow/pull/9519) (`x_refsource_MISC`)
+- [https://github.com/python-pillow/Pillow/commit/3bf614e4b8615d0ce1d5039efaf6db447fe7c468](https://github.com/python-pillow/Pillow/commit/3bf614e4b8615d0ce1d5039efaf6db447fe7c468) (`x_refsource_MISC`)
 - [https://github.com/python-pillow/Pillow/releases/tag/12.2.0](https://github.com/python-pillow/Pillow/releases/tag/12.2.0) (`x_refsource_MISC`)
 
 **5.1 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
@@ -63,4 +65,4 @@ Affected packages
 - `python314Packages.pillow` (12.2.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518765
+GitHub: https://github.com/NixOS/nixpkgs/issues/518766
