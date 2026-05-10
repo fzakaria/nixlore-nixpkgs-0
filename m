@@ -1,34 +1,76 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mlrose: disable broken test
-Date: Sun, 10 May 2026 13:09:19 +0000
-Message-ID: <518697.patch.2756bdc91150@nixpkgs.nixlore.dev>
-In-Reply-To: <518697@nixpkgs.nixlore.dev>
-References: <518697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.9.6 -> 2.9.14
+Date: Sun, 10 May 2026 13:10:52 +0000
+Message-ID: <518655.c4415367725@nixpkgs.nixlore.dev>
+In-Reply-To: <518655@nixpkgs.nixlore.dev>
+References: <518655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518697/commits/2756bdc91150f55247daaf246d6b3a38d3ebc5ce
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518655#issuecomment-4415367725
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mlrose/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mlrose/default.nix b/pkgs/development/python-modules/mlrose/default.nix
-index 9a75d4bb162d..0ec60de6f4d8 100644
---- a/pkgs/development/python-modules/mlrose/default.nix
-+++ b/pkgs/development/python-modules/mlrose/default.nix
-@@ -47,6 +47,11 @@ buildPythonPackage rec {
-   # Fix random seed during tests
-   pytestFlags = [ "--randomly-seed=0" ];
- 
-+  disabledTests = [
-+    # mimic optimizer fails to converge under current numpy
-+    "test_mimic_discrete_max_fast"
-+  ];
-+
-   meta = {
-     description = "Machine Learning, Randomized Optimization and SEarch";
-     homepage = "https://github.com/gkhayes/mlrose";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518655`
+Commit: [`67fe7b2991c09f839e685a0c686ae05a8c356955`](https://github.com/NixOS/nixpkgs/commit/67fe7b2991c09f839e685a0c686ae05a8c356955) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67fe7b2991c09f839e685a0c686ae05a8c356955..pull/518655/head))
+Merge: [`d75646933a1e9ea446754962e43de81e811fbfbf`](https://github.com/NixOS/nixpkgs/commit/d75646933a1e9ea446754962e43de81e811fbfbf)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/25912545677
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- gitbutler
+- modrinth-app
+- modrinth-app-unwrapped
+- perses
+- perses.cue
+- turbo
+- turbo-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- gitbutler
+- perses
+- perses.cue
+- turbo
+- turbo-unwrapped
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- gitbutler
+
+  :white_check_mark: 6 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
+- perses
+- perses.cue
+- turbo
+- turbo-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 7 packages built:
+
+- gitbutler
+- modrinth-app
+- modrinth-app-unwrapped
+- perses
+- perses.cue
+- turbo
+- turbo-unwrapped
