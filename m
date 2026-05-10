@@ -1,42 +1,334 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] html2pdf: 0.8.2 -> 0.8.3
-Date: Sun, 10 May 2026 11:47:51 +0000
-Message-ID: <518667.patch.dbd7dfe1e1f3@nixpkgs.nixlore.dev>
-In-Reply-To: <518667@nixpkgs.nixlore.dev>
-References: <518667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.19.1 -> 7.0
+Date: Sun, 10 May 2026 11:48:47 +0000
+Message-ID: <518634.c4415209328@nixpkgs.nixlore.dev>
+In-Reply-To: <518634@nixpkgs.nixlore.dev>
+References: <518634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518667/commits/dbd7dfe1e1f3ea473d379b094b4640ce2d3b1fc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518634#issuecomment-4415209328
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/html2pdf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ht/html2pdf/package.nix b/pkgs/by-name/ht/html2pdf/package.nix
-index cc07d2c5fb53..f92ee0545bbd 100644
---- a/pkgs/by-name/ht/html2pdf/package.nix
-+++ b/pkgs/by-name/ht/html2pdf/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "html2pdf";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "ilaborie";
-     repo = "html2pdf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z1fb7pDjawMIhJgl4ao2VoV6zpfcGy/48Dt7JtIxgJo=";
-+    hash = "sha256-JtBgM95BvCJQwF89+PXkCEdrFDlD+hdceTtI5t6KnUQ=";
-   };
- 
--  cargoHash = "sha256-T5A2b7Qcg8dQKndaD8P5RAutBZeINOqIBUHR2VDOeo0=";
-+  cargoHash = "sha256-65do3FDEpGeNX/u9KS+F5yigwBfgVNUBhZImjbWFydU=";
- 
-   # Avoiding "rustfmt not found" error in auto_generate_cdp.
-   # ref: https://github.com/mdrokz/auto_generate_cdp/pull/8
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518634`
+Commit: `97c68e5d5cac7af2d1bda3f8449f821b9f404961`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- CuboCore.corestuff
+- xmonad_log_applet
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 26 packages failed to build:
+
+- blivet-gui
+- blivet-gui.dist
+- gitg
+- glusterfs
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- hyprpanel
+- mkosi
+- mkosi-full
+- mkosi-full.dist
+- mkosi-full.man
+- mkosi.dist
+- mkosi.man
+- nix-prefetch-docker
+- nvfetcher
+- python314Packages.btrsync
+- python314Packages.btrsync.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- tests.config-nix-unit
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+
+  :white_check_mark: 269 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- airlift
+- airlift.dist
+- almanah
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-builder.dist (python313Packages.ansible-builder.dist)
+- ansible-navigator
+- ansible-navigator.dist
+- apx
+- apx-gui
+- astal.mpris
+- ayatana-indicator-datetime
+- bees
+- btrbk
+- btrfs-assistant
+- btrfs-auto-snapshot
+- btrfs-list
+- btrfs-progs
+- btrfs-progs.debug
+- btrfs-progs.dev
+- btrfs-progs.lib
+- btrfs-progs.man
+- btrfs-snap
+- btrsync (python313Packages.btrsync)
+- btrsync.dist (python313Packages.btrsync.dist)
+- bubblemail
+- bubblemail.dist
+- budgie-control-center
+- budgie-control-center.debug
+- buildah
+- buildah-unwrapped
+- buildah-unwrapped.man
+- buildah.man
+- calamares
+- calamares-nixos
+- calamares-nixos.debug
+- calamares.debug
+- calls
+- calls.devdoc
+- cantata
+- charliecloud
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- clickable
+- clickable.dist
+- containerd
+- containerd.doc
+- containerd.man
+- copacetic
+- cri-o
+- cri-o-unwrapped
+- cri-o-unwrapped.man
+- cri-o.man
+- dduper
+- devcontainer
+- dive
+- docker
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- docker_28
+- dockle
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolution.man
+- evolutionWithPlugins
+- exaile
+- flintlock
+- fn-cli
+- folks
+- folks.dev
+- folks.devdoc
+- geary
+- gefyra
+- glances
+- glances.dist
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-multi-writer
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gomanagedocker
+- gparted-full
+- grilo-plugins
+- gvfs
+- gvfs.debug
+- handheld-daemon
+- handheld-daemon.dist
+- hardinfo2
+- hot-resize
+- k3s
+- k3s_1_33
+- k3s_1_34
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- kraft
+- krunvm
+- kubeclarity
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- lomiri.lomiri-music-app
+- lomiri.mediascanner2
+- lomiri.mediascanner2.dev
+- marble-shell-theme
+- mate-control-center
+- mate-panel-with-applets
+- mate-settings-daemon-wrapped
+- mate-settings-daemon-wrapped.man
+- mate-utils
+- mate-utils.man
+- matrix-gtk-theme
+- mediawriter
+- mojave-gtk-theme
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nemo.dev
+- nemo.man
+- nfs-ganesha
+- nfs-ganesha.man
+- nfs-ganesha.tools
+- nomad-driver-containerd
+- ns-usbloader
+- ostree-rs-ext
+- out-of-tree
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-monitor
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- pipework
+- planify
+- plasticity
+- podman
+- podman-desktop
+- podman.man
+- python313Packages.blivet
+- python313Packages.blivet.dist
+- python313Packages.btrfsutil
+- python313Packages.btrfsutil.dist
+- python313Packages.jupyter-repo2docker
+- python313Packages.jupyter-repo2docker.dist
+- python314Packages.ansible-builder
+- python314Packages.ansible-builder.dist
+- python314Packages.blivet
+- python314Packages.blivet.dist
+- python314Packages.btrfsutil
+- python314Packages.btrfsutil.dist
+- python314Packages.jupyter-repo2docker
+- python314Packages.jupyter-repo2docker.dist
+- ramalama
+- ramalama.dist
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- rapidraw
+- sh4d0wup
+- skopeo
+- skopeo.man
+- snapper
+- snapper-gui
+- snapper-gui.dist
+- snouty
+- swaynotificationcenter
+- swaysettings
+- themechanger
+- timeshift
+- timeshift.man
+- tokyonight-gtk-theme
+- totem
+- tparted
+- udiskie
+- udiskie.dist
+- udisks
+- udisks.dev
+- udisks.devdoc
+- udisks.man
+- usbimager
+- usermount
+- valent
+- veracrypt
+- vifm-full
+- vimix-gtk-themes
+- werf
+- wrkflw
