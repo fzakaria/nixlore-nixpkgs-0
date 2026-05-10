@@ -1,15 +1,17 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.16.2 -> 11.17.0
-Date: Sun, 10 May 2026 13:50:12 +0000
-Message-ID: <518579.c4415448470@nixpkgs.nixlore.dev>
-In-Reply-To: <518579@nixpkgs.nixlore.dev>
-References: <518579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hullcaster: 0.2.0 -> 0.3.0
+Date: Sun, 10 May 2026 13:50:50 +0000
+Message-ID: <518681.r4259440965@nixpkgs.nixlore.dev>
+In-Reply-To: <518681@nixpkgs.nixlore.dev>
+References: <518681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518579#issuecomment-4415448470
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518681#pullrequestreview-4259440965
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
