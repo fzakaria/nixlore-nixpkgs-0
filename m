@@ -1,56 +1,104 @@
 From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib/types: add plistData
-Date: Sun, 10 May 2026 11:28:49 +0000
-Message-ID: <518660.patch.e4b1c17ce194@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] formats/plist: support base64 encoded binary data
+Date: Sun, 10 May 2026 11:28:50 +0000
+Message-ID: <518660.patch.20216cc8783d@nixpkgs.nixlore.dev>
 In-Reply-To: <518660@nixpkgs.nixlore.dev>
 References: <518660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518660/commits/e4b1c17ce194cb7ecb25b58e38d6302643b6c391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518660/commits/20216cc8783d568f7db110db62a3d119337367c0
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix                                        | 9 +++++++++
- nixos/doc/manual/development/option-types.section.md | 6 ++++++
- 2 files changed, 15 insertions(+)
+ doc/release-notes/rl-2605.section.md          |  2 ++
+ .../development/settings-options.section.md   |  2 ++
+ pkgs/pkgs-lib/formats.nix                     |  4 ++++
+ pkgs/pkgs-lib/tests/formats.nix               | 24 +++++++++++++++++++
+ 4 files changed, 32 insertions(+)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index f2c5f7897cdc..c0a7f797b306 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -1043,6 +1043,15 @@ rec {
-     merge = mergeEqualOption;
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 5953d676210c..58a4ff2081f2 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -407,6 +407,8 @@ gnuradioMinimal.override {
+ 
+ ### Additions and Improvements {#sec-nixpkgs-release-26.05-lib-additions-improvements}
+ 
++- `pkgs.formats.plist` now supports emitting binary data (base64 encoded inside `<data>` tags) via the new constructor `lib.mkPlistData` and matching option type `lib.types.plistData`.
++
+ - The builder `php.buildComposerProject2` for PHP applications has been improved for better reliability and stability.
+ 
+ - The `services.drupal` module has a few improvements aimed at making it better for installing custom Drupal instances, namely a new `webRoot` option for identifying custom webroots in source code, a new `configRoot` option for identifying and synchronizing config yamls onto NixOS, and a some new settings for managing variable content and filepaths.
+diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+index f3257a56d71b..519d2eb4e9d7 100644
+--- a/nixos/doc/manual/development/settings-options.section.md
++++ b/nixos/doc/manual/development/settings-options.section.md
+@@ -376,6 +376,8 @@ have a predefined type and string generator already declared under
+ 
+     It returns a set with Property list (plist) specific attributes `type` and `generate` as specified [below](#pkgs-formats-result).
+ 
++    Binary `<data>` values can be produced with `lib.mkPlistData "<base64>"`.
++
+ `pkgs.formats.pythonVars` { }
+ 
+ :   A function taking an empty attribute set (for future extensibility)
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index 46a0dfcfcfe9..c3da32def021 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -55,6 +55,7 @@ let
+     nullOr
+     oneOf
+     path
++    plistData
+     str
+     submodule
+     ;
+@@ -1037,6 +1038,9 @@ optionalAttrs allowAliases aliases
+         let
+           valueType =
+             nullOr (oneOf [
++              # Must precede attrsOf so a tagged plistData attrset matches as
++              # the marker rather than as a generic attrset.
++              plistData
+               bool
+               int
+               float
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index f1da9041ea79..20c46580397e 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -1116,6 +1116,30 @@ runBuildTests {
+       </plist>'';
    };
  
-+  # A value produced by `lib.generators.mkPlistData`
-+  plistData = mkOptionType {
-+    name = "plistData";
-+    description = "plist <data> value";
-+    descriptionClass = "noun";
-+    check = x: x._type or null == "plistData" && isString (x.base64 or null);
-+    merge = mergeEqualOption;
++  PlistData = shouldPass {
++    format = formats.plist { };
++    input = {
++      holdShortcut = {
++        secureData = lib.mkPlistData "YnBsaXN0MDA=";
++        string = "⌘";
++      };
++    };
++    expected = ''
++      <?xml version="1.0" encoding="UTF-8"?>
++      <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++      <plist version="1.0">
++      <dict>
++      ''\t<key>holdShortcut</key>
++      ''\t<dict>
++      ''\t''\t<key>secureData</key>
++      ''\t''\t<data>YnBsaXN0MDA=</data>
++      ''\t''\t<key>string</key>
++      ''\t''\t<string>⌘</string>
++      ''\t</dict>
++      </dict>
++      </plist>'';
 +  };
 +
-   uniq = unique { message = ""; };
- 
-   unique =
-diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-index cc195abcc37b..068602e9ae34 100644
---- a/nixos/doc/manual/development/option-types.section.md
-+++ b/nixos/doc/manual/development/option-types.section.md
-@@ -270,6 +270,12 @@ Users must still be careful about how they reference these paths.
- :   A string wrapped using `lib.mkLuaInline`. Allows embedding lua expressions
-     inline within generated lua. Multiple definitions cannot be merged.
- 
-+`types.plistData`
-+
-+:   A base64-encoded string wrapped using `lib.mkPlistData`. Allows embedding
-+    binary data as a `<data>` element within generated plists. Multiple
-+    definitions cannot be merged.
-+
- ## Submodule types {#sec-option-types-submodule}
- 
- Submodules are detailed in [Submodule](#section-option-types-submodule).
+   hcl1Atoms = shouldPass {
+     format = formats.hcl1 { };
+     input = {
