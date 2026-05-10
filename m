@@ -1,32 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.starlette-wtf: fix changelog
-Date: Sun, 10 May 2026 10:43:18 +0000
-Message-ID: <518650.patch.14975106908f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python3Packages.stm32loader: remove changelog
+Date: Sun, 10 May 2026 10:43:19 +0000
+Message-ID: <518650.patch.15d4545f1afe@nixpkgs.nixlore.dev>
 In-Reply-To: <518650@nixpkgs.nixlore.dev>
 References: <518650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/14975106908fa68edf4445c896656b2fe44744eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/15d4545f1afe89430b4df2ba37c13fc5f06ebf98
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-moved from the file to GitHub's release notes
+the new release is neither tagged nor logged (changelog was removed)
 ---
- pkgs/development/python-modules/starlette-wtf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/stm32loader/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/starlette-wtf/default.nix b/pkgs/development/python-modules/starlette-wtf/default.nix
-index 354188dfb264..52f07c7a667c 100644
---- a/pkgs/development/python-modules/starlette-wtf/default.nix
-+++ b/pkgs/development/python-modules/starlette-wtf/default.nix
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Simple tool for integrating Starlette and WTForms";
--    changelog = "https://github.com/muicss/starlette-wtf/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/amorey/starlette-wtf/releases/tag/${version}";
-     homepage = "https://github.com/muicss/starlette-wtf";
-     license = lib.licenses.mit;
+diff --git a/pkgs/development/python-modules/stm32loader/default.nix b/pkgs/development/python-modules/stm32loader/default.nix
+index 83811663bcd1..65e7b6e5ed69 100644
+--- a/pkgs/development/python-modules/stm32loader/default.nix
++++ b/pkgs/development/python-modules/stm32loader/default.nix
+@@ -59,7 +59,6 @@ buildPythonPackage rec {
+     description = "Flash firmware to STM32 microcontrollers in Python";
+     mainProgram = "stm32loader";
+     homepage = "https://github.com/florisla/stm32loader";
+-    changelog = "https://github.com/florisla/stm32loader/blob/v${version}/CHANGELOG.md";
+     license = lib.licenses.gpl3;
+     maintainers = [ ];
    };
