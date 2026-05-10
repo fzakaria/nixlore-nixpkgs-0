@@ -1,31 +1,17 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ecwolf: update source and meta
-Date: Sun, 10 May 2026 13:31:43 +0000
-Message-ID: <513217.r4259419803@nixpkgs.nixlore.dev>
-In-Reply-To: <513217@nixpkgs.nixlore.dev>
-References: <513217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxcnc: module init
+Date: Sun, 10 May 2026 18:38:45 +0000
+Message-ID: <513364.c4416041213@nixpkgs.nixlore.dev>
+In-Reply-To: <513364@nixpkgs.nixlore.dev>
+References: <513364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513217#pullrequestreview-4259419803
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-4416041213
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Re-based onto current master.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513217`
-Commit: `c50ca25fc84b4401786e1768315ffcafed9f947f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
-
-Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
+Also added a patch to make detection of modern `PREEMPT_RT` kernels (6.12 and newer) work. Said addition is verified using a 6.18 kernel with PREEMPT_RT enabled --- it works.
