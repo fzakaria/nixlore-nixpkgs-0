@@ -1,31 +1,62 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/69] balatro-mod-manager: mark broken on aarch64-linux
-Date: Sun, 10 May 2026 23:09:51 +0000
-Message-ID: <518877.patch.1fa01e27f475@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/69] .github: Bump actions/labeler from 6.0.1 to 6.1.0
+Date: Sun, 10 May 2026 23:09:52 +0000
+Message-ID: <518877.patch.c4b643dad2ac@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/1fa01e27f4750bbaafa8602bff9a3c82571c036e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/c4b643dad2acc72bb3772b7a558a8ac5b1183081
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/balatro-mod-manager/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bumps [actions/labeler](https://github.com/actions/labeler) from 6.0.1 to 6.1.0.
+- [Release notes](https://github.com/actions/labeler/releases)
+- [Commits](https://github.com/actions/labeler/compare/634933edcd8ababfe52f92936142cc22ac488b1b...f27b608878404679385c85cfa523b85ccb86e213)
 
-diff --git a/pkgs/by-name/ba/balatro-mod-manager/package.nix b/pkgs/by-name/ba/balatro-mod-manager/package.nix
-index 765d48a54e04..835a888d20e0 100644
---- a/pkgs/by-name/ba/balatro-mod-manager/package.nix
-+++ b/pkgs/by-name/ba/balatro-mod-manager/package.nix
-@@ -92,6 +92,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
+---
+updated-dependencies:
+- dependency-name: actions/labeler
+  dependency-version: 6.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+---
+ .github/workflows/bot.yml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
+index 687c7935c305..1b0336cf05de 100644
+--- a/.github/workflows/bot.yml
++++ b/.github/workflows/bot.yml
+@@ -91,7 +91,7 @@ jobs:
+           GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+         run: gh api /rate_limit | jq
  
-   meta = {
-+    # Rollup for ARM64 is broken with Node modules
-+    broken = stdenv.hostPlatform.isAarch64;
-     description = "A mod manager for the game Balatro";
-     homepage = "https://balatro-mod-manager.dasguney.com/";
-     license = lib.licenses.gpl3Plus;
+-      - uses: actions/labeler@634933edcd8ababfe52f92936142cc22ac488b1b # v6.0.1
++      - uses: actions/labeler@f27b608878404679385c85cfa523b85ccb86e213 # v6.1.0
+         name: Labels from touched files
+         if: |
+           github.event_name == 'pull_request_target' &&
+@@ -101,7 +101,7 @@ jobs:
+           configuration-path: .github/labeler.yml # default
+           sync-labels: true
+ 
+-      - uses: actions/labeler@634933edcd8ababfe52f92936142cc22ac488b1b # v6.0.1
++      - uses: actions/labeler@f27b608878404679385c85cfa523b85ccb86e213 # v6.1.0
+         name: Labels from touched files (no sync)
+         if: |
+           github.event_name == 'pull_request_target' &&
+@@ -111,7 +111,7 @@ jobs:
+           configuration-path: .github/labeler-no-sync.yml
+           sync-labels: false
+ 
+-      - uses: actions/labeler@634933edcd8ababfe52f92936142cc22ac488b1b # v6.0.1
++      - uses: actions/labeler@f27b608878404679385c85cfa523b85ccb86e213 # v6.1.0
+         name: Labels from touched files (development branches)
+         # Development branches like staging-next, haskell-updates and python-updates get special labels.
+         # This is to avoid the mass of labels there, which is mostly useless - and really annoying for
