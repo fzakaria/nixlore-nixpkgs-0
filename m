@@ -1,29 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.8.5 -> 3.8.9
-Date: Sun, 10 May 2026 05:53:08 +0000
-Message-ID: <518577.c4414561544@nixpkgs.nixlore.dev>
-In-Reply-To: <518577@nixpkgs.nixlore.dev>
-References: <518577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.eurotronic-cometblue-ha: init at 1.4.0
+Date: Sun, 10 May 2026 05:55:20 +0000
+Message-ID: <518585.c4414565658@nixpkgs.nixlore.dev>
+In-Reply-To: <518585@nixpkgs.nixlore.dev>
+References: <518585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518577#issuecomment-4414561544
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518585#issuecomment-4414565658
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ccicnce113424 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ccicnce113424 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 518585`
+Commit: [`0637936092ef5a84345bbb6914696afa7d0d89f7`](https://github.com/NixOS/nixpkgs/commit/0637936092ef5a84345bbb6914696afa7d0d89f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0637936092ef5a84345bbb6914696afa7d0d89f7..pull/518585/head))
+Merge: [`ff01766cf1af810b92dffb52c449f8bdbea8da45`](https://github.com/NixOS/nixpkgs/commit/ff01766cf1af810b92dffb52c449f8bdbea8da45)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25621176750
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.eurotronic-cometblue-ha
+- python313Packages.eurotronic-cometblue-ha.dist
+- python314Packages.eurotronic-cometblue-ha
+- python314Packages.eurotronic-cometblue-ha.dist
+- tests.config-nix-unit
+- tests.home-assistant-components.eurotronic_cometblue
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.eurotronic-cometblue-ha
+- python313Packages.eurotronic-cometblue-ha.dist
+- python314Packages.eurotronic-cometblue-ha
+- python314Packages.eurotronic-cometblue-ha.dist
+- tests.config-nix-unit
+- tests.home-assistant-components.eurotronic_cometblue
