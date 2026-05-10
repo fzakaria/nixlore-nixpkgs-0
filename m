@@ -1,18 +1,39 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgmtrans: 1.2 -> 1.3, fix future build failure due to minizip-ng
-Date: Sun, 10 May 2026 12:27:49 +0000
-Message-ID: <518677.c4415282419@nixpkgs.nixlore.dev>
-In-Reply-To: <518677@nixpkgs.nixlore.dev>
-References: <518677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hullcaster: 0.2.0 -> 0.3.0
+Date: Sun, 10 May 2026 12:28:04 +0000
+Message-ID: <518681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518677#issuecomment-4415282419
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518681
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Help Wanted
-This pr has also inherited the CI eval strangeness from before i split this off. 
+Update to 0.3.0
 
-Edit: solved
+Add sqlite dependency
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518681
+base-commit: 7ebae83e147490565ce903f0103cb2fb780b45cc
