@@ -1,67 +1,48 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: net-imap: Quadratic complexity when reading response literals
-Date: Sun, 10 May 2026 16:17:16 +0000
-Message-ID: <518756@nixpkgs.nixlore.dev>
+Subject: PgBouncer crash in kill_pool_logins_server_error
+Date: Sun, 10 May 2026 16:17:22 +0000
+Message-ID: <518757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518757
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-42245](https://nvd.nist.gov/vuln/detail/CVE-2026-42245)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1460)
+- [CVE-2026-6666](https://nvd.nist.gov/vuln/detail/CVE-2026-6666)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1461)
+- affected package maintainers: cc @1000101
 
 ## Description
 
-Net::IMAP implements Internet Message Access Protocol (IMAP) client functionality in Ruby. Prior to versions 0.4.24, 0.5.14, and 0.6.4, Net::IMAP::ResponseReader has quadratic time complexity when reading large responses containing many string literals. A hostile server can send responses which are crafted to exhaust the client's CPU for a denial of service attack. This issue has been patched in versions 0.4.24, 0.5.14, and 0.6.4.
+A possible null pointer reference in PgBouncer before 1.25.2 could lead to a crash, if a server sends an error response without SQLSTATE field.
 
 ## References
 
-- [https://github.com/ruby/net-imap/security/advisories/GHSA-q2mw-fvj9-vvcw](https://github.com/ruby/net-imap/security/advisories/GHSA-q2mw-fvj9-vvcw) (`x_refsource_CONFIRM`)
-- [https://github.com/ruby/net-imap/commit/6091f7d6b1f3514cafbfe39c76f2b5d73de3ca96](https://github.com/ruby/net-imap/commit/6091f7d6b1f3514cafbfe39c76f2b5d73de3ca96) (`x_refsource_MISC`)
+- https://www.pgbouncer.org/changelog.html#pgbouncer-125x
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
 Affected packages
-- `rubyPackages.net-imap` (0.5.12@nixos-25.11, 0.5.12@nixos-unstable)
-- `rubyPackages_3_3.net-imap` (0.5.12@nixos-25.11, 0.5.12@nixos-unstable)
-- `rubyPackages_3_4.net-imap` (0.5.12@nixos-25.11, 0.5.12@nixos-unstable)
-- `rubyPackages_4_0.net-imap` (0.5.12@nixos-25.11, 0.5.12@nixos-unstable)
+- `pgbouncer` (1.25.1@nixos-25.11, 1.25.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518756
+GitHub: https://github.com/NixOS/nixpkgs/issues/518757
