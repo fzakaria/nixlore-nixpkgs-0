@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matter-python-client: 0.4.3 -> 0.6.5
-Date: Thu, 07 May 2026 16:29:06 +0000
-Message-ID: <502460.closed.1778171346@nixpkgs.nixlore.dev>
-In-Reply-To: <502460@nixpkgs.nixlore.dev>
-References: <502460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rc: unstable-2023-06-14 -> unstable-2025-10-01
+Date: Sun, 10 May 2026 21:47:52 +0000
+Message-ID: <502285.c4416433934@nixpkgs.nixlore.dev>
+In-Reply-To: <502285@nixpkgs.nixlore.dev>
+References: <502285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502460
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502285#issuecomment-4416433934
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6887
