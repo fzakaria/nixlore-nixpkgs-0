@@ -1,52 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/69] windsurf: 2.1.32 -> 2.2.17
-Date: Sun, 10 May 2026 23:09:47 +0000
-Message-ID: <518877.patch.7617904b441d@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/69] exiftool: 13.52 -> 13.58
+Date: Sun, 10 May 2026 23:09:48 +0000
+Message-ID: <518877.patch.882755cb140a@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/7617904b441dd31c9c38af5845492c604ca63e34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/882755cb140a9109a5c673bfacba556477fbd299
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/windsurf/info.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+changelog: https://exiftool.org/history.html
 
-diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
-index f7fc93208281..08a8e1f7c79d 100644
---- a/pkgs/by-name/wi/windsurf/info.json
-+++ b/pkgs/by-name/wi/windsurf/info.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "version": "2.1.32",
-+    "version": "2.2.17",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/63e54ba26dd2a1b975c172966dff80bad8ae74c7/Windsurf-darwin-arm64-2.1.32.zip",
--    "sha256": "0d7ee912cc619678b5d68115f3dfa11a2581d134032410a887babbb595b613fd"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/a65d6c4e1fd335336d7a0b601099811667e184ca/Windsurf-darwin-arm64-2.2.17.zip",
-+    "sha256": "af7b195ab35e88a34be38edebabd8adedc6fa53cb67955571d86f338ba47f6bc"
-   },
-   "x86_64-darwin": {
--    "version": "2.1.32",
-+    "version": "2.2.17",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/63e54ba26dd2a1b975c172966dff80bad8ae74c7/Windsurf-darwin-x64-2.1.32.zip",
--    "sha256": "b33d23e38ed15aa11570086c95d1fadddb47635b81571fa82612000c3d5f8d22"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/a65d6c4e1fd335336d7a0b601099811667e184ca/Windsurf-darwin-x64-2.2.17.zip",
-+    "sha256": "6799fa251e55c0860b61867835b0258cb0bf8f7e47f5804893734571380f7740"
-   },
-   "x86_64-linux": {
--    "version": "2.1.32",
-+    "version": "2.2.17",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/63e54ba26dd2a1b975c172966dff80bad8ae74c7/Windsurf-linux-x64-2.1.32.tar.gz",
--    "sha256": "b2b8d1644f8684feaa21326d93829f79319381c439fd88663ee570966954d626"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/a65d6c4e1fd335336d7a0b601099811667e184ca/Windsurf-linux-x64-2.2.17.tar.gz",
-+    "sha256": "9593de6b22e85190788185b033d1f4f1ad013c36e1cc737c3696f430fbbeeb54"
-   }
- }
+diff: https://github.com/exiftool/exiftool/compare/13.52...13.58
+---
+ pkgs/development/perl-modules/ImageExifTool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
+index 938de51ee095..faf5b87a8a6e 100644
+--- a/pkgs/development/perl-modules/ImageExifTool/default.nix
++++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPerlPackage rec {
+   pname = "Image-ExifTool";
+-  version = "13.52";
++  version = "13.58";
+ 
+   src = fetchFromGitHub {
+     owner = "exiftool";
+     repo = "exiftool";
+     tag = version;
+-    hash = "sha256-vsIktUk93fA8lqmphl2xk0Hqgh7VJ08LCP98NnD2o/Q=";
++    hash = "sha256-Mzn1m26uBlulwlfkW+CSRBR8CVqy5oL8cv+85NGgwRc=";
+   };
+ 
+   postPatch = ''
