@@ -1,59 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdevelop: 5.6.266 -> 5.6.269
-Date: Sun, 10 May 2026 10:23:33 +0000
-Message-ID: <518642.patch.57a5f071f168@nixpkgs.nixlore.dev>
-In-Reply-To: <518642@nixpkgs.nixlore.dev>
-References: <518642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 0.50.0 -> 0.51.0
+Date: Sun, 10 May 2026 10:24:08 +0000
+Message-ID: <518640.c4415049868@nixpkgs.nixlore.dev>
+In-Reply-To: <518640@nixpkgs.nixlore.dev>
+References: <518640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518642/commits/57a5f071f168beec60bf8cb91e8e67134aec9b2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518640#issuecomment-4415049868
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdevelop/darwin.nix  | 2 +-
- pkgs/by-name/gd/gdevelop/linux.nix   | 2 +-
- pkgs/by-name/gd/gdevelop/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gd/gdevelop/darwin.nix b/pkgs/by-name/gd/gdevelop/darwin.nix
-index 0cbf9880c9e3..4b18cf7f7a38 100644
---- a/pkgs/by-name/gd/gdevelop/darwin.nix
-+++ b/pkgs/by-name/gd/gdevelop/darwin.nix
-@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}-universal-mac.zip";
--    hash = "sha256-vCbvFeSKDujyUwvgYr974OXWU7jKUHOukffBDurS1ik=";
-+    hash = "sha256-B/QyB6ZdyjIBBOOZG1nnVcXyqbPGyf56AndELzi3IZY=";
-   };
- 
-   sourceRoot = ".";
-diff --git a/pkgs/by-name/gd/gdevelop/linux.nix b/pkgs/by-name/gd/gdevelop/linux.nix
-index f1f9929facc7..6cbce1c80e5d 100644
---- a/pkgs/by-name/gd/gdevelop/linux.nix
-+++ b/pkgs/by-name/gd/gdevelop/linux.nix
-@@ -13,7 +13,7 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}.AppImage";
--        hash = "sha256-SpX28ailaBpJ/ARyUVzzZ76Mf3GbTLvNpLiGHv17GQg=";
-+        hash = "sha256-IRSg7/jj8QRvVYuHiYzci/mWrQ2lW6RJy9QdZs/guFI=";
-       }
-     else
-       throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
-diff --git a/pkgs/by-name/gd/gdevelop/package.nix b/pkgs/by-name/gd/gdevelop/package.nix
-index 518952b921a6..75cd81c69a39 100644
---- a/pkgs/by-name/gd/gdevelop/package.nix
-+++ b/pkgs/by-name/gd/gdevelop/package.nix
-@@ -4,7 +4,7 @@
-   callPackage,
- }:
- let
--  version = "5.6.266";
-+  version = "5.6.269";
-   pname = "gdevelop";
-   meta = {
-     description = "Graphical Game Development Studio";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518640 -p just`
+Commit: [`0899228da382826f6b257ae656d08daf838fe6e6`](https://github.com/NixOS/nixpkgs/commit/0899228da382826f6b257ae656d08daf838fe6e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0899228da382826f6b257ae656d08daf838fe6e6..pull/518640/head))
+Merge: [`e55117e5b2d60263912ed8861b315963b9870a45`](https://github.com/NixOS/nixpkgs/commit/e55117e5b2d60263912ed8861b315963b9870a45)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25626060568
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- just
+- just.doc (just.doc.doc, just.doc.man)
+- just.man (just.man.doc, just.man.man)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- just
+- just.doc (just.doc.doc, just.doc.man)
+- just.man (just.man.doc, just.man.man)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- just
+- just.doc (just.doc.doc, just.doc.man)
+- just.man (just.man.doc, just.man.man)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- just
+- just.doc (just.doc.doc, just.doc.man)
+- just.man (just.man.doc, just.man.man)
