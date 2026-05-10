@@ -1,47 +1,19 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mat2: fix tests under python 3.14
-Date: Sun, 10 May 2026 13:56:38 +0000
-Message-ID: <518707.patch.b4f3b3e04dcb@nixpkgs.nixlore.dev>
-In-Reply-To: <518707@nixpkgs.nixlore.dev>
-References: <518707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 150.0.1-1 -> 150.0.2-1
+Date: Sun, 10 May 2026 13:57:02 +0000
+Message-ID: <518694.r4259447308@nixpkgs.nixlore.dev>
+In-Reply-To: <518694@nixpkgs.nixlore.dev>
+References: <518694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518707/commits/b4f3b3e04dcbe66fbd52b916bdd13c3fc587d16c
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518694#pullrequestreview-4259447308
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mat2/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-index 60db42babc15..05f2071a201e 100644
---- a/pkgs/development/python-modules/mat2/default.nix
-+++ b/pkgs/development/python-modules/mat2/default.nix
-@@ -5,6 +5,7 @@
-   pytestCheckHook,
-   fetchFromGitHub,
-   fetchpatch,
-+  fetchpatch2,
-   replaceVars,
-   exiftool,
-   ffmpeg,
-@@ -55,6 +56,16 @@ buildPythonPackage rec {
-       url = "https://github.com/jvoisin/mat2/commit/00b4f110711754496932c59d5af3c0b2ed694484.patch";
-       hash = "sha256-5h/nM1dK8HmYtoIBVGOvUegMFBpGxcfpn5O6QrjLi9M=";
-     })
-+    # Loosen test_climat2 assertions split across terminal-width boundaries.
-+    (fetchpatch2 {
-+      url = "https://github.com/jvoisin/mat2/commit/690e01d475117a4e0c85f26154b26ef332f036be.patch?full_index=1";
-+      hash = "sha256-pDbY3E6BPp20orDOx7zxhCdAB+nAdpddTYjPYHStVLc=";
-+    })
-+    # Fix test_climat2 under Python 3.14+ argparse usage formatting.
-+    (fetchpatch2 {
-+      url = "https://github.com/jvoisin/mat2/commit/05f34a17695be65b1ad9782911f87e000de8fc8b.patch?full_index=1";
-+      hash = "sha256-rIaXocT+LKM2De5iBPIPoBdFbdd17TJJPyFrPzNAJF0=";
-+    })
-   ];
- 
-   postPatch = ''
+Browsed a few pages, looks good.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
