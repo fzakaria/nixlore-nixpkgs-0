@@ -1,64 +1,49 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-redis-lock: 4.0.0 -> 4.0.1
-Date: Sun, 10 May 2026 09:12:22 +0000
-Message-ID: <518623.patch.0b6f5a83ce73@nixpkgs.nixlore.dev>
-In-Reply-To: <518623@nixpkgs.nixlore.dev>
-References: <518623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.typer: 0.25.1 -> 0.26.8
+Date: Sun, 10 May 2026 09:12:40 +0000
+Message-ID: <518624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518623/commits/0b6f5a83ce738247654ee04154ba1174acaae1c2
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518624
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-redis-lock/default.nix              | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+https://github.com/fastapi/typer/releases/tag/0.26.8
+Diff: https://github.com/fastapi/typer/compare/0.25.1...0.26.8
 
-diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
-index 3e95435f23f2..8d0ac61711c4 100644
---- a/pkgs/development/python-modules/python-redis-lock/default.nix
-+++ b/pkgs/development/python-modules/python-redis-lock/default.nix
-@@ -4,8 +4,7 @@
-   buildPythonPackage,
-   setuptools,
-   eventlet,
--  fetchPypi,
--  fetchpatch,
-+  fetchFromGitHub,
-   gevent,
-   pkgs,
-   process-tests,
-@@ -16,13 +15,15 @@
- 
- buildPythonPackage rec {
-   pname = "python-redis-lock";
--  version = "4.0.0";
-+  version = "4.0.1";
- 
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Sr0Lz0kTasrWZye/VIbdJJQHjKVeSe+mk/eUB3MZCRo=";
-+  src = fetchFromGitHub {
-+    owner = "ionelmc";
-+    repo = "python-redis-lock";
-+    tag = "v${version}";
-+    hash = "sha256-KlmVRglglvj3EuX1m2sLqd/yZeU7CjeRxSUJ/cT4ww4=";
-   };
- 
-   # Fix django tests
-@@ -32,11 +33,6 @@ buildPythonPackage rec {
-   '';
- 
-   patches = [
--    # https://github.com/ionelmc/python-redis-lock/pull/119
--    (fetchpatch {
--      url = "https://github.com/ionelmc/python-redis-lock/commit/ae404b7834990b833c1f0f703ec8fbcfecd201c2.patch";
--      hash = "sha256-Fo43+pCtnrEMxMdEEdo0YfJGkBlhhH0GjYNgpZeHF3U=";
--    })
-     ./test_signal_expiration_increase_sleep.patch
-   ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518624
+base-commit: 86a2720d858d76711aa7a28bd88a4906fb9d347a
