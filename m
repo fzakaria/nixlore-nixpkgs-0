@@ -1,24 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
-Date: Fri, 08 May 2026 17:16:31 +0000
-Message-ID: <461881.c4408401221@nixpkgs.nixlore.dev>
-In-Reply-To: <461881@nixpkgs.nixlore.dev>
-References: <461881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vast-cli: init at 0.5.0
+Date: Sun, 10 May 2026 18:24:48 +0000
+Message-ID: <461915.c4416011606@nixpkgs.nixlore.dev>
+In-Reply-To: <461915@nixpkgs.nixlore.dev>
+References: <461915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#issuecomment-4408401221
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461915#issuecomment-4416011606
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They are aware of the `__structredAttrs` issue. You're probably on an outdated nixpkgs-vet: [NixOS/nixpkgs-vet#214 (comment)](https://github.com/NixOS/nixpkgs-vet/pull/214#issue-4206138648) 0.3.0 should error as shown in CI.
-
-I just rebased to master and ran `nix log /nix/store/p3splhzdpm7y5j6s2i76s19c22xgaqaw-nixpkgs-vet.drv` and all i get is:
-
-```
-- Attribute `pkgs.polymc` is a new package with `__structuredAttrs` unset or set to `false`.
-  Please enable `__structuredAttrs = true;` in pkgs/by-name/po/polymc/package.nix.
- (NPV-166)
-This PR introduces additional instances of discouraged patterns as listed above. Please fix them before merging.
-```
+For anyone landing here and wanting a more recent version, I used this PR as reference and created a standalone flake here https://gist.github.com/mausch/ce4a24b8a7293d0c28a4d72afcd1697f
