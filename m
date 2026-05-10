@@ -1,20 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yadm: allow omitting some dependencies
-Date: Sat, 09 May 2026 22:16:11 +0000
-Message-ID: <516675.c4413831182@nixpkgs.nixlore.dev>
-In-Reply-To: <516675@nixpkgs.nixlore.dev>
-References: <516675@nixpkgs.nixlore.dev>
+Subject: Re: nixos/qbittorrent: nonempty `serverConfig` silently triggers legacy default mode
+Date: Sun, 10 May 2026 00:56:12 +0000
+Message-ID: <516998.c4414090198@nixpkgs.nixlore.dev>
+In-Reply-To: <516998@nixpkgs.nixlore.dev>
+References: <516998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516675#issuecomment-4413831182
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516998#issuecomment-4414090198
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll stop short of asking you to test/wait on this or pre-emptively adapt to it since I'm not sure how quickly it'll move, but I did open a PR addressing finalAttrs support:
-- #518513
+@connor-grady if you'd like to go ahead on addressing this yourself in place of #518449 I'd guess that'll be more productive, alternatively I may get around to it myself in a day or so.
 
-After thinking a little more I suspect it won't actually fix the `__structuredAttrs` and `strictDeps` complaints since I didn't update the final resholve drv to I include those in the PR. (Inclined to start with the smallest number of variables I can...).
-
-If you're able to test before the PR moves and I'm not getting nit-picked a lot, we can probably fold it in; if not it's hopefully at least a shorter reach to address in a followup to both of these.
+At risk of being rude I suspect the other PR is heavily the work of an LLM and attempting to guide it to a mergable state will be a good bit more effort.
