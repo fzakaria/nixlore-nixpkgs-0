@@ -1,15 +1,20 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
-Date: Sun, 10 May 2026 12:44:08 +0000
-Message-ID: <515962.c4415314090@nixpkgs.nixlore.dev>
-In-Reply-To: <515962@nixpkgs.nixlore.dev>
-References: <515962@nixpkgs.nixlore.dev>
+Subject: Re: stirling-pdf: Proprietary features and login seem to be enabled
+Date: Sun, 10 May 2026 14:17:24 +0000
+Message-ID: <515792.c4415502529@nixpkgs.nixlore.dev>
+In-Reply-To: <515792@nixpkgs.nixlore.dev>
+References: <515792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#issuecomment-4415314090
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515792#issuecomment-4415502529
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AkosSeres Can you also upgrade it to the latest version, see #518675 for the last update req by @r-ryantm, I will close that one, waiting for this one.
+It's very likely that the `-DDISABLE_ADDITIONAL_FEATURES=true` was correct since according to https://www.baeldung.com/gradle-command-line-arguments
+> When we want to pass input arguments from the Gradle CLI, we have two choices:
+>    setting system properties with the -D flag
+>    setting project properties with the -P flag
+
+But the issue still exists, so something is wrong
