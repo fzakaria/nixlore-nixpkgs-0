@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gitpython: 3.1.46 -> 3.1.50
-Date: Sun, 10 May 2026 21:24:46 +0000
-Message-ID: <518027.c4416387097@nixpkgs.nixlore.dev>
-In-Reply-To: <518027@nixpkgs.nixlore.dev>
-References: <518027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lib.modules: small optimizations
+Date: Sun, 10 May 2026 21:35:06 +0000
+Message-ID: <517881.rc3215563486@nixpkgs.nixlore.dev>
+In-Reply-To: <517881.rc3214568128@nixpkgs.nixlore.dev>
+References: <517881@nixpkgs.nixlore.dev> <517881.rc3214568128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518027#issuecomment-4416387097
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517881#discussion_r3215563486
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -1509,23 +1508,21 @@ let
+> [...]
+> -              }
+> -            )) (pushDownProperties value)
+> -          ) opt.definitionsWithLocations
+> -        )
+> +      defsByAttr = concatLists (
+> +        concatMap (
+> +          { value, ... }@def:
+> +          map (mapAttrsToList (
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-25.11
-git worktree add -d .worktree/backport-518027-to-staging-25.11 origin/staging-25.11
-cd .worktree/backport-518027-to-staging-25.11
-git switch --create backport-518027-to-staging-25.11
-git cherry-pick -x 883945231a387de7085d5fa2a13eff60634a3f9b
+Stats seem to actually be worse with `concatMap` - not totally sure why.
+```json
+{
+  "attrset": {
+    "lookups": 4,
+    "merges": 0,
+    "mergeCopies": 0
+  },
+  "list": {
+    "concats": -1
+  },
+  "parser": {
+    "expressions": -2
+  },
+  "memory": {
+    "envs": 480,
+    "list": 16,
+    "sets": 0,
+    "symbols": 0,
+    "values": 400,
+    "total": 896
+  },
+  "speed": {
+    "primops": 29,
+    "functionCalls": 20,
+    "thunksMade": 27,
+    "thunksAvoided": 52
+  }
+}
 ```
