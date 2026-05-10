@@ -1,39 +1,69 @@
-From: "Casey Link" <14830+Ramblurr@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/69] hacompanion: 1.0.27 -> 1.0.30
+Subject: [PATCH 1/2] nixos/pihole-ftl: fix systemd.enableStrictShellChecks
 Date: Sun, 10 May 2026 23:10:34 +0000
-Message-ID: <518877.patch.3ca0f3f821a1@nixpkgs.nixlore.dev>
-In-Reply-To: <518877@nixpkgs.nixlore.dev>
-References: <518877@nixpkgs.nixlore.dev>
+Message-ID: <518878.patch.bfd5edcf86ea@nixpkgs.nixlore.dev>
+In-Reply-To: <518878@nixpkgs.nixlore.dev>
+References: <518878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/3ca0f3f821a184d905e9e31673aa5b5aa716414e
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518878/commits/bfd5edcf86ea3886fb1cd241dbda35794cacaac5
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tobias-kuendig/hacompanion/releases/tag/v1.0.30
 ---
- pkgs/by-name/ha/hacompanion/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/pihole-ftl-setup-script.nix        | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ha/hacompanion/package.nix b/pkgs/by-name/ha/hacompanion/package.nix
-index f6ec236e6102..e381c07c3c8e 100644
---- a/pkgs/by-name/ha/hacompanion/package.nix
-+++ b/pkgs/by-name/ha/hacompanion/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/nixos/modules/services/networking/pihole-ftl-setup-script.nix b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
+index 944d180dda17..8aa7761c3b26 100644
+--- a/nixos/modules/services/networking/pihole-ftl-setup-script.nix
++++ b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
+@@ -19,6 +19,7 @@ let
+ in
+ ''
+   # Can't use -u (unset) because api.sh uses API_URL before it is set
++  set +u
+   set -eo pipefail
+   pihole="${lib.getExe pihole}"
+   jq="${lib.getExe pkgs.jq}"
+@@ -29,22 +30,24 @@ in
+   if [ ! -f '${cfg.settings.files.gravity}' ]; then
+     $pihole -g
+     # Send SIGRTMIN to FTL, which makes it reload the database, opening the newly created one
+-    ${lib.getExe' pkgs.procps "kill"} -s SIGRTMIN $(systemctl show --property MainPID --value ${config.systemd.services.pihole-ftl.name})
++    ${lib.getExe' pkgs.procps "kill"} -s SIGRTMIN "$(systemctl show --property MainPID --value ${config.systemd.services.pihole-ftl.name})"
+   fi
  
- buildGoModule (finalAttrs: {
-   pname = "hacompanion";
--  version = "1.0.27";
-+  version = "1.0.30";
++  # shellcheck disable=SC1091
+   source ${pihole}/share/pihole/advanced/Scripts/api.sh
++  # shellcheck disable=SC1091
+   source ${pihole}/share/pihole/advanced/Scripts/utils.sh
  
-   src = fetchFromGitHub {
-     owner = "tobias-kuendig";
-     repo = "hacompanion";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tm9qx2SPkyzxP7fHXAzlk/iMn/67zMJlmeTq9veRg98=";
-+    hash = "sha256-TC1ZnYT5WGbKP2Y2pOKaLj8Hmr3lU+LShkNV2DpcyDk=";
-   };
+   any_failed=0
  
-   vendorHash = "sha256-SohjueM0DwSuh7XVClYiWA/5d0V6x2vmp5aPxgmIJYY=";
+   addList() {
+-    local payload="$1"
++    local payload="$1" result type error
+ 
+     echo "Adding list: $payload"
+-    local type=$($jq -r '.type' <<< "$payload")
+-    local result=$(PostFTLData "lists?type=$type" "$payload")
++    type=$($jq -r '.type' <<< "$payload")
++    result=$(PostFTLData "lists?type=$type" "$payload")
+ 
+-    local error="$($jq '.error' <<< "$result")"
++    error="$($jq '.error' <<< "$result")"
+     if [[ "$error" != "null" ]]; then
+         echo "Error: $error"
+         any_failed=1
+@@ -62,7 +65,7 @@ in
+     echo "Added list ID $id: $result"
+   }
+ 
+-  for i in 1 2 3; do
++  for _ in 1 2 3; do
+     (TestAPIAvailability) && break
+     echo "Retrying API shortly..."
+     ${lib.getExe' pkgs.coreutils "sleep"} .5s
