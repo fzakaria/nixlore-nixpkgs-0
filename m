@@ -1,39 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gitsign: 0.15.0 -> 0.16.0
-Date: Sun, 10 May 2026 12:23:02 +0000
-Message-ID: <518678.patch.106fe7f83a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <518678@nixpkgs.nixlore.dev>
-References: <518678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] COSMIC: enable __structuredAttrs and strictDeps
+Date: Sun, 10 May 2026 12:23:29 +0000
+Message-ID: <518601.c4415273885@nixpkgs.nixlore.dev>
+In-Reply-To: <518601@nixpkgs.nixlore.dev>
+References: <518601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518678/commits/106fe7f83a6eab2765673d35b7a0dbb38ec61dde
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601#issuecomment-4415273885
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b110b28606e188a34410c036791140b0d0c87c9a)
----
- pkgs/by-name/gi/gitsign/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gitsign/package.nix b/pkgs/by-name/gi/gitsign/package.nix
-index 465f5a22a921..d6636fe03210 100644
---- a/pkgs/by-name/gi/gitsign/package.nix
-+++ b/pkgs/by-name/gi/gitsign/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "gitsign";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "gitsign";
-     rev = "v${version}";
--    hash = "sha256-oY4My+ZmkGWsVL031A01qZGJPSEQURrqFC8qH9WcUiw=";
-+    hash = "sha256-XFeKU956FIfQhaca2M/OtYgCF8qErzPcyMBEGvzPAcc=";
-   };
-   vendorHash = "sha256-fjrdQZVXgBvdKQFnmjtLShBHsKNIp5Y/uW7aU2cP1aY=";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518601 --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland`
+Commit: `1fbad43f3c2e72c2d2f37861b6d0d68f823ed78e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 49 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-protocols
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- onagre
+- pop-launcher
+- quick-webapps
+- tasks
+- tests.config-nix-unit
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
