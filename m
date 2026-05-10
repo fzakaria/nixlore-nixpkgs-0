@@ -1,25 +1,26 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pillow: Heap buffer overflow with nested list coordinates
-Date: Sun, 10 May 2026 16:18:29 +0000
-Message-ID: <518764@nixpkgs.nixlore.dev>
+Subject: Pillow: Integer overflow when processing fonts
+Date: Sun, 10 May 2026 16:18:31 +0000
+Message-ID: <518765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518765
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-42309](https://nvd.nist.gov/vuln/detail/CVE-2026-42309)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1468)
+- [CVE-2026-42308](https://nvd.nist.gov/vuln/detail/CVE-2026-42308)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1469)
 
 ## Description
 
-Pillow is a Python imaging library. From version 11.2.1 to before version 12.2.0, passing nested lists as coordinates to APIs that accept coordinates such as ImagePath.Path, ImageDraw.ImageDraw.polygon and ImageDraw.ImageDraw.line could cause a heap buffer overflow, as nested lists were recursively unpacked beyond the allocated buffer. Coordinate lists are now validated to contain exactly two numeric coordinates. This issue has been patched in version 12.2.0.
+Pillow is a Python imaging library. Prior to version 12.2.0, if a font advances for each glyph by an exceeding large amount, when Pillow keeps track of the current position, it may lead to an integer overflow. This issue has been patched in version 12.2.0.
 
 ## References
 
-- [https://github.com/python-pillow/Pillow/security/advisories/GHSA-5xmw-vc9v-4wf2](https://github.com/python-pillow/Pillow/security/advisories/GHSA-5xmw-vc9v-4wf2) (`x_refsource_CONFIRM`)
+- [https://github.com/python-pillow/Pillow/security/advisories/GHSA-wjx4-4jcj-g98j](https://github.com/python-pillow/Pillow/security/advisories/GHSA-wjx4-4jcj-g98j) (`x_refsource_CONFIRM`)
+- [https://github.com/python-pillow/Pillow/releases/tag/12.2.0](https://github.com/python-pillow/Pillow/releases/tag/12.2.0) (`x_refsource_MISC`)
 
 **5.1 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -62,4 +63,4 @@ Affected packages
 - `python314Packages.pillow` (12.2.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518764
+GitHub: https://github.com/NixOS/nixpkgs/issues/518765
