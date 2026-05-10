@@ -1,24 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] workflows/backport: Label failed backports
-Date: Sun, 10 May 2026 10:09:18 +0000
-Message-ID: <518638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/backport: Label failed backports
+Date: Sun, 10 May 2026 10:09:19 +0000
+Message-ID: <518638.patch.b8435f671ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <518638@nixpkgs.nixlore.dev>
+References: <518638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518638/commits/b8435f671ec631086ed8c80e087d1bcce42038c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #517744.
+The intent behind this new label is to allow filtering on the label,
+which can then allow Nixpkgs contributors to *act* on such failures.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+The label **must** be removed *only* when a PR was then successfully
+made, or the change has been verified to not need a backport.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Removing the label is intended to make the list of PRs with the label
+actionable.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+The following search query could be used to ensure no security changes
+that were marked for being backported are left behind:
 
+ - https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+label%3A%221.severity%3A+security%22+label%3A%228.has%3A+failed+backport%22+
+
+(Obviously not right now. The label does not exist and isn't used.)
+
+(cherry picked from commit afb1bec526ad965c0f427ae103b0b0e196cd9343)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518638
-base-commit: 6fb58011b603de32eed9bf6a8fcb1c138c36ff32
+ .github/workflows/backport.yml | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 6d632cb0dadb..0eb7b892c3a5 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -11,7 +11,7 @@ on:
+ 
+ permissions:
+   contents: read
+-  issues: write # adding the 'has: port to stable' label
++  issues: write # adding the 'has: port to stable' and 'has: backport failed' label
+   pull-requests: write # creating backport pull requests
+ 
+ defaults:
+@@ -82,3 +82,16 @@ jobs:
+               issue_number: context.payload.pull_request.number,
+               labels: [ '8.has: port to stable' ]
+             })
++
++      - name: "Add 'has: failed backport' label"
++        if: steps.backport.outputs.was_successful == 'false'
++        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          # Not using the app on purpose to avoid triggering another workflow run after adding this label.
++          script: |
++            await github.rest.issues.addLabels({
++              owner: context.repo.owner,
++              repo: context.repo.repo,
++              issue_number: context.payload.pull_request.number,
++              labels: [ '8.has: failed backport' ]
++            })
