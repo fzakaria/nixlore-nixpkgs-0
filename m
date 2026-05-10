@@ -1,51 +1,51 @@
-From: "w1lldu" <w1lldu@users.noreply.github.com>
+From: "William Du" <duwill1412@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] furmark: 2.3.0.0 -> 2.10.2
-Date: Sun, 10 May 2026 05:08:05 +0000
-Message-ID: <518580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add w1lldu
+Date: Sun, 10 May 2026 05:08:06 +0000
+Message-ID: <518580.patch.a9cdd4a3f954@nixpkgs.nixlore.dev>
+In-Reply-To: <518580@nixpkgs.nixlore.dev>
+References: <518580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518580/commits/a9cdd4a3f9543f69edcdea9fce620c7d5c8039b2
 X-GitHub-Login: w1lldu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-links log files to tmp since the store is read-only
-[changelog](https://www.geeks3d.com/furmark/changelog/)
-
-Closes https://github.com/NixOS/nixpkgs/issues/391384
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518580
-base-commit: edbfde82ee11d616a9d81431af92baae43c99380
+ maintainers/maintainer-list.nix     | 5 +++++
+ pkgs/by-name/fu/furmark/package.nix | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8d804af54824..1fcc37942711 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29218,6 +29218,11 @@
+     githubId = 115360611;
+     name = "Wölfchen";
+   };
++  w1lldu = {
++    name = "William Du";
++    github = "w1lldu";
++    githubId = 70287641;
++  };
+   waelwindows = {
+     email = "waelwindows9922@gmail.com";
+     github = "Waelwindows";
+diff --git a/pkgs/by-name/fu/furmark/package.nix b/pkgs/by-name/fu/furmark/package.nix
+index c4a4f2b18e62..300bc32a693f 100644
+--- a/pkgs/by-name/fu/furmark/package.nix
++++ b/pkgs/by-name/fu/furmark/package.nix
+@@ -103,7 +103,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.geeks3d.com/furmark/v2/";
+     license = lib.licenses.unfree;
+     mainProgram = "FurMark_GUI";
+-    maintainers = with lib.maintainers; [ surfaceflinger ];
++    maintainers = with lib.maintainers; [
++      surfaceflinger
++      w1lldu
++    ];
+     platforms = [
+       "aarch64-linux"
+       "i686-linux"
