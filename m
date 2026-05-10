@@ -1,31 +1,40 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] python3Packages.yark: fix changelog
-Date: Sun, 10 May 2026 10:43:22 +0000
-Message-ID: <518650.patch.d0253d2d8fc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] python3Packages.zipfile2: remove changelog
+Date: Sun, 10 May 2026 10:43:23 +0000
+Message-ID: <518650.patch.0de327bad1c1@nixpkgs.nixlore.dev>
 In-Reply-To: <518650@nixpkgs.nixlore.dev>
 References: <518650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/d0253d2d8fc648876bbe663a5b6e75dcec1d0377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/0de327bad1c19e79fbf93e467175873c21df4513
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+wasn't maintained
 ---
- pkgs/development/python-modules/yark/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/zipfile2/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
-index 7c1cc3ee7138..444a6a521ac8 100644
---- a/pkgs/development/python-modules/yark/default.nix
-+++ b/pkgs/development/python-modules/yark/default.nix
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     description = "Module for YouTube archiving";
-     mainProgram = "yark";
-     homepage = "https://github.com/Owez/yark";
--    changelog = "https://github.com/Owez/yark/releases/tag/v${version}";
-+    changelog = "https://github.com/Owez/yark/releases/tag/v${lib.versions.majorMinor version}";
-     license = lib.licenses.mit;
+diff --git a/pkgs/development/python-modules/zipfile2/default.nix b/pkgs/development/python-modules/zipfile2/default.nix
+index dab7334886fd..44dee171c95c 100644
+--- a/pkgs/development/python-modules/zipfile2/default.nix
++++ b/pkgs/development/python-modules/zipfile2/default.nix
+@@ -6,7 +6,7 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "zipfile2";
+   version = "0.0.12-unstable-2024-09-28";
+   pyproject = true;
+@@ -33,7 +33,6 @@ buildPythonPackage rec {
+   meta = {
+     description = "Backwards-compatible improved zipfile class";
+     homepage = "https://github.com/cournape/zipfile2";
+-    changelog = "https://github.com/itziakos/zipfile2/releases/tag/v${version}";
+     license = lib.licenses.psfl;
      maintainers = [ ];
    };
