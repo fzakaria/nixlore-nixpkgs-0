@@ -1,31 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python3Packages.verspec: remove changelog
-Date: Sun, 10 May 2026 10:43:21 +0000
-Message-ID: <518650.patch.7d417ccdd603@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python3Packages.yark: fix changelog
+Date: Sun, 10 May 2026 10:43:22 +0000
+Message-ID: <518650.patch.d0253d2d8fc6@nixpkgs.nixlore.dev>
 In-Reply-To: <518650@nixpkgs.nixlore.dev>
 References: <518650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/7d417ccdd603053dfe2a4fa3321b137dc6f35f62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/d0253d2d8fc648876bbe663a5b6e75dcec1d0377
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it wasn't maintained
 ---
- pkgs/development/python-modules/verspec/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/yark/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/verspec/default.nix b/pkgs/development/python-modules/verspec/default.nix
-index 3898aa26827e..c3ea44b0c03d 100644
---- a/pkgs/development/python-modules/verspec/default.nix
-+++ b/pkgs/development/python-modules/verspec/default.nix
-@@ -31,7 +31,6 @@ buildPythonPackage rec {
-   meta = {
-     description = "Flexible version handling";
-     homepage = "https://github.com/jimporter/verspec";
--    changelog = "https://github.com/jimporter/averspec/releases/tag/v${version}";
-     license = with lib.licenses; [
-       bsd2 # and
-       asl20
+diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
+index 7c1cc3ee7138..444a6a521ac8 100644
+--- a/pkgs/development/python-modules/yark/default.nix
++++ b/pkgs/development/python-modules/yark/default.nix
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     description = "Module for YouTube archiving";
+     mainProgram = "yark";
+     homepage = "https://github.com/Owez/yark";
+-    changelog = "https://github.com/Owez/yark/releases/tag/v${version}";
++    changelog = "https://github.com/Owez/yark/releases/tag/v${lib.versions.majorMinor version}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
