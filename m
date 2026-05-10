@@ -1,31 +1,31 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/33] pop-launcher: enable __structuredAttrs
-Date: Sun, 10 May 2026 06:38:29 +0000
-Message-ID: <518601.patch.7222f82b0039@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/33] xdg-desktop-portal-cosmic: enable __structuredAttrs
+Date: Sun, 10 May 2026 06:38:30 +0000
+Message-ID: <518601.patch.46f95e417ec4@nixpkgs.nixlore.dev>
 In-Reply-To: <518601@nixpkgs.nixlore.dev>
 References: <518601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601/commits/7222f82b00399e5aeabe0a97b934bfd18155bedc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601/commits/46f95e417ec446ca4f8063fdfcfa47bc9ae52961
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pop-launcher/package.nix | 2 ++
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/po/pop-launcher/package.nix b/pkgs/by-name/po/pop-launcher/package.nix
-index 43f8b1e487c0..74d1c1d37501 100644
---- a/pkgs/by-name/po/pop-launcher/package.nix
-+++ b/pkgs/by-name/po/pop-launcher/package.nix
-@@ -21,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-Db3Lj1GuhoEP2iMwgEF8HnGAUkz0IIr3ZQWmNd1EaOY=";
-   };
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+index c010bf1bc1e8..96ba1eb752a8 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+@@ -32,6 +32,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   separateDebugInfo = true;
+   strictDeps = true;
  
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     just
-     pkg-config
+     libcosmicAppHook
+     rustPlatform.bindgenHook
