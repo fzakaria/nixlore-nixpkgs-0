@@ -1,37 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfs-progs: 6.19.1 -> 7.0
-Date: Sun, 10 May 2026 09:53:35 +0000
-Message-ID: <518634.patch.97c68e5d5cac@nixpkgs.nixlore.dev>
-In-Reply-To: <518634@nixpkgs.nixlore.dev>
-References: <518634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.19.0 -> 1.23.0; adopt
+Date: Sun, 10 May 2026 09:54:42 +0000
+Message-ID: <518622.c4414997605@nixpkgs.nixlore.dev>
+In-Reply-To: <518622@nixpkgs.nixlore.dev>
+References: <518622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518634/commits/97c68e5d5cac7af2d1bda3f8449f821b9f404961
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518622#issuecomment-4414997605
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://raw.githubusercontent.com/kdave/btrfs-progs/v7.0/CHANGES
----
- pkgs/by-name/bt/btrfs-progs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bt/btrfs-progs/package.nix b/pkgs/by-name/bt/btrfs-progs/package.nix
-index 80f500c9ad30..e5034da09c2e 100644
---- a/pkgs/by-name/bt/btrfs-progs/package.nix
-+++ b/pkgs/by-name/bt/btrfs-progs/package.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "btrfs-progs";
--  version = "6.19.1";
-+  version = "7.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${finalAttrs.version}.tar.xz";
--    hash = "sha256-uyfh7FTnw8C3suWW+FOnPAej1y8hvJQEIHPCTb8EV5Y=";
-+    hash = "sha256-wobWh2y81yMnoLQX5M/SgDU+wj43tUn9vNeACoMtmpk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518622`
+Commit: [`2b85d4d8da51c4750bc75f9232da35e9024ef290`](https://github.com/NixOS/nixpkgs/commit/2b85d4d8da51c4750bc75f9232da35e9024ef290) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b85d4d8da51c4750bc75f9232da35e9024ef290..pull/518622/head))
+Merge: [`c34679ac5e9b1e858e4460477399b22d69ef1f01`](https://github.com/NixOS/nixpkgs/commit/c34679ac5e9b1e858e4460477399b22d69ef1f01)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25625199101
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mago
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mago
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mago
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mago
+- tests.config-nix-unit
