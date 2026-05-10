@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kiosker-python-api: init at 1.2.9
-Date: Sun, 10 May 2026 13:40:07 +0000
-Message-ID: <518582.r4259427684@nixpkgs.nixlore.dev>
-In-Reply-To: <518582@nixpkgs.nixlore.dev>
-References: <518582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.earn-e-p1: init at 0.1.0
+Date: Sun, 10 May 2026 13:40:59 +0000
+Message-ID: <518588.r4259428500@nixpkgs.nixlore.dev>
+In-Reply-To: <518588@nixpkgs.nixlore.dev>
+References: <518588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518582#pullrequestreview-4259427684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518588#pullrequestreview-4259428500
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
