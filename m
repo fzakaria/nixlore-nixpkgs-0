@@ -1,32 +1,29 @@
-From: "nwf" <nwf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] creduce: fix build with gcc15; migrate to by-name
-Date: Sun, 10 May 2026 16:21:44 +0000
-Message-ID: <518263.c4415759787@nixpkgs.nixlore.dev>
-In-Reply-To: <518263@nixpkgs.nixlore.dev>
-References: <518263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nezha-agent: 2.0.2 -> 2.0.3
+Date: Sun, 10 May 2026 16:28:39 +0000
+Message-ID: <518418.c4415773783@nixpkgs.nixlore.dev>
+In-Reply-To: <518418@nixpkgs.nixlore.dev>
+References: <518418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518263#issuecomment-4415759787
-X-GitHub-Login: nwf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518418#issuecomment-4415773783
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would there be interest in also vendoring / applying the patches that make it work with more modern LLVMs?  I've been carrying locally...
-```
-    # LLVM 19 (breaks 18, I presume)...                                                                                                                                                                                                                                                                                      
-    (fetchpatch {                                                                                                                                                                                                                                                                                                            
-      url = "https://github.com/csmith-project/creduce/pull/285.patch";                                                                                                                                                                                                                                                      
-      hash = "sha256-uEkPOeRyrojjH+BCSr/jkOkJazg9zZU/BLn+RTIzHjs=";                                                                                                                                                                                                                                                          
-    })                                                                                                                                                                                                                                                                                                                       
-    # ... and 20 (PR 287, but that folded in the above) ...                                                                                                                                                                                                                                                                  
-    (fetchpatch {                                                                                                                                                                                                                                                                                                            
-      url = "https://github.com/csmith-project/creduce/commit/62bd78d6d621faca246a1b2b659b75bf721aa184.patch";                                                                                                                                                                                                               
-      hash = "sha256-xl9hTCgp37fRqhiYC7T/XuZkpZ3C55IZ6dSPmM81UCg=";                                                                                                                                                                                                                                                          
-    })                                                                                                                                                                                                                                                                                                                       
-    # ... and 21 ...                                                                                                                                                                                                                                                                                                         
-    (fetchpatch {                                                                                                                                                                                                                                                                                                            
-      url = "https://github.com/csmith-project/creduce/pull/289.patch";                                                                                                                                                                                                                                                      
-      hash = "sha256-xVr6maRSVcFuK7wHiA/4DmOvmt9+aZnjYxiJ04xTbWQ=";                                                                                                                                                                                                                                                          
-    }) 
-```
+@Moraxyc wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
