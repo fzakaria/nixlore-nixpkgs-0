@@ -1,23 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove Mesa dependencies
-Date: Sun, 10 May 2026 21:24:13 +0000
-Message-ID: <518611.rc3215550853@nixpkgs.nixlore.dev>
-In-Reply-To: <518611.rc3215467352@nixpkgs.nixlore.dev>
-References: <518611@nixpkgs.nixlore.dev> <518611.rc3215467352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 26.3.1-0 -> 26.4.0-0
+Date: Sun, 10 May 2026 21:35:27 +0000
+Message-ID: <518643.c4416408157@nixpkgs.nixlore.dev>
+In-Reply-To: <518643@nixpkgs.nixlore.dev>
+References: <518643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518611#discussion_r3215550853
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518643#issuecomment-4416408157
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-> @@ -179,7 +178,6 @@ let
->        pkgs.libxi
->        pkgs.libxkbcommon
->        pkgs.libxslt
-> -      pkgs.mesa
->        pkgs.mesa-demos
+@DataHearth wants to merge this PR.
 
-It may be calling `glxinfo` or something.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: DataHearth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DataHearth is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
