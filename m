@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: re-enable various component tests
-Date: Sun, 10 May 2026 20:07:21 +0000
-Message-ID: <518777.merged.1778443641@nixpkgs.nixlore.dev>
-In-Reply-To: <518777@nixpkgs.nixlore.dev>
-References: <518777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libminc: 2.4.07 -> 2.5.0
+Date: Sun, 10 May 2026 20:09:10 +0000
+Message-ID: <518727.r4259852250@nixpkgs.nixlore.dev>
+In-Reply-To: <518727@nixpkgs.nixlore.dev>
+References: <518727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518777
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518727#pullrequestreview-4259852250
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 393d781d78e39df597df37773f8ae73c2a5e8044.
+Approved.
+
+[diff](https://github.com/BIC-MNI/libminc/compare/release-2.4.07...release-2.5.0)
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
