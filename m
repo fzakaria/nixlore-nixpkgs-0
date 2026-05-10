@@ -1,56 +1,25 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_36: init at 1.36.0+k3s1
-Date: Sun, 10 May 2026 14:08:15 +0000
-Message-ID: <517968.r4259458510@nixpkgs.nixlore.dev>
-In-Reply-To: <517968@nixpkgs.nixlore.dev>
-References: <517968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] plover-lapwing-aio: init at 1.5.0
+Date: Sun, 10 May 2026 14:20:21 +0000
+Message-ID: <517588.c4415508357@nixpkgs.nixlore.dev>
+In-Reply-To: <517588@nixpkgs.nixlore.dev>
+References: <517588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517968#pullrequestreview-4259458510
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517588#issuecomment-4415508357
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for reviewing and approving!
 
-Outside of nixpkgs-vet, the builds look good to me:
+> adding my own plugin I'm developing to plover's dependencies using overridePythonArgs caused a failure somewhere because plover was defined twice
 
-## `nixpkgs-review` result
+Sorry to hear that, but adding a plugin to `python3Packages.plover`'s dependency doesn't sound right to me. As a Python package, `plover` could be a dependency of a Plover plugin, but not the other way around.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> the only thing that might need changing is that `plover` _might_ need to be moved to `buildInputs`
 
-Command: `nixpkgs-review pr 517968`
-Commit: `9a1fd7206a60245126c3c417994e4f9168949c86`
+Adding `python3Packages.plover` might work with current `buildPythonPackage` implementation. Still, the purpose of `dependencies` and `build-system`, IMHO, is to separate the interface from the implementation. To be frank, I think the the `propagatedBuildInputs`-based implementation is ugly and bound to change, and we shouldn't rely on it too much.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- k3s_1_36
-
-x86_64-linux passing tests:
-```
-/nix/store/gwvf60y51bz8va3zpwk0msfqz4zhzlld-vm-test-run-k3s-1.36.0+k3s1-auto-deploy
-/nix/store/k7c9gq8l4jrzy4szxn89s6hhmlir19jm-vm-test-run-k3s-1.36.0+k3s1-configuration
-/nix/store/14p68r46jvxxysgh44iwp92bcbyjbdl4-vm-test-run-k3s-1.36.0+k3s1-etcd
-/nix/store/yn249cv7naia9k7mrv8ql4nj9y693bps-vm-test-run-k3s-1.36.0+k3s1-multi-node
-/nix/store/sm35wkrf5m9bzcqv8zfa8rn7r63108zy-vm-test-run-k3s-1.36.0+k3s1-single-node
-```
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 517968`
-Commit: `9a1fd7206a60245126c3c417994e4f9168949c86`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- k3s_1_36
-- tests.config-nix-unit
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Considering that Plover discovers plugin by iterating through all installed Python packages and modules (which the Plover upstream documented explicitly), placing Plover the Python package and its dependencies into the same environment using `python3.withPackages` is the most reliable way to make a plugin available. If we worry about collisions when a user installs the constructed env-package to their profile, we could make a wrapper that only expose necessary files for installation.
