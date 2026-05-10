@@ -1,50 +1,76 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.kiosker-python-api: init at 1.2.9
-Date: Sun, 10 May 2026 05:11:41 +0000
-Message-ID: <518582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.kiosker-python-api: init at 1.2.9
+Date: Sun, 10 May 2026 05:11:42 +0000
+Message-ID: <518582.patch.7ea190c8ecd1@nixpkgs.nixlore.dev>
+In-Reply-To: <518582@nixpkgs.nixlore.dev>
+References: <518582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518582/commits/7ea190c8ecd1b6c686569e0a992dcbffeeeeec04
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://www.home-assistant.io/integrations/kiosker/
-- https://pypi.org/project/kiosker-python-api/
-- https://github.com/Top-North/kiosker-python
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518582
-base-commit: af1a8d62234447807bf1f56149fa3d71d0a5c98e
+ .../kiosker-python-api/default.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kiosker-python-api/default.nix
+
+diff --git a/pkgs/development/python-modules/kiosker-python-api/default.nix b/pkgs/development/python-modules/kiosker-python-api/default.nix
+new file mode 100644
+index 000000000000..839edb3b9d2c
+--- /dev/null
++++ b/pkgs/development/python-modules/kiosker-python-api/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  httpx,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "kiosker-python-api";
++  version = "1.2.9";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Top-North";
++    repo = "kiosker-python";
++    tag = finalAttrs.version;
++    hash = "sha256-DGJ1lxi4pP4gyRWDpeUdyPGCKQmzpRaWw8bwHrFUKF0=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [ httpx ];
++
++  # Tests require a live Kiosker device (HOST/TOKEN env vars).
++  doCheck = false;
++
++  pythonImportsCheck = [ "kiosker" ];
++
++  meta = {
++    description = "Python wrapper for the Kiosker API";
++    homepage = "https://github.com/Top-North/kiosker-python";
++    changelog = "https://github.com/Top-North/kiosker-python/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6764c6b7795e..3e1f98459036 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8369,6 +8369,8 @@ self: super: with self; {
+ 
+   kinparse = callPackage ../development/python-modules/kinparse { };
+ 
++  kiosker-python-api = callPackage ../development/python-modules/kiosker-python-api { };
++
+   kiss-headers = callPackage ../development/python-modules/kiss-headers { };
+ 
+   kitchen = callPackage ../development/python-modules/kitchen { };
