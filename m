@@ -1,39 +1,50 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] myanon: 0.8.1 -> 0.8.3
-Date: Sun, 10 May 2026 07:22:31 +0000
-Message-ID: <518609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] myanon: 0.8.1 -> 0.8.3
+Date: Sun, 10 May 2026 07:22:32 +0000
+Message-ID: <518609.patch.572979d90e00@nixpkgs.nixlore.dev>
+In-Reply-To: <518609@nixpkgs.nixlore.dev>
+References: <518609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518609/commits/572979d90e00ea6f5b7fc26c566c95d1a2ad532f
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.8.3
-
-Add pkg-config dep to fix build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518609
-base-commit: 2506826f3cef2fd8877344834fc361be9ede41fe
+ pkgs/by-name/my/myanon/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/my/myanon/package.nix b/pkgs/by-name/my/myanon/package.nix
+index 4ee77b11a39f..ef425790a231 100644
+--- a/pkgs/by-name/my/myanon/package.nix
++++ b/pkgs/by-name/my/myanon/package.nix
+@@ -5,23 +5,25 @@
+   autoreconfHook,
+   flex,
+   bison,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "myanon";
+-  version = "0.8.1";
++  version = "0.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "ppomes";
+     repo = "myanon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HOWwFdNFfebjWcmADyGVFMQ00sLp+ykk9ZCYI9grYWY=";
++    hash = "sha256-5JwD1vPAKZlgnl6vfmqgl/jJBHWi8OGsVFJM4ofe6DM=";
+   };
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+     flex
+     bison
++    pkg-config
+   ];
+ 
+   meta = {
