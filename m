@@ -1,50 +1,29 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myanon: 0.8.1 -> 0.8.3
-Date: Sun, 10 May 2026 07:22:32 +0000
-Message-ID: <518609.patch.572979d90e00@nixpkgs.nixlore.dev>
-In-Reply-To: <518609@nixpkgs.nixlore.dev>
-References: <518609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.12.9 -> 0.12.10
+Date: Sun, 10 May 2026 07:23:52 +0000
+Message-ID: <518608.c4414722761@nixpkgs.nixlore.dev>
+In-Reply-To: <518608@nixpkgs.nixlore.dev>
+References: <518608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518609/commits/572979d90e00ea6f5b7fc26c566c95d1a2ad532f
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518608#issuecomment-4414722761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myanon/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/my/myanon/package.nix b/pkgs/by-name/my/myanon/package.nix
-index 4ee77b11a39f..ef425790a231 100644
---- a/pkgs/by-name/my/myanon/package.nix
-+++ b/pkgs/by-name/my/myanon/package.nix
-@@ -5,23 +5,25 @@
-   autoreconfHook,
-   flex,
-   bison,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "myanon";
--  version = "0.8.1";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "ppomes";
-     repo = "myanon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HOWwFdNFfebjWcmADyGVFMQ00sLp+ykk9ZCYI9grYWY=";
-+    hash = "sha256-5JwD1vPAKZlgnl6vfmqgl/jJBHWi8OGsVFJM4ofe6DM=";
-   };
- 
-   nativeBuildInputs = [
-     autoreconfHook
-     flex
-     bison
-+    pkg-config
-   ];
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
