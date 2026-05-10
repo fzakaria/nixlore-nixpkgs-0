@@ -1,42 +1,55 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entire: 0.5.6 -> 0.6.1
-Date: Sun, 10 May 2026 02:29:31 +0000
-Message-ID: <518556.patch.d4efba67da81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.5.6 -> 0.6.1
+Date: Sun, 10 May 2026 02:40:36 +0000
+Message-ID: <518556.c4414265037@nixpkgs.nixlore.dev>
 In-Reply-To: <518556@nixpkgs.nixlore.dev>
 References: <518556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518556/commits/d4efba67da816e374ebc236a3eeaf143e33bacf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518556#issuecomment-4414265037
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/entire/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/entire/package.nix b/pkgs/by-name/en/entire/package.nix
-index 16f3db5b2db4..42649d13e343 100644
---- a/pkgs/by-name/en/entire/package.nix
-+++ b/pkgs/by-name/en/entire/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "entire";
--  version = "0.5.6";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "entireio";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bedr0HldXTQJvyXXIsbJb6hMKzqDTz6dv4x0Lwjk13E=";
-+    hash = "sha256-VfuzYSFgH6cW80SYtkhaNeiNYFAOHbcFX9jdr/rDqSw=";
-   };
- 
--  vendorHash = "sha256-iG8Xc6y9gJ1DawTKYSpVlY7H97lZ9OsmvaOX6r0ATXo=";
-+  vendorHash = "sha256-GhFH/y781RIRZ7+r79Wsw8x0/ZmTnv0g9GHtESn5zSA=";
- 
-   subPackages = [ "cmd/entire" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518556`
+Commit: [`d4efba67da816e374ebc236a3eeaf143e33bacf4`](https://github.com/NixOS/nixpkgs/commit/d4efba67da816e374ebc236a3eeaf143e33bacf4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4efba67da816e374ebc236a3eeaf143e33bacf4..pull/518556/head))
+Merge: [`705dc7b127c81b79eb3d4ebaef4730bc88602663`](https://github.com/NixOS/nixpkgs/commit/705dc7b127c81b79eb3d4ebaef4730bc88602663)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25617691586
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- entire
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- entire
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- entire
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- entire
+- tests.config-nix-unit
