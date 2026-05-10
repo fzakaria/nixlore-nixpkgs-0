@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doomretro: 5.8.2 -> 6.3
-Date: Sun, 10 May 2026 00:51:36 +0000
-Message-ID: <518541.patch.e7d41177970a@nixpkgs.nixlore.dev>
-In-Reply-To: <518541@nixpkgs.nixlore.dev>
-References: <518541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] intel-llvm: reenable __structuredAttrs on symlinkJoin following #510526
+Date: Sun, 10 May 2026 00:53:03 +0000
+Message-ID: <518538.c4414084584@nixpkgs.nixlore.dev>
+In-Reply-To: <518538@nixpkgs.nixlore.dev>
+References: <518538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518541/commits/e7d41177970ae19a695cb8c03e321a8060deb0ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518538#issuecomment-4414084584
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doomretro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/doomretro/package.nix b/pkgs/by-name/do/doomretro/package.nix
-index 8673834dd098..13f3b195c986 100644
---- a/pkgs/by-name/do/doomretro/package.nix
-+++ b/pkgs/by-name/do/doomretro/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "doomretro";
--  version = "5.8.2";
-+  version = "6.3";
- 
-   src = fetchFromGitHub {
-     owner = "bradharding";
-     repo = "doomretro";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tFRDfiHsRNrhmKHYpV88G2W5Ww7r8D9Neu/zbln0DGc=";
-+    hash = "sha256-BxDuZ3GUlkZMcWTQocHMLccuYfOedtWFkRy12odgsn0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518538 --additional-package pkgsCuda.intel-llvm --additional-package pkgsRocm.onedpl --additional-package pkgsCuda.onedpl --additional-package pkgsRocm.intel-llvm`
+Commit: `21d8b0b428f885829f6c5fac50817c77fb8ef744`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- intel-llvm
+- intelLlvmStdenv
+- onedpl
+- pkgsCuda.intel-llvm
+- pkgsCuda.onedpl
+- pkgsRocm.intel-llvm
+- pkgsRocm.onedpl
+- tests.config-nix-unit
