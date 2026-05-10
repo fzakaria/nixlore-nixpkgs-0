@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reqable: 3.0.40 -> 3.1.0
-Date: Sun, 10 May 2026 05:40:58 +0000
-Message-ID: <518590.patch.9fb89a0babd5@nixpkgs.nixlore.dev>
-In-Reply-To: <518590@nixpkgs.nixlore.dev>
-References: <518590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.earn-e-p1: init at 0.1.0
+Date: Sun, 10 May 2026 05:41:26 +0000
+Message-ID: <518588.c4414543409@nixpkgs.nixlore.dev>
+In-Reply-To: <518588@nixpkgs.nixlore.dev>
+References: <518588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518590/commits/9fb89a0babd5ac9760d26d122834b07ef8c20938
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518588#issuecomment-4414543409
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reqable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reqable/package.nix b/pkgs/by-name/re/reqable/package.nix
-index ba674528eff9..fda9a021c9d6 100644
---- a/pkgs/by-name/re/reqable/package.nix
-+++ b/pkgs/by-name/re/reqable/package.nix
-@@ -28,11 +28,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "reqable";
--  version = "3.0.40";
-+  version = "3.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/reqable/reqable-app/releases/download/${finalAttrs.version}/reqable-app-linux-x86_64.deb";
--    hash = "sha256-ddbFkkJjgQyZJEe7sL5cBbpmamSzg7mVg/zr3kXGLzI=";
-+    hash = "sha256-lJby2hewmjGpq2MwED/ZJbbGg7qt0aDwwqRVhoo/uys=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518588`
+Commit: [`4d8acc9b514c4d3f8a0a1e035c99f25842c69651`](https://github.com/NixOS/nixpkgs/commit/4d8acc9b514c4d3f8a0a1e035c99f25842c69651) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d8acc9b514c4d3f8a0a1e035c99f25842c69651..pull/518588/head))
+Merge: [`f57cdee3baf1dbfa81c2586aa8a361cda11d9336`](https://github.com/NixOS/nixpkgs/commit/f57cdee3baf1dbfa81c2586aa8a361cda11d9336)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25620908053
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.earn-e-p1
+- python313Packages.earn-e-p1.dist
+- python314Packages.earn-e-p1
+- python314Packages.earn-e-p1.dist
+- tests.config-nix-unit
+- tests.home-assistant-components.earn_e_p1
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.earn-e-p1
+- python313Packages.earn-e-p1.dist
+- python314Packages.earn-e-p1
+- python314Packages.earn-e-p1.dist
+- tests.config-nix-unit
+- tests.home-assistant-components.earn_e_p1
