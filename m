@@ -1,44 +1,45 @@
-From: "Chahatpreet Singh" <c@chahat.dev>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprlandPlugins.hyprspace: unstable-2025-09-28 -> unstable-2026-05-28
-Date: Sun, 10 May 2026 22:28:30 +0000
-Message-ID: <518869.patch.90a7638678e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprspace: unstable-2025-09-28 -> unstable-2026-05-28
+Date: Sun, 10 May 2026 22:35:49 +0000
+Message-ID: <518869.c4416524397@nixpkgs.nixlore.dev>
 In-Reply-To: <518869@nixpkgs.nixlore.dev>
 References: <518869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518869/commits/90a7638678e0a660c8e1789d2be26394864f2201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518869#issuecomment-4416524397
 X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picks up upstream commits including the fix for the `LayoutManager.hpp`
-include path, which was breaking the build against the Hyprland version
-currently in nixpkgs.
+## `nixpkgs-review` result
 
-Fixes: https://hydra.nixos.org/build/327871454
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518869`
+Commit: [`82fb3366a011d12452b360a7c7a9c8d6c3dcf2d4`](https://github.com/NixOS/nixpkgs/commit/82fb3366a011d12452b360a7c7a9c8d6c3dcf2d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82fb3366a011d12452b360a7c7a9c8d6c3dcf2d4..pull/518869/head))
+Merge: [`d7096bc3558638df84a8c52d9078e684953b6294`](https://github.com/NixOS/nixpkgs/commit/d7096bc3558638df84a8c52d9078e684953b6294)
+
+Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/25641572377
+
 ---
- .../window-managers/hyprwm/hyprland-plugins/hyprspace.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
-index ec5b5c4afb68..905282ed8dd2 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
-@@ -7,13 +7,13 @@
- 
- mkHyprlandPlugin {
-   pluginName = "hyprspace";
--  version = "0-unstable-2025-09-28";
-+  version = "0-unstable-2026-05-28";
- 
-   src = fetchFromGitHub {
-     owner = "KZDKM";
-     repo = "hyprspace";
--    rev = "e54884da1d6a1af76af9d053887bf3750dd554fd";
--    hash = "sha256-QhcOFLJYC9CiSVPkci62ghMEAJChzl+L98To1pKvnRQ=";
-+    rev = "c109256f5a79a8694acd6176971c4a273d32264c";
-+    hash = "sha256-q+5ETwj+oiZBT9j6/huwB8nwV4nbZdZmCrchL2E7tDQ=";
-   };
- 
-   dontUseCmakeConfigure = true;
+  :white_check_mark: 1 package built:
+
+- hyprlandPlugins.hyprspace
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlandPlugins.hyprspace
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
