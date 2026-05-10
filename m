@@ -1,47 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/69] kimai: 2.55.0 -> 2.56.0
-Date: Sun, 10 May 2026 23:09:45 +0000
-Message-ID: <518877.patch.52f20c674e68@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/69] libastyle: 3.6.14 -> 3.6.15
+Date: Sun, 10 May 2026 23:09:46 +0000
+Message-ID: <518877.patch.d65c9bfe3227@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/52f20c674e68e2dac2ea22e069b30acf017fa5f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/d65c9bfe3227a9d86c765d10a4c8852908358d9d
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/as/astyle/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 1e4e75ed0014..3bdeb4c32106 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/as/astyle/package.nix b/pkgs/by-name/as/astyle/package.nix
+index ccddbe14511e..3091be5059f1 100644
+--- a/pkgs/by-name/as/astyle/package.nix
++++ b/pkgs/by-name/as/astyle/package.nix
+@@ -9,11 +9,11 @@
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.55.0";
-+  version = "2.56.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "astyle";
+-  version = "3.6.14";
++  version = "3.6.15";
  
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-p4Y5hCWr5BVOGYUJtFJhhDftm+A/CWxbdBhPgOR1TcY=";
-+    hash = "sha256-rax67E/Zr50ejSAjA4Aa1NDsAbJYuAAE4k8hji5UhOg=";
+   src = fetchurl {
+     url = "mirror://sourceforge/astyle/astyle-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-HEb9wiy+mcYDWTmTt1C6pMouC0yeSx2Q4vtg10nWCNA=";
++    hash = "sha256-W0B31otZQWCJFs2KJjBGo1Yfl1k3A8BIMccwsjCoGuk=";
    };
  
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-Vlaqe3FTItRZDiYWzOVDL+q7HZ8TgpiLPFTDzUyL4LY=";
-+  vendorHash = "sha256-XHicbYXOfCPFIMKrhyBpchd89anj6kG1/7prpER7aCo=";
- 
-   composerNoPlugins = false;
-   postInstall = ''
+   nativeBuildInputs = [ cmake ];
