@@ -1,53 +1,63 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.johnnycanencrypt: 0.16.0 -> 0.18.0
-Date: Sun, 10 May 2026 14:49:26 +0000
-Message-ID: <518716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.johnnycanencrypt: 0.16.0 -> 0.18.0
+Date: Sun, 10 May 2026 14:49:27 +0000
+Message-ID: <518716.patch.1cacde8c99d7@nixpkgs.nixlore.dev>
+In-Reply-To: <518716@nixpkgs.nixlore.dev>
+References: <518716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518716/commits/1cacde8c99d7c172f18107d0e1de581479cdb4a4
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kushaldas/johnnycanencrypt/compare/v0.16.0...v0.18.0
-Release: https://github.com/kushaldas/johnnycanencrypt/releases/tag/v0.18.0
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327143698)](https://hydra.nixos.org/build/327143698)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518716
-base-commit: 7f2d0a352efa6695d91cdd6374d88ff0fc62b963
+ .../python-modules/johnnycanencrypt/default.nix      | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+index 8391335dc0b7..17348ed902ac 100644
+--- a/pkgs/development/python-modules/johnnycanencrypt/default.nix
++++ b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+@@ -10,24 +10,25 @@
+   pkg-config,
+   pytestCheckHook,
+   rustPlatform,
++  tzdata,
+   vcrpy,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "johnnycanencrypt";
+-  version = "0.16.0";
++  version = "0.18.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kushaldas";
+     repo = "johnnycanencrypt";
+     tag = "v${version}";
+-    hash = "sha256-9T8B6zG3zMOBMX9C+u34MGBAgQ8YR44CW2BTdO1CciI=";
++    hash = "sha256-qpta6D5aslUwuJ0+voYrHFIDetlsUB6PkScrtl/plVs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-V1z16GKaSQVjp+stWir7kAO2wsnOYPdhKi4KzIKmKx8=";
++    hash = "sha256-EzHbV/IBbGjoKFIbXSo2dlf+DU7ZXV16bVR93Sq0lis=";
+   };
+ 
+   build-system = with rustPlatform; [
+@@ -53,7 +54,10 @@ buildPythonPackage rec {
+     libiconv
+   ];
+ 
+-  dependencies = [ httpx ];
++  dependencies = [
++    httpx
++    tzdata
++  ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
