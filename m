@@ -1,28 +1,27 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
-Date: Sun, 10 May 2026 12:36:12 +0000
-Message-ID: <518355.c4415299346@nixpkgs.nixlore.dev>
-In-Reply-To: <518355@nixpkgs.nixlore.dev>
-References: <518355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] still: init at 0.0.9
+Date: Sun, 10 May 2026 12:37:56 +0000
+Message-ID: <518410.rc3214854953@nixpkgs.nixlore.dev>
+In-Reply-To: <518410.rc3214362092@nixpkgs.nixlore.dev>
+References: <518410@nixpkgs.nixlore.dev> <518410.rc3214362092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#issuecomment-4415299346
-X-GitHub-Login: Ra77a3l3-jar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518410#discussion_r3214854953
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# nixpkgs-review result
+> diff --git a/pkgs/by-name/st/still/package.nix b/pkgs/by-name/st/still/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Freeze the screen of a Wayland compositor until a provided command exits";
+> +    homepage = "https://github.com/faergeek/still";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = [ lib.maintainers.fazzi ];
+> +  };
 
-Generated using nixpkgs-review.
-
-- Command: `nixpkgs-review pr 518355`
-- Commit: `e0f87cab3c9765b4d5ee78c080215e2444188a3d`
-- System: `x86_64-linux`
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pkgit
-- tests.config-nix-unit
+you're right. corrected
