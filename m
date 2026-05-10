@@ -1,31 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ansh-Sonkusare" <Ansh-Sonkusare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cen64: 0.3-unstable-2025-10-26 -> 0-unstable-2025-10-26
-Date: Sun, 10 May 2026 18:27:38 +0000
-Message-ID: <518789.patch.0025a4d105a2@nixpkgs.nixlore.dev>
-In-Reply-To: <518789@nixpkgs.nixlore.dev>
-References: <518789@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] compactc: add Compact - smart contract language for Midnight Network
+Date: Sun, 10 May 2026 18:27:45 +0000
+Message-ID: <518790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518789/commits/0025a4d105a28e22015ca418b0212271ded6f10a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790
+X-GitHub-Login: Ansh-Sonkusare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/cen64/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Summary**: Add Compact compiler package - a smart contract language for the Midnight Network.
+Compact is a smart contract language for the Midnight Network.
+Generated from https://github.com/LFDT-Minokawa/compact
 
-diff --git a/pkgs/by-name/ce/cen64/package.nix b/pkgs/by-name/ce/cen64/package.nix
-index 3301875adc2f..15c130e1f231 100644
---- a/pkgs/by-name/ce/cen64/package.nix
-+++ b/pkgs/by-name/ce/cen64/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cen64";
--  version = "0.3-unstable-2025-10-26";
-+  version = "0-unstable-2025-10-26";
- 
-   src = fetchFromGitHub {
-     owner = "n64dev";
+Packages:
+- compactc: The compiler
+- format-compact: Code formatter
+- fixup-compact: Code fixup tool
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- [ ] NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518790
+base-commit: 549bd84d6279f9852cae6225e372cc67fb91a4c1
