@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] chatzone-desktop: 5.6.1 -> 5.6.2
-Date: Sun, 10 May 2026 19:44:02 +0000
-Message-ID: <518823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatzone-desktop: 5.6.1 -> 5.6.2
+Date: Sun, 10 May 2026 19:44:03 +0000
+Message-ID: <518823.patch.0e6c3fa7705c@nixpkgs.nixlore.dev>
+In-Reply-To: <518823@nixpkgs.nixlore.dev>
+References: <518823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518823/commits/0e6c3fa7705c203ecaa6cf9caa0fa5a839bcf842
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #515667.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dbc50a92e888866d2a0d74f3e80567cc070d2660)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518823
-base-commit: 8fd9daa3db09ced9700431c5b7ad0e8ba199b575
+ pkgs/by-name/ch/chatzone-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chatzone-desktop/package.nix b/pkgs/by-name/ch/chatzone-desktop/package.nix
+index 8e0df74d5cc1..e20aba141a7c 100644
+--- a/pkgs/by-name/ch/chatzone-desktop/package.nix
++++ b/pkgs/by-name/ch/chatzone-desktop/package.nix
+@@ -10,10 +10,10 @@
+ 
+ let
+   pname = "chatzone-desktop";
+-  version = "5.6.1";
++  version = "5.6.2";
+   src = fetchurl {
+-    url = "https://ir.ozone.ru/s3/chatzone-clients/ci/5.6.1/1159/chatzone-desktop-linux-5.6.1.AppImage";
+-    hash = "sha256-fLwkroco9cwNoDXPB+9Qu0qRXDE36zaF8MPjHonRbfk=";
++    url = "https://ir.ozone.ru/s3/chatzone-clients/ci/5.6.2/1175/chatzone-desktop-linux-5.6.2.AppImage";
++    hash = "sha256-2t3mp0snHn2NxVFCcU1XQ5h3rUCb4gXjKbF43p9W8ZU=";
+   };
+   appimageContents = appimageTools.extract { inherit pname version src; };
+ in
