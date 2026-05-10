@@ -1,93 +1,74 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: several small performance cleanups
-Date: Sun, 10 May 2026 21:38:49 +0000
-Message-ID: <517802.rc3215567593@nixpkgs.nixlore.dev>
-In-Reply-To: <517802.rc3214853705@nixpkgs.nixlore.dev>
-References: <517802@nixpkgs.nixlore.dev> <517802.rc3214853705@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2026 21:45:42 +0000
+Message-ID: <517802.rc3215575277@nixpkgs.nixlore.dev>
+In-Reply-To: <517802.rc3214861203@nixpkgs.nixlore.dev>
+References: <517802@nixpkgs.nixlore.dev> <517802.rc3214861203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517802#discussion_r3215567593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517802#discussion_r3215575277
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/options.nix b/lib/options.nix
-> @@ -184,12 +185,18 @@ rec {
->      :::
->    */
->    mkEnableOption =
-> +    let
+> @@ -498,26 +508,33 @@ rec {
+> [...]
+> +              showDefs [
+> +                first
+> +                def
+> +              ]
+> +            }\n${prioritySuggestion}"
+> +          else
+> +            first
+> +        ) (head defs) (tail defs)).value;
 
-Sure. With the test case of:
-```sh
-NIX_SHOW_STATS=1 NIX_SHOW_STATS_PATH=after.json \
- nix-instantiate -I nixpkgs=. --eval -E '
-    let nixos = import ./nixos/lib/eval-config.nix {
-      modules = [ ./nixos/modules/profiles/minimal.nix
-        { fileSystems."/" = { device = "/dev/sda1"; fsType = "ext4"; };
-        boot.loader.grub.devices = ["/dev/sda"]; } ];
-      }; in nixos.config.system.build.toplevel.drvPath
-    '
+Turns out almost nothing makes it past `if length defs == 1` for `mergeEqualOption`. I saw only one instance of it in the minimal config, and 15 instances in my own config. Of them, almost all the lengths were 2:
+```nix
+trace: 2
+trace: 2
+trace: 7
+trace: 2
+trace: 2
+trace: 2
+trace: 2
+trace: 2
+trace: 2
+trace: 2
+trace: 2
+trace: 2
+trace: 2
+trace: 2
+trace: 2
 ```
-Absolute stats diff:
+Stat diff is tiny. Don't think it really matters.
 ```json
 {
   "attrset": {
-    "lookups": -3754,
-    "merges": -4118,
-    "mergeCopies": -2059
+    "lookups": 12,
+    "merges": 0,
+    "mergeCopies": 0
   },
   "list": {
     "concats": 0
   },
   "parser": {
-    "expressions": 2
+    "expressions": -4
   },
   "memory": {
-    "envs": -197648,
-    "list": 0,
-    "sets": -131776,
+    "envs": 240,
+    "list": -160,
+    "sets": 0,
     "symbols": 0,
-    "values": -65872,
-    "total": -395296
+    "values": -240,
+    "total": -160
   },
   "speed": {
-    "primops": 0,
-    "functionCalls": -2059,
-    "thunksMade": -4117,
-    "thunksAvoided": -10295
+    "primops": -15,
+    "functionCalls": 15,
+    "thunksMade": -15,
+    "thunksAvoided": 0
   }
 }
 ```
-And with percentages enabled:
-```json
-{
-  "attrset": {
-    "lookups": "-0.11%",
-    "merges": "-0.65%",
-    "mergeCopies": "-0.04%"
-  },
-  "list": {
-    "concats": null
-  },
-  "parser": {
-    "expressions": "+0%"
-  },
-  "memory": {
-    "envs": "-0.19%",
-    "list": null,
-    "sets": "-0.06%",
-    "symbols": null,
-    "values": "-0.04%",
-    "total": "-0.08%"
-  },
-  "speed": {
-    "primops": null,
-    "functionCalls": "-0.04%",
-    "thunksMade": "-0.06%",
-    "thunksAvoided": "-0.18%"
-  }
-}
-```
--0.65% merges does seem nice - everything else is rather minor. Up to you.
