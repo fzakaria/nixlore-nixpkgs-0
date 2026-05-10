@@ -1,44 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/69] sendspin-go: 1.6.2 -> 1.7.0
-Date: Sun, 10 May 2026 23:09:42 +0000
-Message-ID: <518877.patch.e4628798ce37@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/69] python3Packages.aiolyric: 2.0.2 -> 2.1.0
+Date: Sun, 10 May 2026 23:09:43 +0000
+Message-ID: <518877.patch.3ac9d59a66a0@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/e4628798ce3726502e278fd964d603d9f8318239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/3ac9d59a66a0fb6ac49b2cee5ced8b34cd156d71
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/sendspin-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiolyric/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/sendspin-go/package.nix b/pkgs/by-name/se/sendspin-go/package.nix
-index 6b4a94974662..34d2fc6a9ff2 100644
---- a/pkgs/by-name/se/sendspin-go/package.nix
-+++ b/pkgs/by-name/se/sendspin-go/package.nix
-@@ -12,18 +12,18 @@
+diff --git a/pkgs/development/python-modules/aiolyric/default.nix b/pkgs/development/python-modules/aiolyric/default.nix
+index fe77e9b2a321..cbd0fe0be923 100644
+--- a/pkgs/development/python-modules/aiolyric/default.nix
++++ b/pkgs/development/python-modules/aiolyric/default.nix
+@@ -12,14 +12,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "sendspin-go";
--  version = "1.6.2";
-+  version = "1.7.0";
+ buildPythonPackage rec {
+   pname = "aiolyric";
+-  version = "2.0.2";
++  version = "2.1.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Sendspin";
-     repo = "sendspin-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ME4LZp5NNLSAtdkIUZJWWWQTUr5Lt3y+HscJAR/AS7c=";
-+    hash = "sha256-I4LhgW4uyA9m+tWQKhcAsh+55jtO77TP9AFBpGjGtJs=";
+     owner = "timmo001";
+     repo = "aiolyric";
+     tag = version;
+-    hash = "sha256-k0UE9SXHS8lPu3kC+tGtn99rCU2hq+fdCsp6f83+gv4=";
++    hash = "sha256-kLsq1pBRWz49DZgX47k132OipDcfn+kby6/GYDL3pPc=";
    };
  
-   __structuredAttrs = true;
- 
--  vendorHash = "sha256-g2u3kkP6FUtHoCnY4PxqTp/d1wYQuz0uFZkeuobtl7U=";
-+  vendorHash = "sha256-QAmC6bgOSlV8we9j3rDQ9V3sLdSvELu8zzn5UAw/uIY=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   build-system = [
