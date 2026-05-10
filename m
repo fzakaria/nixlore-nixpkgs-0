@@ -1,20 +1,21 @@
-From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
+From: "AkosSeres" <AkosSeres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stirling-pdf: Proprietary features and login seem to be enabled
-Date: Sun, 10 May 2026 14:17:24 +0000
-Message-ID: <515792.c4415502529@nixpkgs.nixlore.dev>
-In-Reply-To: <515792@nixpkgs.nixlore.dev>
-References: <515792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
+Date: Sun, 10 May 2026 14:41:53 +0000
+Message-ID: <515962.c4415553187@nixpkgs.nixlore.dev>
+In-Reply-To: <515962@nixpkgs.nixlore.dev>
+References: <515962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515792#issuecomment-4415502529
-X-GitHub-Login: BlastboomStrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#issuecomment-4415553187
+X-GitHub-Login: AkosSeres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's very likely that the `-DDISABLE_ADDITIONAL_FEATURES=true` was correct since according to https://www.baeldung.com/gradle-command-line-arguments
-> When we want to pass input arguments from the Gradle CLI, we have two choices:
->    setting system properties with the -D flag
->    setting project properties with the -P flag
+@notklea Yeah, I upgraded to latest signal-cli version. Also updated libsignal-cli and deps.json as it was needed by the newer version, the diff is here: https://github.com/NixOS/nixpkgs/compare/99beff81bf229d88f9228e4f8661d9e9c5b566c3..d0ec99fe79f10c0c73ac4948b04ae9b377dfa66a
 
-But the issue still exists, so something is wrong
+Built and tested on aarch64-darwin.
+
+@drupol Thanks for the suggestion, I switched to using `gitMinimal`.
+
+Is there anyting more to be done to get this merged?
