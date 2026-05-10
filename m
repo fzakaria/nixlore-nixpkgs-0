@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diebahn: 2.9.4 -> 2.10.0
-Date: Sun, 10 May 2026 21:42:48 +0000
-Message-ID: <518861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diebahn: 2.9.4 -> 2.10.0
+Date: Sun, 10 May 2026 21:42:49 +0000
+Message-ID: <518861.patch.132f3d9fbc47@nixpkgs.nixlore.dev>
+In-Reply-To: <518861@nixpkgs.nixlore.dev>
+References: <518861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518861/commits/132f3d9fbc47a272c1eba8dc0c82b9bf9441d6f1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://gitlab.com/schmiddi-on-mobile/railway/-/compare/2.9.4...2.10.0
 
 Changelog: https://gitlab.com/schmiddi-on-mobile/railway/-/blob/2.10.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518861
-base-commit: 3c4f8c0608354e3d4a3d89420253065601deb09d
+ pkgs/by-name/di/diebahn/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/di/diebahn/package.nix b/pkgs/by-name/di/diebahn/package.nix
+index fcbc2bb435fd..f5be4e37152e 100644
+--- a/pkgs/by-name/di/diebahn/package.nix
++++ b/pkgs/by-name/di/diebahn/package.nix
+@@ -24,18 +24,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "diebahn";
+-  version = "2.9.4";
++  version = "2.10.0";
+ 
+   src = fetchFromGitLab {
+     owner = "schmiddi-on-mobile";
+     repo = "railway";
+     tag = version;
+-    hash = "sha256-eGXTBrzKd7dV74wAOzZV9UnIhuR/Xtb20fIWOjfPqtM=";
++    hash = "sha256-+HqCfuolnwQR/7yTITaQDoYcFQ8m82KA/uT+aubK/UM=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-YSki/pKhaKnUqyEMibpg/j06zR6E003AzRTK795NFQo=";
++    hash = "sha256-38ON9KZbF8JHbel2zPlyPOCxgDiBxG1psQLtNib6uLM=";
+   };
+ 
+   nativeBuildInputs = [
