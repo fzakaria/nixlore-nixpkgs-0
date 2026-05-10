@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] firefox-esr-140-unwrapped: 140.10.1esr -> 140.10.2esr
-Date: Sun, 10 May 2026 00:33:24 +0000
-Message-ID: <518534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-esr-140-unwrapped: 140.10.1esr -> 140.10.2esr
+Date: Sun, 10 May 2026 00:33:25 +0000
+Message-ID: <518534.patch.d45e4477257e@nixpkgs.nixlore.dev>
+In-Reply-To: <518534@nixpkgs.nixlore.dev>
+References: <518534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518534/commits/d45e4477257e9c02a6c50b07793c3982d82bd4c3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #518532.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4a74a811f510dbfe5d611c6933418d9fd2fc2750)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518534
-base-commit: adf1879f85eff259a36410b7e4455908b343478d
+ .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
+index b4261e3197a3..deeecde37523 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
+@@ -9,11 +9,11 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "140.10.1esr";
++  version = "140.10.2esr";
+   applicationName = "Firefox ESR";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "aa3481dbdda0a302acefff52007ba2e6927962523408b942a7df673e80618fc381faf1ca70ebaac3760645bf7cb382b85658af49beca705cd636ce9de58349a5";
++    sha512 = "bda7d5e6d59a2ad310e3f3e6e8ec05c78222edce266671d5d454dfa3e8f0086add3b9c0099db907cb62b2587ed47026ba7b3aa4f0406693d142d8d91b818d551";
+   };
+ 
+   meta = {
