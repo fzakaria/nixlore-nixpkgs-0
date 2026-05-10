@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.python-discovery: 1.2.2 -> 1.3.0
-Date: Sun, 10 May 2026 18:28:06 +0000
-Message-ID: <518790.patch.6bef12c9f73a@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.schedula: skip form-extras test that lacks proper guard
+Date: Sun, 10 May 2026 18:28:07 +0000
+Message-ID: <518790.patch.f7e6d4f07305@nixpkgs.nixlore.dev>
 In-Reply-To: <518790@nixpkgs.nixlore.dev>
 References: <518790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/6bef12c9f73a40d792b4f989b7defd6cd8f2dbaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/f7e6d4f07305bba11dcbc9c7475a278641fb8676
 X-GitHub-Login: Ansh-Sonkusare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-discovery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/schedula/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-discovery/default.nix b/pkgs/development/python-modules/python-discovery/default.nix
-index 52f1d8119f4e..702b42bfd543 100644
---- a/pkgs/development/python-modules/python-discovery/default.nix
-+++ b/pkgs/development/python-modules/python-discovery/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/schedula/default.nix b/pkgs/development/python-modules/schedula/default.nix
+index d43ba5db2c2e..62a156aad50e 100644
+--- a/pkgs/development/python-modules/schedula/default.nix
++++ b/pkgs/development/python-modules/schedula/default.nix
+@@ -79,6 +79,8 @@ buildPythonPackage rec {
+     # ERROR tests/utils/test_form.py::TestDispatcherForm::test_form1 - ModuleNotFoundError: No module named 'chromedriver_autoinstaller'
+     # ERROR tests/utils/test_form.py::TestDispatcherForm::test_form_stripe - ModuleNotFoundError: No module named 'chromedriver_autoinstaller'
+     "tests/utils/test_form.py"
++    # requires schedula[form] extras
++    "tests/utils/test_form_items.py"
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-discovery";
--  version = "1.2.2";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "python-discovery";
-     tag = finalAttrs.version;
--    hash = "sha256-udyPGZ3vz+1nld2m3igLNZ+i1pnutkLeXFpHn738KRQ=";
-+    hash = "sha256-PCqE/WwhH+kzWw6Q4L/ZBwgDqHI1G1P8KsMMANO4BIQ=";
-   };
- 
-   build-system = [
+   pythonImportsCheck = [ "schedula" ];
