@@ -1,101 +1,38 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwt-hack: 2.0.0 -> 2.5.0
-Date: Sun, 10 May 2026 08:15:25 +0000
-Message-ID: <518614.c4414814229@nixpkgs.nixlore.dev>
-In-Reply-To: <518614@nixpkgs.nixlore.dev>
-References: <518614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/qbittorrent: fix legacy default mode on declarative installs
+Date: Sun, 10 May 2026 08:15:59 +0000
+Message-ID: <518616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518614#issuecomment-4414814229
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518616
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Supersedes #518449 [at @fsnkty's request](https://github.com/NixOS/nixpkgs/issues/516998#issuecomment-4414090198). Fixes #516998.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+qBittorrent v4.3.0 (Oct 2020) flipped `QueueingSystemEnabled`'s default from `true` to `false` but added a [legacy-defaults mechanism](https://github.com/qbittorrent/qBittorrent/pull/11847) so existing users keep the old behavior. The check is purely whether qBittorrent sees a non-empty on-disk config at first launch: any entry triggers the legacy path and writes legacy values for missing entries in the [`changedDefaults[]` table](https://github.com/qbittorrent/qBittorrent/blob/master/src/app/upgrade.cpp). The NixOS module's `ExecStartPre` always populates the config when `serverConfig` is non-empty, so every declarative install gets the legacy `true`, silently enabling torrent queueing.
 
-Command: `nixpkgs-review pr 518614`
-Commit: [`a3cf24f8e62cc22c933bf01da107a336b15cd25d`](https://github.com/NixOS/nixpkgs/commit/a3cf24f8e62cc22c933bf01da107a336b15cd25d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a3cf24f8e62cc22c933bf01da107a336b15cd25d..pull/518614/head))
-Merge: [`b4abe2a864253ffca7b5b60e0a52530dc0964381`](https://github.com/NixOS/nixpkgs/commit/b4abe2a864253ffca7b5b60e0a52530dc0964381)
+- Pre-seed the legacy-defaults table into the generated config via `lib.recursiveUpdate` (rather than as a module-merge contribution to `serverConfig`, which would self-reference and error at evaluation). qBittorrent's `hasKey` check in `handleChangedDefaults` then skips its legacy override.
+- Users can override by setting the value in their own `serverConfig`; `recursiveUpdate` puts user values second so they win.
+- Imperative users (empty `serverConfig`, no `ExecStartPre`) are unaffected. The seed only reaches disk when ExecStartPre runs.
+- Adds a differential subtest that compares fresh vs seeded confs by parsing each on-disk INI. Since `handleChangedDefaults` runs in both fresh and seeded code paths, any future entry upstream adds to `changedDefaults[]` that the seed doesn't mirror surfaces as a value mismatch on a shared key, no key-list enumeration required. Verified by temporarily emptying the seed: failed with the expected `QueueingSystemEnabled: fresh='false', seeded='true'` mismatch.
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25623441718
+Users with non-empty `serverConfig` who currently have torrent queueing enabled (intentionally or through this bug) will see queueing turn off on next rebuild. Release notes entry added.
 
-Download packages from cache:
+cc @fsnkty @undefined-landmark
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-518614-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/86axc95xf5hsprmpvqh69pafg12wsrfw-jwt-hack-2.5.0 \
-  /nix/store/nlm79qsvbfxgjj7aza1gb3p9fzb956z1-config-nix-unit
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-518614-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/y52js4p44wci02pl2dhzx07ahaah73ls-jwt-hack-2.5.0 \
-  /nix/store/jdx4inf6yz39azmmmc7660ig3zsbmfmq-config-nix-unit
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-518614-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/jb51cp3kc4yx6lbgfzizsaj8dlq8kcbr-jwt-hack-2.5.0 \
-  /nix/store/4d2h4k2kdq1xb40k7rc6i7hlbfh5dq9i-config-nix-unit
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-518614-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/9ckiyx454asy8541l4rlvgczwracwywj-jwt-hack-2.5.0 \
-  /nix/store/2dr0nlg46vl4cm243x28cfhcbhzhdryr-config-nix-unit
-```
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 2 packages built:
-
-- jwt-hack
-- tests.config-nix-unit
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] NixOS test (`nix build .#nixosTests.qbittorrent`)
+- NixOS Release Notes
+  - [x] Module update
+- [x] Fits CONTRIBUTING.md
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- jwt-hack
-- tests.config-nix-unit
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- jwt-hack
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- jwt-hack
-- tests.config-nix-unit
+GitHub: https://github.com/NixOS/nixpkgs/pull/518616
+base-commit: 39dcf00433b5570bad46bb11ee8d67f752a578cf
