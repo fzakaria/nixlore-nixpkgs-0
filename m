@@ -1,15 +1,15 @@
-From: "Br3nnabee" <Br3nnabee@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: niri: black screen/no output when started from display manager
-Date: Sun, 10 May 2026 09:55:15 +0000
-Message-ID: <518280.c4414998602@nixpkgs.nixlore.dev>
-In-Reply-To: <518280@nixpkgs.nixlore.dev>
-References: <518280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.3.0 -> 2.3.2
+Date: Sun, 10 May 2026 09:59:34 +0000
+Message-ID: <518429.c4415006079@nixpkgs.nixlore.dev>
+In-Reply-To: <518429@nixpkgs.nixlore.dev>
+References: <518429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518280#issuecomment-4414998602
-X-GitHub-Login: Br3nnabee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518429#issuecomment-4415006079
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if related, but am having a similar issue with hyprland after updating for the first time in about a week with no config changes. I'm on a 3070ti though. Can run when using `Hyprland` command in tty but otherwise doesn't play nice. Maybe this is an upstream issue somewhere?
+My bad, I thought I was using the stable channel for this package. We have not been backporting v2 of uptime kuma.
