@@ -1,52 +1,72 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "Conor" <conorbhoyle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] acheron: init at 0-unstable-2026-08-28
-Date: Sun, 10 May 2026 19:33:51 +0000
-Message-ID: <518817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mlspp: init at 0.1.0-unstable-2026-04-13
+Date: Sun, 10 May 2026 19:33:52 +0000
+Message-ID: <518817.patch.585d7aac8462@nixpkgs.nixlore.dev>
+In-Reply-To: <518817@nixpkgs.nixlore.dev>
+References: <518817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518817/commits/585d7aac8462c4073985f2f7e80d5393b3204e71
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds acheron, an alternative discord client using Qt6, to nixpkgs, along with 2 of the libraries that it depends on, libdave and mlspp. I also made myself maintainer of all of these as I'd be happy to keep them updated!
-
-- https://github.com/ouwou/acheron
-- https://github.com/cisco/mlspp
-- https://github.com/discord/libdave
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518817
-base-commit: 271d4090a6672c11b82fc4d3924de4fdd0fc392e
+ pkgs/by-name/ml/mlspp/package.nix | 47 +++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/ml/mlspp/package.nix
+
+diff --git a/pkgs/by-name/ml/mlspp/package.nix b/pkgs/by-name/ml/mlspp/package.nix
+new file mode 100644
+index 000000000000..6229d0721ac3
+--- /dev/null
++++ b/pkgs/by-name/ml/mlspp/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  nlohmann_json,
++  openssl,
++}:
++
++stdenv.mkDerivation {
++  pname = "mlspp";
++  version = "0.1.0-unstable-2026-04-13";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "cisco";
++    repo = "mlspp";
++    rev = "92aaa4134fa45ec39957a7c81a342401fba7feb2";
++    hash = "sha256-HElw0fvL7ClDSXBDYRw1qcPw73oWvbMfi7skQokyftY=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    nlohmann_json
++    openssl
++  ];
++
++  cmakeFlags = [
++    "-DMLS_CXX_NAMESPACE=mlspp"
++    "-DBUILD_TESTS=OFF"
++
++    # Fix build as all warnings are treated as errors
++    "-DCMAKE_CXX_FLAGS=-Wno-error=maybe-uninitialized"
++  ];
++
++  meta = {
++    description = "Messaging Layer Security (MLS) protocol implementation";
++    homepage = "https://github.com/cisco/mlspp";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ choco98 ];
++    platforms = lib.platforms.linux;
++  };
++}
