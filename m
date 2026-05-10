@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] telegram-desktop: 6.7.8 -> 6.8.0, _64gram: 1.2.0 -> 1.2.1, ayugram-desktop: 6.3.10 -> 6.7.8
-Date: Sun, 10 May 2026 03:43:27 +0000
-Message-ID: <517807.merged.1778384607@nixpkgs.nixlore.dev>
-In-Reply-To: <517807@nixpkgs.nixlore.dev>
-References: <517807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzpfms: init
+Date: Sun, 10 May 2026 03:44:42 +0000
+Message-ID: <517991.c4414363641@nixpkgs.nixlore.dev>
+In-Reply-To: <517991@nixpkgs.nixlore.dev>
+References: <517991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517807
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#issuecomment-4414363641
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8c3e414a6aacd8733fbeeca5791ecee0642e5f9.
+My suggestion is that the `zfs-import-${pool}.service` systemd units we make should use [systemd credentials](https://systemd.io/CREDENTIALS/) to access keys that are not the standard ZFS key locations. I'm sorry this is getting in the way of this PR; really this is technical debt that we should have solved at some point before already. But this PR is the thing that's prompting me to suggest that now is a good time to do it.
