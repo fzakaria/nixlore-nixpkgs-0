@@ -1,13 +1,13 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: 1.7.5 -> 1.8.1
-Date: Sun, 10 May 2026 16:22:09 +0000
-Message-ID: <518732.c4415760602@nixpkgs.nixlore.dev>
-In-Reply-To: <518732@nixpkgs.nixlore.dev>
-References: <518732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statix: 0-unstable-2026-05-03 -> 0-unstable-2026-05-09
+Date: Sun, 10 May 2026 16:22:28 +0000
+Message-ID: <518736.c4415761214@nixpkgs.nixlore.dev>
+In-Reply-To: <518736@nixpkgs.nixlore.dev>
+References: <518736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518732#issuecomment-4415760602
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518736#issuecomment-4415761214
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
