@@ -1,24 +1,29 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: pre-seed QueueingSystemEnabled to prevent legacy mode
-Date: Sun, 10 May 2026 08:58:50 +0000
-Message-ID: <518449.c4414892929@nixpkgs.nixlore.dev>
-In-Reply-To: <518449@nixpkgs.nixlore.dev>
-References: <518449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 4.4.0 -> 4.5.0
+Date: Sun, 10 May 2026 09:13:02 +0000
+Message-ID: <518438.c4414920134@nixpkgs.nixlore.dev>
+In-Reply-To: <518438@nixpkgs.nixlore.dev>
+References: <518438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518449#issuecomment-4414892929
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518438#issuecomment-4414920134
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, it's nice to see a quick implementation. However I think the current PR is not ideal for the following reasons:
-- It tries to fix an issue for which the solution is still under active discussion
-- The PR description doesn't contain any insight in your thinking about the issue
-- Review comments wrongly marked as fixed, without any response from your end
+@maj0e wants to merge this PR.
 
-In the future please first contribute to the issue conversation. Or take some time to put together a description, that at least explains why you went ahead with making the PR, without contributing to the issue.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: maj0e is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: maj0e is a maintainer of all touched packages on the master branch.
 
-I don't want to discourage you contributing. But to make the process efficient for all parties it'd be useful to keep the above in mind.
-
-I'm not sure if an AI was used to generate this and I don't really mind if it was. I do however mind if the AI replaces thinking about the issue and if it generates a larger reviewing burden on contributors.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
