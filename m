@@ -1,48 +1,50 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: net-imap: Command Injection via unvalidated Symbol inputs
-Date: Sun, 10 May 2026 16:16:20 +0000
-Message-ID: <518747@nixpkgs.nixlore.dev>
+Subject: Argo Workflows: Unauthenticated Memory Exhaustion (DoS) in Webhook Interceptor
+Date: Sun, 10 May 2026 16:16:22 +0000
+Message-ID: <518748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518748
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-42258](https://nvd.nist.gov/vuln/detail/CVE-2026-42258)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1451)
+- [CVE-2026-42294](https://nvd.nist.gov/vuln/detail/CVE-2026-42294)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1452)
+- affected package maintainers: cc @groodt
 
 ## Description
 
-Net::IMAP implements Internet Message Access Protocol (IMAP) client functionality in Ruby. Prior to versions 0.4.24, 0.5.14, and 0.6.4, symbol arguments to commands are vulnerable to a CRLF Injection / IMAP Command injection via Symbol arguments passed to IMAP commands. This issue has been patched in versions 0.4.24, 0.5.14, and 0.6.4.
+Argo Workflows is an open source container-native workflow engine for orchestrating parallel jobs on Kubernetes. Prior to versions 3.7.14 and 4.0.5, the Webhook Interceptor loads the entire request body into memory before authenticating the request or verifying its signature. This occurs on the /api/v1/events/ endpoint, which is publicly accessible (albeit intended for webhooks). An attacker can send a request with an extremely large body (e.g., multiple gigabytes), causing the Argo Server to allocate excessive memory, potentially leading to an Out-Of-Memory (OOM) crash and denial of service. This issue has been patched in versions 3.7.14 and 4.0.5.
 
 ## References
 
-- [https://github.com/ruby/net-imap/security/advisories/GHSA-75xq-5h9v-w6px](https://github.com/ruby/net-imap/security/advisories/GHSA-75xq-5h9v-w6px) (`x_refsource_CONFIRM`)
-- [https://github.com/ruby/net-imap/releases/tag/v0.5.14](https://github.com/ruby/net-imap/releases/tag/v0.5.14) (`x_refsource_MISC`)
+- [https://github.com/argoproj/argo-workflows/security/advisories/GHSA-jcc8-g2q4-9fxq](https://github.com/argoproj/argo-workflows/security/advisories/GHSA-jcc8-g2q4-9fxq) (`x_refsource_CONFIRM`)
+- [https://github.com/argoproj/argo-workflows/commit/7abb4de6c3599e2d5d960ba4d5de4cf1df109965](https://github.com/argoproj/argo-workflows/commit/7abb4de6c3599e2d5d960ba4d5de4cf1df109965) (`x_refsource_MISC`)
+- [https://github.com/argoproj/argo-workflows/releases/tag/v3.7.14](https://github.com/argoproj/argo-workflows/releases/tag/v3.7.14) (`x_refsource_MISC`)
 
-**5.8 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N
+**8.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
+- User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
+- Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -58,10 +60,7 @@ Net::IMAP implements Internet Message Access Protocol (IMAP) client functionalit
 - Exploit Maturity (E): Not Defined (X)
 
 Affected packages
-- `rubyPackages.net-imap` (0.5.12@nixos-25.11, 0.5.12@nixos-unstable)
-- `rubyPackages_3_3.net-imap` (0.5.12@nixos-25.11, 0.5.12@nixos-unstable)
-- `rubyPackages_3_4.net-imap` (0.5.12@nixos-25.11, 0.5.12@nixos-unstable)
-- `rubyPackages_4_0.net-imap` (0.5.12@nixos-25.11, 0.5.12@nixos-unstable)
+- `argo-workflows` (3.6.10@nixos-25.11, 3.6.10@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518747
+GitHub: https://github.com/NixOS/nixpkgs/issues/518748
