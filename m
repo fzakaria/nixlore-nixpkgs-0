@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] rns: 1.2.4 -> 1.2.5
-Date: Sun, 10 May 2026 22:55:19 +0000
-Message-ID: <518874.patch.c64fff91b751@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.pyproject-metadata: fix changelog
+Date: Sun, 10 May 2026 22:55:20 +0000
+Message-ID: <518874.patch.9be0204d33e1@nixpkgs.nixlore.dev>
 In-Reply-To: <518874@nixpkgs.nixlore.dev>
 References: <518874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/c64fff91b751f8af1605e174898a89f064ced8b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/9be0204d33e100486c0a84106f8a0466bf725ec6
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+file was removed in 0.9.0
 ---
- pkgs/development/python-modules/rns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyproject-metadata/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 803e41dea896..a82a7a88bdd9 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rns";
--  version = "1.2.4";
-+  version = "1.2.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "Reticulum";
-     tag = finalAttrs.version;
--    hash = "sha256-HuHMRdwyA1A7JwhE7OcipZs3Ey952Y4TFa791AjdTD8=";
-+    hash = "sha256-FEpQiq6pnFGCMEGOikkf8QFRVPhlTf0X40foqCBfGpU=";
+diff --git a/pkgs/development/python-modules/pyproject-metadata/default.nix b/pkgs/development/python-modules/pyproject-metadata/default.nix
+index 625c65d4ccdd..81e67b50ce7d 100644
+--- a/pkgs/development/python-modules/pyproject-metadata/default.nix
++++ b/pkgs/development/python-modules/pyproject-metadata/default.nix
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "PEP 621 metadata parsing";
+     homepage = "https://github.com/FFY00/python-pyproject-metadata";
+-    changelog = "https://github.com/FFY00/python-pyproject-metadata/blob/${version}/CHANGELOG.rst";
++    changelog = "https://github.com/pypa/pyproject-metadata/releases/tag/${version}";
+     license = lib.licenses.mit;
    };
- 
-   patches = [
+ }
