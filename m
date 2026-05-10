@@ -1,64 +1,31 @@
-From: "Miguel Landaeta" <miguel@miguel.cc>
+From: "sund3RRR" <evenquantity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/69] mruby: 3.3.0 -> 4.0.0
-Date: Sun, 10 May 2026 23:10:05 +0000
-Message-ID: <518877.patch.78745c97664d@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/69] amnezia-vpn-bin: fix systemd service patch
+Date: Sun, 10 May 2026 23:10:06 +0000
+Message-ID: <518877.patch.95759e5162c6@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/78745c97664d6f535d4d70dded81c9ddeaaf9563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/95759e5162c689095f4a0d4e6d2c601776fc01ec
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mruby/mruby/compare/3.3.0...4.0.0
 ---
- pkgs/by-name/mr/mruby/package.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ pkgs/by-name/am/amnezia-vpn-bin/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mr/mruby/package.nix b/pkgs/by-name/mr/mruby/package.nix
-index cce569c26c9c..aa6178a73c1d 100644
---- a/pkgs/by-name/mr/mruby/package.nix
-+++ b/pkgs/by-name/mr/mruby/package.nix
-@@ -10,23 +10,15 @@
+diff --git a/pkgs/by-name/am/amnezia-vpn-bin/package.nix b/pkgs/by-name/am/amnezia-vpn-bin/package.nix
+index cf409a498912..ed9b55ff33b9 100644
+--- a/pkgs/by-name/am/amnezia-vpn-bin/package.nix
++++ b/pkgs/by-name/am/amnezia-vpn-bin/package.nix
+@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --set CQT_PKG_ROOT "$out/share/amnezia-vpn/service"
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mruby";
--  version = "3.3.0";
-+  version = "4.0.0";
+     substituteInPlace $out/share/amnezia-vpn/AmneziaVPN.service \
+-      --replace-fail "ExecStart=/opt/AmneziaVPN/service/AmneziaVPN-service.sh" "AmneziaVPN-service" \
++      --replace-fail "/opt/AmneziaVPN/service/AmneziaVPN-service.sh" "AmneziaVPN-service" \
+       --replace-fail "Environment=LD_LIBRARY_PATH=/opt/AmneziaVPN/client/lib" ""
+     ln -s $out/share/amnezia-vpn/AmneziaVPN.service $out/lib/systemd/system/AmneziaVPN.service
  
-   src = fetchFromGitHub {
-     owner = "mruby";
-     repo = "mruby";
-     rev = finalAttrs.version;
--    sha256 = "sha256-rCoEC1ioX6bOocPoPi+Lsn4PM8gY0DjKja1/MJvJ1n8=";
-+    sha256 = "sha256-7CDTRQncpjY0HO0S1lM57aUvV6ZseEp+/nxXp4ZuuQs=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2025-7207.patch";
--      url = "https://github.com/mruby/mruby/commit/1fdd96104180cc0fb5d3cb086b05ab6458911bb9.patch";
--      hash = "sha256-wtSlLydofkp2brk/pRiJqt4NhkGRdzsx7JpTmWu2B7I=";
--    })
--  ];
--
-   nativeBuildInputs = [ rake ];
- 
-   nativeCheckInputs = [ ruby ];
-@@ -53,9 +45,13 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Embeddable implementation of the Ruby language";
-     homepage = "https://mruby.org";
--    maintainers = with lib.maintainers; [ nicknovitski ];
-+    maintainers = with lib.maintainers; [
-+      nicknovitski
-+      nomadium
-+    ];
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-     mainProgram = "mruby";
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
