@@ -1,75 +1,39 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.irc: fix tests on python 3.14
-Date: Sun, 10 May 2026 17:38:10 +0000
-Message-ID: <518778.patch.435f8d720c43@nixpkgs.nixlore.dev>
-In-Reply-To: <518778@nixpkgs.nixlore.dev>
-References: <518778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: re-enable various component tests
+Date: Sun, 10 May 2026 17:39:45 +0000
+Message-ID: <518777.c4415919960@nixpkgs.nixlore.dev>
+In-Reply-To: <518777@nixpkgs.nixlore.dev>
+References: <518777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518778/commits/435f8d720c430a14462588245ee7a3b26d369888
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518777#issuecomment-4415919960
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/irc/default.nix            |  5 +++
- .../irc/python-3.14-event-loop.patch          | 33 +++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/irc/python-3.14-event-loop.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
-index 4143c073e823..658bc2c28660 100644
---- a/pkgs/development/python-modules/irc/default.nix
-+++ b/pkgs/development/python-modules/irc/default.nix
-@@ -24,6 +24,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-jdv9GfcSBM7Ount8cnJLFbP6h7q16B5Fp1vvc2oaPHY=";
-   };
- 
-+  patches = [
-+    # https://github.com/jaraco/irc/pull/236
-+    ./python-3.14-event-loop.patch
-+  ];
-+
-   nativeBuildInputs = [ setuptools-scm ];
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/python-modules/irc/python-3.14-event-loop.patch b/pkgs/development/python-modules/irc/python-3.14-event-loop.patch
-new file mode 100644
-index 000000000000..806d2b1926ae
---- /dev/null
-+++ b/pkgs/development/python-modules/irc/python-3.14-event-loop.patch
-@@ -0,0 +1,33 @@
-+--- a/irc/tests/test_client_aio.py
-++++ b/irc/tests/test_client_aio.py
-+@@ -1,6 +1,4 @@
-+ import asyncio
-+-import contextlib
-+-import warnings
-+ from unittest.mock import MagicMock
-+
-+ from irc import client_aio
-+@@ -13,21 +11,14 @@ async def mock_create_connection(*args, **kwargs):
-+     return mock_create_connection
-+
-+
-+-@contextlib.contextmanager
-+-def suppress_issue_197():
-+-    with warnings.catch_warnings():
-+-        warnings.filterwarnings('ignore', 'There is no current event loop')
-+-        yield
-+-
-+-
-+ def test_privmsg_sends_msg():
-+     # create dummy transport, protocol
-+     mock_transport = MagicMock()
-+     mock_protocol = MagicMock()
-+
-+     # connect to dummy server
-+-    with suppress_issue_197():
-+-        loop = asyncio.get_event_loop()
-++    loop = asyncio.new_event_loop()
-++    asyncio.set_event_loop(loop)
-+     loop.create_connection = make_mocked_create_connection(
-+         mock_transport, mock_protocol
-+     )
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518777`
+Commit: [`f5a5b45a47a88e883610e853e30b62707f48cb15`](https://github.com/NixOS/nixpkgs/commit/f5a5b45a47a88e883610e853e30b62707f48cb15) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5a5b45a47a88e883610e853e30b62707f48cb15..pull/518777/head))
+Merge: [`1cf7138c7e7393a2573ef1e72275ad12a4eb4867`](https://github.com/NixOS/nixpkgs/commit/1cf7138c7e7393a2573ef1e72275ad12a4eb4867)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25635224058
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tests.config-nix-unit
+- tests.home-assistant-components.modem_callerid
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tests.config-nix-unit
+- tests.home-assistant-components.modem_callerid
