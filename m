@@ -1,17 +1,17 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.55.0 -> 2.56.0
-Date: Sun, 10 May 2026 19:16:40 +0000
-Message-ID: <514340.c4416114935@nixpkgs.nixlore.dev>
-In-Reply-To: <514340@nixpkgs.nixlore.dev>
-References: <514340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groff: Add patch addressing performance regression
+Date: Sun, 10 May 2026 19:20:23 +0000
+Message-ID: <514498.c4416122073@nixpkgs.nixlore.dev>
+In-Reply-To: <514498@nixpkgs.nixlore.dev>
+References: <514498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514340#issuecomment-4416114935
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514498#issuecomment-4416122073
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`passthru.tests` pass locally on my machine. And also integration-tested on my server.
+> Readers might be interested in my proposed workaround.
 
-@NixOS/nixpkgs-merge-bot merge
+Hi @g-branden-robinson. One of the first things I tried when I found this issue and confirmed that it comes from `groff` is trying to render with `-rcR=0` like suggested in https://savannah.gnu.org/bugs/?68326, however the issue is that this changes the semantics of the rendered document. If I remember correctly I couldn't fully search text inside the document anymore with `less` (because now it is not rendered as a single page anymore), rendering the manpage useless.
