@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/69] libsForQt5.qtstyleplugin-kvantum: 1.1.6 -> 1.1.7
-Date: Sun, 10 May 2026 23:09:39 +0000
-Message-ID: <518877.patch.b3f537697425@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/69] python3Packages.iamdata: 0.1.202605091 -> 0.1.202605101
+Date: Sun, 10 May 2026 23:09:40 +0000
+Message-ID: <518877.patch.2c4e7b0ea20d@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/b3f5376974252293dfa8b32f5a8c66a475697ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/2c4e7b0ea20d8bdd12b202a15633ba86c7c6dcc9
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202605091...v0.1.202605101
+
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202605101
 ---
- pkgs/development/libraries/qtstyleplugin-kvantum/default.nix | 4 ++--
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-index 61be4606df9d..ca9a11ac16ea 100644
---- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-+++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-@@ -23,13 +23,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qtstyleplugin-kvantum${lib.optionalString isQt5 "5"}";
--  version = "1.1.6";
-+  version = "1.1.7";
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index 0c213246e88d..c7e420ee7502 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202605091";
++  version = "0.1.202605101";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tsujan";
-     repo = "Kvantum";
-     rev = "V${finalAttrs.version}";
--    hash = "sha256-5V8r8OylZb1hZI/8Yx7+KEUcyOpKxsL+r1loDj1Kdr0=";
-+    hash = "sha256-S/oIkr0C4fj78ih8Tm6pKxlREEMLeF5Va7+3jC6bK3c=";
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nvH4NJZcig+ofDwgSLwS2RBh8cQ0Uvj/NaEvuedUOs8=";
++    hash = "sha256-j6shiMU0zlxr8ehgMe6fcpN6CUKznGKeqbBLM1XHcmQ=";
    };
  
-   nativeBuildInputs = [
+   __darwinAllowLocalNetworking = true;
