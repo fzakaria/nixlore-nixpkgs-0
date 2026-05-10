@@ -1,46 +1,62 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc@jakobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emmylua-{ls,check,doc-cli}: enable `__structuredAttrs` and `strictDeps`
-Date: Sun, 10 May 2026 19:14:52 +0000
-Message-ID: <518810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emmylua-{ls,check,doc-cli}: enable `__structuredAttrs` and `strictDeps`
+Date: Sun, 10 May 2026 19:14:53 +0000
+Message-ID: <518810.patch.8c677afa8874@nixpkgs.nixlore.dev>
+In-Reply-To: <518810@nixpkgs.nixlore.dev>
+References: <518810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518810/commits/8c677afa8874287bf9a494aea0dccc492cb4e99d
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518810
-base-commit: 99373c476d62ff371070e85c1e26e8310063fdf5
+ pkgs/by-name/em/emmylua-check/package.nix   | 3 +++
+ pkgs/by-name/em/emmylua-doc-cli/package.nix | 3 +++
+ pkgs/by-name/em/emmylua-ls/package.nix      | 3 +++
+ 3 files changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/em/emmylua-check/package.nix b/pkgs/by-name/em/emmylua-check/package.nix
+index 7cb9f6c45f8d..a9158839db4a 100644
+--- a/pkgs/by-name/em/emmylua-check/package.nix
++++ b/pkgs/by-name/em/emmylua-check/package.nix
+@@ -11,6 +11,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "emmylua_check";
+   inherit (emmylua-ls) version src cargoHash;
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     pkg-config
+   ];
+diff --git a/pkgs/by-name/em/emmylua-doc-cli/package.nix b/pkgs/by-name/em/emmylua-doc-cli/package.nix
+index 6d5fb6330410..434a6e6e84fd 100644
+--- a/pkgs/by-name/em/emmylua-doc-cli/package.nix
++++ b/pkgs/by-name/em/emmylua-doc-cli/package.nix
+@@ -8,6 +8,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "emmylua_doc_cli";
+   inherit (emmylua-ls) version src cargoHash;
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   buildAndTestSubdir = "crates/emmylua_doc_cli";
+ 
+   nativeInstallCheckInputs = [
+diff --git a/pkgs/by-name/em/emmylua-ls/package.nix b/pkgs/by-name/em/emmylua-ls/package.nix
+index 5131d9a50c54..fcd013c859a5 100644
+--- a/pkgs/by-name/em/emmylua-ls/package.nix
++++ b/pkgs/by-name/em/emmylua-ls/package.nix
+@@ -18,6 +18,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-Zj5nLeTH/4sVElYP+erg6bSTX8jFqF7sqiXfaMam8pE=";
+   };
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     pkg-config
+   ];
