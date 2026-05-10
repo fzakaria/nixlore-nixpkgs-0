@@ -1,15 +1,19 @@
-From: "leomeinel" <leomeinel@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_linux-hardened_6.12.85_=E2=86=92_6.12.87?=
-Date: Sun, 10 May 2026 13:22:54 +0000
-Message-ID: <518220.closed.1778419374@nixpkgs.nixlore.dev>
-In-Reply-To: <518220@nixpkgs.nixlore.dev>
-References: <518220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
+Date: Sun, 10 May 2026 13:37:49 +0000
+Message-ID: <518355.r4259425507@nixpkgs.nixlore.dev>
+In-Reply-To: <518355@nixpkgs.nixlore.dev>
+References: <518355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518220
-X-GitHub-Login: leomeinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#pullrequestreview-4259425507
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Approved !
+
+Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
