@@ -1,15 +1,15 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] sendspin-go: 1.6.2 -> 1.7.0 (#518793)
-Date: Sun, 10 May 2026 22:56:14 +0000
-Message-ID: <518874.patch.1a0bf0d5b5cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.aiolyric: 2.0.2 -> 2.1.0 (#518725)
+Date: Sun, 10 May 2026 22:56:15 +0000
+Message-ID: <518874.patch.ad0f29a98996@nixpkgs.nixlore.dev>
 In-Reply-To: <518874@nixpkgs.nixlore.dev>
 References: <518874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/1a0bf0d5b5cc08353034f74499382107bcbd9a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/ad0f29a9899609991e70dcf4e232f04b03f3becc
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1a0bf0d5b5cc08353034f74499382107bcbd9a73 is a merge and has no patch of its own.]
+[nixlore: commit ad0f29a9899609991e70dcf4e232f04b03f3becc is a merge and has no patch of its own.]
