@@ -1,15 +1,36 @@
-From: "Ansh-Sonkusare" <Ansh-Sonkusare@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_095/100]_python3Packages.weaviate-client:_relax_grpcio_b?= =?utf-8?q?ound_to_fix_build_(#51=E2=80=A6?=
-Date: Sun, 10 May 2026 18:29:20 +0000
-Message-ID: <518790.patch.3aa292bb1668@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] firefox-esr-140-unwrapped: 140.10.1esr -> 140.10.2esr
+Date: Sun, 10 May 2026 18:29:21 +0000
+Message-ID: <518790.patch.4a74a811f510@nixpkgs.nixlore.dev>
 In-Reply-To: <518790@nixpkgs.nixlore.dev>
 References: <518790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/3aa292bb1668179eac9f15a99b25ea224716faab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518790/commits/4a74a811f510dbfe5d611c6933418d9fd2fc2750
 X-GitHub-Login: Ansh-Sonkusare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3aa292bb1668179eac9f15a99b25ea224716faab is a merge and has no patch of its own.]
+---
+ .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
+index b4261e3197a3..deeecde37523 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
+@@ -9,11 +9,11 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "140.10.1esr";
++  version = "140.10.2esr";
+   applicationName = "Firefox ESR";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "aa3481dbdda0a302acefff52007ba2e6927962523408b942a7df673e80618fc381faf1ca70ebaac3760645bf7cb382b85658af49beca705cd636ce9de58349a5";
++    sha512 = "bda7d5e6d59a2ad310e3f3e6e8ec05c78222edce266671d5d454dfa3e8f0086add3b9c0099db907cb62b2587ed47026ba7b3aa4f0406693d142d8d91b818d551";
+   };
+ 
+   meta = {
