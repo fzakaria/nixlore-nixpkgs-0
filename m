@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sund3RRR" <evenquantity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3Packages.aiolyric: 2.0.2 -> 2.1.0
-Date: Sun, 10 May 2026 22:55:42 +0000
-Message-ID: <518874.patch.95cd81b94e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] amnezia-vpn-bin: fix systemd service patch
+Date: Sun, 10 May 2026 22:55:43 +0000
+Message-ID: <518874.patch.40dbac74d65a@nixpkgs.nixlore.dev>
 In-Reply-To: <518874@nixpkgs.nixlore.dev>
 References: <518874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/95cd81b94e10b728bc3d0ae0ba9706606e6d2135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/40dbac74d65a786a676ea6e4853015664e55931a
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiolyric/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/am/amnezia-vpn-bin/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiolyric/default.nix b/pkgs/development/python-modules/aiolyric/default.nix
-index fe77e9b2a321..cbd0fe0be923 100644
---- a/pkgs/development/python-modules/aiolyric/default.nix
-+++ b/pkgs/development/python-modules/aiolyric/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/am/amnezia-vpn-bin/package.nix b/pkgs/by-name/am/amnezia-vpn-bin/package.nix
+index cf409a498912..ed9b55ff33b9 100644
+--- a/pkgs/by-name/am/amnezia-vpn-bin/package.nix
++++ b/pkgs/by-name/am/amnezia-vpn-bin/package.nix
+@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --set CQT_PKG_ROOT "$out/share/amnezia-vpn/service"
  
- buildPythonPackage rec {
-   pname = "aiolyric";
--  version = "2.0.2";
-+  version = "2.1.0";
-   pyproject = true;
+     substituteInPlace $out/share/amnezia-vpn/AmneziaVPN.service \
+-      --replace-fail "ExecStart=/opt/AmneziaVPN/service/AmneziaVPN-service.sh" "AmneziaVPN-service" \
++      --replace-fail "/opt/AmneziaVPN/service/AmneziaVPN-service.sh" "AmneziaVPN-service" \
+       --replace-fail "Environment=LD_LIBRARY_PATH=/opt/AmneziaVPN/client/lib" ""
+     ln -s $out/share/amnezia-vpn/AmneziaVPN.service $out/lib/systemd/system/AmneziaVPN.service
  
-   src = fetchFromGitHub {
-     owner = "timmo001";
-     repo = "aiolyric";
-     tag = version;
--    hash = "sha256-k0UE9SXHS8lPu3kC+tGtn99rCU2hq+fdCsp6f83+gv4=";
-+    hash = "sha256-kLsq1pBRWz49DZgX47k132OipDcfn+kby6/GYDL3pPc=";
-   };
- 
-   build-system = [
