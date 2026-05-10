@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.pyezvizapi: 1.0.4.7 -> 1.0.4.8
-Date: Sun, 10 May 2026 22:55:15 +0000
-Message-ID: <518874.patch.888eedd51100@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] myanon: 0.8.1 -> 0.8.3
+Date: Sun, 10 May 2026 22:55:16 +0000
+Message-ID: <518874.patch.572979d90e00@nixpkgs.nixlore.dev>
 In-Reply-To: <518874@nixpkgs.nixlore.dev>
 References: <518874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/888eedd511007dedc86e06273092766eb4e031cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874/commits/572979d90e00ea6f5b7fc26c566c95d1a2ad532f
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyezvizapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/my/myanon/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyezvizapi/default.nix b/pkgs/development/python-modules/pyezvizapi/default.nix
-index dd2a079865d3..5b07098ec2e4 100644
---- a/pkgs/development/python-modules/pyezvizapi/default.nix
-+++ b/pkgs/development/python-modules/pyezvizapi/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/my/myanon/package.nix b/pkgs/by-name/my/myanon/package.nix
+index 4ee77b11a39f..ef425790a231 100644
+--- a/pkgs/by-name/my/myanon/package.nix
++++ b/pkgs/by-name/my/myanon/package.nix
+@@ -5,23 +5,25 @@
+   autoreconfHook,
+   flex,
+   bison,
++  pkg-config,
+ }:
  
- buildPythonPackage rec {
-   pname = "pyezvizapi";
--  version = "1.0.4.7";
-+  version = "1.0.4.8";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "myanon";
+-  version = "0.8.1";
++  version = "0.8.3";
  
    src = fetchFromGitHub {
-     owner = "RenierM26";
-     repo = "pyEzvizApi";
-     tag = "v${version}";
--    hash = "sha256-1VEEi0ZGPFypw2w78B5PPN5Wv6enPudOAHDQ6KkkfTw=";
-+    hash = "sha256-JR+OZ0te2WK7IamZ7FpzbwNc42hjNz2qOW8NlzzOH7Y=";
+     owner = "ppomes";
+     repo = "myanon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HOWwFdNFfebjWcmADyGVFMQ00sLp+ykk9ZCYI9grYWY=";
++    hash = "sha256-5JwD1vPAKZlgnl6vfmqgl/jJBHWi8OGsVFJM4ofe6DM=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [
+     autoreconfHook
+     flex
+     bison
++    pkg-config
+   ];
+ 
+   meta = {
