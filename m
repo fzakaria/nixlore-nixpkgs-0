@@ -1,19 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: fix build for < 9.10 on darwin
-Date: Sun, 10 May 2026 15:51:41 +0000
-Message-ID: <517899.r4259568398@nixpkgs.nixlore.dev>
-In-Reply-To: <517899@nixpkgs.nixlore.dev>
-References: <517899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-routing: 0.4.2 -> 0.4.3
+Date: Sun, 10 May 2026 15:56:00 +0000
+Message-ID: <517967.merged.1778428560@nixpkgs.nixlore.dev>
+In-Reply-To: <517967@nixpkgs.nixlore.dev>
+References: <517967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517899#pullrequestreview-4259568398
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517967
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and LGTM!
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Merged into master as 7069c01d27c2dc753e73d9221e3c2ea08cfe82ec.
