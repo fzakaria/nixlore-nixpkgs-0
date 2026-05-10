@@ -1,15 +1,15 @@
-From: "enzuru" <enzuru@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: fix greeter
-Date: Sun, 10 May 2026 05:18:08 +0000
-Message-ID: <517777.c4414506658@nixpkgs.nixlore.dev>
-In-Reply-To: <517777@nixpkgs.nixlore.dev>
-References: <517777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: mark as vulnerable to XSS
+Date: Sun, 10 May 2026 05:35:13 +0000
+Message-ID: <517614.merged.1778391313@nixpkgs.nixlore.dev>
+In-Reply-To: <517614@nixpkgs.nixlore.dev>
+References: <517614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517777#issuecomment-4414506658
-X-GitHub-Login: enzuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517614
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @nekowinston the much smaller patch worked, I've updated this PR accordingly
+Merged into release-25.11 as 4313845eac495ff859ec398ba0bc1e13ab12e914.
