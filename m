@@ -1,21 +1,16 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: reduce // merges, optimize ++ chains across hot paths
-Date: Sat, 09 May 2026 14:08:59 +0000
-Message-ID: <506793.c4412710289@nixpkgs.nixlore.dev>
-In-Reply-To: <506793@nixpkgs.nixlore.dev>
-References: <506793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pillow: 12.1.1 -> 12.2.0
+Date: Sun, 10 May 2026 17:04:10 +0000
+Message-ID: <506957.c4415846896@nixpkgs.nixlore.dev>
+In-Reply-To: <506957@nixpkgs.nixlore.dev>
+References: <506957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506793#issuecomment-4412710289
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506957#issuecomment-4415846896
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xokdvium fair point. Wall-time, merge-base (`8d92991`) vs tip (`a80e110`), hyperfine 1.20, Nix 2.34.6, `nix-instantiate --eval --strict --readonly-mode --option eval-cache false`:
-
-**`hello.drvPath`** (n=100): median 378.3 → 375.9 ms (**-0.6%**), min 368.8 → 367.9 ms.
-
-**`python3Packages.*` drvPath force** (10,216 derivations, n=10): mean 20.238 → 20.084 s (**-0.76%**), min 20.085 → 19.966 s.
-
-So you're right — the wall-time delta is well below what `nrOpUpdates -8.96%` suggests. Skipped full top-level forcing (~3 min/run); extrapolating I'd expect ≤1% there too.
+Successfully created backport PR for `staging-25.11`:
+- #518771
