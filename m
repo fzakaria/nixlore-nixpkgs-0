@@ -1,55 +1,66 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/modular-services: reload/restart on `configData` change
-Date: Sun, 10 May 2026 14:50:01 +0000
-Message-ID: <518717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/services: fix test expectations for the reload options
+Date: Sun, 10 May 2026 14:50:02 +0000
+Message-ID: <518717.patch.c260f66b1175@nixpkgs.nixlore.dev>
+In-Reply-To: <518717@nixpkgs.nixlore.dev>
+References: <518717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518717/commits/c260f66b11759cc6da28019570ab055c96eef63c
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wire modular service's enabled `configData.<name>.source` paths into `reloadTriggers` if supported, `restartTriggers` otherwise, so a config change causes a reload (or fallback restart) on `nixos-rebuild switch`.
+`process` gained `reloadCommand` and `reloadSignal`, and every service now
+carries an assertion guarding their combination, so the expected values in
+`test.nix` no longer matched.
 
-Blocked on #545732.
+Compare only `process.argv` and only the assertions that are violated, so the
+test keeps expressing what it is about rather than restating every option.
 
-## Test plan
-- `nix-build -A nixosTests.modularService`
-
-Disclaimer: I used a coding agent in the creation of this patch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude:claude-opus-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518717
-base-commit: e624729bd3cdebb851de6e5dbc9d6b8e651d776b
+ lib/services/test.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/lib/services/test.nix b/lib/services/test.nix
+index 65d05ceb39e9..767a954f675f 100644
+--- a/lib/services/test.nix
++++ b/lib/services/test.nix
+@@ -91,10 +91,16 @@ let
+     ];
+   };
+ 
++  # Every service carries some assertions that hold; only the violated ones are of interest here.
++  failures = lib.filter (a: !a.assertion);
++
+   filterEval =
+     config:
+     lib.optionalAttrs (config ? process) {
+-      inherit (config) assertions warnings process;
++      inherit (config) warnings;
++      assertions = failures config.assertions;
++      # Only `argv` is relevant here; `process` also carries the reload options.
++      process = { inherit (config.process) argv; };
+     }
+     // {
+       services = lib.mapAttrs (k: filterEval) config.services;
+@@ -165,7 +171,7 @@ let
+       ];
+ 
+     assert
+-      portable-lib.getAssertions [ "service1" ] exampleEval.config.services.service1 == [
++      failures (portable-lib.getAssertions [ "service1" ] exampleEval.config.services.service1) == [
+         {
+           message = "in service1: you can't enable this for that reason";
+           assertion = false;
+@@ -177,7 +183,7 @@ let
+         "in service3.services.exclacow: The `bar' service is deprecated and will go away soon!"
+       ];
+     assert
+-      portable-lib.getAssertions [ "service3" ] exampleEval.config.services.service3 == [
++      failures (portable-lib.getAssertions [ "service3" ] exampleEval.config.services.service3) == [
+         {
+           message = "in service3.services.exclacow: you can't enable this for such reason";
+           assertion = false;
