@@ -1,58 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.letpot: 0.6.4 -> 0.7.0
-Date: Sun, 10 May 2026 21:28:20 +0000
-Message-ID: <518857.patch.e67dfe2f9a71@nixpkgs.nixlore.dev>
-In-Reply-To: <518857@nixpkgs.nixlore.dev>
-References: <518857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opencode: 1.14.35 -> 1.14.46
+Date: Sun, 10 May 2026 21:32:37 +0000
+Message-ID: <518858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518857/commits/e67dfe2f9a7195518f9af5aa6567d0f5d83ec951
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518858
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpelgrom/python-letpot/compare/v0.6.4...v0.7.0
+https://github.com/anomalyco/opencode/releases/tag/v1.14.46
 
-Changelog: https://github.com/jpelgrom/python-letpot/releases/tag/v0.7.0
+Fixes #517698
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR (launched async, results will post as comment). See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+- [x] Tested basic functionality of all binary files (`./result/bin/opencode --version` verified).
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+
 ---
- pkgs/development/python-modules/letpot/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/letpot/default.nix b/pkgs/development/python-modules/letpot/default.nix
-index c6264c7e047a..1c387e36810d 100644
---- a/pkgs/development/python-modules/letpot/default.nix
-+++ b/pkgs/development/python-modules/letpot/default.nix
-@@ -3,6 +3,7 @@
-   aiomqtt,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  freezegun,
-   lib,
-   poetry-core,
-   pytest-asyncio,
-@@ -11,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "letpot";
--  version = "0.6.4";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jpelgrom";
-     repo = "python-letpot";
-     tag = "v${version}";
--    hash = "sha256-ayNgRJb+/hfxxfLQv+RyKiOaYHK50ZrROeeDAsAGCVE=";
-+    hash = "sha256-w4WS0AyNd4dNtA/fBKieDW2YXwBFltRkJvaGemRjsv4=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -31,6 +32,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "letpot" ];
- 
-   nativeCheckInputs = [
-+    freezegun
-     pytest-asyncio
-     pytestCheckHook
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/518858
+base-commit: 1d84065a2c9ca0c0c4610f66195ac66b1b8e55f7
