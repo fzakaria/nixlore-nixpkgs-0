@@ -1,59 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.labgrid: fix test_help under python 3.14
-Date: Sun, 10 May 2026 15:06:00 +0000
-Message-ID: <518712.c4415603647@nixpkgs.nixlore.dev>
-In-Reply-To: <518712@nixpkgs.nixlore.dev>
-References: <518712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meshlab: Add geospatial team
+Date: Sun, 10 May 2026 15:07:13 +0000
+Message-ID: <518723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518712#issuecomment-4415603647
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518723
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nim65s @yzx9 please point out if you have anything against @NixOS/geospatial being a maintainance team for Meshlab.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 518712`
-Commit: [`3f3a6f63152550e4b52f1fb9179f668fae8d0b85`](https://github.com/NixOS/nixpkgs/commit/3f3a6f63152550e4b52f1fb9179f668fae8d0b85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f3a6f63152550e4b52f1fb9179f668fae8d0b85..pull/518712/head))
-Merge: [`8cf968886ad546f06b57db439a210a10825bdaf2`](https://github.com/NixOS/nixpkgs/commit/8cf968886ad546f06b57db439a210a10825bdaf2)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25631869874
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.labgrid
-- python313Packages.labgrid.dist
-- python314Packages.labgrid
-- python314Packages.labgrid.dist
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.labgrid
-- python313Packages.labgrid.dist
-- python314Packages.labgrid
-- python314Packages.labgrid.dist
-- tests.config-nix-unit
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tests.config-nix-unit
+GitHub: https://github.com/NixOS/nixpkgs/pull/518723
+base-commit: e738fea84691780c5b123f7620dbc7e558b9a5e4
