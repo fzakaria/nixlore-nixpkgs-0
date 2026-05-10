@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Exiftool JPEG/QuickTime/MOV/MP4 GM.pm Process_mrld code injection
-Date: Sun, 10 May 2026 19:41:27 +0000
-Message-ID: <515845.closed.1778442087@nixpkgs.nixlore.dev>
-In-Reply-To: <515845@nixpkgs.nixlore.dev>
-References: <515845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 13.52 -> 13.58
+Date: Sun, 10 May 2026 19:42:04 +0000
+Message-ID: <515897.c4416173395@nixpkgs.nixlore.dev>
+In-Reply-To: <515897@nixpkgs.nixlore.dev>
+References: <515897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515845
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515897#issuecomment-4416173395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.11`:
+- #518822
