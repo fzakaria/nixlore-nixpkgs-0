@@ -1,65 +1,50 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS NSSF nnssf-handler.c denial of service
-Date: Sun, 10 May 2026 16:16:16 +0000
-Message-ID: <518745@nixpkgs.nixlore.dev>
+Subject: apko dirFS has a symlink-following path traversal that allows multiple entry points to escape the build root
+Date: Sun, 10 May 2026 16:16:18 +0000
+Message-ID: <518746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518746
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8120](https://nvd.nist.gov/vuln/detail/CVE-2026-8120)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1449)
-- affected package maintainers: cc @Bot-wxt1221, @xddxdd
+- [CVE-2026-42574](https://nvd.nist.gov/vuln/detail/CVE-2026-42574)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1450)
+- affected package maintainers: cc @06kellyjac, @developer-guy
 
 ## Description
 
-A flaw has been found in Open5GS up to 2.7.7. The affected element is the function nssf_nnrf_nsselection_handle_get_from_amf_or_vnssf of the file /src/nssf/nnssf-handler.c of the component NSSF. Executing a manipulation can lead to denial of service. The attack can be executed remotely. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.
+apko allows users to build and publish OCI container images built from apk packages. From version 0.14.8 to before version 1.2.5, a crafted .apk could install a TypeSymlink tar entry whose target pointed outside the build root, and a subsequent directory-creation or file-write entry in the same or later archive could traverse that symlink to reach host paths the build user could write to. This issue has been patched in version 1.2.5.
 
 ## References
 
-- [VDB-361907 | Open5GS NSSF nnssf-handler.c denial of service](https://vuldb.com/vuln/361907) (`technical-description`, `vdb-entry`)
-- https://github.com/open5gs/open5gs/issues/4432 (`issue-tracking`, `exploit`)
+- [https://github.com/chainguard-dev/apko/security/advisories/GHSA-qq3r-w4hj-gjp6](https://github.com/chainguard-dev/apko/security/advisories/GHSA-qq3r-w4hj-gjp6) (`x_refsource_CONFIRM`)
+- [https://github.com/chainguard-dev/apko/pull/2187](https://github.com/chainguard-dev/apko/pull/2187) (`x_refsource_MISC`)
+- [https://github.com/chainguard-dev/apko/commit/f5a96e1299ac81c7ea9441705ec467688086f442](https://github.com/chainguard-dev/apko/commit/f5a96e1299ac81c7ea9441705ec467688086f442) (`x_refsource_MISC`)
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
-- CVSS version (CVSS): 4.0
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
 Affected packages
-- `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
+- `apko` (1.1.9@nixos-25.11, 1.2.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/518745
+GitHub: https://github.com/NixOS/nixpkgs/issues/518746
