@@ -1,13 +1,13 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fumis: init at 0.4.0
-Date: Sun, 10 May 2026 05:25:01 +0000
-Message-ID: <518583.c4414518225@nixpkgs.nixlore.dev>
-In-Reply-To: <518583@nixpkgs.nixlore.dev>
-References: <518583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motrix-next: 3.8.5 -> 3.8.9
+Date: Sun, 10 May 2026 05:26:44 +0000
+Message-ID: <518577.c4414521189@nixpkgs.nixlore.dev>
+In-Reply-To: <518577@nixpkgs.nixlore.dev>
+References: <518577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518583#issuecomment-4414518225
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518577#issuecomment-4414521189
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,32 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 518583`
-Commit: [`72892e49325d04209125258769034d253dae0a37`](https://github.com/NixOS/nixpkgs/commit/72892e49325d04209125258769034d253dae0a37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72892e49325d04209125258769034d253dae0a37..pull/518583/head))
-Merge: [`a2c5403aef5da4742f1abfac601c012281d2d0fc`](https://github.com/NixOS/nixpkgs/commit/a2c5403aef5da4742f1abfac601c012281d2d0fc)
+Command: `nixpkgs-review pr 518577`
+Commit: [`197cdb60de8e88f11cdd882c9e9529f772ceb0b8`](https://github.com/NixOS/nixpkgs/commit/197cdb60de8e88f11cdd882c9e9529f772ceb0b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/197cdb60de8e88f11cdd882c9e9529f772ceb0b8..pull/518577/head))
+Merge: [`4a0004b85eb6930c6b66ff528d3c2b0fea82aa2c`](https://github.com/NixOS/nixpkgs/commit/4a0004b85eb6930c6b66ff528d3c2b0fea82aa2c)
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25620633438
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/25620395361
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.fumis
-- python313Packages.fumis.dist
-- python314Packages.fumis
-- python314Packages.fumis.dist
+- motrix-next
 - tests.config-nix-unit
-- tests.home-assistant-components.fumis
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.fumis
-- python313Packages.fumis.dist
-- python314Packages.fumis
-- python314Packages.fumis.dist
+- motrix-next
 - tests.config-nix-unit
-- tests.home-assistant-components.fumis
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- motrix-next
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- motrix-next
+- tests.config-nix-unit
