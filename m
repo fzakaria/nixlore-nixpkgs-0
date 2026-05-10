@@ -1,12 +1,12 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] COSMIC: enable __structuredAttrs and strictDeps
-Date: Sun, 10 May 2026 08:12:33 +0000
-Message-ID: <518601.c4414809328@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2026 08:14:40 +0000
+Message-ID: <518601.c4414812986@nixpkgs.nixlore.dev>
 In-Reply-To: <518601@nixpkgs.nixlore.dev>
 References: <518601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601#issuecomment-4414809328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601#issuecomment-4414812986
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 518601 --extra-nixpkgs-config '{ allowBroken = false
 Commit: `1fbad43f3c2e72c2d2f37861b6d0d68f823ed78e`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :white_check_mark: 4 tests built:
 
