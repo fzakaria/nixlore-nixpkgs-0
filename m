@@ -1,53 +1,42 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] gitsign: 0.13.0 -> 0.16.0
-Date: Sun, 10 May 2026 12:22:59 +0000
-Message-ID: <518678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gitsign: 0.13.0 -> 0.14.0
+Date: Sun, 10 May 2026 12:23:00 +0000
+Message-ID: <518678.patch.6e9e72378ead@nixpkgs.nixlore.dev>
+In-Reply-To: <518678@nixpkgs.nixlore.dev>
+References: <518678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518678/commits/6e9e72378ead347bf061cef3e365027b1c4ae74f
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sigstore/gitsign/releases/tag/v0.13.0
-https://github.com/sigstore/gitsign/releases/tag/v0.14.0
-https://github.com/sigstore/gitsign/releases/tag/v0.15.1
-https://github.com/sigstore/gitsign/releases/tag/v0.16.0
-
-Fixes https://github.com/sigstore/gitsign/security/advisories/GHSA-7c37-gx6w-8vc5 and https://github.com/sigstore/gitsign/security/advisories/GHSA-7rmh-48mx-2vwc
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 4c7a3428244a3df1737a900647e71333fd1c8e9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518678
-base-commit: 6bf367745a66cc0a986b1d94edeb70f9c514e406
+ pkgs/by-name/gi/gitsign/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitsign/package.nix b/pkgs/by-name/gi/gitsign/package.nix
+index 8b4a7f4e1e1d..4c4c35725199 100644
+--- a/pkgs/by-name/gi/gitsign/package.nix
++++ b/pkgs/by-name/gi/gitsign/package.nix
+@@ -10,15 +10,15 @@
+ 
+ buildGoModule rec {
+   pname = "gitsign";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = "gitsign";
+     rev = "v${version}";
+-    hash = "sha256-sxkQOqlCgS/QFfRN5Rtdih2zjiGHY6H9Kjlw0Q74W2A=";
++    hash = "sha256-jqWMZATeimmgyb0yD5dzp9h31c9RaClpH2cA+bvhxpg=";
+   };
+-  vendorHash = "sha256-CvswCIczi+MyHsluz39CnfVJEcc49wkEby67qHxv+wI=";
++  vendorHash = "sha256-NZvJGexfCjxCQI8R/thv0Z2PaMNSkkGmyPUFJyYxdgM=";
+ 
+   subPackages = [
+     "."
