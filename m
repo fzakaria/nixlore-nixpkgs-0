@@ -1,27 +1,29 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] still: init at 0.0.9
-Date: Sun, 10 May 2026 12:37:56 +0000
-Message-ID: <518410.rc3214854953@nixpkgs.nixlore.dev>
-In-Reply-To: <518410.rc3214362092@nixpkgs.nixlore.dev>
-References: <518410@nixpkgs.nixlore.dev> <518410.rc3214362092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdwatch: 0.1.24 -> 0.2.0
+Date: Sun, 10 May 2026 12:38:24 +0000
+Message-ID: <518281.c4415303414@nixpkgs.nixlore.dev>
+In-Reply-To: <518281@nixpkgs.nixlore.dev>
+References: <518281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518410#discussion_r3214854953
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518281#issuecomment-4415303414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/still/package.nix b/pkgs/by-name/st/still/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Freeze the screen of a Wayland compositor until a provided command exits";
-> +    homepage = "https://github.com/faergeek/still";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = [ lib.maintainers.fazzi ];
-> +  };
+@x123 wants to merge this PR.
 
-you're right. corrected
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: x123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: x123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
