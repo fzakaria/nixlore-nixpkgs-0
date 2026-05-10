@@ -1,15 +1,23 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "nic11" <nic11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libminc: 2.4.07 -> 2.5.0
-Date: Sun, 10 May 2026 20:09:47 +0000
-Message-ID: <518727.c4416232096@nixpkgs.nixlore.dev>
-In-Reply-To: <518727@nixpkgs.nixlore.dev>
-References: <518727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove Mesa dependencies
+Date: Sun, 10 May 2026 20:28:03 +0000
+Message-ID: <518611.rc3215467352@nixpkgs.nixlore.dev>
+In-Reply-To: <518611.patch.0c816328ae81@nixpkgs.nixlore.dev>
+References: <518611@nixpkgs.nixlore.dev> <518611.patch.0c816328ae81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518727#issuecomment-4416232096
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518611#discussion_r3215467352
+X-GitHub-Login: nic11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review failures (minc_tools, minc_widgets, conglomerate) failing due to unrelated minc_tools breakage.
+> diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+> @@ -179,7 +178,6 @@ let
+>        pkgs.libxi
+>        pkgs.libxkbcommon
+>        pkgs.libxslt
+> -      pkgs.mesa
+>        pkgs.mesa-demos
+
+I'm just a random guy passing by, but `mesa-demos` probably should not be here either
