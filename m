@@ -1,53 +1,97 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nodriver: fix non-utf-8 source byte for python 3.14
-Date: Sun, 10 May 2026 12:40:24 +0000
-Message-ID: <518690.patch.d4114c7cf814@nixpkgs.nixlore.dev>
-In-Reply-To: <518690@nixpkgs.nixlore.dev>
-References: <518690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hullcaster: 0.2.0 -> 0.3.0
+Date: Sun, 10 May 2026 12:40:25 +0000
+Message-ID: <518681.c4415307226@nixpkgs.nixlore.dev>
+In-Reply-To: <518681@nixpkgs.nixlore.dev>
+References: <518681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518690/commits/d4114c7cf814840f921c4450bb429fb1c9bc29f7
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518681#issuecomment-4415307226
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nodriver/default.nix  |  5 +++++
- .../nodriver/python-3.14-network-py-encoding.patch    | 11 +++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/nodriver/python-3.14-network-py-encoding.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/nodriver/default.nix b/pkgs/development/python-modules/nodriver/default.nix
-index fa728fcda1d2..8dd60efd35ce 100644
---- a/pkgs/development/python-modules/nodriver/default.nix
-+++ b/pkgs/development/python-modules/nodriver/default.nix
-@@ -18,6 +18,11 @@ buildPythonPackage rec {
-     hash = "sha256-SsjNiLavEzwm3BV/t49asXRipZtKDaMwTjrxK75LQ0M=";
-   };
- 
-+  patches = [
-+    # https://github.com/ultrafunkamsterdam/nodriver/pull/36
-+    ./python-3.14-network-py-encoding.patch
-+  ];
-+
-   dependencies = [
-     deprecated
-     mss
-diff --git a/pkgs/development/python-modules/nodriver/python-3.14-network-py-encoding.patch b/pkgs/development/python-modules/nodriver/python-3.14-network-py-encoding.patch
-new file mode 100644
-index 000000000000..7c1d18787ab8
---- /dev/null
-+++ b/pkgs/development/python-modules/nodriver/python-3.14-network-py-encoding.patch
-@@ -0,0 +1,11 @@
-+--- a/nodriver/cdp/network.py
-++++ b/nodriver/cdp/network.py
-+@@ -1362,7 +1362,7 @@
-+     #: Cookie expiration date as the number of seconds since the UNIX epoch.
-+     #: The value is set to -1 if the expiry date is not set.
-+     #: The value can be null for values that cannot be represented in
-+-    #: JSON (±Inf).
-++    #: JSON (Â±Inf).
-+     expires: typing.Optional[float] = None
-+ 
-+     #: Cookie SameSite type.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518681`
+Commit: [`22e73ceb2bd340a745ab156ce820a4cbd634eb43`](https://github.com/NixOS/nixpkgs/commit/22e73ceb2bd340a745ab156ce820a4cbd634eb43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22e73ceb2bd340a745ab156ce820a4cbd634eb43..pull/518681/head))
+Merge: [`e5f9e8aabac87e1e1f6e3215784e9b9887f7e0c6`](https://github.com/NixOS/nixpkgs/commit/e5f9e8aabac87e1e1f6e3215784e9b9887f7e0c6)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25628731301
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-518681-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/v495n4426abzgyrf25d8fh5bhs8ak0w7-hullcaster-0.3.0 \
+  /nix/store/kn754dszkgxv5pm1ylz7cyzyisy91qxi-config-nix-unit
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-518681-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/k0rid4qq5jhhcbhyyrky085ah7qa8qhb-hullcaster-0.3.0 \
+  /nix/store/8wz50r1fql4i6d25jnchivadxszjfsba-config-nix-unit
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-518681-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/m5d81s4yl03yh665crnnacszqkxlagyc-config-nix-unit
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-518681-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/r7k474qbl329i6nq083qrfql2129hz8q-config-nix-unit
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hullcaster
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hullcaster
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
