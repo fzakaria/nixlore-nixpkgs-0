@@ -1,29 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1777624460-g8bb2f0 -> 0.0.1778343260-gb9a37d
-Date: Sun, 10 May 2026 16:57:24 +0000
-Message-ID: <518465.c4415832970@nixpkgs.nixlore.dev>
-In-Reply-To: <518465@nixpkgs.nixlore.dev>
-References: <518465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbouncer: 1.25.1 -> 1.25.2
+Date: Sun, 10 May 2026 17:00:23 +0000
+Message-ID: <518233.r4259656821@nixpkgs.nixlore.dev>
+In-Reply-To: <518233@nixpkgs.nixlore.dev>
+References: <518233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518465#issuecomment-4415832970
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518233#pullrequestreview-4259656821
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keegancsmith wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: keegancsmith is a maintainer of all touched packages on the master branch.
+changelog: https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_25_2
+diff: https://github.com/pgbouncer/pgbouncer/compare/pgbouncer_1_25_1...pgbouncer_1_25_2
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Changes LGTM.
+
+nixpkgs-review
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518233`
+Commit: [`78f08517872118be75fdbc456d239014e6385d24`](https://github.com/NixOS/nixpkgs/commit/78f08517872118be75fdbc456d239014e6385d24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78f08517872118be75fdbc456d239014e6385d24..pull/518233/head))
+Merge: [`137b659f7c5141f1a031803cefa16cd59d321316`](https://github.com/NixOS/nixpkgs/commit/137b659f7c5141f1a031803cefa16cd59d321316)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/25634166924
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgbouncer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgbouncer
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgbouncer
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgbouncer
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
