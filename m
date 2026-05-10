@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otel-tui: 0.7.1 -> 0.7.2
-Date: Sun, 10 May 2026 10:41:33 +0000
-Message-ID: <518649.patch.9a22df0baed2@nixpkgs.nixlore.dev>
-In-Reply-To: <518649@nixpkgs.nixlore.dev>
-References: <518649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free42: 3.3.11 -> 3.3.12
+Date: Sun, 10 May 2026 10:42:53 +0000
+Message-ID: <518632.c4415084198@nixpkgs.nixlore.dev>
+In-Reply-To: <518632@nixpkgs.nixlore.dev>
+References: <518632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518649/commits/9a22df0baed282973ed7bf0b0bb19b3a1217300c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518632#issuecomment-4415084198
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/otel-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ot/otel-tui/package.nix b/pkgs/by-name/ot/otel-tui/package.nix
-index a33b813dfd54..6586c5854013 100644
---- a/pkgs/by-name/ot/otel-tui/package.nix
-+++ b/pkgs/by-name/ot/otel-tui/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "otel-tui";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "ymtdzzz";
-     repo = "otel-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+OvbBmFGyS5tpFtgn1DDxWp+LD5BAl9ojSIDGokfcRk=";
-+    hash = "sha256-teTV4i27Xjf5E1/2C1e8HFf6Tkct2wgZZfu9SSM18II=";
-   };
- 
--  vendorHash = "sha256-2cH4DYogEfVywynfpZk6XfaiZaNyzbsDiwGSwolREPQ=";
-+  vendorHash = "sha256-5ki/hR809LmMEHV8Mb7n2nEETAZR2Qs29AW5vvSzuu4=";
- 
-   env.GOWORK = "off";
- 
+I don't know what rebuilding `tests.config-nix-unit` is about, but it's unrelated
