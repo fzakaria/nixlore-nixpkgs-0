@@ -1,50 +1,55 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mago: 1.19.0 -> 1.23.0; adopt
-Date: Sun, 10 May 2026 09:05:10 +0000
-Message-ID: <518622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mago: 1.19.0 -> 1.23.0
+Date: Sun, 10 May 2026 09:05:11 +0000
+Message-ID: <518622.patch.2b85d4d8da51@nixpkgs.nixlore.dev>
+In-Reply-To: <518622@nixpkgs.nixlore.dev>
+References: <518622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518622/commits/2b85d4d8da51c4750bc75f9232da35e9024ef290
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.23.0 is not the latest version, but [anything newer than 1.23.0](https://github.com/carthage-software/mago/releases/tag/1.23.1) requires [rust 1.95.0, which is still in staging](https://nixpk.gs/pr-tracker.html?pr=510674) at the time of writing. Even though we can't update to latest, let's at least update somewhat, since there's quite a few bugfixes.
-
-I'd also like to help out with maintaining this package.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518622
-base-commit: eeac4f06ba6d4c5540c4838d13b31a2cbe0e104b
+ pkgs/by-name/ma/mago/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
+index 70fc78335250..f639ca0a2b48 100644
+--- a/pkgs/by-name/ma/mago/package.nix
++++ b/pkgs/by-name/ma/mago/package.nix
+@@ -9,17 +9,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mago";
+-  version = "1.19.0";
++  version = "1.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "carthage-software";
+     repo = "mago";
+     tag = finalAttrs.version;
+-    hash = "sha256-K3gUZjthTLWMCPnenaSc4jn2lznpWa9GiJ5s6Vus8I4=";
++    hash = "sha256-5rdmDbAqqHZU65C+lFHxV7T8//Tw8v8gQKSNbVHSlno=";
+     forceFetchGit = true; # Does not download all files otherwise
+   };
+ 
+-  cargoHash = "sha256-EjI/dpYnohUdd12qT/mB7rtPetgNTi7RNfOnSgeJxnM=";
++  cargoHash = "sha256-fOxfQTacb3ap5soCVtJnlFPSl3IH+Ju1pPs8xrFBVCw=";
+ 
+   env = {
+     # Get openssl-sys to use pkg-config
+@@ -38,7 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Toolchain for PHP that aims to provide a set of tools to help developers write better code";
+     homepage = "https://github.com/carthage-software/mago";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ hythera ];
++    maintainers = with lib.maintainers; [
++      hythera
++      patka
++    ];
+     mainProgram = "mago";
+   };
+ })
