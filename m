@@ -1,48 +1,32 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] various: fix `meta.changelog` in orphaned packages, batch 4 (and end of Python packages)
-Date: Sun, 10 May 2026 10:43:11 +0000
-Message-ID: <518650@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] python3Packages.pyproject-metadata: fix changelog
+Date: Sun, 10 May 2026 10:43:12 +0000
+Message-ID: <518650.patch.9be0204d33e1@nixpkgs.nixlore.dev>
+In-Reply-To: <518650@nixpkgs.nixlore.dev>
+References: <518650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/9be0204d33e100486c0a84106f8a0466bf725ec6
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of #514132
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+file was removed in 0.9.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518650
-base-commit: 135936480f84f5608aebe498db260ce5b4d45ef0
+ pkgs/development/python-modules/pyproject-metadata/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyproject-metadata/default.nix b/pkgs/development/python-modules/pyproject-metadata/default.nix
+index 625c65d4ccdd..81e67b50ce7d 100644
+--- a/pkgs/development/python-modules/pyproject-metadata/default.nix
++++ b/pkgs/development/python-modules/pyproject-metadata/default.nix
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "PEP 621 metadata parsing";
+     homepage = "https://github.com/FFY00/python-pyproject-metadata";
+-    changelog = "https://github.com/FFY00/python-pyproject-metadata/blob/${version}/CHANGELOG.rst";
++    changelog = "https://github.com/pypa/pyproject-metadata/releases/tag/${version}";
+     license = lib.licenses.mit;
+   };
+ }
