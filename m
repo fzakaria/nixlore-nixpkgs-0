@@ -1,63 +1,34 @@
-From: "PAEPCKE, Michael" <git@paepcke.de>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonar: init at v0.3.0
+Subject: [PATCH 0/1] xla: pin rules_go SDK metadata
 Date: Sun, 10 May 2026 19:29:52 +0000
-Message-ID: <518813.patch.f783cf8de620@nixpkgs.nixlore.dev>
-In-Reply-To: <518813@nixpkgs.nixlore.dev>
-References: <518813@nixpkgs.nixlore.dev>
+Message-ID: <518814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518813/commits/f783cf8de6203eda3512fefd92f39a92be6d8e83
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518814
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: PAEPCKE, Michael <git@paepcke.de>
----
- pkgs/by-name/so/sonar/package.nix | 37 +++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/so/sonar/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/so/sonar/package.nix b/pkgs/by-name/so/sonar/package.nix
-new file mode 100644
-index 000000000000..1b61013c2f1a
---- /dev/null
-+++ b/pkgs/by-name/so/sonar/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "sonar";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "raskrebs";
-+    repo = "sonar";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ucOIFws3fo94o5ziJDn8ldgWkpAuiUqW8A+MQdPNy3c=";
-+  };
-+
-+  vendorHash = "sha256-komX1AmHt2NoF1x6xsNa2RFkfVzOXfYEMPhT0zwMxjw=";
-+
-+  ldflags = [
-+    "-s -w -X github.com/raskrebs/sonar/internal/selfupdate.Version=v${finalAttrs.version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "CLI tool for inspecting and managing services listening on localhost ports";
-+    homepage = "https://github.com/raskrebs/sonar";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ paepcke ];
-+    mainProgram = "sonar";
-+  };
-+})
+`xla.deps` included `external/go_sdk/versions.json`, which rules_go downloaded from the live Go release manifest while resolving gRPC's Go toolchain. That file changes whenever Go publishes a release, so the fixed-output deps tar hash could become stale without any nixpkgs or XLA source change.
+
+Patch gRPC's `grpc_extra_deps.bzl` in the XLA source to call `go_download_sdk` with pinned SDK metadata for `go1.22.5.linux-amd64.tar.gz` instead of using `go_register_toolchains(version = "1.22.5")`, which performs the live manifest lookup.
+
+The resulting deps tar no longer contains `external/go_sdk/versions.json`.
+
+Fixes the hash instability issue identified in https://github.com/NixOS/nixpkgs/pull/517119#issuecomment-4415869175. cc @samestep @GaetanLepage 
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- For non-Linux: skipped
+- Tested, as applicable:
+  - [x] `nix-build --option builders "" -A xla.deps`
+  - [x] `nix-build --option builders "" --check -A xla.deps`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518814
+base-commit: aa5aa290e3f7d5d58ed9a9e6b45dcc652e2c2211
