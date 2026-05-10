@@ -1,47 +1,50 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kiosker-python-api: init at 1.2.9
-Date: Sun, 10 May 2026 05:17:45 +0000
-Message-ID: <518582.c4414506073@nixpkgs.nixlore.dev>
-In-Reply-To: <518582@nixpkgs.nixlore.dev>
-References: <518582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.fumis: init at 0.4.0
+Date: Sun, 10 May 2026 05:18:59 +0000
+Message-ID: <518583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518582#issuecomment-4414506073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518583
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- https://www.home-assistant.io/integrations/fumis/
+- https://pypi.org/project/fumis/
+- https://github.com/frenck/python-fumis
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 518582`
-Commit: [`91e02a10afaaa43e60a01e2651319a58180e2b11`](https://github.com/NixOS/nixpkgs/commit/91e02a10afaaa43e60a01e2651319a58180e2b11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91e02a10afaaa43e60a01e2651319a58180e2b11..pull/518582/head))
-Merge: [`95864cb00347c878c6ab08491c9cd34fdc82184d`](https://github.com/NixOS/nixpkgs/commit/95864cb00347c878c6ab08491c9cd34fdc82184d)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25620510120
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.kiosker-python-api
-- python313Packages.kiosker-python-api.dist
-- python314Packages.kiosker-python-api
-- python314Packages.kiosker-python-api.dist
-- tests.config-nix-unit
-- tests.home-assistant-components.kiosker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.kiosker-python-api
-- python313Packages.kiosker-python-api.dist
-- python314Packages.kiosker-python-api
-- python314Packages.kiosker-python-api.dist
-- tests.config-nix-unit
-- tests.home-assistant-components.kiosker
+GitHub: https://github.com/NixOS/nixpkgs/pull/518583
+base-commit: d1ebff6bf2f9e3c8e36c606a17009c11f9573fe6
