@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: 0.14.0 -> .0.10.3
-Date: Sun, 10 May 2026 08:39:39 +0000
-Message-ID: <518558.closed.1778402379@nixpkgs.nixlore.dev>
-In-Reply-To: <518558@nixpkgs.nixlore.dev>
-References: <518558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.1807 -> 0.24.1831
+Date: Sun, 10 May 2026 08:51:47 +0000
+Message-ID: <518621.c4414880540@nixpkgs.nixlore.dev>
+In-Reply-To: <518621@nixpkgs.nixlore.dev>
+References: <518621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518558
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518621#issuecomment-4414880540
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
