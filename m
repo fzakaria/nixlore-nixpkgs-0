@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: mark as vulnerable to XSS
-Date: Sun, 10 May 2026 05:35:13 +0000
-Message-ID: <517614.merged.1778391313@nixpkgs.nixlore.dev>
-In-Reply-To: <517614@nixpkgs.nixlore.dev>
-References: <517614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.beets: 2.10.0 -> 2.11.0
+Date: Sun, 10 May 2026 05:36:00 +0000
+Message-ID: <517618.merged.1778391360@nixpkgs.nixlore.dev>
+In-Reply-To: <517618@nixpkgs.nixlore.dev>
+References: <517618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517618
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4313845eac495ff859ec398ba0bc1e13ab12e914.
+Merged into master as 95068746bdc734f69e573e49d8781aff9876d0e6.
