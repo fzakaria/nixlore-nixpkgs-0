@@ -1,67 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mdtraj: disable more network tests
-Date: Sun, 10 May 2026 13:53:50 +0000
-Message-ID: <518704.c4415455671@nixpkgs.nixlore.dev>
-In-Reply-To: <518704@nixpkgs.nixlore.dev>
-References: <518704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.16.2 -> 11.17.0
+Date: Sun, 10 May 2026 13:54:36 +0000
+Message-ID: <518579.c4415457191@nixpkgs.nixlore.dev>
+In-Reply-To: <518579@nixpkgs.nixlore.dev>
+References: <518579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518704#issuecomment-4415455671
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518579#issuecomment-4415457191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@cdombroski wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cdombroski is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 518704`
-Commit: [`722ad843a4ca5a3bdb8ec86d0a172c150acc9655`](https://github.com/NixOS/nixpkgs/commit/722ad843a4ca5a3bdb8ec86d0a172c150acc9655) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/722ad843a4ca5a3bdb8ec86d0a172c150acc9655..pull/518704/head))
-Merge: [`dccdd37ad682d3799c44bbee996cb8315c86b0f0`](https://github.com/NixOS/nixpkgs/commit/dccdd37ad682d3799c44bbee996cb8315c86b0f0)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25630176960
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.mdtraj
-- python313Packages.mdtraj.dist
-- python314Packages.mdtraj
-- python314Packages.mdtraj.dist
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.mdtraj
-- python313Packages.mdtraj.dist
-- python314Packages.mdtraj
-- python314Packages.mdtraj.dist
-- tests.config-nix-unit
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.mdtraj
-- python313Packages.mdtraj.dist
-- python314Packages.mdtraj
-- python314Packages.mdtraj.dist
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.mdtraj
-- python313Packages.mdtraj.dist
-- python314Packages.mdtraj
-- python314Packages.mdtraj.dist
-- tests.config-nix-unit
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
