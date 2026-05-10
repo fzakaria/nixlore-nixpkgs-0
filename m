@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/69] rns: 1.2.4 -> 1.2.5
-Date: Sun, 10 May 2026 23:09:38 +0000
-Message-ID: <518877.patch.d485da291962@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/69] libsForQt5.qtstyleplugin-kvantum: 1.1.6 -> 1.1.7
+Date: Sun, 10 May 2026 23:09:39 +0000
+Message-ID: <518877.patch.b3f537697425@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/d485da291962d74efcdc00b612603d348aea9f79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/b3f5376974252293dfa8b32f5a8c66a475697ddb
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rns/default.nix | 4 ++--
+ pkgs/development/libraries/qtstyleplugin-kvantum/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 803e41dea896..a82a7a88bdd9 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rns";
--  version = "1.2.4";
-+  version = "1.2.5";
-   pyproject = true;
+diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+index 61be4606df9d..ca9a11ac16ea 100644
+--- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
++++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qtstyleplugin-kvantum${lib.optionalString isQt5 "5"}";
+-  version = "1.1.6";
++  version = "1.1.7";
  
    src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "Reticulum";
-     tag = finalAttrs.version;
--    hash = "sha256-HuHMRdwyA1A7JwhE7OcipZs3Ey952Y4TFa791AjdTD8=";
-+    hash = "sha256-FEpQiq6pnFGCMEGOikkf8QFRVPhlTf0X40foqCBfGpU=";
+     owner = "tsujan";
+     repo = "Kvantum";
+     rev = "V${finalAttrs.version}";
+-    hash = "sha256-5V8r8OylZb1hZI/8Yx7+KEUcyOpKxsL+r1loDj1Kdr0=";
++    hash = "sha256-S/oIkr0C4fj78ih8Tm6pKxlREEMLeF5Va7+3jC6bK3c=";
    };
  
-   patches = [
+   nativeBuildInputs = [
