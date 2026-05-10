@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.curated-tokenizers: 2.0.0 -> 2.0.0.dev0
-Date: Sun, 10 May 2026 10:30:45 +0000
-Message-ID: <518645.patch.e4730f7a5b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <518645@nixpkgs.nixlore.dev>
-References: <518645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove tmountain
+Date: Sun, 10 May 2026 10:34:30 +0000
+Message-ID: <518646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518645/commits/e4730f7a5b1d6fb2a49ea19dde6fdb39ff08ed25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518646
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/curated-tokenizers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Reasons
 
-diff --git a/pkgs/development/python-modules/curated-tokenizers/default.nix b/pkgs/development/python-modules/curated-tokenizers/default.nix
-index fd4a4888bca7..a545c48a13d9 100644
---- a/pkgs/development/python-modules/curated-tokenizers/default.nix
-+++ b/pkgs/development/python-modules/curated-tokenizers/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "curated-tokenizers";
--  version = "2.0.0";
-+  version = "2.0.0.dev0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "explosion";
-     repo = "curated-tokenizers";
-     tag = "v${version}";
--    hash = "sha256-VkDV/9c5b8TzYlthCZ38ufbrne4rihtkmkZ/gyAQXLE=";
-+    hash = "sha256-9mKbDTG45WvgMWtQ45X3fMfit42sxtVo7pg0uAIHMLs=";
-     fetchSubmodules = true;
-   };
- 
+- Last commented in [July 2021](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Atmountain)
+- Hasn't created any PRs / Issues since [April 2021](https://github.com/NixOS/nixpkgs/issues?q=author%3Atmountain)
+- About 0 [unanswered ](https://github.com/NixOS/nixpkgs/issues?q=involves%3Atmountain%20-commenter%3Atmountain%20-author%3Atmountain%20-reviewed-by%3Atmountain) PRs / Issues
+
+See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
+
+## Packages
+
+Those packages only have them as their maintainer and would need at least one new maintainer.
+
+- [ ] maelstrom
+- [ ] uchess
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518646
+base-commit: 135936480f84f5608aebe498db260ce5b4d45ef0
