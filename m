@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak6-client: 6.0.0-beta3.4 -> 6.0.0-beta4
-Date: Sun, 10 May 2026 00:03:32 +0000
-Message-ID: <517284.merged.1778371412@nixpkgs.nixlore.dev>
-In-Reply-To: <517284@nixpkgs.nixlore.dev>
-References: <517284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lycheeslicer: 7.6.4 -> 7.6.5
+Date: Sun, 10 May 2026 01:04:32 +0000
+Message-ID: <517298.c4414105018@nixpkgs.nixlore.dev>
+In-Reply-To: <517298@nixpkgs.nixlore.dev>
+References: <517298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517284
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517298#issuecomment-4414105018
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1440f33e3370186325172036bf7ad3b164a70dc.
+@NixOS/nixpkgs-merge-bot merge
