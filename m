@@ -1,50 +1,30 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/69] myanon: 0.8.1 -> 0.8.3
-Date: Sun, 10 May 2026 23:10:37 +0000
-Message-ID: <518877.patch.bd8e7c12deaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/69] cloudcompare: Add geospatial team
+Date: Sun, 10 May 2026 23:10:38 +0000
+Message-ID: <518877.patch.a853b19d7e46@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/bd8e7c12deaacdebbf923b25104f710ccfc804d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/a853b19d7e46b2bb439c7ce6a90ab201e4d658df
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/my/myanon/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/cloudcompare/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/my/myanon/package.nix b/pkgs/by-name/my/myanon/package.nix
-index 4ee77b11a39f..ef425790a231 100644
---- a/pkgs/by-name/my/myanon/package.nix
-+++ b/pkgs/by-name/my/myanon/package.nix
-@@ -5,23 +5,25 @@
-   autoreconfHook,
-   flex,
-   bison,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "myanon";
--  version = "0.8.1";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "ppomes";
-     repo = "myanon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HOWwFdNFfebjWcmADyGVFMQ00sLp+ykk9ZCYI9grYWY=";
-+    hash = "sha256-5JwD1vPAKZlgnl6vfmqgl/jJBHWi8OGsVFJM4ofe6DM=";
+diff --git a/pkgs/by-name/cl/cloudcompare/package.nix b/pkgs/by-name/cl/cloudcompare/package.nix
+index 799c9cb7e8c7..38a7216723ad 100644
+--- a/pkgs/by-name/cl/cloudcompare/package.nix
++++ b/pkgs/by-name/cl/cloudcompare/package.nix
+@@ -157,6 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://cloudcompare.org";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ nh2 ];
++    teams = [ lib.teams.geospatial ];
+     mainProgram = "CloudCompare";
+     platforms = with lib.platforms; linux; # only tested here; might work on others
    };
- 
-   nativeBuildInputs = [
-     autoreconfHook
-     flex
-     bison
-+    pkg-config
-   ];
- 
-   meta = {
