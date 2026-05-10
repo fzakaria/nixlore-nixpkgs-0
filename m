@@ -1,15 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] subxt: 0.44.2 -> 0.50.0
-Date: Sun, 10 May 2026 00:03:52 +0000
-Message-ID: <515998.c4414000265@nixpkgs.nixlore.dev>
-In-Reply-To: <515998@nixpkgs.nixlore.dev>
-References: <515998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 8983 -> 9080
+Date: Sun, 10 May 2026 00:15:18 +0000
+Message-ID: <515820.c4414019004@nixpkgs.nixlore.dev>
+In-Reply-To: <515820@nixpkgs.nixlore.dev>
+References: <515820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515998#issuecomment-4414000265
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515820#issuecomment-4414019004
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+confirmed GHA error safe to merge.
