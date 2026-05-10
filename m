@@ -1,46 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notesnook: 3.3.16 -> 3.3.17
-Date: Sun, 10 May 2026 22:54:37 +0000
-Message-ID: <518873.patch.bff290513233@nixpkgs.nixlore.dev>
-In-Reply-To: <518873@nixpkgs.nixlore.dev>
-References: <518873@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] luaPackages.luarocks_bootstrap: configure luarocks so it can set LUA_LIBDIR
+Date: Sun, 10 May 2026 22:54:59 +0000
+Message-ID: <518874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518873/commits/bff290513233d4a0d17961abe920ae6ce436b65e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518874
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/notesnook/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+https://github.com/luarocks/luarocks/blob/main/docs/creating_a_makefile_that_plays_nice_with_luarocks.md#creating-a-makefile-that-plays-nice-with-luarocks
 
-diff --git a/pkgs/by-name/no/notesnook/package.nix b/pkgs/by-name/no/notesnook/package.nix
-index 472c4e91cf83..622315d1e456 100644
---- a/pkgs/by-name/no/notesnook/package.nix
-+++ b/pkgs/by-name/no/notesnook/package.nix
-@@ -9,7 +9,7 @@
- 
- let
-   pname = "notesnook";
--  version = "3.3.16";
-+  version = "3.3.17";
- 
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "Unsupported system: ${system}";
-@@ -27,10 +27,10 @@ let
-     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
-     hash =
-       {
--        x86_64-linux = "sha256-zwAGZHNbD58s5dsn2N76VQJlyCuYUtNNEEMJJh/yxqc=";
--        aarch64-linux = "sha256-AEY1s7K/HKEmWYU16ibE3qXZL2EyETsr6Wzhz2hiSdk=";
--        x86_64-darwin = "sha256-HXcrlOwHqYASVobtoES1+A1jXvGBPI/hPNp3MSjSRjg=";
--        aarch64-darwin = "sha256-a4S/9U/wc9XGiWh1YS7AeEP3bAGwCLcgGWJ+qL7cTJA=";
-+        x86_64-linux = "sha256-AFy5hk7blipFBYAgxbMTJHITGtpaQGkSFFyUhB3TcCE=";
-+        aarch64-linux = "sha256-yLnhxnttlSf43jD0dlVLb5j6kXlUY3w5mLsC826z4rI=";
-+        x86_64-darwin = "sha256-d4lmmk4gYnpil/oPak7EohyJRjGx9kYmjopn1UxPR6U=";
-+        aarch64-darwin = "sha256-4E+UqZOm7NjHpvxIVnrnl5Og9xdMuuyzdwgiWeENZrg=";
-       }
-       .${system} or throwSystem;
-   };
+It cannot set LUA_LIBDIR as it says that it should be able to.
+
+This is because we are not providing the correct configureFlags https://github.com/luarocks/luarocks/blob/fc402072fca856f05e8ae09799cd6c2a2352dd17/configure#L131
+
+I cannot figure out how to get it to set LUALIB either, but it says that LUALIB is not always provided, and there is no such configure flag, or makefile directive to include it in the bootstrap config like there is for LUA_LIBDIR https://github.com/luarocks/luarocks/blob/fc402072fca856f05e8ae09799cd6c2a2352dd17/GNUmakefile#L55
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518874
+base-commit: 41e3cd9cdbe338fc70bae684db7385695c343c3d
