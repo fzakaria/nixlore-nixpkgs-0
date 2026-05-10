@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.oracle_oci: 8.12.0 -> 8.13.0
-Date: Sun, 10 May 2026 17:17:54 +0000
-Message-ID: <518775.patch.59c7aa5f00f9@nixpkgs.nixlore.dev>
-In-Reply-To: <518775@nixpkgs.nixlore.dev>
-References: <518775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fumis: init at 0.4.0
+Date: Sun, 10 May 2026 17:22:23 +0000
+Message-ID: <518583.c4415884639@nixpkgs.nixlore.dev>
+In-Reply-To: <518583@nixpkgs.nixlore.dev>
+References: <518583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518775/commits/59c7aa5f00f997da138ab25cc35c16458aa17d84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518583#issuecomment-4415884639
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a9020f2da0ae..60dba7fd6dff 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1049,11 +1049,11 @@
-     "vendorHash": null
-   },
-   "oracle_oci": {
--    "hash": "sha256-xB/wHvFmv14Lz1IR4+n7+l+RbRJCtDqZisLURK9IB4E=",
-+    "hash": "sha256-Yt46N9wVwgz8VbPSHQF1UQ4XT1ENIcE+yeKmO0JqnlM=",
-     "homepage": "https://registry.terraform.io/providers/oracle/oci",
-     "owner": "oracle",
-     "repo": "terraform-provider-oci",
--    "rev": "v8.12.0",
-+    "rev": "v8.13.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518583`
+Commit: [`e6490ee13ebb5834ebac29b0f3cd7425e291b9c0`](https://github.com/NixOS/nixpkgs/commit/e6490ee13ebb5834ebac29b0f3cd7425e291b9c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6490ee13ebb5834ebac29b0f3cd7425e291b9c0..pull/518583/head))
+Merge: [`3a9beca3bc49cae1647d9389ee150bb2bf5fff60`](https://github.com/NixOS/nixpkgs/commit/3a9beca3bc49cae1647d9389ee150bb2bf5fff60)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25634883724
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.fumis
+- python313Packages.fumis.dist
+- python314Packages.fumis
+- python314Packages.fumis.dist
+- tests.config-nix-unit
+- tests.home-assistant-components.fumis
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.fumis
+- python313Packages.fumis.dist
+- python314Packages.fumis
+- python314Packages.fumis.dist
+- tests.config-nix-unit
+- tests.home-assistant-components.fumis
