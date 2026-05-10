@@ -1,19 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xla: fix hash
-Date: Sun, 10 May 2026 20:44:33 +0000
-Message-ID: <517119.c4416303688@nixpkgs.nixlore.dev>
-In-Reply-To: <517119@nixpkgs.nixlore.dev>
-References: <517119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/invidious: replace sig-helper with companion
+Date: Sun, 10 May 2026 21:09:47 +0000
+Message-ID: <517475.r4259922904@nixpkgs.nixlore.dev>
+In-Reply-To: <517475@nixpkgs.nixlore.dev>
+References: <517475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517119#issuecomment-4416303688
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517475#pullrequestreview-4259922904
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/518814 to fix it
+Approved.
 
-> [samuela](https://github.com/samuela) no sorry; there might have been a clearer way I could have worded it but if you look back at the PR description you can see that that hash is for commit https://github.com/NixOS/nixpkgs/commit/ea686ef8f951f0e0c6473d450eedf909f9945cb3 in the past, not the current commit.
-
-ah yes i see now
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
