@@ -1,55 +1,32 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python3Packages.sqlalchemy_1_{3,4}: fix changelog
-Date: Sun, 10 May 2026 10:43:17 +0000
-Message-ID: <518650.patch.67442ffe599e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python3Packages.starlette-wtf: fix changelog
+Date: Sun, 10 May 2026 10:43:18 +0000
+Message-ID: <518650.patch.14975106908f@nixpkgs.nixlore.dev>
 In-Reply-To: <518650@nixpkgs.nixlore.dev>
 References: <518650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/67442ffe599e00ead4efb0e395e5ed8c18d5bc22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518650/commits/14975106908fa68edf4445c896656b2fe44744eb
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+moved from the file to GitHub's release notes
 ---
- pkgs/development/python-modules/sqlalchemy/1_3.nix | 6 +++++-
- pkgs/development/python-modules/sqlalchemy/1_4.nix | 8 +++++---
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/starlette-wtf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/1_3.nix b/pkgs/development/python-modules/sqlalchemy/1_3.nix
-index 19f181bae1cb..b57cd123a030 100644
---- a/pkgs/development/python-modules/sqlalchemy/1_3.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/1_3.nix
-@@ -76,7 +76,11 @@ buildPythonPackage (finalAttrs: {
-   pythonImportsCheck = [ "sqlalchemy" ];
+diff --git a/pkgs/development/python-modules/starlette-wtf/default.nix b/pkgs/development/python-modules/starlette-wtf/default.nix
+index 354188dfb264..52f07c7a667c 100644
+--- a/pkgs/development/python-modules/starlette-wtf/default.nix
++++ b/pkgs/development/python-modules/starlette-wtf/default.nix
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
  
    meta = {
--    changelog = "https://github.com/sqlalchemy/sqlalchemy/releases/tag/${finalAttrs.src.tag})";
-+    changelog =
-+      let
-+        shortVersion = lib.replaceString "." "" (lib.versions.majorMinor finalAttrs.version);
-+      in
-+      "https://github.com/sqlalchemy/sqlalchemy/blob/${finalAttrs.src.rev}/doc/build/changelog/changelog_${shortVersion}.rst";
-     description = "Database Toolkit for Python";
-     homepage = "https://github.com/sqlalchemy/sqlalchemy";
+     description = "Simple tool for integrating Starlette and WTForms";
+-    changelog = "https://github.com/muicss/starlette-wtf/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/amorey/starlette-wtf/releases/tag/${version}";
+     homepage = "https://github.com/muicss/starlette-wtf";
      license = lib.licenses.mit;
-diff --git a/pkgs/development/python-modules/sqlalchemy/1_4.nix b/pkgs/development/python-modules/sqlalchemy/1_4.nix
-index 15f939786f4c..c4d71b8624e3 100644
---- a/pkgs/development/python-modules/sqlalchemy/1_4.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/1_4.nix
-@@ -100,9 +100,11 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "sqlalchemy" ];
- 
-   meta = {
--    changelog = "https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_${
--      builtins.replaceStrings [ "." ] [ "_" ] version
--    }";
-+    changelog =
-+      let
-+        shortVersion = lib.replaceString "." "" (lib.versions.majorMinor version);
-+      in
-+      "https://github.com/sqlalchemy/sqlalchemy/blob/${src.rev}/doc/build/changelog/changelog_${shortVersion}.rst";
-     description = "Database Toolkit for Python";
-     homepage = "https://github.com/sqlalchemy/sqlalchemy";
-     license = lib.licenses.mit;
+   };
