@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pecan: 1.7.0 -> 1.8.0
-Date: Fri, 08 May 2026 16:04:52 +0000
-Message-ID: <499585.merged.1778256292@nixpkgs.nixlore.dev>
-In-Reply-To: <499585@nixpkgs.nixlore.dev>
-References: <499585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extism-js: build from source
+Date: Sun, 10 May 2026 13:12:44 +0000
+Message-ID: <500048.rc3214897497@nixpkgs.nixlore.dev>
+In-Reply-To: <500048.patch.cc5d4e9bc30c@nixpkgs.nixlore.dev>
+References: <500048@nixpkgs.nixlore.dev> <500048.patch.cc5d4e9bc30c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499585
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500048#discussion_r3214897497
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b42ce299baa840742f703f8e3dec4d3b033d377.
+> diff --git a/pkgs/by-name/ex/extism-js-core/package.nix b/pkgs/by-name/ex/extism-js-core/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  '';
+> +
+> +  cargoBuildFlags = [ "--package=js-pdk-core" ];
+> +
+> +  __structuredAttrs = true;
+> +
+> +  meta = {
+> +    changelog = "https://github.com/extism/js-pdk/releases/tag/v${finalAttrs.version}";
+
+```suggestion
+    changelog = "https://github.com/extism/js-pdk/releases/tag/${finalAttrs.src.tag}";
+```
