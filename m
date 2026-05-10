@@ -1,51 +1,42 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.qcs-api-client-common: skip test_refresh_interceptor on python 3.14
-Date: Sun, 10 May 2026 06:16:57 +0000
-Message-ID: <518599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qcs-api-client-common: skip test_refresh_interceptor on python 3.14
+Date: Sun, 10 May 2026 06:16:58 +0000
+Message-ID: <518599.patch.b51505ab7158@nixpkgs.nixlore.dev>
+In-Reply-To: <518599@nixpkgs.nixlore.dev>
+References: <518599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518599/commits/b51505ab71585f9938ebae51f11f4abbef8fedb5
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327158644)](https://hydra.nixos.org/build/327158644)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518599
-base-commit: 0eec7df66269d595db0b0bf5b379f6952833be62
+ .../python-modules/qcs-api-client-common/default.nix        | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/qcs-api-client-common/default.nix b/pkgs/development/python-modules/qcs-api-client-common/default.nix
+index d241f7d80576..1b5213b2a952 100644
+--- a/pkgs/development/python-modules/qcs-api-client-common/default.nix
++++ b/pkgs/development/python-modules/qcs-api-client-common/default.nix
+@@ -9,6 +9,7 @@
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
++  pythonAtLeast,
+   rustc,
+   rustPlatform,
+   syrupy,
+@@ -57,6 +58,11 @@ buildPythonPackage rec {
+     syrupy
+   ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.14") [
++    # asyncio.Future() in sync fixture has no implicit event loop on 3.14
++    "test_refresh_interceptor"
++  ];
++
+   meta = {
+     changelog = "https://github.com/rigetti/qcs-api-client-rust/blob/${src.tag}/qcs-api-client-common/CHANGELOG-py.md";
+     description = "Contains core QCS client functionality and middleware implementations";
