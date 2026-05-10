@@ -1,32 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/69] python3Packages.pyproject-metadata: fix changelog
-Date: Sun, 10 May 2026 23:10:19 +0000
-Message-ID: <518877.patch.efd91e96008b@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/69] python3Packages.pysnmpcrypto: fix changelog
+Date: Sun, 10 May 2026 23:10:20 +0000
+Message-ID: <518877.patch.e0aaedb23716@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/efd91e96008b58b1100c5d0d704450e87fb99212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/e0aaedb23716a2148e1de440a8687e08536465fc
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-file was removed in 0.9.0
 ---
- pkgs/development/python-modules/pyproject-metadata/default.nix | 2 +-
+ pkgs/development/python-modules/pysnmpcrypto/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyproject-metadata/default.nix b/pkgs/development/python-modules/pyproject-metadata/default.nix
-index 625c65d4ccdd..81e67b50ce7d 100644
---- a/pkgs/development/python-modules/pyproject-metadata/default.nix
-+++ b/pkgs/development/python-modules/pyproject-metadata/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pysnmpcrypto/default.nix b/pkgs/development/python-modules/pysnmpcrypto/default.nix
+index bcd1e2ebe58c..d37a494dad15 100644
+--- a/pkgs/development/python-modules/pysnmpcrypto/default.nix
++++ b/pkgs/development/python-modules/pysnmpcrypto/default.nix
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
    meta = {
-     description = "PEP 621 metadata parsing";
-     homepage = "https://github.com/FFY00/python-pyproject-metadata";
--    changelog = "https://github.com/FFY00/python-pyproject-metadata/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/pypa/pyproject-metadata/releases/tag/${version}";
-     license = lib.licenses.mit;
+     description = "Strong crypto support for Python SNMP library";
+     homepage = "https://github.com/lextudio/pysnmpcrypto";
+-    changelog = "https://github.com/lextudio/pysnmpcrypto/blob/${version}/CHANGES.txt";
++    changelog = "https://github.com/lextudio/pysnmpcrypto/blob/v${version}/CHANGES.txt";
+     license = lib.licenses.bsd2;
+     maintainers = [ ];
    };
- }
