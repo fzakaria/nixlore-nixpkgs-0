@@ -1,29 +1,23 @@
-From: "g-branden-robinson" <g-branden-robinson@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] groff: Add patch addressing performance regression
-Date: Sun, 10 May 2026 19:58:05 +0000
-Message-ID: <514498.c4416205516@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2026 20:51:35 +0000
+Message-ID: <514498.c4416318301@nixpkgs.nixlore.dev>
 In-Reply-To: <514498@nixpkgs.nixlore.dev>
 References: <514498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514498#issuecomment-4416205516
-X-GitHub-Login: g-branden-robinson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514498#issuecomment-4416318301
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @g-branden-robinson. One of the first things I tried when I found this issue and confirmed that it comes from `groff` is trying to render with `-rcR=0` like suggested in https://savannah.gnu.org/bugs/?68326, however the issue is that this changes the semantics of the rendered document. If I remember correctly I couldn't fully search text inside the document anymore with `less` (because now it is not rendered as a single page anymore), rendering the manpage useless.
+Hi, sorry for the radio silence on my end - I am hosting family right now.
 
-Wow, that's a surprise to me.
+I also took your advice to heart about pagination and so was waiting to see if there was a consensus about my edits to the man page generation before I decided whether the Savannah issue was concluded. 
 
-Ah, I think I might know what happened.  There are some things you can do in _less_(1) that cause it to stop buffering the file.  For instance, when I do this:
+I am sorry about giving you incomplete information on the Savannah issue - my experience with upstream maintainers in the past has been that maintainers strongly prefer not to deal with distributions and would much rather be handed an isolated testcase to wrangle. I certainly didn't expect a GNU maintainer to make an appearance in a Microsoft GitHub comment thread, which is at least partially why I didn't mention this issue :)
 
-```
-nroff -r cR=0 -man /tmp/branden/configuration.nix.5 -Ww | less -R
-```
+One concern I have about the proposed patch to the man page is that it relies on some internals of an.tmac which I don't believe are actually stable - I saw that some identifiers were renamed between groff 1.24.1 and current HEAD I think? These could potentially be addressed by a man.local script, but I haven't had time to look into where that is situated and whether it would be able to solve the problem durably. Of course, the man.local would also not be able to be distributed outside of NixOS, so the nix-Darwin issue remains.
 
-...start searching with `/tarta` immediately, then get impatient and hit Control+C after a second or less, and then try the search again, it doesn't work.  I guess _less_ closes the pipe upon interrupt?  Or every process in the pipeline a.k.a. process group got hit with the SIGINT and so `nroff` stopped _writing_ to the pipe.
-
-But, if I run the command again, retype the search and wait patiently for a few seconds, _less_ dutifully leaps forward to the end of the document where the only match is.
-
-Does the foregoing explain what you saw?
+I do think we are running into a pretty fundamental conflict between the intended use of groff (document typesetting) and the intended use of the nixos et al manual (large interactively searchable single page document) that is quite expected  culminating in these latency issues.
