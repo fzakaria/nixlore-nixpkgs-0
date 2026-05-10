@@ -1,40 +1,50 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Sun, 10 May 2026 05:35:12 +0000
-Message-ID: <518588.patch.4d8acc9b514c@nixpkgs.nixlore.dev>
-In-Reply-To: <518588@nixpkgs.nixlore.dev>
-References: <518588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.python-duco-client: init at 0.4.1
+Date: Sun, 10 May 2026 05:40:12 +0000
+Message-ID: <518589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518588/commits/4d8acc9b514c4d3f8a0a1e035c99f25842c69651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518589
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+- https://www.home-assistant.io/integrations/duco
+- https://pypi.org/project/python-duco-client/
+- https://github.com/ronaldvdmeer/python-duco-client
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 1d6ef8b616ab..14b13325b91d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1450,7 +1450,8 @@
-       ];
-     "earn_e_p1" =
-       ps: with ps; [
--      ]; # missing inputs: earn-e-p1
-+        earn-e-p1
-+      ];
-     "eastron" =
-       ps: with ps; [
-       ];
-@@ -7646,6 +7647,7 @@
-     "dwd_weather_warnings"
-     "dynalite"
-     "eafm"
-+    "earn_e_p1"
-     "easyenergy"
-     "ecobee"
-     "ecoforest"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518589
+base-commit: ae48d975aa968e1516d396aed81a291d594e00f1
