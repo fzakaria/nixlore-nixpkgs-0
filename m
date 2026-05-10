@@ -1,34 +1,37 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] home-assistant.tests.components.shell_command: re-enable test_non_text_stdout_capture
-Date: Sun, 10 May 2026 17:33:23 +0000
-Message-ID: <518777.patch.fb45929bc97e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] home-assistant.tests.components.nzbget: re-enable config_flow and init tests
+Date: Sun, 10 May 2026 17:33:24 +0000
+Message-ID: <518777.patch.6b6689e3e383@nixpkgs.nixlore.dev>
 In-Reply-To: <518777@nixpkgs.nixlore.dev>
 References: <518777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518777/commits/fb45929bc97e7f41f5b07e619e85ca10e78f43a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518777/commits/6b6689e3e3833e550056ea79d346c3bf2e6ea145
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed upstream in home-assistant/core#167466.
+Fixed upstream in home-assistant/core#167456.
 ---
- pkgs/servers/home-assistant/tests.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/servers/home-assistant/tests.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
 diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index 1b90ac5b1005..c32984813dca 100644
+index c32984813dca..42de467a80ac 100644
 --- a/pkgs/servers/home-assistant/tests.nix
 +++ b/pkgs/servers/home-assistant/tests.nix
-@@ -152,10 +152,6 @@ let
-       # 2026.5.0: after reload device is in loaded state instead of retry state
-       "test_usb_device_reactivity"
+@@ -118,13 +118,6 @@ let
+       "tests/components/minecraft_server/test_init.py"
+       "tests/components/minecraft_server/test_sensor.py"
      ];
--    shell_command = [
--      # tries to retrieve file from github
--      "test_non_text_stdout_capture"
+-    nzbget = [
+-      # type assertion fails due to introduction of parameterized type
+-      "tests/components/nzbget/test_config_flow.py::test_user_form"
+-      "tests/components/nzbget/test_config_flow.py::test_user_form_show_advanced_options"
+-      "tests/components/nzbget/test_config_flow.py::test_user_form_cannot_connect"
+-      "tests/components/nzbget/test_init.py::test_async_setup_raises_entry_not_ready"
 -    ];
-     zeroconf = [
-       # multicast socket bind, not possible in the sandbox
-       "test_subscribe_discovery"
+     overseerr = [
+       # imports broken future module
+       "tests/components/overseerr/test_event.py"
