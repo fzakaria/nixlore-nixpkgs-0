@@ -1,15 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: add option to prune all volumes when auto pruning
-Date: Sun, 10 May 2026 11:46:55 +0000
-Message-ID: <508604.r4259315467@nixpkgs.nixlore.dev>
-In-Reply-To: <508604@nixpkgs.nixlore.dev>
-References: <508604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
+Date: Sun, 10 May 2026 14:31:19 +0000
+Message-ID: <508784.c4415531337@nixpkgs.nixlore.dev>
+In-Reply-To: <508784@nixpkgs.nixlore.dev>
+References: <508784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508604#pullrequestreview-4259315467
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4415531337
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two small things about the documentation's style, rest looks good.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 508784`
+Commit: [`5dcd557699c8ef813e47148ba4dbaff6f84ea67b`](https://github.com/NixOS/nixpkgs/commit/5dcd557699c8ef813e47148ba4dbaff6f84ea67b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5dcd557699c8ef813e47148ba4dbaff6f84ea67b..pull/508784/head))
+Merge: [`f61ba98034ba72183b48eac44b2aaef9d036ec03`](https://github.com/NixOS/nixpkgs/commit/f61ba98034ba72183b48eac44b2aaef9d036ec03)
+
+Logs: https://github.com/pedorich-n/nixpkgs-review-gha/actions/runs/25630365435
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- netdata
+- netdataCloud
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- netdata
+- netdataCloud
+- tests.config-nix-unit
