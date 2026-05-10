@@ -1,48 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/69] tofu-ls: 0.4.1 -> 0.4.2
-Date: Sun, 10 May 2026 23:10:15 +0000
-Message-ID: <518877.patch.a576b4e3a9d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/69] python3Packages.pdf-oxide: cleanup
+Date: Sun, 10 May 2026 23:10:16 +0000
+Message-ID: <518877.patch.cac54f8cc3f3@nixpkgs.nixlore.dev>
 In-Reply-To: <518877@nixpkgs.nixlore.dev>
 References: <518877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/a576b4e3a9d87d8fbc38f5877a7dda76fd4e7249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518877/commits/cac54f8cc3f3bcea992d093cc79e3c2919825c8f
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/tofu-ls/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pdf-oxide/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/to/tofu-ls/package.nix b/pkgs/by-name/to/tofu-ls/package.nix
-index 68f67fff9ac8..151811fe2962 100644
---- a/pkgs/by-name/to/tofu-ls/package.nix
-+++ b/pkgs/by-name/to/tofu-ls/package.nix
-@@ -8,13 +8,15 @@
+diff --git a/pkgs/development/python-modules/pdf-oxide/default.nix b/pkgs/development/python-modules/pdf-oxide/default.nix
+index ab541f51dd6b..c625789e3069 100644
+--- a/pkgs/development/python-modules/pdf-oxide/default.nix
++++ b/pkgs/development/python-modules/pdf-oxide/default.nix
+@@ -1,7 +1,5 @@
+ {
+-  lib,
+   pkgs,
+-  fetchFromGitHub,
+   buildPythonPackage,
  
- buildGoModule (finalAttrs: {
-   pname = "tofu-ls";
--  version = "0.4.1";
-+  version = "0.4.2";
-+
+   # build-system
+@@ -22,6 +20,7 @@ buildPythonPackage (finalAttrs: {
+     ;
+ 
+   pyproject = true;
 +  __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "opentofu";
-     repo = "tofu-ls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-C38Iqk+1TplSeoZcdhskdtGYUqK1ABtInXQkPDnGCsg=";
-+    hash = "sha256-B7y22tmD8PLO4FRI0rskffRQAZu8Kvi8TyzmjCYsWs8=";
-   };
+   nativeBuildInputs = with rustPlatform; [
+     cargoSetupHook
+@@ -43,9 +42,7 @@ buildPythonPackage (finalAttrs: {
+     "test_issue_401_two_embedded_fonts_save_encrypted"
+   ];
  
-   vendorHash = "sha256-Uq/4rd3OvCBhp53MEMLiWL/V6hkygwdBLSN8Wzwqoew=";
-@@ -48,6 +50,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "OpenTofu Language Server";
-     homepage = "https://github.com/opentofu/tofu-ls";
-+    changelog = "https://github.com/opentofu/tofu-ls/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     mainProgram = "tofu-ls";
+-  pythonImportsCheck = [
+-    "pdf_oxide"
+-  ];
++  pythonImportsCheck = [ "pdf_oxide" ];
+ 
+   meta = pkgs.pdf-oxide.meta // {
+     description = "Python bindings for the pdf_oxide library";
