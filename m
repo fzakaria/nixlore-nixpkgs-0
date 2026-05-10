@@ -1,15 +1,23 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/qbittorrent: nonempty `serverConfig` silently triggers legacy default mode
-Date: Sun, 10 May 2026 09:20:50 +0000
-Message-ID: <516998.c4414936329@nixpkgs.nixlore.dev>
-In-Reply-To: <516998@nixpkgs.nixlore.dev>
-References: <516998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara: 4.5.5 -> 4.5.6
+Date: Sun, 10 May 2026 09:33:21 +0000
+Message-ID: <516846.c4414959178@nixpkgs.nixlore.dev>
+In-Reply-To: <516846@nixpkgs.nixlore.dev>
+References: <516846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516998#issuecomment-4414936329
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516846#issuecomment-4414959178
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree with @fsnkty. Just to finish my thoughts on this issue. I usually heavily favor fixing a solution without writing more code. However, by writing the config on every service start we created a situation that doesn't align well with qbit. The burden therefore is kind of on us to align it with qbit. If the code doesn't become too complex, I think this is nicer than just adding documentation. Will take a look at the PR now.
+Does it match checksum for you? Fails here:
+
+```
+$ nix build github:NixOS/nixpkgs/staging#yara.src
+error: hash mismatch in fixed-output derivation '/nix/store/b4i6zf2vr4qvjkjy5sgbayia2iqxz491-source.drv':
+         specified: sha256-G1f0o7wsds4Mz4Whz35JdSKIkPIqea5Fe5rB8vMdkZU=
+            got:    sha256-vzYH56BC0Stb2I4U5VzxA0xG46xZkWmbTIC6BtzeNQ8=
+error: build of resolved derivation '/nix/store/b4i6zf2vr4qvjkjy5sgbayia2iqxz491-source.drv' failed
+```
