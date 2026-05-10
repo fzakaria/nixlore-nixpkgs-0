@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwt-hack: 2.0.0 -> 2.5.0
-Date: Sun, 10 May 2026 19:54:42 +0000
-Message-ID: <518614.merged.1778442882@nixpkgs.nixlore.dev>
-In-Reply-To: <518614@nixpkgs.nixlore.dev>
-References: <518614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balatro-mod-manager: mark broken on aarch64-linux
+Date: Sun, 10 May 2026 19:57:08 +0000
+Message-ID: <518620.c4416203576@nixpkgs.nixlore.dev>
+In-Reply-To: <518620@nixpkgs.nixlore.dev>
+References: <518620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518614
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518620#issuecomment-4416203576
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f5b1ae65897d4a13c616bf3ec7f39183a5b89d9.
+Seems like bun doesn't support installing all dependencies no matter their platform. For pnpm we have `--force` which does this for us.
+
+So sadly this FOD only works on one platform at a time.
+
+I think marking it as broken is okay, but perhaps this should be tracked in an issue here and even upstream in Bun?
