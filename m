@@ -1,15 +1,15 @@
-From: "conao3" <conao3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vibe-kanban: init at 0.0.155
-Date: Mon, 11 May 2026 09:50:32 +0000
-Message-ID: <481048.closed.1778493032@nixpkgs.nixlore.dev>
-In-Reply-To: <481048@nixpkgs.nixlore.dev>
-References: <481048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.8.26 -> 1.9.37
+Date: Mon, 11 May 2026 23:30:06 +0000
+Message-ID: <480694.merged.1778542206@nixpkgs.nixlore.dev>
+In-Reply-To: <480694@nixpkgs.nixlore.dev>
+References: <480694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481048
-X-GitHub-Login: conao3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480694
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 993c0fa213b819e2fe913e9c90051ce01e883163.
