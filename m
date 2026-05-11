@@ -1,63 +1,42 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] ntpd-rs: 1.7.2 -> 1.8.0
-Date: Mon, 11 May 2026 16:47:43 +0000
-Message-ID: <519072.patch.d12a69dbe6cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] asccli: 1.2.7 -> 1.4.0
+Date: Mon, 11 May 2026 16:47:44 +0000
+Message-ID: <519072.patch.8e4c0841de48@nixpkgs.nixlore.dev>
 In-Reply-To: <519072@nixpkgs.nixlore.dev>
 References: <519072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/d12a69dbe6cc9a6dd8f47eb4cdc2a24cb9cee810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/8e4c0841de4898d162534db19430de4d9213e573
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pendulum-project/ntpd-rs/blob/v1.8.0/CHANGELOG.md
 ---
- pkgs/by-name/nt/ntpd-rs/package.nix | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+ pkgs/by-name/as/asccli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
-index 9274495800a5..4e57d83a3731 100644
---- a/pkgs/by-name/nt/ntpd-rs/package.nix
-+++ b/pkgs/by-name/nt/ntpd-rs/package.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/by-name/as/asccli/package.nix b/pkgs/by-name/as/asccli/package.nix
+index 5813b00dc2b7..6678cf9dec8c 100644
+--- a/pkgs/by-name/as/asccli/package.nix
++++ b/pkgs/by-name/as/asccli/package.nix
+@@ -8,16 +8,16 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ntpd-rs";
--  version = "1.7.2";
-+  version = "1.8.0";
+ buildGoModule (finalAttrs: {
+   pname = "asccli";
+-  version = "1.2.7";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
-     owner = "pendulum-project";
-     repo = "ntpd-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xH9Z/aOfqY51GxbJeTidsEIbbKNaqNa/okIInvPKxp0=";
-+    hash = "sha256-JeOgXIvn5kVy+KjCpjkR+7di1SYD3hi0dEoVpm5vxDg=";
+     owner = "rorkai";
+     repo = "App-Store-Connect-CLI";
+     tag = "${finalAttrs.version}";
+-    hash = "sha256-VGXGm7SA26O2BnidbnSJy9r7sdhHi1ekxaiKoqiW9iw=";
++    hash = "sha256-VMLLziuLV7F95mTdEmaUxwMC9vKSTejJZgw3KFHr7sg=";
    };
  
--  cargoHash = "sha256-9NeNBoq8OzSUilZVvYC1jL9Mf3pLKAsFBMWiSO/ky7I=";
-+  cargoHash = "sha256-rQdLNYa9nyiA7xgi57aDjeSQpa4D7BDW32SVEduSm2U=";
+-  vendorHash = "sha256-712Q7KiFQyTDjX4Srhukv3eQ84MRjnQxrpgBfqK2xa4=";
++  vendorHash = "sha256-XBEDMUGwSh8P+dVKMebN3zD83e1odAN+Wy15yys0+2M=";
  
-   nativeBuildInputs = [
-     pandoc
-@@ -39,18 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=daemon::ntp_source::tests::test_deny_stops_poll"
-     "--skip=daemon::ntp_source::tests::test_timeroundtrip"
-     "--skip=daemon::server::tests::test_server_serves"
--    "--skip=nts::tests::test_key_exchange_roundtrip_no_cookies"
--    "--skip=nts::tests::test_keyexchange_fixed_key_no_permission"
--    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key"
--    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key_keep_alive"
--    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key_no_permit"
--    "--skip=nts::tests::test_keyexchange_roundtrip_no_proto_overlap"
--    "--skip=nts::tests::test_keyexchange_roundtrip_no_upgrade_possible"
--    "--skip=nts::tests::test_keyexchange_roundtrip_supports"
--    "--skip=nts::tests::test_keyexchange_roundtrip_upgrading"
--    "--skip=nts::tests::test_keyexchange_roundtrip_v4"
--    "--skip=nts::tests::test_keyexchange_roundtrip_v5"
--    "--skip=nts::tests::test_keyexchange_supports_no_permission"
-+    "--skip=daemon::spawn::nts::tests::allow_srv_direct_name_resolution"
-   ];
- 
-   postPatch = ''
+   ldflags = [
+     "-s"
