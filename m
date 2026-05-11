@@ -1,17 +1,15 @@
-From: "airone01" <airone01@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2026.1 -> 2026.2
-Date: Mon, 11 May 2026 11:05:35 +0000
-Message-ID: <519006.r4263050431@nixpkgs.nixlore.dev>
-In-Reply-To: <519006@nixpkgs.nixlore.dev>
-References: <519006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-04-30 -> 0-unstable-2026-05-05
+Date: Mon, 11 May 2026 11:06:29 +0000
+Message-ID: <518965.c4420083014@nixpkgs.nixlore.dev>
+In-Reply-To: <518965@nixpkgs.nixlore.dev>
+References: <518965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519006#pullrequestreview-4263050431
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518965#issuecomment-4420083014
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: airone01 <airone01@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
