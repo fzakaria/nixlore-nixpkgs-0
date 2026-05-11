@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] irpf: 2026-1.1 -> 2026-1.2
-Date: Mon, 11 May 2026 21:10:38 +0000
-Message-ID: <517958.c4425225850@nixpkgs.nixlore.dev>
-In-Reply-To: <517958@nixpkgs.nixlore.dev>
-References: <517958@nixpkgs.nixlore.dev>
+Subject: Re: Istio Vulnerable to SSRF via RequestAuthentication jwksUri
+Date: Mon, 11 May 2026 22:38:59 +0000
+Message-ID: <518018.closed.1778539139@nixpkgs.nixlore.dev>
+In-Reply-To: <518018@nixpkgs.nixlore.dev>
+References: <518018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517958#issuecomment-4425225850
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518018
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6893
+Closed.
