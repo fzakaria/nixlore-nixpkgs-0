@@ -1,52 +1,53 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] railway: disable auto update
-Date: Mon, 11 May 2026 06:17:30 +0000
-Message-ID: <518938.patch.0830d670af29@nixpkgs.nixlore.dev>
-In-Reply-To: <518938@nixpkgs.nixlore.dev>
-References: <518938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.38.2 -> 1.38.3
+Date: Mon, 11 May 2026 06:18:10 +0000
+Message-ID: <518937.c4418034711@nixpkgs.nixlore.dev>
+In-Reply-To: <518937@nixpkgs.nixlore.dev>
+References: <518937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518938/commits/0830d670af29cfbee213173ef8cd8ef22cd446ae
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518937#issuecomment-4418034711
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/railway/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/railway/package.nix b/pkgs/by-name/ra/railway/package.nix
-index 1eeb2d25f313..043863ab1cc2 100644
---- a/pkgs/by-name/ra/railway/package.nix
-+++ b/pkgs/by-name/ra/railway/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   pkg-config,
-+  makeBinaryWrapper,
-   openssl,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -18,12 +19,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-K1W8tn3Nr/PqWHHHF6mGsNqoAzekjEjqAoa6/4MZKfI=";
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeBinaryWrapper
-+  ];
- 
-   buildInputs = [ openssl ];
- 
-   env.OPENSSL_NO_VENDOR = 1;
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/railway \
-+      --set RAILWAY_NO_AUTO_UPDATE true
-+  '';
-+
-   meta = {
-     mainProgram = "railway";
-     description = "Railway.app CLI";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_10.bcachefs
+- linuxKernel.packages.linux_5_15.bcachefs
+- linuxKernel.packages.linux_6_1.bcachefs
+- linuxKernel.packages.linux_6_12.bcachefs
+- linuxKernel.packages.linux_6_6.bcachefs
+
+  :white_check_mark: 20 packages built:
+
+- bcachefs-tools
+- bcachefs-tools.dkms
+- calamares
+- calamares-nixos
+- calamares-nixos.debug
+- calamares.debug
+- gparted-full
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- linuxKernel.packages.linux_6_18.bcachefs
+- linuxKernel.packages.linux_7_0.bcachefs
+- linuxKernel.packages.linux_xanmod.bcachefs
+- linuxKernel.packages.linux_xanmod_latest.bcachefs (linuxKernel.packages.linux_xanmod_stable.bcachefs)
+- linuxKernel.packages.linux_zen.bcachefs
