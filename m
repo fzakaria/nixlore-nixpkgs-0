@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.RoweWilsonFrederiskHolme.wikitext: 4.0.2 -> 4.0.4
-Date: Mon, 11 May 2026 21:48:41 +0000
-Message-ID: <519067.merged.1778536121@nixpkgs.nixlore.dev>
-In-Reply-To: <519067@nixpkgs.nixlore.dev>
-References: <519067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-05-11
+Date: Mon, 11 May 2026 21:48:51 +0000
+Message-ID: <519150.r4267646360@nixpkgs.nixlore.dev>
+In-Reply-To: <519150@nixpkgs.nixlore.dev>
+References: <519150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519067
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519150#pullrequestreview-4267646360
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66ce865891ea53929677378d27563a3207bb64f7.
+Approved.
+
+LGTM. Thanks.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
