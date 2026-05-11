@@ -1,93 +1,48 @@
-From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/gpu-screen-recorder: add UI option with UI and notification package
-Date: Mon, 11 May 2026 19:10:22 +0000
-Message-ID: <519117.patch.790b03919754@nixpkgs.nixlore.dev>
-In-Reply-To: <519117@nixpkgs.nixlore.dev>
-References: <519117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildEnv: use concatMap instead of mapping and filtering
+Date: Mon, 11 May 2026 19:11:11 +0000
+Message-ID: <519118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117/commits/790b03919754fa477a5b7e842326572e48db79f0
-X-GitHub-Login: AhmedAmrNabil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519118
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add option for ui.enable to install gsr-ui package and setup correct set_cap for hotkeys
----
- .../modules/programs/gpu-screen-recorder.nix  | 53 +++++++++++++++----
- 1 file changed, 43 insertions(+), 10 deletions(-)
+Very small performance win.
 
-diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
-index 21ecabdc7dfa..2778d6258641 100644
---- a/nixos/modules/programs/gpu-screen-recorder.nix
-+++ b/nixos/modules/programs/gpu-screen-recorder.nix
-@@ -10,6 +10,11 @@ let
-   package = cfg.package.override {
-     inherit (config.security) wrapperDir;
-   };
-+
-+  uiPackage = cfg.ui.package.override {
-+    gpu-screen-recorder = package;
-+    inherit (config.security) wrapperDir;
-+  };
- in
- {
-   options = {
-@@ -24,19 +29,47 @@ in
-           wrappers for promptless recording.
-         '';
-       };
-+
-+      ui = {
-+        enable = lib.mkEnableOption "the GPU Screen Recorder overlay UI";
-+        package = lib.mkPackageOption pkgs "gpu-screen-recorder-ui" { };
-+        notifPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-notification" { };
-+      };
-     };
-   };
- 
--  config = lib.mkIf cfg.enable {
--    environment.systemPackages = [ cfg.package ];
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        environment.systemPackages = [ cfg.package ];
- 
--    security.wrappers."gsr-kms-server" = {
--      owner = "root";
--      group = "root";
--      capabilities = "cap_sys_admin+ep";
--      source = lib.getExe' package "gsr-kms-server";
--    };
--  };
-+        security.wrappers."gsr-kms-server" = {
-+          owner = "root";
-+          group = "root";
-+          capabilities = "cap_sys_admin+ep";
-+          source = lib.getExe' package "gsr-kms-server";
-+        };
-+      }
-+
-+      (lib.mkIf cfg.ui.enable {
-+        environment.systemPackages = [
-+          cfg.ui.package
-+          cfg.ui.notifPackage
-+        ];
-+
-+        security.wrappers."gsr-global-hotkeys" = {
-+          owner = "root";
-+          group = "root";
-+          capabilities = "cap_setuid+ep";
-+          source = lib.getExe' uiPackage "gsr-global-hotkeys";
-+        };
-+      })
-+    ]
-+  );
- 
--  meta.maintainers = with lib.maintainers; [ timschumi ];
-+  meta.maintainers = with lib.maintainers; [
-+    timschumi
-+    AhmedAmr
-+    keenanweaver
-+  ];
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519118
+base-commit: c6b6998c8b7496f31fd2dc655dfa2ac882762795
