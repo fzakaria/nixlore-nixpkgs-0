@@ -1,19 +1,30 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claudeline: init at 0.23.0
-Date: Mon, 11 May 2026 16:03:45 +0000
-Message-ID: <512829.r4265294886@nixpkgs.nixlore.dev>
-In-Reply-To: <512829@nixpkgs.nixlore.dev>
-References: <512829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gguf: 8951 -> 9101
+Date: Mon, 11 May 2026 18:09:05 +0000
+Message-ID: <512885.c4423468147@nixpkgs.nixlore.dev>
+In-Reply-To: <512885@nixpkgs.nixlore.dev>
+References: <512885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512829#pullrequestreview-4265294886
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512885#issuecomment-4423468147
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs! Thanks for working on this.
+## `nixpkgs-review` result
 
-Your code looks good to me, but I am a bit concerned that this package might not meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being?
+Command: `nixpkgs-review pr 512885`
+Commit: `598a7e9f3557f9905ab102123e68fe8a050a35ce`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.gguf
+- python313Packages.gguf.dist
+- python314Packages.gguf
+- python314Packages.gguf.dist
