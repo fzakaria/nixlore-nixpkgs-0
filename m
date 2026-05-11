@@ -1,19 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
-Date: Mon, 11 May 2026 21:52:51 +0000
-Message-ID: <515601.c4425477335@nixpkgs.nixlore.dev>
-In-Reply-To: <515601@nixpkgs.nixlore.dev>
-References: <515601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: pass result of lib.systems.equals around rather than recomputing
+Date: Mon, 11 May 2026 23:02:37 +0000
+Message-ID: <516034.c4425855022@nixpkgs.nixlore.dev>
+In-Reply-To: <516034@nixpkgs.nixlore.dev>
+References: <516034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-4425477335
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516034#issuecomment-4425855022
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @dstremur, yes this looks pretty good. Thanks for doing this.
-
-I also believe it would fit better in `nixpkgs/pkgs/tools/security/gnupg/25.nix`, a "workaround" could be to support the same conditional pinentry as the `gnupg24` one?
-
-Cc: @emilazy
+`compilers/` in the commit message seems wrong? Otherwise LGTM.
