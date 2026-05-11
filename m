@@ -1,17 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "gwg313" <gwg313@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 2.2.2 -> 2.3.0
-Date: Mon, 11 May 2026 04:32:50 +0000
-Message-ID: <518859.r4260764983@nixpkgs.nixlore.dev>
-In-Reply-To: <518859@nixpkgs.nixlore.dev>
-References: <518859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.26.1 -> 2.26.2
+Date: Mon, 11 May 2026 04:32:59 +0000
+Message-ID: <518922.c4417614321@nixpkgs.nixlore.dev>
+In-Reply-To: <518922@nixpkgs.nixlore.dev>
+References: <518922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518859#pullrequestreview-4260764983
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518922#issuecomment-4417614321
+X-GitHub-Login: gwg313
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518922`
+Commit: `82220fa7860ff02606486f15394de1ea2c591867`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sesh
