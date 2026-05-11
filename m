@@ -1,32 +1,36 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irccat.meta.changelog: fix
-Date: Mon, 11 May 2026 14:39:33 +0000
-Message-ID: <519049.patch.9c5d0f7f9dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <519049@nixpkgs.nixlore.dev>
-References: <519049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605101 -> 0.1.202605111
+Date: Mon, 11 May 2026 14:40:18 +0000
+Message-ID: <518992.c4421723250@nixpkgs.nixlore.dev>
+In-Reply-To: <518992@nixpkgs.nixlore.dev>
+References: <518992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519049/commits/9c5d0f7f9dd80aa8bd56e12123b3a807f6476424
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518992#issuecomment-4421723250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Link: https://github.com/NixOS/nixpkgs/issues/514132
----
- pkgs/by-name/ir/irccat/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ir/irccat/package.nix b/pkgs/by-name/ir/irccat/package.nix
-index 7620581782e8..8790c3da87ca 100644
---- a/pkgs/by-name/ir/irccat/package.nix
-+++ b/pkgs/by-name/ir/irccat/package.nix
-@@ -19,7 +19,7 @@ buildGoModule (finalAttrs: {
- 
-   meta = {
-     homepage = "https://github.com/irccloud/irccat";
--    changelog = "https://github.com/irccloud/irccat/releases/tag/v${finalAttrs.version}0.4.11";
-+    changelog = "https://github.com/irccloud/irccat/releases/tag/v${finalAttrs.version}";
-     description = "Send events to IRC channels from scripts and other applications";
-     mainProgram = "irccat";
-     maintainers = with lib.maintainers; [ qyliss ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518992`
+Commit: `fbde1999f6cc2d340eade2bac2b7f9120103142b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
