@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regctl: 0.11.3 -> 0.11.4
-Date: Mon, 11 May 2026 19:37:00 +0000
-Message-ID: <519134.patch.f526680f2164@nixpkgs.nixlore.dev>
-In-Reply-To: <519134@nixpkgs.nixlore.dev>
-References: <519134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swgp-go: 1.9.0 -> 1.10.0
+Date: Mon, 11 May 2026 19:40:08 +0000
+Message-ID: <519120.merged.1778528408@nixpkgs.nixlore.dev>
+In-Reply-To: <519120@nixpkgs.nixlore.dev>
+References: <519120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519134/commits/f526680f216401b0ac7a53f9a519eb372e116e6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519120
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index d6a723d56863..ff6aca115831 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -18,16 +18,16 @@ in
- 
- buildGoModule rec {
-   pname = "regclient";
--  version = "0.11.3";
-+  version = "0.11.4";
-   tag = "v${version}";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     rev = tag;
--    sha256 = "sha256-/gKvjyFOzyTsgMuqCqZaWl2yun7f+eboQ0iLuXHh4lI=";
-+    sha256 = "sha256-3Y6jpFWpAinsppy8ydA3UFHasLPfqEqKFgyo865uhg4=";
-   };
--  vendorHash = "sha256-P9ayAWvQY4WgmFTWzk2ZLQ5uwMvIsSfL73C99ROmze8=";
-+  vendorHash = "sha256-4uQaWd2fYCeiEBwFl5dJTqSNCgekffEg8oP6NRuUrFQ=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+Merged into master as e8c7f3a3e9e17cda7299833ac8cdbd66d6f64f4a.
