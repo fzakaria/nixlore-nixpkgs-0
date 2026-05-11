@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pylance: 4.0.1 -> 6.0.0
-Date: Mon, 11 May 2026 23:38:36 +0000
-Message-ID: <519129.r4268153981@nixpkgs.nixlore.dev>
-In-Reply-To: <519129@nixpkgs.nixlore.dev>
-References: <519129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratty: init at 0.2.0
+Date: Mon, 11 May 2026 23:39:41 +0000
+Message-ID: <519145.c4426041439@nixpkgs.nixlore.dev>
+In-Reply-To: <519145@nixpkgs.nixlore.dev>
+References: <519145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519129#pullrequestreview-4268153981
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519145#issuecomment-4426041439
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+well, it was merged already - feel free to contribute to it now and I'll approve it :3
