@@ -1,27 +1,29 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prosemble: init at 2.0.0
-Date: Mon, 11 May 2026 04:55:36 +0000
-Message-ID: <518865.rc3216430584@nixpkgs.nixlore.dev>
-In-Reply-To: <518865@nixpkgs.nixlore.dev>
-References: <518865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gavl: init at 2.0.1
+Date: Mon, 11 May 2026 04:57:03 +0000
+Message-ID: <518832.rc3216434722@nixpkgs.nixlore.dev>
+In-Reply-To: <518832.patch.05f5cb5851a4@nixpkgs.nixlore.dev>
+References: <518832@nixpkgs.nixlore.dev> <518832.patch.05f5cb5851a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518865#discussion_r3216430584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518832#discussion_r3216434722
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prosemble/default.nix b/pkgs/development/python-modules/prosemble/default.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/by-name/ga/gavl/package.nix b/pkgs/by-name/ga/gavl/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +  pname = "prosemble";
-> +  version = "2.0.0";
-> +  pyproject = true;
+> +  gnutls,
+> +  libpng,
+> +  libdrm,
+> +  libva,
+> +  libGL,
+> +}:
 > +
-> +  src = fetchPypi {
-> +    inherit (finalAttrs) pname version;
-> +    hash = "sha256-O9GQ3ExYR7i2gXp5jG1JQ/V3uq+Mf8VVQUgdSXoAx/c=";
-> +  };
+> +stdenv.mkDerivation rec {
 
-Can we directly fetch from github?
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
