@@ -1,15 +1,34 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: fix voice mode missing library
-Date: Mon, 11 May 2026 09:43:57 +0000
-Message-ID: <518968.c4419380379@nixpkgs.nixlore.dev>
-In-Reply-To: <518968@nixpkgs.nixlore.dev>
-References: <518968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diebahn: 2.9.4 -> 2.10.0
+Date: Mon, 11 May 2026 09:44:12 +0000
+Message-ID: <518861.c4419382441@nixpkgs.nixlore.dev>
+In-Reply-To: <518861@nixpkgs.nixlore.dev>
+References: <518861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518968#issuecomment-4419380379
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518861#issuecomment-4419382441
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For MacOS we already softened the chroot so it should pick up the system's framework and not require patching (I don't have a mac...)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518861`
+Commit: `132f3d9fbc47a272c1eba8dc0c82b9bf9441d6f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diebahn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diebahn
