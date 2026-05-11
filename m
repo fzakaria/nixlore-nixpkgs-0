@@ -1,42 +1,41 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] lib.strings.normalizePath: use our hasSuffix optimization
-Date: Mon, 11 May 2026 17:27:39 +0000
-Message-ID: <519085.patch.28a5dc3806d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] lib.strings.hasInfix: compute escaped infix early
+Date: Mon, 11 May 2026 17:27:40 +0000
+Message-ID: <519085.patch.7a0811c24b36@nixpkgs.nixlore.dev>
 In-Reply-To: <519085@nixpkgs.nixlore.dev>
 References: <519085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519085/commits/28a5dc3806d241582006e182d401714f59de7597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519085/commits/7a0811c24b36c60d6254271aa003e13f37ced55d
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/strings.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ lib/strings.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index e1c360fc151f..0db098662787 100644
+index 0db098662787..747d15d119c0 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -729,13 +729,18 @@ rec {
-     :::
+@@ -904,6 +904,9 @@ rec {
    */
-   normalizePath =
+   hasInfix =
+     infix:
 +    let
-+      startsWithSlash = hasSuffix "/";
++      escapedInfix = escapeRegex infix;
 +    in
-     s:
-     if isPath s then
-       throw ''
-         lib.strings.normalizePath: The argument (${toString s}) is a path value, but only strings are supported.
-             Path values are always normalised in Nix, so there's no need to call this function on them.''
+     if isPath infix then
+       # Before 23.05, paths would be copied to the store before converting them
+       # to strings and comparing. This was surprising and confusing.
+@@ -912,7 +915,7 @@ rec {
+             There is almost certainly a bug in the calling code, since this function always returns `false` in such a case.
+             This function also copies the path to the Nix store, which may not be what you want.''
      else
--      builtins.foldl' (x: y: if y == "/" && hasSuffix "/" x then x else x + y) "" (stringToCharacters s);
-+      builtins.foldl' (x: y: if y == "/" && startsWithSlash x then x else x + y) "" (
-+        stringToCharacters s
-+      );
+-      content: builtins.match ".*${escapeRegex infix}.*" "${content}" != null;
++      content: builtins.match ".*${escapedInfix}.*" "${content}" != null;
  
    /**
-     Depending on the boolean `cond`, return either the given string
+     Convert a string `s` to a list of characters (i.e. singleton strings).
