@@ -1,19 +1,19 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3: 9.0 -> 10.0
-Date: Mon, 11 May 2026 20:58:58 +0000
-Message-ID: <515661.r4267355775@nixpkgs.nixlore.dev>
-In-Reply-To: <515661@nixpkgs.nixlore.dev>
-References: <515661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
+Date: Mon, 11 May 2026 21:52:51 +0000
+Message-ID: <515601.c4425477335@nixpkgs.nixlore.dev>
+In-Reply-To: <515601@nixpkgs.nixlore.dev>
+References: <515601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515661#pullrequestreview-4267355775
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-4425477335
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @dstremur, yes this looks pretty good. Thanks for doing this.
 
-lgtm
+I also believe it would fit better in `nixpkgs/pkgs/tools/security/gnupg/25.nix`, a "workaround" could be to support the same conditional pinentry as the `gnupg24` one?
 
-Reviewed-by: makefu <makefu@users.noreply.github.com>
+Cc: @emilazy
