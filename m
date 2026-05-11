@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jellyfin-apiclient-python: 1.11.0 -> 1.12.0
+Subject: [PATCH 1/1] python3Packages.timm: 1.0.26 -> 1.0.27
 Date: Mon, 11 May 2026 23:37:36 +0000
-Message-ID: <519197.patch.7c3cfc2fb00f@nixpkgs.nixlore.dev>
-In-Reply-To: <519197@nixpkgs.nixlore.dev>
-References: <519197@nixpkgs.nixlore.dev>
+Message-ID: <519198.patch.a3ad76573da2@nixpkgs.nixlore.dev>
+In-Reply-To: <519198@nixpkgs.nixlore.dev>
+References: <519198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519197/commits/7c3cfc2fb00fe83c39558f8e6ed76278a96bd712
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519198/commits/a3ad76573da2f6e1d262caddf925ff59bff30fe6
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jellyfin-apiclient-python/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/huggingface/pytorch-image-models/compare/v1.0.26...v1.0.27
 
-diff --git a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-index 475a7f342475..60c7742f8d7f 100644
---- a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-+++ b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-@@ -12,14 +12,14 @@
+Changelog: https://github.com/huggingface/pytorch-image-models/blob/v1.0.27/README.md#whats-new
+---
+ pkgs/development/python-modules/timm/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/timm/default.nix b/pkgs/development/python-modules/timm/default.nix
+index 57d7e19173b2..2f7167e4b287 100644
+--- a/pkgs/development/python-modules/timm/default.nix
++++ b/pkgs/development/python-modules/timm/default.nix
+@@ -23,14 +23,15 @@
  
- buildPythonPackage rec {
-   pname = "jellyfin-apiclient-python";
--  version = "1.11.0";
-+  version = "1.12.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "timm";
+-  version = "1.0.26";
++  version = "1.0.27";
    pyproject = true;
++  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-apiclient-python";
-     tag = "v${version}";
--    hash = "sha256-TFF0pENSXWbmIb7IM1bayDACd0VOCTKc1WzLRvTJYNA=";
-+    hash = "sha256-lxwJgYysp/6C/eYviYJu5lfStWulHyl7WxqxMnOE5iw=";
+     owner = "huggingface";
+     repo = "pytorch-image-models";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pbzDoNRRwz41b4X40yBp7oTcJ2e/Y2dKyj9XbEX5c34=";
++    hash = "sha256-Tur4niy89MyMJ8TD7+zBY6x/tmvtYDkruksf65KdTkE=";
    };
  
-   build-system = [ setuptools ];
+   # Fix torch 2.11.0 compatibility
