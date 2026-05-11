@@ -1,24 +1,33 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol: 4.1.0 -> 4.3.0
-Date: Mon, 11 May 2026 19:43:57 +0000
-Message-ID: <519131.rc3221673083@nixpkgs.nixlore.dev>
-In-Reply-To: <519131.patch.e6e29d3c22d5@nixpkgs.nixlore.dev>
-References: <519131@nixpkgs.nixlore.dev> <519131.patch.e6e29d3c22d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
+Date: Mon, 11 May 2026 19:46:54 +0000
+Message-ID: <519117.c4424367848@nixpkgs.nixlore.dev>
+In-Reply-To: <519117@nixpkgs.nixlore.dev>
+References: <519117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519131#discussion_r3221673083
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#issuecomment-4424367848
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/coolercontrol/coolercontrold.nix b/pkgs/applications/system/coolercontrol/coolercontrold.nix
-> @@ -42,10 +42,6 @@ rustPlatform.buildRustPackage {
->      # Hardcode a shell
->      substituteInPlace daemon/src/repositories/utils.rs \
->        --replace-fail 'Command::new("sh")' 'Command::new("${runtimeShell}")'
-> -
-> -    # This is supposed to be a "nix-compatible file path", but there is nothing that actually does the substitution
+## `nixpkgs-review` result
 
-Should be covered here now:
-https://gitlab.com/coolercontrol/coolercontrol/-/blob/main/coolercontrold/daemon/src/repositories/hwmon/pci_ids.rs?ref_type=heads#L45
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519117`
+Commit: `139c664385089b98181eda612b9916af3b528731`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- gpu-screen-recorder-notification
+- gpu-screen-recorder-ui
