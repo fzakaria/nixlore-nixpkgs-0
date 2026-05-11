@@ -1,26 +1,27 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] COSMIC: enable __structuredAttrs and strictDeps
-Date: Mon, 11 May 2026 13:13:18 +0000
-Message-ID: <518601.c4421016531@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 13:13:33 +0000
+Message-ID: <518601.c4421018516@nixpkgs.nixlore.dev>
 In-Reply-To: <518601@nixpkgs.nixlore.dev>
 References: <518601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601#issuecomment-4421016531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601#issuecomment-4421018516
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 518601 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland`
+Command: `nixpkgs-review pr 518601 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic`
 Commit: `8052a4973db756bd79f6a466867f90b71591ea55`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :white_check_mark: 4 tests built:
 
