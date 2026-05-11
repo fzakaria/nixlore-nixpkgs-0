@@ -1,47 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pa-dlna: init at 1.2
-Date: Mon, 11 May 2026 18:41:48 +0000
-Message-ID: <518883.c4423729668@nixpkgs.nixlore.dev>
-In-Reply-To: <518883@nixpkgs.nixlore.dev>
-References: <518883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerouting: 2.2.2 -> 2.2.3
+Date: Mon, 11 May 2026 18:41:53 +0000
+Message-ID: <518902.c4423730490@nixpkgs.nixlore.dev>
+In-Reply-To: <518902@nixpkgs.nixlore.dev>
+References: <518902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518883#issuecomment-4423729668
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518902#issuecomment-4423730490
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 518883`
-Commit: [`31ab3ffa7b42cf0c0b611e55d099dd86d53f9a00`](https://github.com/NixOS/nixpkgs/commit/31ab3ffa7b42cf0c0b611e55d099dd86d53f9a00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31ab3ffa7b42cf0c0b611e55d099dd86d53f9a00..pull/518883/head))
-Merge: [`31071137083822bc052abab60b33142893d240d6`](https://github.com/NixOS/nixpkgs/commit/31071137083822bc052abab60b33142893d240d6)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25689840742
+Command: `nixpkgs-review pr 518902`
+Commit: `59c787b3416986726d0142a52771d744ca0a7f80`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- pa-dlna
-- pa-dlna.dist
-- python313Packages.libpulse
-- python313Packages.libpulse.dist
-- python314Packages.libpulse
-- python314Packages.libpulse.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- pa-dlna
-- pa-dlna.dist
-- python313Packages.libpulse
-- python313Packages.libpulse.dist
-- python314Packages.libpulse
-- python314Packages.libpulse.dist
+- freerouting
