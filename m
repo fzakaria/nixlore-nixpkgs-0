@@ -1,28 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/netbird: fixes login not working properly on first login
-Date: Mon, 11 May 2026 08:59:30 +0000
-Message-ID: <508681.c4419038691@nixpkgs.nixlore.dev>
-In-Reply-To: <508681@nixpkgs.nixlore.dev>
-References: <508681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
+Date: Mon, 11 May 2026 10:47:59 +0000
+Message-ID: <508784.c4419929705@nixpkgs.nixlore.dev>
+In-Reply-To: <508784@nixpkgs.nixlore.dev>
+References: <508784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508681#issuecomment-4419038691
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4419929705
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eyJhb wants to merge this PR.
+I deployed the 0316d482c5909f83e7653bd00f8891ae42359671 commit and can confirm that UI is still here, and the version is correct.
+New patch looks ok to me, altough I don't think I can test it unless I cause a malfunction :sweat_smile:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: eyJhb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+https://github.com/user-attachments/assets/a1b7f336-9c60-42f4-a83d-9f841ea6a9c1
