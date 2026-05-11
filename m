@@ -1,19 +1,18 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: add patch reverting problematic commit from upstream
-Date: Mon, 11 May 2026 11:20:42 +0000
-Message-ID: <514839.c4420196728@nixpkgs.nixlore.dev>
-In-Reply-To: <514839@nixpkgs.nixlore.dev>
-References: <514839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
+Date: Mon, 11 May 2026 12:11:57 +0000
+Message-ID: <514876.c4420554994@nixpkgs.nixlore.dev>
+In-Reply-To: <514876@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514839#issuecomment-4420196728
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#issuecomment-4420554994
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> possibly a ping to the current release maintainers might be helpful to ensure this PR makes the cut for the upcoming release.
+https://github.com/Macaulay2/M2/releases/tag/release-1.26.05 !
 
-Since the comment here https://github.com/NixOS/nixpkgs/issues/503391#issuecomment-4406413590, it seems that https://github.com/NixOS/nixpkgs/pull/517946 is the last `staging-next` merge before the next release.
-
-So I sent a comment here: https://github.com/NixOS/nixpkgs/pull/517946#issuecomment-4420180255.
+- It looks like the new version does use `jansson`: https://github.com/Macaulay2/M2/pull/4133
+- The autotools build parallelizes better now: https://github.com/Macaulay2/M2/pull/4153
