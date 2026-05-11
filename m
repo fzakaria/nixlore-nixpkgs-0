@@ -1,119 +1,161 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/43] pandoc-tablenos: migrate to by-name
-Date: Mon, 11 May 2026 22:15:42 +0000
-Message-ID: <519173.patch.67486182e503@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/43] namespaced-openvpn: migrate to by-name
+Date: Mon, 11 May 2026 22:15:43 +0000
+Message-ID: <519173.patch.039bd9c2ee2a@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/67486182e5036ec8652fadaf8f46a6d41a9cfc01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/039bd9c2ee2a213b717d7f92a8993a11227a82b6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pandoc-tablenos/package.nix | 35 +++++++++++++++++++
- pkgs/tools/misc/pandoc-tablenos/default.nix | 37 ---------------------
- pkgs/top-level/all-packages.nix             |  2 --
- 3 files changed, 35 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/pa/pandoc-tablenos/package.nix
- delete mode 100644 pkgs/tools/misc/pandoc-tablenos/default.nix
+ .../by-name/na/namespaced-openvpn/package.nix | 57 +++++++++++++++++++
+ .../networking/namespaced-openvpn/default.nix | 57 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 57 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/na/namespaced-openvpn/package.nix
+ delete mode 100644 pkgs/tools/networking/namespaced-openvpn/default.nix
 
-diff --git a/pkgs/by-name/pa/pandoc-tablenos/package.nix b/pkgs/by-name/pa/pandoc-tablenos/package.nix
+diff --git a/pkgs/by-name/na/namespaced-openvpn/package.nix b/pkgs/by-name/na/namespaced-openvpn/package.nix
 new file mode 100644
-index 000000000000..6b4b83a1efdf
+index 000000000000..08d780efeb8b
 --- /dev/null
-+++ b/pkgs/by-name/pa/pandoc-tablenos/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/na/namespaced-openvpn/package.nix
+@@ -0,0 +1,57 @@
 +{
-+  python3Packages,
-+  fetchFromGitHub,
 +  lib,
++  fetchFromGitHub,
++  python3Packages,
++  openvpn,
++  iproute2,
++  iptables,
++  util-linux,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "pandoc-tablenos";
-+  version = "2.3.0";
-+  pyproject = true;
++python3Packages.buildPythonPackage rec {
++  pname = "namespaced-openvpn";
++  version = "0.6.0";
++  pyproject = false;
 +
 +  src = fetchFromGitHub {
-+    owner = "tomduck";
-+    repo = "pandoc-tablenos";
-+    tag = version;
-+    hash = "sha256-FwzsRziY3PoySo9hIFuLw6tOO9oQij6oQEyoY8HgnII=";
++    owner = "slingamn";
++    repo = pname;
++    rev = "a3fa42b2d8645272cbeb6856e26a7ea9547cb7d1";
++    sha256 = "+Fdaw9EGyFGH9/DSeVJczS8gPzAOv+qn+1U20zQBBqQ=";
 +  };
 +
-+  nativeBuildInputs = [
-+    python3Packages.setuptools
++  buildInputs = [
++    openvpn
++    iproute2
++    util-linux
 +  ];
 +
-+  propagatedBuildInputs = [ python3Packages.pandoc-xnos ];
++  postPatch = ''
++    substituteInPlace namespaced-openvpn \
++      --replace-fail "/usr/sbin/openvpn" "${openvpn}/bin/openvpn" \
++      --replace-fail "/sbin/ip" "${iproute2}/bin/ip" \
++      --replace-fail "/usr/bin/nsenter" "${util-linux}/bin/nsenter" \
++      --replace-fail "/bin/mount" "${util-linux}/bin/mount" \
++      --replace-fail "/bin/umount" "${util-linux}/bin/umount"
 +
-+  # Different pandoc executables are not available
++    substituteInPlace seal-unseal-gateway \
++      --replace-fail "/sbin/iptables" "${iptables}/bin/iptables"
++  '';
++
++  dontBuild = true;
 +  doCheck = false;
 +
++  installPhase = ''
++    mkdir -p $out/bin
++    cp namespaced-openvpn seal-unseal-gateway $out/bin
++  '';
++
 +  meta = {
-+    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering tables and table references";
-+    homepage = "https://github.com/tomduck/pandoc-tablenos";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ppenguin ];
-+    mainProgram = "pandoc-tablenos";
++    homepage = "https://github.com/slingamn/namespaced-openvpn";
++    description = "Network namespace isolation for OpenVPN tunnels";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.lodi ];
++    platforms = lib.platforms.linux;
++    mainProgram = "namespaced-openvpn";
 +  };
 +}
-diff --git a/pkgs/tools/misc/pandoc-tablenos/default.nix b/pkgs/tools/misc/pandoc-tablenos/default.nix
+diff --git a/pkgs/tools/networking/namespaced-openvpn/default.nix b/pkgs/tools/networking/namespaced-openvpn/default.nix
 deleted file mode 100644
-index f8202cd8f695..000000000000
---- a/pkgs/tools/misc/pandoc-tablenos/default.nix
+index a19e2aa53903..000000000000
+--- a/pkgs/tools/networking/namespaced-openvpn/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
--  buildPythonApplication,
--  fetchFromGitHub,
 -  lib,
--  pandoc-xnos,
--  setuptools,
+-  fetchFromGitHub,
+-  buildPythonPackage,
+-  openvpn,
+-  iproute2,
+-  iptables,
+-  util-linux,
 -}:
 -
--buildPythonApplication rec {
--  pname = "pandoc-tablenos";
--  version = "2.3.0";
--  pyproject = true;
+-buildPythonPackage rec {
+-  pname = "namespaced-openvpn";
+-  version = "0.6.0";
+-  pyproject = false;
 -
 -  src = fetchFromGitHub {
--    owner = "tomduck";
--    repo = "pandoc-tablenos";
--    tag = version;
--    hash = "sha256-FwzsRziY3PoySo9hIFuLw6tOO9oQij6oQEyoY8HgnII=";
+-    owner = "slingamn";
+-    repo = pname;
+-    rev = "a3fa42b2d8645272cbeb6856e26a7ea9547cb7d1";
+-    sha256 = "+Fdaw9EGyFGH9/DSeVJczS8gPzAOv+qn+1U20zQBBqQ=";
 -  };
 -
--  nativeBuildInputs = [
--    setuptools
+-  buildInputs = [
+-    openvpn
+-    iproute2
+-    util-linux
 -  ];
 -
--  propagatedBuildInputs = [ pandoc-xnos ];
+-  postPatch = ''
+-    substituteInPlace namespaced-openvpn \
+-      --replace-fail "/usr/sbin/openvpn" "${openvpn}/bin/openvpn" \
+-      --replace-fail "/sbin/ip" "${iproute2}/bin/ip" \
+-      --replace-fail "/usr/bin/nsenter" "${util-linux}/bin/nsenter" \
+-      --replace-fail "/bin/mount" "${util-linux}/bin/mount" \
+-      --replace-fail "/bin/umount" "${util-linux}/bin/umount"
 -
--  # Different pandoc executables are not available
+-    substituteInPlace seal-unseal-gateway \
+-      --replace-fail "/sbin/iptables" "${iptables}/bin/iptables"
+-  '';
+-
+-  dontBuild = true;
 -  doCheck = false;
 -
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp namespaced-openvpn seal-unseal-gateway $out/bin
+-  '';
+-
 -  meta = {
--    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering tables and table references";
--    homepage = "https://github.com/tomduck/pandoc-tablenos";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ ppenguin ];
--    mainProgram = "pandoc-tablenos";
+-    homepage = "https://github.com/slingamn/namespaced-openvpn";
+-    description = "Network namespace isolation for OpenVPN tunnels";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.lodi ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "namespaced-openvpn";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ec6865b26f2d..0e34eb13413e 100644
+index 0e34eb13413e..2716f6651ae2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2899,8 +2899,6 @@ with pkgs;
+@@ -2977,8 +2977,6 @@ with pkgs;
+     inherit (llvmPackages) stdenv;
+   };
  
-   optimism = callPackage ../applications/blockchains/optimism { };
- 
--  pandoc-tablenos = python3Packages.callPackage ../tools/misc/pandoc-tablenos { };
+-  namespaced-openvpn = python3Packages.callPackage ../tools/networking/namespaced-openvpn { };
 -
-   pgbadger = perlPackages.callPackage ../tools/misc/pgbadger { };
+   update-dotdee = with python3Packages; toPythonApplication update-dotdee;
  
-   nifskope = libsForQt5.callPackage ../tools/graphics/nifskope { };
+   update-nix-fetchgit = haskell.lib.compose.justStaticExecutables haskellPackages.update-nix-fetchgit;
