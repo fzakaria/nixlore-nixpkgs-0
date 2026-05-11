@@ -1,189 +1,111 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/43] remote-exec: migrate to by-name
-Date: Mon, 11 May 2026 22:15:45 +0000
-Message-ID: <519173.patch.8567f86ba202@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/43] s3cmd: migrate to by-name
+Date: Mon, 11 May 2026 22:15:46 +0000
+Message-ID: <519173.patch.e689d06f0a5b@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/8567f86ba2029e38bfa1c50cadfd5a2690cd181a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/e689d06f0a5bfea36a7bd60a9ac9ddd019113d11
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/remote-exec/package.nix | 68 +++++++++++++++++++++++
- pkgs/tools/misc/remote-exec/default.nix | 74 -------------------------
- pkgs/top-level/all-packages.nix         |  2 -
- 3 files changed, 68 insertions(+), 76 deletions(-)
- create mode 100644 pkgs/by-name/re/remote-exec/package.nix
- delete mode 100644 pkgs/tools/misc/remote-exec/default.nix
+ pkgs/by-name/s3/s3cmd/package.nix       | 31 +++++++++++++++++++++++
+ pkgs/tools/networking/s3cmd/default.nix | 33 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 31 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/s3/s3cmd/package.nix
+ delete mode 100644 pkgs/tools/networking/s3cmd/default.nix
 
-diff --git a/pkgs/by-name/re/remote-exec/package.nix b/pkgs/by-name/re/remote-exec/package.nix
+diff --git a/pkgs/by-name/s3/s3cmd/package.nix b/pkgs/by-name/s3/s3cmd/package.nix
 new file mode 100644
-index 000000000000..e19193016e86
+index 000000000000..f88f29eb4772
 --- /dev/null
-+++ b/pkgs/by-name/re/remote-exec/package.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/s3/s3cmd/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchpatch,
-+  fetchFromGitHub,
 +  python3Packages,
-+  rsync,
++  fetchFromGitHub,
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "remote-exec";
-+  version = "1.13.3";
++  pname = "s3cmd";
++  version = "2.4.0";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "remote-cli";
-+    repo = "remote";
++    owner = "s3tools";
++    repo = "s3cmd";
 +    tag = "v${version}";
-+    hash = "sha256-rsboHJLOHXnpXtsVsvsfKsav8mSbloaq2lzZnU2pw6c=";
++    sha256 = "sha256-cxwf6+9WFt3U7+JdKRgZxFElD+Dgf2P2VyejHVoiDJk=";
 +  };
 +
-+  patches = [
-+    # relax install requirements
-+    # https://github.com/remote-cli/remote/pull/60.patch
-+    (fetchpatch {
-+      url = "https://github.com/remote-cli/remote/commit/a2073c30c7f576ad7ceb46e39f996de8d06bf186.patch";
-+      hash = "sha256-As0j+yY6LamhOCGFzvjUQoXFv46BN/tRBpvIS7r6DaI=";
-+    })
-+  ];
-+
-+  # remove legacy endpoints, we use --multi now
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail '"mremote' '#"mremote'
-+  '';
-+
-+  dependencies = [
-+    python3Packages.click
-+    python3Packages.pydantic
-+    python3Packages.toml
-+    python3Packages.watchdog
-+  ];
-+
-+  doCheck = true;
-+
-+  nativeCheckInputs = [
-+    rsync
-+  ];
-+
-+  checkInputs = [
-+    python3Packages.pytestCheckHook
-+    python3Packages.pytest-cov-stub
-+  ];
-+
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # `watchdog` dependency does not correctly detect fsevents on darwin.
-+    # this only affects `remote --stream-changes`
-+    "test/test_file_changes.py"
++  propagatedBuildInputs = [
++    python3Packages.python-magic
++    python3Packages.python-dateutil
 +  ];
 +
 +  meta = {
-+    description = "Work with remote hosts seamlessly via rsync and ssh";
-+    homepage = "https://github.com/remote-cli/remote";
-+    changelog = "https://github.com/remote-cli/remote/releases/tag/v${version}";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ pbsds ];
++    homepage = "https://s3tools.org/s3cmd";
++    description = "Command line tool for managing Amazon S3 and CloudFront services";
++    mainProgram = "s3cmd";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ ];
 +  };
 +}
-diff --git a/pkgs/tools/misc/remote-exec/default.nix b/pkgs/tools/misc/remote-exec/default.nix
+diff --git a/pkgs/tools/networking/s3cmd/default.nix b/pkgs/tools/networking/s3cmd/default.nix
 deleted file mode 100644
-index fb4c4e1e3355..000000000000
---- a/pkgs/tools/misc/remote-exec/default.nix
+index 72d23e85acbe..000000000000
+--- a/pkgs/tools/networking/s3cmd/default.nix
 +++ /dev/null
-@@ -1,74 +0,0 @@
+@@ -1,33 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchpatch,
--  fetchFromGitHub,
 -  buildPythonApplication,
--  click,
--  pydantic,
--  toml,
--  watchdog,
--  pytestCheckHook,
--  pytest-cov-stub,
--  rsync,
+-  fetchFromGitHub,
+-  python-magic,
+-  python-dateutil,
 -}:
 -
 -buildPythonApplication rec {
--  pname = "remote-exec";
--  version = "1.13.3";
+-  pname = "s3cmd";
+-  version = "2.4.0";
 -  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "remote-cli";
--    repo = "remote";
+-    owner = "s3tools";
+-    repo = "s3cmd";
 -    tag = "v${version}";
--    hash = "sha256-rsboHJLOHXnpXtsVsvsfKsav8mSbloaq2lzZnU2pw6c=";
+-    sha256 = "sha256-cxwf6+9WFt3U7+JdKRgZxFElD+Dgf2P2VyejHVoiDJk=";
 -  };
 -
--  patches = [
--    # relax install requirements
--    # https://github.com/remote-cli/remote/pull/60.patch
--    (fetchpatch {
--      url = "https://github.com/remote-cli/remote/commit/a2073c30c7f576ad7ceb46e39f996de8d06bf186.patch";
--      hash = "sha256-As0j+yY6LamhOCGFzvjUQoXFv46BN/tRBpvIS7r6DaI=";
--    })
--  ];
--
--  # remove legacy endpoints, we use --multi now
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail '"mremote' '#"mremote'
--  '';
--
--  dependencies = [
--    click
--    pydantic
--    toml
--    watchdog
--  ];
--
--  doCheck = true;
--
--  nativeCheckInputs = [
--    rsync
--  ];
--
--  checkInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
--    # `watchdog` dependency does not correctly detect fsevents on darwin.
--    # this only affects `remote --stream-changes`
--    "test/test_file_changes.py"
+-  propagatedBuildInputs = [
+-    python-magic
+-    python-dateutil
 -  ];
 -
 -  meta = {
--    description = "Work with remote hosts seamlessly via rsync and ssh";
--    homepage = "https://github.com/remote-cli/remote";
--    changelog = "https://github.com/remote-cli/remote/releases/tag/v${version}";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ pbsds ];
+-    homepage = "https://s3tools.org/s3cmd";
+-    description = "Command line tool for managing Amazon S3 and CloudFront services";
+-    mainProgram = "s3cmd";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0038f621af2..f9c504eae7d2 100644
+index f9c504eae7d2..ae1f6c5dce38 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3164,8 +3164,6 @@ with pkgs;
+@@ -3192,8 +3192,6 @@ with pkgs;
  
-   recoll-nox = recoll.override { withGui = false; };
+   ruby-lsp = rubyPackages.ruby-lsp;
  
--  remote-exec = python3Packages.callPackage ../tools/misc/remote-exec { };
+-  s3cmd = python3Packages.callPackage ../tools/networking/s3cmd { };
 -
-   reptor = with python3.pkgs; toPythonApplication reptor;
+   s3-credentials = with python3Packages; toPythonApplication s3-credentials;
  
-   rescuetime = libsForQt5.callPackage ../applications/misc/rescuetime { };
+   safety-cli = with python3.pkgs; toPythonApplication safety;
