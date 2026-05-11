@@ -1,122 +1,145 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/43] yokadi: migrate to by-name
-Date: Mon, 11 May 2026 22:16:04 +0000
-Message-ID: <519173.patch.3b4afb030538@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/43] termpdfpy: migrate to by-name
+Date: Mon, 11 May 2026 22:16:05 +0000
+Message-ID: <519173.patch.3bb542ab93b0@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/3b4afb0305383b4a2013ca0dcc3afb766f144c41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/3bb542ab93b095b2891359520ba6417463a3d3a6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/yokadi/default.nix | 40 -----------------------
- pkgs/by-name/yo/yokadi/package.nix        | 35 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 35 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/applications/misc/yokadi/default.nix
- create mode 100644 pkgs/by-name/yo/yokadi/package.nix
+ pkgs/applications/misc/termpdf.py/default.nix | 53 -------------------
+ pkgs/by-name/te/termpdfpy/package.nix         | 45 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 45 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/misc/termpdf.py/default.nix
+ create mode 100644 pkgs/by-name/te/termpdfpy/package.nix
 
-diff --git a/pkgs/applications/misc/yokadi/default.nix b/pkgs/applications/misc/yokadi/default.nix
+diff --git a/pkgs/applications/misc/termpdf.py/default.nix b/pkgs/applications/misc/termpdf.py/default.nix
 deleted file mode 100644
-index 2922ac095448..000000000000
---- a/pkgs/applications/misc/yokadi/default.nix
+index b09cc763abec..000000000000
+--- a/pkgs/applications/misc/termpdf.py/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
 -  lib,
--  fetchurl,
 -  buildPythonApplication,
--  python-dateutil,
--  sqlalchemy,
--  setproctitle,
--  icalendar,
--  colorama,
+-  fetchFromGitHub,
+-  bibtool,
+-  pybtex,
+-  pymupdf,
+-  pynvim,
+-  pyperclip,
+-  roman,
+-  pdfrw,
+-  pagelabels,
+-  setuptools,
 -}:
 -
--buildPythonApplication rec {
--  pname = "yokadi";
--  version = "1.3.0";
+-buildPythonApplication {
+-  pname = "termpdf.py";
+-  version = "2022-03-28";
 -  format = "setuptools";
 -
--  src = fetchurl {
--    url = "https://yokadi.github.io/download/${pname}-${version}.tar.gz";
--    hash = "sha256-zF2ffHeU+i7wzu1u4DhQ5zJXr8AjXboiyFAisXNX6TM=";
+-  src = fetchFromGitHub {
+-    owner = "dsanson";
+-    repo = "termpdf.py";
+-    rev = "e7bd0824cb7d340b8dba7d862e696dba9cb5e5e2";
+-    sha256 = "HLQZBaDoZFVBs4JfJcwhrLx8pxdEI56/iTpUjT5pBhk=";
 -  };
 -
--  dependencies = [
--    python-dateutil
--    sqlalchemy
--    setproctitle
--    icalendar
--    colorama
+-  propagatedBuildInputs = [
+-    bibtool
+-    pybtex
+-    pymupdf
+-    pyperclip
+-    roman
+-    pagelabels
+-    pdfrw
+-    pynvim
+-    setuptools
 -  ];
 -
--  # Yokadi doesn't have any tests
+-  # upstream doesn't contain tests
 -  doCheck = false;
 -
 -  meta = {
--    description = "Command line oriented, sqlite powered, todo-list";
--    homepage = "https://yokadi.github.io/index.html";
--    mainProgram = "yokadi";
--    license = lib.licenses.gpl3Plus;
--    maintainers = [ lib.maintainers.nkpvk ];
+-    description = ''
+-      A graphical pdf (and epub, cbz, ...) reader that works
+-      inside the kitty terminal.
+-    '';
+-    mainProgram = "termpdf.py";
+-    homepage = "https://github.com/dsanson/termpdf.py";
+-    maintainers = with lib.maintainers; [ teto ];
+-    license = lib.licenses.mit;
 -  };
 -}
-diff --git a/pkgs/by-name/yo/yokadi/package.nix b/pkgs/by-name/yo/yokadi/package.nix
+diff --git a/pkgs/by-name/te/termpdfpy/package.nix b/pkgs/by-name/te/termpdfpy/package.nix
 new file mode 100644
-index 000000000000..4e9c73b1ded5
+index 000000000000..2001d828d9f5
 --- /dev/null
-+++ b/pkgs/by-name/yo/yokadi/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/te/termpdfpy/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  fetchurl,
 +  python3Packages,
++  fetchFromGitHub,
++  bibtool,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "yokadi";
-+  version = "1.3.0";
++python3Packages.buildPythonApplication {
++  pname = "termpdf.py";
++  version = "2022-03-28";
 +  format = "setuptools";
 +
-+  src = fetchurl {
-+    url = "https://yokadi.github.io/download/${pname}-${version}.tar.gz";
-+    hash = "sha256-zF2ffHeU+i7wzu1u4DhQ5zJXr8AjXboiyFAisXNX6TM=";
++  src = fetchFromGitHub {
++    owner = "dsanson";
++    repo = "termpdf.py";
++    rev = "e7bd0824cb7d340b8dba7d862e696dba9cb5e5e2";
++    sha256 = "HLQZBaDoZFVBs4JfJcwhrLx8pxdEI56/iTpUjT5pBhk=";
 +  };
 +
-+  dependencies = [
-+    python3Packages.python-dateutil
-+    python3Packages.sqlalchemy
-+    python3Packages.setproctitle
-+    python3Packages.icalendar
-+    python3Packages.colorama
++  propagatedBuildInputs = [
++    bibtool
++    python3Packages.pybtex
++    python3Packages.pymupdf
++    python3Packages.pyperclip
++    python3Packages.roman
++    python3Packages.pagelabels
++    python3Packages.pdfrw
++    python3Packages.pynvim
++    python3Packages.setuptools
 +  ];
 +
-+  # Yokadi doesn't have any tests
++  # upstream doesn't contain tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Command line oriented, sqlite powered, todo-list";
-+    homepage = "https://yokadi.github.io/index.html";
-+    mainProgram = "yokadi";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.nkpvk ];
++    description = ''
++      A graphical pdf (and epub, cbz, ...) reader that works
++      inside the kitty terminal.
++    '';
++    mainProgram = "termpdf.py";
++    homepage = "https://github.com/dsanson/termpdf.py";
++    maintainers = with lib.maintainers; [ teto ];
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1aefbe5cad1d..90fb07b1cdab 100644
+index 90fb07b1cdab..3af7972025ce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10517,8 +10517,6 @@ with pkgs;
+@@ -11733,8 +11733,6 @@ with pkgs;
+     hasktags = haskellPackages.hasktags;
+   };
  
-   ydiff = with python3.pkgs; toPythonApplication ydiff;
- 
--  yokadi = python3Packages.callPackage ../applications/misc/yokadi { };
+-  termpdfpy = python3Packages.callPackage ../applications/misc/termpdf.py { };
 -
-   your-editor = callPackage ../applications/editors/your-editor { stdenv = gccStdenv; };
- 
-   youtube-dl = with python3Packages; toPythonApplication youtube-dl;
+   inherit (callPackage ../applications/networking/cluster/terraform { })
+     mkTerraform
+     terraform_1
