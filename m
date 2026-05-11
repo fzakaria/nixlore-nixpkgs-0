@@ -1,15 +1,15 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "DanielNoord" <DanielNoord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-node-unstable: 1.9.0-rc.1 -> 1.9.0-rc.3
-Date: Mon, 11 May 2026 17:13:40 +0000
-Message-ID: <517645.c4423049096@nixpkgs.nixlore.dev>
-In-Reply-To: <517645@nixpkgs.nixlore.dev>
-References: <517645@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_mypy_1.19.1_=E2=86=92_2.1.0?=
+Date: Mon, 11 May 2026 19:10:54 +0000
+Message-ID: <517617.c4424004824@nixpkgs.nixlore.dev>
+In-Reply-To: <517617@nixpkgs.nixlore.dev>
+References: <517617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517645#issuecomment-4423049096
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517617#issuecomment-4424004824
+X-GitHub-Login: DanielNoord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Note that `mypy` has since released version `2.1.0`, showing the rapid pace of development. Considering this is a major + minor release and minor releases generally contain changes to emitted type errors it would be good to get this into the hands of developers to reduce the impact of bumping.
