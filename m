@@ -1,54 +1,59 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opencode{,-desktop}: 1.14.35 -> 1.14.48
-Date: Mon, 11 May 2026 11:09:52 +0000
-Message-ID: <519007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opencode: 1.14.35 -> 1.14.48
+Date: Mon, 11 May 2026 11:09:53 +0000
+Message-ID: <519007.patch.a075f1311ce4@nixpkgs.nixlore.dev>
+In-Reply-To: <519007@nixpkgs.nixlore.dev>
+References: <519007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519007/commits/a075f1311ce40ae1b9008fdc43b38d0b2e53b961
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* opencode: 1.14.35 -> 1.14.48
-  - https://github.com/anomalyco/opencode/releases/tag/v1.14.48
-* opencode-desktop: rewrite from Tauri to Electron
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
-  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
-  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-# Important Notes
-
-I did my best here to try not to break things.  `opencode-desktop` part is heavily AI generated. I don't use this. Feel free to improve further. The application does open but then I don't know what is expected there. Since upstream has moved forward, the change may be good, but not entirely perfect.
-
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.48
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.47
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.46
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.45
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.44
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.43
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.42
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.41
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.40
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.39
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.38
+- https://github.com/anomalyco/opencode/releases/tag/v1.14.37
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519007
-base-commit: e1ab349ab8d69be0f0f304dd9813692f558bfe59
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 1c3d1a2b63ac..d4bcfb1d45a5 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "1.14.35";
++  version = "1.14.48";
+ 
+   src = fetchFromGitHub {
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-i2Ct4QC0Tf+UWNWAQoW/IPtRKrVyZSC1/FTzQNpou2g=";
++    hash = "sha256-gyybqabTco+5ZeWv4lCX8t/R9Jm3tYsA8wVvkrxkEYQ=";
+   };
+ 
+   node_modules = stdenvNoCC.mkDerivation {
+@@ -75,7 +75,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     # NOTE: Required else we get errors that our fixed-output derivation references store paths
+     dontFixup = true;
+ 
+-    outputHash = "sha256-JwkXBlXS4AG0rquzdOSE5Atzm0Hm9UVEBmDMAnTlbyg=";
++    outputHash = "sha256-94uXrhyGqW016U6LPE/xIfZGoDOzyUto5DyQrYYePds=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
