@@ -1,19 +1,15 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matcha: init at 0.37.0
-Date: Mon, 11 May 2026 16:10:46 +0000
-Message-ID: <518988.r4265346244@nixpkgs.nixlore.dev>
-In-Reply-To: <518988@nixpkgs.nixlore.dev>
-References: <518988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605101 -> 0.1.202605111
+Date: Mon, 11 May 2026 16:10:56 +0000
+Message-ID: <518992.merged.1778515856@nixpkgs.nixlore.dev>
+In-Reply-To: <518992@nixpkgs.nixlore.dev>
+References: <518992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518988#pullrequestreview-4265346244
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @andrinoff, welcome to Nixpkgs! Please add yourself as a maintainer in a separate commit as covered in [maintainers/README.md](https://github.com/nixos/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer).
-
-Also, please squash b9ac21fa195ea16f913d0e407e049dc6a43a4d0e and 4a75d9716734dff582fe743986f764ac055fe326 into a single commit as covered in [pkgs/README.md](https://github.com/nixos/nixpkgs/blob/master/pkgs/README.md#commit-conventions).
-
-You should end up with two commits - `maintainers: add andrinoff` and `matcha: init at 0.37.0`
+Merged into master as 195d34b06a57ea915e9d888ca91ae3ac23128e4e.
