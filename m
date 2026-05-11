@@ -1,30 +1,19 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xit: init at 0-unstable-2026-10-03
-Date: Mon, 11 May 2026 12:59:30 +0000
-Message-ID: <517746.rc3219063940@nixpkgs.nixlore.dev>
-In-Reply-To: <517746.patch.66052d15e25d@nixpkgs.nixlore.dev>
-References: <517746@nixpkgs.nixlore.dev> <517746.patch.66052d15e25d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_symlink_symbols_and_footprint_libraries_into_ki?= =?utf-8?q?cad-base_so_that_kicad=E2=80=A6?=
+Date: Mon, 11 May 2026 13:07:16 +0000
+Message-ID: <518028.r4263882554@nixpkgs.nixlore.dev>
+In-Reply-To: <518028@nixpkgs.nixlore.dev>
+References: <518028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517746#discussion_r3219063940
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518028#pullrequestreview-4263882554
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xi/xit/package.nix b/pkgs/by-name/xi/xit/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  pname = "xit";
-> +  version = "unstable-2026-05-05";
-> +
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "xit-vcs";
-> +    repo = finalAttrs.pname;
+Approved.
 
-```suggestion
-    repo = "xit";
-```
-- https://github.com/NixOS/nixpkgs/issues/277994
+Works great (:
+
+Reviewed-by: scd31 <scd31@users.noreply.github.com>
