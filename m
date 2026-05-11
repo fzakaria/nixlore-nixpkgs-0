@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tbats: drop
-Date: Mon, 11 May 2026 04:28:20 +0000
-Message-ID: <518444.c4417598398@nixpkgs.nixlore.dev>
-In-Reply-To: <518444@nixpkgs.nixlore.dev>
-References: <518444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 1.0.3 -> 1.0.4
+Date: Mon, 11 May 2026 04:52:05 +0000
+Message-ID: <518314.c4417689104@nixpkgs.nixlore.dev>
+In-Reply-To: <518314@nixpkgs.nixlore.dev>
+References: <518314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518444#issuecomment-4417598398
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518314#issuecomment-4417689104
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, seems fine to me.
+@NixOS/nixpkgs-merge-bot merge
