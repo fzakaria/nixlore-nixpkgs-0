@@ -1,19 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn: 9.13.0 -> 9.22.0
-Date: Mon, 11 May 2026 15:57:10 +0000
-Message-ID: <517764.r4265244914@nixpkgs.nixlore.dev>
-In-Reply-To: <517764@nixpkgs.nixlore.dev>
-References: <517764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-node-unstable: 1.9.0-rc.1 -> 1.9.0-rc.3
+Date: Mon, 11 May 2026 16:01:59 +0000
+Message-ID: <517645.merged.1778515319@nixpkgs.nixlore.dev>
+In-Reply-To: <517645@nixpkgs.nixlore.dev>
+References: <517645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517764#pullrequestreview-4265244914
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517645
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-We can’t do the upgrade across the board because it doesn’t support pre-Thor Jetson :(
-
-You’ll need to keep the old one and condition the version to use based on whether pre-Thor capabilities are requested (I believe I did something similar for TensorRT elsewhere in the file).
+Merged into master as e0d51e8ddae5f445a9fb1e16b951fd06c3fba533.
