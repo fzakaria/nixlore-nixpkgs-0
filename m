@@ -1,125 +1,225 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] iggy: init at 0.8.0
-Date: Mon, 11 May 2026 17:15:34 +0000
-Message-ID: <519080.patch.7683f13ecff3@nixpkgs.nixlore.dev>
-In-Reply-To: <519080@nixpkgs.nixlore.dev>
-References: <519080@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] snapcast: migrate to by-name
+Date: Mon, 11 May 2026 17:15:35 +0000
+Message-ID: <519079.patch.dc3e5a21f812@nixpkgs.nixlore.dev>
+In-Reply-To: <519079@nixpkgs.nixlore.dev>
+References: <519079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519080/commits/7683f13ecff39731cac692743ea2ce9cd88493fb
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519079/commits/dc3e5a21f8123be69be5ce8cee480abbfd0906fa
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/ig/iggy/package.nix | 100 +++++++++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
- create mode 100644 pkgs/by-name/ig/iggy/package.nix
+ pkgs/applications/audio/snapcast/default.nix | 87 -------------------
+ pkgs/by-name/sn/snapcast/package.nix         | 88 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 -
+ 3 files changed, 88 insertions(+), 91 deletions(-)
+ delete mode 100644 pkgs/applications/audio/snapcast/default.nix
+ create mode 100644 pkgs/by-name/sn/snapcast/package.nix
 
-diff --git a/pkgs/by-name/ig/iggy/package.nix b/pkgs/by-name/ig/iggy/package.nix
+diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
+deleted file mode 100644
+index 2f13d996edb1..000000000000
+--- a/pkgs/applications/audio/snapcast/default.nix
++++ /dev/null
+@@ -1,87 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  cmake,
+-  pkg-config,
+-  alsa-lib,
+-  asio,
+-  avahi,
+-  boost,
+-  expat,
+-  flac,
+-  libogg,
+-  libvorbis,
+-  libopus,
+-  soxr,
+-  aixlog,
+-  popl,
+-  pulseaudioSupport ? false,
+-  pipewireSupport ? stdenv.hostPlatform.isLinux,
+-  libpulseaudio,
+-  pipewire,
+-  nixosTests,
+-  openssl,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "snapcast";
+-  version = "0.35.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "badaix";
+-    repo = "snapcast";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-kUw4yQpCxgjP4hH2Lpxc7l+ufhYSKs7xL80aJuPrqOo=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-  # snapcast also supports building against tremor but as we have libogg, that's
+-  # not needed
+-  buildInputs = [
+-    boost
+-    asio
+-    avahi
+-    expat
+-    flac
+-    libogg
+-    libvorbis
+-    libopus
+-    aixlog
+-    popl
+-    soxr
+-    openssl
+-  ]
+-  ++ lib.optional pulseaudioSupport libpulseaudio
+-  ++ lib.optional pipewireSupport pipewire
+-  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib;
+-
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    TARGET = "MACOS";
+-  };
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "BUILD_WITH_PULSE" pulseaudioSupport)
+-    (lib.cmakeBool "BUILD_WITH_PIPEWIRE" pipewireSupport)
+-  ];
+-
+-  # Upstream systemd unit files are pretty awful, so we provide our own in a
+-  # NixOS module. It might make sense to get that upstreamed...
+-  postInstall = ''
+-    install -d $out/share/doc/snapcast
+-    cp -r ../doc/* ../*.md $out/share/doc/snapcast
+-  '';
+-
+-  passthru.tests.snapcast = nixosTests.snapcast;
+-
+-  meta = {
+-    description = "Synchronous multi-room audio player";
+-    homepage = "https://github.com/badaix/snapcast";
+-    maintainers = with lib.maintainers; [ fpletz ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    license = lib.licenses.gpl3Plus;
+-  };
+-})
+diff --git a/pkgs/by-name/sn/snapcast/package.nix b/pkgs/by-name/sn/snapcast/package.nix
 new file mode 100644
-index 000000000000..856c711f8c6c
+index 000000000000..e9316533edd8
 --- /dev/null
-+++ b/pkgs/by-name/ig/iggy/package.nix
-@@ -0,0 +1,100 @@
++++ b/pkgs/by-name/sn/snapcast/package.nix
+@@ -0,0 +1,88 @@
 +{
-+  lib,
 +  stdenv,
++  lib,
 +  fetchFromGitHub,
-+  buildNpmPackage,
-+  hwloc,
-+  importNpmLock,
-+  installShellFiles,
++  cmake,
 +  pkg-config,
-+  rustPlatform,
-+  versionCheckHook,
-+  nix-update-script,
++  alsa-lib,
++  asio,
++  avahi,
++  boost,
++  expat,
++  flac,
++  libogg,
++  libvorbis,
++  libopus,
++  soxr,
++  aixlog,
++  popl,
++  config,
++  pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
++  pipewireSupport ? stdenv.hostPlatform.isLinux,
++  libpulseaudio,
++  pipewire,
++  nixosTests,
++  openssl,
 +}:
 +
-+rustPlatform.buildRustPackage (
-+  finalAttrs:
-+  let
-+    webUI = buildNpmPackage {
-+      pname = "iggy-web-ui";
-+      version = finalAttrs.version;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "snapcast";
++  version = "0.35.0";
 +
-+      src = "${finalAttrs.src}/web";
++  src = fetchFromGitHub {
++    owner = "badaix";
++    repo = "snapcast";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-kUw4yQpCxgjP4hH2Lpxc7l+ufhYSKs7xL80aJuPrqOo=";
++  };
 +
-+      npmDeps = importNpmLock { npmRoot = "${finalAttrs.src}/web"; };
-+      npmConfigHook = importNpmLock.npmConfigHook;
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  # snapcast also supports building against tremor but as we have libogg, that's
++  # not needed
++  buildInputs = [
++    boost
++    asio
++    avahi
++    expat
++    flac
++    libogg
++    libvorbis
++    libopus
++    aixlog
++    popl
++    soxr
++    openssl
++  ]
++  ++ lib.optional pulseaudioSupport libpulseaudio
++  ++ lib.optional pipewireSupport pipewire
++  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib;
 +
-+      buildPhase = ''
-+        npm run build:static
-+      '';
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    TARGET = "MACOS";
++  };
 +
-+      installPhase = ''
-+        cp -r build/static $out
-+      '';
-+    };
-+  in
-+  {
-+    pname = "iggy";
-+    version = "0.8.0";
-+    __structuredAttrs = true;
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_WITH_PULSE" pulseaudioSupport)
++    (lib.cmakeBool "BUILD_WITH_PIPEWIRE" pipewireSupport)
++  ];
 +
-+    src = fetchFromGitHub {
-+      owner = "apache";
-+      repo = "iggy";
-+      tag = "server-${finalAttrs.version}";
-+      hash = "sha256-WeqS6XVnDiTJlSs+AdOmBrQIZh5reW9YWbzm0sk34o0=";
-+    };
++  # Upstream systemd unit files are pretty awful, so we provide our own in a
++  # NixOS module. It might make sense to get that upstreamed...
++  postInstall = ''
++    install -d $out/share/doc/snapcast
++    cp -r ../doc/* ../*.md $out/share/doc/snapcast
++  '';
 +
-+    cargoHash = "sha256-xkZ6eOtIzPdPgVDxFyPmO2KKRTaJrFRf+CALfEClb+U=";
++  passthru.tests.snapcast = nixosTests.snapcast;
 +
-+    cargoBuildFlags = [
-+      "--bin=iggy"
-+      "--bin=iggy-mcp"
-+      "--bin=iggy-server"
-+    ];
-+
-+    # Tests require librusty v8.
-+    doCheck = false;
-+
-+    nativeBuildInputs = [
-+      installShellFiles
-+      pkg-config
-+    ];
-+
-+    buildInputs = [ hwloc ];
-+
-+    preBuild = ''
-+      mkdir -p web/build
-+      cp -rL --no-preserve=mode ${webUI} web/build/static
-+    '';
-+
-+    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd iggy \
-+        --bash <($out/bin/iggy --generate bash) \
-+        --zsh <($out/bin/iggy --generate zsh) \
-+        --fish <($out/bin/iggy --generate fish)
-+    '';
-+
-+    doInstallCheck = true;
-+    nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+    passthru = {
-+      updateScript = nix-update-script {
-+        extraArgs = [
-+          "--version-regex"
-+          "^server-(.*)"
-+        ];
-+      };
-+    };
-+
-+    meta = {
-+      description = "High-performance, persistent message streaming platform";
-+      homepage = "https://iggy.apache.org";
-+      changelog = "https://github.com/apache/iggy/releases/tag/server-${finalAttrs.version}";
-+      license = lib.licenses.asl20;
-+      maintainers = with lib.maintainers; [ jpds ];
-+      platforms = lib.platforms.linux;
-+      mainProgram = "iggy-server";
-+    };
-+  }
-+)
++  meta = {
++    description = "Synchronous multi-room audio player";
++    homepage = "https://github.com/badaix/snapcast";
++    maintainers = with lib.maintainers; [ fpletz ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    license = lib.licenses.gpl3Plus;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 689e1cdd331f..79e2cd29eb4a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3155,10 +3155,6 @@ with pkgs;
+ 
+   # aka., pgp-tools
+ 
+-  snapcast = callPackage ../applications/audio/snapcast {
+-    pulseaudioSupport = config.pulseaudio or stdenv.hostPlatform.isLinux;
+-  };
+-
+   specup = haskellPackages.specup.bin;
+ 
+   spglib = callPackage ../development/libraries/spglib {
