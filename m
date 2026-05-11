@@ -1,76 +1,81 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] rust/rustc-wrapper: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:15:02 +0000
-Message-ID: <519141.patch.c5c1e16eecfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] substitute: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:15:03 +0000
+Message-ID: <519141.patch.1fde97c0042b@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/c5c1e16eecfd0e76607148ac0ba28f8b4cdf5910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/1fde97c0042b71895e72d011223d074b56d085bf
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/rustc-wrapper/default.nix            | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ pkgs/build-support/substitute/substitute.nix | 34 ++++++++++++++------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
-index 0ec66da5ab1a..32d83bd9265a 100644
---- a/pkgs/build-support/rust/rustc-wrapper/default.nix
-+++ b/pkgs/build-support/rust/rustc-wrapper/default.nix
-@@ -7,7 +7,13 @@
-   shell ? stdenvNoCC.shell,
- }:
- let
--  sysrootFlag = lib.optionalString (sysroot != null) "--sysroot ${sysroot}";
+diff --git a/pkgs/build-support/substitute/substitute.nix b/pkgs/build-support/substitute/substitute.nix
+index 050e259f4eb1..c0150fa95d41 100644
+--- a/pkgs/build-support/substitute/substitute.nix
++++ b/pkgs/build-support/substitute/substitute.nix
+@@ -1,4 +1,20 @@
+ { lib, stdenvNoCC }:
++
++let
 +  inherit (lib)
-+    concatMapStrings
-+    escapeShellArg
-+    optionalString
-+    remove
++    concatLists
++    concatMapStringsSep
++    escapeShellArgs
++    isList
++    oldestSupportedReleaseIsAtLeast
++    optionalAttrs
++    pipe
++    splitString
++    toList
++    warnIf
 +    ;
-+  sysrootFlag = optionalString (sysroot != null) "--sysroot ${sysroot}";
++  inherit (lib.strings) escapeNixString;
++in
+ /*
+   This is a wrapper around `substitute` in the stdenv.
  
-   # Upstream rustc still assumes that musl = static[1].  The fix for
-   # this is to disable crt-static by default for non-static musl
-@@ -25,7 +31,7 @@ let
-   # applied to the target.  It's fine to do this for -crt-static,
-   # because rustc does not support +crt-static host platforms
-   # anyway.
--  defaultArgs = lib.optionalString (
-+  defaultArgs = optionalString (
-     with rustc-unwrapped.stdenv.targetPlatform; isMusl && !isStatic
-   ) "-C target-feature=-crt-static";
+@@ -30,16 +46,16 @@ args:
+ 
+ let
+   name = args.name or (baseNameOf args.src);
+-  deprecationReplacement = lib.pipe args.replacements [
+-    lib.toList
+-    (map (lib.splitString " "))
+-    lib.concatLists
+-    (lib.concatMapStringsSep " " lib.strings.escapeNixString)
++  deprecationReplacement = pipe args.replacements [
++    toList
++    (map (splitString " "))
++    concatLists
++    (concatMapStringsSep " " escapeNixString)
+   ];
+   optionalDeprecationWarning =
+     # substitutions is only available starting 24.05.
+     # TODO: Remove support for replacements sometime after the next release
+-    lib.warnIf (args ? replacements && lib.oldestSupportedReleaseIsAtLeast 2405) ''
++    warnIf (args ? replacements && oldestSupportedReleaseIsAtLeast 2405) ''
+       pkgs.substitute: For "${name}", `replacements` is used, which is deprecated since it doesn't support arguments with spaces. Use `substitutions` instead:
+         substitutions = [ ${deprecationReplacement} ];'';
  in
-@@ -59,19 +65,19 @@ runCommand "${rustc-unwrapped.pname}-wrapper-${rustc-unwrapped.version}"
-     ln -s ${rustc-unwrapped}/bin/* $out/bin
-     rm $out/bin/{rustc,rustdoc}
-     substitute ${./rustc-wrapper.sh} $out/bin/rustc \
--      --replace-fail "@shell@" ${lib.escapeShellArg shell} \
--      --replace-fail "@sysrootFlag@" ${lib.escapeShellArg sysrootFlag} \
--      --replace-fail "@defaultArgs@" ${lib.escapeShellArg defaultArgs} \
--      --replace-fail "@prog@" ${lib.escapeShellArg rustc-unwrapped}/bin/rustc \
-+      --replace-fail "@shell@" ${escapeShellArg shell} \
-+      --replace-fail "@sysrootFlag@" ${escapeShellArg sysrootFlag} \
-+      --replace-fail "@defaultArgs@" ${escapeShellArg defaultArgs} \
-+      --replace-fail "@prog@" ${escapeShellArg rustc-unwrapped}/bin/rustc \
-       --replace-fail "@extraFlagsVar@" "NIX_RUSTFLAGS"
-     substitute ${./rustc-wrapper.sh} $out/bin/rustdoc \
--      --replace-fail "@shell@" ${lib.escapeShellArg shell} \
--      --replace-fail "@sysrootFlag@" ${lib.escapeShellArg sysrootFlag} \
--      --replace-fail "@defaultArgs@" ${lib.escapeShellArg defaultArgs} \
--      --replace-fail "@prog@" ${lib.escapeShellArg rustc-unwrapped}/bin/rustdoc \
-+      --replace-fail "@shell@" ${escapeShellArg shell} \
-+      --replace-fail "@sysrootFlag@" ${escapeShellArg sysrootFlag} \
-+      --replace-fail "@defaultArgs@" ${escapeShellArg defaultArgs} \
-+      --replace-fail "@prog@" ${escapeShellArg rustc-unwrapped}/bin/rustdoc \
-       --replace-fail "@extraFlagsVar@" "NIX_RUSTDOCFLAGS"
-     chmod +x $out/bin/{rustc,rustdoc}
--    ${lib.concatMapStrings (output: "ln -s ${rustc-unwrapped.${output}} \$${output}\n") (
--      lib.remove "out" rustc-unwrapped.outputs
-+    ${concatMapStrings (output: "ln -s ${rustc-unwrapped.${output}} \$${output}\n") (
-+      remove "out" rustc-unwrapped.outputs
-     )}
-   ''
+@@ -52,11 +68,11 @@ optionalDeprecationWarning stdenvNoCC.mkDerivation (
+     allowSubstitutes = false;
+   }
+   // args
+-  // lib.optionalAttrs (args ? substitutions) {
++  // optionalAttrs (args ? substitutions) {
+     substitutions =
+       assert
+-        lib.isList args.substitutions
++        isList args.substitutions
+         || throw ''pkgs.substitute: For "${name}", `substitutions` is passed, which is expected to be a list, but it's a ${builtins.typeOf args.substitutions} instead.'';
+-      lib.escapeShellArgs args.substitutions;
++      escapeShellArgs args.substitutions;
+   }
+ )
