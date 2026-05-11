@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panache: 2.41.1 -> 2.45.0
-Date: Mon, 11 May 2026 07:01:01 +0000
-Message-ID: <518952.patch.2c43a55a39c3@nixpkgs.nixlore.dev>
-In-Reply-To: <518952@nixpkgs.nixlore.dev>
-References: <518952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkanscenegraph: 1.1.14 -> 1.1.15
+Date: Mon, 11 May 2026 07:02:35 +0000
+Message-ID: <518792.c4418259873@nixpkgs.nixlore.dev>
+In-Reply-To: <518792@nixpkgs.nixlore.dev>
+References: <518792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518952/commits/2c43a55a39c3a68849f052d2324018d4043697f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518792#issuecomment-4418259873
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
-index 58a3ceb9c12b..92033048dfcf 100644
---- a/pkgs/by-name/pa/panache/package.nix
-+++ b/pkgs/by-name/pa/panache/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "panache";
--  version = "2.41.1";
-+  version = "2.45.0";
- 
-   src = fetchFromGitHub {
-     owner = "jolars";
-     repo = "panache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-creORKgAByvWK6yH1WT/zRlFKStY85eUq8WJottaUCM=";
-+    hash = "sha256-IBWZmDqbDt4zf2wL6hVhWGq+JAwte+NO90jUvVtr/YE=";
-   };
- 
--  cargoHash = "sha256-xReCjJ1eLdzw/LyLVU62RKSyjBBrenCR4YTmt52C2ls=";
-+  cargoHash = "sha256-vXSVNPc4h3yAAdWxVg9/7Fkxq6PXEjDcWGjFj6FREEI=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518792`
+Commit: [`73aa1fb609b928dcf0e1dd42821ceb28d4fd1469`](https://github.com/NixOS/nixpkgs/commit/73aa1fb609b928dcf0e1dd42821ceb28d4fd1469) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73aa1fb609b928dcf0e1dd42821ceb28d4fd1469..pull/518792/head))
+Merge: [`ac3440c55bdd6d0053e82b96f071b21f2fae520f`](https://github.com/NixOS/nixpkgs/commit/ac3440c55bdd6d0053e82b96f071b21f2fae520f)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/25654868286
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- vulkanscenegraph
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- vulkanscenegraph
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- vulkanscenegraph
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- vulkanscenegraph
