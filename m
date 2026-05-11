@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panache: 2.41.1 -> 2.45.0
-Date: Mon, 11 May 2026 09:01:06 +0000
-Message-ID: <518952.c4419050454@nixpkgs.nixlore.dev>
-In-Reply-To: <518952@nixpkgs.nixlore.dev>
-References: <518952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modular-services: add portable `process.environment`
+Date: Mon, 11 May 2026 09:02:00 +0000
+Message-ID: <518860.rc3217552345@nixpkgs.nixlore.dev>
+In-Reply-To: <518860.patch.608690995f21@nixpkgs.nixlore.dev>
+References: <518860@nixpkgs.nixlore.dev> <518860.patch.608690995f21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518952#issuecomment-4419050454
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518860#discussion_r3217552345
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jolars wants to merge this PR.
+> diff --git a/lib/services/service.nix b/lib/services/service.nix
+> @@ -46,7 +46,29 @@ in
+> [...]
+> +          service manager. Entries set to `null` are unset (matching the NixOS
+> +          systemd `environment` semantics).
+> +
+> +          Values appear in the rendered unit and may be world-readable. For
+> +          secret values, use {option}`process.environmentFile` instead.
+> +        '';
+> +      };
+> +      environmentFile = lib.mkOption {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+not sure environmenFile is general enough that I would put it in the process interface? It feels a bit too much systemd shaped for my taste. also merging becomes complicated between environment and environmentFile? what would happen if both set PATH? in the case of systemd we would depend on whatever they set, but for other users of this interface they have now support that same logic or risk breaking the service?
