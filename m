@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gappa: 1.6.1 -> 1.8.0
-Date: Mon, 11 May 2026 05:35:09 +0000
-Message-ID: <516175.merged.1778477709@nixpkgs.nixlore.dev>
-In-Reply-To: <516175@nixpkgs.nixlore.dev>
-References: <516175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sdkmanager: 0.6.11 -> 0.7.0
+Date: Mon, 11 May 2026 13:18:03 +0000
+Message-ID: <516118.merged.1778505483@nixpkgs.nixlore.dev>
+In-Reply-To: <516118@nixpkgs.nixlore.dev>
+References: <516118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516175
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516118
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45aff0e4f1b8bb2c2c1e2c9efa08661fdc4c54d7.
+Merged into master as fb2ce70b4ae882574081225eb3c2872f39418df3.
