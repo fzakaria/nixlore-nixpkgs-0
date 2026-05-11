@@ -1,23 +1,23 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zsh-simple-abbreviations: init at v1.1.0
-Date: Mon, 11 May 2026 17:01:55 +0000
-Message-ID: <515631.r4265690235@nixpkgs.nixlore.dev>
-In-Reply-To: <515631@nixpkgs.nixlore.dev>
-References: <515631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: pass result of lib.systems.equals around rather than recomputing
+Date: Mon, 11 May 2026 17:36:07 +0000
+Message-ID: <516034.rc3220916359@nixpkgs.nixlore.dev>
+In-Reply-To: <516034.rc3220093854@nixpkgs.nixlore.dev>
+References: <516034@nixpkgs.nixlore.dev> <516034.rc3220093854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515631#pullrequestreview-4265690235
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516034#discussion_r3220916359
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+> @@ -35,8 +35,10 @@
+>    zlib ? null,
+>    libucontext ? null,
+>    gnat-bootstrap ? null,
+> +  buildIsHost ? lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform,
+> +  hostIsTarget ? lib.systems.equals stdenv.hostPlatform stdenv.targetPlatform,
 
-Welcome to Nixpkgs! Thanks for working on this.
-
-Your code looks nearly ready; I've left just a few minor comments. Please squash your tweaks to the package into just a single commit creating it. (Your commit adding you as a maintainer should remain separate).
-
-I am a bit concerned that this package might not meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
-
-Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. You could include a flake.nix file to make it easier to install and track separately from nixpkgs.
+Done.
