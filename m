@@ -1,15 +1,27 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: 6.3.1-Mavy -> 7.0.1
-Date: Mon, 11 May 2026 23:17:54 +0000
-Message-ID: <518535.c4425921379@nixpkgs.nixlore.dev>
-In-Reply-To: <518535@nixpkgs.nixlore.dev>
-References: <518535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbz: 1.2.10 -> 1.2.12
+Date: Mon, 11 May 2026 23:41:00 +0000
+Message-ID: <518525.c4426047008@nixpkgs.nixlore.dev>
+In-Reply-To: <518525@nixpkgs.nixlore.dev>
+References: <518525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518535#issuecomment-4425921379
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518525#issuecomment-4426047008
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Mastermindzh/tidal-hifi/releases/tag/7.0.1 just dropped, we'll wait for that...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518525`
+Commit: `8ede43870e54212c3bcef77f4bef37d72319165a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qbz
