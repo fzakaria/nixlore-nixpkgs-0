@@ -1,33 +1,23 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_6_18: 6.18.28 -> 6.18.29
-Date: Mon, 11 May 2026 06:51:22 +0000
-Message-ID: <518947.patch.a83f13cdecb7@nixpkgs.nixlore.dev>
-In-Reply-To: <518947@nixpkgs.nixlore.dev>
-References: <518947@nixpkgs.nixlore.dev>
+Subject: Re: gnuradio: devShell with pythonEnv overrides gnuradio-companion wrapper
+Date: Mon, 11 May 2026 06:52:23 +0000
+Message-ID: <518886.c4418203454@nixpkgs.nixlore.dev>
+In-Reply-To: <518886@nixpkgs.nixlore.dev>
+References: <518886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518947/commits/a83f13cdecb72b015fbed4aa988d302c315a70a1
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518886#issuecomment-4418203454
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> However, if `gnuradio` is listed after `gnuradio.pythonEnv`, the shell provides the unwrapped version of `gnuradio-companion`, causing gobject-instrospection to fail.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 2ab04f57def4..cc7186fb0960 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,8 +30,8 @@
-         "lts": true
-     },
-     "6.18": {
--        "version": "6.18.28",
--        "hash": "sha256:0x3vsz25ci192zcv1vmi1lnbdmpafvzbzcja1fighv2qhfa7hq7k",
-+        "version": "6.18.29",
-+        "hash": "sha256:0g584ak8p9nqxysn8d1qzxbp1asfd39hqy9np35gri9v3xdsfgn3",
-         "lts": true
-     },
-     "7.0": {
+Right.. Because `python.withPackages` creates a derivation with propagated build inputs, which include `gnuradio-companion` executable (part of the gnuradio package which provides many Python libraries). This is not because we use `unwrapped.python.withPackages` --- with `self.python.withPackages` or what ever you'd get the same result.
+
+It is a tricky question. I'm not sure how to solve it without changing substantially the wrapping method in a way I wish it not to change.
+
+BTW I encountered a very similar issue here:
+
+- https://github.com/NixOS/nixpkgs/pull/463389
