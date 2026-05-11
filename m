@@ -1,48 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.qh3: 1.8.0 -> 1.8.1
-Date: Mon, 11 May 2026 17:25:55 +0000
-Message-ID: <519083.patch.da48a72e27c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.urllib3-future: 2.19.913 -> 2.20.902
+Date: Mon, 11 May 2026 17:25:56 +0000
+Message-ID: <519083.patch.a2bdebd7d0bf@nixpkgs.nixlore.dev>
 In-Reply-To: <519083@nixpkgs.nixlore.dev>
 References: <519083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519083/commits/da48a72e27c4e7604f6e826ae5b4bc2f3c9abd2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519083/commits/a2bdebd7d0bf5875c2d8044041477a013b35d729
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jawah/qh3/compare/v1.8.0...v1.8.1
+Diff: https://github.com/jawah/urllib3.future/compare/2.19.913...2.20.902
 
-Changelog: https://github.com/jawah/qh3/blob/v1.8.1/CHANGELOG.rst
+Changelog: https://github.com/jawah/urllib3.future/blob/2.20.902/CHANGES.rst
 ---
- pkgs/development/python-modules/qh3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qh3/default.nix b/pkgs/development/python-modules/qh3/default.nix
-index 24757a511d88..bc299a4b42a9 100644
---- a/pkgs/development/python-modules/qh3/default.nix
-+++ b/pkgs/development/python-modules/qh3/default.nix
-@@ -14,19 +14,19 @@
+diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
+index ec46491b574f..58db72ef3cb0 100644
+--- a/pkgs/development/python-modules/urllib3-future/default.nix
++++ b/pkgs/development/python-modules/urllib3-future/default.nix
+@@ -25,14 +25,14 @@
  
  buildPythonPackage rec {
-   pname = "qh3";
--  version = "1.8.0";
-+  version = "1.8.1";
+   pname = "urllib3-future";
+-  version = "2.19.913";
++  version = "2.20.902";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "jawah";
-     repo = "qh3";
-     tag = "v${version}";
--    hash = "sha256-aXFevAz5B58ZnK/LImULpETQNNyRKH9vY1CoGh5mKxI=";
-+    hash = "sha256-/N0cVm5IHijShv0/q83useJRP5/N3+9L1vtrm7Y9vp8=";
+     repo = "urllib3.future";
+     tag = version;
+-    hash = "sha256-ReoVZb31M1N1oxSFYGd1x1P5/qBx/oFEjaxJEiMwbvM=";
++    hash = "sha256-81t6yGmfON73oGg4uZYmVqeUpXX/SmKU69y/PfEWA7s=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-+J2MDFbynUWgyLcGYRMIvo0PW6Hy8+ka2H6HMaBIOl8=";
-+    hash = "sha256-7SbN8uj+TPoAhIwXqhqCGqWGpg9sYob95TYAHixIVkM=";
-   };
- 
-   nativeBuildInputs = [
+   postPatch = ''
