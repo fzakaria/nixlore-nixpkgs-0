@@ -1,34 +1,34 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS sm-policies Endpoint pcf_sess_sbi_discover_and_send denial of service
-Date: Mon, 11 May 2026 17:54:56 +0000
-Message-ID: <519099@nixpkgs.nixlore.dev>
+Subject: Open5GS SMF smf_nsmf_handle_create_data_in_hsmf null pointer dereference
+Date: Mon, 11 May 2026 17:54:58 +0000
+Message-ID: <519100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519100
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8223](https://nvd.nist.gov/vuln/detail/CVE-2026-8223)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1479)
+- [CVE-2026-8252](https://nvd.nist.gov/vuln/detail/CVE-2026-8252)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1480)
 - affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A vulnerability was found in Open5GS up to 2.7.7. Affected by this vulnerability is the function pcf_sess_sbi_discover_and_send of the component sm-policies Endpoint. Performing a manipulation results in denial of service. It is possible to initiate the attack remotely. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.
+A vulnerability was determined in Open5GS up to 2.7.7. Affected is the function smf_nsmf_handle_create_data_in_hsmf of the component SMF. Executing a manipulation can lead to null pointer dereference. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [VDB-362440 | Open5GS sm-policies Endpoint pcf_sess_sbi_discover_and_send denial of service](https://vuldb.com/vuln/362440) (`technical-description`, `vdb-entry`)
-- https://github.com/open5gs/open5gs/issues/4438 (`issue-tracking`, `exploit`)
+- [VDB-362549 | Open5GS SMF smf_nsmf_handle_create_data_in_hsmf null pointer dereference](https://vuldb.com/vuln/362549) (`technical-description`, `vdb-entry`)
+- https://github.com/open5gs/open5gs/issues/4446 (`issue-tracking`, `exploit`)
 
-**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
@@ -40,7 +40,7 @@ A vulnerability was found in Open5GS up to 2.7.7. Affected by this vulnerability
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
@@ -62,4 +62,4 @@ Affected packages
 - `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519099
+GitHub: https://github.com/NixOS/nixpkgs/issues/519100
