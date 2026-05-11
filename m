@@ -1,15 +1,17 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 8.3.0 -> 8.4.0
-Date: Mon, 11 May 2026 17:13:30 +0000
-Message-ID: <518587.c4423047452@nixpkgs.nixlore.dev>
-In-Reply-To: <518587@nixpkgs.nixlore.dev>
-References: <518587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] COSMIC: enable __structuredAttrs and strictDeps
+Date: Mon, 11 May 2026 17:32:46 +0000
+Message-ID: <518601.r4265945046@nixpkgs.nixlore.dev>
+In-Reply-To: <518601@nixpkgs.nixlore.dev>
+References: <518601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518587#issuecomment-4423047452
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601#pullrequestreview-4265945046
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
