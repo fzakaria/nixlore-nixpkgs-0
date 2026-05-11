@@ -1,214 +1,127 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/43] nitrokey-app2: migrate to by-name
-Date: Mon, 11 May 2026 22:16:06 +0000
-Message-ID: <519173.patch.f2c4340d3295@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/43] bitwarden-menu: migrate to by-name
+Date: Mon, 11 May 2026 22:16:07 +0000
+Message-ID: <519173.patch.8c0e417bd3c0@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/f2c4340d32959707b92e5b20d087df95a74e2648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/8c0e417bd3c0df367e30225c9b43837364bfbfa9
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nitrokey-app2/package.nix     | 81 +++++++++++++++++
- pkgs/tools/security/nitrokey-app2/default.nix | 86 -------------------
+ .../misc/bitwarden-menu/default.nix           | 42 -------------------
+ pkgs/by-name/bi/bitwarden-menu/package.nix    | 38 +++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 81 insertions(+), 88 deletions(-)
- create mode 100644 pkgs/by-name/ni/nitrokey-app2/package.nix
- delete mode 100644 pkgs/tools/security/nitrokey-app2/default.nix
+ 3 files changed, 38 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/applications/misc/bitwarden-menu/default.nix
+ create mode 100644 pkgs/by-name/bi/bitwarden-menu/package.nix
 
-diff --git a/pkgs/by-name/ni/nitrokey-app2/package.nix b/pkgs/by-name/ni/nitrokey-app2/package.nix
-new file mode 100644
-index 000000000000..e30e53e6a417
---- /dev/null
-+++ b/pkgs/by-name/ni/nitrokey-app2/package.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  stdenv,
-+  python3Packages,
-+  fetchFromGitHub,
-+  qt6,
-+}:
-+
-+let
-+  inherit (qt6)
-+    wrapQtAppsHook
-+    qtbase
-+    qtwayland
-+    qtsvg
-+    ;
-+in
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "nitrokey-app2";
-+  version = "2.5.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Nitrokey";
-+    repo = "nitrokey-app2";
-+    tag = "v${version}";
-+    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    qtwayland
-+    qtsvg
-+  ];
-+
-+  build-system = [
-+    python3Packages.poetry-core
-+  ];
-+
-+  dependencies = [
-+    python3Packages.fido2
-+    python3Packages.nitrokey
-+    python3Packages.pyside6
-+    python3Packages.usb-monitor
-+  ];
-+
-+  pythonRelaxDeps = [ "nitrokey" ];
-+
-+  pythonImportsCheck = [
-+    "nitrokeyapp"
-+  ];
-+
-+  postInstall = ''
-+    install -Dm755 meta/com.nitrokey.nitrokey-app2.desktop $out/share/applications/com.nitrokey.nitrokey-app2.desktop
-+    install -Dm755 meta/nk-app2.png $out/share/icons/hicolor/128x128/apps/com.nitrokey.nitrokey-app2.png
-+  '';
-+
-+  # wrapQtApps only wrapps binary files and normally skips python programs.
-+  # Manually pass the qtWrapperArgs from wrapQtAppsHook to wrap python programs.
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-+  meta = {
-+    description = "This application allows to manage Nitrokey 3 devices";
-+    homepage = "https://github.com/Nitrokey/nitrokey-app2";
-+    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      _999eagle
-+      panicgh
-+    ];
-+    mainProgram = "nitrokeyapp";
-+  };
-+}
-diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
+diff --git a/pkgs/applications/misc/bitwarden-menu/default.nix b/pkgs/applications/misc/bitwarden-menu/default.nix
 deleted file mode 100644
-index a7942093436a..000000000000
---- a/pkgs/tools/security/nitrokey-app2/default.nix
+index ed5ef5cb7112..000000000000
+--- a/pkgs/applications/misc/bitwarden-menu/default.nix
 +++ /dev/null
-@@ -1,86 +0,0 @@
+@@ -1,42 +0,0 @@
 -{
 -  lib,
--  stdenv,
 -  buildPythonApplication,
--  fetchFromGitHub,
--  poetry-core,
--  fido2,
--  nitrokey,
--  pyside6,
--  usb-monitor,
--  qt6,
+-  fetchPypi,
+-  hatch-vcs,
+-  hatchling,
+-  pynput,
+-  xdg-base-dirs,
 -}:
 -
--let
--  inherit (qt6)
--    wrapQtAppsHook
--    qtbase
--    qtwayland
--    qtsvg
--    ;
--in
--
--buildPythonApplication rec {
--  pname = "nitrokey-app2";
--  version = "2.5.2";
+-buildPythonApplication (finalAttrs: {
+-  pname = "bitwarden-menu";
+-  version = "0.4.5";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "Nitrokey";
--    repo = "nitrokey-app2";
--    tag = "v${version}";
--    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
+-  src = fetchPypi {
+-    pname = "bitwarden_menu";
+-    inherit (finalAttrs) version;
+-    hash = "sha256-vUlNqSVdGhfN5WjDjf1ub32Y2WoBndIdFzfCNwo5+Vg=";
 -  };
 -
 -  nativeBuildInputs = [
--    wrapQtAppsHook
+-    hatch-vcs
+-    hatchling
 -  ];
 -
--  buildInputs = [
--    qtbase
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    qtwayland
--    qtsvg
+-  propagatedBuildInputs = [
+-    pynput
+-    xdg-base-dirs
 -  ];
 -
--  build-system = [
--    poetry-core
--  ];
--
--  dependencies = [
--    fido2
--    nitrokey
--    pyside6
--    usb-monitor
--  ];
--
--  pythonRelaxDeps = [ "nitrokey" ];
--
--  pythonImportsCheck = [
--    "nitrokeyapp"
--  ];
--
--  postInstall = ''
--    install -Dm755 meta/com.nitrokey.nitrokey-app2.desktop $out/share/applications/com.nitrokey.nitrokey-app2.desktop
--    install -Dm755 meta/nk-app2.png $out/share/icons/hicolor/128x128/apps/com.nitrokey.nitrokey-app2.png
--  '';
--
--  # wrapQtApps only wrapps binary files and normally skips python programs.
--  # Manually pass the qtWrapperArgs from wrapQtAppsHook to wrap python programs.
--  preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
--  '';
+-  doCheck = false;
 -
 -  meta = {
--    description = "This application allows to manage Nitrokey 3 devices";
--    homepage = "https://github.com/Nitrokey/nitrokey-app2";
--    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/${src.tag}";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      _999eagle
--      panicgh
--    ];
--    mainProgram = "nitrokeyapp";
+-    changelog = "https://github.com/firecat53/bitwarden-menu/releases/tag/v${finalAttrs.version}";
+-    description = "Dmenu/Rofi frontend for managing Bitwarden vaults. Uses the Bitwarden CLI tool to interact with the Bitwarden database";
+-    mainProgram = "bwm";
+-    homepage = "https://github.com/firecat53/bitwarden-menu";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ aman9das ];
 -  };
--}
+-})
+diff --git a/pkgs/by-name/bi/bitwarden-menu/package.nix b/pkgs/by-name/bi/bitwarden-menu/package.nix
+new file mode 100644
+index 000000000000..dc508d5bdd4d
+--- /dev/null
++++ b/pkgs/by-name/bi/bitwarden-menu/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  python3Packages,
++  fetchPypi,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "bitwarden-menu";
++  version = "0.4.5";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "bitwarden_menu";
++    inherit (finalAttrs) version;
++    hash = "sha256-vUlNqSVdGhfN5WjDjf1ub32Y2WoBndIdFzfCNwo5+Vg=";
++  };
++
++  nativeBuildInputs = [
++    python3Packages.hatch-vcs
++    python3Packages.hatchling
++  ];
++
++  propagatedBuildInputs = [
++    python3Packages.pynput
++    python3Packages.xdg-base-dirs
++  ];
++
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/firecat53/bitwarden-menu/releases/tag/v${finalAttrs.version}";
++    description = "Dmenu/Rofi frontend for managing Bitwarden vaults. Uses the Bitwarden CLI tool to interact with the Bitwarden database";
++    mainProgram = "bwm";
++    homepage = "https://github.com/firecat53/bitwarden-menu";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aman9das ];
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3af7972025ce..a55eb7106b96 100644
+index a55eb7106b96..6d9235a60dd7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11845,8 +11845,6 @@ with pkgs;
+@@ -1451,8 +1451,6 @@ with pkgs;
+     bitwarden-directory-connector
+     ;
  
-   nitrokey-app = libsForQt5.callPackage ../tools/security/nitrokey-app { };
- 
--  nitrokey-app2 = python3Packages.callPackage ../tools/security/nitrokey-app2 { };
+-  bitwarden-menu = python3Packages.callPackage ../applications/misc/bitwarden-menu { };
 -
-   hy = with python3Packages; toPythonApplication hy;
+   blocksat-cli = with python3Packages; toPythonApplication blocksat-cli;
  
-   ghc-standalone-archive =
+   bucklespring-x11 = callPackage ../by-name/bu/bucklespring-libinput/package.nix { legacy = true; };
