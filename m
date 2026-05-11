@@ -1,161 +1,144 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/43] namespaced-openvpn: migrate to by-name
-Date: Mon, 11 May 2026 22:15:43 +0000
-Message-ID: <519173.patch.039bd9c2ee2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/43] pdd: migrate to by-name
+Date: Mon, 11 May 2026 22:15:44 +0000
+Message-ID: <519173.patch.1e4f7fd127f1@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/039bd9c2ee2a213b717d7f92a8993a11227a82b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/1e4f7fd127f1c6a24dc187c560efd80d21ebc335
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/na/namespaced-openvpn/package.nix | 57 +++++++++++++++++++
- .../networking/namespaced-openvpn/default.nix | 57 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 57 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/by-name/na/namespaced-openvpn/package.nix
- delete mode 100644 pkgs/tools/networking/namespaced-openvpn/default.nix
+ pkgs/by-name/pd/pdd/package.nix | 48 ++++++++++++++++++++++++++++++++
+ pkgs/tools/misc/pdd/default.nix | 49 ---------------------------------
+ pkgs/top-level/all-packages.nix |  2 --
+ 3 files changed, 48 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/pd/pdd/package.nix
+ delete mode 100644 pkgs/tools/misc/pdd/default.nix
 
-diff --git a/pkgs/by-name/na/namespaced-openvpn/package.nix b/pkgs/by-name/na/namespaced-openvpn/package.nix
+diff --git a/pkgs/by-name/pd/pdd/package.nix b/pkgs/by-name/pd/pdd/package.nix
 new file mode 100644
-index 000000000000..08d780efeb8b
+index 000000000000..9e5a164c1e5e
 --- /dev/null
-+++ b/pkgs/by-name/na/namespaced-openvpn/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/pd/pdd/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  python3Packages,
-+  openvpn,
-+  iproute2,
-+  iptables,
-+  util-linux,
++  fetchFromGitHub,
 +}:
 +
-+python3Packages.buildPythonPackage rec {
-+  pname = "namespaced-openvpn";
-+  version = "0.6.0";
++python3Packages.buildPythonApplication rec {
++  pname = "pdd";
++  version = "1.7";
 +  pyproject = false;
 +
 +  src = fetchFromGitHub {
-+    owner = "slingamn";
-+    repo = pname;
-+    rev = "a3fa42b2d8645272cbeb6856e26a7ea9547cb7d1";
-+    sha256 = "+Fdaw9EGyFGH9/DSeVJczS8gPzAOv+qn+1U20zQBBqQ=";
++    owner = "jarun";
++    repo = "pdd";
++    tag = "v${version}";
++    hash = "sha256-jQCjqQxvJU2oYLSWpFriJIfD0EbqBx59AvRX77pX0Cg=";
 +  };
-+
-+  buildInputs = [
-+    openvpn
-+    iproute2
-+    util-linux
-+  ];
 +
 +  postPatch = ''
-+    substituteInPlace namespaced-openvpn \
-+      --replace-fail "/usr/sbin/openvpn" "${openvpn}/bin/openvpn" \
-+      --replace-fail "/sbin/ip" "${iproute2}/bin/ip" \
-+      --replace-fail "/usr/bin/nsenter" "${util-linux}/bin/nsenter" \
-+      --replace-fail "/bin/mount" "${util-linux}/bin/mount" \
-+      --replace-fail "/bin/umount" "${util-linux}/bin/umount"
-+
-+    substituteInPlace seal-unseal-gateway \
-+      --replace-fail "/sbin/iptables" "${iptables}/bin/iptables"
++    patchShebangs auto-completion/zsh/zsh_completion.py
 +  '';
 +
-+  dontBuild = true;
-+  doCheck = false;
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp namespaced-openvpn seal-unseal-gateway $out/bin
++  preInstall = ''
++    mkdir -p $out/share/bash-completion/compilations
++    mkdir -p $out/share/zsh/site-functions
++    mkdir -p $out/share/fish/vendor_completions.d
 +  '';
++
++  dependencies = [ python3Packages.python-dateutil ];
++
++  installFlags = [ "PREFIX=$(out)" ];
 +
 +  meta = {
-+    homepage = "https://github.com/slingamn/namespaced-openvpn";
-+    description = "Network namespace isolation for OpenVPN tunnels";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.lodi ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "namespaced-openvpn";
++    homepage = "https://github.com/jarun/pdd";
++    description = "Tiny date, time diff calculator";
++    longDescription = ''
++      There are times you want to check how old you are (in years, months, days)
++      or how long you need to wait for the next flash sale or the number of days
++      left of your notice period in your current job. pdd (Python3 Date Diff) is
++      a small cmdline utility to calculate date and time difference. If no
++      program arguments are specified it shows the current date, time and
++      timezone.
++    '';
++    maintainers = [ ];
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "pdd";
 +  };
 +}
-diff --git a/pkgs/tools/networking/namespaced-openvpn/default.nix b/pkgs/tools/networking/namespaced-openvpn/default.nix
+diff --git a/pkgs/tools/misc/pdd/default.nix b/pkgs/tools/misc/pdd/default.nix
 deleted file mode 100644
-index a19e2aa53903..000000000000
---- a/pkgs/tools/networking/namespaced-openvpn/default.nix
+index 433d28c19b0b..000000000000
+--- a/pkgs/tools/misc/pdd/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,49 +0,0 @@
 -{
 -  lib,
+-  buildPythonApplication,
 -  fetchFromGitHub,
--  buildPythonPackage,
--  openvpn,
--  iproute2,
--  iptables,
--  util-linux,
+-  python-dateutil,
 -}:
 -
--buildPythonPackage rec {
--  pname = "namespaced-openvpn";
--  version = "0.6.0";
+-buildPythonApplication rec {
+-  pname = "pdd";
+-  version = "1.7";
 -  pyproject = false;
 -
 -  src = fetchFromGitHub {
--    owner = "slingamn";
--    repo = pname;
--    rev = "a3fa42b2d8645272cbeb6856e26a7ea9547cb7d1";
--    sha256 = "+Fdaw9EGyFGH9/DSeVJczS8gPzAOv+qn+1U20zQBBqQ=";
+-    owner = "jarun";
+-    repo = "pdd";
+-    tag = "v${version}";
+-    hash = "sha256-jQCjqQxvJU2oYLSWpFriJIfD0EbqBx59AvRX77pX0Cg=";
 -  };
 -
--  buildInputs = [
--    openvpn
--    iproute2
--    util-linux
--  ];
--
 -  postPatch = ''
--    substituteInPlace namespaced-openvpn \
--      --replace-fail "/usr/sbin/openvpn" "${openvpn}/bin/openvpn" \
--      --replace-fail "/sbin/ip" "${iproute2}/bin/ip" \
--      --replace-fail "/usr/bin/nsenter" "${util-linux}/bin/nsenter" \
--      --replace-fail "/bin/mount" "${util-linux}/bin/mount" \
--      --replace-fail "/bin/umount" "${util-linux}/bin/umount"
--
--    substituteInPlace seal-unseal-gateway \
--      --replace-fail "/sbin/iptables" "${iptables}/bin/iptables"
+-    patchShebangs auto-completion/zsh/zsh_completion.py
 -  '';
 -
--  dontBuild = true;
--  doCheck = false;
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp namespaced-openvpn seal-unseal-gateway $out/bin
+-  preInstall = ''
+-    mkdir -p $out/share/bash-completion/compilations
+-    mkdir -p $out/share/zsh/site-functions
+-    mkdir -p $out/share/fish/vendor_completions.d
 -  '';
+-
+-  dependencies = [ python-dateutil ];
+-
+-  installFlags = [ "PREFIX=$(out)" ];
 -
 -  meta = {
--    homepage = "https://github.com/slingamn/namespaced-openvpn";
--    description = "Network namespace isolation for OpenVPN tunnels";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.lodi ];
--    platforms = lib.platforms.linux;
--    mainProgram = "namespaced-openvpn";
+-    homepage = "https://github.com/jarun/pdd";
+-    description = "Tiny date, time diff calculator";
+-    longDescription = ''
+-      There are times you want to check how old you are (in years, months, days)
+-      or how long you need to wait for the next flash sale or the number of days
+-      left of your notice period in your current job. pdd (Python3 Date Diff) is
+-      a small cmdline utility to calculate date and time difference. If no
+-      program arguments are specified it shows the current date, time and
+-      timezone.
+-    '';
+-    maintainers = [ ];
+-    license = lib.licenses.gpl3Plus;
+-    mainProgram = "pdd";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e34eb13413e..2716f6651ae2 100644
+index 2716f6651ae2..f0038f621af2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2977,8 +2977,6 @@ with pkgs;
-     inherit (llvmPackages) stdenv;
+@@ -3034,8 +3034,6 @@ with pkgs;
+     polkitSupport = true;
    };
  
--  namespaced-openvpn = python3Packages.callPackage ../tools/networking/namespaced-openvpn { };
+-  pdd = python3Packages.callPackage ../tools/misc/pdd { };
 -
-   update-dotdee = with python3Packages; toPythonApplication update-dotdee;
+   pdfminer = with python3Packages; toPythonApplication pdfminer-six;
  
-   update-nix-fetchgit = haskell.lib.compose.justStaticExecutables haskellPackages.update-nix-fetchgit;
+   pdfium-binaries-v8 = pdfium-binaries.override { withV8 = true; };
