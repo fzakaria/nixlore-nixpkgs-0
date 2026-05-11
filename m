@@ -1,20 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygsl: fix build with gcc 15
-Date: Mon, 11 May 2026 20:40:12 +0000
-Message-ID: <518644.r4267240048@nixpkgs.nixlore.dev>
-In-Reply-To: <518644@nixpkgs.nixlore.dev>
-References: <518644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.25.3 -> 2.25.4
+Date: Mon, 11 May 2026 20:44:54 +0000
+Message-ID: <518566.merged.1778532294@nixpkgs.nixlore.dev>
+In-Reply-To: <518566@nixpkgs.nixlore.dev>
+References: <518566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518644#pullrequestreview-4267240048
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518566
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Diff LGTM
-- Verified that all of `python3{13,14}Packages.pygsl` build on `x86_64-linux`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into master as a8b759f8fb45600eeaf31c6212fd7aee4ff720a1.
