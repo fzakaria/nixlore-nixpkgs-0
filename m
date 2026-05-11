@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proj: 9.8.0 -> 9.8.1
-Date: Mon, 11 May 2026 08:38:34 +0000
-Message-ID: <509645.c4418894138@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 16:14:56 +0000
+Message-ID: <509645.c4422531227@nixpkgs.nixlore.dev>
 In-Reply-To: <509645@nixpkgs.nixlore.dev>
 References: <509645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509645#issuecomment-4418894138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509645#issuecomment-4422531227
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,9 +22,8 @@ Commit: `9ee7d6e54c1c6e29e63f97addf941db119348d84`
 ---
 ### `x86_64-linux`
 
-  :x: 27 packages failed to build:
+  :x: 25 packages failed to build:
 
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
 - gplates
 - python313Packages.cartopy
 - python313Packages.cartopy.dist
@@ -50,11 +49,11 @@ Commit: `9ee7d6e54c1c6e29e63f97addf941db119348d84`
 - python314Packages.osmnx.dist
 - python314Packages.streamlit-folium
 - python314Packages.streamlit-folium.dist
-- vtk_9_6
 
-  :white_check_mark: 343 packages built:
+  :white_check_mark: 345 packages built:
 
 - ants
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
 - appcsxcad
 - c3d
 - cloudcompare
@@ -395,34 +394,13 @@ Commit: `9ee7d6e54c1c6e29e63f97addf941db119348d84`
 - vtk-dicom
 - vtk-full
 - vtkWithQt6
+- vtk_9_6
 - xastir
 - xygrib
 
 ---
 
 Error logs: `x86_64-linux`
-
-apacheHttpdPackages.mod_tile
-<pre>332/333 Test #332: bad_httpd_config_25 ...................................................   Passed    0.05 sec
-        Start 333: bad_httpd_config_26
-333/333 Test #333: bad_httpd_config_26 ...................................................   Passed    0.04 sec
-
-97% tests passed, 9 tests failed out of 333
-
-Total Test time (real) = 1032.35 sec
-
-The following tests FAILED:
-         34 - render_expired_tcp_file (Timeout)
-         35 - render_expired_config_tcp_file (Timeout)
-         38 - render_list_tcp_file (Timeout)
-         39 - render_list_config_tcp_file (Timeout)
-         40 - render_list_stdin_tcp_file (Timeout)
-         41 - render_list_stdin_config_tcp_file (Timeout)
-         42 - render_old_tcp_file (Timeout)
-         43 - render_old_config_tcp_file (Timeout)
-         44 - render_old_config_timestamp_tcp_file (Timeout)
-Errors while running CTest
-make: *** [Makefile:91: test] Error 8</pre>
 
 gplates
 <pre>This warning is for project developers.  Use -Wno-dev to suppress it.
@@ -449,7 +427,7 @@ python313Packages.cartopy
 <pre>FAILED tests/mpl/test_axes.py::test_geoaxes_no_subslice - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_axes.py::test_geoaxes_set_boundary_clipping - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_contour.py::test_plot_after_contour_doesnt_shrink[contour] - AssertionError:
-FAILED tests/mpl/test_gridliner.py::test_gridliner_labels_zoom - assert [&lt;cartopy.mpl...0248e50&gt;, ...] == [&lt;cartopy.mpl...0248e50&gt;, ...]
+FAILED tests/mpl/test_gridliner.py::test_gridliner_labels_zoom - assert [&lt;cartopy.mpl...0244e50&gt;, ...] == [&lt;cartopy.mpl...0244e50&gt;, ...]
 FAILED tests/mpl/test_images.py::test_imshow - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_images.py::test_stock_img - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_images.py::test_pil_Image - Failed: Error: Image files did not match.
@@ -465,7 +443,7 @@ FAILED tests/test_polygon.py::TestMisc::test_infinite_loop_bounds[InterruptedGoo
 FAILED tests/test_polygon.py::TestMisc::test_infinite_loop_bounds[Mollweide] - assert 0.0 == nan ± ???
 FAILED tests/test_polygon.py::TestMisc::test_tiny_point_between_boundary_points - AssertionError: Got area 85832.84574015415, expecting ~81336
 FAILED tests/test_vector_transform.py::Test_vector_scalar_to_grid::test_with_transform - AssertionError:
-= 39 failed, 625 passed, 7 skipped, 219 deselected, 2 xfailed, 7 warnings in 46.53s =</pre>
+= 39 failed, 625 passed, 7 skipped, 219 deselected, 2 xfailed, 7 warnings in 34.83s =</pre>
 
 python313Packages.folium
 <pre>/nix/store/96s5qjlx2054g2p98aykxgmgn8m0ial9-python3.13-geopandas-1.1.3/lib/python3.13/site-packages/geopandas/geoseries.py:1156: in set_crs
@@ -487,7 +465,7 @@ pyproj/_crs.pyx:2364: CRSError
 FAILED tests/test_folium.py::TestFolium::test_choropleth_geopandas_numeric - pyproj.exceptions.CRSError: Invalid projection: epsg: 4326: (Internal Proj ...
 FAILED tests/test_folium.py::TestFolium::test_choropleth_geopandas_mixed - pyproj.exceptions.CRSError: Invalid projection: epsg: 4326: (Internal Proj ...
 FAILED tests/test_folium.py::TestFolium::test_choropleth_geopandas_str - pyproj.exceptions.CRSError: Invalid projection: epsg: 4326: (Internal Proj ...
-================= 3 failed, 210 passed, 5 deselected in 9.03s ==================</pre>
+================= 3 failed, 210 passed, 5 deselected in 7.42s ==================</pre>
 
 python313Packages.opensfm
 <pre>&gt;       m.capture_time.value = np.random.rand(1)
@@ -495,7 +473,7 @@ python313Packages.opensfm
 E       TypeError: (): incompatible function arguments. The following argument types are supported:
 E           1. (arg0: opensfm.pymap.ShotMeasurementDouble, arg1: typing.SupportsFloat | typing.SupportsIndex) -&gt; None
 E
-E       Invoked with: &lt;opensfm.pymap.ShotMeasurementDouble object at 0x7fff8c20db30&gt;, array([ 0.12615444])
+E       Invoked with: &lt;opensfm.pymap.ShotMeasurementDouble object at 0x7fff8c1b2730&gt;, array([ 0.12615444])
 
 opensfm/test/test_datastructures.py:359: TypeError
 =========================== short test summary info ============================
@@ -509,13 +487,13 @@ FAILED opensfm/test/test_datastructures.py::test_add_pano_shot_from_shot_correct
 FAILED opensfm/test/test_datastructures.py::test_many_observations_delete - TypeError: only 0-dimensional arrays can be converted to Python scalars
 FAILED opensfm/test/test_datastructures.py::test_clean_landmarks_with_min_observations - TypeError: only 0-dimensional arrays can be converted to Python scalars
 FAILED opensfm/test/test_datastructures.py::test_rec_deepcopy - TypeError: (): incompatible function arguments. The following argument type...
-=========== 10 failed, 239 passed, 2 deselected in 287.24s (0:04:47) ===========</pre>
+=========== 10 failed, 239 passed, 2 deselected in 111.42s (0:01:51) ===========</pre>
 
 python314Packages.cartopy
 <pre>FAILED tests/mpl/test_axes.py::test_geoaxes_no_subslice - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_axes.py::test_geoaxes_set_boundary_clipping - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_contour.py::test_plot_after_contour_doesnt_shrink[contour] - AssertionError:
-FAILED tests/mpl/test_gridliner.py::test_gridliner_labels_zoom - assert [&lt;cartopy.mpl...b7480c0&gt;, ...] == [&lt;cartopy.mpl...b7480c0&gt;, ...]
+FAILED tests/mpl/test_gridliner.py::test_gridliner_labels_zoom - assert [&lt;cartopy.mpl...b7500c0&gt;, ...] == [&lt;cartopy.mpl...b7500c0&gt;, ...]
 FAILED tests/mpl/test_images.py::test_imshow - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_images.py::test_stock_img - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_images.py::test_pil_Image - Failed: Error: Image files did not match.
@@ -531,7 +509,7 @@ FAILED tests/test_polygon.py::TestMisc::test_infinite_loop_bounds[InterruptedGoo
 FAILED tests/test_polygon.py::TestMisc::test_infinite_loop_bounds[Mollweide] - assert 0.0 == nan ± ???
 FAILED tests/test_polygon.py::TestMisc::test_tiny_point_between_boundary_points - AssertionError: Got area 85832.84574015415, expecting ~81336
 FAILED tests/test_vector_transform.py::Test_vector_scalar_to_grid::test_with_transform - AssertionError:
-= 39 failed, 625 passed, 7 skipped, 219 deselected, 2 xfailed, 7 warnings in 52.00s =</pre>
+= 39 failed, 625 passed, 7 skipped, 219 deselected, 2 xfailed, 7 warnings in 64.20s (0:01:04) =</pre>
 
 python314Packages.folium
 <pre>/nix/store/gkyk3773ixcyn6bcvrzii533xdsgv9l5-python3.14-geopandas-1.1.3/lib/python3.14/site-packages/geopandas/geoseries.py:1156: in set_crs
@@ -553,7 +531,7 @@ pyproj/_crs.pyx:2364: CRSError
 FAILED tests/test_folium.py::TestFolium::test_choropleth_geopandas_numeric - pyproj.exceptions.CRSError: Invalid projection: epsg: 4326: (Internal Proj ...
 FAILED tests/test_folium.py::TestFolium::test_choropleth_geopandas_mixed - pyproj.exceptions.CRSError: Invalid projection: epsg: 4326: (Internal Proj ...
 FAILED tests/test_folium.py::TestFolium::test_choropleth_geopandas_str - pyproj.exceptions.CRSError: Invalid projection: epsg: 4326: (Internal Proj ...
-================= 3 failed, 210 passed, 5 deselected in 9.59s ==================</pre>
+================= 3 failed, 210 passed, 5 deselected in 20.05s =================</pre>
 
 python314Packages.opensfm
 <pre>
@@ -575,26 +553,4 @@ FAILED opensfm/test/test_datastructures.py::test_many_observations_delete - Type
 FAILED opensfm/test/test_datastructures.py::test_clean_landmarks_with_min_observations - TypeError: only 0-dimensional arrays can be converted to Python scalars
 FAILED opensfm/test/test_datastructures.py::test_rec_deepcopy - TypeError: (): incompatible function arguments. The following argument type...
 FAILED opensfm/test/test_types.py::test_shot_view_ref_count - assert 1 == 2
-=========== 11 failed, 238 passed, 2 deselected in 173.61s (0:02:53) ===========</pre>
-
-vtk_9_6
-<pre>[ 16%] Generating the wrap hierarchy for VTK::IOParallel
-[ 16%] Built target vtkIOParallel-hierarchy
-[ 16%] Generating the wrap hierarchy for VTK::IOExportPDF
-[ 16%] Built target vtkIOExportPDF-hierarchy
-[ 16%] Generating the wrap hierarchy for VTK::IOExportGL2PS
-[ 16%] Built target vtkIOExportGL2PS-hierarchy
-[ 16%] Generating the wrap hierarchy for VTK::IOAlembic
-[ 16%] Built target vtkIOAlembic-hierarchy
-[ 16%] Generating the wrap hierarchy for VTK::GeovisGDAL
-[ 16%] Built target vtkGeovisGDAL-hierarchy
-[ 16%] Generating the wrap hierarchy for VTK::DomainsChemistryOpenGL2
-[ 16%] Built target vtkDomainsChemistryOpenGL2-hierarchy
-[ 16%] Generating the wrap hierarchy for VTK::WebGLExporter
-[ 16%] Built target vtkWebGLExporter-hierarchy
-[ 16%] Generating the wrap hierarchy for VTK::RenderingVolumeAMR
-[ 16%] Built target vtkRenderingVolumeAMR-hierarchy
-[ 16%] Generating the wrap hierarchy for VTK::RenderingVR
-[ 16%] Built target vtkRenderingVR-hierarchy
-make[1]: *** [CMakeFiles/Makefile2:6929: Common/Core/CMakeFiles/CommonCore.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
+=========== 11 failed, 238 passed, 2 deselected in 80.58s (0:01:20) ============</pre>
