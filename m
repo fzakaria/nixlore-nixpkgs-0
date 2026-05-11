@@ -1,15 +1,16 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "apetrovic6" <apetrovic6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/starship: support existing STARSHIP_CONFIG environment value
-Date: Mon, 11 May 2026 16:34:40 +0000
-Message-ID: <512357.c4422701270@nixpkgs.nixlore.dev>
-In-Reply-To: <512357@nixpkgs.nixlore.dev>
-References: <512357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapina-cli: Init at 0.11.0
+Date: Mon, 11 May 2026 18:13:08 +0000
+Message-ID: <512111.c4423498247@nixpkgs.nixlore.dev>
+In-Reply-To: <512111@nixpkgs.nixlore.dev>
+References: <512111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512357#issuecomment-4422701270
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512111#issuecomment-4423498247
+X-GitHub-Login: apetrovic6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I work on this.
+Hi @GraysonTinker, thanks for the info, I wasn't aware of it.
+I have reordered the commits.
