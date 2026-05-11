@@ -1,35 +1,39 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "jonathanlking" <jonathanlking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hebg: disable test_exec_codegen
-Date: Mon, 11 May 2026 16:35:54 +0000
-Message-ID: <519069.patch.13ea07d7d82d@nixpkgs.nixlore.dev>
-In-Reply-To: <519069@nixpkgs.nixlore.dev>
-References: <519069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpq: support dontDisableStatic
+Date: Mon, 11 May 2026 16:43:27 +0000
+Message-ID: <519070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519069/commits/13ea07d7d82d5b0ec7375041820a3c43f402717f
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519070
+X-GitHub-Login: jonathanlking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hebg/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bring libpq into line with `pkgs/servers/sql/postgresql/generic.nix`, which already lets consumers retain the static archives alongside the shared libraries by setting `dontDisableStatic = true`. libpq's `postInstall` previously deleted every `.a` from `$dev/lib` unconditionally on non-static builds; consumers that need both the shared library and a native-ELF static archive had no in-tree way to keep them.
 
-diff --git a/pkgs/development/python-modules/hebg/default.nix b/pkgs/development/python-modules/hebg/default.nix
-index 5bf209fe7a7b..01cca8dd7dec 100644
---- a/pkgs/development/python-modules/hebg/default.nix
-+++ b/pkgs/development/python-modules/hebg/default.nix
-@@ -44,6 +44,12 @@ buildPythonPackage rec {
-     pytest-mock
-   ];
-   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { MPLBACKEND = "Agg"; };
-+
-+  disabledTests = [
-+    # exec()'d class no longer leaks into locals() under PEP 667
-+    "test_exec_codegen"
-+  ];
-+
-   pythonImportsCheck = [ "hebg" ];
- 
-   meta = {
+The default behaviour is preserved: when `dontDisableStatic` is unset or `false`, the `.a` files are still removed, and the resulting `postInstall` string is identical to the previous one, so the derivation hash for existing consumers does not change. Verified directly with `nix-instantiate -A libpq` — the `.drv` path is byte-identical before and after the patch — so no reverse-dependency rebuild is triggered, and there's nothing for `nixpkgs-review` to build on the default code path.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage). (No reverse-dependency rebuilds are triggered — see above.)
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519070
+base-commit: 585d7faa7ecff9231415fca8a177ecab9ece2593
