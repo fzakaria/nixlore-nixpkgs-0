@@ -1,38 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] greenmask: 0.2.19 -> 0.2.20
-Date: Mon, 11 May 2026 16:47:41 +0000
-Message-ID: <519072.patch.2c5b2c9e94a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] wayscriber: 0.9.16 -> 0.9.17
+Date: Mon, 11 May 2026 16:47:42 +0000
+Message-ID: <519072.patch.58ac09e223a9@nixpkgs.nixlore.dev>
 In-Reply-To: <519072@nixpkgs.nixlore.dev>
 References: <519072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/2c5b2c9e94a29e79dbbf16ebb8439edc93e0abf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/58ac09e223a9409107e6f0a0face1fa608a36cf9
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/greenmask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wa/wayscriber/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gr/greenmask/package.nix b/pkgs/by-name/gr/greenmask/package.nix
-index 12cf377cd0d8..41c00d5de92b 100644
---- a/pkgs/by-name/gr/greenmask/package.nix
-+++ b/pkgs/by-name/gr/greenmask/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/wa/wayscriber/package.nix b/pkgs/by-name/wa/wayscriber/package.nix
+index 60e0f17b276e..4ddfa8db0296 100644
+--- a/pkgs/by-name/wa/wayscriber/package.nix
++++ b/pkgs/by-name/wa/wayscriber/package.nix
+@@ -10,20 +10,20 @@
  
- buildGoModule (finalAttrs: {
-   pname = "greenmask";
--  version = "0.2.19";
-+  version = "0.2.20";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wayscriber";
+-  version = "0.9.16";
++  version = "0.9.17";
  
    src = fetchFromGitHub {
-     owner = "GreenmaskIO";
-     repo = "greenmask";
+     owner = "devmobasa";
+     repo = "wayscriber";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-X/TfcXhjpY+nd5ThjY7CitvbtZMq35uwZ2yjkVYXw1k=";
-+    hash = "sha256-SnljUU0GDtTlHKjbMeD7yZYh+IZM2zWuMk0wck0zJb0=";
+-    hash = "sha256-gfWvepANARgXXdpTRdAr9zZNfAxwi9icEbvP3AMFsUI=";
++    hash = "sha256-ylvZ+U8et9McvZrHsJFLoWWAtruQnKMk/5lg4uCw/rg=";
    };
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     pango
+     libxkbcommon
+   ];
+-  cargoHash = "sha256-SqTWkbuW2Dy/e5oCr7G7m/T5/kLpf+ZPKxXKPDeRX9U=";
++  cargoHash = "sha256-/q4ux2MXDfrqbUfO1M2lykpDl03MTnVS4ottxSgDFEQ=";
+   passthru.updateScript = nix-update-script { };
  
-   vendorHash = "sha256-SB71/Tf9Bw8AlTYGXOaRR8sdiwx8l9wQba93p6vAbAk=";
+   meta = {
