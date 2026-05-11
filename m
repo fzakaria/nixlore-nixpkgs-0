@@ -1,50 +1,74 @@
-From: "drafolin" <drafolin@users.noreply.github.com>
+From: =?utf-8?q?Dr=C3=A5f=C3=B8lin?= <66629792+drafolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tonearm: add auto-update script
-Date: Mon, 11 May 2026 05:56:34 +0000
-Message-ID: <518936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tonearm: add passthru.updateScript
+Date: Mon, 11 May 2026 05:56:35 +0000
+Message-ID: <518936.patch.de3c59ca011a@nixpkgs.nixlore.dev>
+In-Reply-To: <518936@nixpkgs.nixlore.dev>
+References: <518936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518936/commits/de3c59ca011a61403f2b0fbe01acd027b22a3e03
 X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated tonearm to 1.4.1 to follow upstream
-- Changed version string to "1.4.1"
-- Added `passthru.updateScript` to automate subsequent version bumps, allowing for faster integration
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518936
-base-commit: b85f6514818e65f39f1fe9e4a1c3f5919714aebc
+ pkgs/by-name/to/tonearm/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/to/tonearm/package.nix b/pkgs/by-name/to/tonearm/package.nix
+index d63aa6788920..11477415cccc 100644
+--- a/pkgs/by-name/to/tonearm/package.nix
++++ b/pkgs/by-name/to/tonearm/package.nix
+@@ -1,5 +1,5 @@
+ {
+-  buildGo126Module,
++  buildGoModule,
+   cairo,
+   copyDesktopItems,
+   fetchFromGitea,
+@@ -15,7 +15,8 @@
+   libsecret,
+   librsvg,
+   makeDesktopItem,
+-  makeWrapper,
++  makeBinaryWrapper,
++  nix-update-script,
+   pango,
+   pkg-config,
+   symlinkJoin,
+@@ -38,7 +39,8 @@ let
+     ];
+   };
+ in
+-buildGo126Module (finalAttrs: {
++buildGoModule (finalAttrs: {
++  __structuredAttrs = true;
+   pname = "tonearm";
+   version = "1.4.0";
+   src = fetchFromGitea {
+@@ -67,7 +69,7 @@ buildGo126Module (finalAttrs: {
+   nativeBuildInputs = [
+     pkg-config
+     copyDesktopItems
+-    makeWrapper
++    makeBinaryWrapper
+     wrapGAppsHook4
+   ];
+ 
+@@ -107,6 +109,8 @@ buildGo126Module (finalAttrs: {
+     glib-compile-schemas $out/share/glib-2.0/schemas
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "GTK client for TIDAL written in Golang";
+     homepage = "https://codeberg.org/dergs/Tonearm";
+@@ -116,5 +120,6 @@ buildGo126Module (finalAttrs: {
+       nilathedragon
+     ];
+     mainProgram = "tonearm";
++    platforms = lib.platforms.unix;
+   };
+ })
