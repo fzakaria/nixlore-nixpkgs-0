@@ -1,103 +1,76 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] rust/buildRustPackage: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:15:01 +0000
-Message-ID: <519141.patch.4dfb422921c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] rust/rustc-wrapper: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:15:02 +0000
+Message-ID: <519141.patch.c5c1e16eecfd@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/4dfb422921c47b06ade4628c05c0d32e8932fca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/c5c1e16eecfd0e76607148ac0ba28f8b4cdf5910
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/build-rust-package/default.nix       | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ .../rust/rustc-wrapper/default.nix            | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index be511e775784..77186ccdb9e4 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -16,19 +16,30 @@
+diff --git a/pkgs/build-support/rust/rustc-wrapper/default.nix b/pkgs/build-support/rust/rustc-wrapper/default.nix
+index 0ec66da5ab1a..32d83bd9265a 100644
+--- a/pkgs/build-support/rust/rustc-wrapper/default.nix
++++ b/pkgs/build-support/rust/rustc-wrapper/default.nix
+@@ -7,7 +7,13 @@
+   shell ? stdenvNoCC.shell,
  }:
- 
  let
--  getOptionalAttrs =
--    names: attrs: lib.getAttrs (lib.intersectLists names (lib.attrNames attrs)) attrs;
+-  sysrootFlag = lib.optionalString (sysroot != null) "--sysroot ${sysroot}";
 +  inherit (lib)
-+    attrNames
-+    concatMapStringsSep
-+    extendMkDerivation
-+    filter
-+    getAttrs
-+    intersectLists
-+    isList
++    concatMapStrings
++    escapeShellArg
 +    optionalString
-+    optionals
-+    warnIf
++    remove
 +    ;
-+  getOptionalAttrs = names: attrs: getAttrs (intersectLists names (attrNames attrs)) attrs;
++  sysrootFlag = optionalString (sysroot != null) "--sysroot ${sysroot}";
  
-   interpolateString =
-     s:
--    if lib.isList s then
--      lib.concatMapStringsSep " " (s: "${s}") (lib.filter (s: s != null) s)
-+    if isList s then
-+      concatMapStringsSep " " (s: "${s}") (filter (s: s != null) s)
-     else if s == null then
-       ""
-     else
-       "${s}";
+   # Upstream rustc still assumes that musl = static[1].  The fix for
+   # this is to disable crt-static by default for non-static musl
+@@ -25,7 +31,7 @@ let
+   # applied to the target.  It's fine to do this for -crt-static,
+   # because rustc does not support +crt-static host platforms
+   # anyway.
+-  defaultArgs = lib.optionalString (
++  defaultArgs = optionalString (
+     with rustc-unwrapped.stdenv.targetPlatform; isMusl && !isStatic
+   ) "-C target-feature=-crt-static";
  in
--lib.extendMkDerivation {
-+extendMkDerivation {
-   constructDrv = stdenv.mkDerivation;
- 
-   excludeDrvArgNames = [
-@@ -82,7 +93,7 @@ lib.extendMkDerivation {
-       useFetchCargoVendor
-       || throw "buildRustPackage: `useFetchCargoVendor` is non‐optional and enabled by default as of 25.05, remove it";
- 
--    assert lib.warnIf (args ? useFetchCargoVendor)
-+    assert warnIf (args ? useFetchCargoVendor)
-       "buildRustPackage: `useFetchCargoVendor` is non‐optional and enabled by default as of 25.05, remove it"
-       true;
-     {
-@@ -95,7 +106,7 @@ lib.extendMkDerivation {
-           RUST_LOG = logLevel;
-           # Prevent shadowing *_RUSTFLAGS environment variables
-           ${if args ? RUSTFLAGS || isDarwinDebug then "RUSTFLAGS" else null} =
--            lib.optionalString isDarwinDebug "-C split-debuginfo=packed "
-+            optionalString isDarwinDebug "-C split-debuginfo=packed "
-             # Workaround the existing RUSTFLAGS specified as a list.
-             + interpolateString (args.RUSTFLAGS or "");
-         }
-@@ -147,7 +158,7 @@ lib.extendMkDerivation {
- 
-       nativeBuildInputs =
-         nativeBuildInputs
--        ++ lib.optionals auditable [
-+        ++ optionals auditable [
-           (buildPackages.cargo-auditable-cargo-wrapper.override {
-             inherit cargo cargo-auditable;
-           })
-@@ -161,7 +172,7 @@ lib.extendMkDerivation {
-           cargo
-         ];
- 
--      buildInputs = buildInputs ++ lib.optionals stdenv.hostPlatform.isMinGW [ windows.pthreads ];
-+      buildInputs = buildInputs ++ optionals stdenv.hostPlatform.isMinGW [ windows.pthreads ];
- 
-       patches = cargoPatches ++ patches;
- 
-@@ -178,7 +189,7 @@ lib.extendMkDerivation {
-       meta = meta // {
-         badPlatforms = meta.badPlatforms or [ ] ++ rustc.badTargetPlatforms;
-         # default to Rust's platforms
--        platforms = lib.intersectLists meta.platforms or lib.platforms.all rustc.targetPlatforms;
-+        platforms = intersectLists meta.platforms or lib.platforms.all rustc.targetPlatforms;
-       };
-     };
- }
+@@ -59,19 +65,19 @@ runCommand "${rustc-unwrapped.pname}-wrapper-${rustc-unwrapped.version}"
+     ln -s ${rustc-unwrapped}/bin/* $out/bin
+     rm $out/bin/{rustc,rustdoc}
+     substitute ${./rustc-wrapper.sh} $out/bin/rustc \
+-      --replace-fail "@shell@" ${lib.escapeShellArg shell} \
+-      --replace-fail "@sysrootFlag@" ${lib.escapeShellArg sysrootFlag} \
+-      --replace-fail "@defaultArgs@" ${lib.escapeShellArg defaultArgs} \
+-      --replace-fail "@prog@" ${lib.escapeShellArg rustc-unwrapped}/bin/rustc \
++      --replace-fail "@shell@" ${escapeShellArg shell} \
++      --replace-fail "@sysrootFlag@" ${escapeShellArg sysrootFlag} \
++      --replace-fail "@defaultArgs@" ${escapeShellArg defaultArgs} \
++      --replace-fail "@prog@" ${escapeShellArg rustc-unwrapped}/bin/rustc \
+       --replace-fail "@extraFlagsVar@" "NIX_RUSTFLAGS"
+     substitute ${./rustc-wrapper.sh} $out/bin/rustdoc \
+-      --replace-fail "@shell@" ${lib.escapeShellArg shell} \
+-      --replace-fail "@sysrootFlag@" ${lib.escapeShellArg sysrootFlag} \
+-      --replace-fail "@defaultArgs@" ${lib.escapeShellArg defaultArgs} \
+-      --replace-fail "@prog@" ${lib.escapeShellArg rustc-unwrapped}/bin/rustdoc \
++      --replace-fail "@shell@" ${escapeShellArg shell} \
++      --replace-fail "@sysrootFlag@" ${escapeShellArg sysrootFlag} \
++      --replace-fail "@defaultArgs@" ${escapeShellArg defaultArgs} \
++      --replace-fail "@prog@" ${escapeShellArg rustc-unwrapped}/bin/rustdoc \
+       --replace-fail "@extraFlagsVar@" "NIX_RUSTDOCFLAGS"
+     chmod +x $out/bin/{rustc,rustdoc}
+-    ${lib.concatMapStrings (output: "ln -s ${rustc-unwrapped.${output}} \$${output}\n") (
+-      lib.remove "out" rustc-unwrapped.outputs
++    ${concatMapStrings (output: "ln -s ${rustc-unwrapped.${output}} \$${output}\n") (
++      remove "out" rustc-unwrapped.outputs
+     )}
+   ''
