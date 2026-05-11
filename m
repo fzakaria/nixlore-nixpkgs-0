@@ -1,15 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bottles: fvs2 error
-Date: Mon, 11 May 2026 10:19:00 +0000
-Message-ID: <518129.closed.1778494740@nixpkgs.nixlore.dev>
-In-Reply-To: <518129@nixpkgs.nixlore.dev>
-References: <518129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zebrafy: drop
+Date: Mon, 11 May 2026 11:34:43 +0000
+Message-ID: <518435.r4263243515@nixpkgs.nixlore.dev>
+In-Reply-To: <518435@nixpkgs.nixlore.dev>
+References: <518435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518129
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518435#pullrequestreview-4263243515
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
