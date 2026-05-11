@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.taglib: 2.2.1 -> 2.3.2
-Date: Mon, 11 May 2026 14:26:35 +0000
-Message-ID: <519041.patch.cfcd4bb2c8e9@nixpkgs.nixlore.dev>
-In-Reply-To: <519041@nixpkgs.nixlore.dev>
-References: <519041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luarocks_bootstrap: properly configure luarocks to set LUA_LIBDIR
+Date: Mon, 11 May 2026 14:29:55 +0000
+Message-ID: <518885.c4421635025@nixpkgs.nixlore.dev>
+In-Reply-To: <518885@nixpkgs.nixlore.dev>
+References: <518885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519041/commits/cfcd4bb2c8e9b849177e1e2cf1954fd3d25e1a11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518885#issuecomment-4421635025
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taglib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the PR and for testing @BirdeeHub .
 
-diff --git a/pkgs/by-name/ta/taglib/package.nix b/pkgs/by-name/ta/taglib/package.nix
-index 7c6b2fca01b5..7eb889b42ed7 100644
---- a/pkgs/by-name/ta/taglib/package.nix
-+++ b/pkgs/by-name/ta/taglib/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taglib";
--  version = "2.2.1";
-+  version = "2.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "taglib";
-     repo = "taglib";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xup/c1giZadq8jYQgsZW+NJkjw9ofpdivnBVKTVkRjU=";
-+    hash = "sha256-8q7goHzzAfiqjy+l1gtSVhiLIuwzbcKa3qywtnj1f9s=";
-   };
- 
-   strictDeps = true;
+If I may, your last message accurately illustrates the feedback that other maintainers tend to give you.
+-> GitHub issues/PR are not chat discussions. Posts should not look like messages you would send on Matrix & co.
+Please, try to keep them short, accurate and on topic.
+
+If you send something here, it is meant to be read by other maintainers who's time is scarce. They don't want to read your personal diary.
+I'm sorry, but we don't care about all the intermediary steps that you took to run `nixpkgs-review` on top of this PR. We care about the result.
+
+This is not a personal attack, just a friendly advice and recommendation for improving everyone's experience and preventing any unnecessary time waste.
