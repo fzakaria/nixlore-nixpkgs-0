@@ -1,27 +1,34 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Mon, 11 May 2026 21:27:47 +0000
-Message-ID: <519117.rc3222255084@nixpkgs.nixlore.dev>
-In-Reply-To: <519117.rc3221964821@nixpkgs.nixlore.dev>
-References: <519117@nixpkgs.nixlore.dev> <519117.rc3221964821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] pgbouncer: 1.25.1 -> 1.25.2
+Date: Mon, 11 May 2026 21:29:51 +0000
+Message-ID: <519123.r4267550339@nixpkgs.nixlore.dev>
+In-Reply-To: <519123@nixpkgs.nixlore.dev>
+References: <519123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3222255084
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519123#pullrequestreview-4267550339
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
-> @@ -10,11 +10,18 @@ let
-> [...]
->  {
->    options = {
->      programs.gpu-screen-recorder = {
->        package = lib.mkPackageOption pkgs "gpu-screen-recorder" { };
-> +      uiPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-ui" { };
-> +      notifPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-notification" { };
->  
->        enable = lib.mkOption {
+Approved.
 
-It was more an observation than a suggestion. I don't think it's necessary to change in this PR, but I'd imagine at some point it will be changed with a treewide PR.
+Looks good, test succeeds.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519123 --additional-package pgbouncer.tests`
+Commit: `d937b2d5c46b6f1d574bbbd17ac2cc72289f4a0d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pgbouncer
+- pgbouncer.tests.pgbouncer
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
