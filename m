@@ -1,35 +1,35 @@
 From: "Sandesh" <sandeshraj0410@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] crimson: use installFonts hook
-Date: Mon, 11 May 2026 19:08:15 +0000
-Message-ID: <519116.patch.74c36ae14911@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] raleway: use installFonts hook
+Date: Mon, 11 May 2026 19:08:16 +0000
+Message-ID: <519116.patch.40992269a9ee@nixpkgs.nixlore.dev>
 In-Reply-To: <519116@nixpkgs.nixlore.dev>
 References: <519116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519116/commits/74c36ae14911f4245a65a4247430a90e75506d53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519116/commits/40992269a9ee3e4560364db4dcad5770366d093e
 X-GitHub-Login: Sandesh282
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/crimson/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/ra/raleway/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/cr/crimson/package.nix b/pkgs/by-name/cr/crimson/package.nix
-index 3a9233f7d8fc..4d4c4957ef88 100644
---- a/pkgs/by-name/cr/crimson/package.nix
-+++ b/pkgs/by-name/cr/crimson/package.nix
+diff --git a/pkgs/by-name/ra/raleway/package.nix b/pkgs/by-name/ra/raleway/package.nix
+index f1b0c6dd3d43..89b372783ba5 100644
+--- a/pkgs/by-name/ra/raleway/package.nix
++++ b/pkgs/by-name/ra/raleway/package.nix
 @@ -2,6 +2,7 @@
    lib,
+   fetchzip,
    stdenvNoCC,
-   fetchFromGitHub,
 +  installFonts,
  }:
  
- stdenvNoCC.mkDerivation rec {
-@@ -15,13 +16,15 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-Wp9L77q93TRmrAr0P4iH9gm0tqFY0X/xSsuFcd19aAE=";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -13,14 +14,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-itNHIMoRjiaqYAJoDNetkCquv47VAfel8MAzwsd//Ww=";
    };
  
 -  installPhase = ''
@@ -39,13 +39,12 @@ index 3a9233f7d8fc..4d4c4957ef88 100644
 +    "webfont"
 +  ];
  
--    install -m444 -Dt $out/share/fonts/opentype "Desktop Fonts/OTF/"*.otf
--    install -m444 -Dt $out/share/doc/${pname}-${version}    README.md
+-    install -D -m444 -t $out/share/fonts/truetype $src/static/TTF/*.ttf
+-    install -D -m444 -t $out/share/fonts/opentype $src/static/OTF/*.otf
+-
+-    runHook postInstall
+-  '';
 +  nativeBuildInputs = [ installFonts ];
  
--    runHook postInstall
-+  postInstall = ''
-+    install -m444 -Dt $out/share/doc/${pname}-${version} README.md
-   '';
- 
    meta = {
+     description = "Raleway is an elegant sans-serif typeface family";
