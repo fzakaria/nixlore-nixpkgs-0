@@ -1,119 +1,168 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/43] pass2csv: migrate to by-name
-Date: Mon, 11 May 2026 22:15:59 +0000
-Message-ID: <519173.patch.c88163ba300a@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/43] matrix-commander: migrate to by-name
+Date: Mon, 11 May 2026 22:16:00 +0000
+Message-ID: <519173.patch.47a0fea402b7@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/c88163ba300ae4b1cd13a98122ba5bfafe985954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/47a0fea402b7392a9db8e82739bbe9a195fb7f37
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pass2csv/package.nix     | 35 ++++++++++++++++++++++
- pkgs/tools/security/pass2csv/default.nix | 37 ------------------------
- pkgs/top-level/all-packages.nix          |  2 --
- 3 files changed, 35 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/pa/pass2csv/package.nix
- delete mode 100644 pkgs/tools/security/pass2csv/default.nix
+ .../matrix-commander/default.nix              | 65 -------------------
+ pkgs/by-name/ma/matrix-commander/package.nix  | 54 +++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 54 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
+ create mode 100644 pkgs/by-name/ma/matrix-commander/package.nix
 
-diff --git a/pkgs/by-name/pa/pass2csv/package.nix b/pkgs/by-name/pa/pass2csv/package.nix
-new file mode 100644
-index 000000000000..cd357c7755fe
---- /dev/null
-+++ b/pkgs/by-name/pa/pass2csv/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  python3Packages,
-+  fetchPypi,
-+  lib,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "pass2csv";
-+  version = "1.2.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-IdcSwQ9O2HmCvT8p4tC7e2GQuhkE3kvMINszZH970og=";
-+  };
-+
-+  nativeBuildInputs = [
-+    python3Packages.setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    python3Packages.python-gnupg
-+  ];
-+
-+  # Project has no tests.
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Export pass(1), \"Standard unix password manager\", to CSV";
-+    mainProgram = "pass2csv";
-+    homepage = "https://codeberg.org/svartstare/pass2csv";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/tools/security/pass2csv/default.nix b/pkgs/tools/security/pass2csv/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
 deleted file mode 100644
-index 8325ebe8fef8..000000000000
---- a/pkgs/tools/security/pass2csv/default.nix
+index 8b435e3f3400..000000000000
+--- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,65 +0,0 @@
 -{
--  buildPythonApplication,
--  fetchPypi,
 -  lib,
--  python-gnupg,
+-  fetchFromGitHub,
+-  buildPythonApplication,
+-  cacert,
 -  setuptools,
+-  matrix-nio,
+-  python-magic,
+-  markdown,
+-  pillow,
+-  aiofiles,
+-  notify2,
+-  dbus-python,
+-  pyxdg,
+-  python-olm,
+-  emoji,
 -}:
 -
 -buildPythonApplication rec {
--  pname = "pass2csv";
--  version = "1.2.0";
+-  pname = "matrix-commander";
+-  version = "8.0.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "8go";
+-    repo = "matrix-commander";
+-    rev = "v${version}";
+-    hash = "sha256-eNgnjErPi5q9yA/2iEg3+CoN2xbopmFOpbgU/7GhoAQ=";
+-  };
+-
 -  pyproject = true;
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-IdcSwQ9O2HmCvT8p4tC7e2GQuhkE3kvMINszZH970og=";
--  };
--
--  nativeBuildInputs = [
--    setuptools
--  ];
+-  postPatch = ''
+-    # Dependencies already bundled with Python
+-    sed -i \
+-      -e '/uuid/d' \
+-      -e '/argparse/d' \
+-      -e '/asyncio/d' \
+-      -e '/datetime/d' \
+-      setup.cfg requirements.txt
+-  '';
 -
 -  propagatedBuildInputs = [
--    python-gnupg
+-    cacert
+-    setuptools
+-    (matrix-nio.override { withOlm = true; })
+-    python-magic
+-    markdown
+-    pillow
+-    aiofiles
+-    notify2
+-    dbus-python
+-    pyxdg
+-    python-olm
+-    emoji
 -  ];
 -
--  # Project has no tests.
--  doCheck = false;
--
 -  meta = {
--    description = "Export pass(1), \"Standard unix password manager\", to CSV";
--    mainProgram = "pass2csv";
--    homepage = "https://codeberg.org/svartstare/pass2csv";
--    license = lib.licenses.mit;
--    maintainers = [ ];
+-    description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
+-    mainProgram = "matrix-commander";
+-    homepage = "https://github.com/8go/matrix-commander";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.seb314 ];
 -  };
 -}
+diff --git a/pkgs/by-name/ma/matrix-commander/package.nix b/pkgs/by-name/ma/matrix-commander/package.nix
+new file mode 100644
+index 000000000000..f71a4224b019
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-commander/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  cacert,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "matrix-commander";
++  version = "8.0.5";
++
++  src = fetchFromGitHub {
++    owner = "8go";
++    repo = "matrix-commander";
++    rev = "v${version}";
++    hash = "sha256-eNgnjErPi5q9yA/2iEg3+CoN2xbopmFOpbgU/7GhoAQ=";
++  };
++
++  pyproject = true;
++
++  postPatch = ''
++    # Dependencies already bundled with Python
++    sed -i \
++      -e '/uuid/d' \
++      -e '/argparse/d' \
++      -e '/asyncio/d' \
++      -e '/datetime/d' \
++      setup.cfg requirements.txt
++  '';
++
++  propagatedBuildInputs = [
++    cacert
++    python3Packages.setuptools
++    (python3Packages.matrix-nio.override { withOlm = true; })
++    python3Packages.python-magic
++    python3Packages.markdown
++    python3Packages.pillow
++    python3Packages.aiofiles
++    python3Packages.notify2
++    python3Packages.dbus-python
++    python3Packages.pyxdg
++    python3Packages.python-olm
++    python3Packages.emoji
++  ];
++
++  meta = {
++    description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
++    mainProgram = "matrix-commander";
++    homepage = "https://github.com/8go/matrix-commander";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.seb314 ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4301f72e3ca0..66dcaf582b89 100644
+index 66dcaf582b89..c94b5bcd77f7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9363,8 +9363,6 @@ with pkgs;
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+@@ -9598,10 +9598,6 @@ with pkgs;
+     shelfMultiBand = callPackage ../applications/audio/magnetophonDSP/shelfMultiBand { };
    };
  
--  pass2csv = python3Packages.callPackage ../tools/security/pass2csv { };
+-  matrix-commander =
+-    python3Packages.callPackage ../applications/networking/instant-messengers/matrix-commander
+-      { };
 -
-   pinboard = with python3Packages; toPythonApplication pinboard;
+   mediaelch-qt5 = callPackage ../by-name/me/mediaelch/package.nix { qtVersion = 5; };
+   mediaelch-qt6 = mediaelch;
  
-   pinboard-notes-backup = haskell.lib.compose.justStaticExecutables haskellPackages.pinboard-notes-backup;
