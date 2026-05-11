@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tyrolienne: 1.2.0 -> 1.2.2
-Date: Mon, 11 May 2026 19:36:23 +0000
-Message-ID: <515639.c4424260144@nixpkgs.nixlore.dev>
-In-Reply-To: <515639@nixpkgs.nixlore.dev>
-References: <515639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waymore: 6.5 -> 8.7
+Date: Mon, 11 May 2026 20:31:18 +0000
+Message-ID: <515919.rc3221954023@nixpkgs.nixlore.dev>
+In-Reply-To: <515919.patch.c28bb594a3f8@nixpkgs.nixlore.dev>
+References: <515919@nixpkgs.nixlore.dev> <515919.patch.c28bb594a3f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515639#issuecomment-4424260144
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515919#discussion_r3221954023
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #519132
+> diff --git a/pkgs/by-name/wa/waymore/package.nix b/pkgs/by-name/wa/waymore/package.nix
+> @@ -45,7 +52,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>    passthru.tests.version = testers.testVersion {
+
+We could get rid of this test in favor of `versionCheckHook`.
+
+```nix
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+```
