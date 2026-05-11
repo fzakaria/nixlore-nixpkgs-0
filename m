@@ -1,19 +1,27 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "jelni" <jelni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ratty: init at 0.2.0
-Date: Mon, 11 May 2026 18:59:06 +0000
-Message-ID: <519090.r4266550238@nixpkgs.nixlore.dev>
-In-Reply-To: <519090@nixpkgs.nixlore.dev>
-References: <519090@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 19:00:26 +0000
+Message-ID: <519090.rc3221420528@nixpkgs.nixlore.dev>
+In-Reply-To: <519090.patch.31bb3428cd72@nixpkgs.nixlore.dev>
+References: <519090@nixpkgs.nixlore.dev> <519090.patch.31bb3428cd72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519090#pullrequestreview-4266550238
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519090#discussion_r3221420528
+X-GitHub-Login: jelni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ra/ratty/package.nix b/pkgs/by-name/ra/ratty/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +        ]
+> +      }"
+> +  '';
+> +
+> +  __structuredAttrs = true;
+> +
+> +  meta = {
+> +    description = "A GPU-rendered terminal emulator with inline 3D graphics";
 
-Peak project!
-
-Reviewed-by: tree-sapii <tree-sapii@users.noreply.github.com>
+package descriptions should not start with “a” https://nixos.org/manual/nixpkgs/unstable/#var-meta-description 🐀
