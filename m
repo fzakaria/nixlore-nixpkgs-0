@@ -1,170 +1,261 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/43] cm-rgb: migrate to by-name
-Date: Mon, 11 May 2026 22:15:56 +0000
-Message-ID: <519173.patch.d9169df334cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/43] cpupower-gui: migrate to by-name
+Date: Mon, 11 May 2026 22:15:57 +0000
+Message-ID: <519173.patch.dc894ee13904@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/d9169df334cf73b218a9bdfdc5ecd8eaa6f4edcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/dc894ee139044c75e77d9de7f64afab0753a1292
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cm/cm-rgb/package.nix   | 59 +++++++++++++++++++++++++
- pkgs/tools/system/cm-rgb/default.nix | 64 ----------------------------
- pkgs/top-level/all-packages.nix      |  2 -
- 3 files changed, 59 insertions(+), 66 deletions(-)
- create mode 100644 pkgs/by-name/cm/cm-rgb/package.nix
- delete mode 100644 pkgs/tools/system/cm-rgb/default.nix
+ pkgs/by-name/cp/cpupower-gui/package.nix      | 104 +++++++++++++++++
+ .../linux/cpupower-gui/default.nix            | 108 ------------------
+ pkgs/top-level/all-packages.nix               |   4 -
+ 3 files changed, 104 insertions(+), 112 deletions(-)
+ create mode 100644 pkgs/by-name/cp/cpupower-gui/package.nix
+ delete mode 100644 pkgs/os-specific/linux/cpupower-gui/default.nix
 
-diff --git a/pkgs/by-name/cm/cm-rgb/package.nix b/pkgs/by-name/cm/cm-rgb/package.nix
+diff --git a/pkgs/by-name/cp/cpupower-gui/package.nix b/pkgs/by-name/cp/cpupower-gui/package.nix
 new file mode 100644
-index 000000000000..ca0547700a14
+index 000000000000..d2a377f1e7a6
 --- /dev/null
-+++ b/pkgs/by-name/cm/cm-rgb/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/cp/cpupower-gui/package.nix
+@@ -0,0 +1,104 @@
 +{
 +  lib,
-+  python3Packages,
 +  fetchFromGitHub,
-+  atk,
++  fetchpatch,
++  python3Packages,
++  appstream-glib,
++  desktop-file-utils,
++  gettext,
++  glib,
 +  gobject-introspection,
++  gtk3,
++  hicolor-icon-theme,
++  libappindicator,
++  libhandy,
++  meson,
++  pkg-config,
 +  wrapGAppsHook3,
-+  udevCheckHook,
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "cm-rgb";
-+  version = "0.3.6";
-+  format = "setuptools";
++  pname = "cpupower-gui";
++  version = "1.0.0";
++
++  # This packages doesn't have a setup.py
++  pyproject = false;
 +
 +  src = fetchFromGitHub {
-+    owner = "gfduszynski";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
++    owner = "vagnum08";
++    repo = "cpupower-gui";
++    tag = "v${version}";
++    sha256 = "05lvpi3wgyi741sd8lgcslj8i7yi3wz7jwl7ca3y539y50hwrdas";
 +  };
 +
-+  nativeBuildInputs = [
-+    atk
++  patches = [
++    # Fix build with 0.61, can be removed on next update
++    # https://hydra.nixos.org/build/171052557/nixlog/1
++    (fetchpatch {
++      url = "https://github.com/vagnum08/cpupower-gui/commit/97f8ac02fe33e412b59d3f3968c16a217753e74b.patch";
++      sha256 = "XYnpm03kq8JLMjAT73BMCJWlzz40IAuHESm715VV6G0=";
++    })
++    # Fixes https://github.com/vagnum08/cpupower-gui/issues/86
++    (fetchpatch {
++      url = "https://github.com/vagnum08/cpupower-gui/commit/22ea668aa4ecf848149ea4c150aa840a25dc6ff8.patch";
++      sha256 = "sha256-Mri7Af1Y79lt2pvZl4DQSvrqSLIJLIjzyXwMPFEbGVI=";
++    })
++  ];
 +
-+    # Populate GI_TYPELIB_PATH
-+    gobject-introspection
++  nativeBuildInputs = [
++    appstream-glib
++    desktop-file-utils # needed for update-desktop-database
++    gettext
++    glib # needed for glib-compile-schemas
++    gobject-introspection # need for gtk namespace to be available
++    hicolor-icon-theme # needed for postinstall script
++    meson
++    python3Packages.ninja
++    pkg-config
 +    wrapGAppsHook3
-+    udevCheckHook
++
++    # Python packages
++    python3Packages.dbus-python
++    libappindicator
++    python3Packages.pygobject3
++    python3Packages.pyxdg
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    libhandy
 +  ];
 +
 +  propagatedBuildInputs = [
-+    python3Packages.click
-+    python3Packages.hidapi
-+    python3Packages.psutil
++    python3Packages.dbus-python
++    libappindicator
 +    python3Packages.pygobject3
++    python3Packages.pyxdg
 +  ];
 +
-+  postInstall = ''
-+    mkdir -p $out/etc/udev/rules.d
-+    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
-+      > $out/etc/udev/rules.d/60-cm-rgb.rules
++  mesonFlags = [
++    "-Dsystemddir=${placeholder "out"}/lib/systemd"
++  ];
++
++  preConfigure = ''
++    patchShebangs build-aux/meson/postinstall.py
++  '';
++
++  strictDeps = false;
++  dontWrapGApps = true;
++
++  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
++
++  postFixup = ''
++    wrapPythonProgramsIn $out/lib "$out $propagatedBuildInputs"
 +  '';
 +
 +  meta = {
-+    description = "Control AMD Wraith Prism RGB LEDs";
-+    longDescription = ''
-+      cm-rgb controls AMD Wraith Prism RGB LEDS.
-+
-+      To permit non-root accounts to use this utility on
-+      NixOS, add this package to <literal>services.udev.packages</literal>
-+      in <filename>configuration.nix</filename>.
-+    '';
-+    homepage = "https://github.com/gfduszynski/cm-rgb";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = [ ];
++    description = "Change the frequency limits of your cpu and its governor";
++    mainProgram = "cpupower-gui";
++    homepage = "https://github.com/vagnum08/cpupower-gui/";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ unode ];
 +  };
 +}
-diff --git a/pkgs/tools/system/cm-rgb/default.nix b/pkgs/tools/system/cm-rgb/default.nix
+diff --git a/pkgs/os-specific/linux/cpupower-gui/default.nix b/pkgs/os-specific/linux/cpupower-gui/default.nix
 deleted file mode 100644
-index 1a0510a646c9..000000000000
---- a/pkgs/tools/system/cm-rgb/default.nix
+index 243bae936cf9..000000000000
+--- a/pkgs/os-specific/linux/cpupower-gui/default.nix
 +++ /dev/null
-@@ -1,64 +0,0 @@
+@@ -1,108 +0,0 @@
 -{
 -  lib,
--  buildPythonApplication,
 -  fetchFromGitHub,
--  atk,
+-  fetchpatch,
+-  buildPythonApplication,
+-  appstream-glib,
+-  dbus-python,
+-  desktop-file-utils,
+-  gettext,
+-  glib,
 -  gobject-introspection,
--  wrapGAppsHook3,
--  click,
--  hidapi,
--  psutil,
+-  gtk3,
+-  hicolor-icon-theme,
+-  libappindicator,
+-  libhandy,
+-  meson,
+-  ninja,
+-  pkg-config,
 -  pygobject3,
--  udevCheckHook,
--  stdenv,
+-  pyxdg,
+-  wrapGAppsHook3,
 -}:
 -
 -buildPythonApplication rec {
--  pname = "cm-rgb";
--  version = "0.3.6";
--  format = "setuptools";
+-  pname = "cpupower-gui";
+-  version = "1.0.0";
+-
+-  # This packages doesn't have a setup.py
+-  pyproject = false;
 -
 -  src = fetchFromGitHub {
--    owner = "gfduszynski";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
+-    owner = "vagnum08";
+-    repo = "cpupower-gui";
+-    tag = "v${version}";
+-    sha256 = "05lvpi3wgyi741sd8lgcslj8i7yi3wz7jwl7ca3y539y50hwrdas";
 -  };
 -
--  nativeBuildInputs = [
--    atk
+-  patches = [
+-    # Fix build with 0.61, can be removed on next update
+-    # https://hydra.nixos.org/build/171052557/nixlog/1
+-    (fetchpatch {
+-      url = "https://github.com/vagnum08/cpupower-gui/commit/97f8ac02fe33e412b59d3f3968c16a217753e74b.patch";
+-      sha256 = "XYnpm03kq8JLMjAT73BMCJWlzz40IAuHESm715VV6G0=";
+-    })
+-    # Fixes https://github.com/vagnum08/cpupower-gui/issues/86
+-    (fetchpatch {
+-      url = "https://github.com/vagnum08/cpupower-gui/commit/22ea668aa4ecf848149ea4c150aa840a25dc6ff8.patch";
+-      sha256 = "sha256-Mri7Af1Y79lt2pvZl4DQSvrqSLIJLIjzyXwMPFEbGVI=";
+-    })
+-  ];
 -
--    # Populate GI_TYPELIB_PATH
--    gobject-introspection
+-  nativeBuildInputs = [
+-    appstream-glib
+-    desktop-file-utils # needed for update-desktop-database
+-    gettext
+-    glib # needed for glib-compile-schemas
+-    gobject-introspection # need for gtk namespace to be available
+-    hicolor-icon-theme # needed for postinstall script
+-    meson
+-    ninja
+-    pkg-config
 -    wrapGAppsHook3
--    udevCheckHook
+-
+-    # Python packages
+-    dbus-python
+-    libappindicator
+-    pygobject3
+-    pyxdg
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk3
+-    libhandy
 -  ];
 -
 -  propagatedBuildInputs = [
--    click
--    hidapi
--    psutil
+-    dbus-python
+-    libappindicator
 -    pygobject3
+-    pyxdg
 -  ];
 -
--  postInstall = ''
--    mkdir -p $out/etc/udev/rules.d
--    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
--      > $out/etc/udev/rules.d/60-cm-rgb.rules
+-  mesonFlags = [
+-    "-Dsystemddir=${placeholder "out"}/lib/systemd"
+-  ];
+-
+-  preConfigure = ''
+-    patchShebangs build-aux/meson/postinstall.py
+-  '';
+-
+-  strictDeps = false;
+-  dontWrapGApps = true;
+-
+-  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+-
+-  postFixup = ''
+-    wrapPythonProgramsIn $out/lib "$out $propagatedBuildInputs"
 -  '';
 -
 -  meta = {
--    description = "Control AMD Wraith Prism RGB LEDs";
--    longDescription = ''
--      cm-rgb controls AMD Wraith Prism RGB LEDS.
--
--      To permit non-root accounts to use this utility on
--      NixOS, add this package to <literal>services.udev.packages</literal>
--      in <filename>configuration.nix</filename>.
--    '';
--    homepage = "https://github.com/gfduszynski/cm-rgb";
--    license = lib.licenses.mit;
--    platforms = lib.platforms.all;
--    maintainers = [ ];
+-    description = "Change the frequency limits of your cpu and its governor";
+-    mainProgram = "cpupower-gui";
+-    homepage = "https://github.com/vagnum08/cpupower-gui/";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ unode ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c483a30362a8..001f6d749e26 100644
+index 001f6d749e26..204a5f6e6393 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8205,8 +8205,6 @@ with pkgs;
-   };
-   busybox-sandbox-shell = callPackage ../os-specific/linux/busybox/sandbox-shell.nix { };
+@@ -8213,10 +8213,6 @@ with pkgs;
+     // config.conky or { }
+   );
  
--  cm-rgb = python3Packages.callPackage ../tools/system/cm-rgb { };
+-  cpupower-gui = python3Packages.callPackage ../os-specific/linux/cpupower-gui {
+-    inherit (pkgs) meson;
+-  };
 -
-   conky = callPackage ../os-specific/linux/conky (
-     {
-       lua = lua5_4;
+   # Darwin package set
+   #
+   # Even though this is a set of packages not single package, use `callPackage`
