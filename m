@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages: 7.2.2 -> 7.2.3
-Date: Mon, 11 May 2026 04:53:03 +0000
-Message-ID: <516911.merged.1778475183@nixpkgs.nixlore.dev>
-In-Reply-To: <516911@nixpkgs.nixlore.dev>
-References: <516911@nixpkgs.nixlore.dev>
+Subject: Re: virtualisation.kvmgt: module docstrings don't specify what to set on the host & the guest
+Date: Mon, 11 May 2026 07:05:13 +0000
+Message-ID: <516891.closed.1778483113@nixpkgs.nixlore.dev>
+In-Reply-To: <516891@nixpkgs.nixlore.dev>
+References: <516891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516911
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516891
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2428d60a419ff26eab75f39502c72e902b7dfe7e.
+Closed.
