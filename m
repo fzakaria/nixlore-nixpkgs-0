@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.zenburn: wrong licence
-Date: Mon, 11 May 2026 13:16:52 +0000
-Message-ID: <516769.closed.1778505412@nixpkgs.nixlore.dev>
-In-Reply-To: <516769@nixpkgs.nixlore.dev>
-References: <516769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lx-music-desktop: 2.12.1 -> 2.12.2
+Date: Mon, 11 May 2026 13:48:39 +0000
+Message-ID: <516717.merged.1778507319@nixpkgs.nixlore.dev>
+In-Reply-To: <516717@nixpkgs.nixlore.dev>
+References: <516717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516717
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-25.11 as 0a799d807db0f35ae7f1796ab24131526e726eea.
