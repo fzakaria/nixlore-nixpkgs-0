@@ -1,17 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 25.09.2 -> 25.09.3
-Date: Mon, 11 May 2026 03:08:45 +0000
-Message-ID: <517686.c4417269272@nixpkgs.nixlore.dev>
-In-Reply-To: <517686@nixpkgs.nixlore.dev>
-References: <517686@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.bytesrw:_0.2.0_=E2=86=92_0.3.0?=
+Date: Mon, 11 May 2026 05:36:34 +0000
+Message-ID: <517778.merged.1778477794@nixpkgs.nixlore.dev>
+In-Reply-To: <517778@nixpkgs.nixlore.dev>
+References: <517778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517686#issuecomment-4417269272
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517778
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also have another security release coming shortly: https://github.com/NixOS/nixpkgs/pull/518430
-
-We should definitely backport that one.
+Merged into master as 81b6b2dc56f2a08f851be34f4e396fcea50b1683.
