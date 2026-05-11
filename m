@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS types.c ogs_pcc_rule_install_flow_from_media denial of service
-Date: Mon, 11 May 2026 17:54:46 +0000
-Message-ID: <519095@nixpkgs.nixlore.dev>
+Subject: Open5GS PCF context.c pcf_sess_set_ipv6prefix denial of service
+Date: Mon, 11 May 2026 17:54:48 +0000
+Message-ID: <519096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519096
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8226](https://nvd.nist.gov/vuln/detail/CVE-2026-8226)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1475)
+- [CVE-2026-8224](https://nvd.nist.gov/vuln/detail/CVE-2026-8224)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1476)
 - affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A security flaw has been discovered in Open5GS up to 2.7.7. This vulnerability affects the function ogs_pcc_rule_install_flow_from_media in the library /lib/proto/types.c. The manipulation results in denial of service. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.
+A vulnerability was determined in Open5GS up to 2.7.7. Affected by this issue is the function pcf_sess_set_ipv6prefix of the file /src/pcf/context.c of the component PCF. Executing a manipulation of the argument SmPolicyContextData.ipv6AddressPrefix can lead to denial of service. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.
 
 ## References
 
-- [VDB-362443 | Open5GS types.c ogs_pcc_rule_install_flow_from_media denial of service](https://vuldb.com/vuln/362443) (`technical-description`, `vdb-entry`)
-- https://github.com/open5gs/open5gs/issues/4441 (`issue-tracking`, `exploit`)
+- [VDB-362441 | Open5GS PCF context.c pcf_sess_set_ipv6prefix denial of service](https://vuldb.com/vuln/362441) (`technical-description`, `vdb-entry`)
+- https://github.com/open5gs/open5gs/issues/4439 (`issue-tracking`, `exploit`)
 
 **5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -62,4 +62,4 @@ Affected packages
 - `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519095
+GitHub: https://github.com/NixOS/nixpkgs/issues/519096
