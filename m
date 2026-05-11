@@ -1,50 +1,46 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ayugram-desktop: fix build on darwin
-Date: Mon, 11 May 2026 13:35:00 +0000
-Message-ID: <519030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ayugram-desktop: fix build on darwin
+Date: Mon, 11 May 2026 13:35:01 +0000
+Message-ID: <519030.patch.f124d8254fed@nixpkgs.nixlore.dev>
+In-Reply-To: <519030@nixpkgs.nixlore.dev>
+References: <519030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519030/commits/f124d8254fed06b9c2e4cbc962fd478ef2a1c60d
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381
-
-Hydra: https://hydra.nixos.org/build/328812097
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519030
-base-commit: c8577dbb5724725181df7650a9fb8f9ed5c9c3d4
+ pkgs/by-name/ay/ayugram-desktop/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+index 509577e12c94..75c9951003aa 100644
+--- a/pkgs/by-name/ay/ayugram-desktop/package.nix
++++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch2,
+   nix-update-script,
++  stdenvNoCC,
+   telegram-desktop,
+   withWebkit ? true,
+ }:
+@@ -22,6 +24,13 @@ telegram-desktop.override {
+         fetchSubmodules = true;
+       };
+ 
++      patches =
++        (previousAttrs.patches or [ ])
++        ++ (lib.optional stdenvNoCC.hostPlatform.isDarwin (fetchpatch2 {
++          url = "https://github.com/telegramdesktop/tdesktop/commit/923efd9e7ef8ff72d9b83973502e587682119e54.patch?full_index=1";
++          hash = "sha256-XcmH9SSI3K2SsFjHDEMnKA6YOyWF1kRVJJAWP2/vdf8=";
++        }));
++
+       passthru.updateScript = nix-update-script { };
+ 
+       meta = previousAttrs.meta // {
