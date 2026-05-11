@@ -1,27 +1,31 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Mon, 11 May 2026 20:33:09 +0000
-Message-ID: <519117.rc3221964821@nixpkgs.nixlore.dev>
-In-Reply-To: <519117.patch.790b03919754@nixpkgs.nixlore.dev>
-References: <519117@nixpkgs.nixlore.dev> <519117.patch.790b03919754@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 20:34:51 +0000
+Message-ID: <519117.rc3221974244@nixpkgs.nixlore.dev>
+In-Reply-To: <519117.patch.1ee6dd7581c4@nixpkgs.nixlore.dev>
+References: <519117@nixpkgs.nixlore.dev> <519117.patch.1ee6dd7581c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3221964821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3221974244
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
-> @@ -10,11 +10,18 @@ let
+> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+> @@ -0,0 +1,73 @@
 > [...]
->  {
->    options = {
->      programs.gpu-screen-recorder = {
->        package = lib.mkPackageOption pkgs "gpu-screen-recorder" { };
-> +      uiPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-ui" { };
-> +      notifPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-notification" { };
->  
->        enable = lib.mkOption {
+> +      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
+> +  '';
+> +
+> +  passthru.updateScript = gitUpdater { };
+> +
+> +  meta = {
+> +    description = "Notification in the style of ShadowPlay.";
 
-We should probably make this a [`lib.mkEnableOption`](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.options.mkEnableOption).
+```suggestion
+    description = "Notification in the style of ShadowPlay";
+```
+
+[Cannot end with a period.](https://nixos.org/manual/nixpkgs/stable/#var-meta-description)
