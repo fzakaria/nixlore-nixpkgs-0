@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sunshine: no mouse/keyboard input: Permission denied
-Date: Fri, 08 May 2026 07:40:56 +0000
-Message-ID: <455737.closed.1778226056@nixpkgs.nixlore.dev>
-In-Reply-To: <455737@nixpkgs.nixlore.dev>
-References: <455737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cef-binary: 142.0.10 -> 146.0.6
+Date: Mon, 11 May 2026 23:31:22 +0000
+Message-ID: <455980.closed.1778542282@nixpkgs.nixlore.dev>
+In-Reply-To: <455980@nixpkgs.nixlore.dev>
+References: <455980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455737
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455980
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
