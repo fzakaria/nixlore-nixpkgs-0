@@ -1,39 +1,51 @@
 From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gpu-screen-recorder-notification: init at 1.3.4
-Date: Mon, 11 May 2026 19:10:20 +0000
-Message-ID: <519117.patch.1ee6dd7581c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gpu-screen-recorder-ui: init at 1.13.5
+Date: Mon, 11 May 2026 19:10:21 +0000
+Message-ID: <519117.patch.437771eb5962@nixpkgs.nixlore.dev>
 In-Reply-To: <519117@nixpkgs.nixlore.dev>
 References: <519117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117/commits/1ee6dd7581c409048a31f354d86a90ef39709a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117/commits/437771eb5962731b2242e67192f96f163d4be27a
 X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package.nix                               | 79 +++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+ .../gp/gpu-screen-recorder-ui/package.nix     | 120 ++++++++++++++++++
+ 1 file changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
 new file mode 100644
-index 000000000000..702314da9e71
+index 000000000000..c75a408d14fa
 --- /dev/null
-+++ b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+@@ -0,0 +1,120 @@
 +{
++  dbus,
++  desktop-file-utils,
 +  fetchgit,
 +  gitUpdater,
++  gpu-screen-recorder,
++  gpu-screen-recorder-notification,
 +  gsettings-desktop-schemas,
 +  lib,
++  libcap,
++  libdrm,
 +  libglvnd,
++  libpulseaudio,
 +  libx11,
++  libxcomposite,
++  libxcursor,
 +  libxext,
++  libxfixes,
++  libxi,
 +  libxkbcommon,
 +  libxrandr,
 +  libxrender,
++  linuxHeaders,
 +  makeWrapper,
 +  meson,
 +  ninja,
@@ -42,16 +54,17 @@ index 000000000000..702314da9e71
 +  stdenv,
 +  wayland-scanner,
 +  wayland,
++  wrapperDir ? "/run/wrappers/bin",
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gpu-screen-recorder-notification";
-+  version = "1.3.4";
++  pname = "gpu-screen-recorder-ui";
++  version = "1.13.5";
 +
 +  src = fetchgit {
-+    url = "https://repo.dec05eba.com/gpu-screen-recorder-notification";
++    url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
 +    tag = finalAttrs.version;
-+    hash = "sha256-rGredPrTda6/3pG4+0k6fHr4fRSVCRvTC/+sRFytrWo=";
++    hash = "sha256-ObIN8qD+34nXZv6v6vLK3f6bezVSXqOd0xPGci52awU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -59,20 +72,30 @@ index 000000000000..702314da9e71
 +    ninja
 +    pkg-config
 +    makeWrapper
++    desktop-file-utils
 +    wayland-scanner
 +  ];
 +
 +  depsBuildBuild = [ pkg-config ];
 +
 +  buildInputs = [
-+    libglvnd
-+    pango
 +    libx11
 +    libxrandr
 +    libxrender
 +    libxkbcommon
++    libxcomposite
++    libxfixes
 +    libxext
++    libxi
++    libxcursor
++    libglvnd
++    libpulseaudio
++    libdrm
++    dbus
++    linuxHeaders
 +    wayland
++    pango
++    libcap
 +    gsettings-desktop-schemas
 +  ];
 +
@@ -81,19 +104,37 @@ index 000000000000..702314da9e71
 +
 +  mesonBuildType = "release";
 +
-+  postInstall = ''
-+    wrapProgram "$out/bin/gsr-notify" \
-+      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
-+  '';
++  mesonFlags = [
++    # must be handled in the nixos module as extra file permissions are stripped in the nix store
++    (lib.mesonBool "capabilities" false)
++  ];
++
++  postInstall =
++    let
++      gpu-screen-recorder-wrapped = gpu-screen-recorder.override {
++        inherit wrapperDir;
++      };
++    in
++    ''
++      wrapProgram "$out/bin/gsr-ui" \
++        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}" \
++        --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
++        --prefix PATH : "${wrapperDir}" \
++        --suffix PATH : "${
++          lib.makeBinPath [
++            gpu-screen-recorder-wrapped
++            gpu-screen-recorder-notification
++          ]
++        }"
++    '';
 +
 +  passthru.updateScript = gitUpdater { };
 +
 +  meta = {
-+    description = "Notification in the style of ShadowPlay";
-+    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about";
++    description = "Fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay";
++    homepage = "https://git.dec05eba.com/gpu-screen-recorder-ui/about";
 +    license = lib.licenses.gpl3Only;
-+    mainProgram = "gsr-notify";
++    mainProgram = "gsr-ui";
 +    maintainers = with lib.maintainers; [
 +      AhmedAmr
 +      keenanweaver
