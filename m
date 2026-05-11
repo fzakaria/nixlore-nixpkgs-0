@@ -1,67 +1,41 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.pymupdf: 1.27.2.2 -> 1.27.2.3
-Date: Mon, 11 May 2026 16:46:50 +0000
-Message-ID: <519072.patch.5950e5afc090@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] tigerbeetle: 0.17.2 -> 0.17.3
+Date: Mon, 11 May 2026 16:46:51 +0000
+Message-ID: <519072.patch.2b077f98367c@nixpkgs.nixlore.dev>
 In-Reply-To: <519072@nixpkgs.nixlore.dev>
 References: <519072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/5950e5afc09069f6d2bb840089dab2f02634781d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/2b077f98367c226a644773b7053da5c6a94c7fd2
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymupdf/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/by-name/ti/tigerbeetle/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index 1235bdee274a..a087c6442d91 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -8,6 +8,7 @@
- 
-   # build-system
-   libclang,
-+  pipcl,
-   psutil,
-   setuptools,
-   swig,
-@@ -44,14 +45,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "pymupdf";
--  version = "1.27.2.2";
-+  version = "1.27.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymupdf";
-     repo = "PyMuPDF";
-     tag = finalAttrs.version;
--    hash = "sha256-o70IMa64jjX+b83uW4gISOiNrWtefQ8nc8Z99DfqrQI=";
-+    hash = "sha256-KeddkzRkJ/tcINftYrx/BY0Z3WUaTU9iBqL5UorvclU=";
+diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
+index 27e110de1cc1..f3dd3a8a1107 100644
+--- a/pkgs/by-name/ti/tigerbeetle/package.nix
++++ b/pkgs/by-name/ti/tigerbeetle/package.nix
+@@ -10,14 +10,14 @@ let
+   platform =
+     if stdenvNoCC.hostPlatform.isDarwin then "universal-macos" else stdenvNoCC.hostPlatform.system;
+   hash = builtins.getAttr platform {
+-    "universal-macos" = "sha256-TkgrZQNlgB039sVlqOST0oEzwpk7d04ujrw5GM+Hemo=";
+-    "x86_64-linux" = "sha256-tzN5BB1jNAuQi6cLEoRylflAJZgd7WhQ8QV+bx276jM=";
+-    "aarch64-linux" = "sha256-Ny+N9k6J6++yhBGeMVbIG6Mh5H048Lf+2iCja/2pVOU=";
++    "universal-macos" = "sha256-1Zn/JeRCwLH1kC+sZGNdez2Um6VZgEvCf4BwbWTfMSs=";
++    "x86_64-linux" = "sha256-T2CjzbpxfOPYgJpAqOqcID1pvGW7FJFpRk6/hdgKiOk=";
++    "aarch64-linux" = "sha256-Y4UsPOno5bfWGHYh2BwV2L9xLiFjv/wuVAW+FSevuV8=";
    };
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tigerbeetle";
+-  version = "0.17.2";
++  version = "0.17.3";
  
-   patches = [
-@@ -75,6 +76,7 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [
-     libclang
-+    pipcl
-     swig
-     setuptools
-   ];
-@@ -151,6 +153,11 @@ buildPythonPackage (finalAttrs: {
-     # Trace/BPT trap: 5 when getting widget options
-     "tests/test_4505.py"
-     "tests/test_widgets.py"
-+
-+    # Tests memory usage which is machine-dependent
-+    # AssertionError: r1=403619840 r2=382353408 r=0.947310736756647.
-+    "tests/test_memory.py::test_4090"
-+
-     # https://github.com/pymupdf/PyMuPDF/issues/4988 triggered by
-     # https://github.com/swig/swig/issues/3279
-     "tests/test_font.py::test_load_system_font"
+   src = fetchzip {
+     url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/${finalAttrs.version}/tigerbeetle-${platform}.zip";
