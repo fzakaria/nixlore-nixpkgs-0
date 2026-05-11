@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.homeassistant-stubs: 2026.2.3 -> 2026.3.1
-Date: Thu, 07 May 2026 16:08:59 +0000
-Message-ID: <485740.c4398839115@nixpkgs.nixlore.dev>
-In-Reply-To: <485740@nixpkgs.nixlore.dev>
-References: <485740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: more fixes on Darwin
+Date: Mon, 11 May 2026 17:07:07 +0000
+Message-ID: <485980.r4265763552@nixpkgs.nixlore.dev>
+In-Reply-To: <485980@nixpkgs.nixlore.dev>
+References: <485980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485740#issuecomment-4398839115
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485980#pullrequestreview-4265763552
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-has merge conflicts
+Approved.
+
+Looks all good to me
+
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>
