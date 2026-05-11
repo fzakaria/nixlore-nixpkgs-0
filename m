@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-exploitdb: 0.7.0 -> 0.7.2
-Date: Mon, 11 May 2026 07:37:59 +0000
-Message-ID: <518961.patch.291fa8534db4@nixpkgs.nixlore.dev>
-In-Reply-To: <518961@nixpkgs.nixlore.dev>
-References: <518961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] odin: makes symlinks for wgpu-native library where odin expects and updates license to zlib
+Date: Mon, 11 May 2026 07:39:08 +0000
+Message-ID: <518950.rc3217068952@nixpkgs.nixlore.dev>
+In-Reply-To: <518950.patch.0f2bf59b4a9e@nixpkgs.nixlore.dev>
+References: <518950@nixpkgs.nixlore.dev> <518950.patch.0f2bf59b4a9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518961/commits/291fa8534db43855a7d932554f93735f7a3232ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518950#discussion_r3217068952
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-exploitdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+> @@ -5,6 +5,8 @@
+>    makeBinaryWrapper,
+>    which,
+>    nix-update-script,
+> +  wgpu-native,
+> +  useWgpu ? false,
 
-diff --git a/pkgs/by-name/go/go-exploitdb/package.nix b/pkgs/by-name/go/go-exploitdb/package.nix
-index 973ad80e3898..c78fe12d0673 100644
---- a/pkgs/by-name/go/go-exploitdb/package.nix
-+++ b/pkgs/by-name/go/go-exploitdb/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-exploitdb";
--  version = "0.7.0";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "vulsio";
-     repo = "go-exploitdb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sPBFFhQ9z5ecJMnys9U7QDaBVSEKm9V8jka19d1Eafg=";
-+    hash = "sha256-xL31IvWzIaYAaHw6h8bkuLOMSWC4ogszLfHSNmYvnX0=";
-   };
- 
--  vendorHash = "sha256-qWo2PfrvO/eWIf7DjTmbi0qETOg/6jrHZ3BdfugLyGc=";
-+  vendorHash = "sha256-n6vUjcU8RxNOPzZaIOXy0CZZzJjwoWxdFlE9I0TNQ6s=";
- 
-   ldflags = [
-     "-s"
+nitpick but in https://github.com/NixOS/nixpkgs/pull/501570 we're using "enableX" for these so I'd prefer that. Also IMHO this should be enabled by default
