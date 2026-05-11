@@ -1,17 +1,23 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update to 0.2026.05.06.15.42.stable_03
-Date: Mon, 11 May 2026 11:31:54 +0000
-Message-ID: <518975.c4420277556@nixpkgs.nixlore.dev>
-In-Reply-To: <518975@nixpkgs.nixlore.dev>
-References: <518975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luarocks_bootstrap: properly configure luarocks to set LUA_LIBDIR
+Date: Mon, 11 May 2026 11:32:45 +0000
+Message-ID: <518885.rc3218522716@nixpkgs.nixlore.dev>
+In-Reply-To: <518885.rc3217933287@nixpkgs.nixlore.dev>
+References: <518885@nixpkgs.nixlore.dev> <518885.rc3217933287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518975#issuecomment-4420277556
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518885#discussion_r3218522716
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs!
+> diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
+> @@ -58,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      if test -n "$lua_inc"; then
+>          appendToVar configureFlags "--with-lua-include=$lua_inc"
+>      fi
+> +    lua_lib="${lua}/lib"
+> +    if test -d "$lua_inc"; then
 
-Great first PR, the only thing I would ask is if you could incorporate this patch: https://github.com/NixOS/nixpkgs/pull/515772#issuecomment-4363459313
+oh yes I must have changed it before committing on accident.....
