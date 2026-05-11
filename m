@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] glaze: 7.5.0 -> 7.6.0
-Date: Mon, 11 May 2026 16:47:37 +0000
-Message-ID: <519072.patch.38ebbc42586d@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] nextvi: 4.2 -> 5.0
+Date: Mon, 11 May 2026 16:47:38 +0000
+Message-ID: <519072.patch.c4cea1f75c1d@nixpkgs.nixlore.dev>
 In-Reply-To: <519072@nixpkgs.nixlore.dev>
 References: <519072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/38ebbc42586d3396910f99481be0f44d01c23605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/c4cea1f75c1d1abd9ad9f7e227e8129d9dd9cae8
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glaze/package.nix | 4 ++--
+ pkgs/by-name/ne/nextvi/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index 28ef8e78a535..96060ad9e0d5 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/ne/nextvi/package.nix b/pkgs/by-name/ne/nextvi/package.nix
+index d96dd2fba5e8..67323d4e2656 100644
+--- a/pkgs/by-name/ne/nextvi/package.nix
++++ b/pkgs/by-name/ne/nextvi/package.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glaze";
--  version = "7.5.0";
-+  version = "7.6.0";
+   pname = "nextvi";
+-  version = "4.2";
++  version = "5.0";
  
    src = fetchFromGitHub {
-     owner = "stephenberry";
-     repo = "glaze";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-END9mrzYIsulQROqyTsPPtScFvR1+LMasD5aiyACUfU=";
-+    hash = "sha256-3sRWE+kEde9LVQ4mSL/2vplS2nF1BYGGIdwQHadY0uA=";
+     owner = "kyx0r";
+     repo = "nextvi";
+     tag = finalAttrs.version;
+-    hash = "sha256-pkVUCWWVzPwPEG4NGWOoHrXkQpC245kD/Xbj9wmxR3E=";
++    hash = "sha256-O4ry1G7Y55bjr4APrYMSCfrkNy8KrhSgG0Nh1rOGMvU=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [ installShellFiles ];
