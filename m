@@ -1,171 +1,163 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] ladspaPlugins: migrate to by-name
+Subject: [PATCH 3/3] nixos/iggy: Add test
 Date: Mon, 11 May 2026 17:15:36 +0000
-Message-ID: <519079.patch.8fc99ff7a4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <519079@nixpkgs.nixlore.dev>
-References: <519079@nixpkgs.nixlore.dev>
+Message-ID: <519080.patch.ff5e7f2f604f@nixpkgs.nixlore.dev>
+In-Reply-To: <519080@nixpkgs.nixlore.dev>
+References: <519080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519079/commits/8fc99ff7a4ff7a01e8541358f8505b30b7d6652e
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519080/commits/ff5e7f2f604f68f6a41b5fe7bbb6b2f1309e320d
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../audio/ladspa-plugins/default.nix          | 60 ------------------
- pkgs/by-name/la/ladspaPlugins/package.nix     | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 61 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/applications/audio/ladspa-plugins/default.nix
- create mode 100644 pkgs/by-name/la/ladspaPlugins/package.nix
+ nixos/tests/all-tests.nix        |   1 +
+ nixos/tests/iggy.nix             | 104 +++++++++++++++++++++++++++++++
+ pkgs/by-name/ig/iggy/package.nix |   2 +
+ 3 files changed, 107 insertions(+)
+ create mode 100644 nixos/tests/iggy.nix
 
-diff --git a/pkgs/applications/audio/ladspa-plugins/default.nix b/pkgs/applications/audio/ladspa-plugins/default.nix
-deleted file mode 100644
-index 5f44a883a95a..000000000000
---- a/pkgs/applications/audio/ladspa-plugins/default.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  autoreconfHook,
--  automake,
--  fftw,
--  ladspa-header,
--  libxml2,
--  pkg-config,
--  perlPackages,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "swh-plugins";
--  version = "0.4.17";
--
--  src = fetchFromGitHub {
--    owner = "swh";
--    repo = "ladspa";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
--  };
--
--  preBuild = ''
--    shopt -s globstar
--    for f in **/Makefile; do
--      substituteInPlace "$f" \
--        --replace-quiet 'ranlib' '${stdenv.cc.targetPrefix}ranlib'
--    done
--    shopt -u globstar
--  '';
--
--  nativeBuildInputs = [
--    autoreconfHook
--    perlPackages.perl
--    perlPackages.XMLParser
--    pkg-config
--    perlPackages.perl
--    perlPackages.XMLParser
--  ];
--  buildInputs = [
--    fftw
--    ladspa-header
--    libxml2
--  ];
--
--  postPatch = ''
--    patchShebangs --build . ./metadata/ makestub.pl
--    cp ${automake}/share/automake-*/mkinstalldirs .
--  '';
--
--  meta = {
--    homepage = "http://plugin.org.uk/";
--    description = "LADSPA format audio plugins";
--    license = lib.licenses.gpl2Only;
--    maintainers = [ lib.maintainers.magnetophon ];
--    platforms = lib.platforms.unix;
--  };
--})
-diff --git a/pkgs/by-name/la/ladspaPlugins/package.nix b/pkgs/by-name/la/ladspaPlugins/package.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 247bc1c6fdd0..2bfefd21db63 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -799,6 +799,7 @@ in
+   ifm = runTest ./ifm.nix;
+   ifstate = import ./ifstate { inherit runTest; };
+   iftop = runTest ./iftop.nix;
++  iggy = runTest ./iggy.nix;
+   image-contents = handleTest ./image-contents.nix { };
+   immich = runTest ./web-apps/immich.nix;
+   immich-kiosk = runTest ./web-apps/immich-kiosk.nix;
+diff --git a/nixos/tests/iggy.nix b/nixos/tests/iggy.nix
 new file mode 100644
-index 000000000000..4f61faacdab6
+index 000000000000..9d0871366b98
 --- /dev/null
-+++ b/pkgs/by-name/la/ladspaPlugins/package.nix
-@@ -0,0 +1,61 @@
++++ b/nixos/tests/iggy.nix
+@@ -0,0 +1,104 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  automake,
-+  fftwSinglePrec,
-+  ladspa-header,
-+  libxml2,
-+  pkg-config,
-+  perlPackages,
++  ...
 +}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "swh-plugins";
-+  version = "0.4.17";
-+
-+  src = fetchFromGitHub {
-+    owner = "swh";
-+    repo = "ladspa";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
-+  };
-+
-+  preBuild = ''
-+    shopt -s globstar
-+    for f in **/Makefile; do
-+      substituteInPlace "$f" \
-+        --replace-quiet 'ranlib' '${stdenv.cc.targetPrefix}ranlib'
-+    done
-+    shopt -u globstar
-+  '';
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    perlPackages.perl
-+    perlPackages.XMLParser
-+    pkg-config
-+    perlPackages.perl
-+    perlPackages.XMLParser
-+  ];
-+
-+  buildInputs = [
-+    fftwSinglePrec
-+    ladspa-header
-+    libxml2
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs --build . ./metadata/ makestub.pl
-+    cp ${automake}/share/automake-*/mkinstalldirs .
-+  '';
++{
++  name = "iggy";
 +
 +  meta = {
-+    homepage = "http://plugin.org.uk/";
-+    description = "LADSPA format audio plugins";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ lib.maintainers.magnetophon ];
-+    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ jpds ];
 +  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79e2cd29eb4a..ab03ed046e40 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9426,10 +9426,6 @@ with pkgs;
-     callPackage ../applications/networking/cluster/helm/plugins { }
-   );
++
++  nodes = {
++    server =
++      { pkgs, ... }:
++      {
++        services.iggy = {
++          enable = true;
++          settings = {
++            http.address = "[::]:3000";
++            tcp.address = "[::]:8090";
++          };
++          secretsFile = pkgs.writeText "iggy-test-secrets" ''
++            IGGY_ROOT_USERNAME=iggy
++            IGGY_ROOT_PASSWORD=secret
++            IGGY_HTTP_JWT_ENCODING_SECRET=nixos-test-jwt-secret
++            IGGY_HTTP_JWT_DECODING_SECRET=nixos-test-jwt-secret
++          '';
++        };
++
++        environment.systemPackages = [ pkgs.iggy ];
++
++        networking.firewall.allowedTCPPorts = [
++          3000 # HTTP API
++          8090 # TCP
++        ];
++      };
++
++    mcp =
++      { pkgs, ... }:
++      let
++        mcpConfigFile = pkgs.writeText "iggy-mcp.toml" ''
++          transport = "http"
++
++          [http]
++          address = "[::]:8082"
++          path = "/mcp"
++
++          [iggy]
++          address = "server:8090"
++          username = "iggy"
++          password = "secret"
++          consumer = "iggy-mcp"
++
++          [permissions]
++          create = true
++          read = true
++          update = true
++          delete = true
++
++          [telemetry]
++          enabled = false
++          service_name = "iggy-mcp"
++        '';
++      in
++      {
++        systemd.services.iggy-mcp = {
++          description = "Iggy MCP Server";
++          wantedBy = [ "multi-user.target" ];
++          after = [ "network-online.target" ];
++          wants = [ "network-online.target" ];
++          environment.IGGY_MCP_CONFIG_PATH = "${mcpConfigFile}";
++          serviceConfig = {
++            ExecStart = lib.getExe' pkgs.iggy "iggy-mcp";
++            Restart = "on-failure";
++          };
++        };
++      };
++  };
++
++  testScript = ''
++    server.start()
++    server.wait_for_unit("iggy-server.service")
++    server.wait_for_open_port(3000)
++    server.wait_for_open_port(8090)
++
++    with subtest("create stream"):
++        server.succeed("IGGY_USERNAME=iggy IGGY_PASSWORD=secret iggy stream create teststream")
++
++    with subtest("create topic"):
++        server.succeed("IGGY_USERNAME=iggy IGGY_PASSWORD=secret iggy topic create teststream testtopic 1 none")
++
++    with subtest("send message"):
++        server.succeed("IGGY_USERNAME=iggy IGGY_PASSWORD=secret iggy message send teststream testtopic 'hello iggy'")
++
++    with subtest("poll message"):
++        server.succeed("IGGY_USERNAME=iggy IGGY_PASSWORD=secret iggy message poll --offset 0 teststream testtopic 0 | grep 'hello iggy'")
++
++    with subtest("mcp server check"):
++        mcp.start()
++        mcp.wait_for_unit("iggy-mcp.service")
++        mcp.wait_for_open_port(8082)
++        mcp.succeed("curl -sf http://127.0.0.1:8082/health | grep -q 'healthy'")
++  '';
++}
+diff --git a/pkgs/by-name/ig/iggy/package.nix b/pkgs/by-name/ig/iggy/package.nix
+index 856c711f8c6c..eb1f0896e486 100644
+--- a/pkgs/by-name/ig/iggy/package.nix
++++ b/pkgs/by-name/ig/iggy/package.nix
+@@ -6,6 +6,7 @@
+   hwloc,
+   importNpmLock,
+   installShellFiles,
++  nixosTests,
+   pkg-config,
+   rustPlatform,
+   versionCheckHook,
+@@ -79,6 +80,7 @@ rustPlatform.buildRustPackage (
+     nativeInstallCheckInputs = [ versionCheckHook ];
  
--  ladspaPlugins = callPackage ../applications/audio/ladspa-plugins {
--    fftw = fftwSinglePrec;
--  };
--
-   lemonbar = callPackage ../applications/window-managers/lemonbar { };
- 
-   lemonbar-xft = callPackage ../applications/window-managers/lemonbar/xft.nix { };
+     passthru = {
++      tests = { inherit (nixosTests) iggy; };
+       updateScript = nix-update-script {
+         extraArgs = [
+           "--version-regex"
