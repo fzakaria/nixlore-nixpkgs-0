@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocrs: 0.12.0 -> 0.12.2
-Date: Mon, 11 May 2026 20:51:49 +0000
-Message-ID: <518781.r4267317166@nixpkgs.nixlore.dev>
-In-Reply-To: <518781@nixpkgs.nixlore.dev>
-References: <518781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-tailscale-exporter: 0.5.0 -> 0.6.0
+Date: Mon, 11 May 2026 20:54:52 +0000
+Message-ID: <518702.r4267333868@nixpkgs.nixlore.dev>
+In-Reply-To: <518702@nixpkgs.nixlore.dev>
+References: <518702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518781#pullrequestreview-4267317166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518702#pullrequestreview-4267333868
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
