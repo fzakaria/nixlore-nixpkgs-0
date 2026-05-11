@@ -1,38 +1,29 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpu-x: remove unused pcre dependency
-Date: Mon, 11 May 2026 08:59:37 +0000
-Message-ID: <518979.patch.00139410bb23@nixpkgs.nixlore.dev>
-In-Reply-To: <518979@nixpkgs.nixlore.dev>
-References: <518979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 2.2.2 -> 2.3.0
+Date: Mon, 11 May 2026 09:00:29 +0000
+Message-ID: <518859.c4419045864@nixpkgs.nixlore.dev>
+In-Reply-To: <518859@nixpkgs.nixlore.dev>
+References: <518859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518979/commits/00139410bb23580312bf5b308fb716911708235c
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518859#issuecomment-4419045864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpu-x/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+@MiniHarinn wants to merge this PR.
 
-diff --git a/pkgs/by-name/cp/cpu-x/package.nix b/pkgs/by-name/cp/cpu-x/package.nix
-index dc2f55303da9..70889d8a0758 100644
---- a/pkgs/by-name/cp/cpu-x/package.nix
-+++ b/pkgs/by-name/cp/cpu-x/package.nix
-@@ -18,7 +18,6 @@
-   vulkan-loader,
-   glfw,
-   libxdmcp,
--  pcre,
-   util-linux,
-   libselinux,
-   libsepol,
-@@ -70,7 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-     opencl-headers
-     ocl-icd
-     libxdmcp
--    pcre
-     util-linux
-     libselinux
-     libsepol
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
