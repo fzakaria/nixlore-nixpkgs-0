@@ -1,26 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: pass result of lib.systems.equals around rather than recomputing
-Date: Mon, 11 May 2026 16:01:38 +0000
-Message-ID: <516034.rc3220325363@nixpkgs.nixlore.dev>
-In-Reply-To: <516034.rc3220080194@nixpkgs.nixlore.dev>
-References: <516034@nixpkgs.nixlore.dev> <516034.rc3220080194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsh-simple-abbreviations: init at v1.1.0
+Date: Mon, 11 May 2026 16:57:40 +0000
+Message-ID: <515631.rc3220684984@nixpkgs.nixlore.dev>
+In-Reply-To: <515631.patch.763fbac26b36@nixpkgs.nixlore.dev>
+References: <515631@nixpkgs.nixlore.dev> <515631.patch.763fbac26b36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516034#discussion_r3220325363
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515631#discussion_r3220684984
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-> @@ -36,10 +38,7 @@ let
->    # aarch64-darwin, as it breaks building a foreign one:
->    # https://github.com/iains/gcc-12-branch/issues/18
->    canApplyIainsDarwinPatches =
-> -    stdenv.hostPlatform.isDarwin
-> -    && stdenv.hostPlatform.isAarch64
-> -    && (lib.systems.equals buildPlatform hostPlatform)
-> -    && (lib.systems.equals hostPlatform targetPlatform);
-> +    stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && buildIsHost && hostIsTarget;
+> diff --git a/pkgs/by-name/zs/zsh-simple-abbreviations/package.nix b/pkgs/by-name/zs/zsh-simple-abbreviations/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  };
+> +
+> +  strictDeps = true;
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    install -Dm644 zsh-simple-abbreviations.zsh "$out/share/${finalAttrs.pname}/${finalAttrs.pname}.zsh"
 
-https://github.com/NixOS/nixpkgs/pull/519065, FWIW.
+Please hardcode `pname` everywhere it's currently referenced.
