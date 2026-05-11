@@ -1,76 +1,117 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] fetchzip: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:14:57 +0000
-Message-ID: <519141.patch.10c7c592b35e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] make-desktopitem: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:14:58 +0000
+Message-ID: <519141.patch.8cefa61e5c3e@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/10c7c592b35e933dea7c857ae9beee29e51ea534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/8cefa61e5c3e5de6e73f6bce9b1d4ef6dfff4142
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchzip/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ .../make-desktopitem/default.nix              | 41 +++++++++++++------
+ 1 file changed, 28 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index 4878ece47f76..05aa86fa84c6 100644
---- a/pkgs/build-support/fetchzip/default.nix
-+++ b/pkgs/build-support/fetchzip/default.nix
-@@ -13,8 +13,15 @@
-   unzip,
-   glibcLocalesUtf8,
- }:
--
--lib.extendMkDerivation {
+diff --git a/pkgs/build-support/make-desktopitem/default.nix b/pkgs/build-support/make-desktopitem/default.nix
+index 2d301e4e1a5c..812c2714107d 100644
+--- a/pkgs/build-support/make-desktopitem/default.nix
++++ b/pkgs/build-support/make-desktopitem/default.nix
+@@ -72,7 +72,22 @@
+   When adding a new value, don't forget to update the Version field below!
+   See https://specifications.freedesktop.org/desktop-entry-spec/latest
+ */
+-lib.makeOverridable (
 +let
 +  inherit (lib)
-+    extendMkDerivation
-+    head
-+    optionals
-+    warn
++    any
++    attrNames
++    boolToString
++    concatStringsSep
++    filter
++    hasInfix
++    isBool
++    isList
++    makeOverridable
++    mapAttrsToList
++    pipe
 +    ;
 +in
-+extendMkDerivation {
-   constructDrv = fetchurl;
++makeOverridable (
+   {
+     name, # The name of the desktop file
+     destination ? "/share/applications",
+@@ -111,8 +126,8 @@ lib.makeOverridable (
+       value:
+       if value == null then
+         null
+-      else if builtins.isBool value then
+-        lib.boolToString value
++      else if isBool value then
++        boolToString value
+       else
+         throw "makeDesktopItem: value must be a boolean or null!";
  
-   excludeDrvArgNames = [
-@@ -30,7 +37,7 @@ lib.extendMkDerivation {
-     {
-       url ? "",
-       urls ? [ ],
--      name ? repoRevToNameMaybe (if url != "" then url else builtins.head urls) null "unpacked",
-+      name ? repoRevToNameMaybe (if url != "" then url else head urls) null "unpacked",
-       nativeBuildInputs ? [ ],
-       postFetch ? "",
-       extraPostFetch ? "",
-@@ -56,7 +63,7 @@ lib.extendMkDerivation {
-         if finalAttrs.extension != null then
-           "download.${finalAttrs.extension}"
-         else
--          baseNameOf (if url != "" then url else builtins.head urls);
-+          baseNameOf (if url != "" then url else head urls);
-     in
+@@ -120,14 +135,14 @@ lib.makeOverridable (
+     # Technically, it's possible to escape semicolons in values with \;, but this is currently not implemented.
+     renderList =
+       key: value:
+-      if !builtins.isList value then
++      if !isList value then
+         throw "makeDesktopItem: value for ${key} must be a list!"
+-      else if builtins.any (item: lib.hasInfix ";" item) value then
++      else if any (item: hasInfix ";" item) value then
+         throw "makeDesktopItem: values in ${key} list must not contain semicolons!"
+       else if value == [ ] then
+         null
+       else
+-        builtins.concatStringsSep ";" value;
++        concatStringsSep ";" value;
  
-     {
-@@ -69,7 +76,7 @@ lib.extendMkDerivation {
-       # UTF-8 aware locale:
-       #   https://github.com/NixOS/nixpkgs/issues/176225#issuecomment-1146617263
-       nativeBuildInputs =
--        lib.optionals withUnzip [
-+        optionals withUnzip [
-           unzip
-           glibcLocalesUtf8
-         ]
-@@ -108,7 +115,7 @@ lib.extendMkDerivation {
-         ${postFetch}
-         ${
-           if extraPostFetch != "" then
--            lib.warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." extraPostFetch
-+            warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." extraPostFetch
-           else
-             extraPostFetch
-         }
+     # The [Desktop Entry] section of the desktop file, as an attribute set.
+     # Please keep in spec order.
+@@ -146,7 +161,7 @@ lib.makeOverridable (
+       "Exec" = exec;
+       "Path" = path;
+       "Terminal" = boolOrNullToString terminal;
+-      "Actions" = renderList "actions" (builtins.attrNames actions);
++      "Actions" = renderList "actions" (attrNames actions);
+       "MimeType" = renderList "mimeTypes" mimeTypes;
+       "Categories" = renderList "categories" categories;
+       "Implements" = renderList "implements" implements;
+@@ -168,10 +183,10 @@ lib.makeOverridable (
+     # Null values are intentionally left out.
+     renderSection =
+       sectionName: attrs:
+-      lib.pipe attrs [
+-        (lib.mapAttrsToList renderLine)
+-        (builtins.filter (v: v != null))
+-        (builtins.concatStringsSep "\n")
++      pipe attrs [
++        (mapAttrsToList renderLine)
++        (filter (v: v != null))
++        (concatStringsSep "\n")
+         (section: ''
+           [${sectionName}]
+           ${section}
+@@ -193,7 +208,7 @@ lib.makeOverridable (
+         "Exec" = exec;
+       };
+     renderAction = name: attrs: renderSection "Desktop Action ${name}" (preprocessAction attrs);
+-    actionsRendered = lib.mapAttrsToList renderAction actions;
++    actionsRendered = mapAttrsToList renderAction actions;
+ 
+     extension = if type == "Directory" then "directory" else "desktop";
+     content = [ mainSectionRendered ] ++ actionsRendered;
+@@ -201,7 +216,7 @@ lib.makeOverridable (
+   writeTextFile {
+     name = "${name}.${extension}";
+     destination = "${destination}/${name}.${extension}";
+-    text = builtins.concatStringsSep "\n" content;
++    text = concatStringsSep "\n" content;
+     checkPhase = ''${buildPackages.desktop-file-utils}/bin/desktop-file-validate "$target"'';
+   }
+ )
