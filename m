@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.17.2 -> 0.17.3
-Date: Mon, 11 May 2026 07:58:21 +0000
-Message-ID: <518854.merged.1778486301@nixpkgs.nixlore.dev>
-In-Reply-To: <518854@nixpkgs.nixlore.dev>
-References: <518854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luarocks_bootstrap: properly configure luarocks to set LUA_LIBDIR
+Date: Mon, 11 May 2026 07:59:52 +0000
+Message-ID: <518885.c4418635079@nixpkgs.nixlore.dev>
+In-Reply-To: <518885@nixpkgs.nixlore.dev>
+References: <518885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518854
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518885#issuecomment-4418635079
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fc81df954a1494b311ae02e7b627adf3bc142b1.
+LGTM. But someone should probably run nixpkgs-review (I can't right now because I'm not near my laptop).
