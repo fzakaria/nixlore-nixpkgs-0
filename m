@@ -1,82 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runoff: init at 3.1.0-unstable-2026-05-01
-Date: Mon, 11 May 2026 10:07:22 +0000
-Message-ID: <518994.patch.61dfae2bfb35@nixpkgs.nixlore.dev>
-In-Reply-To: <518994@nixpkgs.nixlore.dev>
-References: <518994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.14.16 -> 0.14.18
+Date: Mon, 11 May 2026 10:09:45 +0000
+Message-ID: <518973.r4262577009@nixpkgs.nixlore.dev>
+In-Reply-To: <518973@nixpkgs.nixlore.dev>
+References: <518973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518994/commits/61dfae2bfb3594974e43fb7149d3c17d67648497
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518973#pullrequestreview-4262577009
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Active Directory security audit tool
+Approved.
 
-https://github.com/Real-Fruit-Snacks/Runoff
----
- pkgs/by-name/ru/runoff/package.nix | 54 ++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/ru/runoff/package.nix
-
-diff --git a/pkgs/by-name/ru/runoff/package.nix b/pkgs/by-name/ru/runoff/package.nix
-new file mode 100644
-index 000000000000..0efd1740398a
---- /dev/null
-+++ b/pkgs/by-name/ru/runoff/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+}:
-+
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-+  pname = "runoff";
-+  version = "3.1.0-unstable-2026-05-01";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Real-Fruit-Snacks";
-+    repo = "Runoff";
-+    rev = "fa566364f641fa0656654de2984919df0ddfc536";
-+    hash = "sha256-E5mMI5f9FS4zqiQrMQ5A8OHjhV6vCmH2ZNgjpMr9Z18=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  build-system = with python3.pkgs; [ setuptools ];
-+
-+  dependencies = with python3.pkgs; [
-+    click
-+    neo4j
-+    pyyaml
-+    requests
-+    rich
-+  ];
-+
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytest-cov-stub
-+    pytest-mock
-+    pytestCheckHook
-+    types-pyyaml
-+    types-requests
-+  ];
-+
-+  pythonImportsCheck = [ "runoff" ];
-+
-+  disabledTests = [
-+    # rich.errors.MissingStyle: Failed to get style 'warn'...
-+    "test_with_results"
-+  ];
-+
-+  meta = {
-+    description = "Active Directory security audit tool";
-+    homepage = "https://github.com/Real-Fruit-Snacks/Runoff";
-+    changelog = "https://github.com/Real-Fruit-Snacks/Runoff/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "runoff";
-+  };
-+})
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
