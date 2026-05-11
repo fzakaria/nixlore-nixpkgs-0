@@ -1,31 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-toml: 0.5.1-unstable-2022-04-21 -> 0-unstable-2022-04-21
-Date: Mon, 11 May 2026 14:23:13 +0000
-Message-ID: <519037.patch.c4c429cb1ced@nixpkgs.nixlore.dev>
-In-Reply-To: <519037@nixpkgs.nixlore.dev>
-References: <519037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.highdicom: backport series_time validation fix
+Date: Mon, 11 May 2026 14:24:18 +0000
+Message-ID: <519038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519037/commits/c4c429cb1ced2197d9d38c2aaf0ca88f7751c70b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519038
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 42f674918f5c..f19f7f4d9917 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2749,7 +2749,7 @@
-   };
- 
-   toml = {
--    version = "0.5.1-unstable-2022-04-21";
-+    version = "0-unstable-2022-04-21";
-     url = "github:tree-sitter/tree-sitter-toml";
-     rev = "342d9be207c2dba869b9967124c679b5e6fd0ebe";
-     hash = "sha256-V2c7K16g8PikE9eNgrM6iUDiu4kzBvHMFQwfkph+8QI=";
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327142118)](https://hydra.nixos.org/build/327142118)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519038
+base-commit: 6cafe306e52c583545156eef4a82e26148b94065
