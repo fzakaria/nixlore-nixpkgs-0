@@ -1,60 +1,47 @@
-From: "theEpicjosh" <theEpicjosh@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_tdarr-node_2.66.01_=E2=86=92_2.73.01?=
-Date: Mon, 11 May 2026 11:29:52 +0000
-Message-ID: <519009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depthcharge-tools: init at 0.6.4
+Date: Mon, 11 May 2026 11:31:47 +0000
+Message-ID: <518867.c4420276826@nixpkgs.nixlore.dev>
+In-Reply-To: <518867@nixpkgs.nixlore.dev>
+References: <518867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519009
-X-GitHub-Login: theEpicjosh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518867#issuecomment-4420276826
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 518867`
+Commit: [`503d5b3505081c69e5bdd24ffd0f8fe12239b0d7`](https://github.com/NixOS/nixpkgs/commit/503d5b3505081c69e5bdd24ffd0f8fe12239b0d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/503d5b3505081c69e5bdd24ffd0f8fe12239b0d7..pull/518867/head))
+Merge: [`f76c6affbb30ed9510c818e81bf42bbafe82d1c2`](https://github.com/NixOS/nixpkgs/commit/f76c6affbb30ed9510c818e81bf42bbafe82d1c2)
 
-tdarr-node
-
-### Upstream version
-
-2.73.01
-
-### Nixpkgs version
-
-2.66.01
-
-### Changelog
-
-https://storage.tdarr.io/versions.json
-
-### Additional context
-
-A pull request exists for 2.72.01, but not for 2.73.01.
-
-### Notify maintainers
-
-@Mistyttm 
+Logs: https://github.com/sotormd/nixpkgs-review-gha/actions/runs/25667303919
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- depthcharge-tools
+- depthcharge-tools.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519009
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- depthcharge-tools
+- depthcharge-tools.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
