@@ -1,50 +1,42 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gdm: use systemd-userdbd
-Date: Mon, 11 May 2026 20:48:10 +0000
-Message-ID: <519148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/pam: wrap `unix_chkpwd` with `nssModules.path` if set
+Date: Mon, 11 May 2026 20:48:11 +0000
+Message-ID: <519148.patch.2c869daef1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <519148@nixpkgs.nixlore.dev>
+References: <519148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519148/commits/2c869daef1e3eb00684ac72caf2eab50ad12dfe8
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An alternative to #517777 by fixing #458058. Thanks to @nikamarisa for the hint with the pam wrapper (https://github.com/NixOS/nixpkgs/issues/458058#issuecomment-4412387075)
-
-I should note that this shows the evaluation warning https://github.com/NixOS/nixpkgs/blob/1c5f5f0d0901903b240211b4ca9a72c55a29b2ac/nixos/modules/system/boot/systemd/userdbd.nix#L39 for `nixbld` users with a GNOME DE, I don't know if we should `silenceHighSystemUsers` for users.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. (`nixosTests.gnome`)
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519148
-base-commit: b3d68622a188929c7c7450096eadb06dff01cac4
+ nixos/modules/security/pam.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 5130987bed1c..acb402110c4c 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -2554,7 +2554,18 @@ in
+         setuid = true;
+         owner = "root";
+         group = "root";
+-        source = "${package}/bin/unix_chkpwd";
++        source =
++          if (config.system.nssModules.path != [ ]) then
++            pkgs.runCommand "unix_chkpwd-with-nssModules"
++              {
++                nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
++              }
++              ''
++                makeWrapper ${package}/bin/unix_chkpwd $out \
++                  --prefix LD_LIBRARY_PATH : ${config.system.nssModules.path}
++              ''
++          else
++            "${package}/bin/unix_chkpwd";
+       };
+     };
+ 
