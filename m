@@ -1,27 +1,19 @@
-From: "thomas-zahner" <thomas-zahner@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lychee: 0.23.0 -> 0.24.1
-Date: Mon, 11 May 2026 08:30:49 +0000
-Message-ID: <514684.rc3217368662@nixpkgs.nixlore.dev>
-In-Reply-To: <514684.rc3217217062@nixpkgs.nixlore.dev>
-References: <514684@nixpkgs.nixlore.dev> <514684.rc3217217062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anytype: fix desktop entry wrapper
+Date: Mon, 11 May 2026 12:43:05 +0000
+Message-ID: <514596.r4263704473@nixpkgs.nixlore.dev>
+In-Reply-To: <514596@nixpkgs.nixlore.dev>
+References: <514596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514684#discussion_r3217368662
-X-GitHub-Login: thomas-zahner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514596#pullrequestreview-4263704473
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/lychee.nix b/pkgs/build-support/testers/lychee.nix
-> @@ -68,13 +71,13 @@ let
-> [...]
-> +            exec lychee --config $configFile ${lib.escapeShellArgs extraArgs} $site "$@"
->            '';
->          };
->        };
->        buildCommand = ''
->          echo Checking internal links on $site
-> -        lychee --offline --config $configFile $site
-> +        lychee --offline --config $configFile "''${extraArgs[@]}" $site
+Approved.
 
-Ah I see. Thanks for the explanation and the PR fix :)
+LGTM. Thank you for the fix.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
