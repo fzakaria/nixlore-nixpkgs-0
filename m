@@ -1,27 +1,17 @@
-From: "Michael-C-Buckley" <Michael-C-Buckley@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/dms-greeter:_added_mango_and_miracle-wm_a?= =?utf-8?q?s_supported_compositor=E2=80=A6?=
-Date: Mon, 11 May 2026 10:58:14 +0000
-Message-ID: <517703.rc3218320241@nixpkgs.nixlore.dev>
-In-Reply-To: <517703.rc3216636225@nixpkgs.nixlore.dev>
-References: <517703@nixpkgs.nixlore.dev> <517703.rc3216636225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-05-08
+Date: Mon, 11 May 2026 11:18:20 +0000
+Message-ID: <517946.c4420180255@nixpkgs.nixlore.dev>
+In-Reply-To: <517946@nixpkgs.nixlore.dev>
+References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517703#discussion_r3218320241
-X-GitHub-Login: Michael-C-Buckley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946#issuecomment-4420180255
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/dms-greeter.nix b/nixos/modules/services/display-managers/dms-greeter.nix
-> @@ -24,13 +23,26 @@ let
-> [...]
->          cfg.quickshell.package
-> -        config.programs.${cfg.compositor.name}.package
-> +        # Miracle's current options does not have a package option, so manually set if enabled
-> +        (
-> +          if cfg.compositor.name == "miracle-wm" then
-> +            pkgs.miracle-wm
-> +          else
-> +            lib.attrByPath [
+Hi folks, I know this is really late but can we pull https://github.com/NixOS/nixpkgs/pull/514839 to `staging-next` too? The reasoning is in https://github.com/NixOS/nixpkgs/issues/513348 and in the PR, but TL;DR there is a big performance regression after the `groff: 1.23 -> 1.24.1` commit making `manpage` generation much slower.
 
-Cured this one and retested the all the compositors again.  I did see labwc was supported via the DMS script so I added that as well.  I booted all them again and they all worked except for miracle-wm, which gives a flashing cursor screen for me.  Odd, that the derivation for the greeter script produced the right result.  If it does not work on your end as well, I may slash it and just add mango and labwc, which will not necessitate the logic exceptions that miracle brought in anyway.
+This is particularly affecting `man 5 configuration.nix` badly in the `*-unstable` channels, and since this is the last `staging-next` before the 26.05 release I would like to backport https://github.com/NixOS/nixpkgs/pull/514839 or we will have the same regression affecting the next stable release.
