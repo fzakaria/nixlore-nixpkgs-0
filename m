@@ -1,27 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet: reduce update time
-Date: Mon, 11 May 2026 17:15:22 +0000
-Message-ID: <518144.rc3220791136@nixpkgs.nixlore.dev>
-In-Reply-To: <518144.rc3220510091@nixpkgs.nixlore.dev>
-References: <518144@nixpkgs.nixlore.dev> <518144.rc3220510091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suwayomi-server: 2.1.1867 -> 2.2.2100
+Date: Mon, 11 May 2026 18:07:41 +0000
+Message-ID: <518254.c4423456749@nixpkgs.nixlore.dev>
+In-Reply-To: <518254@nixpkgs.nixlore.dev>
+References: <518254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518144#discussion_r3220791136
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518254#issuecomment-4423456749
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/binary/update.sh b/pkgs/development/compilers/dotnet/binary/update.sh
-> @@ -314,54 +336,60 @@ update() {
-> [...]
-> -        echo "  };
-> +    for rid in "${rids[@]}"; do
-> +      echo "    $rid = ["
-> +      aspnetcore_target_packages "${aspnetcore_version}" "$rid"
-> +      netcore_target_packages "${runtime_version}" "$rid"
-> +      echo "    ];"
-> +    done
-> +    echo "  };
-
-This is a good idea, but I kind of had it in mind to replace this with a python script (i.e. if we're going to use one for workloads, we could have it do all of this as well), so I'm not sure it's worth the trouble.  This is also pretty fast because it's typically all HEAD requests.
+This PR doesn't work as is, closing if favor of #404187
