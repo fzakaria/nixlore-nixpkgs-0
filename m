@@ -1,27 +1,19 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] labar: init at 1.6.0
-Date: Mon, 11 May 2026 15:34:21 +0000
-Message-ID: <511988.rc3220150657@nixpkgs.nixlore.dev>
-In-Reply-To: <511988.patch.00600aaf8ce4@nixpkgs.nixlore.dev>
-References: <511988@nixpkgs.nixlore.dev> <511988.patch.00600aaf8ce4@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 15:38:07 +0000
+Message-ID: <511988.r4265067790@nixpkgs.nixlore.dev>
+In-Reply-To: <511988@nixpkgs.nixlore.dev>
+References: <511988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511988#discussion_r3220150657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511988#pullrequestreview-4265067790
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/labar/package.nix b/pkgs/by-name/la/labar/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    "-Db_sanitize=none"
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://github.com/Amodio/labar";
-> +    description = "Launch bar for Wayland";
-> +    license = lib.licenses.gpl3Plus;
-> +    mainProgram = "${finalAttrs.pname}";
+Welcome to Nixpkgs! Thanks for working on this.
 
-Ditto down here
+Your code looks good for the most part; I've left you just one small comment. However, I am a bit concerned that this package might not meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, because you control the upstream repository, you could include a flake.nix file to make installation easier.
