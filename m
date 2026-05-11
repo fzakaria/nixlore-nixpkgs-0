@@ -1,104 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pylance: 4.0.1 -> 6.0.0
-Date: Mon, 11 May 2026 22:06:54 +0000
-Message-ID: <519129.c4425555781@nixpkgs.nixlore.dev>
-In-Reply-To: <519129@nixpkgs.nixlore.dev>
-References: <519129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expat: 2.8.0 -> 2.8.1
+Date: Mon, 11 May 2026 22:07:09 +0000
+Message-ID: <519171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519129#issuecomment-4425555781
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519171
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes CVE-2026-45186.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/libexpat/libexpat/blob/R_2_8_1/expat/Changes
 
-Command: `nixpkgs-review pr 519129`
-Commit: `3585dca9cb507e5ad85c662bf65ef492c704db2f`
+https://blog.hartwork.org/posts/expat-2-8-1-released/
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 20 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- python313Packages.lance-namespace
-- python313Packages.lance-namespace-urllib3-client
-- python313Packages.lance-namespace-urllib3-client.dist
-- python313Packages.lance-namespace.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-- python314Packages.crewai
-- python314Packages.crewai.dist
-- python314Packages.lance-namespace
-- python314Packages.lance-namespace-urllib3-client
-- python314Packages.lance-namespace-urllib3-client.dist
-- python314Packages.lance-namespace.dist
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.pylance
-- python314Packages.pylance.dist
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- python313Packages.lance-namespace
-- python313Packages.lance-namespace-urllib3-client
-- python313Packages.lance-namespace-urllib3-client.dist
-- python313Packages.lance-namespace.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-- python314Packages.crewai
-- python314Packages.crewai.dist
-- python314Packages.lance-namespace
-- python314Packages.lance-namespace-urllib3-client
-- python314Packages.lance-namespace-urllib3-client.dist
-- python314Packages.lance-namespace.dist
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.pylance
-- python314Packages.pylance.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.lance-namespace-urllib3-client
-- python313Packages.lance-namespace-urllib3-client.dist
-- python314Packages.lance-namespace-urllib3-client
-- python314Packages.lance-namespace-urllib3-client.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.lance-namespace
-- python313Packages.lance-namespace-urllib3-client
-- python313Packages.lance-namespace-urllib3-client.dist
-- python313Packages.lance-namespace.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-- python314Packages.lance-namespace
-- python314Packages.lance-namespace-urllib3-client
-- python314Packages.lance-namespace-urllib3-client.dist
-- python314Packages.lance-namespace.dist
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.pylance
-- python314Packages.pylance.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/519171
+base-commit: eb68fe007d991d3a8fd9f0c8d021d24873ffa8f3
