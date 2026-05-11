@@ -1,15 +1,15 @@
-From: "taotien" <taotien@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
-Date: Fri, 24 Apr 2026 18:06:16 +0000
-Message-ID: <442904.c4315293500@nixpkgs.nixlore.dev>
-In-Reply-To: <442904@nixpkgs.nixlore.dev>
-References: <442904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.9.4 -> 7.1.1
+Date: Mon, 11 May 2026 15:10:50 +0000
+Message-ID: <442949.c4421985312@nixpkgs.nixlore.dev>
+In-Reply-To: <442949@nixpkgs.nixlore.dev>
+References: <442949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#issuecomment-4315293500
-X-GitHub-Login: taotien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442949#issuecomment-4421985312
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah as I guessed, the config isn't stored in plaintext but a database (might be encrypted too). I think the regex workaround is probably the best bet we have rn
+mercurial is packaged at 7.1.2 already: https://github.com/NixOS/nixpkgs/blob/6443f9dfb27aa6defabd6104784332020a319af1/pkgs/by-name/me/mercurial/package.nix#L43
