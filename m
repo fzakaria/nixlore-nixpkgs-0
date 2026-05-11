@@ -1,19 +1,33 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Mon, 11 May 2026 18:10:40 +0000
-Message-ID: <514876.c4423480749@nixpkgs.nixlore.dev>
-In-Reply-To: <514876@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 18:17:14 +0000
+Message-ID: <514876.rc3221153044@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.patch.1dba638e858f@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.patch.1dba638e858f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#issuecomment-4423480749
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3221153044
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Awesome. Here are the last few changes I would make, then I'm happy to approve (after squashing).
-> 
-> I think that last commit should include everything. I also changed the commit messages for `frobby`, `mathic`, and `mathicgb` to reflect the correct versions.
+> diff --git a/pkgs/by-name/fr/frobby/package.nix b/pkgs/by-name/fr/frobby/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Macaulay2";
+> +    repo = "frobby";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-aCNh73OAN7WT1xJWz8/v4wG3jwdIrAiKf0l6vya5QzU=";
+> +  };
+> +
 
-There was a typo in the `Macaulay2` `package.nix` file (`configurePlatgforms` -> `configurePlatforms`).
+```suggestion
+  postPatch = lib.optionalString stdenv.cc.isClang ''
+    substituteInPlace Makefile --replace-fail '-Wl,-soname' '-Wl,-install_name'
+  '';
+  
+```
+Maybe this fixes the macOS build?
