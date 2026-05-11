@@ -1,79 +1,102 @@
 From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/ntfs: install userspace utils for the new NTFS(NTFSPLUS) driver
-Date: Mon, 11 May 2026 17:01:19 +0000
-Message-ID: <519075.patch.c4bd114baa6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linuxPackages.ntfs: init at 0-unstable-2026-05-20
+Date: Mon, 11 May 2026 17:01:20 +0000
+Message-ID: <519075.patch.f2f9ed3c3d4c@nixpkgs.nixlore.dev>
 In-Reply-To: <519075@nixpkgs.nixlore.dev>
 References: <519075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519075/commits/c4bd114baa6f42e8ad497cee06a888f93d857e25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519075/commits/f2f9ed3c3d4cb0d5f99e5a15558495919015f0da
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |  2 +
- nixos/modules/tasks/filesystems/ntfs.nix      | 38 +++++++++++++++----
- 2 files changed, 32 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/ntfs/default.nix | 62 +++++++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix        |  3 ++
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ntfs/default.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 939b86f7d236..4b75c2631f39 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -45,3 +45,5 @@
- - `boot.loader.systemd-boot` gained support for [Automatic Boot Assessment](https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/) via the new [`boot.loader.systemd-boot.bootCounting`](#opt-boot.loader.systemd-boot.bootCounting.enable) options, allowing automatic detection of and recovery from bad NixOS generations. As part of this change, boot loader entries on the ESP/XBOOTLDR partition are now named `nixos-<content-hash>.conf` instead of `nixos-generation-<n>.conf`; existing entries are migrated automatically on the next `nixos-rebuild boot`/`switch`.
- 
- - The `newuidmap` and `newgidmap` security wrappers are now installed with `cap_setuid`/`cap_setgid` file capabilities instead of the setuid-root bit, matching shadow's `--with-fcaps` install mode and other major distributions. Rootless containers (podman, docker-rootless, unprivileged user namespaces) are unaffected. The only behavioural change is that mapping host uid 0 via `/etc/subuid` (which NixOS never configures by default) additionally requires `cap_setfcap`; users who explicitly grant uid 0 in a subuid range can restore the previous behaviour with `security.wrappers.newuidmap.capabilities = lib.mkForce "cap_setuid,cap_setfcap+ep";`.
+diff --git a/pkgs/os-specific/linux/ntfs/default.nix b/pkgs/os-specific/linux/ntfs/default.nix
+new file mode 100644
+index 000000000000..9717f7acfc03
+--- /dev/null
++++ b/pkgs/os-specific/linux/ntfs/default.nix
+@@ -0,0 +1,62 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  kernel,
++  kernelModuleMakeFlags,
++  unstableGitUpdater,
++}:
++stdenv.mkDerivation {
++  pname = "linux-ntfs";
++  version = "0-unstable-2026-05-20";
 +
-+- `boot.supportedFilesystems.ntfs` installs `ntfsprogs-plus` instead of `ntfs3g` on kernel version 7.1 and later.
-diff --git a/nixos/modules/tasks/filesystems/ntfs.nix b/nixos/modules/tasks/filesystems/ntfs.nix
-index 8ec839fed7eb..b056e8b654e6 100644
---- a/nixos/modules/tasks/filesystems/ntfs.nix
-+++ b/nixos/modules/tasks/filesystems/ntfs.nix
-@@ -4,15 +4,37 @@
-   pkgs,
-   ...
- }:
--
--with lib;
--
- {
--  config =
--    mkIf (config.boot.supportedFilesystems.ntfs or config.boot.supportedFilesystems.ntfs-3g or false)
-+  config = lib.mkMerge [
-+    (lib.mkIf
-+      (
-+        (config.boot.supportedFilesystems.ntfs or false && config.boot.kernelPackages.kernelOlder "7.1")
-+        || config.boot.supportedFilesystems.ntfs-3g or false
-+      )
-       {
--
-         system.fsPackages = [ pkgs.ntfs3g ];
--
--      };
-+      }
-+    )
-+    (lib.mkIf
-+      (
-+        (config.boot.supportedFilesystems.ntfs or false && config.boot.kernelPackages.kernelAtLeast "7.1")
-+        || config.boot.supportedFilesystems.ntfsplus or false
-+      )
-+      {
-+        system.fsPackages = [ pkgs.ntfsprogs-plus ];
-+      }
-+    )
-+    (lib.mkIf
-+      (
-+        (
-+          config.boot.initrd.supportFilesystems.ntfs or false
-+          && config.boot.kernelPackages.kernelAtLeast "7.1"
-+        )
-+        || config.boot.initrd.supportFilesystems.ntfsplus or false
-+      )
-+      {
-+        boot.initrd.availableKernelModules = [ "ntfs" ];
-+      }
-+    )
++  src = fetchFromGitHub {
++    owner = "namjaejeon";
++    repo = "linux-ntfs";
++    rev = "5893a4b30e4a821348ab158f594f2c3c9409694e";
++    hash = "sha256-wAK9GX2au7bCw2pQB2cYJp1U9bOuS44bKKlLgBURD5c=";
++  };
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  enableParallelBuilding = true;
++
++  setSourceRoot = ''
++    export sourceRoot=$(pwd)/source
++  '';
++
++  makeFlags =
++    kernelModuleMakeFlags
++    ++ [
++      "-C"
++      "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++      "M=$(sourceRoot)"
++    ]
++    # override kernel config
++    ++ lib.optionals (kernel.kernelAtLeast "5.15" && kernel.kernelOlder "6.9") [ "CONFIG_NTFS_FS=m" ];
++
++  buildFlags = [ "modules" ];
++  installFlags = [
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    # same as Makefile
++    "INSTALL_MOD_DIR=kernel/fs/ntfs"
 +  ];
- }
++  installTargets = [ "modules_install" ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "NTFS(NTFS PLUS) driver for Linux";
++    homepage = "https://github.com/namjaejeon/linux-ntfs";
++    # mainly GPL-2.0-plus, EXCEPT Kconfig, Makefile and uapi_ntfs.h which are GPL-2.0-only
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [
++      ccicnce113424
++    ];
++    platforms = lib.platforms.linux;
++    broken = kernel.kernelOlder "6.1";
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index ddf456a49931..6ae4114dc62c 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -392,6 +392,9 @@ in
+ 
+         mstflint_access = callPackage ../os-specific/linux/mstflint_access { };
+ 
++        ntfs =
++          if lib.versionAtLeast kernel.version "6.1" then callPackage ../os-specific/linux/ntfs { } else null;
++
+         broadcom_sta = callPackage ../os-specific/linux/broadcom-sta { };
+ 
+         tbs = callPackage ../os-specific/linux/tbs { };
