@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS SMF smf_nsmf_handle_create_data_in_hsmf null pointer dereference
-Date: Mon, 11 May 2026 17:54:58 +0000
-Message-ID: <519100@nixpkgs.nixlore.dev>
+Subject: Open5GS SMF n4-build.c smf_n4_build_qos_flow_to_modify_list denial of service
+Date: Mon, 11 May 2026 17:55:01 +0000
+Message-ID: <519101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519101
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8252](https://nvd.nist.gov/vuln/detail/CVE-2026-8252)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1480)
+- [CVE-2026-8250](https://nvd.nist.gov/vuln/detail/CVE-2026-8250)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1481)
 - affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A vulnerability was determined in Open5GS up to 2.7.7. Affected is the function smf_nsmf_handle_create_data_in_hsmf of the component SMF. Executing a manipulation can lead to null pointer dereference. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.
+A vulnerability has been found in Open5GS up to 2.7.7. This affects the function smf_n4_build_qos_flow_to_modify_list of the file /src/smf/n4-build.c of the component SMF. Such manipulation leads to denial of service. The attack can be executed remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [VDB-362549 | Open5GS SMF smf_nsmf_handle_create_data_in_hsmf null pointer dereference](https://vuldb.com/vuln/362549) (`technical-description`, `vdb-entry`)
-- https://github.com/open5gs/open5gs/issues/4446 (`issue-tracking`, `exploit`)
+- [VDB-362547 | Open5GS SMF n4-build.c smf_n4_build_qos_flow_to_modify_list denial of service](https://vuldb.com/vuln/362547) (`technical-description`, `vdb-entry`)
+- https://github.com/open5gs/open5gs/issues/4444 (`issue-tracking`, `exploit`)
 
 **2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -62,4 +62,4 @@ Affected packages
 - `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519100
+GitHub: https://github.com/NixOS/nixpkgs/issues/519101
