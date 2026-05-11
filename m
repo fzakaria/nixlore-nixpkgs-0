@@ -1,170 +1,122 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/43] rednotebook: migrate to by-name
-Date: Mon, 11 May 2026 22:16:03 +0000
-Message-ID: <519173.patch.e43018153892@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/43] yokadi: migrate to by-name
+Date: Mon, 11 May 2026 22:16:04 +0000
+Message-ID: <519173.patch.3b4afb030538@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/e430181538924edb6ebcada02c5c09e1a1435f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/3b4afb0305383b4a2013ca0dcc3afb766f144c41
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/rednotebook/default.nix           | 63 -------------------
- pkgs/by-name/re/rednotebook/package.nix       | 60 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 60 insertions(+), 65 deletions(-)
- delete mode 100644 pkgs/applications/editors/rednotebook/default.nix
- create mode 100644 pkgs/by-name/re/rednotebook/package.nix
+ pkgs/applications/misc/yokadi/default.nix | 40 -----------------------
+ pkgs/by-name/yo/yokadi/package.nix        | 35 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 35 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/misc/yokadi/default.nix
+ create mode 100644 pkgs/by-name/yo/yokadi/package.nix
 
-diff --git a/pkgs/applications/editors/rednotebook/default.nix b/pkgs/applications/editors/rednotebook/default.nix
+diff --git a/pkgs/applications/misc/yokadi/default.nix b/pkgs/applications/misc/yokadi/default.nix
 deleted file mode 100644
-index 535adc0dc200..000000000000
---- a/pkgs/applications/editors/rednotebook/default.nix
+index 2922ac095448..000000000000
+--- a/pkgs/applications/misc/yokadi/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  lib,
+-  fetchurl,
 -  buildPythonApplication,
--  fetchFromGitHub,
--  gdk-pixbuf,
--  glib,
--  gobject-introspection,
--  gtk3,
--  gtksourceview,
--  pango,
--  webkitgtk_4_1,
--  pygobject3,
--  pyyaml,
--  setuptools,
+-  python-dateutil,
+-  sqlalchemy,
+-  setproctitle,
+-  icalendar,
+-  colorama,
 -}:
 -
--buildPythonApplication (finalAttrs: {
--  pname = "rednotebook";
--  version = "2.42";
--  pyproject = true;
+-buildPythonApplication rec {
+-  pname = "yokadi";
+-  version = "1.3.0";
+-  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "jendrikseipp";
--    repo = "rednotebook";
--    tag = "v${finalAttrs.version}";
--    sha256 = "sha256-4e3LvBVrhqzNja9kOZ5xJVYvwjGkKNvIuXou4YfD6w4=";
+-  src = fetchurl {
+-    url = "https://yokadi.github.io/download/${pname}-${version}.tar.gz";
+-    hash = "sha256-zF2ffHeU+i7wzu1u4DhQ5zJXr8AjXboiyFAisXNX6TM=";
 -  };
 -
--  # We have not packaged tests.
+-  dependencies = [
+-    python-dateutil
+-    sqlalchemy
+-    setproctitle
+-    icalendar
+-    colorama
+-  ];
+-
+-  # Yokadi doesn't have any tests
 -  doCheck = false;
 -
--  nativeBuildInputs = [ gobject-introspection ];
--
--  build-system = [ setuptools ];
--
--  propagatedBuildInputs = [
--    gdk-pixbuf
--    glib
--    gtk3
--    gtksourceview
--    pango
--    webkitgtk_4_1
--    pygobject3
--    pyyaml
--  ];
--
--  makeWrapperArgs = [
--    "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
--    "--prefix XDG_DATA_DIRS : $out/share"
--    "--suffix XDG_DATA_DIRS : $XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
--  ];
--
--  pythonImportsCheck = [ "rednotebook" ];
--
 -  meta = {
--    homepage = "https://rednotebook.sourceforge.io/";
--    changelog = "https://github.com/jendrikseipp/rednotebook/blob/${finalAttrs.src.tag}/CHANGELOG.md";
--    description = "Modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
--    mainProgram = "rednotebook";
+-    description = "Command line oriented, sqlite powered, todo-list";
+-    homepage = "https://yokadi.github.io/index.html";
+-    mainProgram = "yokadi";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = [ lib.maintainers.nkpvk ];
 -  };
--})
-diff --git a/pkgs/by-name/re/rednotebook/package.nix b/pkgs/by-name/re/rednotebook/package.nix
+-}
+diff --git a/pkgs/by-name/yo/yokadi/package.nix b/pkgs/by-name/yo/yokadi/package.nix
 new file mode 100644
-index 000000000000..64a5a57547d6
+index 000000000000..4e9c73b1ded5
 --- /dev/null
-+++ b/pkgs/by-name/re/rednotebook/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/yo/yokadi/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
++  fetchurl,
 +  python3Packages,
-+  fetchFromGitHub,
-+  gdk-pixbuf,
-+  glib,
-+  gobject-introspection,
-+  gtk3,
-+  gtksourceview,
-+  pango,
-+  webkitgtk_4_1,
 +}:
 +
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "rednotebook";
-+  version = "2.42";
-+  pyproject = true;
++python3Packages.buildPythonApplication rec {
++  pname = "yokadi";
++  version = "1.3.0";
++  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "jendrikseipp";
-+    repo = "rednotebook";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-4e3LvBVrhqzNja9kOZ5xJVYvwjGkKNvIuXou4YfD6w4=";
++  src = fetchurl {
++    url = "https://yokadi.github.io/download/${pname}-${version}.tar.gz";
++    hash = "sha256-zF2ffHeU+i7wzu1u4DhQ5zJXr8AjXboiyFAisXNX6TM=";
 +  };
 +
-+  # We have not packaged tests.
++  dependencies = [
++    python3Packages.python-dateutil
++    python3Packages.sqlalchemy
++    python3Packages.setproctitle
++    python3Packages.icalendar
++    python3Packages.colorama
++  ];
++
++  # Yokadi doesn't have any tests
 +  doCheck = false;
 +
-+  nativeBuildInputs = [ gobject-introspection ];
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  propagatedBuildInputs = [
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    gtksourceview
-+    pango
-+    webkitgtk_4_1
-+    python3Packages.pygobject3
-+    python3Packages.pyyaml
-+  ];
-+
-+  makeWrapperArgs = [
-+    "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
-+    "--prefix XDG_DATA_DIRS : $out/share"
-+    "--suffix XDG_DATA_DIRS : $XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-+  ];
-+
-+  pythonImportsCheck = [ "rednotebook" ];
-+
 +  meta = {
-+    homepage = "https://rednotebook.sourceforge.io/";
-+    changelog = "https://github.com/jendrikseipp/rednotebook/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    description = "Modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ ];
-+    mainProgram = "rednotebook";
++    description = "Command line oriented, sqlite powered, todo-list";
++    homepage = "https://yokadi.github.io/index.html";
++    mainProgram = "yokadi";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.nkpvk ];
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5436d3965c68..1aefbe5cad1d 100644
+index 1aefbe5cad1d..90fb07b1cdab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9945,8 +9945,6 @@ with pkgs;
-     withXineBackend = true;
-   };
+@@ -10517,8 +10517,6 @@ with pkgs;
  
--  rednotebook = python3Packages.callPackage ../applications/editors/rednotebook { };
+   ydiff = with python3.pkgs; toPythonApplication ydiff;
+ 
+-  yokadi = python3Packages.callPackage ../applications/misc/yokadi { };
 -
-   retroshare = libsForQt5.callPackage ../applications/networking/p2p/retroshare { };
+   your-editor = callPackage ../applications/editors/your-editor { stdenv = gccStdenv; };
  
-   rgp = libsForQt5.callPackage ../development/tools/rgp { };
+   youtube-dl = with python3Packages; toPythonApplication youtube-dl;
