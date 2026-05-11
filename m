@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextvi: 4.2 -> 5.0
-Date: Mon, 11 May 2026 02:14:10 +0000
-Message-ID: <518907.patch.cf1fd197559b@nixpkgs.nixlore.dev>
-In-Reply-To: <518907@nixpkgs.nixlore.dev>
-References: <518907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: verify that licenses aren't derivations
+Date: Mon, 11 May 2026 02:14:29 +0000
+Message-ID: <518906.rc3216002779@nixpkgs.nixlore.dev>
+In-Reply-To: <518906.patch.ab2fe22124e9@nixpkgs.nixlore.dev>
+References: <518906@nixpkgs.nixlore.dev> <518906.patch.ab2fe22124e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518907/commits/cf1fd197559b54c8aa81bfaa7cf63ab29cb84444
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518906#discussion_r3216002779
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextvi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -16,12 +16,10 @@ let
+> [...]
+>      findFirst
+>      getName
+> -    isDerivation
+>      length
+>      concatMap
+>      mutuallyExclusive
+>      optional
+> -    optionalString
 
-diff --git a/pkgs/by-name/ne/nextvi/package.nix b/pkgs/by-name/ne/nextvi/package.nix
-index d96dd2fba5e8..67323d4e2656 100644
---- a/pkgs/by-name/ne/nextvi/package.nix
-+++ b/pkgs/by-name/ne/nextvi/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nextvi";
--  version = "4.2";
-+  version = "5.0";
- 
-   src = fetchFromGitHub {
-     owner = "kyx0r";
-     repo = "nextvi";
-     tag = finalAttrs.version;
--    hash = "sha256-pkVUCWWVzPwPEG4NGWOoHrXkQpC245kD/Xbj9wmxR3E=";
-+    hash = "sha256-O4ry1G7Y55bjr4APrYMSCfrkNy8KrhSgG0Nh1rOGMvU=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+These were unused.
