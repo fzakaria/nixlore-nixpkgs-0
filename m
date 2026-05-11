@@ -1,36 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: use installFonts hook
-Date: Mon, 11 May 2026 11:49:49 +0000
-Message-ID: <519005.c4420398889@nixpkgs.nixlore.dev>
-In-Reply-To: <519005@nixpkgs.nixlore.dev>
-References: <519005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luarocks_bootstrap: properly configure luarocks to set LUA_LIBDIR
+Date: Mon, 11 May 2026 11:53:55 +0000
+Message-ID: <518885.c4420427146@nixpkgs.nixlore.dev>
+In-Reply-To: <518885@nixpkgs.nixlore.dev>
+References: <518885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519005#issuecomment-4420398889
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518885#issuecomment-4420427146
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> tree ./result
-./result
-└── share
-    └── fonts
-        └── truetype
-            ├── courier.ttf
-            ├── fixedsys_jp.ttf
-            ├── fixedsys.ttf
-            ├── marlett.ttf
-            ├── ms_sans_serif.ttf
-            ├── small_fonts_jp.ttf
-            ├── small_fonts.ttf
-            ├── symbol.ttf
-            ├── system.ttf
-            ├── tahoma.ttf
-            ├── tahomabd.ttf
-            ├── webdings.ttf
-            └── wingding.ttf
-
-4 directories, 13 files
-```
+i meant for you to do it on your own. To check it works. If it doesn't you can fix your PR, once this works you can mention it here: "It worked on master commit XXX" so we can re-run the same tests as you on our side, check we get the same results and merge. To sum up: we dont have to see the results on a github CI as it's not possible to see this yet.
