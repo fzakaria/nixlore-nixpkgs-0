@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PgBouncer integer overflow in PgBouncer network packet parsing
-Date: Mon, 11 May 2026 22:38:22 +0000
-Message-ID: <518749.closed.1778539102@nixpkgs.nixlore.dev>
-In-Reply-To: <518749@nixpkgs.nixlore.dev>
-References: <518749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygsl: fix build with gcc 15
+Date: Mon, 11 May 2026 22:51:42 +0000
+Message-ID: <518644.merged.1778539902@nixpkgs.nixlore.dev>
+In-Reply-To: <518644@nixpkgs.nixlore.dev>
+References: <518644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518749
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 82cfc5837a2cf168651a5608a6001acc78636414.
