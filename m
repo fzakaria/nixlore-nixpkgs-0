@@ -1,40 +1,14 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/43] various: migrate python3 packages to by-name
+Subject: [PATCH 0/1] nixos/miniflux: add missing requires postgresql.target
 Date: Mon, 11 May 2026 22:15:25 +0000
-Message-ID: <519173@nixpkgs.nixlore.dev>
+Message-ID: <519174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519174
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-This pull request refactors multiple Python package definitions to consistently use the `python3Packages` attribute set for all Python dependencies and build helpers, instead of importing individual packages directly. This change improves maintainability, ensures all dependencies come from the same Python environment, and aligns with best practices for packaging in Nixpkgs. Additionally, several files have been moved to new locations, likely for organizational reasons.
-
-The most important changes are:
-
-**Python Dependency Refactoring:**
-
-* All instances of direct imports of Python dependencies and build helpers (such as `buildPythonApplication`, `buildPythonPackage`, and individual Python packages like `click`, `psutil`, etc.) have been replaced with their equivalents from `python3Packages` in package definitions.
-
-**File Reorganizations:**
-
-* Multiple package definition files have been renamed and moved to new directory structures, reflecting a reorganization of the package tree for clarity and maintainability.
-
-**Build Input Consistency:**
-
-* All native and propagated build inputs for Python packages are now consistently sourced from `python3Packages`, reducing the risk of dependency mismatches and improving reproducibility.
-
-**Special Handling and Comments:**
-
-* Some packages now include comments or let-bindings to address special cases, such as ensuring compatibility with specific LLVM versions.
-
-**No Functional Changes:**
-
-* There are no changes to package versions, build logic, or functionality—this is a structural and dependency management refactor only.
-
-These changes collectively improve the maintainability and reliability of Python package builds in the repository.
 
 ## Things done
 
@@ -47,8 +21,8 @@ These changes collectively improve the maintainability and reliability of Python
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -68,5 +42,5 @@ These changes collectively improve the maintainability and reliability of Python
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519173
-base-commit: 0a94140b818fb7ad285830d9eab177514c1d24dc
+GitHub: https://github.com/NixOS/nixpkgs/pull/519174
+base-commit: 65013810da8629cc9c1215947acbe47ca14ac479
