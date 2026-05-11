@@ -1,163 +1,142 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/iggy: Add test
-Date: Mon, 11 May 2026 17:15:36 +0000
-Message-ID: <519080.patch.ff5e7f2f604f@nixpkgs.nixlore.dev>
-In-Reply-To: <519080@nixpkgs.nixlore.dev>
-References: <519080@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] sail-riscv: migrate to by-name
+Date: Mon, 11 May 2026 17:15:37 +0000
+Message-ID: <519079.patch.b310447bfc91@nixpkgs.nixlore.dev>
+In-Reply-To: <519079@nixpkgs.nixlore.dev>
+References: <519079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519080/commits/ff5e7f2f604f68f6a41b5fe7bbb6b2f1309e320d
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519079/commits/b310447bfc91c12308f92176ec37a8fdd1dd9192
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- nixos/tests/all-tests.nix        |   1 +
- nixos/tests/iggy.nix             | 104 +++++++++++++++++++++++++++++++
- pkgs/by-name/ig/iggy/package.nix |   2 +
- 3 files changed, 107 insertions(+)
- create mode 100644 nixos/tests/iggy.nix
+ .../virtualization/sail-riscv/default.nix     | 45 ------------------
+ pkgs/by-name/sa/sail-riscv/package.nix        | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 47 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/sail-riscv/default.nix
+ create mode 100644 pkgs/by-name/sa/sail-riscv/package.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 247bc1c6fdd0..2bfefd21db63 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -799,6 +799,7 @@ in
-   ifm = runTest ./ifm.nix;
-   ifstate = import ./ifstate { inherit runTest; };
-   iftop = runTest ./iftop.nix;
-+  iggy = runTest ./iggy.nix;
-   image-contents = handleTest ./image-contents.nix { };
-   immich = runTest ./web-apps/immich.nix;
-   immich-kiosk = runTest ./web-apps/immich-kiosk.nix;
-diff --git a/nixos/tests/iggy.nix b/nixos/tests/iggy.nix
+diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
+deleted file mode 100644
+index c44d674fa7e4..000000000000
+--- a/pkgs/applications/virtualization/sail-riscv/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  stdenv,
+-  fetchFromGitHub,
+-  lib,
+-  cmake,
+-  gmp,
+-  pkg-config,
+-  sail,
+-  ninja,
+-  z3,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "sail-riscv";
+-  version = "0.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "riscv";
+-    repo = "sail-riscv";
+-    rev = version;
+-    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
+-  };
+-
+-  nativeBuildInputs = [
+-    z3
+-    cmake
+-    pkg-config
+-    ninja
+-    sail
+-  ];
+-  buildInputs = [
+-    gmp
+-  ];
+-  strictDeps = true;
+-
+-  # sail-riscv 0.8 fails to install without compressed_changelog
+-  ninjaFlags = [ "compressed_changelog" ];
+-
+-  meta = {
+-    homepage = "https://github.com/riscv/sail-riscv";
+-    description = "Formal specification of the RISC-V architecture, written in Sail";
+-    maintainers = [ ];
+-    license = lib.licenses.bsd2;
+-  };
+-}
+diff --git a/pkgs/by-name/sa/sail-riscv/package.nix b/pkgs/by-name/sa/sail-riscv/package.nix
 new file mode 100644
-index 000000000000..9d0871366b98
+index 000000000000..a27b9c4e0ca5
 --- /dev/null
-+++ b/nixos/tests/iggy.nix
-@@ -0,0 +1,104 @@
++++ b/pkgs/by-name/sa/sail-riscv/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
-+  ...
++  stdenv,
++  fetchFromGitHub,
++
++  z3,
++  cmake,
++  ninja,
++  pkg-config,
++  ocamlPackages,
++
++  gmp,
 +}:
-+{
-+  name = "iggy";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sail-riscv";
++  version = "0.8";
++
++  src = fetchFromGitHub {
++    owner = "riscv";
++    repo = "sail-riscv";
++    rev = finalAttrs.version;
++    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
++  };
++
++  nativeBuildInputs = [
++    z3
++    cmake
++    pkg-config
++    ninja
++    ocamlPackages.sail
++  ];
++  buildInputs = [
++    gmp
++  ];
++  strictDeps = true;
++
++  # sail-riscv 0.8 fails to install without compressed_changelog
++  ninjaFlags = [ "compressed_changelog" ];
 +
 +  meta = {
-+    maintainers = with lib.maintainers; [ jpds ];
++    homepage = "https://github.com/riscv/sail-riscv";
++    description = "Formal specification of the RISC-V architecture, written in Sail";
++    maintainers = [ ];
++    license = lib.licenses.bsd2;
 +  };
-+
-+  nodes = {
-+    server =
-+      { pkgs, ... }:
-+      {
-+        services.iggy = {
-+          enable = true;
-+          settings = {
-+            http.address = "[::]:3000";
-+            tcp.address = "[::]:8090";
-+          };
-+          secretsFile = pkgs.writeText "iggy-test-secrets" ''
-+            IGGY_ROOT_USERNAME=iggy
-+            IGGY_ROOT_PASSWORD=secret
-+            IGGY_HTTP_JWT_ENCODING_SECRET=nixos-test-jwt-secret
-+            IGGY_HTTP_JWT_DECODING_SECRET=nixos-test-jwt-secret
-+          '';
-+        };
-+
-+        environment.systemPackages = [ pkgs.iggy ];
-+
-+        networking.firewall.allowedTCPPorts = [
-+          3000 # HTTP API
-+          8090 # TCP
-+        ];
-+      };
-+
-+    mcp =
-+      { pkgs, ... }:
-+      let
-+        mcpConfigFile = pkgs.writeText "iggy-mcp.toml" ''
-+          transport = "http"
-+
-+          [http]
-+          address = "[::]:8082"
-+          path = "/mcp"
-+
-+          [iggy]
-+          address = "server:8090"
-+          username = "iggy"
-+          password = "secret"
-+          consumer = "iggy-mcp"
-+
-+          [permissions]
-+          create = true
-+          read = true
-+          update = true
-+          delete = true
-+
-+          [telemetry]
-+          enabled = false
-+          service_name = "iggy-mcp"
-+        '';
-+      in
-+      {
-+        systemd.services.iggy-mcp = {
-+          description = "Iggy MCP Server";
-+          wantedBy = [ "multi-user.target" ];
-+          after = [ "network-online.target" ];
-+          wants = [ "network-online.target" ];
-+          environment.IGGY_MCP_CONFIG_PATH = "${mcpConfigFile}";
-+          serviceConfig = {
-+            ExecStart = lib.getExe' pkgs.iggy "iggy-mcp";
-+            Restart = "on-failure";
-+          };
-+        };
-+      };
-+  };
-+
-+  testScript = ''
-+    server.start()
-+    server.wait_for_unit("iggy-server.service")
-+    server.wait_for_open_port(3000)
-+    server.wait_for_open_port(8090)
-+
-+    with subtest("create stream"):
-+        server.succeed("IGGY_USERNAME=iggy IGGY_PASSWORD=secret iggy stream create teststream")
-+
-+    with subtest("create topic"):
-+        server.succeed("IGGY_USERNAME=iggy IGGY_PASSWORD=secret iggy topic create teststream testtopic 1 none")
-+
-+    with subtest("send message"):
-+        server.succeed("IGGY_USERNAME=iggy IGGY_PASSWORD=secret iggy message send teststream testtopic 'hello iggy'")
-+
-+    with subtest("poll message"):
-+        server.succeed("IGGY_USERNAME=iggy IGGY_PASSWORD=secret iggy message poll --offset 0 teststream testtopic 0 | grep 'hello iggy'")
-+
-+    with subtest("mcp server check"):
-+        mcp.start()
-+        mcp.wait_for_unit("iggy-mcp.service")
-+        mcp.wait_for_open_port(8082)
-+        mcp.succeed("curl -sf http://127.0.0.1:8082/health | grep -q 'healthy'")
-+  '';
-+}
-diff --git a/pkgs/by-name/ig/iggy/package.nix b/pkgs/by-name/ig/iggy/package.nix
-index 856c711f8c6c..eb1f0896e486 100644
---- a/pkgs/by-name/ig/iggy/package.nix
-+++ b/pkgs/by-name/ig/iggy/package.nix
-@@ -6,6 +6,7 @@
-   hwloc,
-   importNpmLock,
-   installShellFiles,
-+  nixosTests,
-   pkg-config,
-   rustPlatform,
-   versionCheckHook,
-@@ -79,6 +80,7 @@ rustPlatform.buildRustPackage (
-     nativeInstallCheckInputs = [ versionCheckHook ];
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab03ed046e40..4712246738cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11479,10 +11479,6 @@ with pkgs;
+     waylandSupport = true;
+   };
  
-     passthru = {
-+      tests = { inherit (nixosTests) iggy; };
-       updateScript = nix-update-script {
-         extraArgs = [
-           "--version-regex"
+-  sail-riscv = callPackage ../applications/virtualization/sail-riscv {
+-    inherit (ocamlPackages) sail;
+-  };
+-
+   mfcj470dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj470dwlpr { };
+ 
+   mfcj6510dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj6510dwlpr { };
