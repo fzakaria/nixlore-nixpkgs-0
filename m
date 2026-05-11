@@ -1,17 +1,31 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qbittorrent: fix legacy default mode on declarative installs
-Date: Mon, 11 May 2026 08:27:51 +0000
-Message-ID: <518616.c4418824503@nixpkgs.nixlore.dev>
-In-Reply-To: <518616@nixpkgs.nixlore.dev>
-References: <518616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] formats/plist: support base64 encoded binary data
+Date: Mon, 11 May 2026 08:37:45 +0000
+Message-ID: <518660.rc3217405887@nixpkgs.nixlore.dev>
+In-Reply-To: <518660.patch.e4b1c17ce194@nixpkgs.nixlore.dev>
+References: <518660@nixpkgs.nixlore.dev> <518660.patch.e4b1c17ce194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518616#issuecomment-4418824503
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518660#discussion_r3217405887
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice. I think leveraging the module system more is a good way to go about this. I haven't seen `isDefined` before and there also doesn't seem to be a whole lot of documentation about it. Maybe it's more of an internal function? Good to learn something new anyways.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1043,6 +1043,15 @@ rec {
+> [...]
+> 
+> +  # A value produced by `lib.generators.mkPlistData`
+> +  plistData = mkOptionType {
+> +    name = "plistData";
+> +    description = "plist <data> value";
+> +    descriptionClass = "noun";
+> +    check = x: x._type or null == "plistData" && isString (x.base64 or null);
+> +    merge = mergeEqualOption;
 
-Looking at the code I do like the current version. From a users perspective it might be a bit confusing to not have a default value for `serverConfig`. No default means the user should supply it. Without any values I would suspect an error. But because of the `isDefined` check it doesn't evaluate the submodules and doesn't create any errors. I guess with a default for `serverConfig` in place the `isDefined` check always returns true? Did you try that out?
+If you want to check the validity of the base64, it'd be best to do it in merge using a regex.
+- Doesn't need backtracking or a more complicated `merge.v2` implementation
+- Can emit a custom error with `throw`
+
+Does the `generate` derivation check the syntax?
