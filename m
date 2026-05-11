@@ -1,144 +1,189 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/43] pdd: migrate to by-name
-Date: Mon, 11 May 2026 22:15:44 +0000
-Message-ID: <519173.patch.1e4f7fd127f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/43] remote-exec: migrate to by-name
+Date: Mon, 11 May 2026 22:15:45 +0000
+Message-ID: <519173.patch.8567f86ba202@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/1e4f7fd127f1c6a24dc187c560efd80d21ebc335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/8567f86ba2029e38bfa1c50cadfd5a2690cd181a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pd/pdd/package.nix | 48 ++++++++++++++++++++++++++++++++
- pkgs/tools/misc/pdd/default.nix | 49 ---------------------------------
- pkgs/top-level/all-packages.nix |  2 --
- 3 files changed, 48 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/pd/pdd/package.nix
- delete mode 100644 pkgs/tools/misc/pdd/default.nix
+ pkgs/by-name/re/remote-exec/package.nix | 68 +++++++++++++++++++++++
+ pkgs/tools/misc/remote-exec/default.nix | 74 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 68 insertions(+), 76 deletions(-)
+ create mode 100644 pkgs/by-name/re/remote-exec/package.nix
+ delete mode 100644 pkgs/tools/misc/remote-exec/default.nix
 
-diff --git a/pkgs/by-name/pd/pdd/package.nix b/pkgs/by-name/pd/pdd/package.nix
+diff --git a/pkgs/by-name/re/remote-exec/package.nix b/pkgs/by-name/re/remote-exec/package.nix
 new file mode 100644
-index 000000000000..9e5a164c1e5e
+index 000000000000..e19193016e86
 --- /dev/null
-+++ b/pkgs/by-name/pd/pdd/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/re/remote-exec/package.nix
+@@ -0,0 +1,68 @@
 +{
 +  lib,
-+  python3Packages,
++  stdenv,
++  fetchpatch,
 +  fetchFromGitHub,
++  python3Packages,
++  rsync,
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "pdd";
-+  version = "1.7";
-+  pyproject = false;
++  pname = "remote-exec";
++  version = "1.13.3";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "jarun";
-+    repo = "pdd";
++    owner = "remote-cli";
++    repo = "remote";
 +    tag = "v${version}";
-+    hash = "sha256-jQCjqQxvJU2oYLSWpFriJIfD0EbqBx59AvRX77pX0Cg=";
++    hash = "sha256-rsboHJLOHXnpXtsVsvsfKsav8mSbloaq2lzZnU2pw6c=";
 +  };
 +
++  patches = [
++    # relax install requirements
++    # https://github.com/remote-cli/remote/pull/60.patch
++    (fetchpatch {
++      url = "https://github.com/remote-cli/remote/commit/a2073c30c7f576ad7ceb46e39f996de8d06bf186.patch";
++      hash = "sha256-As0j+yY6LamhOCGFzvjUQoXFv46BN/tRBpvIS7r6DaI=";
++    })
++  ];
++
++  # remove legacy endpoints, we use --multi now
 +  postPatch = ''
-+    patchShebangs auto-completion/zsh/zsh_completion.py
++    substituteInPlace setup.py \
++      --replace-fail '"mremote' '#"mremote'
 +  '';
 +
-+  preInstall = ''
-+    mkdir -p $out/share/bash-completion/compilations
-+    mkdir -p $out/share/zsh/site-functions
-+    mkdir -p $out/share/fish/vendor_completions.d
-+  '';
++  dependencies = [
++    python3Packages.click
++    python3Packages.pydantic
++    python3Packages.toml
++    python3Packages.watchdog
++  ];
 +
-+  dependencies = [ python3Packages.python-dateutil ];
++  doCheck = true;
 +
-+  installFlags = [ "PREFIX=$(out)" ];
++  nativeCheckInputs = [
++    rsync
++  ];
++
++  checkInputs = [
++    python3Packages.pytestCheckHook
++    python3Packages.pytest-cov-stub
++  ];
++
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    # `watchdog` dependency does not correctly detect fsevents on darwin.
++    # this only affects `remote --stream-changes`
++    "test/test_file_changes.py"
++  ];
 +
 +  meta = {
-+    homepage = "https://github.com/jarun/pdd";
-+    description = "Tiny date, time diff calculator";
-+    longDescription = ''
-+      There are times you want to check how old you are (in years, months, days)
-+      or how long you need to wait for the next flash sale or the number of days
-+      left of your notice period in your current job. pdd (Python3 Date Diff) is
-+      a small cmdline utility to calculate date and time difference. If no
-+      program arguments are specified it shows the current date, time and
-+      timezone.
-+    '';
-+    maintainers = [ ];
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "pdd";
++    description = "Work with remote hosts seamlessly via rsync and ssh";
++    homepage = "https://github.com/remote-cli/remote";
++    changelog = "https://github.com/remote-cli/remote/releases/tag/v${version}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ pbsds ];
 +  };
 +}
-diff --git a/pkgs/tools/misc/pdd/default.nix b/pkgs/tools/misc/pdd/default.nix
+diff --git a/pkgs/tools/misc/remote-exec/default.nix b/pkgs/tools/misc/remote-exec/default.nix
 deleted file mode 100644
-index 433d28c19b0b..000000000000
---- a/pkgs/tools/misc/pdd/default.nix
+index fb4c4e1e3355..000000000000
+--- a/pkgs/tools/misc/remote-exec/default.nix
 +++ /dev/null
-@@ -1,49 +0,0 @@
+@@ -1,74 +0,0 @@
 -{
 -  lib,
--  buildPythonApplication,
+-  stdenv,
+-  fetchpatch,
 -  fetchFromGitHub,
--  python-dateutil,
+-  buildPythonApplication,
+-  click,
+-  pydantic,
+-  toml,
+-  watchdog,
+-  pytestCheckHook,
+-  pytest-cov-stub,
+-  rsync,
 -}:
 -
 -buildPythonApplication rec {
--  pname = "pdd";
--  version = "1.7";
--  pyproject = false;
+-  pname = "remote-exec";
+-  version = "1.13.3";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "jarun";
--    repo = "pdd";
+-    owner = "remote-cli";
+-    repo = "remote";
 -    tag = "v${version}";
--    hash = "sha256-jQCjqQxvJU2oYLSWpFriJIfD0EbqBx59AvRX77pX0Cg=";
+-    hash = "sha256-rsboHJLOHXnpXtsVsvsfKsav8mSbloaq2lzZnU2pw6c=";
 -  };
 -
+-  patches = [
+-    # relax install requirements
+-    # https://github.com/remote-cli/remote/pull/60.patch
+-    (fetchpatch {
+-      url = "https://github.com/remote-cli/remote/commit/a2073c30c7f576ad7ceb46e39f996de8d06bf186.patch";
+-      hash = "sha256-As0j+yY6LamhOCGFzvjUQoXFv46BN/tRBpvIS7r6DaI=";
+-    })
+-  ];
+-
+-  # remove legacy endpoints, we use --multi now
 -  postPatch = ''
--    patchShebangs auto-completion/zsh/zsh_completion.py
+-    substituteInPlace setup.py \
+-      --replace-fail '"mremote' '#"mremote'
 -  '';
 -
--  preInstall = ''
--    mkdir -p $out/share/bash-completion/compilations
--    mkdir -p $out/share/zsh/site-functions
--    mkdir -p $out/share/fish/vendor_completions.d
--  '';
+-  dependencies = [
+-    click
+-    pydantic
+-    toml
+-    watchdog
+-  ];
 -
--  dependencies = [ python-dateutil ];
+-  doCheck = true;
 -
--  installFlags = [ "PREFIX=$(out)" ];
+-  nativeCheckInputs = [
+-    rsync
+-  ];
+-
+-  checkInputs = [
+-    pytestCheckHook
+-    pytest-cov-stub
+-  ];
+-
+-  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # `watchdog` dependency does not correctly detect fsevents on darwin.
+-    # this only affects `remote --stream-changes`
+-    "test/test_file_changes.py"
+-  ];
 -
 -  meta = {
--    homepage = "https://github.com/jarun/pdd";
--    description = "Tiny date, time diff calculator";
--    longDescription = ''
--      There are times you want to check how old you are (in years, months, days)
--      or how long you need to wait for the next flash sale or the number of days
--      left of your notice period in your current job. pdd (Python3 Date Diff) is
--      a small cmdline utility to calculate date and time difference. If no
--      program arguments are specified it shows the current date, time and
--      timezone.
--    '';
--    maintainers = [ ];
--    license = lib.licenses.gpl3Plus;
--    mainProgram = "pdd";
+-    description = "Work with remote hosts seamlessly via rsync and ssh";
+-    homepage = "https://github.com/remote-cli/remote";
+-    changelog = "https://github.com/remote-cli/remote/releases/tag/v${version}";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ pbsds ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2716f6651ae2..f0038f621af2 100644
+index f0038f621af2..f9c504eae7d2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3034,8 +3034,6 @@ with pkgs;
-     polkitSupport = true;
-   };
+@@ -3164,8 +3164,6 @@ with pkgs;
  
--  pdd = python3Packages.callPackage ../tools/misc/pdd { };
+   recoll-nox = recoll.override { withGui = false; };
+ 
+-  remote-exec = python3Packages.callPackage ../tools/misc/remote-exec { };
 -
-   pdfminer = with python3Packages; toPythonApplication pdfminer-six;
+   reptor = with python3.pkgs; toPythonApplication reptor;
  
-   pdfium-binaries-v8 = pdfium-binaries.override { withV8 = true; };
+   rescuetime = libsForQt5.callPackage ../applications/misc/rescuetime { };
