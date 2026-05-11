@@ -1,37 +1,65 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Net::CIDR::Lite versions before 0.24 for Perl does not properly consider extraneous zero characters in CIDR mask values, which may allow IP ACL bypass
-Date: Mon, 11 May 2026 17:53:48 +0000
-Message-ID: <519094@nixpkgs.nixlore.dev>
+Subject: Open5GS types.c ogs_pcc_rule_install_flow_from_media denial of service
+Date: Mon, 11 May 2026 17:54:46 +0000
+Message-ID: <519095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519095
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-45191](https://nvd.nist.gov/vuln/detail/CVE-2026-45191)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1474)
+- [CVE-2026-8226](https://nvd.nist.gov/vuln/detail/CVE-2026-8226)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1475)
+- affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-Net::CIDR::Lite versions before 0.24 for Perl does not properly consider extraneous zero characters in CIDR mask values, which may allow IP ACL bypass.
-
-Mask forms like "/00" and "/01" pass validation and parse to the same prefix as their unpadded value.
-
-See also CVE-2026-45190.
+A security flaw has been discovered in Open5GS up to 2.7.7. This vulnerability affects the function ogs_pcc_rule_install_flow_from_media in the library /lib/proto/types.c. The manipulation results in denial of service. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- https://github.com/stigtsp/Net-CIDR-Lite/commit/24e2c439ec405e5256024b9acefd4f7008c5ed0c.patch (`patch`)
-- https://metacpan.org/release/STIGTSP/Net-CIDR-Lite-0.24/changes (`release-notes`)
-- https://www.cve.org/CVERecord?id=CVE-2026-45190 (`related`)
+- [VDB-362443 | Open5GS types.c ogs_pcc_rule_install_flow_from_media denial of service](https://vuldb.com/vuln/362443) (`technical-description`, `vdb-entry`)
+- https://github.com/open5gs/open5gs/issues/4441 (`issue-tracking`, `exploit`)
+
+**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `perlPackages.NetCIDRLite` (0.23@nixos-25.11, 0.23@nixos-unstable)
-- `perl5Packages.NetCIDRLite` (0.23@nixos-unstable)
-- `perl538Packages.NetCIDRLite` (0.23@nixos-25.11)
-- `perl540Packages.NetCIDRLite` (0.23@nixos-25.11)
+- `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519094
+GitHub: https://github.com/NixOS/nixpkgs/issues/519095
