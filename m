@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita-unwrapped: 6.0.0 -> 6.0.1
-Date: Fri, 08 May 2026 18:53:19 +0000
-Message-ID: <509334.merged.1778266399@nixpkgs.nixlore.dev>
-In-Reply-To: <509334@nixpkgs.nixlore.dev>
-References: <509334@nixpkgs.nixlore.dev>
+Subject: Re: nixos/containers: localAddress blocks gateway configuration (no internet in container)
+Date: Mon, 11 May 2026 07:16:37 +0000
+Message-ID: <509247.c4418354038@nixpkgs.nixlore.dev>
+In-Reply-To: <509247@nixpkgs.nixlore.dev>
+References: <509247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509334
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509247#issuecomment-4418354038
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21723e75b58c95e6c5cf900bfbfeedcb14eb1049.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-container-networking-nat-icmp-seq-1-destination-host-unreachable/77545/3
