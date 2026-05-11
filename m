@@ -2,11 +2,11 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freerouting: 2.2.2 -> 2.2.3
 Date: Mon, 11 May 2026 01:24:25 +0000
-Message-ID: <518902.rc3215900000@nixpkgs.nixlore.dev>
+Message-ID: <518902.rc3215900004@nixpkgs.nixlore.dev>
 In-Reply-To: <518902.patch.59c787b34169@nixpkgs.nixlore.dev>
 References: <518902@nixpkgs.nixlore.dev> <518902.patch.59c787b34169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518902#discussion_r3215900000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518902#discussion_r3215900004
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/fr/freerouting/deps.json b/pkgs/by-name/fr/freerouting/deps.json
 > @@ -92,28 +92,40 @@
->     "pom": "sha256-SiFwxOx95EbWQ6yuwF/ruLxSwM0PX+rZ9Ib3VRGS0R0="
+> [...]
+>     "pom": "sha256-MXodP7cFQDG/6QzKibECSQH9m5/MqZFmws54U7X8e9k="
 >    },
->    "com/squareup/moshi#moshi-kotlin/1.12.0": {
+> +  "com/squareup/okhttp3#okhttp-jvm/5.1.0": {
+> +   "jar": "sha256-pqrH8V08LDy9Kvfs9W+XQHFkpgSy24eVKZUOMc6mmbI=",
+> +   "module": "sha256-sulz7WEYTDMNpU5+YuW6STQLZkh1x8PiLfjvSWB8TXA=",
+> +   "pom": "sha256-aNCp1oSYz/jQM+gJUKihDamZiE6Y07RMiNDpsAUd4nA="
+> +  },
+>    "com/squareup/okhttp3#okhttp/4.12.0": {
 
-`deps.json` lists `moshi-kotlin/1.12.0` without a `jar` entry. For typical JVM artifacts, missing `jar` hashes can cause `fetchDeps`/Gradle dependency vendoring to fail if the JAR is requested. Please regenerate `deps.json` using the package’s standard Gradle deps workflow so that all fetched artifacts (jar/module/pom) that Gradle downloads are captured, or confirm this coordinate is intentionally metadata-only and won’t request a JAR.
+`okhttp/4.12.0` is recorded without a `jar` hash. If Gradle resolves this artifact on the runtime/compile classpath (common for OkHttp 4.x), the vendoring step can fail due to the missing JAR checksum. Recommend regenerating the dependency lock (`deps.json`) to ensure all downloaded artifacts are included.
