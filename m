@@ -1,15 +1,15 @@
-From: "RobertCraigie" <RobertCraigie@users.noreply.github.com>
+From: "Nytem" <Nytem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glide-browser: init
-Date: Sat, 09 May 2026 17:38:15 +0000
-Message-ID: <447604.c4413153059@nixpkgs.nixlore.dev>
-In-Reply-To: <447604@nixpkgs.nixlore.dev>
-References: <447604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openlinkhub: init
+Date: Mon, 11 May 2026 17:41:42 +0000
+Message-ID: <447973.c4423268253@nixpkgs.nixlore.dev>
+In-Reply-To: <447973@nixpkgs.nixlore.dev>
+References: <447973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447604#issuecomment-4413153059
-X-GitHub-Login: RobertCraigie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447973#issuecomment-4423268253
+X-GitHub-Login: Nytem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon sorry I pushed prematurely earlier accidentally. my local build is still compiling but it is past the patch errors I had before.
+@scarlet-storm , I'm super sorry to bother, but have you had any luck getting OpenLinkHub working? Or if your flake is working, is there a way I could add it to my configs? I'm a beginner with NixOS and OpenLinkHub is the one thing I've had absolutely zero luck getting to work...
