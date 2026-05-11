@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: enable gfxstream cargo feature
-Date: Mon, 11 May 2026 13:09:08 +0000
-Message-ID: <517528.c4420983170@nixpkgs.nixlore.dev>
-In-Reply-To: <517528@nixpkgs.nixlore.dev>
-References: <517528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: build wrapper with set-default
+Date: Mon, 11 May 2026 13:26:01 +0000
+Message-ID: <517480.c4421119393@nixpkgs.nixlore.dev>
+In-Reply-To: <517480@nixpkgs.nixlore.dev>
+References: <517480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517528#issuecomment-4420983170
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517480#issuecomment-4421119393
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's worth adding extra dependencies until we can confirm they can actually be used for something useful.
+I think we should merge this PR. Who is in charge?
