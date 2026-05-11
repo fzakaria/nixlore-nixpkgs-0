@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] Merge master into staging-nixos
-Date: Mon, 11 May 2026 07:32:59 +0000
-Message-ID: <518958.patch.37f782c908c6@nixpkgs.nixlore.dev>
-In-Reply-To: <518958@nixpkgs.nixlore.dev>
-References: <518958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: 2.41.1 -> 2.45.0
+Date: Mon, 11 May 2026 07:33:00 +0000
+Message-ID: <518952.c4418461258@nixpkgs.nixlore.dev>
+In-Reply-To: <518952@nixpkgs.nixlore.dev>
+References: <518952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518958/commits/37f782c908c6640202944f0642dd778314c48a6f
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518952#issuecomment-4418461258
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 37f782c908c6640202944f0642dd778314c48a6f is a merge and has no patch of its own.]
+@NixOS/nixpkgs-merge-bot merge
