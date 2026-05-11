@@ -1,123 +1,29 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] inventree-part-import: init at 1.9.2
-Date: Fri, 08 May 2026 17:12:15 +0000
-Message-ID: <485482.c4408369761@nixpkgs.nixlore.dev>
-In-Reply-To: <485482@nixpkgs.nixlore.dev>
-References: <485482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby: 0.28.0 -> 0.32.0
+Date: Mon, 11 May 2026 06:54:22 +0000
+Message-ID: <485360.rc3216844917@nixpkgs.nixlore.dev>
+In-Reply-To: <485360.patch.5525123be400@nixpkgs.nixlore.dev>
+References: <485360@nixpkgs.nixlore.dev> <485360.patch.5525123be400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482#issuecomment-4408369761
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485360#discussion_r3216844917
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ta/tabby/package.nix b/pkgs/by-name/ta/tabby/package.nix
+> @@ -32,7 +33,12 @@ let
+> [...]
+>    pname = "tabby";
+> -  version = "0.28.0";
+> +  version = "0.32.0";
+> +
+> +  swaggerUiSrc = fetchurl {
+> +    url = "https://github.com/swagger-api/swagger-ui/archive/refs/tags/v5.17.14.zip";
+> +    hash = "sha256-SBJE0IEgl7Efuu73n3HZQrFxYX+cn5UU5jrL4T5xzNw=";
+> +  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Why are we fetching a swagger ui like this?
 
-Command: `nixpkgs-review pr 485482`
-Commit: [`5496f99ebda846a6fd0f928f56b69b1dc0897e57`](https://github.com/NixOS/nixpkgs/commit/5496f99ebda846a6fd0f928f56b69b1dc0897e57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5496f99ebda846a6fd0f928f56b69b1dc0897e57..pull/485482/head))
-Merge: [`0691dfc5a333a8dead8520f5124d151dc047f926`](https://github.com/NixOS/nixpkgs/commit/0691dfc5a333a8dead8520f5124d151dc047f926)
-
-Logs: https://github.com/Gigahawk/nixpkgs-review-gha/actions/runs/25567943070
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- inventree-part-import
-- inventree-part-import.dist
-- python313Packages.cutie
-- python313Packages.cutie.dist
-- python313Packages.error-helper
-- python313Packages.error-helper.dist
-- python313Packages.inventree
-- python313Packages.inventree.dist
-- python313Packages.isocodes
-- python313Packages.isocodes.dist
-- python313Packages.mouser
-- python313Packages.mouser.dist
-- python314Packages.cutie
-- python314Packages.cutie.dist
-- python314Packages.error-helper
-- python314Packages.error-helper.dist
-- python314Packages.inventree
-- python314Packages.inventree.dist
-- python314Packages.isocodes
-- python314Packages.isocodes.dist
-- python314Packages.mouser
-- python314Packages.mouser.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- inventree-part-import
-- inventree-part-import.dist
-- python313Packages.cutie
-- python313Packages.cutie.dist
-- python313Packages.error-helper
-- python313Packages.error-helper.dist
-- python313Packages.inventree
-- python313Packages.inventree.dist
-- python313Packages.isocodes
-- python313Packages.isocodes.dist
-- python313Packages.mouser
-- python313Packages.mouser.dist
-- python314Packages.cutie
-- python314Packages.cutie.dist
-- python314Packages.error-helper
-- python314Packages.error-helper.dist
-- python314Packages.inventree
-- python314Packages.inventree.dist
-- python314Packages.isocodes
-- python314Packages.isocodes.dist
-- python314Packages.mouser
-- python314Packages.mouser.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.cutie
-- python313Packages.cutie.dist
-- python313Packages.error-helper
-- python313Packages.error-helper.dist
-- python313Packages.inventree
-- python313Packages.inventree.dist
-- python313Packages.mouser
-- python313Packages.mouser.dist
-- python314Packages.cutie
-- python314Packages.cutie.dist
-- python314Packages.error-helper
-- python314Packages.error-helper.dist
-- python314Packages.inventree
-- python314Packages.inventree.dist
-- python314Packages.mouser
-- python314Packages.mouser.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.cutie
-- python313Packages.cutie.dist
-- python313Packages.error-helper
-- python313Packages.error-helper.dist
-- python313Packages.inventree
-- python313Packages.inventree.dist
-- python313Packages.mouser
-- python313Packages.mouser.dist
-- python314Packages.cutie
-- python314Packages.cutie.dist
-- python314Packages.error-helper
-- python314Packages.error-helper.dist
-- python314Packages.inventree
-- python314Packages.inventree.dist
-- python314Packages.mouser
-- python314Packages.mouser.dist
+I can foresee this silently breaking over time as new releases are made and tabby uses them.
