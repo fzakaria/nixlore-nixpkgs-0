@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.14.33 -> 1.14.40
-Date: Mon, 11 May 2026 12:47:48 +0000
-Message-ID: <517698.closed.1778503668@nixpkgs.nixlore.dev>
-In-Reply-To: <517698@nixpkgs.nixlore.dev>
-References: <517698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.joserfc: 1.6.1 -> 1.6.9
+Date: Mon, 11 May 2026 12:48:03 +0000
+Message-ID: <517993.c4420818157@nixpkgs.nixlore.dev>
+In-Reply-To: <517993@nixpkgs.nixlore.dev>
+References: <517993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517698
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517993#issuecomment-4420818157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please update the package name in the commit message
