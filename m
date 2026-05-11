@@ -1,20 +1,29 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dxmt: init at 0.80
-Date: Mon, 11 May 2026 23:53:35 +0000
-Message-ID: <519111.c4426103635@nixpkgs.nixlore.dev>
-In-Reply-To: <519111@nixpkgs.nixlore.dev>
-References: <519111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
+Date: Mon, 11 May 2026 23:54:10 +0000
+Message-ID: <519117.rc3222846574@nixpkgs.nixlore.dev>
+In-Reply-To: <519117.rc3222581020@nixpkgs.nixlore.dev>
+References: <519117@nixpkgs.nixlore.dev> <519117.rc3222581020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519111#issuecomment-4426103635
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3222846574
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested on Crossover wine initially but I did a build on Wine 11.0 and it seemed to work just fine—I think the DXMT wiki might be out of date because the linked [header](https://github.com/3Shain/dxmt/blob/v0.41/include/winemacdrv.h) doesn't seem to exist anymore.
+> diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+> @@ -10,11 +10,18 @@ let
+> [...]
+> +  };
+>  in
+>  {
+>    options = {
+>      programs.gpu-screen-recorder = {
+>        package = lib.mkPackageOption pkgs "gpu-screen-recorder" { };
+> +      uiPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-ui" { };
+> +      notifPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-notification" { };
 
-> Dropping x86_64-darwin support also means dropping support for Rosetta 2 on aarch64-darwin.
-
-Right, and I know that Rosetta2 has also been deprecated by Apple, but currently there is no viable alternative to play many games on an Apple Silicon device running macOS.
-Normally I would be hesitant to add a package to a system that is about to be deprecated, but I believe this will continue to provide value for several years at least.
+`ui.package` yeah that makes sense
+for the notification package idk
+It would definitely be better to be under `ui` key anyway
