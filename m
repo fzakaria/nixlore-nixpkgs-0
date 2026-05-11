@@ -1,211 +1,149 @@
 From: "Shelvacu" <git@shelvacu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] coopnet: init at 0-unstable-2025-11-12
-Date: Mon, 11 May 2026 23:48:49 +0000
-Message-ID: <519201.patch.8eb57af8225d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sm64coopdx: fix coopnet not connecting
+Date: Mon, 11 May 2026 23:48:50 +0000
+Message-ID: <519201.patch.9b04b6c4d432@nixpkgs.nixlore.dev>
 In-Reply-To: <519201@nixpkgs.nixlore.dev>
 References: <519201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519201/commits/8eb57af8225d2021eba7ff118d6c1209d28c387e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519201/commits/9b04b6c4d432258155ee14431619fd328e1fbedd
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Resolves #515678
 ---
- pkgs/by-name/co/coopnet/Makefile            | 41 ++++++++++
- pkgs/by-name/co/coopnet/coopnet.pc          |  8 ++
- pkgs/by-name/co/coopnet/hash-override.patch | 24 ++++++
- pkgs/by-name/co/coopnet/package.nix         | 89 +++++++++++++++++++++
- 4 files changed, 162 insertions(+)
- create mode 100644 pkgs/by-name/co/coopnet/Makefile
- create mode 100644 pkgs/by-name/co/coopnet/coopnet.pc
- create mode 100644 pkgs/by-name/co/coopnet/hash-override.patch
- create mode 100644 pkgs/by-name/co/coopnet/package.nix
+ pkgs/by-name/sm/sm64coopdx/package.nix        | 27 +++++++++---
+ .../sm/sm64coopdx/unvendor-coopnet.patch      | 42 +++++++++++++++++++
+ 2 files changed, 64 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/sm/sm64coopdx/unvendor-coopnet.patch
 
-diff --git a/pkgs/by-name/co/coopnet/Makefile b/pkgs/by-name/co/coopnet/Makefile
-new file mode 100644
-index 000000000000..49ebedd79bde
---- /dev/null
-+++ b/pkgs/by-name/co/coopnet/Makefile
-@@ -0,0 +1,41 @@
-+ifndef LIB_EXT
-+	$(error LIB_EXT must be set)
-+endif
-+
-+CXXFLAGS += -Wall -Werror -Wno-unused-function -std=c++11 -DJUICE_STATIC -Icommon
-+
-+CXXFLAGS += $(shell pkg-config --cflags juice)
-+LDFLAGS += $(shell pkg-config --libs juice)
-+
-+COMMON_SRC := $(wildcard common/*.cpp)
-+COMMON_OBJ := $(patsubst common/%.cpp, bin/o/common/%.o, $(COMMON_SRC))
-+
-+CLIENT_SRC = $(wildcard client/*.cpp) $(COMMON_SRC)
-+CLIENT_OBJ = $(patsubst %.cpp, bin/o/%.o, $(CLIENT_SRC))
-+
-+SERVER_SRC = $(wildcard server/*.cpp) $(wildcard server/extra/*.cpp) $(COMMON_SRC)
-+SERVER_OBJ = $(patsubst %.cpp, bin/o/%.o, $(SERVER_SRC))
-+
-+default: build
-+.PHONY: default
-+
-+bin/o/%.o: %.cpp
-+	mkdir -p $(@D)
-+	c++ $(CXXFLAGS) -c $< -o $@
-+
-+LINK_COMMAND = c++ $(CXXFLAGS) $(LDFLAGS) $(LDFLAGS) -o $@ $+
-+
-+bin/client: $(CLIENT_OBJ)
-+	mkdir -p $(@D)
-+	$(LINK_COMMAND)
-+
-+bin/server: $(SERVER_OBJ)
-+	mkdir -p $(@D)
-+	$(LINK_COMMAND)
-+
-+bin/lib/libcoopnet$(LIB_EXT): $(COMMON_OBJ)
-+	mkdir -p $(@D)
-+	$(LINK_COMMAND) -shared
-+
-+build: bin/client bin/server bin/lib/libcoopnet$(LIB_EXT)
-+.PHONY: build
-diff --git a/pkgs/by-name/co/coopnet/coopnet.pc b/pkgs/by-name/co/coopnet/coopnet.pc
-new file mode 100644
-index 000000000000..9ae844ca6589
---- /dev/null
-+++ b/pkgs/by-name/co/coopnet/coopnet.pc
-@@ -0,0 +1,8 @@
-+libdir=@out@/lib
-+includedir=@dev@/include
-+
-+Name: @pname@
-+Description: @description@
-+Version: @version@
-+Cflags: -I${includedir}/coopnet
-+Libs: -L${libdir} -lcoopnet
-diff --git a/pkgs/by-name/co/coopnet/hash-override.patch b/pkgs/by-name/co/coopnet/hash-override.patch
-new file mode 100644
-index 000000000000..ab98beb90193
---- /dev/null
-+++ b/pkgs/by-name/co/coopnet/hash-override.patch
-@@ -0,0 +1,24 @@
-+diff --git i/common/client.cpp w/common/client.cpp
-+index 6f375b4..22fa23f 100644
-+--- i/common/client.cpp
-++++ w/common/client.cpp
-+@@ -73,10 +73,18 @@ bool Client::Begin(std::string aHost, uint32_t aPort, std::string aName, uint64_
-+ 
-+     mConnection->Begin(nullptr);
-+ 
-++    std::size_t hash;
-++    const char* hashOverride = std::getenv("COOPNET_OVERRIDE_HASH");
-++    if (!hashOverride) {
-++      hash = hashFile();
-++    } else {
-++      hash = static_cast<size_t>(std::stoull(hashOverride));
-++    }
-++
-+     MPacketInfo({
-+         .destId = aDestId,
-+         .infoBits = SocketGetInfoBits(mConnection->mSocket),
-+-        .hash = hashFile(),
-++        .hash = hash,
-+     }, { aName }).Send(*mConnection);
-+ 
-+     return true;
-diff --git a/pkgs/by-name/co/coopnet/package.nix b/pkgs/by-name/co/coopnet/package.nix
-new file mode 100644
-index 000000000000..d17eb6d27687
---- /dev/null
-+++ b/pkgs/by-name/co/coopnet/package.nix
-@@ -0,0 +1,89 @@
-+{
-+  lib,
-+
-+  stdenv,
-+  fetchFromGitHub,
+diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
+index 42fab75dee7b..5e393fabd95f 100644
+--- a/pkgs/by-name/sm/sm64coopdx/package.nix
++++ b/pkgs/by-name/sm/sm64coopdx/package.nix
+@@ -6,6 +6,7 @@
+   copyDesktopItems,
+   makeDesktopItem,
+   imagemagick,
 +  pkg-config,
-+  libjuice,
-+
-+  withLogging ? false,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "coopnet";
-+  version = "0-unstable-2025-11-12";
-+
-+  strictDeps = true;
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "coop-deluxe";
-+    repo = "coopnet";
-+    rev = "9d9b3dd4e87dba2fa3ca542ae32b73f43df32b0e";
-+    hash = "sha256-dWG4BZbnRyr4VDgR2pqpss6quELDN6RCwxlyBVOZxEs=";
-+  };
+ 
+   curl,
+   hexdump,
+@@ -14,6 +15,7 @@
+   stdenv,
+   zlib,
+   libGL,
++  coopnet ? null,
+ 
+   sm64baserom,
+   enableCoopNet ? true,
+@@ -49,12 +51,21 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-BIdKKIp6q9Vp2DByXzT9CJzOszFhjriiWBEqFwUT28M=";
+   };
+ 
+-  patches = [ ./no-update-check.patch ];
++  postPatch = ''
++    # make sure coopnet is properly unvendored
++    rm -r lib/coopnet
++  '';
 +
 +  patches = [
-+    # this is needed to allow nix-built packages to connect to the coopnet server
-+    ./hash-override.patch
++    ./no-update-check.patch
++    ./unvendor-coopnet.patch
 +  ];
-+
-+  postPatch = ''
-+    # remove vendored libjuice
-+    rm -rf lib
-+
-+    # upstream makefile supports a fixed number of platforms, and does not play well with cross comp and such
-+    rm Makefile
-+    ln -s ${builtins.path { path = ./Makefile; }} Makefile
-+  '';
-+
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    [ ]
-+    ++ lib.optional withLogging "-DLOGGING"
-+    ++ lib.optional stdenv.hostPlatform.isDarwin "-DOSX_BUILD=1"
-+  );
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ libjuice ];
-+
-+  makeFlags = [
-+    "LIB_EXT=${stdenv.hostPlatform.extensions.library}"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    mkdir -p $out/lib
-+    mkdir -p $dev/include/coopnet
-+    install -T bin/client $out/bin/coopnet-client
-+    install -T bin/server $out/bin/coopnet-server
-+    install bin/lib/* -t $out/lib
-+    install common/libcoopnet.h -t $dev/include/coopnet
-+
-+    mkdir -p $dev/lib/pkgconfig
-+    substitute ${builtins.path { path = ./coopnet.pc; }} $dev/lib/pkgconfig/coopnet.pc \
-+      --subst-var out \
-+      --subst-var dev \
-+      --subst-var pname \
-+      --subst-var version \
-+      --subst-var-by description ${lib.escapeShellArg finalAttrs.meta.description}
-+
-+    runHook postInstall
-+  '';
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Library for multiplayer sm64coopdx games";
-+    homepage = "https://github.com/coop-deluxe/coopnet";
-+    license = lib.licenses.agpl3Only;
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    maintainers = [ lib.maintainers.shelvacu ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     copyDesktopItems
+     imagemagick
++    pkg-config
+   ];
+ 
+   buildInputs = [
+@@ -65,7 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
+     SDL2
+     zlib
+     libGL
+-  ];
++  ]
++  ++ lib.optional enableCoopNet coopnet;
+ 
+   icon = "${finalAttrs.src}/res/icon.ico";
+   desktopItems = [
+@@ -116,10 +128,15 @@ stdenv.mkDerivation (finalAttrs: {
+       magick icon-0.png -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/${finalAttrs.pname}.png
+     done
+ 
+-    # coopdx always tries to load resources from the binary's directory, with no obvious way to change. Thus this small wrapper script to always run from the /share directory that has all the resources
+     mkdir -p $out/bin
+-    makeWrapper $share/sm64coopdx $out/bin/sm64coopdx \
++    declare -a makeWrapperArgs=(
++      makeWrapper "$share/sm64coopdx" "$out/bin/sm64coopdx"
++      # coopdx always tries to load resources from the binary's directory, with no obvious way to change. So always run from the /share directory that has all the resources
+       --chdir $share
++      # coopnet will not work without it
++      --set-default COOPNET_OVERRIDE_HASH 4878409451714253510
++    )
++    "''${makeWrapperArgs[@]}"
+ 
+     runHook postInstall
+   '';
+@@ -145,7 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/coop-deluxe/sm64coopdx/releases/tag/${finalAttrs.version}";
+     sourceProvenance = with lib.sourceTypes; [
+       fromSource
+-      # The lua engine, discord sdk, and coopnet library are vendored pre-built. See https://github.com/coop-deluxe/sm64coopdx/tree/v1.0.3/lib
++      # The lua engine and discord sdk are vendored pre-built. See https://github.com/coop-deluxe/sm64coopdx/tree/v1.0.3/lib
+       binaryNativeCode
+     ];
+   };
+diff --git a/pkgs/by-name/sm/sm64coopdx/unvendor-coopnet.patch b/pkgs/by-name/sm/sm64coopdx/unvendor-coopnet.patch
+new file mode 100644
+index 000000000000..22ced746b110
+--- /dev/null
++++ b/pkgs/by-name/sm/sm64coopdx/unvendor-coopnet.patch
+@@ -0,0 +1,42 @@
++diff --git i/Makefile w/Makefile
++index 66b02100f..5e07f484e 100644
++--- i/Makefile
+++++ w/Makefile
++@@ -968,33 +968,10 @@ endif
++ # CoopNet
++ COOPNET_LIBS :=
++ ifeq ($(COOPNET),1)
++-  ifeq ($(WINDOWS_BUILD),1)
++-    ifeq ($(TARGET_BITS), 32)
++-      LDFLAGS += -Llib/coopnet/win32 -l:libcoopnet.a -l:libjuice.a -lbcrypt -liphlpapi
++-    else
++-      LDFLAGS += -Llib/coopnet/win64 -l:libcoopnet.a -l:libjuice.a -lbcrypt -liphlpapi
++-    endif
++-  else ifeq ($(OSX_BUILD),1)
++-    ifeq ($(shell uname -m),arm64)
++-      LDFLAGS += -Wl,-rpath,@loader_path -L./lib/coopnet/mac_arm/ -l coopnet
++-      COOPNET_LIBS += ./lib/coopnet/mac_arm/libcoopnet.dylib
++-      COOPNET_LIBS += ./lib/coopnet/mac_arm/libjuice.1.6.2.dylib
++-    else
++-      LDFLAGS += -Wl,-rpath,@loader_path -L./lib/coopnet/mac_intel/ -l coopnet
++-      COOPNET_LIBS += ./lib/coopnet/mac_intel/libcoopnet.dylib
++-      COOPNET_LIBS += ./lib/coopnet/mac_intel/libjuice.1.6.2.dylib
++-    endif
++-  else ifeq ($(TARGET_RPI),1)
++-    ifneq (,$(findstring aarch64,$(machine)))
++-      LDFLAGS += -Llib/coopnet/linux -l:libcoopnet-arm64.a -l:libjuice-arm64.a
++-    else
++-      LDFLAGS += -Llib/coopnet/linux -l:libcoopnet-arm.a -l:libjuice-arm.a
++-    endif
++-  else ifeq ($(TARGET_RK3588),1)
++-    LDFLAGS += -Llib/coopnet/linux -l:libcoopnet-arm64.a -l:libjuice.a
++-  else
++-    LDFLAGS += -Llib/coopnet/linux -l:libcoopnet.a -l:libjuice.a
++-  endif
+++  LDFLAGS += $(shell pkg-config --libs coopnet)
+++  COOPNET_CFLAGS := $(shell pkg-config --cflags coopnet)
+++  CC_CHECK_CFLAGS += $(COOPNET_CFLAGS)
+++  CFLAGS += $(COOPNET_CFLAGS)
++ endif
++ 
++ # Network/Discord (ugh, needs cleanup)
