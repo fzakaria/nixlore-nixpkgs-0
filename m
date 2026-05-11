@@ -1,27 +1,48 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: verify that licenses aren't derivations
-Date: Mon, 11 May 2026 04:25:49 +0000
-Message-ID: <518906.rc3216346657@nixpkgs.nixlore.dev>
-In-Reply-To: <518906.patch.ab2fe22124e9@nixpkgs.nixlore.dev>
-References: <518906@nixpkgs.nixlore.dev> <518906.patch.ab2fe22124e9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_llvmPackages=5Fgit:_23.0.0-unstable-2026-05-03_->_2?= =?utf-8?q?3.0.0-unstable-2026-=E2=80=A6?=
+Date: Mon, 11 May 2026 04:29:56 +0000
+Message-ID: <518926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518906#discussion_r3216346657
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518926
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/meta-types.nix b/pkgs/stdenv/generic/meta-types.nix
-> @@ -141,6 +146,26 @@ lib.fix (self: {
-> [...]
-> +    in
-> +    {
-> +      name = "intersection<${concatStringsSep "," (map (t: t.name) types)}>";
-> +      verify = v: all (func: func v) funcs;
-> +    };
-> +
-> +  not =
-> +    t:
+…05-10
 
-Nitpick - we can do `inherit (t) verify;` here, to prevent the lookup on every call of the verify function. Doesn't really matter for our usage, but this is standard practice in korora (typing lib based on this file), so I'm trained to look out for it.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518926
+base-commit: 628a3810d423dc7e7cdf0c3282e408847fe662f8
