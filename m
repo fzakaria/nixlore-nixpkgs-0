@@ -1,51 +1,49 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmt: use pcre2
-Date: Mon, 11 May 2026 23:46:21 +0000
-Message-ID: <519199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmt: use pcre2
+Date: Mon, 11 May 2026 23:46:22 +0000
+Message-ID: <519199.patch.073698064101@nixpkgs.nixlore.dev>
+In-Reply-To: <519199@nixpkgs.nixlore.dev>
+References: <519199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519199/commits/073698064101fb7d5d410fe16a1c8633d151eaa8
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #356387 
-
-Supports three [regex backends](https://github.com/GenericMappingTools/gmt/blob/6.6.0/src/gmt_regexp.c): PCRE, PCRE2, and POSIX ERE.
-Switch to pcre2 here.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519199
-base-commit: 1134b4b8662ab886af0ec1e705e9f1587d389404
+ pkgs/by-name/gm/gmt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
+index 092f9b7f7b5b..547b97466567 100644
+--- a/pkgs/by-name/gm/gmt/package.nix
++++ b/pkgs/by-name/gm/gmt/package.nix
+@@ -7,7 +7,7 @@
+   apple-sdk,
+   fftwSinglePrec,
+   netcdf,
+-  pcre,
++  pcre2,
+   gdal,
+   blas,
+   lapack,
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     curl
+     gdal
+     netcdf
+-    pcre
++    pcre2
+     dcw-gmt
+     gshhg-gmt
+   ]
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "DCW_ROOT" "${dcw-gmt.out}/share/dcw-gmt")
+     (lib.cmakeFeature "GDAL_ROOT" "${gdal.out}")
+     (lib.cmakeFeature "NETCDF_ROOT" "${netcdf.out}")
+-    (lib.cmakeFeature "PCRE_ROOT" "${pcre.out}")
++    (lib.cmakeFeature "PCRE2_ROOT" "${pcre2.out}")
+     (lib.cmakeBool "GMT_INSTALL_TRADITIONAL_FOLDERNAMES" false)
+     (lib.cmakeBool "GMT_ENABLE_OPENMP" true)
+     (lib.cmakeBool "GMT_INSTALL_MODULE_LINKS" false)
