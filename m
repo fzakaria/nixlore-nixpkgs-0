@@ -1,60 +1,27 @@
-From: "Alex Galvin" <alex.v.galvin@gmail.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: 1.38.2 -> 1.38.3
-Date: Mon, 11 May 2026 06:13:05 +0000
-Message-ID: <518937.patch.3f846e016917@nixpkgs.nixlore.dev>
-In-Reply-To: <518937@nixpkgs.nixlore.dev>
-References: <518937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: verify that licenses aren't derivations
+Date: Mon, 11 May 2026 06:14:11 +0000
+Message-ID: <518906.rc3216680901@nixpkgs.nixlore.dev>
+In-Reply-To: <518906.rc3216346657@nixpkgs.nixlore.dev>
+References: <518906@nixpkgs.nixlore.dev> <518906.rc3216346657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518937/commits/3f846e0169178e89bf366a0e7f08e3407462941f
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518906#discussion_r3216680901
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/stdenv/generic/meta-types.nix b/pkgs/stdenv/generic/meta-types.nix
+> @@ -141,6 +146,26 @@ lib.fix (self: {
+> [...]
+> +    in
+> +    {
+> +      name = "intersection<${concatStringsSep "," (map (t: t.name) types)}>";
+> +      verify = v: all (func: func v) funcs;
+> +    };
+> +
+> +  not =
+> +    t:
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 9fc72267d488..faa4c82fbc70 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -5,6 +5,7 @@
-   pkg-config,
-   libuuid,
-   libsodium,
-+  libunwind,
-   keyutils,
-   kmod,
-   liburcu,
-@@ -29,18 +30,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.38.2";
-+  version = "1.38.3";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zUrvqds6gkqZLV5BbwZDf+IsClNn8CwiC4VdAUO2CWY=";
-+    hash = "sha256-DR/aGCfqXUOubVEVmeJYOiF71rMYRYq8k23EXqluh5k=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-vk5nI8CPYp9ux984yiFWRdOGWrabx/VWPNlgihuLCMM=";
-+    hash = "sha256-aiLSgpK3wadrBvclrQrdCzCiSjLcxg58oeP6ijL+JbY=";
-   };
- 
-   postPatch = ''
-@@ -66,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     keyutils
-     lz4
-     libsodium
-+    libunwind
-     liburcu
-     libuuid
-     zstd
+Yeah, but it lets us avoid the t.verify lookup.
