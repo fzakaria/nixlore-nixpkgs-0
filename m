@@ -1,20 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/version.nix: Do not define IMAGE_VERSION
-Date: Mon, 11 May 2026 14:27:45 +0000
-Message-ID: <518546.c4421617905@nixpkgs.nixlore.dev>
-In-Reply-To: <518546@nixpkgs.nixlore.dev>
-References: <518546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
+Date: Mon, 11 May 2026 15:05:19 +0000
+Message-ID: <518519.c4421937496@nixpkgs.nixlore.dev>
+In-Reply-To: <518519@nixpkgs.nixlore.dev>
+References: <518519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518546#issuecomment-4421617905
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519#issuecomment-4421937496
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Protocol for what exactly? Why was I tagged here? I don't work on gnome.
-
-@NixOS/gnome would be the correct team to tag.
-Also probably this should go to `staging-nixos` rather than `staging`, as the bot message says.
-
-Re: the PR overall, we'd have to do that for the all the mentioned attrs then, it will get unwieldy quickly. So probably we want a better function for the same.
+Once I'm caught up on build regressions, I plan to do fortify-headers 3.0.2, and musl 1.2.6.  I'm not sure about order yet.  Probably fortify-headers will be easier, so I think it'll be first.  In each case I will be testing and fixing a subset of packages before I open the PR to do the updates to avoid updating with known regressions, so when depends on how many of those regressions there are and how easy they are to fix.
