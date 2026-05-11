@@ -1,46 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] wayscriber: 0.9.16 -> 0.9.17
-Date: Mon, 11 May 2026 16:47:42 +0000
-Message-ID: <519072.patch.58ac09e223a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] ntpd-rs: 1.7.2 -> 1.8.0
+Date: Mon, 11 May 2026 16:47:43 +0000
+Message-ID: <519072.patch.d12a69dbe6cc@nixpkgs.nixlore.dev>
 In-Reply-To: <519072@nixpkgs.nixlore.dev>
 References: <519072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/58ac09e223a9409107e6f0a0face1fa608a36cf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/d12a69dbe6cc9a6dd8f47eb4cdc2a24cb9cee810
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/pendulum-project/ntpd-rs/blob/v1.8.0/CHANGELOG.md
 ---
- pkgs/by-name/wa/wayscriber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nt/ntpd-rs/package.nix | 19 ++++---------------
+ 1 file changed, 4 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wayscriber/package.nix b/pkgs/by-name/wa/wayscriber/package.nix
-index 60e0f17b276e..4ddfa8db0296 100644
---- a/pkgs/by-name/wa/wayscriber/package.nix
-+++ b/pkgs/by-name/wa/wayscriber/package.nix
-@@ -10,20 +10,20 @@
+diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
+index 9274495800a5..4e57d83a3731 100644
+--- a/pkgs/by-name/nt/ntpd-rs/package.nix
++++ b/pkgs/by-name/nt/ntpd-rs/package.nix
+@@ -13,16 +13,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wayscriber";
--  version = "0.9.16";
-+  version = "0.9.17";
+   pname = "ntpd-rs";
+-  version = "1.7.2";
++  version = "1.8.0";
  
    src = fetchFromGitHub {
-     owner = "devmobasa";
-     repo = "wayscriber";
+     owner = "pendulum-project";
+     repo = "ntpd-rs";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-gfWvepANARgXXdpTRdAr9zZNfAxwi9icEbvP3AMFsUI=";
-+    hash = "sha256-ylvZ+U8et9McvZrHsJFLoWWAtruQnKMk/5lg4uCw/rg=";
+-    hash = "sha256-xH9Z/aOfqY51GxbJeTidsEIbbKNaqNa/okIInvPKxp0=";
++    hash = "sha256-JeOgXIvn5kVy+KjCpjkR+7di1SYD3hi0dEoVpm5vxDg=";
    };
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     pango
-     libxkbcommon
-   ];
--  cargoHash = "sha256-SqTWkbuW2Dy/e5oCr7G7m/T5/kLpf+ZPKxXKPDeRX9U=";
-+  cargoHash = "sha256-/q4ux2MXDfrqbUfO1M2lykpDl03MTnVS4ottxSgDFEQ=";
-   passthru.updateScript = nix-update-script { };
  
-   meta = {
+-  cargoHash = "sha256-9NeNBoq8OzSUilZVvYC1jL9Mf3pLKAsFBMWiSO/ky7I=";
++  cargoHash = "sha256-rQdLNYa9nyiA7xgi57aDjeSQpa4D7BDW32SVEduSm2U=";
+ 
+   nativeBuildInputs = [
+     pandoc
+@@ -39,18 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=daemon::ntp_source::tests::test_deny_stops_poll"
+     "--skip=daemon::ntp_source::tests::test_timeroundtrip"
+     "--skip=daemon::server::tests::test_server_serves"
+-    "--skip=nts::tests::test_key_exchange_roundtrip_no_cookies"
+-    "--skip=nts::tests::test_keyexchange_fixed_key_no_permission"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key_keep_alive"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_fixed_key_no_permit"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_no_proto_overlap"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_no_upgrade_possible"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_supports"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_upgrading"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_v4"
+-    "--skip=nts::tests::test_keyexchange_roundtrip_v5"
+-    "--skip=nts::tests::test_keyexchange_supports_no_permission"
++    "--skip=daemon::spawn::nts::tests::allow_srv_direct_name_resolution"
+   ];
+ 
+   postPatch = ''
