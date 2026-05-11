@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nutpie: 0.16.9 -> 0.16.10
-Date: Mon, 11 May 2026 20:55:00 +0000
-Message-ID: <519115.merged.1778532900@nixpkgs.nixlore.dev>
-In-Reply-To: <519115@nixpkgs.nixlore.dev>
-References: <519115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratty: init at 0.2.0
+Date: Mon, 11 May 2026 20:56:30 +0000
+Message-ID: <519145.c4425124165@nixpkgs.nixlore.dev>
+In-Reply-To: <519145@nixpkgs.nixlore.dev>
+References: <519145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519115
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519145#issuecomment-4425124165
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bd7f484926a5cbf1056c083c870a83df7a0b192.
+Duplicate of #519090
