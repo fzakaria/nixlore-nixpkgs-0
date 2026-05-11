@@ -1,16 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "oxcl" <oxcl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenEXR has a signed integer overflow (undefined behavior) in undo_pxr24_impl may allow bounds-check bypass in PXR24 decompression
-Date: Sun, 10 May 2026 13:26:14 +0000
-Message-ID: <507889.c4415397312@nixpkgs.nixlore.dev>
-In-Reply-To: <507889@nixpkgs.nixlore.dev>
-References: <507889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Mon, 11 May 2026 06:04:14 +0000
+Message-ID: <507754.c4417971347@nixpkgs.nixlore.dev>
+In-Reply-To: <507754@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507889#issuecomment-4415397312
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4417971347
+X-GitHub-Login: oxcl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unstable: #513704
-Stable: #518700
+what stage is this in? can i help to get it merged faster?
