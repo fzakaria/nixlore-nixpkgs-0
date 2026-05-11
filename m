@@ -1,13 +1,13 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Mon, 11 May 2026 18:38:00 +0000
-Message-ID: <514876.rc3221276285@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 18:42:04 +0000
+Message-ID: <514876.rc3221304325@nixpkgs.nixlore.dev>
 In-Reply-To: <514876.rc3221153044@nixpkgs.nixlore.dev>
 References: <514876@nixpkgs.nixlore.dev> <514876.rc3221153044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3221276285
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3221304325
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Maybe
-```suggestion
-  postPatch = lib.optionalString stdenv.isDarwin ''
-    substituteInPlace Makefile --replace-fail '-Wl,-soname' '-Wl,-install_name'
-  '';
-  
-```
-would work?  The only thing is, I don't know if this applies to both Darwin types.
+lzlib does [this](https://github.com/NixOS/nixpkgs/blob/ac30616519a5037cd877474189dbd7e5f17751df/pkgs/by-name/lz/lzlib/package.nix#L28) and seems to build OK on both `aarch64-darwin` and `x86_64-darwin`.
