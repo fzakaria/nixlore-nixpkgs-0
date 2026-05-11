@@ -1,51 +1,45 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.highdicom: backport series_time validation fix
-Date: Mon, 11 May 2026 14:24:18 +0000
-Message-ID: <519038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.highdicom: backport series_time validation fix
+Date: Mon, 11 May 2026 14:24:19 +0000
+Message-ID: <519038.patch.4cbc234b10b5@nixpkgs.nixlore.dev>
+In-Reply-To: <519038@nixpkgs.nixlore.dev>
+References: <519038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519038/commits/4cbc234b10b56772b9fbc1b3d5335d01ef4d6011
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327142118)](https://hydra.nixos.org/build/327142118)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519038
-base-commit: 6cafe306e52c583545156eef4a82e26148b94065
+ pkgs/development/python-modules/highdicom/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/highdicom/default.nix b/pkgs/development/python-modules/highdicom/default.nix
+index bc0d93d35fd1..08422adc1f49 100644
+--- a/pkgs/development/python-modules/highdicom/default.nix
++++ b/pkgs/development/python-modules/highdicom/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+   pytestCheckHook,
+   numpy,
+   pillow,
+@@ -26,6 +27,14 @@ buildPythonPackage rec {
+     hash = "sha256-Tfy7u5MVapRE24CZLFzTnYChnH9JJ9V7FuUhDoktBFc=";
+   };
+ 
++  patches = [
++    # Fix time-of-day-dependent failure in series_time validation.
++    (fetchpatch2 {
++      url = "https://github.com/ImagingDataCommons/highdicom/commit/e9e3f2514a74b0d4be736cff222c934ef66d67ff.patch";
++      hash = "sha256-48dJAimxXYG0FQouquY5TLXi+3HarS8yx9HoLXiFymM=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+   ];
