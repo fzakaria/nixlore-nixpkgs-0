@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-zfs: 1.2.16 -> 1.2.26
-Date: Mon, 11 May 2026 21:32:58 +0000
-Message-ID: <519092.c4425362961@nixpkgs.nixlore.dev>
-In-Reply-To: <519092@nixpkgs.nixlore.dev>
-References: <519092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttf-tw-moe: 2020-11-14 -> 2026-05-11
+Date: Mon, 11 May 2026 21:34:19 +0000
+Message-ID: <519113.r4267575290@nixpkgs.nixlore.dev>
+In-Reply-To: <519113@nixpkgs.nixlore.dev>
+References: <519113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519092#issuecomment-4425362961
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519113#pullrequestreview-4267575290
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-519092-to-release-25.11 origin/release-25.11
-cd .worktree/backport-519092-to-release-25.11
-git switch --create backport-519092-to-release-25.11
-git cherry-pick -x fd6aad8245543954dc87383b632d7553ed967aa3
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
