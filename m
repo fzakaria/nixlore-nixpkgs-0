@@ -1,15 +1,15 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: 0.4.0 -> 0.4.1
-Date: Mon, 11 May 2026 12:56:03 +0000
-Message-ID: <518827.c4420878963@nixpkgs.nixlore.dev>
-In-Reply-To: <518827@nixpkgs.nixlore.dev>
-References: <518827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.11] python3Packages.gitpython: 3.1.45 -> 3.1.50
+Date: Mon, 11 May 2026 12:57:46 +0000
+Message-ID: <518862.c4420892135@nixpkgs.nixlore.dev>
+In-Reply-To: <518862@nixpkgs.nixlore.dev>
+References: <518862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518827#issuecomment-4420878963
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518862#issuecomment-4420892135
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+That's all pre-existing breakage on release-25.11.
