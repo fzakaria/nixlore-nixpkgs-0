@@ -1,40 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python314Packages.django-haystack: mark broken
-Date: Mon, 11 May 2026 19:59:31 +0000
-Message-ID: <519139.patch.6db9dd742871@nixpkgs.nixlore.dev>
-In-Reply-To: <519139@nixpkgs.nixlore.dev>
-References: <519139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicy-parser-generator: 1.15.0 -> 1.16.0
+Date: Mon, 11 May 2026 20:01:21 +0000
+Message-ID: <519122.c4424550983@nixpkgs.nixlore.dev>
+In-Reply-To: <519122@nixpkgs.nixlore.dev>
+References: <519122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519139/commits/6db9dd7428715630d619e1487af174424facf89c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519122#issuecomment-4424550983
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Crashes in ForkServer and the tests never complete.
----
- pkgs/development/python-modules/django-haystack/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@tobim wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/django-haystack/default.nix b/pkgs/development/python-modules/django-haystack/default.nix
-index ad954d9cd54c..847843fd21e4 100644
---- a/pkgs/development/python-modules/django-haystack/default.nix
-+++ b/pkgs/development/python-modules/django-haystack/default.nix
-@@ -7,6 +7,7 @@
-   geopy,
-   packaging,
-   pysolr,
-+  pythonAtLeast,
-   python-dateutil,
-   requests,
-   setuptools-scm,
-@@ -58,6 +59,8 @@ buildPythonPackage rec {
-   '';
- 
-   meta = {
-+    # crashes in threading during tests
-+    broken = pythonAtLeast "3.14";
-     description = "Pluggable search for Django";
-     homepage = "http://haystacksearch.org/";
-     changelog = "https://github.com/django-haystack/django-haystack/releases/tag/v${version}";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tobim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tobim is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
