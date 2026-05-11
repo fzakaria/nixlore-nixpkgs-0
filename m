@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 3.3.5 -> 3.4.7
-Date: Sun, 10 May 2026 13:14:23 +0000
-Message-ID: <502834.closed.1778418863@nixpkgs.nixlore.dev>
-In-Reply-To: <502834@nixpkgs.nixlore.dev>
-References: <502834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat9: 9.0.115 -> 9.0.117
+Date: Mon, 11 May 2026 21:03:27 +0000
+Message-ID: <502954.c4425170840@nixpkgs.nixlore.dev>
+In-Reply-To: <502954@nixpkgs.nixlore.dev>
+References: <502954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502834
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502954#issuecomment-4425170840
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixes CVE-2026-34500, CVE-2026-34487, CVE-2026-34483, CVE-2026-32990, CVE-2026-29146, CVE-2026-29145, CVE-2026-29129, CVE-2026-25854 and  CVE-2026-24880.
