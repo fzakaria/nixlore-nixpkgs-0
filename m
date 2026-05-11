@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hx-lsp: 0.2.11 -> 0.3.0
-Date: Mon, 11 May 2026 20:47:11 +0000
-Message-ID: <518490.merged.1778532431@nixpkgs.nixlore.dev>
-In-Reply-To: <518490@nixpkgs.nixlore.dev>
-References: <518490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysdl3: 0.9.11b0 -> 0.9.11b1
+Date: Mon, 11 May 2026 20:50:01 +0000
+Message-ID: <518496.merged.1778532601@nixpkgs.nixlore.dev>
+In-Reply-To: <518496@nixpkgs.nixlore.dev>
+References: <518496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518496
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6048f772586e9fdd002d729430c3dc466777552.
+Merged into master as 38809139578a654cd983ef0921764344e8a514e0.
