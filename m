@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runoff: init at 3.1.0-unstable-2026-05-01
-Date: Mon, 11 May 2026 10:07:21 +0000
-Message-ID: <518994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runoff: init at 3.1.0-unstable-2026-05-01
+Date: Mon, 11 May 2026 10:07:22 +0000
+Message-ID: <518994.patch.61dfae2bfb35@nixpkgs.nixlore.dev>
+In-Reply-To: <518994@nixpkgs.nixlore.dev>
+References: <518994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518994/commits/61dfae2bfb3594974e43fb7149d3c17d67648497
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,68 @@ Content-Transfer-Encoding: 8bit
 Active Directory security audit tool
 
 https://github.com/Real-Fruit-Snacks/Runoff
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518994
-base-commit: e1ab349ab8d69be0f0f304dd9813692f558bfe59
+ pkgs/by-name/ru/runoff/package.nix | 54 ++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/ru/runoff/package.nix
+
+diff --git a/pkgs/by-name/ru/runoff/package.nix b/pkgs/by-name/ru/runoff/package.nix
+new file mode 100644
+index 000000000000..0efd1740398a
+--- /dev/null
++++ b/pkgs/by-name/ru/runoff/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "runoff";
++  version = "3.1.0-unstable-2026-05-01";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Real-Fruit-Snacks";
++    repo = "Runoff";
++    rev = "fa566364f641fa0656654de2984919df0ddfc536";
++    hash = "sha256-E5mMI5f9FS4zqiQrMQ5A8OHjhV6vCmH2ZNgjpMr9Z18=";
++  };
++
++  __structuredAttrs = true;
++
++  build-system = with python3.pkgs; [ setuptools ];
++
++  dependencies = with python3.pkgs; [
++    click
++    neo4j
++    pyyaml
++    requests
++    rich
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytest-cov-stub
++    pytest-mock
++    pytestCheckHook
++    types-pyyaml
++    types-requests
++  ];
++
++  pythonImportsCheck = [ "runoff" ];
++
++  disabledTests = [
++    # rich.errors.MissingStyle: Failed to get style 'warn'...
++    "test_with_results"
++  ];
++
++  meta = {
++    description = "Active Directory security audit tool";
++    homepage = "https://github.com/Real-Fruit-Snacks/Runoff";
++    changelog = "https://github.com/Real-Fruit-Snacks/Runoff/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "runoff";
++  };
++})
