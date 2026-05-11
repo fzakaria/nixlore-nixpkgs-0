@@ -1,10 +1,12 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] expat: 2.8.0 -> 2.8.1
-Date: Mon, 11 May 2026 21:53:06 +0000
-Message-ID: <519165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] expat: 2.8.0 -> 2.8.1
+Date: Mon, 11 May 2026 21:53:07 +0000
+Message-ID: <519165.patch.fe1ca2c575fa@nixpkgs.nixlore.dev>
+In-Reply-To: <519165@nixpkgs.nixlore.dev>
+References: <519165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519165/commits/fe1ca2c575fa37169ccb114ffc9a5581aa44860d
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,30 @@ Content-Transfer-Encoding: 8bit
 Changelog: https://github.com/libexpat/libexpat/blob/R_2_8_1/expat/Changes
 Diff: https://github.com/libexpat/libexpat/compare/R_2_8_0...R_2_8_1
 
-Fixes: https://github.com/advisories/GHSA-r396-2q2c-pjhr
-
-Backport will depend on #514025
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`. (in progress)
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2026-45186
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519165
-base-commit: eb68fe007d991d3a8fd9f0c8d021d24873ffa8f3
+ pkgs/by-name/ex/expat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
+index cf55e71a2037..78ff9e9253b0 100644
+--- a/pkgs/by-name/ex/expat/package.nix
++++ b/pkgs/by-name/ex/expat/package.nix
+@@ -18,7 +18,7 @@
+ # files.
+ 
+ let
+-  version = "2.8.0";
++  version = "2.8.1";
+   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     url =
+       with finalAttrs;
+       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
+-    hash = "sha256-o3v64KqXdb2FIevYXcRW1Ibw/zETj2yR/ZAupzJiRUI=";
++    hash = "sha256-ELGV7ngWCpCDiBgKj+NgPU6aEvR1X79fOBayOp11DaA=";
+   };
+ 
+   strictDeps = true;
