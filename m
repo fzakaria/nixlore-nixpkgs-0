@@ -1,33 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drafolin" <drafolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-azuretools.vscode-bicep: 0.42.1 -> 0.43.8
-Date: Mon, 11 May 2026 05:53:53 +0000
-Message-ID: <518935.patch.da20a2fea6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <518935@nixpkgs.nixlore.dev>
-References: <518935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tonearm: add auto-update script
+Date: Mon, 11 May 2026 05:56:34 +0000
+Message-ID: <518936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518935/commits/da20a2fea6f212f3628d35ae79bc64d28aec8761
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518936
+X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-azuretools.vscode-bicep/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated tonearm to 1.4.1 to follow upstream
+- Changed version string to "1.4.1"
+- Added `passthru.updateScript` to automate subsequent version bumps, allowing for faster integration
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix b/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
-index 2542e6c955c8..60a20f2ae3cc 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-bicep/default.nix
-@@ -10,8 +10,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ms-azuretools";
-     name = "vscode-bicep";
--    version = "0.42.1";
--    hash = "sha256-rlLR/95DcxwkLxvyJgt3ptBvelL5VCIQvDl72eqk63s=";
-+    version = "0.43.8";
-+    hash = "sha256-OweBVc8s+CEaCW4IZu43HaXOAL/PBjnunCEoPsq0pI0=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518936
+base-commit: b85f6514818e65f39f1fe9e4a1c3f5919714aebc
