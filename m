@@ -1,21 +1,30 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
-Date: Sun, 10 May 2026 21:01:41 +0000
-Message-ID: <508784.c4416338115@nixpkgs.nixlore.dev>
-In-Reply-To: <508784@nixpkgs.nixlore.dev>
-References: <508784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gram: init at 2.1.0
+Date: Mon, 11 May 2026 06:01:18 +0000
+Message-ID: <508631.c4417958560@nixpkgs.nixlore.dev>
+In-Reply-To: <508631@nixpkgs.nixlore.dev>
+References: <508631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4416338115
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508631#issuecomment-4417958560
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of my ZFS pools broke but Netdata did not notify me. Added an extra patch to disable executable path validation for executables located in `/nix/store`. This was introduced in `v2.10.0` netdata/netdata@f6f0b6f137905cdec4d7b79300dc767bc5ece84a.
+## `nixpkgs-review` result
 
-```
-> ./libexec/netdata/plugins.d/go.d.plugin -c /etc/netdata/conf.d -d -m zfspool
-...
-ERR jobruntime/job_v1.go:247 init failed: zpool exec initialization: directory /nix/store must not be writable by group/others (current permissions: dtrwxrwxr-x / 0775) collector=zfspool job=local config_source="user/file reader"
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508631`
+Commit: `d3dfd42df58b085ae658332729a42c0978f1a61c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gram
+- gram.remote_server
+
+Mainly built to test `gram` itself, but thought when I already built it, I can post the results as well...
