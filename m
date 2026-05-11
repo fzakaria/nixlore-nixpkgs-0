@@ -1,30 +1,23 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zsh-simple-abbreviations: init at v1.1.0
-Date: Mon, 11 May 2026 17:01:21 +0000
-Message-ID: <515631.rc3220707201@nixpkgs.nixlore.dev>
-In-Reply-To: <515631.patch.763fbac26b36@nixpkgs.nixlore.dev>
-References: <515631@nixpkgs.nixlore.dev> <515631.patch.763fbac26b36@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 17:01:55 +0000
+Message-ID: <515631.r4265690235@nixpkgs.nixlore.dev>
+In-Reply-To: <515631@nixpkgs.nixlore.dev>
+References: <515631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515631#discussion_r3220707201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515631#pullrequestreview-4265690235
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsh-simple-abbreviations/package.nix b/pkgs/by-name/zs/zsh-simple-abbreviations/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  '';
-> +
-> +  passthru.updateScript = gitUpdater {
-> +    rev-prefix = "v";
-> +  };
-> +
-> +  meta = {
-> +    description = "A simple manager for abbreviations in Z shell (Zsh).";
+Changes requested.
 
-```suggestion
-    description = "Simple manager for abbreviations in Z shell (Zsh)";
-```
-Descriptions should not start with an article or end with punctation
+Welcome to Nixpkgs! Thanks for working on this.
+
+Your code looks nearly ready; I've left just a few minor comments. Please squash your tweaks to the package into just a single commit creating it. (Your commit adding you as a maintainer should remain separate).
+
+I am a bit concerned that this package might not meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. You could include a flake.nix file to make it easier to install and track separately from nixpkgs.
