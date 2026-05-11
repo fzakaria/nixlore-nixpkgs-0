@@ -1,44 +1,71 @@
-From: "Antoine Cotten" <hello@acotten.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuzzel: search for pixmaps in /run/current-system
-Date: Mon, 11 May 2026 15:03:40 +0000
-Message-ID: <519051.patch.417d5a4f81a2@nixpkgs.nixlore.dev>
-In-Reply-To: <519051@nixpkgs.nixlore.dev>
-References: <519051@nixpkgs.nixlore.dev>
+Subject: openjdk: CVE-2026-22016
+Date: Mon, 11 May 2026 15:04:22 +0000
+Message-ID: <519052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519051/commits/417d5a4f81a202490cc768938a6d5a17aa17fd30
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519052
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since version 1.12.0, fuzzel no longer looks for icons in the pixmaps
-sub-directory of each XDG data dir[1][2].
+### Nixpkgs version
 
-This commit appends /run/current-system/sw/share/pixmaps to the list of
-searched directories, so that NixOS' pixmaps icons can be displayed
-along with the ones from non-NixOS distros.
+- Unstable (26.05)
 
-[1]: https://codeberg.org/dnkl/fuzzel/commit/e071a61937234e27af20b06170d0c36a67d3203d
-[2]: https://codeberg.org/dnkl/fuzzel/commit/07d77fd0ffce39c81fd315b7db4ac79fb5ecf356
+### Describe the bug
+
+CVE-2026-22016 - https://github.com/advisories/GHSA-9m62-hmpm-rr2m 7.5/10 High
+
+### Steps to reproduce
+
+java --version
+21.0.10
+
+### Expected behaviour
+
+Package needs to be updated from 21.0.10 to 21.0.11 (released 2026-04-23)
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/openjdk/21/source.json latest currently available in Master is 21.0.10+7
+
+### Notify maintainers
+
+FYI: @Infinidoge @FliegendeWurst @chayleaf @tomodachi94 @msgilligan
+
 ---
- pkgs/by-name/fu/fuzzel/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
-index 5daea3dd9a1c..54c0a00f869b 100644
---- a/pkgs/by-name/fu/fuzzel/package.nix
-+++ b/pkgs/by-name/fu/fuzzel/package.nix
-@@ -70,6 +70,12 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonOption "svg-backend" (if svgSupport then svgBackend else "none"))
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace icon.c \
-+      --replace-fail '"/usr/share/pixmaps", NULL' \
-+                     '"/usr/share/pixmaps", "/run/current-system/sw/share/pixmaps", NULL'
-+  '';
-+
-   meta = {
-     changelog = "https://codeberg.org/dnkl/fuzzel/releases/tag/${finalAttrs.version}";
-     description = "Wayland-native application launcher, similar to rofi’s drun mode";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519052
