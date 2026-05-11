@@ -1,27 +1,19 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Switch Prometheus to RFC42
-Date: Tue, 28 Apr 2026 16:48:33 +0000
-Message-ID: <471743.rc3155814032@nixpkgs.nixlore.dev>
-In-Reply-To: <471743.rc3105301267@nixpkgs.nixlore.dev>
-References: <471743@nixpkgs.nixlore.dev> <471743.rc3105301267@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 16:09:28 +0000
+Message-ID: <471743.r4265335809@nixpkgs.nixlore.dev>
+In-Reply-To: <471743@nixpkgs.nixlore.dev>
+References: <471743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471743#discussion_r3155814032
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471743#pullrequestreview-4265335809
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-> @@ -1806,79 +239,101 @@ in
-> [...]
-> +                  '';
-> +
-> +                  static_configs = mkOption {
-> +                    description = ''
-> +                      A list of targets and a common label set for them.
-> +                      It is the canonical way to specify static targets in a scrape configuration.
-> +
-> +                      See the [Prometheus `<static_config>` documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#static_config) a list of targets and a common label set for them. It is the canonical way to specify static targets in a scrape configuration.)
+Approved.
 
-Thanks, done!
+Looks good to me now. Thanks for porting this across. 👍
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
