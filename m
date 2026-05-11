@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 1.4.5 -> 1.5.0
-Date: Mon, 11 May 2026 21:07:20 +0000
-Message-ID: <518787.merged.1778533640@nixpkgs.nixlore.dev>
-In-Reply-To: <518787@nixpkgs.nixlore.dev>
-References: <518787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycaption: 2.2.21 -> 2.2.22
+Date: Mon, 11 May 2026 21:07:52 +0000
+Message-ID: <518972.r4267422156@nixpkgs.nixlore.dev>
+In-Reply-To: <518972@nixpkgs.nixlore.dev>
+References: <518972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518972#pullrequestreview-4267422156
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dce6e425a700068d93eb7ef27ca7567f0bca78e8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
