@@ -1,31 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] formats/plist: support base64 encoded binary data
-Date: Mon, 11 May 2026 08:37:45 +0000
-Message-ID: <518660.rc3217405887@nixpkgs.nixlore.dev>
-In-Reply-To: <518660.patch.e4b1c17ce194@nixpkgs.nixlore.dev>
-References: <518660@nixpkgs.nixlore.dev> <518660.patch.e4b1c17ce194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tirith: 0.2.12 -> 0.3.1
+Date: Mon, 11 May 2026 08:38:01 +0000
+Message-ID: <518701.rc3217407215@nixpkgs.nixlore.dev>
+In-Reply-To: <518701.patch.f62620fa3d60@nixpkgs.nixlore.dev>
+References: <518701@nixpkgs.nixlore.dev> <518701.patch.f62620fa3d60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518660#discussion_r3217405887
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518701#discussion_r3217407215
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1043,6 +1043,15 @@ rec {
-> [...]
-> 
-> +  # A value produced by `lib.generators.mkPlistData`
-> +  plistData = mkOptionType {
-> +    name = "plistData";
-> +    description = "plist <data> value";
-> +    descriptionClass = "noun";
-> +    check = x: x._type or null == "plistData" && isString (x.base64 or null);
-> +    merge = mergeEqualOption;
+> diff --git a/pkgs/by-name/ti/tirith/package.nix b/pkgs/by-name/ti/tirith/package.nix
+> @@ -34,6 +39,7 @@ rustPlatform.buildRustPackage (final: {
+>    ];
+>    nativeInstallCheckInputs = [ versionCheckHook ];
+>    doInstallCheck = true;
+> +  __darwinAllowLocalNetworking = true;
 
-If you want to check the validity of the base64, it'd be best to do it in merge using a regex.
-- Doesn't need backtracking or a more complicated `merge.v2` implementation
-- Can emit a custom error with `throw`
-
-Does the `generate` derivation check the syntax?
+Why did this need to be added?
