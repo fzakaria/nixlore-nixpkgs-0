@@ -1,15 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "hallettj" <hallettj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea-actions-runner: re-register on token change
-Date: Mon, 11 May 2026 16:06:17 +0000
-Message-ID: <516679.merged.1778515577@nixpkgs.nixlore.dev>
-In-Reply-To: <516679@nixpkgs.nixlore.dev>
-References: <516679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: fix to allow overlay changes to affect queries packages
+Date: Mon, 11 May 2026 21:32:22 +0000
+Message-ID: <516929.c4425359602@nixpkgs.nixlore.dev>
+In-Reply-To: <516929@nixpkgs.nixlore.dev>
+References: <516929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516679
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516929#issuecomment-4425359602
+X-GitHub-Login: hallettj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e41223002623cc343258d32446ad880b19b557ac.
+Thanks for all the feedback everyone!
+
+@PerchunPak I made the change to remove the `.src` reference. I agree, that is the less surprising option. Thanks for verifying that it does not change `.withAllGrammars`!
+
+@mrcjkb I don't see a good way to patch the queries packages individually. The problem is that the recommended use is to install either the `withAllGrammars` meta-package, or to use `withPlugins` to build a custom meta-package. Both cases reference queries packages via local variables in `pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix`, and those are the references that are currently defined via `super`.
