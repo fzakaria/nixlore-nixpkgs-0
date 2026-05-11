@@ -1,19 +1,15 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pymupdf: 1.27.2.2 -> 1.27.2.3
-Date: Sun, 10 May 2026 22:13:06 +0000
-Message-ID: <514261.r4259985852@nixpkgs.nixlore.dev>
-In-Reply-To: <514261@nixpkgs.nixlore.dev>
-References: <514261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.prefect: 3.5.0 -> 3.7.0
+Date: Mon, 11 May 2026 08:17:49 +0000
+Message-ID: <514306.merged.1778487469@nixpkgs.nixlore.dev>
+In-Reply-To: <514306@nixpkgs.nixlore.dev>
+References: <514306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514261#pullrequestreview-4259985852
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514306
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice, thanks for the fixes and linking to upstream issues! The new `pipcl` package also looks nice and straightforward, and I double-checked that its `license` is correct.
-
-Reviewed-by: samestep <samestep@users.noreply.github.com>
+Merged into master as 754699cb8a335870f619560eeca9c2ec5786cd52.
