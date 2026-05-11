@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-pinyin-minecraft: 0.1.20260325 -> 0.1.20260507
-Date: Mon, 11 May 2026 20:05:11 +0000
-Message-ID: <518446.r4267014149@nixpkgs.nixlore.dev>
-In-Reply-To: <518446@nixpkgs.nixlore.dev>
-References: <518446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xray: 26.2.6 -> 26.3.27
+Date: Mon, 11 May 2026 20:06:41 +0000
+Message-ID: <518422.merged.1778530001@nixpkgs.nixlore.dev>
+In-Reply-To: <518422@nixpkgs.nixlore.dev>
+References: <518422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518446#pullrequestreview-4267014149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518422
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 6229aa4384a02dcd140add625de97db3b3802e67.
