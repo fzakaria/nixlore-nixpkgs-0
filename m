@@ -1,34 +1,56 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mesa: drop a patch applied in 26.1.1
-Date: Mon, 11 May 2026 23:33:12 +0000
-Message-ID: <519195.patch.8ddb5bfe36bb@nixpkgs.nixlore.dev>
-In-Reply-To: <519195@nixpkgs.nixlore.dev>
-References: <519195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.11 -> 0.11.13
+Date: Mon, 11 May 2026 23:34:54 +0000
+Message-ID: <519186.c4426020048@nixpkgs.nixlore.dev>
+In-Reply-To: <519186@nixpkgs.nixlore.dev>
+References: <519186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519195/commits/8ddb5bfe36bb9b00c51c9319cba661a21b33a161
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519186#issuecomment-4426020048
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We got that since merge dd1e8dbab21c7870d3b6fff31d8f8e3030443493
----
- pkgs/development/libraries/mesa/darwin.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/mesa/darwin.nix b/pkgs/development/libraries/mesa/darwin.nix
-index 4487094b5ac0..d683cc3bfe89 100644
---- a/pkgs/development/libraries/mesa/darwin.nix
-+++ b/pkgs/development/libraries/mesa/darwin.nix
-@@ -64,10 +64,6 @@ stdenv.mkDerivation {
-     # checking for `swrast_dri.dylib`, which isn’t what will be created.
-     substituteInPlace bin/install_megadrivers.py \
-       --replace-fail "            while ext != '.' + args.libname_suffix" "            while ext != '.so'"
--
--    # Use `st_mtimespec` on Darwin instead of `st_mtim`.
--    substituteInPlace src/gallium/drivers/llvmpipe/lp_context.c \
--      --replace-fail 'st_mtim.' 'st_mtimespec.'
-   '';
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519186 --package uv --package uv.tests`
+Commit: `4aa1f3bdd3990dda722263f0eabee915bbfaaaf2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
