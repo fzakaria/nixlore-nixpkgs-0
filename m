@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canaille: fix tests with authlib 1.7
-Date: Mon, 11 May 2026 10:07:46 +0000
-Message-ID: <518413.merged.1778494066@nixpkgs.nixlore.dev>
-In-Reply-To: <518413@nixpkgs.nixlore.dev>
-References: <518413@nixpkgs.nixlore.dev>
+Subject: Re: bottles: fvs2 error
+Date: Mon, 11 May 2026 10:19:00 +0000
+Message-ID: <518129.c4419669845@nixpkgs.nixlore.dev>
+In-Reply-To: <518129@nixpkgs.nixlore.dev>
+References: <518129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518413
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518129#issuecomment-4419669845
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c90770a031b4dfa969b3dd7bb0d4f2f0e3ce1233.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/511314.
+
+Please ping maintainers in the future.
