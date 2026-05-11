@@ -1,64 +1,33 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] writeTextFile: use `installPhase` and `installCheckPhase`, customisable via `derivationArgs`
-Date: Mon, 11 May 2026 21:18:01 +0000
-Message-ID: <514080.c4425269517@nixpkgs.nixlore.dev>
-In-Reply-To: <514080@nixpkgs.nixlore.dev>
-References: <514080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall-proxy: 0.17.13 -> 0.17.14
+Date: Mon, 11 May 2026 21:45:06 +0000
+Message-ID: <514102.r4267627489@nixpkgs.nixlore.dev>
+In-Reply-To: <514102@nixpkgs.nixlore.dev>
+References: <514102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514080#issuecomment-4425269517
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514102#pullrequestreview-4267627489
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Starts correctly.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 514080 --package tests.trivial-builders.writeTextFile`
-Commit: `c0a08aa183640e3bdf8be508fe20d601f9d9cd54`
+Command: `nixpkgs-review pr 514102`
+Commit: `64381b15766f2f5d3f7f4df365f3c26052d33bcf`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 1 package built:
 
-- tests.trivial-builders.writeTextFile.deprecated-checkPhase-compatibility
-- tests.trivial-builders.writeTextFile.deprecated-checkPhase-mitigated-by-empty-string
-- tests.trivial-builders.writeTextFile.deprecated-checkPhase-mitigated-by-null
-- tests.trivial-builders.writeTextFile.deprecated-checkPhase-no-repeat
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-compatibility
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-mitigated-by-empty-string
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-mitigated-by-null
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-no-repeat
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-no-repeat-with-checkPhase
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-compatibility
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-mitigated-by-empty-string
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-mitigated-by-null
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-no-repeat
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-no-repeat-with-checkPhase
-- tests.trivial-builders.writeTextFile.different-exe-name
-- tests.trivial-builders.writeTextFile.weird-name
+- heimdall-proxy
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- tests.trivial-builders.writeTextFile.deprecated-checkPhase-compatibility
-- tests.trivial-builders.writeTextFile.deprecated-checkPhase-mitigated-by-empty-string
-- tests.trivial-builders.writeTextFile.deprecated-checkPhase-mitigated-by-null
-- tests.trivial-builders.writeTextFile.deprecated-checkPhase-no-repeat
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-compatibility
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-mitigated-by-empty-string
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-mitigated-by-null
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-no-repeat
-- tests.trivial-builders.writeTextFile.deprecated-postCheck-no-repeat-with-checkPhase
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-compatibility
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-mitigated-by-empty-string
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-mitigated-by-null
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-no-repeat
-- tests.trivial-builders.writeTextFile.deprecated-preCheck-no-repeat-with-checkPhase
-- tests.trivial-builders.writeTextFile.different-exe-name
-- tests.trivial-builders.writeTextFile.weird-name
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
