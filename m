@@ -1,36 +1,17 @@
-From: "Ronan-Alexandre Cherrueau" <RonanCherrueau@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.zenburn: add license
-Date: Mon, 11 May 2026 12:12:47 +0000
-Message-ID: <519018.patch.ff43a3c43a85@nixpkgs.nixlore.dev>
-In-Reply-To: <519018@nixpkgs.nixlore.dev>
-References: <519018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/periodic-merges: integrate with staging-26.05
+Date: Mon, 11 May 2026 12:16:08 +0000
+Message-ID: <518976.r4263524287@nixpkgs.nixlore.dev>
+In-Reply-To: <518976@nixpkgs.nixlore.dev>
+References: <518976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519018/commits/ff43a3c43a85b972495043995d3391d0ddb0d141
-X-GitHub-Login: rcherrueau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518976#pullrequestreview-4263524287
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #516769
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index c759a6e3d6db..f6a09e7ed277 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5729,6 +5729,12 @@ assertNoAdditions {
-     ];
-   };
- 
-+  zenburn = super.zenburn.overrideAttrs (old: {
-+    meta = old.meta // {
-+      license = lib.licenses.gpl3Only;
-+    };
-+  });
-+
-   zig-vim = super.zig-vim.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.mit;
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
