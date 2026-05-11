@@ -1,48 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "30350n" <30350n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] tofu-ls: 0.4.1 -> 0.4.2
-Date: Mon, 11 May 2026 16:47:02 +0000
-Message-ID: <519072.patch.c4a1a6e6c1a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] hoppscotch: 26.3.1-0 -> 26.4.0-0 (#518643)
+Date: Mon, 11 May 2026 16:47:03 +0000
+Message-ID: <519072.patch.4fe4ce5ad7f8@nixpkgs.nixlore.dev>
 In-Reply-To: <519072@nixpkgs.nixlore.dev>
 References: <519072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/c4a1a6e6c1a171dbe73442ad878338e77908af3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/4fe4ce5ad7f8f86e769f8a1722776a764a8366e2
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tofu-ls/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/to/tofu-ls/package.nix b/pkgs/by-name/to/tofu-ls/package.nix
-index 68f67fff9ac8..151811fe2962 100644
---- a/pkgs/by-name/to/tofu-ls/package.nix
-+++ b/pkgs/by-name/to/tofu-ls/package.nix
-@@ -8,13 +8,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tofu-ls";
--  version = "0.4.1";
-+  version = "0.4.2";
-+
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "opentofu";
-     repo = "tofu-ls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-C38Iqk+1TplSeoZcdhskdtGYUqK1ABtInXQkPDnGCsg=";
-+    hash = "sha256-B7y22tmD8PLO4FRI0rskffRQAZu8Kvi8TyzmjCYsWs8=";
-   };
- 
-   vendorHash = "sha256-Uq/4rd3OvCBhp53MEMLiWL/V6hkygwdBLSN8Wzwqoew=";
-@@ -48,6 +50,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "OpenTofu Language Server";
-     homepage = "https://github.com/opentofu/tofu-ls";
-+    changelog = "https://github.com/opentofu/tofu-ls/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     mainProgram = "tofu-ls";
+[nixlore: commit 4fe4ce5ad7f8f86e769f8a1722776a764a8366e2 is a merge and has no patch of its own.]
