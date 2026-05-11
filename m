@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkannwischer" <mkannwischer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traccar: 6.13.0 -> 6.13.3
-Date: Mon, 11 May 2026 11:24:56 +0000
-Message-ID: <519008.patch.c9b268ee8dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <519008@nixpkgs.nixlore.dev>
-References: <519008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] slothy: init at 0.2.0
+Date: Mon, 11 May 2026 11:26:51 +0000
+Message-ID: <518986.c4420245136@nixpkgs.nixlore.dev>
+In-Reply-To: <518986@nixpkgs.nixlore.dev>
+References: <518986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519008/commits/c9b268ee8dc0ffa6c78700a80cce8dd9d37ec52f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518986#issuecomment-4420245136
+X-GitHub-Login: mkannwischer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/traccar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
-index 856a07b8d20e..d91f3869b083 100644
---- a/pkgs/by-name/tr/traccar/package.nix
-+++ b/pkgs/by-name/tr/traccar/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "traccar";
--  version = "6.13.0";
-+  version = "6.13.3";
-   nativeBuildInputs = [ pkgs.makeWrapper ];
- 
-   src = fetchzip {
-     stripRoot = false;
-     url = "https://github.com/traccar/traccar/releases/download/v${version}/traccar-other-${version}.zip";
--    hash = "sha256-nrAT/ewMpRXTN7bTU02VIJ4YoK5yvgfVZqMvQ1fXPo8=";
-+    hash = "sha256-QQJ3+QByXkdfGBPA38F8+sQ72NnRbet6zcD3K82JLbI=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518986`
+Commit: `ffc7d8e04b5cbd11472ed323f093b757825a10da`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- librelane
+- librelane.dist
+- openroad
+- or-tools
+- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
+- python313Packages.slothy
+- python313Packages.slothy.dist
+- slothy
+- slothy.dist
