@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coroot: 1.19.7 -> 1.20.2
-Date: Mon, 11 May 2026 21:41:14 +0000
-Message-ID: <519162.patch.b85b42abfddc@nixpkgs.nixlore.dev>
-In-Reply-To: <519162@nixpkgs.nixlore.dev>
-References: <519162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
+Date: Mon, 11 May 2026 21:41:38 +0000
+Message-ID: <519117.rc3222318982@nixpkgs.nixlore.dev>
+In-Reply-To: <519117.rc3222010199@nixpkgs.nixlore.dev>
+References: <519117@nixpkgs.nixlore.dev> <519117.rc3222010199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519162/commits/b85b42abfddc6cfe66961d6cb6a34ea19324a10a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3222318982
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coroot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/${finalAttrs.meta.mainProgram}" \
+> +      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
+> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
+> +  '';
+> +
+> +  passthru.updateScript = gitUpdater { };
 
-diff --git a/pkgs/by-name/co/coroot/package.nix b/pkgs/by-name/co/coroot/package.nix
-index df3f4af94c53..aa3966a12955 100644
---- a/pkgs/by-name/co/coroot/package.nix
-+++ b/pkgs/by-name/co/coroot/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "coroot";
--  version = "1.19.7";
-+  version = "1.20.2";
- 
-   src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-eMN0n+kXN49o7oCjWAa3kPDAEksvGroRLrfFEVdPORE=";
-+    hash = "sha256-c+O0nV9b1hSKP+/atJpUihr8ZkMNCwIok4Ldmm+ivmA=";
-   };
- 
--  vendorHash = "sha256-DCdrE8UYkuUN+rUuxVSGbAnAeLivZ2Xp8xjM+56ZF+A=";
-+  vendorHash = "sha256-npMQah59pJqF6wgD2dlEleneIZbP/atDGEpjjb+KCpI=";
-   npmDeps = fetchNpmDeps {
-     src = "${finalAttrs.src}/front";
-     hash = "sha256-5N4dmtKdZgwulqxFHYKhnHOYAg0gnb/rzVVcmzjYFUg=";
+From nix-update repo:
+
+> automatically figure out the latest version of packages from:
+BitBucket
+Codeberg
+crates.io
+Gitea
+GitHub
+GitLab
+PyPi
+RubyGems.org
+Sourcehut
+Savannah
+
+The gpu-screen-recoder repos are hosted using cgit, so it doesn't work here.
