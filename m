@@ -1,13 +1,13 @@
-From: "thomas-zahner" <thomas-zahner@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lychee: 0.23.0 -> 0.24.1
-Date: Mon, 11 May 2026 08:03:59 +0000
-Message-ID: <514684.rc3217217062@nixpkgs.nixlore.dev>
-In-Reply-To: <514684.patch.71a39baee8b1@nixpkgs.nixlore.dev>
-References: <514684@nixpkgs.nixlore.dev> <514684.patch.71a39baee8b1@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 08:24:44 +0000
+Message-ID: <514684.rc3217335729@nixpkgs.nixlore.dev>
+In-Reply-To: <514684.rc3217217062@nixpkgs.nixlore.dev>
+References: <514684@nixpkgs.nixlore.dev> <514684.rc3217217062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514684#discussion_r3217217062
-X-GitHub-Login: thomas-zahner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514684#discussion_r3217335729
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -        lychee --offline --config $configFile $site
 > +        lychee --offline --config $configFile "''${extraArgs[@]}" $site
 
-What is the meaning of `''` in `"''${extraArgs[@]}"`? Is this intentional?
+Yes, the escape creates the correct `"${extraArgs[@]}"` bash syntax that references the sequence of unsplit contents.
+`''${` is the escape code for `${` in a Nix `''`-string. It extends the "end quote" sequence in order not to steal more syntax than necessary from the literal's contents.
