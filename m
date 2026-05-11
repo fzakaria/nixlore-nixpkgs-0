@@ -1,31 +1,86 @@
 From: "Matthias J. Kannwischer" <matthias@zerorisc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] or-tools: fix darwin install_name
-Date: Mon, 11 May 2026 09:26:09 +0000
-Message-ID: <518986.patch.ca06979777e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.ortools: extract into separate buildPythonPackage
+Date: Mon, 11 May 2026 09:26:10 +0000
+Message-ID: <518986.patch.25390f553653@nixpkgs.nixlore.dev>
 In-Reply-To: <518986@nixpkgs.nixlore.dev>
 References: <518986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518986/commits/ca06979777e83eafe49af098ead51006b0698b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518986/commits/25390f553653695cecc20d6f1cb0297f14e5a023
 X-GitHub-Login: mkannwischer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/or-tools/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/ortools/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 48 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/ortools/default.nix
 
-diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
-index 90754354a478..eb312fbff8cc 100644
---- a/pkgs/by-name/or/or-tools/package.nix
-+++ b/pkgs/by-name/or/or-tools/package.nix
-@@ -137,6 +137,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     (lib.cmakeBool "CMAKE_MACOSX_RPATH" false)
-+    (lib.cmakeFeature "CMAKE_INSTALL_NAME_DIR" "${placeholder "out"}/lib")
-+    (lib.cmakeBool "CMAKE_BUILD_WITH_INSTALL_NAME_DIR" true)
-   ];
+diff --git a/pkgs/development/python-modules/ortools/default.nix b/pkgs/development/python-modules/ortools/default.nix
+new file mode 100644
+index 000000000000..7a5a3d7169bf
+--- /dev/null
++++ b/pkgs/development/python-modules/ortools/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  lndir,
++  or-tools,
++  immutabledict,
++  numpy,
++  pandas,
++  protobuf,
++}:
++
++buildPythonPackage {
++  pname = "ortools";
++  inherit (or-tools) version;
++  format = "other";
++
++  src = or-tools.python;
++
++  dontBuild = true;
++
++  nativeBuildInputs = [ lndir ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out
++    lndir -silent $src $out
++    runHook postInstall
++  '';
++
++  propagatedBuildInputs = [
++    immutabledict
++    numpy
++    pandas
++    protobuf
++  ];
++
++  pythonImportsCheck = [
++    "ortools"
++    "ortools.sat.python.cp_model"
++  ];
++
++  meta = or-tools.meta // {
++    description = "Python bindings for Google's or-tools";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 73ea6e0ad256..ff35a71a67ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12024,7 +12024,9 @@ self: super: with self; {
  
-   strictDeps = true;
+   ormsgpack = callPackage ../development/python-modules/ormsgpack { };
+ 
+-  ortools = (toPythonModule (pkgs.or-tools.override { python3 = self.python; })).python;
++  ortools = callPackage ../development/python-modules/ortools {
++    or-tools = pkgs.or-tools.override { python3 = self.python; };
++  };
+ 
+   oru = callPackage ../development/python-modules/oru { };
+ 
