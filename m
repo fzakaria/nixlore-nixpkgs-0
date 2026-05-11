@@ -1,158 +1,180 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/43] gdbgui: migrate to by-name
-Date: Mon, 11 May 2026 22:15:54 +0000
-Message-ID: <519173.patch.a3e0c1cdf388@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/43] mavproxy: migrate to by-name
+Date: Mon, 11 May 2026 22:15:55 +0000
+Message-ID: <519173.patch.336a00aa4669@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/a3e0c1cdf388f50266e35d762bd5c5ca38751f0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/336a00aa4669b8caa092054314f2bc8c6e3874fe
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gd/gdbgui/package.nix            | 53 +++++++++++++++++
- .../development/tools/misc/gdbgui/default.nix | 58 -------------------
+ .../science/robotics/mavproxy/default.nix     | 72 -------------------
+ pkgs/by-name/ma/mavproxy/package.nix          | 61 ++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 53 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/by-name/gd/gdbgui/package.nix
- delete mode 100644 pkgs/development/tools/misc/gdbgui/default.nix
+ 3 files changed, 61 insertions(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/science/robotics/mavproxy/default.nix
+ create mode 100644 pkgs/by-name/ma/mavproxy/package.nix
 
-diff --git a/pkgs/by-name/gd/gdbgui/package.nix b/pkgs/by-name/gd/gdbgui/package.nix
-new file mode 100644
-index 000000000000..21943f5672eb
---- /dev/null
-+++ b/pkgs/by-name/gd/gdbgui/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchPypi,
-+  gdb,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "gdbgui";
-+
-+  version = "0.15.3.0";
-+  format = "setuptools";
-+
-+  buildInputs = [ gdb ];
-+  propagatedBuildInputs = [
-+    python3Packages.eventlet
-+    python3Packages.flask-compress
-+    python3Packages.flask-socketio
-+    python3Packages.pygdbmi
-+    python3Packages.pygments
-+  ];
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-/HyFE0JnoN03CDyCQCo/Y9RyH4YOMoeB7khReIb8t7Y=";
-+  };
-+
-+  postPatch = ''
-+    echo ${version} > gdbgui/VERSION.txt
-+    # relax version requirements
-+    sed -i 's/==.*$//' requirements.txt
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/gdbgui \
-+      --prefix PATH : ${lib.makeBinPath [ gdb ]}
-+  '';
-+
-+  # tests do not work without stdout/stdin
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Browser-based frontend for GDB";
-+    mainProgram = "gdbgui";
-+    homepage = "https://www.gdbgui.com/";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      yrashk
-+      dump_stack
-+    ];
-+  };
-+}
-diff --git a/pkgs/development/tools/misc/gdbgui/default.nix b/pkgs/development/tools/misc/gdbgui/default.nix
+diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
 deleted file mode 100644
-index 0998ecaa38ba..000000000000
---- a/pkgs/development/tools/misc/gdbgui/default.nix
+index d7f077670950..000000000000
+--- a/pkgs/applications/science/robotics/mavproxy/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
+-  stdenv,
 -  lib,
+-  billiard,
 -  buildPythonApplication,
--  fetchPypi,
--  gdb,
--  eventlet,
--  flask-compress,
--  flask-socketio,
--  pygdbmi,
--  pygments,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  gnureadline,
+-  lxml,
+-  matplotlib,
+-  numpy,
+-  opencv-python,
+-  pymavlink,
+-  pynmeagps,
+-  pyserial,
+-  setuptools,
+-  versionCheckHook,
+-  wxpython,
 -}:
 -
 -buildPythonApplication rec {
--  pname = "gdbgui";
+-  pname = "MAVProxy";
+-  version = "1.8.74";
+-  pyproject = true;
 -
--  version = "0.15.3.0";
--  format = "setuptools";
+-  src = fetchFromGitHub {
+-    owner = "ArduPilot";
+-    repo = "MAVProxy";
+-    tag = "v${version}";
+-    hash = "sha256-1/bp3vlCXt4Hg36zwMKSzPSxW7xlxpfx2o+2uQixdos=";
+-  };
 -
--  buildInputs = [ gdb ];
--  propagatedBuildInputs = [
--    eventlet
--    flask-compress
--    flask-socketio
--    pygdbmi
--    pygments
+-  patches = [
+-    # Remove python 2 future imports
+-    (fetchpatch {
+-      url = "https://github.com/ArduPilot/MAVProxy/commit/db52f3f5d1991942026c00b51a3ce1ce85998cbd.patch";
+-      hash = "sha256-mNhOfXJMiUihsso3fjzlbeXW/3ENvrdkFSLo23dMCY4=";
+-    })
 -  ];
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-/HyFE0JnoN03CDyCQCo/Y9RyH4YOMoeB7khReIb8t7Y=";
--  };
+-  build-system = [ setuptools ];
 -
--  postPatch = ''
--    echo ${version} > gdbgui/VERSION.txt
--    # relax version requirements
--    sed -i 's/==.*$//' requirements.txt
--  '';
+-  dependencies = [
+-    lxml
+-    matplotlib
+-    numpy
+-    opencv-python
+-    pymavlink
+-    pynmeagps
+-    pyserial
+-    setuptools # Imports `pkg_resources` at runtime
+-    wxpython
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    billiard
+-    gnureadline
+-  ];
 -
--  postInstall = ''
--    wrapProgram $out/bin/gdbgui \
--      --prefix PATH : ${lib.makeBinPath [ gdb ]}
--  '';
+-  pythonImportsCheck = [ "MAVProxy" ];
 -
--  # tests do not work without stdout/stdin
--  doCheck = false;
+-  # No tests, but we can check the version
+-  nativeInstallCheckInputs = [ versionCheckHook ];
 -
 -  meta = {
--    description = "Browser-based frontend for GDB";
--    mainProgram = "gdbgui";
--    homepage = "https://www.gdbgui.com/";
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [
--      yrashk
--      dump_stack
--    ];
+-    description = "MAVLink proxy and command line ground station";
+-    mainProgram = "mavproxy.py";
+-    homepage = "https://github.com/ArduPilot/MAVProxy";
+-    changelog = "https://github.com/ArduPilot/MAVProxy/releases/tag/${src.tag}";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ lopsided98 ];
 -  };
 -}
+diff --git a/pkgs/by-name/ma/mavproxy/package.nix b/pkgs/by-name/ma/mavproxy/package.nix
+new file mode 100644
+index 000000000000..006af6474934
+--- /dev/null
++++ b/pkgs/by-name/ma/mavproxy/package.nix
+@@ -0,0 +1,61 @@
++{
++  stdenv,
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  fetchpatch,
++  versionCheckHook,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "MAVProxy";
++  version = "1.8.74";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ArduPilot";
++    repo = "MAVProxy";
++    tag = "v${version}";
++    hash = "sha256-1/bp3vlCXt4Hg36zwMKSzPSxW7xlxpfx2o+2uQixdos=";
++  };
++
++  patches = [
++    # Remove python 2 future imports
++    (fetchpatch {
++      url = "https://github.com/ArduPilot/MAVProxy/commit/db52f3f5d1991942026c00b51a3ce1ce85998cbd.patch";
++      hash = "sha256-mNhOfXJMiUihsso3fjzlbeXW/3ENvrdkFSLo23dMCY4=";
++    })
++  ];
++
++  build-system = [ python3Packages.setuptools ];
++
++  dependencies = [
++    python3Packages.lxml
++    python3Packages.matplotlib
++    python3Packages.numpy
++    python3Packages.opencv-python
++    python3Packages.pymavlink
++    python3Packages.pynmeagps
++    python3Packages.pyserial
++    python3Packages.setuptools # Imports `pkg_resources` at runtime
++    python3Packages.wxpython
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    python3Packages.billiard
++    python3Packages.gnureadline
++  ];
++
++  pythonImportsCheck = [ "MAVProxy" ];
++
++  # No tests, but we can check the version
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "MAVLink proxy and command line ground station";
++    mainProgram = "mavproxy.py";
++    homepage = "https://github.com/ArduPilot/MAVProxy";
++    changelog = "https://github.com/ArduPilot/MAVProxy/releases/tag/${src.tag}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ lopsided98 ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 175fd198f657..7d39b44e4663 100644
+index 7d39b44e4663..c483a30362a8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5527,8 +5527,6 @@ with pkgs;
+@@ -5596,8 +5596,6 @@ with pkgs;
+   maven3 = maven;
+   inherit (maven) buildMaven;
  
-   gede = libsForQt5.callPackage ../development/tools/misc/gede { };
- 
--  gdbgui = python3Packages.callPackage ../development/tools/misc/gdbgui { };
+-  mavproxy = python3Packages.callPackage ../applications/science/robotics/mavproxy { };
 -
-   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
-   flex = callPackage ../development/tools/parsing/flex { };
- 
+   python-matter-server =
+     with python3Packages;
+     toPythonApplication (
