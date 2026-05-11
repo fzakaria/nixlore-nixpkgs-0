@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit-zfs: 1.2.16 -> 1.2.26
-Date: Mon, 11 May 2026 17:50:32 +0000
-Message-ID: <519092.patch.fd6aad824554@nixpkgs.nixlore.dev>
-In-Reply-To: <519092@nixpkgs.nixlore.dev>
-References: <519092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal: dont strip
+Date: Mon, 11 May 2026 17:50:45 +0000
+Message-ID: <519076.c4423336786@nixpkgs.nixlore.dev>
+In-Reply-To: <519076@nixpkgs.nixlore.dev>
+References: <519076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519092/commits/fd6aad8245543954dc87383b632d7553ed967aa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519076#issuecomment-4423336786
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit-zfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@frostplexx wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/cockpit-zfs/package.nix b/pkgs/by-name/co/cockpit-zfs/package.nix
-index 70b099943166..1090cb4d39c5 100644
---- a/pkgs/by-name/co/cockpit-zfs/package.nix
-+++ b/pkgs/by-name/co/cockpit-zfs/package.nix
-@@ -30,14 +30,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit-zfs";
--  version = "1.2.16";
-+  version = "1.2.26";
- 
-   src = fetchFromGitHub {
-     owner = "45Drives";
-     repo = "cockpit-zfs";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-d1wurTha4LIe01oogJZHfLdTvBnEsNG9sGO8CfyS+GE=";
-+    hash = "sha256-aMwPsg9rspWKqSQ+N1rlwVarpcOEFbMkktZXKEmqZu8=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: frostplexx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: frostplexx is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
