@@ -1,131 +1,118 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/43] remarkable-mouse: migrate to by-name
-Date: Mon, 11 May 2026 22:15:30 +0000
-Message-ID: <519173.patch.387f4b71b635@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/43] bluetooth_battery: migrate to by-name
+Date: Mon, 11 May 2026 22:15:31 +0000
+Message-ID: <519173.patch.0560fa870618@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/387f4b71b635bd5587ded3366d6e0c9cf511d363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/0560fa8706182f6a2f0b9ef91702b7850b2eeaf3
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../remarkable/remarkable-mouse/default.nix   | 45 -------------------
- pkgs/by-name/re/remarkable-mouse/package.nix  | 39 ++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 39 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
- create mode 100644 pkgs/by-name/re/remarkable-mouse/package.nix
+ .../misc/bluetooth_battery/default.nix        | 36 -------------------
+ pkgs/by-name/bl/bluetooth_battery/package.nix | 35 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 35 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/misc/bluetooth_battery/default.nix
+ create mode 100644 pkgs/by-name/bl/bluetooth_battery/package.nix
 
-diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
+diff --git a/pkgs/applications/misc/bluetooth_battery/default.nix b/pkgs/applications/misc/bluetooth_battery/default.nix
 deleted file mode 100644
-index c77cb1ca44f5..000000000000
---- a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
+index ae694f30f8f5..000000000000
+--- a/pkgs/applications/misc/bluetooth_battery/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
--  buildPythonApplication,
 -  fetchFromGitHub,
--  libevdev,
--  paramiko,
--  pynput,
--  setuptools,
--  screeninfo,
--  tkinter,
+-  buildPythonApplication,
+-  pybluez,
 -}:
 -
--buildPythonApplication {
--  pname = "remarkable-mouse";
--  version = "unstable-2024-02-23";
+-buildPythonApplication (finalAttrs: {
+-  pname = "bluetooth_battery";
+-  version = "1.3.1";
 -
 -  src = fetchFromGitHub {
--    owner = "Evidlo";
--    repo = "remarkable_mouse";
--    rev = "05142ef37a8b3f9e350156a14c2dec6844ed0ea8";
--    hash = "sha256-0X/7SIfSnlEL98fxJBAYrHAkRmdtymqA7xBmVoa5VIw=";
+-    owner = "TheWeirdDev";
+-    repo = "Bluetooth_Headset_Battery_Level";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "067qfxh228cy1x95bnjp88dx4k00ajj7ay7fz5vr1gkj2yfa203s";
 -  };
 -
--  pyproject = true;
--  build-system = [ setuptools ];
+-  propagatedBuildInputs = [ pybluez ];
 -
--  propagatedBuildInputs = [
--    screeninfo
--    paramiko
--    pynput
--    libevdev
--    tkinter
--  ];
+-  pyproject = false;
 -
--  # no tests
--  doCheck = false;
--  pythonImportsCheck = [ "remarkable_mouse" ];
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp $src/bluetooth_battery.py $out/bin/bluetooth_battery
+-  '';
 -
 -  meta = {
--    description = "Program to use a reMarkable as a graphics tablet";
--    homepage = "https://github.com/evidlo/remarkable_mouse";
--    license = lib.licenses.gpl3;
--    maintainers = [ lib.maintainers.nickhu ];
+-    description = "Fetch the battery charge level of some Bluetooth headsets";
+-    mainProgram = "bluetooth_battery";
+-    homepage = "https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ cheriimoya ];
 -  };
--}
-diff --git a/pkgs/by-name/re/remarkable-mouse/package.nix b/pkgs/by-name/re/remarkable-mouse/package.nix
+-})
+diff --git a/pkgs/by-name/bl/bluetooth_battery/package.nix b/pkgs/by-name/bl/bluetooth_battery/package.nix
 new file mode 100644
-index 000000000000..f88b046e17e0
+index 000000000000..9e9839f741e2
 --- /dev/null
-+++ b/pkgs/by-name/re/remarkable-mouse/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/bl/bluetooth_battery/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
-+  python3Packages,
 +  fetchFromGitHub,
++  python3Packages,
 +}:
 +
-+python3Packages.buildPythonApplication {
-+  pname = "remarkable-mouse";
-+  version = "unstable-2024-02-23";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "bluetooth_battery";
++  version = "1.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "Evidlo";
-+    repo = "remarkable_mouse";
-+    rev = "05142ef37a8b3f9e350156a14c2dec6844ed0ea8";
-+    hash = "sha256-0X/7SIfSnlEL98fxJBAYrHAkRmdtymqA7xBmVoa5VIw=";
++    owner = "TheWeirdDev";
++    repo = "Bluetooth_Headset_Battery_Level";
++    rev = "v${finalAttrs.version}";
++    sha256 = "067qfxh228cy1x95bnjp88dx4k00ajj7ay7fz5vr1gkj2yfa203s";
 +  };
 +
-+  pyproject = true;
-+  build-system = [ python3Packages.setuptools ];
++  propagatedBuildInputs = [ python3Packages.pybluez ];
 +
-+  propagatedBuildInputs = [
-+    python3Packages.screeninfo
-+    python3Packages.paramiko
-+    python3Packages.pynput
-+    python3Packages.libevdev
-+    python3Packages.tkinter
-+  ];
++  pyproject = false;
 +
-+  # no tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "remarkable_mouse" ];
++  installPhase = ''
++    mkdir -p $out/bin
++    cp $src/bluetooth_battery.py $out/bin/bluetooth_battery
++  '';
 +
 +  meta = {
-+    description = "Program to use a reMarkable as a graphics tablet";
-+    homepage = "https://github.com/evidlo/remarkable_mouse";
-+    license = lib.licenses.gpl3;
-+    maintainers = [ lib.maintainers.nickhu ];
++    description = "Fetch the battery charge level of some Bluetooth headsets";
++    mainProgram = "bluetooth_battery";
++    homepage = "https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ cheriimoya ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1123dbae9d27..6354d997cef4 100644
+index 6354d997cef4..2b1ca817fdc9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1870,8 +1870,6 @@ with pkgs;
+@@ -2056,8 +2056,6 @@ with pkgs;
  
-   pixcat = with python3Packages; toPythonApplication pixcat;
+   blacken-docs = with python3Packages; toPythonApplication blacken-docs;
  
--  remarkable-mouse = python3Packages.callPackage ../applications/misc/remarkable/remarkable-mouse { };
+-  bluetooth_battery = python3Packages.callPackage ../applications/misc/bluetooth_battery { };
 -
-   ropgadget = with python3Packages; toPythonApplication ropgadget;
- 
-   scour = with python3Packages; toPythonApplication scour;
+   calyx-vpn = qt6Packages.callPackage ../tools/networking/bitmask-vpn {
+     provider = "calyx";
+   };
