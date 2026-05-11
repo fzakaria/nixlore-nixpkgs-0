@@ -1,167 +1,144 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/43] sumorobot-manager: migrate to by-name
-Date: Mon, 11 May 2026 22:15:47 +0000
-Message-ID: <519173.patch.ede7b5152428@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/43] twitch-chat-downloader: migrate to by-name
+Date: Mon, 11 May 2026 22:15:48 +0000
+Message-ID: <519173.patch.638e1d8c1cb7@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/ede7b51524283e46dc709247ddde2b8d8db5d0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/638e1d8c1cb78c82b7b6cfb9eee0c7f636b1cf54
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../robotics/sumorobot-manager/default.nix    | 60 -------------------
- pkgs/by-name/su/sumorobot-manager/package.nix | 58 ++++++++++++++++++
+ .../misc/twitch-chat-downloader/default.nix   | 49 -------------------
+ .../tw/twitch-chat-downloader/package.nix     | 46 +++++++++++++++++
  pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 58 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/applications/science/robotics/sumorobot-manager/default.nix
- create mode 100644 pkgs/by-name/su/sumorobot-manager/package.nix
+ 3 files changed, 46 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/applications/misc/twitch-chat-downloader/default.nix
+ create mode 100644 pkgs/by-name/tw/twitch-chat-downloader/package.nix
 
-diff --git a/pkgs/applications/science/robotics/sumorobot-manager/default.nix b/pkgs/applications/science/robotics/sumorobot-manager/default.nix
+diff --git a/pkgs/applications/misc/twitch-chat-downloader/default.nix b/pkgs/applications/misc/twitch-chat-downloader/default.nix
 deleted file mode 100644
-index 64539e3f8aee..000000000000
---- a/pkgs/applications/science/robotics/sumorobot-manager/default.nix
+index 99c95666de44..000000000000
+--- a/pkgs/applications/misc/twitch-chat-downloader/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,49 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  python,
--  qt5,
+-  buildPythonApplication,
 -  fetchFromGitHub,
--  wrapPython,
--  pyqt5,
--  pyserial,
--  dos2unix,
+-  iso8601,
+-  progressbar2,
+-  requests,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "sumorobot-manager";
--  version = "1.0.0";
+-buildPythonApplication rec {
+-  pname = "twitch-chat-downloader";
+-  version = "2.5.5";
+-  format = "setuptools";
 -
+-  # NOTE: Using maintained fork because upstream has stopped working, and it has
+-  # not been updated in a while.
+-  # https://github.com/PetterKraabol/Twitch-Chat-Downloader/issues/142
 -  src = fetchFromGitHub {
--    owner = "robokoding";
--    repo = "sumorobot-manager";
--    rev = "v${version}";
--    sha256 = "07snhwmqqp52vdgr66vx50zxx0nmpmns5cdjgh50hzlhji2z1fl9";
+-    owner = "TheDrHax";
+-    repo = "twitch-chat-downloader";
+-    rev = version;
+-    hash = "sha256-9wIp0uttVBOdexOMb8VvpUEEdZ97SGSlZcFQ4jM/tqM=";
 -  };
 -
--  buildInputs = [ python ];
--  pythonPath = [
--    pyqt5.dev
--    pyserial
--  ];
--
--  nativeBuildInputs = [
--    wrapPython
--    qt5.wrapQtAppsHook
--    dos2unix
--  ];
--
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p $out/opt/sumorobot-manager
--    cp -r main.py lib res $out/opt/sumorobot-manager
--    chmod -R 644 $out/opt/sumorobot-manager/lib/*
--    mkdir $out/bin
--    dos2unix $out/opt/sumorobot-manager/main.py
--    makeQtWrapper $out/opt/sumorobot-manager/main.py $out/bin/sumorobot-manager \
--      --chdir "$out/opt/sumorobot-manager"
+-  postPatch = ''
+-    # Update client ID for Twitch changes
+-    # See: <https://github.com/TheDrHax/Twitch-Chat-Downloader/pull/16>
+-    substituteInPlace tcd/example.settings.json \
+-      --replace-fail jzkbprff40iqj646a697cyrvl0zt2m6 kd1unb4b3q4t58fwlpcbzcbnm76a8fp
 -  '';
 -
--  preFixup = ''
--    patchShebangs $out/opt/sumorobot-manager/main.py
--    wrapPythonProgramsIn "$out/opt" "''${pythonPath[*]}"
--  '';
+-  propagatedBuildInputs = [
+-    iso8601
+-    progressbar2
+-    requests
+-  ];
+-
+-  doCheck = false; # no tests
+-
+-  pythonImportsCheck = [ "tcd" ];
 -
 -  meta = {
--    description = "Desktop App for managing SumoRobots";
--    mainProgram = "sumorobot-manager";
--    homepage = "https://www.robokoding.com/kits/sumorobot/sumomanager/";
+-    description = "Twitch Chat Downloader";
+-    mainProgram = "tcd";
+-    homepage = "https://github.com/TheDrHax/Twitch-Chat-Downloader";
 -    license = lib.licenses.mit;
--    maintainers = [ ];
+-    maintainers = with lib.maintainers; [ assistant ];
 -  };
 -}
-diff --git a/pkgs/by-name/su/sumorobot-manager/package.nix b/pkgs/by-name/su/sumorobot-manager/package.nix
+diff --git a/pkgs/by-name/tw/twitch-chat-downloader/package.nix b/pkgs/by-name/tw/twitch-chat-downloader/package.nix
 new file mode 100644
-index 000000000000..7dc74a8e1649
+index 000000000000..fcf4eb33695d
 --- /dev/null
-+++ b/pkgs/by-name/su/sumorobot-manager/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/tw/twitch-chat-downloader/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
-+  stdenv,
-+  python3,
-+  qt5,
-+  fetchFromGitHub,
 +  python3Packages,
-+  dos2unix,
++  fetchFromGitHub,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "sumorobot-manager";
-+  version = "1.0.0";
++python3Packages.buildPythonApplication rec {
++  pname = "twitch-chat-downloader";
++  version = "2.5.5";
++  format = "setuptools";
 +
++  # NOTE: Using maintained fork because upstream has stopped working, and it has
++  # not been updated in a while.
++  # https://github.com/PetterKraabol/Twitch-Chat-Downloader/issues/142
 +  src = fetchFromGitHub {
-+    owner = "robokoding";
-+    repo = "sumorobot-manager";
-+    rev = "v${version}";
-+    sha256 = "07snhwmqqp52vdgr66vx50zxx0nmpmns5cdjgh50hzlhji2z1fl9";
++    owner = "TheDrHax";
++    repo = "twitch-chat-downloader";
++    rev = version;
++    hash = "sha256-9wIp0uttVBOdexOMb8VvpUEEdZ97SGSlZcFQ4jM/tqM=";
 +  };
 +
-+  buildInputs = [ python3 ];
-+  pythonPath = [
-+    python3Packages.pyqt5.dev
-+    python3Packages.pyserial
-+  ];
-+
-+  nativeBuildInputs = [
-+    python3Packages.wrapPython
-+    qt5.wrapQtAppsHook
-+    dos2unix
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/opt/sumorobot-manager
-+    cp -r main.py lib res $out/opt/sumorobot-manager
-+    chmod -R 644 $out/opt/sumorobot-manager/lib/*
-+    mkdir $out/bin
-+    dos2unix $out/opt/sumorobot-manager/main.py
-+    makeQtWrapper $out/opt/sumorobot-manager/main.py $out/bin/sumorobot-manager \
-+      --chdir "$out/opt/sumorobot-manager"
++  postPatch = ''
++    # Update client ID for Twitch changes
++    # See: <https://github.com/TheDrHax/Twitch-Chat-Downloader/pull/16>
++    substituteInPlace tcd/example.settings.json \
++      --replace-fail jzkbprff40iqj646a697cyrvl0zt2m6 kd1unb4b3q4t58fwlpcbzcbnm76a8fp
 +  '';
 +
-+  preFixup = ''
-+    patchShebangs $out/opt/sumorobot-manager/main.py
-+    wrapPythonProgramsIn "$out/opt" "''${pythonPath[*]}"
-+  '';
++  propagatedBuildInputs = [
++    python3Packages.iso8601
++    python3Packages.progressbar2
++    python3Packages.requests
++  ];
++
++  doCheck = false; # no tests
++
++  pythonImportsCheck = [ "tcd" ];
 +
 +  meta = {
-+    description = "Desktop App for managing SumoRobots";
-+    mainProgram = "sumorobot-manager";
-+    homepage = "https://www.robokoding.com/kits/sumorobot/sumomanager/";
++    description = "Twitch Chat Downloader";
++    mainProgram = "tcd";
++    homepage = "https://github.com/TheDrHax/Twitch-Chat-Downloader";
 +    license = lib.licenses.mit;
-+    maintainers = [ ];
++    maintainers = with lib.maintainers; [ assistant ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae1f6c5dce38..669ec606e400 100644
+index 669ec606e400..91adf946570c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3247,10 +3247,6 @@ with pkgs;
+@@ -3329,10 +3329,6 @@ with pkgs;
  
-   subsurface = libsForQt5.callPackage ../applications/misc/subsurface { };
+   ttfautohint-nox = ttfautohint.override { enableGUI = false; };
  
--  sumorobot-manager =
--    python3Packages.callPackage ../applications/science/robotics/sumorobot-manager
+-  twitch-chat-downloader =
+-    python3Packages.callPackage ../applications/misc/twitch-chat-downloader
 -      { };
 -
-   sslscan = callPackage ../tools/security/sslscan {
-     openssl = openssl.override { withZlib = true; };
-   };
+   uftraceFull = uftrace.override {
+     withLuaJIT = true;
+     withPython = true;
