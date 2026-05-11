@@ -1,27 +1,35 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: verify that licenses aren't derivations
-Date: Mon, 11 May 2026 04:48:29 +0000
-Message-ID: <518906.rc3216412382@nixpkgs.nixlore.dev>
-In-Reply-To: <518906.rc3216346657@nixpkgs.nixlore.dev>
-References: <518906@nixpkgs.nixlore.dev> <518906.rc3216346657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depthcharge-tools: init at 0.6.4
+Date: Mon, 11 May 2026 04:54:10 +0000
+Message-ID: <518867.rc3216426882@nixpkgs.nixlore.dev>
+In-Reply-To: <518867.patch.273396819536@nixpkgs.nixlore.dev>
+References: <518867@nixpkgs.nixlore.dev> <518867.patch.273396819536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518906#discussion_r3216412382
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518867#discussion_r3216426882
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/meta-types.nix b/pkgs/stdenv/generic/meta-types.nix
-> @@ -141,6 +146,26 @@ lib.fix (self: {
+> diff --git a/pkgs/by-name/de/depthcharge-tools/package.nix b/pkgs/by-name/de/depthcharge-tools/package.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> +    in
-> +    {
-> +      name = "intersection<${concatStringsSep "," (map (t: t.name) types)}>";
-> +      verify = v: all (func: func v) funcs;
-> +    };
-> +
-> +  not =
-> +    t:
+> +python3Packages.buildPythonApplication (finalAttrs: {
+> +  pname = "depthcharge-tools";
+> +  version = "0.6.4";
+> +  src = fetchgit {
+> +    url = "https://gitlab.postmarketos.org/postmarketOS/depthcharge-tools.git";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-McnBtc0UpatKO4XBnMOHf2L8xxcrsRM/5DCbmAmfA1o=";
+> +  };
 
-In this case it's a logical inversion though. So a straight `inherit` won't work.
+```suggestion
+  src = fetchFromGitLab {
+    domain = "gitlab.postmarketos.org";
+    owner = "postmarketOS";
+    repo = "depthcharge-tools";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-McnBtc0UpatKO4XBnMOHf2L8xxcrsRM/5DCbmAmfA1o=";
+  };
+```
