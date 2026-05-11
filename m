@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: 2.12 -> 2.13
-Date: Mon, 11 May 2026 11:34:28 +0000
-Message-ID: <508557.merged.1778499268@nixpkgs.nixlore.dev>
-In-Reply-To: <508557@nixpkgs.nixlore.dev>
-References: <508557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clavy: init at 0.1.1
+Date: Mon, 11 May 2026 14:32:41 +0000
+Message-ID: <508647.rc3219722759@nixpkgs.nixlore.dev>
+In-Reply-To: <508647.patch.9d90a264ae0a@nixpkgs.nixlore.dev>
+References: <508647@nixpkgs.nixlore.dev> <508647.patch.9d90a264ae0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508557
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508647#discussion_r3219722759
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a930e4935777ec7e3ddb47b1dcb9ded0389ee99a.
+> diff --git a/pkgs/by-name/cl/clavy/package.nix b/pkgs/by-name/cl/clavy/package.nix
+
+```suggestion
+    description = "Input source switching daemon for macOS";
+```
