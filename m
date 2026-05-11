@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 2.18 -> 2.19
-Date: Mon, 11 May 2026 21:46:47 +0000
-Message-ID: <519060.merged.1778536007@nixpkgs.nixlore.dev>
-In-Reply-To: <519060@nixpkgs.nixlore.dev>
-References: <519060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bettercap: 2.41.5 -> 2.41.7
+Date: Mon, 11 May 2026 21:46:48 +0000
+Message-ID: <519061.merged.1778536008@nixpkgs.nixlore.dev>
+In-Reply-To: <519061@nixpkgs.nixlore.dev>
+References: <519061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519061
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 581753757e5eafe7aa3aea3fa8a01bc64ba795c7.
+Merged into master as 44236199780e0ea9c1211f3c7e4d53537041229b.
