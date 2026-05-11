@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tomcat11: 11.0.20 -> 11.0.21
-Date: Mon, 11 May 2026 21:31:03 +0000
-Message-ID: <507767.merged.1778535063@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 21:32:03 +0000
+Message-ID: <507767.c4425357299@nixpkgs.nixlore.dev>
 In-Reply-To: <507767@nixpkgs.nixlore.dev>
 References: <507767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507767
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507767#issuecomment-4425357299
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5fc006966de28aa752d3926cf91a26da7a1a610.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-507767-to-release-25.11 origin/release-25.11
+cd .worktree/backport-507767-to-release-25.11
+git switch --create backport-507767-to-release-25.11
+git cherry-pick -x e747a7b1d7449afedfc17079cafc16054f0d00cf
+```
