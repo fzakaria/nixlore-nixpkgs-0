@@ -1,19 +1,15 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "juancnuno" <juancnuno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] resholve: fix finalAttrs compatibility
-Date: Mon, 11 May 2026 10:42:39 +0000
-Message-ID: <518513.r4262855929@nixpkgs.nixlore.dev>
-In-Reply-To: <518513@nixpkgs.nixlore.dev>
-References: <518513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/version.nix: Do not define IMAGE_VERSION
+Date: Mon, 11 May 2026 13:59:39 +0000
+Message-ID: <518546.c4421403025@nixpkgs.nixlore.dev>
+In-Reply-To: <518546@nixpkgs.nixlore.dev>
+References: <518546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518513#pullrequestreview-4262855929
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518546#issuecomment-4421403025
+X-GitHub-Login: juancnuno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems pretty straight forward. I'm no expert, but this lgtm.
-
-Reviewed-by: bbenne10 <bbenne10@users.noreply.github.com>
+@eclairevoyant Consider this a friendly nudge. I'm not sure what the protocol is here :)
