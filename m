@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goofcord: 2.2.0 -> 2.2.1
-Date: Mon, 11 May 2026 00:05:33 +0000
-Message-ID: <516940.c4416694521@nixpkgs.nixlore.dev>
-In-Reply-To: <516940@nixpkgs.nixlore.dev>
-References: <516940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages: 7.2.2 -> 7.2.3
+Date: Mon, 11 May 2026 04:47:36 +0000
+Message-ID: <516911.c4417669627@nixpkgs.nixlore.dev>
+In-Reply-To: <516911@nixpkgs.nixlore.dev>
+References: <516911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516940#issuecomment-4416694521
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516911#issuecomment-4417669627
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3012
+Will address in a separate PR since the failure isn't caused by this change.
