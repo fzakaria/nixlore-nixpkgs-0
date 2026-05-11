@@ -1,16 +1,15 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] slothy: init at 0.2.0
-Date: Mon, 11 May 2026 10:26:27 +0000
-Message-ID: <518986.c4419737425@nixpkgs.nixlore.dev>
-In-Reply-To: <518986@nixpkgs.nixlore.dev>
-References: <518986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] html2pdf: 0.8.2 -> 0.8.3
+Date: Mon, 11 May 2026 10:30:46 +0000
+Message-ID: <518982.merged.1778495446@nixpkgs.nixlore.dev>
+In-Reply-To: <518982@nixpkgs.nixlore.dev>
+References: <518982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518986#issuecomment-4419737425
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The openroad build failure on aarch64-darwin looks preexisting and unrelated (see the [Hydra build logs](https://hydra.nixos.org/build/328373990)).
-I have opened an issue for it: https://github.com/NixOS/nixpkgs/issues/518999
+Merged into release-25.11 as a9f9966498ec3a5b991b9bd033b3ba01afcdf0b4.
