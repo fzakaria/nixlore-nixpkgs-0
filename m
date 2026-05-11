@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix double xprofile sourcing
-Date: Mon, 11 May 2026 00:24:30 +0000
-Message-ID: <432404.r4260142100@nixpkgs.nixlore.dev>
-In-Reply-To: <432404@nixpkgs.nixlore.dev>
-References: <432404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] far2l: remove PCRE, m4 and debugpy dependencies
+Date: Mon, 11 May 2026 19:49:22 +0000
+Message-ID: <432441.c4424395811@nixpkgs.nixlore.dev>
+In-Reply-To: <432441@nixpkgs.nixlore.dev>
+References: <432441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432404#pullrequestreview-4260142100
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432441#issuecomment-4424395811
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+- Related to #356387
