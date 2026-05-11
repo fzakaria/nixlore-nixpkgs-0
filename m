@@ -1,48 +1,34 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbgpd: use openbsd mirror
-Date: Mon, 11 May 2026 13:27:52 +0000
-Message-ID: <519029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbgpd: use openbsd mirror
+Date: Mon, 11 May 2026 13:27:53 +0000
+Message-ID: <519029.patch.30f479ee5edb@nixpkgs.nixlore.dev>
+In-Reply-To: <519029@nixpkgs.nixlore.dev>
+References: <519029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519029/commits/30f479ee5edbbe43536491d45b32f320c3ddb6d8
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit replaces the use of cdn.openbsd.org with `mirror://openbsd`, similar to other OpenBSD software in the tree such as LibreSSL, OpenNTPD, OpenSSH, etc.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This commit replaces the use of cdn.openbsd.org with `mirror://openbsd`,
+similar to other OpenBSD software in the tree such as LibreSSL,
+OpenNTPD, OpenSSH, etc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519029
-base-commit: 1bc36b400659b7dccfe4bd2f4f4604cf0b913a3c
+ pkgs/by-name/op/openbgpd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/openbgpd/package.nix b/pkgs/by-name/op/openbgpd/package.nix
+index 069bfa8b5cc9..fa2b1254c90f 100644
+--- a/pkgs/by-name/op/openbgpd/package.nix
++++ b/pkgs/by-name/op/openbgpd/package.nix
+@@ -12,7 +12,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+   version = "9.1";
+ 
+   src = fetchurl {
+-    url = "https://cdn.openbsd.org/pub/OpenBSD/OpenBGPD/openbgpd-${finalAttrs.version}.tar.gz";
++    url = "mirror://openbsd/OpenBGPD/openbgpd-${finalAttrs.version}.tar.gz";
+     hash = "sha256-GUUYWBGdRplN/4zyfQYzMpzULyi6Oou1pfz0Zexem8M=";
+   };
+ 
