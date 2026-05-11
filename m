@@ -1,17 +1,17 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: fix greeter
-Date: Mon, 11 May 2026 20:49:48 +0000
-Message-ID: <517777.c4425073653@nixpkgs.nixlore.dev>
-In-Reply-To: <517777@nixpkgs.nixlore.dev>
-References: <517777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] irpf: 2026-1.1 -> 2026-1.2
+Date: Mon, 11 May 2026 21:10:38 +0000
+Message-ID: <517958.c4425225850@nixpkgs.nixlore.dev>
+In-Reply-To: <517958@nixpkgs.nixlore.dev>
+References: <517958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517777#issuecomment-4425073653
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517958#issuecomment-4425225850
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > I'm looking into getting userdbd to work.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I opened #519148 :)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6893
