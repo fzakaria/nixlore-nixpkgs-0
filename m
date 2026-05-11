@@ -1,15 +1,30 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] perlPackages.NetCIDRLite: 0.23 -> 0.24
-Date: Mon, 11 May 2026 20:26:49 +0000
-Message-ID: <519110.merged.1778531209@nixpkgs.nixlore.dev>
-In-Reply-To: <519110@nixpkgs.nixlore.dev>
-References: <519110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
+Date: Mon, 11 May 2026 20:28:41 +0000
+Message-ID: <519117.rc3221939441@nixpkgs.nixlore.dev>
+In-Reply-To: <519117.patch.437771eb5962@nixpkgs.nixlore.dev>
+References: <519117@nixpkgs.nixlore.dev> <519117.patch.437771eb5962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519110
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3221939441
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 58586b54ce17755a6ec13ac6c9f3689eb04e07d9.
+> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +          ]
+> +        }"
+> +    '';
+> +
+> +  passthru.updateScript = gitUpdater { };
+> +
+> +  meta = {
+> +    description = "A fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay";
+
+```suggestion
+    description = "Fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay";
+```
+[Cannot start with an article](https://nixos.org/manual/nixpkgs/stable/#var-meta-description).
