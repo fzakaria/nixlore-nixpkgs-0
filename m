@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jx: 3.17.0 -> 3.17.1
-Date: Mon, 11 May 2026 21:12:21 +0000
-Message-ID: <518945.r4267446008@nixpkgs.nixlore.dev>
-In-Reply-To: <518945@nixpkgs.nixlore.dev>
-References: <518945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irccat.meta.changelog: fix
+Date: Mon, 11 May 2026 21:12:39 +0000
+Message-ID: <519049.merged.1778533959@nixpkgs.nixlore.dev>
+In-Reply-To: <519049@nixpkgs.nixlore.dev>
+References: <519049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518945#pullrequestreview-4267446008
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519049
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 23fb03c94862a66b77de3bc8ac14d3282b2b8e61.
