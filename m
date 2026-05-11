@@ -1,211 +1,117 @@
 From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/gocron: init
-Date: Mon, 11 May 2026 22:33:56 +0000
-Message-ID: <519182.patch.190aab7c576c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/gocron: Add nixos test
+Date: Mon, 11 May 2026 22:33:57 +0000
+Message-ID: <519182.patch.1cf8b35fa470@nixpkgs.nixlore.dev>
 In-Reply-To: <519182@nixpkgs.nixlore.dev>
 References: <519182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519182/commits/190aab7c576c2ce7d49039f22150d19fb6a42c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519182/commits/1cf8b35fa470a98d7fa8108e4e4851390c500472
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/scheduling/gocron.nix | 173 +++++++++++++++++++
- 2 files changed, 174 insertions(+)
- create mode 100644 nixos/modules/services/scheduling/gocron.nix
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/gocron.nix             | 58 ++++++++++++++++++++++++++++++
+ pkgs/by-name/go/gocron/package.nix |  2 ++
+ 3 files changed, 61 insertions(+)
+ create mode 100644 nixos/tests/gocron.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2535896d4790..692b4462c928 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1491,6 +1491,7 @@
-   ./services/scheduling/atd.nix
-   ./services/scheduling/cron.nix
-   ./services/scheduling/fcron.nix
-+  ./services/scheduling/gocron.nix
-   ./services/scheduling/prefect.nix
-   ./services/scheduling/scx-loader.nix
-   ./services/scheduling/scx.nix
-diff --git a/nixos/modules/services/scheduling/gocron.nix b/nixos/modules/services/scheduling/gocron.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0bc01b90551f..71a18ed9e343 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -702,6 +702,7 @@ in
+   gobgpd = runTest ./gobgpd.nix;
+   gocd-agent = runTest ./gocd-agent.nix;
+   gocd-server = runTest ./gocd-server.nix;
++  gocron = runTest ./gocron.nix;
+   gocryptfs = runTest ./gocryptfs.nix;
+   gokapi = runTest ./gokapi.nix;
+   gollum = runTest ./gollum.nix;
+diff --git a/nixos/tests/gocron.nix b/nixos/tests/gocron.nix
 new file mode 100644
-index 000000000000..9916d9fd9da7
+index 000000000000..2625dc474b53
 --- /dev/null
-+++ b/nixos/modules/services/scheduling/gocron.nix
-@@ -0,0 +1,173 @@
-+{
-+  options,
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.gocron;
-+  settingsFormat = pkgs.formats.yaml { };
-+  gocronConf = settingsFormat.generate "gocron.yaml" cfg.settings;
-+  defaultUser = "gocron";
-+  defaultGroup = "gocron";
-+  timeZone = config.time.timeZone;
++++ b/nixos/tests/gocron.nix
+@@ -0,0 +1,58 @@
++{ pkgs, ... }:
 +
-+  hardeningOptions = lib.mkOption {
-+    description = "Configuration for hardening the systemd service.";
-+    type = lib.types.submodule {
-+      options = {
-+        ProtectHome = lib.mkOption {
-+          description = ''
-+            Whether to make the home directories inaccessible to the service.
-+            See <link xlink:href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProtectHome="/> for more details.
-+          '';
-+          type = lib.types.either lib.types.str lib.types.bool;
-+          default = true;
-+          example = "read-only";
-+        };
-+        ProtectSystem = lib.mkOption {
-+          description = ''
-+            Whether to make several system directories inaccessible to the service.
-+            See <link xlink:href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProtectSystem="/> for more details.
-+          '';
-+          type = lib.types.either lib.types.str lib.types.bool;
-+          default = true;
-+          example = "full";
++{
++  name = "gocron";
++  meta.maintainers = with pkgs.lib.maintainers; [ juliusfreudenberger ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      environment.systemPackages = [ pkgs.jq ];
++      services.gocron = {
++        enable = true;
++        settings = {
++          jobs = [
++            {
++              name = "Test job";
++              disabled_cron = true;
++              commands = [
++                "echo 'Job runs successfully'"
++              ];
++            }
++          ];
 +        };
 +      };
 +    };
-+  };
-+in
-+{
 +
-+  options.services.gocron = {
-+    enable = lib.mkEnableOption "gocron, a task scheduler";
++  testScript = ''
++    def gocron_is_up(_) -> bool:
++      status, _ = machine.execute("curl --fail http://localhost:8156")
++      return status == 0
 +
-+    package = lib.mkOption {
-+      default = pkgs.gocron;
-+      defaultText = lib.literalExpression "pkgs.gocron";
-+      type = lib.types.package;
-+      description = ''
-+        gocron package to use.
-+      '';
-+    };
++    def job_is_available() -> bool:
++      status, output = machine.execute("curl http://localhost:8156/api/jobs | jq '. | length'")
++      return status == 0 and int(output) == 1
 +
-+    openFirewall = lib.mkOption {
-+      description = "Whether to open the firewall port to access the web ui.";
-+      type = lib.types.bool;
-+      default = false;
-+    };
++    def start_job():
++      machine.succeed("curl -X POST http://localhost:8156/api/jobs/Test%20job")
 +
-+    user = lib.mkOption {
-+      description = "Unix User to run the server under";
-+      type = lib.types.str;
-+      default = defaultUser;
-+    };
++    def job_ran_successfully() -> bool:
++      output = machine.succeed("curl http://localhost:8156/api/runs/Test%20job | jq '.[0].status_id, .[0].logs.[2].message'")
++      split_output = output.split('\n')
++      ran_successfully = int(split_output[0]) == 3
++      log_message_as_expected = "Job runs not successfully" in split_output[1]
++      return ran_successfully and log_message_as_expected
 +
-+    group = lib.mkOption {
-+      description = "Unix Group to run the server under";
-+      type = lib.types.str;
-+      default = defaultGroup;
-+    };
++    machine.wait_for_unit("gocron.service")
++    machine.wait_for_open_port(8156)
++    with machine.nested("Waiting for UI to work"):
++      retry(gocron_is_up)
 +
-+    extraGroups = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-+      default = [ ];
-+      example = [ "backup" ];
-+      description = ''
-+        Additional groups for the systemd service.
-+      '';
-+    };
-+
-+    hardening = hardeningOptions;
-+
-+    settings = lib.mkOption {
-+      # Setting this type allows for correct merging behavior
-+      type = settingsFormat.type;
-+      default = { };
-+      description = ''
-+        Configuration for gocron, see
-+        <link xlink:href="https://github.com/flohoss/gocron/blob/main/config/config.yaml"/>
-+        for supported settings.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = !lib.hasAttr "software" cfg.settings;
-+        message = "Software installation configuration is only supported for traditional distros by upstream.";
-+      }
-+    ];
-+
-+    services.gocron.settings = {
-+      time_zone = if timeZone != null then timeZone else lib.mkDefault "Etc/UTC";
-+      server = {
-+        address = lib.mkDefault "127.0.0.1";
-+        port = lib.mkDefault 8156;
-+      };
-+      db.location = lib.mkDefault "/var/lib/gocron";
-+    };
-+
-+    systemd.services.gocron = {
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        ExecStart = "${lib.getExe pkgs.gocron} --config '${gocronConf}'";
-+        User = cfg.user;
-+        Group = cfg.group;
-+        DeviceAllow = "";
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        MountAPIVFS = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateMounts = true;
-+        PrivateNetwork = lib.mkDefault false;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = cfg.hardening.ProtectHome;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = cfg.hardening.ProtectSystem;
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        UMask = "0077";
-+        StateDirectory = lib.mkIf (cfg.settings.db.location == "/var/lib/gocron") "gocron";
-+        SystemCallArchitectures = "native";
-+        SystemCallErrorNumber = "EPERM";
-+        SystemCallFilter = [
-+          "@system-service"
-+        ];
-+      };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.settings.server.port ];
-+
-+    users.users.${cfg.user} = {
-+      isSystemUser = true;
-+      inherit (cfg) group;
-+    };
-+
-+    users.groups.${cfg.group} = { };
-+
-+    meta = {
-+      buildDocsInSandbox = true;
-+      maintainers = with lib.maintainers; [ juliusfreudenberger ];
-+    };
-+  };
++    with machine.nested("Test job"):
++      if not job_is_available():
++        exit(1)
++      start_job()
++      if not job_ran_successfully():
++        exit(1)
++  '';
 +}
+diff --git a/pkgs/by-name/go/gocron/package.nix b/pkgs/by-name/go/gocron/package.nix
+index e93a8745a476..bc9ea1e8dd31 100644
+--- a/pkgs/by-name/go/gocron/package.nix
++++ b/pkgs/by-name/go/gocron/package.nix
+@@ -12,6 +12,7 @@
+   bash,
+   versionCheckHook,
+   nix-update-script,
++  nixosTests,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -93,6 +94,7 @@ buildGoModule (finalAttrs: {
+       "gocron-web"
+     ];
+   };
++  passthru.tests = nixosTests.gocron;
+ 
+   meta = {
+     description = "Task scheduler built with Go and Vue.js.";
