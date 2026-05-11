@@ -1,169 +1,170 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/43] plex-mpv-shim: migrate to by-name
-Date: Mon, 11 May 2026 22:16:02 +0000
-Message-ID: <519173.patch.28ddeb91e164@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/43] rednotebook: migrate to by-name
+Date: Mon, 11 May 2026 22:16:03 +0000
+Message-ID: <519173.patch.e43018153892@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/28ddeb91e1645a04a360d2a9edd5b8ced4430055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/e430181538924edb6ebcada02c5c09e1a1435f2e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/plex-mpv-shim/default.nix           | 64 -------------------
- pkgs/by-name/pl/plex-mpv-shim/package.nix     | 58 +++++++++++++++++
+ .../editors/rednotebook/default.nix           | 63 -------------------
+ pkgs/by-name/re/rednotebook/package.nix       | 60 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 58 insertions(+), 66 deletions(-)
- delete mode 100644 pkgs/applications/video/plex-mpv-shim/default.nix
- create mode 100644 pkgs/by-name/pl/plex-mpv-shim/package.nix
+ 3 files changed, 60 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/applications/editors/rednotebook/default.nix
+ create mode 100644 pkgs/by-name/re/rednotebook/package.nix
 
-diff --git a/pkgs/applications/video/plex-mpv-shim/default.nix b/pkgs/applications/video/plex-mpv-shim/default.nix
+diff --git a/pkgs/applications/editors/rednotebook/default.nix b/pkgs/applications/editors/rednotebook/default.nix
 deleted file mode 100644
-index 7044f915d016..000000000000
---- a/pkgs/applications/video/plex-mpv-shim/default.nix
+index 535adc0dc200..000000000000
+--- a/pkgs/applications/editors/rednotebook/default.nix
 +++ /dev/null
-@@ -1,64 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
 -  buildPythonApplication,
 -  fetchFromGitHub,
--  fetchpatch,
--  python,
--  mpv,
--  requests,
--  python-mpv-jsonipc,
--  pystray,
--  tkinter,
--  wrapGAppsHook3,
+-  gdk-pixbuf,
+-  glib,
 -  gobject-introspection,
--  mpv-shim-default-shaders,
+-  gtk3,
+-  gtksourceview,
+-  pango,
+-  webkitgtk_4_1,
+-  pygobject3,
+-  pyyaml,
+-  setuptools,
 -}:
 -
--buildPythonApplication {
--  pname = "plex-mpv-shim";
--  version = "1.11.0-unstable-2025-03-17";
--  format = "setuptools";
+-buildPythonApplication (finalAttrs: {
+-  pname = "rednotebook";
+-  version = "2.42";
+-  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "iwalton3";
--    repo = "plex-mpv-shim";
--    rev = "fb1f1f3325285e33f9ce3425e9361f5f99277d9a"; # Fetch from this commit to include fixes for python library issues. Should be reverted to release 1.12.0
--    hash = "sha256-tk+bIS93Y726sbrRXEyS7+4ku+g40Z7Aj0++wItjW2s=";
+-    owner = "jendrikseipp";
+-    repo = "rednotebook";
+-    tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-4e3LvBVrhqzNja9kOZ5xJVYvwjGkKNvIuXou4YfD6w4=";
 -  };
 -
--  nativeBuildInputs = [
--    wrapGAppsHook3
--    gobject-introspection
--  ];
--
--  propagatedBuildInputs = [
--    mpv
--    requests
--    python-mpv-jsonipc
--    pystray
--    tkinter
--  ];
--
--  # needed for pystray to access appindicator using GI
--  preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
--  '';
--  dontWrapGApps = true;
--
--  postInstall = ''
--    # put link to shaders where upstream package expects them
--    ln -s ${mpv-shim-default-shaders}/share/mpv-shim-default-shaders $out/${python.sitePackages}/plex_mpv_shim/default_shader_pack
--  '';
--
--  # does not contain tests
+-  # We have not packaged tests.
 -  doCheck = false;
 -
+-  nativeBuildInputs = [ gobject-introspection ];
+-
+-  build-system = [ setuptools ];
+-
+-  propagatedBuildInputs = [
+-    gdk-pixbuf
+-    glib
+-    gtk3
+-    gtksourceview
+-    pango
+-    webkitgtk_4_1
+-    pygobject3
+-    pyyaml
+-  ];
+-
+-  makeWrapperArgs = [
+-    "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
+-    "--prefix XDG_DATA_DIRS : $out/share"
+-    "--suffix XDG_DATA_DIRS : $XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+-  ];
+-
+-  pythonImportsCheck = [ "rednotebook" ];
+-
 -  meta = {
--    homepage = "https://github.com/iwalton3/plex-mpv-shim";
--    description = "Allows casting of videos to MPV via the Plex mobile and web app";
--    maintainers = with lib.maintainers; [ devusb ];
--    license = lib.licenses.mit;
--    platforms = lib.platforms.linux;
--    mainProgram = "plex-mpv-shim";
+-    homepage = "https://rednotebook.sourceforge.io/";
+-    changelog = "https://github.com/jendrikseipp/rednotebook/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    description = "Modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-    mainProgram = "rednotebook";
 -  };
--}
-diff --git a/pkgs/by-name/pl/plex-mpv-shim/package.nix b/pkgs/by-name/pl/plex-mpv-shim/package.nix
+-})
+diff --git a/pkgs/by-name/re/rednotebook/package.nix b/pkgs/by-name/re/rednotebook/package.nix
 new file mode 100644
-index 000000000000..d64d6a361cbc
+index 000000000000..64a5a57547d6
 --- /dev/null
-+++ b/pkgs/by-name/pl/plex-mpv-shim/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/re/rednotebook/package.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  python3Packages,
 +  fetchFromGitHub,
-+  python3,
-+  wrapGAppsHook3,
++  gdk-pixbuf,
++  glib,
 +  gobject-introspection,
-+  mpv-shim-default-shaders,
++  gtk3,
++  gtksourceview,
++  pango,
++  webkitgtk_4_1,
 +}:
 +
-+python3Packages.buildPythonApplication {
-+  pname = "plex-mpv-shim";
-+  version = "1.11.0-unstable-2025-03-17";
-+  format = "setuptools";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "rednotebook";
++  version = "2.42";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "iwalton3";
-+    repo = "plex-mpv-shim";
-+    rev = "fb1f1f3325285e33f9ce3425e9361f5f99277d9a"; # Fetch from this commit to include fixes for python library issues. Should be reverted to release 1.12.0
-+    hash = "sha256-tk+bIS93Y726sbrRXEyS7+4ku+g40Z7Aj0++wItjW2s=";
++    owner = "jendrikseipp";
++    repo = "rednotebook";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-4e3LvBVrhqzNja9kOZ5xJVYvwjGkKNvIuXou4YfD6w4=";
 +  };
 +
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    gobject-introspection
-+  ];
-+
-+  propagatedBuildInputs = [
-+    python3Packages.mpv
-+    python3Packages.requests
-+    python3Packages.python-mpv-jsonipc
-+    python3Packages.pystray
-+    python3Packages.tkinter
-+  ];
-+
-+  # needed for pystray to access appindicator using GI
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+  dontWrapGApps = true;
-+
-+  postInstall = ''
-+    # put link to shaders where upstream package expects them
-+    ln -s ${mpv-shim-default-shaders}/share/mpv-shim-default-shaders $out/${python3.sitePackages}/plex_mpv_shim/default_shader_pack
-+  '';
-+
-+  # does not contain tests
++  # We have not packaged tests.
 +  doCheck = false;
 +
++  nativeBuildInputs = [ gobject-introspection ];
++
++  build-system = [ python3Packages.setuptools ];
++
++  propagatedBuildInputs = [
++    gdk-pixbuf
++    glib
++    gtk3
++    gtksourceview
++    pango
++    webkitgtk_4_1
++    python3Packages.pygobject3
++    python3Packages.pyyaml
++  ];
++
++  makeWrapperArgs = [
++    "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
++    "--prefix XDG_DATA_DIRS : $out/share"
++    "--suffix XDG_DATA_DIRS : $XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
++  ];
++
++  pythonImportsCheck = [ "rednotebook" ];
++
 +  meta = {
-+    homepage = "https://github.com/iwalton3/plex-mpv-shim";
-+    description = "Allows casting of videos to MPV via the Plex mobile and web app";
-+    maintainers = with lib.maintainers; [ devusb ];
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "plex-mpv-shim";
++    homepage = "https://rednotebook.sourceforge.io/";
++    changelog = "https://github.com/jendrikseipp/rednotebook/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ ];
++    mainProgram = "rednotebook";
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 16f92db11ff8..5436d3965c68 100644
+index 5436d3965c68..1aefbe5cad1d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9839,8 +9839,6 @@ with pkgs;
+@@ -9945,8 +9945,6 @@ with pkgs;
+     withXineBackend = true;
+   };
  
-   inherit (pidginPackages) pidgin;
- 
--  plex-mpv-shim = python3Packages.callPackage ../applications/video/plex-mpv-shim { };
+-  rednotebook = python3Packages.callPackage ../applications/editors/rednotebook { };
 -
-   # perhaps there are better apps for this task? It's how I had configured my previous system.
-   # And I don't want to rewrite all rules
-   profanity = callPackage ../applications/networking/instant-messengers/profanity (
+   retroshare = libsForQt5.callPackage ../applications/networking/p2p/retroshare { };
+ 
+   rgp = libsForQt5.callPackage ../development/tools/rgp { };
