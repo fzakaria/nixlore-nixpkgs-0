@@ -1,39 +1,51 @@
-From: "vimlinuz" <vimlinuz@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nightdiamond-cursors: 0-unstable-2025-09-23 -> 0-unstable-2026-05-11
-Date: Mon, 11 May 2026 16:32:58 +0000
-Message-ID: <519068.patch.2b1412dcb732@nixpkgs.nixlore.dev>
-In-Reply-To: <519068@nixpkgs.nixlore.dev>
-References: <519068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hebg: disable test_exec_codegen
+Date: Mon, 11 May 2026 16:35:53 +0000
+Message-ID: <519069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519068/commits/2b1412dcb732b5f1b60a1fef3c4c9c641ee0c6a4
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519069
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nightdiamond-cursors/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/ni/nightdiamond-cursors/package.nix b/pkgs/by-name/ni/nightdiamond-cursors/package.nix
-index 708d0077b5be..86b2d888498a 100644
---- a/pkgs/by-name/ni/nightdiamond-cursors/package.nix
-+++ b/pkgs/by-name/ni/nightdiamond-cursors/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nightdiamond-cursors";
--  version = "0-unstable-2025-09-23";
-+  version = "0-unstable-2026-05-11";
- 
-   src = fetchFromGitHub {
-     owner = "vimlinuz";
-     repo = "NightDiamond-cursors";
--    rev = "3ff3c0486430a4901b4d5cbbee87a370aa2b8ce9";
--    hash = "sha256-huruHo5w7Qrte1+nIiz+P1xPNDGrv5/eByHwaSlZYwQ=";
-+    rev = "49650765c3396ccee9ffb796608845d4660d5692";
-+    hash = "sha256-Ue6dDvNMq1pGfzudt1O8h0pawfKj4FskTGLnpyEp0CM=";
-   };
- 
-   installPhase = ''
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327142007)](https://hydra.nixos.org/build/327142007)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519069
+base-commit: 585d7faa7ecff9231415fca8a177ecab9ece2593
