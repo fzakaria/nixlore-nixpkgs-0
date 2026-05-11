@@ -1,19 +1,51 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why would someone disable `security.enableWrappers`?
-Date: Mon, 11 May 2026 07:51:37 +0000
-Message-ID: <518955.c4418575536@nixpkgs.nixlore.dev>
-In-Reply-To: <518955@nixpkgs.nixlore.dev>
-References: <518955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ipv8-rust-tunnels: enable pyo3 abi3 forward compat for python 3.14
+Date: Mon, 11 May 2026 07:54:00 +0000
+Message-ID: <518963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518955#issuecomment-4418575536
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518963
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Idea:
+ZHF: #516381 (Part of)
 
-- Emit a warning or error if `security.enableWrappers = false;` *and* any wrapper is enabled.
-- Change modules that use wrappers for optional functionality to be conditional on a new option for the feature or `config.security.enableWrappers` if it's interactive/minor/optimization/.... (The one thing I have in mind is `kwin_wayland`, although TBH I am assuming that's optional. There are probably others.)
-- Users can explicitly disable individual wrappers they know they can live without.
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327143227)](https://hydra.nixos.org/build/327143227)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518963
+base-commit: 3fc98e98eaf1558606ff94486e407335e957eccf
