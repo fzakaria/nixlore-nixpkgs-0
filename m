@@ -1,175 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.httpie: disable tests broken on Python 3.14
-Date: Mon, 11 May 2026 14:48:06 +0000
-Message-ID: <519042.c4421789431@nixpkgs.nixlore.dev>
-In-Reply-To: <519042@nixpkgs.nixlore.dev>
-References: <519042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asccli: 1.2.7 -> 1.4.0
+Date: Mon, 11 May 2026 14:49:45 +0000
+Message-ID: <518915.c4421803710@nixpkgs.nixlore.dev>
+In-Reply-To: <518915@nixpkgs.nixlore.dev>
+References: <518915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519042#issuecomment-4421789431
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518915#issuecomment-4421803710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@DimitarNestorov wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: DimitarNestorov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DimitarNestorov is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 519042`
-Commit: [`f788c73282cab62640e1d77922b548b0ea1160ac`](https://github.com/NixOS/nixpkgs/commit/f788c73282cab62640e1d77922b548b0ea1160ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f788c73282cab62640e1d77922b548b0ea1160ac..pull/519042/head))
-Merge: [`6cca00250510e9aa15c3a99a0601b436593724b2`](https://github.com/NixOS/nixpkgs/commit/6cca00250510e9aa15c3a99a0601b436593724b2)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25676889554
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- httpie (python313Packages.httpie)
-- httpie.dist (python313Packages.httpie.dist)
-- python313Packages.httpie-ntlm
-- python313Packages.httpie-ntlm.dist
-- python314Packages.httpie
-- python314Packages.httpie-ntlm
-- python314Packages.httpie-ntlm.dist
-- python314Packages.httpie.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- httpie (python313Packages.httpie)
-- httpie.dist (python313Packages.httpie.dist)
-- python313Packages.httpie-ntlm
-- python313Packages.httpie-ntlm.dist
-- python314Packages.httpie
-- python314Packages.httpie-ntlm
-- python314Packages.httpie-ntlm.dist
-- python314Packages.httpie.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 8 packages failed to build:
-
-- httpie (python313Packages.httpie)
-- httpie.dist (python313Packages.httpie.dist)
-- python313Packages.httpie-ntlm
-- python313Packages.httpie-ntlm.dist
-- python314Packages.httpie
-- python314Packages.httpie-ntlm
-- python314Packages.httpie-ntlm.dist
-- python314Packages.httpie.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-httpie
-<pre>FAILED tests/test_cookie_on_redirects.py::test_explicit_user_set_cookie[remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_explicit_user_set_cookie_in_session[remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_user_set_cookie_in_session[remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_explicit_user_set_headers[True-remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_explicit_user_set_headers[False-remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookies_on_different_domain - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookies_on_redirect[httpbin-remote_httpbin-remote_httpbin-False] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookies_on_redirect[httpbin-httpbin-remote_httpbin-False] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookies_on_redirect[httpbin-remote_httpbin-httpbin-True] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookie_pool - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_sessions.py::test_secure_cookies_on_localhost[remote_httpbin-expected_cookies1] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_tokens.py::test_verbose_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_json - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_form - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_stdin - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_stdin_multiple_chunks - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_raw - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::TestMultipartFormDataFileUpload::test_multipart_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::TestRequestBodyFromFilePath::test_request_body_from_file_by_path_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-= 19 failed, 969 passed, 4 skipped, 17 deselected, 4 xfailed, 164 warnings in 92.77s (0:01:32) =</pre>
-
-python314Packages.httpie
-<pre>FAILED tests/test_tokens.py::test_verbose_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_json - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_form - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_stdin - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_stdin_multiple_chunks - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_raw - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::TestMultipartFormDataFileUpload::test_multipart_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::TestRequestBodyFromFilePath::test_request_body_from_file_by_path_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-= 19 failed, 968 passed, 4 skipped, 18 deselected, 4 xfailed, 218 warnings in 93.59s (0:01:33) =
-/nix/store/f47kgl2j8didmvp6hr7bji2papjvw8vg-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed file &lt;_io.BufferedReader name=&#x27;/nix/build/nix-6548-2644363921/source/tests/fixtures/test.txt&#x27;&gt;
-  gc.collect()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/nix/store/f47kgl2j8didmvp6hr7bji2papjvw8vg-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed file &lt;_io.FileIO name=&#x27;/nix/build/nix-6548-2644363921/source/tests/fixtures/test.txt&#x27; mode=&#x27;rb&#x27; closefd=True&gt;
-  gc.collect()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/nix/store/f47kgl2j8didmvp6hr7bji2papjvw8vg-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed file &lt;_io.FileIO name=&#x27;/nix/build/nix-6548-2644363921/httpie_stderrp54mmt3o&#x27; mode=&#x27;rb+&#x27; closefd=True&gt;
-  gc.collect()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/nix/store/9fbffrjs4wd3cy9ami06bdzvdh2fzkgk-python3-3.14.3/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up &lt;_TemporaryFileWrapper file=&lt;_io.TextIOWrapper name=&#x27;/nix/build/nix-6548-2644363921/httpie_stderrp54mmt3o&#x27; mode=&#x27;w+t&#x27; encoding=&#x27;utf-8&#x27;&gt;&gt;
-  _warnings.warn(self.warn_message, ResourceWarning)</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 8 packages failed to build:
-
-- httpie (python313Packages.httpie)
-- httpie.dist (python313Packages.httpie.dist)
-- python313Packages.httpie-ntlm
-- python313Packages.httpie-ntlm.dist
-- python314Packages.httpie
-- python314Packages.httpie-ntlm
-- python314Packages.httpie-ntlm.dist
-- python314Packages.httpie.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-httpie
-<pre>FAILED tests/test_cookie_on_redirects.py::test_explicit_user_set_cookie[remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_explicit_user_set_cookie_in_session[remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_user_set_cookie_in_session[remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_explicit_user_set_headers[True-remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_explicit_user_set_headers[False-remote_httpbin] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookies_on_different_domain - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookies_on_redirect[httpbin-remote_httpbin-remote_httpbin-False] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookies_on_redirect[httpbin-httpbin-remote_httpbin-False] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookies_on_redirect[httpbin-remote_httpbin-httpbin-True] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_cookie_on_redirects.py::test_saved_session_cookie_pool - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_sessions.py::test_secure_cookies_on_localhost[remote_httpbin-expected_cookies1] - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_tokens.py::test_verbose_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_json - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_form - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_stdin - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_stdin_multiple_chunks - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_raw - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::TestMultipartFormDataFileUpload::test_multipart_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::TestRequestBodyFromFilePath::test_request_body_from_file_by_path_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-= 19 failed, 969 passed, 4 skipped, 17 deselected, 4 xfailed, 167 warnings in 71.01s (0:01:11) =</pre>
-
-python314Packages.httpie
-<pre>FAILED tests/test_tokens.py::test_verbose_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_json - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_form - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_stdin - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_stdin_multiple_chunks - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::test_chunked_raw - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::TestMultipartFormDataFileUpload::test_multipart_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-FAILED tests/test_uploads.py::TestRequestBodyFromFilePath::test_request_body_from_file_by_path_chunked - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;pie.dev&#x27;, por...
-= 19 failed, 968 passed, 4 skipped, 18 deselected, 4 xfailed, 218 warnings in 69.51s (0:01:09) =
-/nix/store/2w5jh5kny3f0fmwn4rd6cj2wjp45aq8s-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed file &lt;_io.BufferedReader name=&#x27;/nix/build/nix-33504-3819053612/source/tests/fixtures/test.txt&#x27;&gt;
-  gc.collect()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/nix/store/2w5jh5kny3f0fmwn4rd6cj2wjp45aq8s-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed file &lt;_io.FileIO name=&#x27;/nix/build/nix-33504-3819053612/source/tests/fixtures/test.txt&#x27; mode=&#x27;rb&#x27; closefd=True&gt;
-  gc.collect()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/nix/store/2w5jh5kny3f0fmwn4rd6cj2wjp45aq8s-python3.14-pytest-9.0.2/lib/python3.14/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed file &lt;_io.FileIO name=&#x27;/nix/build/nix-33504-3819053612/httpie_stderr1gq6x8d_&#x27; mode=&#x27;rb+&#x27; closefd=True&gt;
-  gc.collect()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/nix/store/4bnf42zl2pw977ryf95g851iz7spd9zc-python3-3.14.3/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up &lt;_TemporaryFileWrapper file=&lt;_io.TextIOWrapper name=&#x27;/nix/build/nix-33504-3819053612/httpie_stderr1gq6x8d_&#x27; mode=&#x27;w+t&#x27; encoding=&#x27;utf-8&#x27;&gt;&gt;
-  _warnings.warn(self.warn_message, ResourceWarning)</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
