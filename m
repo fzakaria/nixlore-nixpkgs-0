@@ -1,21 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet: reduce update time
-Date: Mon, 11 May 2026 18:58:45 +0000
-Message-ID: <518144.c4423883668@nixpkgs.nixlore.dev>
-In-Reply-To: <518144@nixpkgs.nixlore.dev>
-References: <518144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbb-tui: 1.13.4 -> 1.14.2
+Date: Mon, 11 May 2026 19:12:21 +0000
+Message-ID: <518412.c4424018533@nixpkgs.nixlore.dev>
+In-Reply-To: <518412@nixpkgs.nixlore.dev>
+References: <518412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518144#issuecomment-4423883668
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518412#issuecomment-4424018533
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These failures all seem to be existing or intermittent failures.  I did see an intermittent failure similar to:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/dotnet/source-build/issues/4007
-
-> "crossgen2" exited with code 139
-
-in one of my local darwin builds, but I don't think that's new.  I'm trying to figure out the repro rate, but it seems very low.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6889
