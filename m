@@ -1,40 +1,38 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] home-assistant: update component packages
-Date: Mon, 11 May 2026 16:47:36 +0000
-Message-ID: <519072.patch.a3453e37dc94@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] glaze: 7.5.0 -> 7.6.0
+Date: Mon, 11 May 2026 16:47:37 +0000
+Message-ID: <519072.patch.38ebbc42586d@nixpkgs.nixlore.dev>
 In-Reply-To: <519072@nixpkgs.nixlore.dev>
 References: <519072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/a3453e37dc94da56ee66390ead09b3631b5445ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519072/commits/38ebbc42586d3396910f99481be0f44d01c23605
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/gl/glaze/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index f1f496c558f3..6df6e6e8f35c 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2072,7 +2072,8 @@
-       ];
-     "fumis" =
-       ps: with ps; [
--      ]; # missing inputs: fumis
-+        fumis
-+      ];
-     "futurenow" =
-       ps: with ps; [
-         pyfnip
-@@ -7755,6 +7756,7 @@
-     "frontier_silicon"
-     "fujitsu_fglair"
-     "fully_kiosk"
-+    "fumis"
-     "fyta"
-     "garage_door"
-     "garages_amsterdam"
+diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
+index 28ef8e78a535..96060ad9e0d5 100644
+--- a/pkgs/by-name/gl/glaze/package.nix
++++ b/pkgs/by-name/gl/glaze/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glaze";
+-  version = "7.5.0";
++  version = "7.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stephenberry";
+     repo = "glaze";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-END9mrzYIsulQROqyTsPPtScFvR1+LMasD5aiyACUfU=";
++    hash = "sha256-3sRWE+kEde9LVQ4mSL/2vplS2nF1BYGGIdwQHadY0uA=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
