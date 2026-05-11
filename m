@@ -1,15 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDicts.en*: 2020.12.07 -> 2026.02.25
-Date: Mon, 11 May 2026 12:51:58 +0000
-Message-ID: <518317.merged.1778503918@nixpkgs.nixlore.dev>
-In-Reply-To: <518317@nixpkgs.nixlore.dev>
-References: <518317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubal: init at 0.7.2
+Date: Mon, 11 May 2026 13:02:29 +0000
+Message-ID: <518335.c4420929907@nixpkgs.nixlore.dev>
+In-Reply-To: <518335@nixpkgs.nixlore.dev>
+References: <518335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518335#issuecomment-4420929907
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36c5d05c9d62dc529bcf915910fcf78de4365edb.
+I'm currently getting a hash-missmatch.
+```sh
+error: Cannot build '/nix/store/f5fls8k5zp8vld1291hsa47kv2am5ivx-yubal-0.7.2.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/s2r7i2fn20iccp7hs29s1mlza47k10v7-yubal-0.7.2
+error: Cannot build '/nix/store/arnpajy6p89chp64k0ljq42gz1jnhqh9-review-shell.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/m2zxn03ds5al2n4qmvg0359jn42h7r79-review-shell
+┏━ 5 Errors: 
+┃ error: Cannot build '/nix/store/arnpajy6p89chp64k0ljq42gz1jnhqh9-review-shell.drv'.
+┃        Reason: 1 dependency failed.
+┃        Output paths:
+┃          /nix/store/m2zxn03ds5al2n4qmvg0359jn42h7r79-review-shell
+┃ error: Cannot build '/nix/store/f5fls8k5zp8vld1291hsa47kv2am5ivx-yubal-0.7.2.drv'.
+┃        Reason: 1 dependency failed.
+┃        Output paths:
+┃          /nix/store/s2r7i2fn20iccp7hs29s1mlza47k10v7-yubal-0.7.2
+┃ error: Build failed due to failed dependency
+┃ error: Cannot build '/nix/store/a6gls1xwgwmdbmks09z8vava2drlkx73-yubal-web-0.7.2.drv'.
+┃        Reason: 1 dependency failed.
+┃        Output paths:
+┃          /nix/store/2yicp6qaqc1nw3049kfrisdys962bqp3-yubal-web-0.7.2
+┃ error: hash mismatch in fixed-output derivation '/nix/store/wcyjsf6h8cm5arx8id5ca69v221bmq07-yub…
+┃          specified: sha256-UxKGFOtlQuoFSG/yDCpzdD0KudaqUAYQMg4EocxHl2M=
+┃             got:    sha256-4j8V+qQywVFp5AfalAFHmdZTczvN+hFX8Kb/5m90aNA=
+```
