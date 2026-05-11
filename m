@@ -1,42 +1,84 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubal: init at 0.7.2
-Date: Mon, 11 May 2026 13:02:29 +0000
-Message-ID: <518335.c4420929907@nixpkgs.nixlore.dev>
-In-Reply-To: <518335@nixpkgs.nixlore.dev>
-References: <518335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdp-tools: enable parallel building
+Date: Mon, 11 May 2026 13:44:53 +0000
+Message-ID: <518296.c4421279284@nixpkgs.nixlore.dev>
+In-Reply-To: <518296@nixpkgs.nixlore.dev>
+References: <518296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518335#issuecomment-4420929907
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518296#issuecomment-4421279284
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently getting a hash-missmatch.
-```sh
-error: Cannot build '/nix/store/f5fls8k5zp8vld1291hsa47kv2am5ivx-yubal-0.7.2.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/s2r7i2fn20iccp7hs29s1mlza47k10v7-yubal-0.7.2
-error: Cannot build '/nix/store/arnpajy6p89chp64k0ljq42gz1jnhqh9-review-shell.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/m2zxn03ds5al2n4qmvg0359jn42h7r79-review-shell
-┏━ 5 Errors: 
-┃ error: Cannot build '/nix/store/arnpajy6p89chp64k0ljq42gz1jnhqh9-review-shell.drv'.
-┃        Reason: 1 dependency failed.
-┃        Output paths:
-┃          /nix/store/m2zxn03ds5al2n4qmvg0359jn42h7r79-review-shell
-┃ error: Cannot build '/nix/store/f5fls8k5zp8vld1291hsa47kv2am5ivx-yubal-0.7.2.drv'.
-┃        Reason: 1 dependency failed.
-┃        Output paths:
-┃          /nix/store/s2r7i2fn20iccp7hs29s1mlza47k10v7-yubal-0.7.2
-┃ error: Build failed due to failed dependency
-┃ error: Cannot build '/nix/store/a6gls1xwgwmdbmks09z8vava2drlkx73-yubal-web-0.7.2.drv'.
-┃        Reason: 1 dependency failed.
-┃        Output paths:
-┃          /nix/store/2yicp6qaqc1nw3049kfrisdys962bqp3-yubal-web-0.7.2
-┃ error: hash mismatch in fixed-output derivation '/nix/store/wcyjsf6h8cm5arx8id5ca69v221bmq07-yub…
-┃          specified: sha256-UxKGFOtlQuoFSG/yDCpzdD0KudaqUAYQMg4EocxHl2M=
-┃             got:    sha256-4j8V+qQywVFp5AfalAFHmdZTczvN+hFX8Kb/5m90aNA=
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518296`
+Commit: [`f61ec2773ff5d21158b81109c6072a8d3f522c1d`](https://github.com/NixOS/nixpkgs/commit/f61ec2773ff5d21158b81109c6072a8d3f522c1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f61ec2773ff5d21158b81109c6072a8d3f522c1d..pull/518296/head))
+Merge: [`9f1beceba82e703e069a22a4d0dcc87dd5cb07e3`](https://github.com/NixOS/nixpkgs/commit/9f1beceba82e703e069a22a4d0dcc87dd5cb07e3)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25670404382
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- dnsdist
+- knot-dns
+- knot-dns.bin
+- knot-dns.dev
+- knot-resolver-manager_6
+- knot-resolver-manager_6.dist
+- knot-resolver_5
+- knot-resolver_5.dev
+- knot-resolver_6
+- knot-resolver_6.config_py
+- knot-resolver_6.dev
+- ovn
+- ovn.dev
+- ovn.lib
+- ovn.man
+- ovn.tools
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- python313Packages.libknot
+- python313Packages.libknot.dist
+- python314Packages.libknot
+- python314Packages.libknot.dist
+- vpp
+- xdp-tools
+- xdp-tools.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- dnsdist
+- knot-dns
+- knot-dns.bin
+- knot-dns.dev
+- knot-resolver-manager_6
+- knot-resolver-manager_6.dist
+- knot-resolver_5
+- knot-resolver_5.dev
+- knot-resolver_6
+- knot-resolver_6.config_py
+- knot-resolver_6.dev
+- ovn
+- ovn.dev
+- ovn.lib
+- ovn.man
+- ovn.tools
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- python313Packages.libknot
+- python313Packages.libknot.dist
+- python314Packages.libknot
+- python314Packages.libknot.dist
+- xdp-tools
+- xdp-tools.lib
