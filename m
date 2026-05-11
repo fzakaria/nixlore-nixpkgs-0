@@ -1,32 +1,15 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openvox: init at 8.26.2
-Date: Mon, 11 May 2026 02:56:27 +0000
-Message-ID: <496295.c4417225447@nixpkgs.nixlore.dev>
-In-Reply-To: <496295@nixpkgs.nixlore.dev>
-References: <496295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junit_5: init at 5.14.4
+Date: Mon, 11 May 2026 11:07:56 +0000
+Message-ID: <496402.c4420095931@nixpkgs.nixlore.dev>
+In-Reply-To: <496402@nixpkgs.nixlore.dev>
+References: <496402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496295#issuecomment-4417225447
-X-GitHub-Login: skyethepinkcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496402#issuecomment-4420095931
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR introduces additional instances of discouraged patterns as listed above. Please fix them before merging.
-> error: Cannot build '/nix/store/lhnhvch3d2c5lw10ix1lrhxy008rc00v-nixpkgs-vet.drv'.
->        Reason: builder failed with exit code 1.
->        Output paths:
->          /nix/store/l1k6abb0pasrgyl52csw1xyx6r1aky0w-nixpkgs-vet
->        Last 7 log lines:
->        > - Attribute `pkgs.openvox` is a new package with `strictDeps` unset or set to `false`.
->        >   Please enable `strictDeps = true;` in pkgs/by-name/op/openvox/package.nix.
->        >  (NPV-164)
->        > - Attribute `pkgs.openvox` is a new package with `__structuredAttrs` unset or set to `false`.
->        >   Please enable `__structuredAttrs = true;` in pkgs/by-name/op/openvox/package.nix.
->        >  (NPV-166)
->        > This PR introduces additional instances of discouraged patterns as listed above. Please fix them before merging.
->        For full logs, run:
->          nix log /nix/store/lhnhvch3d2c5lw10ix1lrhxy008rc00v-nixpkgs-vet.drv
-> To run locally: ./ci/nixpkgs-vet.sh master https://github.com/NixOS/nixpkgs.git
-
-AFAIK I can't set these because i'm using bundlerApp, but maybe I'm missing something?
+Whatever I do, I don't seem to get the package to build on Darwin. If someone has spare time, help would be appreciated.
