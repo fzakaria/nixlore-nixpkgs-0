@@ -1,61 +1,17 @@
-From: "zendo" <linzway@qq.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comigo: init at 1.2.30
-Date: Mon, 11 May 2026 02:28:21 +0000
-Message-ID: <518908.patch.93a095e5c6cb@nixpkgs.nixlore.dev>
-In-Reply-To: <518908@nixpkgs.nixlore.dev>
-References: <518908@nixpkgs.nixlore.dev>
+Subject: Re: modrith-app: JRE Error: Could not check Java version
+Date: Mon, 11 May 2026 02:29:25 +0000
+Message-ID: <518866.c4417120971@nixpkgs.nixlore.dev>
+In-Reply-To: <518866@nixpkgs.nixlore.dev>
+References: <518866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518908/commits/93a095e5c6cb7accaeb35b3ec77b03aaaeec0932
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518866#issuecomment-4417120971
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/comigo/package.nix | 36 ++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/co/comigo/package.nix
+Could you try using the "Detect" button in the app's settings -> Java installations tab? The wrapped package (`modrinth-app`) includes the relevant Java versions, but the Modrinth App may attempt to manage Java itself (since it was not designed with non-FHS systems or deterministic packages in mind). `modrinth-app-unwrapped` (which I assume you're referring to, `-wrapped` doesn't exist) doesn't include Java itself, as unwrapped packages consist only of what's required to run the package itself.
 
-diff --git a/pkgs/by-name/co/comigo/package.nix b/pkgs/by-name/co/comigo/package.nix
-new file mode 100644
-index 000000000000..d9909a213dc6
---- /dev/null
-+++ b/pkgs/by-name/co/comigo/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "comigo";
-+  version = "1.2.30";
-+
-+  src = fetchFromGitHub {
-+    owner = "yumenaka";
-+    repo = "comigo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JS+KgXmYEx3V5FnFqcDwFonxRHg5f5n8uH4MtpT0e3g=";
-+  };
-+
-+  vendorHash = "sha256-OUmqbev7Eq79co8RdmwOF6fqcOWwwm6Kx4fbvd2DJU4=";
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Simple and Efficient Comic Reader";
-+    homepage = "https://github.com/yumenaka/comigo";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ zendo ];
-+    mainProgram = "comigo";
-+  };
-+})
+It's not possible to set these paths deterministically (as they're stored in the app's database file) but if the app's default behavior is to ignore system Java installations, that poses a usability issue for new installations on NixOS. I'll bring this up internally in case the process of adding some sort of mechanism to control this behavior externally isn't too difficult.
