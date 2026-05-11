@@ -1,66 +1,91 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "Shelvacu" <git@shelvacu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sm64coopdx: Fix coopnet
-Date: Mon, 11 May 2026 23:48:47 +0000
-Message-ID: <519201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libjuice: init at 1.7.1
+Date: Mon, 11 May 2026 23:48:48 +0000
+Message-ID: <519201.patch.b4d03999ac55@nixpkgs.nixlore.dev>
+In-Reply-To: <519201@nixpkgs.nixlore.dev>
+References: <519201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519201/commits/b4d03999ac554cc6250b19f29001a15009cefd88
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/515678
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `9b04b6c4d432258155ee14431619fd328e1fbedd`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/li/libjuice/juice.pc    |  8 +++++
+ pkgs/by-name/li/libjuice/package.nix | 50 ++++++++++++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/li/libjuice/juice.pc
+ create mode 100644 pkgs/by-name/li/libjuice/package.nix
 
-  :white_check_mark: 5 packages built:
-
-- coopnet
-- coopnet.dev
-- libjuice
-- libjuice.dev
-- sm64coopdx
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/519201
-base-commit: 8adb6438e93ed717ca458c8459d73b8c59fc9e36
+diff --git a/pkgs/by-name/li/libjuice/juice.pc b/pkgs/by-name/li/libjuice/juice.pc
+new file mode 100644
+index 000000000000..3cdd47ebf246
+--- /dev/null
++++ b/pkgs/by-name/li/libjuice/juice.pc
+@@ -0,0 +1,8 @@
++libdir=@out@/lib
++includedir=@dev@/include
++
++Name: @pname@
++Description: @description@
++Version: @version@
++Cflags: -I${includedir}/juice
++Libs: -L${libdir} -ljuice
+diff --git a/pkgs/by-name/li/libjuice/package.nix b/pkgs/by-name/li/libjuice/package.nix
+new file mode 100644
+index 000000000000..d194e0503483
+--- /dev/null
++++ b/pkgs/by-name/li/libjuice/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++
++  cmake,
++  fetchFromGitHub,
++  stdenv,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libjuice";
++  version = "1.7.1";
++
++  strictDeps = true;
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "paullouisageneau";
++    repo = "libjuice";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dFZ4IpcNpPJwfamJHAvc0pwAZu2DT/af4VraXx/fdRc=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  postInstall = ''
++    mkdir -p $dev/lib/pkgconfig
++    substitute ${builtins.path { path = ./juice.pc; }} $dev/lib/pkgconfig/juice.pc \
++      --subst-var out \
++      --subst-var dev \
++      --subst-var pname \
++      --subst-var version \
++      --subst-var-by description ${lib.escapeShellArg finalAttrs.meta.description}
++  '';
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Library for opening bidirectional UDP streams with NAT traversal";
++    homepage = "https://github.com/paullouisageneau/libjuice";
++    downloadPage = "https://github.com/paullouisageneau/libjuice/releases";
++    changelog = "https://github.com/paullouisageneau/libjuice/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mpl20;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++    maintainers = [ lib.maintainers.shelvacu ];
++    platforms = lib.platforms.all;
++  };
++})
