@@ -1,29 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blink1-tool: 2.4.0 -> 2.5.0
-Date: Mon, 11 May 2026 18:30:21 +0000
-Message-ID: <518132.c4423625687@nixpkgs.nixlore.dev>
-In-Reply-To: <518132@nixpkgs.nixlore.dev>
-References: <518132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbouncer: 1.25.1 -> 1.25.2
+Date: Mon, 11 May 2026 18:33:26 +0000
+Message-ID: <518233.r4266342291@nixpkgs.nixlore.dev>
+In-Reply-To: <518233@nixpkgs.nixlore.dev>
+References: <518233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518132#issuecomment-4423625687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518233#pullrequestreview-4266342291
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cransom wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :x: cransom is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cransom is a maintainer of all touched packages on the master branch.
+Looks good, small security release, tests are passing.
 
-:x: Pull Request could not be merged (#305350)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518233 --additional-package pgbouncer.tests`
+Commit: `78f08517872118be75fdbc456d239014e6385d24`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pgbouncer
+- pgbouncer.tests.pgbouncer
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
