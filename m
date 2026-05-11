@@ -1,54 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgbouncer: 1.25.1 -> 1.25.2
-Date: Mon, 11 May 2026 19:18:01 +0000
-Message-ID: <519123.patch.d937b2d5c46b@nixpkgs.nixlore.dev>
-In-Reply-To: <519123@nixpkgs.nixlore.dev>
-References: <519123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.mushroom: 5.1.1 -> 5.2.0
+Date: Mon, 11 May 2026 19:18:32 +0000
+Message-ID: <519124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519123/commits/d937b2d5c46b6f1d574bbbd17ac2cc72289f4a0d
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519124
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78f08517872118be75fdbc456d239014e6385d24)
----
- pkgs/by-name/pg/pgbouncer/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+https://github.com/piitaya/lovelace-mushroom/releases/tag/v5.2.0
 
-diff --git a/pkgs/by-name/pg/pgbouncer/package.nix b/pkgs/by-name/pg/pgbouncer/package.nix
-index dd2bd4451983..2c3161495d40 100644
---- a/pkgs/by-name/pg/pgbouncer/package.nix
-+++ b/pkgs/by-name/pg/pgbouncer/package.nix
-@@ -12,13 +12,13 @@
-   nixosTests,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pgbouncer";
--  version = "1.25.1";
-+  version = "1.25.2";
- 
-   src = fetchurl {
--    url = "https://www.pgbouncer.org/downloads/files/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-blZq6S/j739qG54m1gSffXyjnEDinns49tVQCuFdhGU=";
-+    url = "https://www.pgbouncer.org/downloads/files/${finalAttrs.version}/pgbouncer-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-kkrTURP9CnHI4tvoW10DRFUy4rezep+KSJg77qI4szI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,10 +44,10 @@ stdenv.mkDerivation rec {
-     mainProgram = "pgbouncer";
-     description = "Lightweight connection pooler for PostgreSQL";
-     changelog = "https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_${
--      replaceStrings [ "." ] [ "_" ] version
-+      replaceStrings [ "." ] [ "_" ] finalAttrs.version
-     }";
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [ _1000101 ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519124
+base-commit: 102cec0743287feb1902741071ea5c51af0ec23d
