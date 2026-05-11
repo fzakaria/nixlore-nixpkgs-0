@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg-tool: fix compatibility with BSD install
-Date: Mon, 11 May 2026 00:22:02 +0000
-Message-ID: <505834.merged.1778458922@nixpkgs.nixlore.dev>
-In-Reply-To: <505834@nixpkgs.nixlore.dev>
-References: <505834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kwin-script-geometry-change: init at 1.5.0
+Date: Mon, 11 May 2026 10:04:49 +0000
+Message-ID: <505637.c4419544126@nixpkgs.nixlore.dev>
+In-Reply-To: <505637@nixpkgs.nixlore.dev>
+References: <505637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505834
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505637#issuecomment-4419544126
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6e5ca3c836a5f4dd9af9f2c1fc1c38f0fac988a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3014
