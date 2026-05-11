@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ics: disable test_gehol
-Date: Mon, 11 May 2026 14:45:10 +0000
-Message-ID: <519046.c4421765334@nixpkgs.nixlore.dev>
-In-Reply-To: <519046@nixpkgs.nixlore.dev>
-References: <519046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.highdicom: backport series_time validation fix
+Date: Mon, 11 May 2026 14:46:55 +0000
+Message-ID: <519038.c4421779671@nixpkgs.nixlore.dev>
+In-Reply-To: <519038@nixpkgs.nixlore.dev>
+References: <519038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519046#issuecomment-4421765334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519038#issuecomment-4421779671
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,48 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 519046`
-Commit: [`c61df78b0788d6a45e2126403cc4cbf1c3425214`](https://github.com/NixOS/nixpkgs/commit/c61df78b0788d6a45e2126403cc4cbf1c3425214) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c61df78b0788d6a45e2126403cc4cbf1c3425214..pull/519046/head))
-Merge: [`11aa405285eac4cad634b4d2080328e91c3d3e7e`](https://github.com/NixOS/nixpkgs/commit/11aa405285eac4cad634b4d2080328e91c3d3e7e)
+Command: `nixpkgs-review pr 519038`
+Commit: [`4cbc234b10b56772b9fbc1b3d5335d01ef4d6011`](https://github.com/NixOS/nixpkgs/commit/4cbc234b10b56772b9fbc1b3d5335d01ef4d6011) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4cbc234b10b56772b9fbc1b3d5335d01ef4d6011..pull/519038/head))
+Merge: [`2bd56beea0a45de9e5f41c2f0ad0e24f56b6e7f4`](https://github.com/NixOS/nixpkgs/commit/2bd56beea0a45de9e5f41c2f0ad0e24f56b6e7f4)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25676883588
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25676902217
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.ics
-- python313Packages.ics.dist
-- python314Packages.ics
-- python314Packages.ics.dist
+- python313Packages.highdicom
+- python313Packages.highdicom.dist
+- python314Packages.highdicom
+- python314Packages.highdicom.dist
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.ics
-- python313Packages.ics.dist
-- python314Packages.ics
-- python314Packages.ics.dist
+- python313Packages.highdicom
+- python313Packages.highdicom.dist
+- python314Packages.highdicom
+- python314Packages.highdicom.dist
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ics
-- python313Packages.ics.dist
-- python314Packages.ics
-- python314Packages.ics.dist
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ics
-- python313Packages.ics.dist
-- python314Packages.ics
-- python314Packages.ics.dist
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
