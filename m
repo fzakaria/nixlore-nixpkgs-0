@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-codereview: 1.19.0 -> 1.20.0
-Date: Mon, 11 May 2026 20:16:40 +0000
-Message-ID: <518234.r4267093016@nixpkgs.nixlore.dev>
-In-Reply-To: <518234@nixpkgs.nixlore.dev>
-References: <518234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fickling: 0.1.10 -> 0.1.11
+Date: Mon, 11 May 2026 20:16:50 +0000
+Message-ID: <518278.merged.1778530610@nixpkgs.nixlore.dev>
+In-Reply-To: <518278@nixpkgs.nixlore.dev>
+References: <518278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518234#pullrequestreview-4267093016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518278
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 0fbacad05e1d13c180d2635b531075856c52fa37.
