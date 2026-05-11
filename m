@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wluma: 4.10.0 -> 4.11.1
-Date: Mon, 11 May 2026 17:48:18 +0000
-Message-ID: <519089.patch.9faac3d4a3e0@nixpkgs.nixlore.dev>
-In-Reply-To: <519089@nixpkgs.nixlore.dev>
-References: <519089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ratty: init at 0.2.0
+Date: Mon, 11 May 2026 17:48:22 +0000
+Message-ID: <519090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519089/commits/9faac3d4a3e0fc6258c67dcbaf9757d9f5c8301e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519090
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wluma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://ratty-term.org/
+https://github.com/orhun/ratty
 
-diff --git a/pkgs/by-name/wl/wluma/package.nix b/pkgs/by-name/wl/wluma/package.nix
-index 5f63e9f77679..b94ecfa8c896 100644
---- a/pkgs/by-name/wl/wluma/package.nix
-+++ b/pkgs/by-name/wl/wluma/package.nix
-@@ -16,13 +16,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wluma";
--  version = "4.10.0";
-+  version = "4.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "maximbaz";
-     repo = "wluma";
-     tag = finalAttrs.version;
--    hash = "sha256-gO7l0VnOs6BoBxZKkkXyxiBP7JB+G8ScrfuADNveys4=";
-+    hash = "sha256-va+y/dwJ4vTyuqn4VwVXQo8F2qWJPq6F6e9/7V4qDQQ=";
-   };
- 
-   postPatch = ''
-@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       'ExecStart=/usr/bin/wluma' 'ExecStart=${placeholder "out"}/bin/wluma'
-   '';
- 
--  cargoHash = "sha256-UFe+/qJ9jCJ0QtSeY9QFT8VPXQGWIG2tqay+WE2rhKU=";
-+  cargoHash = "sha256-qL+OnnPlQoGj7gvpYegjwN42skKUsbg+FV3cnTBwNpo=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519090
+base-commit: 9f392b2b9a301ade9d0e577b71bb2f7a4a44a2ca
