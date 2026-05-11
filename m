@@ -1,62 +1,52 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] slothy: init at 0.2.0
-Date: Mon, 11 May 2026 10:20:08 +0000
-Message-ID: <518986.c4419680197@nixpkgs.nixlore.dev>
-In-Reply-To: <518986@nixpkgs.nixlore.dev>
-References: <518986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] burstui: init at 3.1.0-unstable-2026-05-11
+Date: Mon, 11 May 2026 10:21:35 +0000
+Message-ID: <518996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518986#issuecomment-4419680197
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518996
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+TUI for Gobuster
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/trifoliolate-antihypertensivedrug145/burstui
 
-Command: `nixpkgs-review pr 518986`
-Commit: `ffc7d8e04b5cbd11472ed323f093b757825a10da`
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- openroad
-
-  :white_check_mark: 6 packages built:
-
-- or-tools
-- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
-- python313Packages.slothy
-- python313Packages.slothy.dist
-- slothy
-- slothy.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-openroad
-<pre>-- Installing: /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/include/sta/Variables.hh
--- Installing: /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/include/sta/SdcNetwork.hh
--- Up-to-date: /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/include/sta
--- Installing: /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/include/sta/StaConfig.hh
--- Installing: /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/bin/openroad
-Running phase: qtOwnPathsHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qtOwnPathsHook&quot; }
-Running phase: fixupPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
-wrapping Qt applications in /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/bin /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/sbin /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/libexec /nix/store/jnhs3ddvybana5g0d5xxb0gggphkni7n-openroad-26Q2/Applications
-/nix/store/f95d8majn9hxfb16s2dba5knhar77jhi-wrap-qt5-apps-hook/nix-support/setup-hook: line 89: 30462 Done                       find &quot;$targetDir&quot; ! -type d -executable -print0
-     30463 Segmentation fault: 11     | while IFS= read -r -d &#x27;&#x27; file; do
-    isELF &quot;$file&quot; || isMachO &quot;$file&quot; || continue; if [ -h &quot;$file&quot; ]; then
-        target=&quot;$(readlink -e &quot;$file&quot;)&quot;; echo &quot;wrapping $file -&gt; $target&quot;; rm &quot;$file&quot;; makeQtWrapper &quot;$target&quot; &quot;$file&quot;;
-    else
-        if [ -f &quot;$file&quot; ]; then
-            echo &quot;wrapping $file&quot;; wrapQtApp &quot;$file&quot;;
-        fi;
-    fi;
-done</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/518996
+base-commit: e1ab349ab8d69be0f0f304dd9813692f558bfe59
