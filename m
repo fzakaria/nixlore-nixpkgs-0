@@ -1,35 +1,53 @@
 From: "Linus Dikomey" <l.dikomey03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add linusdikomey
-Date: Mon, 11 May 2026 20:24:26 +0000
-Message-ID: <519144.patch.115f9ad659eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zapp: init at 1.0.0
+Date: Mon, 11 May 2026 20:24:27 +0000
+Message-ID: <519144.patch.456526539134@nixpkgs.nixlore.dev>
 In-Reply-To: <519144@nixpkgs.nixlore.dev>
 References: <519144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519144/commits/115f9ad659ebb939676fdb9e51370bab50088b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519144/commits/456526539134b3a65dc01338cf8d3fed5b79f745
 X-GitHub-Login: LinusDikomey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/za/zapp/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/za/zapp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a49317b2934c..2955d04d8406 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15668,6 +15668,12 @@
-     githubId = 725613;
-     name = "Linus Arver";
-   };
-+  linusdikomey = {
-+    email = "l.dikomey03@gmail.com";
-+    github = "LinusDikomey";
-+    githubId = 24570464;
-+    name = "Linus Dikomey";
+diff --git a/pkgs/by-name/za/zapp/package.nix b/pkgs/by-name/za/zapp/package.nix
+new file mode 100644
+index 000000000000..aacfa418296c
+--- /dev/null
++++ b/pkgs/by-name/za/zapp/package.nix
+@@ -0,0 +1,28 @@
++{
++  rustPlatform,
++  lib,
++  fetchFromGitHub,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "zapp";
++  version = "1.0.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "zsa";
++    repo = "zapp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0gf1famCPfsShYyankk9/Y/aA8/XbCbOJVmdNl416jk=";
 +  };
-   linuxissuper = {
-     email = "m+nix@linuxistcool.de";
-     matrix = "@m:linuxistcool.de";
++
++  cargoHash = "sha256-0jmYOfuAfmq8vJvWww6WHjt1J5nRbDDFNFi/vN5ANk8=";
++
++  meta = {
++    description = "A cross-platform CLI tool for flashing ZSA keyboards";
++    homepage = "https://github.com/zsa/zapp";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ linusdikomey ];
++    mainProgram = "zapp";
++    platforms = lib.platforms.all;
++  };
++})
