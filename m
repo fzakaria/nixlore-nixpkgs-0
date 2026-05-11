@@ -1,17 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lux-cli: 0.28.6 -> 0.29.0
-Date: Mon, 11 May 2026 07:50:00 +0000
-Message-ID: <518957.r4261615439@nixpkgs.nixlore.dev>
-In-Reply-To: <518957@nixpkgs.nixlore.dev>
-References: <518957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] staging-nixos merge for 2026-05-11
+Date: Mon, 11 May 2026 07:50:24 +0000
+Message-ID: <518958.merged.1778485824@nixpkgs.nixlore.dev>
+In-Reply-To: <518958@nixpkgs.nixlore.dev>
+References: <518958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518957#pullrequestreview-4261615439
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518958
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Merged into master as 116637225929ec282d673539669f0aa52c0303b7.
