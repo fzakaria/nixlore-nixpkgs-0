@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regsync: 0.11.3 -> 0.11.4
-Date: Mon, 11 May 2026 19:28:48 +0000
-Message-ID: <519128.patch.426a225d1716@nixpkgs.nixlore.dev>
-In-Reply-To: <519128@nixpkgs.nixlore.dev>
-References: <519128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nutpie: 0.16.9 -> 0.16.10
+Date: Mon, 11 May 2026 19:29:25 +0000
+Message-ID: <519115.c4424194775@nixpkgs.nixlore.dev>
+In-Reply-To: <519115@nixpkgs.nixlore.dev>
+References: <519115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519128/commits/426a225d17164375084f486ec9aa7d5cbeae33ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519115#issuecomment-4424194775
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index d6a723d56863..ff6aca115831 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -18,16 +18,16 @@ in
- 
- buildGoModule rec {
-   pname = "regclient";
--  version = "0.11.3";
-+  version = "0.11.4";
-   tag = "v${version}";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     rev = tag;
--    sha256 = "sha256-/gKvjyFOzyTsgMuqCqZaWl2yun7f+eboQ0iLuXHh4lI=";
-+    sha256 = "sha256-3Y6jpFWpAinsppy8ydA3UFHasLPfqEqKFgyo865uhg4=";
-   };
--  vendorHash = "sha256-P9ayAWvQY4WgmFTWzk2ZLQ5uwMvIsSfL73C99ROmze8=";
-+  vendorHash = "sha256-4uQaWd2fYCeiEBwFl5dJTqSNCgekffEg8oP6NRuUrFQ=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519115`
+Commit: `68e9fca90985dddfbef4ccdd63b072e538f6b742`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
