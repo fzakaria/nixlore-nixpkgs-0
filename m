@@ -1,31 +1,31 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] openjdk17{,_headless}: 17.0.18+8 -> 17.0.20+2
-Date: Mon, 11 May 2026 23:26:26 +0000
-Message-ID: <519192.patch.61073c80855e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] openjdk21{,_headless}: 21.0.10+7 -> 21.0.12+2
+Date: Mon, 11 May 2026 23:26:27 +0000
+Message-ID: <519192.patch.cb1085d939a3@nixpkgs.nixlore.dev>
 In-Reply-To: <519192@nixpkgs.nixlore.dev>
 References: <519192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519192/commits/61073c80855e96f63f31db73f639714d6055d376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519192/commits/cb1085d939a38f6a3ad6d3e6f0bc51bc7e476502
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/17/source.json | 4 ++--
+ pkgs/development/compilers/openjdk/21/source.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/17/source.json b/pkgs/development/compilers/openjdk/17/source.json
-index 9d218e0c53f6..1de5e512d662 100644
---- a/pkgs/development/compilers/openjdk/17/source.json
-+++ b/pkgs/development/compilers/openjdk/17/source.json
+diff --git a/pkgs/development/compilers/openjdk/21/source.json b/pkgs/development/compilers/openjdk/21/source.json
+index 5edd47f2b576..e394396960d8 100644
+--- a/pkgs/development/compilers/openjdk/21/source.json
++++ b/pkgs/development/compilers/openjdk/21/source.json
 @@ -1,6 +1,6 @@
  {
--  "hash": "sha256-cA9jYzz9Dp4lcQjI2UsYbojtqIo6dx025kFJOAgmV5s=",
-+  "hash": "sha256-Szed0lCe3parouN7VjBrKY7FcocyIuA4umuDqurbM4Y=",
+-  "hash": "sha256-xaaYt63uvoB5zfwUxHjNR3HiBPzFTNc4xyQfuTC/7VU=",
++  "hash": "sha256-5QWicPXWUyP1VkmTDIOjIgu9NXkB27nvtgUbrL+mSxg=",
    "owner": "openjdk",
-   "repo": "jdk17u",
--  "rev": "refs/tags/jdk-17.0.18+8"
-+  "rev": "refs/tags/jdk-17.0.20+2"
+   "repo": "jdk21u",
+-  "rev": "refs/tags/jdk-21.0.10+7"
++  "rev": "refs/tags/jdk-21.0.12+2"
  }
