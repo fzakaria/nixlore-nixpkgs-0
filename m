@@ -1,21 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitkraken: 12.1.0 -> 12.1.1
-Date: Mon, 11 May 2026 08:11:28 +0000
-Message-ID: <518332.c4418720316@nixpkgs.nixlore.dev>
-In-Reply-To: <518332@nixpkgs.nixlore.dev>
-References: <518332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.trakt: now uses dune
+Date: Mon, 11 May 2026 08:18:38 +0000
+Message-ID: <518303.c4418765834@nixpkgs.nixlore.dev>
+In-Reply-To: <518303@nixpkgs.nixlore.dev>
+References: <518303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518332#issuecomment-4418720316
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518303#issuecomment-4418765834
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM!
-
-Just FYI, there's an automatic update script, so unless you _really_ need the latest version, your time may be better spent on something else. But do as you please 🙂 
-
-Thanks for the contribution and willing to maintain this package!
-
-EDIT: see the automatic update logs [here](https://nixpkgs-update-logs.nix-community.org/gitkraken/)
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/463 (and successfully tested on https://github.com/LPCIC/coq-elpi/pull/1013 )
