@@ -1,19 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Mon, 11 May 2026 20:42:30 +0000
-Message-ID: <519117.r4267166287@nixpkgs.nixlore.dev>
-In-Reply-To: <519117@nixpkgs.nixlore.dev>
-References: <519117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nutpie: 0.16.9 -> 0.16.10
+Date: Mon, 11 May 2026 20:44:52 +0000
+Message-ID: <519115.r4267270324@nixpkgs.nixlore.dev>
+In-Reply-To: <519115@nixpkgs.nixlore.dev>
+References: <519115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#pullrequestreview-4267166287
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519115#pullrequestreview-4267270324
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Another PR which is effectively stalled at this point: https://github.com/NixOS/nixpkgs/pull/369574
-
-I do like this iteration a bit better and will be running it on my machines for testing, so thanks for making it! Please consider these changes.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
