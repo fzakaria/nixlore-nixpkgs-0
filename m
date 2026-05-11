@@ -1,214 +1,171 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/iggy: Add module
-Date: Mon, 11 May 2026 17:15:35 +0000
-Message-ID: <519080.patch.9d9136169a1b@nixpkgs.nixlore.dev>
-In-Reply-To: <519080@nixpkgs.nixlore.dev>
-References: <519080@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] ladspaPlugins: migrate to by-name
+Date: Mon, 11 May 2026 17:15:36 +0000
+Message-ID: <519079.patch.8fc99ff7a4ff@nixpkgs.nixlore.dev>
+In-Reply-To: <519079@nixpkgs.nixlore.dev>
+References: <519079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519080/commits/9d9136169a1bd7d6dda35e74fdf1da5eeca7aa95
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519079/commits/8fc99ff7a4ff7a01e8541358f8505b30b7d6652e
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../manual/release-notes/rl-2611.section.md   |   3 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/misc/iggy.nix          | 161 ++++++++++++++++++
- 3 files changed, 165 insertions(+)
- create mode 100644 nixos/modules/services/misc/iggy.nix
+ .../audio/ladspa-plugins/default.nix          | 60 ------------------
+ pkgs/by-name/la/ladspaPlugins/package.nix     | 61 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 61 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/applications/audio/ladspa-plugins/default.nix
+ create mode 100644 pkgs/by-name/la/ladspaPlugins/package.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 3fbd21ee4f1d..87a5bed4cf38 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -10,6 +10,9 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- A NixOS module for [Apache Iggy](https://iggy.apache.org), a high-performance
-+  persistent message streaming platform, has been added as `services.iggy`.
-+
- - [tranquil](https://tangled.org/tranquil.farm/tranquil-pds) is an ATProto PDS (personal data server) implementation in Rust. A featureful, spec conscious and community driven alternative to the Bluesky reference implementation PDS. Available as [services.tranquil-pds](#opt-services.tranquil-pds.enable).
- 
- - [scx_loader](https://github.com/sched-ext/scx-loader), a system daemon and DBus-based loader for sched_ext schedulers. `scxctl` is the command-line client for interacting with the loader, allowing users to switch schedulers, modes, and arguments dynamically. Available as [services.scx-loader](#opt-services.scx-loader.enable)
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 692b4462c928..a96747467122 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -889,6 +889,7 @@
-   ./services/misc/heisenbridge.nix
-   ./services/misc/homepage-dashboard.nix
-   ./services/misc/hyprwhspr-rs.nix
-+  ./services/misc/iggy.nix
-   ./services/misc/ihaskell.nix
-   ./services/misc/iio-niri.nix
-   ./services/misc/input-remapper.nix
-diff --git a/nixos/modules/services/misc/iggy.nix b/nixos/modules/services/misc/iggy.nix
+diff --git a/pkgs/applications/audio/ladspa-plugins/default.nix b/pkgs/applications/audio/ladspa-plugins/default.nix
+deleted file mode 100644
+index 5f44a883a95a..000000000000
+--- a/pkgs/applications/audio/ladspa-plugins/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  automake,
+-  fftw,
+-  ladspa-header,
+-  libxml2,
+-  pkg-config,
+-  perlPackages,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "swh-plugins";
+-  version = "0.4.17";
+-
+-  src = fetchFromGitHub {
+-    owner = "swh";
+-    repo = "ladspa";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
+-  };
+-
+-  preBuild = ''
+-    shopt -s globstar
+-    for f in **/Makefile; do
+-      substituteInPlace "$f" \
+-        --replace-quiet 'ranlib' '${stdenv.cc.targetPrefix}ranlib'
+-    done
+-    shopt -u globstar
+-  '';
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    perlPackages.perl
+-    perlPackages.XMLParser
+-    pkg-config
+-    perlPackages.perl
+-    perlPackages.XMLParser
+-  ];
+-  buildInputs = [
+-    fftw
+-    ladspa-header
+-    libxml2
+-  ];
+-
+-  postPatch = ''
+-    patchShebangs --build . ./metadata/ makestub.pl
+-    cp ${automake}/share/automake-*/mkinstalldirs .
+-  '';
+-
+-  meta = {
+-    homepage = "http://plugin.org.uk/";
+-    description = "LADSPA format audio plugins";
+-    license = lib.licenses.gpl2Only;
+-    maintainers = [ lib.maintainers.magnetophon ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/by-name/la/ladspaPlugins/package.nix b/pkgs/by-name/la/ladspaPlugins/package.nix
 new file mode 100644
-index 000000000000..13c0ce47f77f
+index 000000000000..4f61faacdab6
 --- /dev/null
-+++ b/nixos/modules/services/misc/iggy.nix
-@@ -0,0 +1,161 @@
++++ b/pkgs/by-name/la/ladspaPlugins/package.nix
+@@ -0,0 +1,61 @@
 +{
-+  config,
 +  lib,
-+  pkgs,
-+  ...
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  automake,
++  fftwSinglePrec,
++  ladspa-header,
++  libxml2,
++  pkg-config,
++  perlPackages,
 +}:
-+let
-+  cfg = config.services.iggy;
-+  format = pkgs.formats.toml { };
-+  configFile = format.generate "iggy-server.toml" cfg.settings;
-+in
-+{
-+  meta.maintainers = with lib.maintainers; [ jpds ];
 +
-+  options.services.iggy = {
-+    enable = lib.mkEnableOption "Apache Iggy message streaming server";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "swh-plugins";
++  version = "0.4.17";
 +
-+    package = lib.mkPackageOption pkgs "iggy" { };
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Whether to open firewall ports for iggy's enabled transports.
-+        Opens the ports derived from {option}`settings.http.address`,
-+        {option}`settings.tcp.address`, and {option}`settings.quic.address`.
-+      '';
-+    };
-+
-+    secretsFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/run/secrets/iggy.env";
-+      description = ''
-+        Path to a file containing secret environment variables for iggy-server,
-+        as described in {manpage}`systemd.exec(5)`. Use this to supply sensitive
-+        values such as `IGGY_ROOT_PASSWORD`, `IGGY_HTTP_JWT_ENCODING_SECRET`,
-+        and `IGGY_HTTP_JWT_DECODING_SECRET` without storing them in the Nix store.
-+
-+        Any iggy configuration key can be set via an environment variable with
-+        the `IGGY_` prefix (e.g. `IGGY_TCP_ADDRESS=0.0.0.0:8090`).
-+      '';
-+    };
-+
-+    settings = lib.mkOption {
-+      default = { };
-+      description = ''
-+        iggy-server configuration. Refer to the
-+        [iggy documentation](https://iggy.apache.org/docs/server/configuration)
-+        for available options. Sensitive values should be passed via
-+        {option}`secretsFile` rather than set here.
-+      '';
-+      type = lib.types.submodule {
-+        freeformType = format.type;
-+        options = {
-+          system.path = lib.mkOption {
-+            type = lib.types.str;
-+            default = "/var/lib/iggy";
-+            readOnly = true;
-+            description = ''
-+              Path to the root directory where iggy stores its data.
-+              Fixed to the systemd `StateDirectory` and cannot be changed.
-+            '';
-+          };
-+          http.enabled = lib.mkOption {
-+            type = lib.types.bool;
-+            default = true;
-+            description = "Whether to enable the HTTP API transport.";
-+          };
-+          http.address = lib.mkOption {
-+            type = lib.types.str;
-+            default = "127.0.0.1:3000";
-+            description = "Address and port for the HTTP API server.";
-+          };
-+          tcp.enabled = lib.mkOption {
-+            type = lib.types.bool;
-+            default = true;
-+            description = "Whether to enable the TCP transport.";
-+          };
-+          tcp.address = lib.mkOption {
-+            type = lib.types.str;
-+            default = "127.0.0.1:8090";
-+            description = "Address and port for the TCP server.";
-+          };
-+          quic.enabled = lib.mkOption {
-+            type = lib.types.bool;
-+            default = false;
-+            description = "Whether to enable the QUIC transport.";
-+          };
-+          quic.address = lib.mkOption {
-+            type = lib.types.str;
-+            default = "127.0.0.1:8080";
-+            description = "Address and port for the QUIC server.";
-+          };
-+        };
-+      };
-+    };
++  src = fetchFromGitHub {
++    owner = "swh";
++    repo = "ladspa";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.iggy-server = {
-+      description = "Apache Iggy message streaming server";
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
-+      environment.IGGY_CONFIG_PATH = configFile;
-+      serviceConfig = {
-+        DynamicUser = true;
-+        ExecStart = lib.getExe' cfg.package "iggy-server";
-+        StateDirectory = "iggy";
-+        StateDirectoryMode = "0750";
-+        Restart = "on-failure";
++  preBuild = ''
++    shopt -s globstar
++    for f in **/Makefile; do
++      substituteInPlace "$f" \
++        --replace-quiet 'ranlib' '${stdenv.cc.targetPrefix}ranlib'
++    done
++    shopt -u globstar
++  '';
 +
-+        CapabilityBoundingSet = "";
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+        ];
-+        UMask = "0077";
-+      }
-+      // lib.optionalAttrs (cfg.secretsFile != null) {
-+        EnvironmentFile = cfg.secretsFile;
-+      };
-+    };
++  nativeBuildInputs = [
++    autoreconfHook
++    perlPackages.perl
++    perlPackages.XMLParser
++    pkg-config
++    perlPackages.perl
++    perlPackages.XMLParser
++  ];
 +
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts =
-+        lib.optional cfg.settings.http.enabled (
-+          lib.toInt (lib.last (lib.splitString ":" cfg.settings.http.address))
-+        )
-+        ++ lib.optional cfg.settings.tcp.enabled (
-+          lib.toInt (lib.last (lib.splitString ":" cfg.settings.tcp.address))
-+        );
-+      allowedUDPPorts = lib.optional cfg.settings.quic.enabled (
-+        lib.toInt (lib.last (lib.splitString ":" cfg.settings.quic.address))
-+      );
-+    };
++  buildInputs = [
++    fftwSinglePrec
++    ladspa-header
++    libxml2
++  ];
++
++  postPatch = ''
++    patchShebangs --build . ./metadata/ makestub.pl
++    cp ${automake}/share/automake-*/mkinstalldirs .
++  '';
++
++  meta = {
++    homepage = "http://plugin.org.uk/";
++    description = "LADSPA format audio plugins";
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.unix;
 +  };
-+}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79e2cd29eb4a..ab03ed046e40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9426,10 +9426,6 @@ with pkgs;
+     callPackage ../applications/networking/cluster/helm/plugins { }
+   );
+ 
+-  ladspaPlugins = callPackage ../applications/audio/ladspa-plugins {
+-    fftw = fftwSinglePrec;
+-  };
+-
+   lemonbar = callPackage ../applications/window-managers/lemonbar { };
+ 
+   lemonbar-xft = callPackage ../applications/window-managers/lemonbar/xft.nix { };
