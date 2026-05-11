@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylance-cli: 0.8.0 -> 0.8.2
-Date: Mon, 11 May 2026 20:43:32 +0000
-Message-ID: <518804.r4267261665@nixpkgs.nixlore.dev>
-In-Reply-To: <518804@nixpkgs.nixlore.dev>
-References: <518804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.symbolic: 12.18.3 -> 13.0.0
+Date: Mon, 11 May 2026 20:44:19 +0000
+Message-ID: <518809.r4267266626@nixpkgs.nixlore.dev>
+In-Reply-To: <518809@nixpkgs.nixlore.dev>
+References: <518809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518804#pullrequestreview-4267261665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518809#pullrequestreview-4267266626
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
