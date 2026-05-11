@@ -1,164 +1,118 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/43] pandoc-drawio-filter: migrate to by-name
-Date: Mon, 11 May 2026 22:15:37 +0000
-Message-ID: <519173.patch.da29fc57961d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/43] pandoc-plantuml-filter: migrate to by-name
+Date: Mon, 11 May 2026 22:15:38 +0000
+Message-ID: <519173.patch.b9b6cd500965@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/da29fc57961df1fd0d5acc0cebc2321d880ffffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/b9b6cd50096572e10bea48aa0c0182f7db1d5e46
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pa/pandoc-drawio-filter/package.nix       | 58 ++++++++++++++++++
- .../misc/pandoc-drawio-filter/default.nix     | 59 -------------------
+ .../pa/pandoc-plantuml-filter/package.nix     | 34 +++++++++++++++++
+ .../misc/pandoc-plantuml-filter/default.nix   | 37 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 58 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/pa/pandoc-drawio-filter/package.nix
- delete mode 100644 pkgs/tools/misc/pandoc-drawio-filter/default.nix
+ 3 files changed, 34 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pandoc-plantuml-filter/package.nix
+ delete mode 100644 pkgs/tools/misc/pandoc-plantuml-filter/default.nix
 
-diff --git a/pkgs/by-name/pa/pandoc-drawio-filter/package.nix b/pkgs/by-name/pa/pandoc-drawio-filter/package.nix
+diff --git a/pkgs/by-name/pa/pandoc-plantuml-filter/package.nix b/pkgs/by-name/pa/pandoc-plantuml-filter/package.nix
 new file mode 100644
-index 000000000000..ca0b9ac483f8
+index 000000000000..ace674916b03
 --- /dev/null
-+++ b/pkgs/by-name/pa/pandoc-drawio-filter/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/pa/pandoc-plantuml-filter/package.nix
+@@ -0,0 +1,34 @@
 +{
-+  python3Packages,
-+  drawio-headless,
-+  fetchFromGitHub,
 +  lib,
-+  pandoc,
-+  runCommand,
-+  texliveTeTeX,
++  python3Packages,
++  fetchPypi,
 +}:
 +
-+let
-+  version = "1.1";
++python3Packages.buildPythonApplication rec {
++  pname = "pandoc-plantuml-filter";
++  version = "0.1.5";
++  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "tfc";
-+    repo = "pandoc-drawio-filter";
-+    rev = version;
-+    sha256 = "sha256-2XJSAfxqEmmamWIAM3vZqi0mZjUUugmR3zWw8Imjadk=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-9qXeIZuCu44m9EoPCPL7MgEboEwN91OylLfbkwhkZYQ=";
 +  };
 +
-+  pandoc-drawio-filter = python3Packages.buildPythonApplication {
-+    format = "setuptools";
-+    pname = "pandoc-drawio-filter";
++  build-system = [
++    python3Packages.setuptools
++    python3Packages.setuptools-scm
++  ];
 +
-+    inherit src version;
++  dependencies = [ python3Packages.pandocfilters ];
 +
-+    propagatedBuildInputs = [
-+      drawio-headless
-+      python3Packages.pandocfilters
++  meta = {
++    homepage = "https://github.com/timofurrer/pandoc-plantuml-filter";
++    description = "Pandoc filter which converts PlantUML code blocks to PlantUML images";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      cmcdragonkai
++      l33tname
 +    ];
-+
-+    passthru.tests.example-doc =
-+      let
-+        env = {
-+          nativeBuildInputs = [
-+            pandoc
-+            pandoc-drawio-filter
-+            texliveTeTeX
-+          ];
-+        };
-+      in
-+      runCommand "$pandoc-drawio-filter-example-doc.pdf" env ''
-+        cp -r ${src}/example/* .
-+        pandoc -F pandoc-drawio example.md -T pdf -o $out
-+      '';
-+
-+    meta = {
-+      homepage = "https://github.com/tfc/pandoc-drawio-filter";
-+      description = "Pandoc filter which converts draw.io diagrams to PDF";
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ tfc ];
-+      mainProgram = "pandoc-drawio";
-+    };
++    mainProgram = "pandoc-plantuml";
 +  };
-+
-+in
-+
-+pandoc-drawio-filter
-diff --git a/pkgs/tools/misc/pandoc-drawio-filter/default.nix b/pkgs/tools/misc/pandoc-drawio-filter/default.nix
++}
+diff --git a/pkgs/tools/misc/pandoc-plantuml-filter/default.nix b/pkgs/tools/misc/pandoc-plantuml-filter/default.nix
 deleted file mode 100644
-index c49a057289b1..000000000000
---- a/pkgs/tools/misc/pandoc-drawio-filter/default.nix
+index 194c804fd990..000000000000
+--- a/pkgs/tools/misc/pandoc-plantuml-filter/default.nix
 +++ /dev/null
-@@ -1,59 +0,0 @@
+@@ -1,37 +0,0 @@
 -{
--  buildPythonApplication,
--  drawio-headless,
--  fetchFromGitHub,
 -  lib,
--  pandoc,
+-  buildPythonApplication,
+-  fetchPypi,
+-  setuptools,
+-  setuptools-scm,
 -  pandocfilters,
--  runCommand,
--  texliveTeTeX,
 -}:
 -
--let
--  version = "1.1";
+-buildPythonApplication rec {
+-  pname = "pandoc-plantuml-filter";
+-  version = "0.1.5";
+-  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "tfc";
--    repo = "pandoc-drawio-filter";
--    rev = version;
--    sha256 = "sha256-2XJSAfxqEmmamWIAM3vZqi0mZjUUugmR3zWw8Imjadk=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-9qXeIZuCu44m9EoPCPL7MgEboEwN91OylLfbkwhkZYQ=";
 -  };
 -
--  pandoc-drawio-filter = buildPythonApplication {
--    format = "setuptools";
--    pname = "pandoc-drawio-filter";
+-  build-system = [
+-    setuptools
+-    setuptools-scm
+-  ];
 -
--    inherit src version;
+-  dependencies = [ pandocfilters ];
 -
--    propagatedBuildInputs = [
--      drawio-headless
--      pandocfilters
+-  meta = {
+-    homepage = "https://github.com/timofurrer/pandoc-plantuml-filter";
+-    description = "Pandoc filter which converts PlantUML code blocks to PlantUML images";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      cmcdragonkai
+-      l33tname
 -    ];
--
--    passthru.tests.example-doc =
--      let
--        env = {
--          nativeBuildInputs = [
--            pandoc
--            pandoc-drawio-filter
--            texliveTeTeX
--          ];
--        };
--      in
--      runCommand "$pandoc-drawio-filter-example-doc.pdf" env ''
--        cp -r ${src}/example/* .
--        pandoc -F pandoc-drawio example.md -T pdf -o $out
--      '';
--
--    meta = {
--      homepage = "https://github.com/tfc/pandoc-drawio-filter";
--      description = "Pandoc filter which converts draw.io diagrams to PDF";
--      license = lib.licenses.mit;
--      maintainers = with lib.maintainers; [ tfc ];
--      mainProgram = "pandoc-drawio";
--    };
+-    mainProgram = "pandoc-plantuml";
 -  };
--
--in
--
--pandoc-drawio-filter
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b180bd06952..6c33b63e116d 100644
+index 6c33b63e116d..894beb786edf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -2899,8 +2899,6 @@ with pkgs;
  
    optimism = callPackage ../applications/blockchains/optimism { };
  
--  pandoc-drawio-filter = python3Packages.callPackage ../tools/misc/pandoc-drawio-filter { };
+-  pandoc-plantuml-filter = python3Packages.callPackage ../tools/misc/pandoc-plantuml-filter { };
 -
-   pandoc-plantuml-filter = python3Packages.callPackage ../tools/misc/pandoc-plantuml-filter { };
- 
    # pandoc-*nos is a filter suite, where pandoc-xnos has all functionality and the others are used for only specific functionality
+   pandoc-eqnos = python3Packages.callPackage ../tools/misc/pandoc-eqnos { };
+   pandoc-fignos = python3Packages.callPackage ../tools/misc/pandoc-fignos { };
