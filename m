@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfswitch: 1.17.1 -> 1.18.0
-Date: Mon, 11 May 2026 20:12:48 +0000
-Message-ID: <518300.r4267067927@nixpkgs.nixlore.dev>
-In-Reply-To: <518300@nixpkgs.nixlore.dev>
-References: <518300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.2.7 -> 3.2.8
+Date: Mon, 11 May 2026 20:13:06 +0000
+Message-ID: <518302.r4267069929@nixpkgs.nixlore.dev>
+In-Reply-To: <518302@nixpkgs.nixlore.dev>
+References: <518302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518300#pullrequestreview-4267067927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518302#pullrequestreview-4267069929
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
