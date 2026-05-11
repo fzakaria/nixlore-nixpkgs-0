@@ -1,19 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode{,-desktop}: 1.14.35 -> 1.14.48
-Date: Mon, 11 May 2026 13:44:41 +0000
-Message-ID: <519007.r4264184019@nixpkgs.nixlore.dev>
-In-Reply-To: <519007@nixpkgs.nixlore.dev>
-References: <519007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: fix build on darwin
+Date: Mon, 11 May 2026 13:45:15 +0000
+Message-ID: <519030.rc3219380533@nixpkgs.nixlore.dev>
+In-Reply-To: <519030.patch.f124d8254fed@nixpkgs.nixlore.dev>
+References: <519030@nixpkgs.nixlore.dev> <519030.patch.f124d8254fed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519007#pullrequestreview-4264184019
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519030#discussion_r3219380533
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+> @@ -22,6 +24,13 @@ telegram-desktop.override {
+>          fetchSubmodules = true;
+>        };
+>  
+> +      patches =
+> +        (previousAttrs.patches or [ ])
+> +        ++ (lib.optional stdenvNoCC.hostPlatform.isDarwin (fetchpatch2 {
 
-TUI works like a charm and is a few megabit smaller now.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+How about applying the patch unconditionally?
