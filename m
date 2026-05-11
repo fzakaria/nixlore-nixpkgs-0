@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neofetch: drop
-Date: Sat, 09 May 2026 20:57:51 +0000
-Message-ID: <495887.c4413655847@nixpkgs.nixlore.dev>
-In-Reply-To: <495887@nixpkgs.nixlore.dev>
-References: <495887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.0 -> 1.36.1
+Date: Mon, 11 May 2026 06:37:33 +0000
+Message-ID: <496055.r4261194228@nixpkgs.nixlore.dev>
+In-Reply-To: <496055@nixpkgs.nixlore.dev>
+References: <496055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495887#issuecomment-4413655847
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496055#pullrequestreview-4261194228
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a PR to improve the documentation of the removal: https://github.com/NixOS/nixpkgs/pull/518497
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
