@@ -1,15 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace stdenv.is* with stdenv.hostPlatform.is*
-Date: Sun, 10 May 2026 17:17:10 +0000
-Message-ID: <511765.merged.1778433430@nixpkgs.nixlore.dev>
-In-Reply-To: <511765@nixpkgs.nixlore.dev>
-References: <511765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] labar: init at 1.6.0
+Date: Mon, 11 May 2026 15:33:47 +0000
+Message-ID: <511988.rc3220146707@nixpkgs.nixlore.dev>
+In-Reply-To: <511988.patch.00600aaf8ce4@nixpkgs.nixlore.dev>
+References: <511988@nixpkgs.nixlore.dev> <511988.patch.00600aaf8ce4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511765
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511988#discussion_r3220146707
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90bcd555cfa4d3b51a5bfee6a0e037d82cbcf7f4.
+> diff --git a/pkgs/by-name/la/labar/package.nix b/pkgs/by-name/la/labar/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  __structuredAttrs = true;
+> +  pname = "labar";
+> +  version = "1.6.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Amodio";
+> +    repo = "${finalAttrs.pname}";
+
+Please harcode this instead of referencing it.
