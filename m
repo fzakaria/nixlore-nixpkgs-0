@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 0.50.0 -> 0.51.0
-Date: Mon, 11 May 2026 13:26:10 +0000
-Message-ID: <518640.merged.1778505970@nixpkgs.nixlore.dev>
-In-Reply-To: <518640@nixpkgs.nixlore.dev>
-References: <518640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: install shell completions
+Date: Mon, 11 May 2026 13:27:09 +0000
+Message-ID: <518641.merged.1778506029@nixpkgs.nixlore.dev>
+In-Reply-To: <518641@nixpkgs.nixlore.dev>
+References: <518641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518641
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0ee21bcbb4df82c30ff1b0ddd17949f415791e0.
+Merged into master as 03ca8fe5da6d8e6c4cb690aba3b8b2c588e59490.
