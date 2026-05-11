@@ -1,150 +1,285 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/43] asn2quickder: migrate to by-name
-Date: Mon, 11 May 2026 22:15:52 +0000
-Message-ID: <519173.patch.34d57420034c@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/43] cvise: migrate to by-name
+Date: Mon, 11 May 2026 22:15:53 +0000
+Message-ID: <519173.patch.b605cfe092db@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/34d57420034cd9208f377ebb191a3d3d7bc12e7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/b605cfe092dbf856b459f9daa6e67fe4edabd172
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/asn2quickder/package.nix      | 49 +++++++++++++++++
- .../tools/asn2quickder/default.nix            | 54 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 49 insertions(+), 56 deletions(-)
- create mode 100644 pkgs/by-name/as/asn2quickder/package.nix
- delete mode 100644 pkgs/development/tools/asn2quickder/default.nix
+ pkgs/by-name/cv/cvise/package.nix             | 100 ++++++++++++++++++
+ pkgs/by-name/cv/cvise/unifdef.patch           |   9 ++
+ pkgs/development/tools/misc/cvise/default.nix | 100 ------------------
+ .../tools/misc/cvise/unifdef.patch            |   9 --
+ pkgs/top-level/all-packages.nix               |   6 --
+ 5 files changed, 109 insertions(+), 115 deletions(-)
+ create mode 100644 pkgs/by-name/cv/cvise/package.nix
+ create mode 100644 pkgs/by-name/cv/cvise/unifdef.patch
+ delete mode 100644 pkgs/development/tools/misc/cvise/default.nix
+ delete mode 100644 pkgs/development/tools/misc/cvise/unifdef.patch
 
-diff --git a/pkgs/by-name/as/asn2quickder/package.nix b/pkgs/by-name/as/asn2quickder/package.nix
+diff --git a/pkgs/by-name/cv/cvise/package.nix b/pkgs/by-name/cv/cvise/package.nix
 new file mode 100644
-index 000000000000..53b066432c53
+index 000000000000..4a77f5dee656
 --- /dev/null
-+++ b/pkgs/by-name/as/asn2quickder/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/cv/cvise/package.nix
+@@ -0,0 +1,100 @@
 +{
 +  lib,
 +  python3Packages,
-+  fetchFromGitLab,
-+  makeWrapper,
++  fetchFromGitHub,
++  clang-tools,
++  colordiff,
++  flex,
++  llvmPackages_20,
++  unifdef,
++  testers,
++  cvise,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "asn2quickder";
-+  version = "1.7.1";
-+  format = "setuptools";
++let
++  # cvise needs a port to latest llvm-21:
++  #   https://github.com/marxin/cvise/issues/340
++  inherit (llvmPackages_20) llvm libclang;
 +
-+  src = fetchFromGitLab {
-+    owner = "arpa2";
-+    repo = "quick-der";
-+    rev = "v${version}";
-+    hash = "sha256-f+ph5PL+uWRkswpOLDwZFWjh938wxoJ6xocJZ2WZLEk=";
++in
++python3Packages.buildPythonApplication rec {
++  pname = "cvise";
++  version = "2.12.0";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "marxin";
++    repo = "cvise";
++    tag = "v${version}";
++    hash = "sha256-UaWOHjgTiSVvpKKw6VFAeRAYkYp4y0Dnamzr7yhH0vQ=";
 +  };
 +
-+  postPatch = ''
-+    patchShebangs ./python/scripts/*
++  patches = [
++    # Refer to unifdef by absolute path.
++    ./unifdef.patch
++  ];
 +
-+    # Unpin pyparsing 3.0.0. Issue resolved in latest version.
-+    substituteInPlace setup.py --replace 'pyparsing==3.0.0' 'pyparsing'
++  postPatch = ''
++    # Avoid blanket -Werror to evade build failures on less
++    # tested compilers.
++    substituteInPlace CMakeLists.txt \
++      --replace-fail " -Werror " " "
++
++    substituteInPlace cvise/utils/testing.py \
++      --replace-fail "'colordiff --version'" "'${colordiff}/bin/colordiff --version'" \
++      --replace-fail "'colordiff'" "'${colordiff}/bin/colordiff'"
 +  '';
 +
-+  dontUseCmakeConfigure = true;
-+
 +  nativeBuildInputs = [
-+    makeWrapper
 +    python3Packages.cmake
++    flex
++    llvm.dev
++  ];
++
++  buildInputs = [
++    libclang
++    llvm
++    llvm.dev
++    unifdef
 +  ];
 +
 +  propagatedBuildInputs = [
-+    python3Packages.pyparsing
-+    python3Packages.asn1ate
-+    python3Packages.six
-+    python3Packages.colored
++    python3Packages.chardet
++    python3Packages.pebble
++    python3Packages.psutil
 +  ];
 +
-+  doCheck = false; # Flaky tests
++  nativeCheckInputs = [
++    python3Packages.pytestCheckHook
++    unifdef
++  ];
++
++  cmakeFlags = [
++    # By default `cvise` looks it up in `llvm` bin directory. But
++    # `nixpkgs` moves it into a separate derivation.
++    "-DCLANG_FORMAT_PATH=${clang-tools}/bin/clang-format"
++  ];
++
++  disabledTests = [
++    # Needs gcc, fails when run noninteractively (without tty).
++    "test_simple_reduction"
++  ];
++
++  passthru = {
++    tests = {
++      # basic syntax check
++      help-output = testers.testVersion {
++        package = cvise;
++        command = "cvise --version";
++      };
++    };
++  };
 +
 +  meta = {
-+    description = "ASN.1 compiler with a backend for Quick DER";
-+    homepage = "https://gitlab.com/arpa2/quick-der";
-+    license = lib.licenses.bsd3;
++    homepage = "https://github.com/marxin/cvise";
++    description = "Super-parallel Python port of C-Reduce";
++    license = lib.licenses.ncsa;
++    maintainers = [ ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/development/tools/asn2quickder/default.nix b/pkgs/development/tools/asn2quickder/default.nix
+diff --git a/pkgs/by-name/cv/cvise/unifdef.patch b/pkgs/by-name/cv/cvise/unifdef.patch
+new file mode 100644
+index 000000000000..e584730d6146
+--- /dev/null
++++ b/pkgs/by-name/cv/cvise/unifdef.patch
+@@ -0,0 +1,9 @@
++--- a/cvise/utils/externalprograms.py
+++++ b/cvise/utils/externalprograms.py
++@@ -43,5 +43,6 @@ def find_external_programs():
++ 
++     # Special case for clang-format
++     programs['clang-format'] = '@CLANG_FORMAT_PATH@'
+++    programs['unifdef'] = '@UNIFDEF@'
++ 
++     return programs
+diff --git a/pkgs/development/tools/misc/cvise/default.nix b/pkgs/development/tools/misc/cvise/default.nix
 deleted file mode 100644
-index 14c5fe339cf7..000000000000
---- a/pkgs/development/tools/asn2quickder/default.nix
+index 9c170e7c3ea9..000000000000
+--- a/pkgs/development/tools/misc/cvise/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,100 +0,0 @@
 -{
 -  lib,
 -  buildPythonApplication,
--  fetchFromGitLab,
--  makeWrapper,
+-  fetchFromGitHub,
+-  clang-tools,
 -  cmake,
--  six,
--  pyparsing,
--  asn1ate,
--  colored,
+-  colordiff,
+-  flex,
+-  libclang,
+-  llvm,
+-  unifdef,
+-  chardet,
+-  pebble,
+-  psutil,
+-  pytestCheckHook,
+-  testers,
+-  cvise,
 -}:
 -
 -buildPythonApplication rec {
--  pname = "asn2quickder";
--  version = "1.7.1";
--  format = "setuptools";
+-  pname = "cvise";
+-  version = "2.12.0";
+-  pyproject = false;
 -
--  src = fetchFromGitLab {
--    owner = "arpa2";
--    repo = "quick-der";
--    rev = "v${version}";
--    hash = "sha256-f+ph5PL+uWRkswpOLDwZFWjh938wxoJ6xocJZ2WZLEk=";
+-  src = fetchFromGitHub {
+-    owner = "marxin";
+-    repo = "cvise";
+-    tag = "v${version}";
+-    hash = "sha256-UaWOHjgTiSVvpKKw6VFAeRAYkYp4y0Dnamzr7yhH0vQ=";
 -  };
 -
--  postPatch = ''
--    patchShebangs ./python/scripts/*
+-  patches = [
+-    # Refer to unifdef by absolute path.
+-    ./unifdef.patch
+-  ];
 -
--    # Unpin pyparsing 3.0.0. Issue resolved in latest version.
--    substituteInPlace setup.py --replace 'pyparsing==3.0.0' 'pyparsing'
+-  postPatch = ''
+-    # Avoid blanket -Werror to evade build failures on less
+-    # tested compilers.
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail " -Werror " " "
+-
+-    substituteInPlace cvise/utils/testing.py \
+-      --replace-fail "'colordiff --version'" "'${colordiff}/bin/colordiff --version'" \
+-      --replace-fail "'colordiff'" "'${colordiff}/bin/colordiff'"
 -  '';
 -
--  dontUseCmakeConfigure = true;
--
 -  nativeBuildInputs = [
--    makeWrapper
 -    cmake
+-    flex
+-    llvm.dev
+-  ];
+-
+-  buildInputs = [
+-    libclang
+-    llvm
+-    llvm.dev
+-    unifdef
 -  ];
 -
 -  propagatedBuildInputs = [
--    pyparsing
--    asn1ate
--    six
--    colored
+-    chardet
+-    pebble
+-    psutil
 -  ];
 -
--  doCheck = false; # Flaky tests
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    unifdef
+-  ];
+-
+-  cmakeFlags = [
+-    # By default `cvise` looks it up in `llvm` bin directory. But
+-    # `nixpkgs` moves it into a separate derivation.
+-    "-DCLANG_FORMAT_PATH=${clang-tools}/bin/clang-format"
+-  ];
+-
+-  disabledTests = [
+-    # Needs gcc, fails when run noninteractively (without tty).
+-    "test_simple_reduction"
+-  ];
+-
+-  passthru = {
+-    tests = {
+-      # basic syntax check
+-      help-output = testers.testVersion {
+-        package = cvise;
+-        command = "cvise --version";
+-      };
+-    };
+-  };
 -
 -  meta = {
--    description = "ASN.1 compiler with a backend for Quick DER";
--    homepage = "https://gitlab.com/arpa2/quick-der";
--    license = lib.licenses.bsd3;
+-    homepage = "https://github.com/marxin/cvise";
+-    description = "Super-parallel Python port of C-Reduce";
+-    license = lib.licenses.ncsa;
+-    maintainers = [ ];
 -    platforms = lib.platforms.linux;
 -  };
 -}
+diff --git a/pkgs/development/tools/misc/cvise/unifdef.patch b/pkgs/development/tools/misc/cvise/unifdef.patch
+deleted file mode 100644
+index e584730d6146..000000000000
+--- a/pkgs/development/tools/misc/cvise/unifdef.patch
++++ /dev/null
+@@ -1,9 +0,0 @@
+---- a/cvise/utils/externalprograms.py
+-+++ b/cvise/utils/externalprograms.py
+-@@ -43,5 +43,6 @@ def find_external_programs():
+- 
+-     # Special case for clang-format
+-     programs['clang-format'] = '@CLANG_FORMAT_PATH@'
+-+    programs['unifdef'] = '@UNIFDEF@'
+- 
+-     return programs
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3f65281a290..f666e50e7b40 100644
+index f666e50e7b40..175fd198f657 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5183,8 +5183,6 @@ with pkgs;
+@@ -5452,12 +5452,6 @@ with pkgs;
  
-   apacheKafka = apacheKafka_4_2;
+   css-html-js-minify = with python3Packages; toPythonApplication css-html-js-minify;
  
--  asn2quickder = python3Packages.callPackage ../development/tools/asn2quickder { };
+-  cvise = python3Packages.callPackage ../development/tools/misc/cvise {
+-    # cvise needs a port to latest llvm-21:
+-    #   https://github.com/marxin/cvise/issues/340
+-    inherit (llvmPackages_20) llvm libclang;
+-  };
 -
-   libastyle = astyle.override { asLibrary = true; };
- 
-   aws-adfs = with python3Packages; toPythonApplication aws-adfs;
+   daggerfall-unity-unfree = daggerfall-unity.override {
+     pname = "daggerfall-unity-unfree";
+     includeUnfree = true;
