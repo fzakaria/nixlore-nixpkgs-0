@@ -1,34 +1,21 @@
-From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] schedctl: init at 1.2.1
-Date: Mon, 11 May 2026 17:06:13 +0000
-Message-ID: <518782.c4422983516@nixpkgs.nixlore.dev>
-In-Reply-To: <518782@nixpkgs.nixlore.dev>
-References: <518782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 8.3.0 -> 8.4.0
+Date: Mon, 11 May 2026 17:11:54 +0000
+Message-ID: <518587.r4265802317@nixpkgs.nixlore.dev>
+In-Reply-To: <518587@nixpkgs.nixlore.dev>
+References: <518587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518782#issuecomment-4422983516
-X-GitHub-Login: koalalorenzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518587#pullrequestreview-4265802317
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good, builds, and works on x86_64-linux.
 
-Command: `nixpkgs-review pr 518782`
-Commit: `dbe6a06f97b0158823aebdb6143e62c568443c34`
+I am assuming it also good on Darwin, and obsoletes #513047, since this version has the relevant fixes, though I can't test that.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schedctl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- schedctl
+Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
