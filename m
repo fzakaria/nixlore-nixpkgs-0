@@ -1,15 +1,15 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exegol: relax requests deps
-Date: Sun, 10 May 2026 21:25:11 +0000
-Message-ID: <513327.closed.1778448311@nixpkgs.nixlore.dev>
-In-Reply-To: <513327@nixpkgs.nixlore.dev>
-References: <513327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envypn-font: use installFonts
+Date: Mon, 11 May 2026 01:32:22 +0000
+Message-ID: <513541.c4416946198@nixpkgs.nixlore.dev>
+In-Reply-To: <513541@nixpkgs.nixlore.dev>
+References: <513541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513327
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513541#issuecomment-4416946198
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+if we don't move the hook I guess the other (kind of silly way) to do it would be put the `mkfontdir` in preFixup, I guess
