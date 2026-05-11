@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifstate: 2.2.6 -> 2.3.0
-Date: Mon, 11 May 2026 22:32:29 +0000
-Message-ID: <519157.r4267877085@nixpkgs.nixlore.dev>
-In-Reply-To: <519157@nixpkgs.nixlore.dev>
-References: <519157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dablin: remove unused pcre dependency
+Date: Mon, 11 May 2026 22:32:39 +0000
+Message-ID: <519156.r4267877829@nixpkgs.nixlore.dev>
+In-Reply-To: <519156@nixpkgs.nixlore.dev>
+References: <519156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519157#pullrequestreview-4267877085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519156#pullrequestreview-4267877829
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
