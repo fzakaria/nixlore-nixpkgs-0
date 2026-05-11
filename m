@@ -1,180 +1,170 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/43] mavproxy: migrate to by-name
-Date: Mon, 11 May 2026 22:15:55 +0000
-Message-ID: <519173.patch.336a00aa4669@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/43] cm-rgb: migrate to by-name
+Date: Mon, 11 May 2026 22:15:56 +0000
+Message-ID: <519173.patch.d9169df334cf@nixpkgs.nixlore.dev>
 In-Reply-To: <519173@nixpkgs.nixlore.dev>
 References: <519173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/336a00aa4669b8caa092054314f2bc8c6e3874fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519173/commits/d9169df334cf73b218a9bdfdc5ecd8eaa6f4edcc
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/robotics/mavproxy/default.nix     | 72 -------------------
- pkgs/by-name/ma/mavproxy/package.nix          | 61 ++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 61 insertions(+), 74 deletions(-)
- delete mode 100644 pkgs/applications/science/robotics/mavproxy/default.nix
- create mode 100644 pkgs/by-name/ma/mavproxy/package.nix
+ pkgs/by-name/cm/cm-rgb/package.nix   | 59 +++++++++++++++++++++++++
+ pkgs/tools/system/cm-rgb/default.nix | 64 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 59 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/cm/cm-rgb/package.nix
+ delete mode 100644 pkgs/tools/system/cm-rgb/default.nix
 
-diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
-deleted file mode 100644
-index d7f077670950..000000000000
---- a/pkgs/applications/science/robotics/mavproxy/default.nix
-+++ /dev/null
-@@ -1,72 +0,0 @@
--{
--  stdenv,
--  lib,
--  billiard,
--  buildPythonApplication,
--  fetchFromGitHub,
--  fetchpatch,
--  gnureadline,
--  lxml,
--  matplotlib,
--  numpy,
--  opencv-python,
--  pymavlink,
--  pynmeagps,
--  pyserial,
--  setuptools,
--  versionCheckHook,
--  wxpython,
--}:
--
--buildPythonApplication rec {
--  pname = "MAVProxy";
--  version = "1.8.74";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "ArduPilot";
--    repo = "MAVProxy";
--    tag = "v${version}";
--    hash = "sha256-1/bp3vlCXt4Hg36zwMKSzPSxW7xlxpfx2o+2uQixdos=";
--  };
--
--  patches = [
--    # Remove python 2 future imports
--    (fetchpatch {
--      url = "https://github.com/ArduPilot/MAVProxy/commit/db52f3f5d1991942026c00b51a3ce1ce85998cbd.patch";
--      hash = "sha256-mNhOfXJMiUihsso3fjzlbeXW/3ENvrdkFSLo23dMCY4=";
--    })
--  ];
--
--  build-system = [ setuptools ];
--
--  dependencies = [
--    lxml
--    matplotlib
--    numpy
--    opencv-python
--    pymavlink
--    pynmeagps
--    pyserial
--    setuptools # Imports `pkg_resources` at runtime
--    wxpython
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    billiard
--    gnureadline
--  ];
--
--  pythonImportsCheck = [ "MAVProxy" ];
--
--  # No tests, but we can check the version
--  nativeInstallCheckInputs = [ versionCheckHook ];
--
--  meta = {
--    description = "MAVLink proxy and command line ground station";
--    mainProgram = "mavproxy.py";
--    homepage = "https://github.com/ArduPilot/MAVProxy";
--    changelog = "https://github.com/ArduPilot/MAVProxy/releases/tag/${src.tag}";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ lopsided98 ];
--  };
--}
-diff --git a/pkgs/by-name/ma/mavproxy/package.nix b/pkgs/by-name/ma/mavproxy/package.nix
+diff --git a/pkgs/by-name/cm/cm-rgb/package.nix b/pkgs/by-name/cm/cm-rgb/package.nix
 new file mode 100644
-index 000000000000..006af6474934
+index 000000000000..ca0547700a14
 --- /dev/null
-+++ b/pkgs/by-name/ma/mavproxy/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/by-name/cm/cm-rgb/package.nix
+@@ -0,0 +1,59 @@
 +{
-+  stdenv,
 +  lib,
 +  python3Packages,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  versionCheckHook,
++  atk,
++  gobject-introspection,
++  wrapGAppsHook3,
++  udevCheckHook,
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "MAVProxy";
-+  version = "1.8.74";
-+  pyproject = true;
++  pname = "cm-rgb";
++  version = "0.3.6";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "ArduPilot";
-+    repo = "MAVProxy";
-+    tag = "v${version}";
-+    hash = "sha256-1/bp3vlCXt4Hg36zwMKSzPSxW7xlxpfx2o+2uQixdos=";
++    owner = "gfduszynski";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
 +  };
 +
-+  patches = [
-+    # Remove python 2 future imports
-+    (fetchpatch {
-+      url = "https://github.com/ArduPilot/MAVProxy/commit/db52f3f5d1991942026c00b51a3ce1ce85998cbd.patch";
-+      hash = "sha256-mNhOfXJMiUihsso3fjzlbeXW/3ENvrdkFSLo23dMCY4=";
-+    })
++  nativeBuildInputs = [
++    atk
++
++    # Populate GI_TYPELIB_PATH
++    gobject-introspection
++    wrapGAppsHook3
++    udevCheckHook
 +  ];
 +
-+  build-system = [ python3Packages.setuptools ];
-+
-+  dependencies = [
-+    python3Packages.lxml
-+    python3Packages.matplotlib
-+    python3Packages.numpy
-+    python3Packages.opencv-python
-+    python3Packages.pymavlink
-+    python3Packages.pynmeagps
-+    python3Packages.pyserial
-+    python3Packages.setuptools # Imports `pkg_resources` at runtime
-+    python3Packages.wxpython
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    python3Packages.billiard
-+    python3Packages.gnureadline
++  propagatedBuildInputs = [
++    python3Packages.click
++    python3Packages.hidapi
++    python3Packages.psutil
++    python3Packages.pygobject3
 +  ];
 +
-+  pythonImportsCheck = [ "MAVProxy" ];
-+
-+  # No tests, but we can check the version
-+  nativeInstallCheckInputs = [ versionCheckHook ];
++  postInstall = ''
++    mkdir -p $out/etc/udev/rules.d
++    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
++      > $out/etc/udev/rules.d/60-cm-rgb.rules
++  '';
 +
 +  meta = {
-+    description = "MAVLink proxy and command line ground station";
-+    mainProgram = "mavproxy.py";
-+    homepage = "https://github.com/ArduPilot/MAVProxy";
-+    changelog = "https://github.com/ArduPilot/MAVProxy/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ lopsided98 ];
++    description = "Control AMD Wraith Prism RGB LEDs";
++    longDescription = ''
++      cm-rgb controls AMD Wraith Prism RGB LEDS.
++
++      To permit non-root accounts to use this utility on
++      NixOS, add this package to <literal>services.udev.packages</literal>
++      in <filename>configuration.nix</filename>.
++    '';
++    homepage = "https://github.com/gfduszynski/cm-rgb";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = [ ];
 +  };
 +}
+diff --git a/pkgs/tools/system/cm-rgb/default.nix b/pkgs/tools/system/cm-rgb/default.nix
+deleted file mode 100644
+index 1a0510a646c9..000000000000
+--- a/pkgs/tools/system/cm-rgb/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchFromGitHub,
+-  atk,
+-  gobject-introspection,
+-  wrapGAppsHook3,
+-  click,
+-  hidapi,
+-  psutil,
+-  pygobject3,
+-  udevCheckHook,
+-  stdenv,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "cm-rgb";
+-  version = "0.3.6";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "gfduszynski";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
+-  };
+-
+-  nativeBuildInputs = [
+-    atk
+-
+-    # Populate GI_TYPELIB_PATH
+-    gobject-introspection
+-    wrapGAppsHook3
+-    udevCheckHook
+-  ];
+-
+-  propagatedBuildInputs = [
+-    click
+-    hidapi
+-    psutil
+-    pygobject3
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $out/etc/udev/rules.d
+-    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
+-      > $out/etc/udev/rules.d/60-cm-rgb.rules
+-  '';
+-
+-  meta = {
+-    description = "Control AMD Wraith Prism RGB LEDs";
+-    longDescription = ''
+-      cm-rgb controls AMD Wraith Prism RGB LEDS.
+-
+-      To permit non-root accounts to use this utility on
+-      NixOS, add this package to <literal>services.udev.packages</literal>
+-      in <filename>configuration.nix</filename>.
+-    '';
+-    homepage = "https://github.com/gfduszynski/cm-rgb";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.all;
+-    maintainers = [ ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d39b44e4663..c483a30362a8 100644
+index c483a30362a8..001f6d749e26 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5596,8 +5596,6 @@ with pkgs;
-   maven3 = maven;
-   inherit (maven) buildMaven;
+@@ -8205,8 +8205,6 @@ with pkgs;
+   };
+   busybox-sandbox-shell = callPackage ../os-specific/linux/busybox/sandbox-shell.nix { };
  
--  mavproxy = python3Packages.callPackage ../applications/science/robotics/mavproxy { };
+-  cm-rgb = python3Packages.callPackage ../tools/system/cm-rgb { };
 -
-   python-matter-server =
-     with python3Packages;
-     toPythonApplication (
+   conky = callPackage ../os-specific/linux/conky (
+     {
+       lua = lua5_4;
