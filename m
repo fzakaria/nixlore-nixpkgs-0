@@ -1,89 +1,76 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] fetchurl: inherit lib functions into global scope
-Date: Mon, 11 May 2026 20:14:56 +0000
-Message-ID: <519141.patch.380399059e6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] fetchzip: inherit lib functions into global scope
+Date: Mon, 11 May 2026 20:14:57 +0000
+Message-ID: <519141.patch.10c7c592b35e@nixpkgs.nixlore.dev>
 In-Reply-To: <519141@nixpkgs.nixlore.dev>
 References: <519141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/380399059e6baea0cd2d704d41f89bb7ba709a7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141/commits/10c7c592b35e933dea7c857ae9beee29e51ea534
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/build-support/fetchzip/default.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 8453c649a254..d259d378fd22 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -12,13 +12,17 @@
- 
- let
-   defaultNativeBuildInputs = [ curl ];
-+
-   inherit (lib)
-     concatMap
-+    concatMapStringsSep
-+    extendMkDerivation
-     elemAt
-     fakeHash
-     fakeSha256
-     fakeSha512
-     filter
-+    genAttrs
-     hasPrefix
-     head
-     isList
-@@ -27,6 +31,8 @@ let
-     match
-     warn
-     ;
-+  inherit (lib.fetchers) proxyImpureEnvVars;
-+  inherit (lib.strings) escapeNixString;
-   nixpkgsVersion = lib.trivial.release;
- 
-   mirrors = import ./mirrors.nix // {
-@@ -55,7 +61,7 @@ let
-   # partially applied set of functions for each hash type
-   # this is indexed into with a prefix to avoid re-calling hasPrefix, since it
-   # takes advantage of partial application for performance reasons
--  hasAlgoPrefix = lib.genAttrs [ "sha256" "sha1" "sha512" ] hasPrefix;
-+  hasAlgoPrefix = genAttrs [ "sha256" "sha1" "sha512" ] hasPrefix;
- 
-   /**
-     Resolve a URL against the available mirrors.
-@@ -108,7 +114,7 @@ let
-       if u == [ ] then throw "urls is empty after rewriteURL (was ${toString urls})" else u;
- 
-   impureEnvVars =
--    lib.fetchers.proxyImpureEnvVars
-+    proxyImpureEnvVars
-     ++ [
-       # This variable allows the user to pass additional options to curl
-       "NIX_CURL_FLAGS"
-@@ -125,7 +131,7 @@ let
- 
- in
- 
+diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+index 4878ece47f76..05aa86fa84c6 100644
+--- a/pkgs/build-support/fetchzip/default.nix
++++ b/pkgs/build-support/fetchzip/default.nix
+@@ -13,8 +13,15 @@
+   unzip,
+   glibcLocalesUtf8,
+ }:
+-
 -lib.extendMkDerivation {
++let
++  inherit (lib)
++    extendMkDerivation
++    head
++    optionals
++    warn
++    ;
++in
 +extendMkDerivation {
-   constructDrv = stdenvNoCC.mkDerivation;
+   constructDrv = fetchurl;
  
    excludeDrvArgNames = [
-@@ -353,10 +359,8 @@ lib.extendMkDerivation {
-             let
-               url = toString (builtins.head urls_);
-               curlOptsRepresentation = lib.generators.toPretty { multiline = false; } curlOpts;
--              curlOptsAsStringRepresentation = lib.strings.escapeNixString (toString curlOpts);
--              curlOptsListElementsRepresentation =
--                lib.concatMapStringsSep " " lib.strings.escapeNixString
--                  curlOpts;
-+              curlOptsAsStringRepresentation = escapeNixString (toString curlOpts);
-+              curlOptsListElementsRepresentation = concatMapStringsSep " " escapeNixString curlOpts;
-             in
-             ''
-               fetchurl for ${url}: curlOpts is a list (${curlOptsRepresentation}), which is not supported anymore.
+@@ -30,7 +37,7 @@ lib.extendMkDerivation {
+     {
+       url ? "",
+       urls ? [ ],
+-      name ? repoRevToNameMaybe (if url != "" then url else builtins.head urls) null "unpacked",
++      name ? repoRevToNameMaybe (if url != "" then url else head urls) null "unpacked",
+       nativeBuildInputs ? [ ],
+       postFetch ? "",
+       extraPostFetch ? "",
+@@ -56,7 +63,7 @@ lib.extendMkDerivation {
+         if finalAttrs.extension != null then
+           "download.${finalAttrs.extension}"
+         else
+-          baseNameOf (if url != "" then url else builtins.head urls);
++          baseNameOf (if url != "" then url else head urls);
+     in
+ 
+     {
+@@ -69,7 +76,7 @@ lib.extendMkDerivation {
+       # UTF-8 aware locale:
+       #   https://github.com/NixOS/nixpkgs/issues/176225#issuecomment-1146617263
+       nativeBuildInputs =
+-        lib.optionals withUnzip [
++        optionals withUnzip [
+           unzip
+           glibcLocalesUtf8
+         ]
+@@ -108,7 +115,7 @@ lib.extendMkDerivation {
+         ${postFetch}
+         ${
+           if extraPostFetch != "" then
+-            lib.warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." extraPostFetch
++            warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." extraPostFetch
+           else
+             extraPostFetch
+         }
