@@ -1,26 +1,40 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prettier: fix and update to 3.8.3
-Date: Mon, 11 May 2026 05:27:57 +0000
-Message-ID: <518919.rc3216525350@nixpkgs.nixlore.dev>
-In-Reply-To: <518919.rc3216518386@nixpkgs.nixlore.dev>
-References: <518919@nixpkgs.nixlore.dev> <518919.rc3216518386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruri: 3.9.1 -> 3.9.3
+Date: Mon, 11 May 2026 05:30:00 +0000
+Message-ID: <518933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518919#discussion_r3216525350
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518933
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prettier/pnpm-lock_prettier-oxc-wasm-parser.patch b/pkgs/by-name/pr/prettier/pnpm-lock_prettier-oxc-wasm-parser.patch
-> @@ -0,0 +1,66 @@
-> +--- /dev/null	2026-05-11 13:04:22
-> ++++ ./pnpm-lock.yaml	2026-05-11 12:52:25
-> +@@ -0,0 +1,63 @@
-> ++lockfileVersion: '9.0'
-> ++
-> ++settings:
-> ++  autoInstallPeers: true
-> ++  excludeLinksFromLockfile: false
+Update to 3.9.3
 
-In that case, could you please test whether it works without it?
+remove outdated patch
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518933
+base-commit: 843c7931168317f04923b12ec66bfbfa98953616
