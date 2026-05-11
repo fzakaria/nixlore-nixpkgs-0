@@ -1,17 +1,16 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: fix voice mode missing library
-Date: Mon, 11 May 2026 08:37:43 +0000
-Message-ID: <518968.c4418888384@nixpkgs.nixlore.dev>
-In-Reply-To: <518968@nixpkgs.nixlore.dev>
-References: <518968@nixpkgs.nixlore.dev>
+Subject: Re: Why would someone disable `security.enableWrappers`?
+Date: Mon, 11 May 2026 08:40:22 +0000
+Message-ID: <518955.c4418906238@nixpkgs.nixlore.dev>
+In-Reply-To: <518955@nixpkgs.nixlore.dev>
+References: <518955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518968#issuecomment-4418888384
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518955#issuecomment-4418906238
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we include both or is there a preference for any of the two?
-
-I didn't test specifically with alsa-utils but don't see any harm in also adding it if it's mentioned in the docs. I was just going off of what the current error mentions when trying to use /voice now
+It doesn't seem outlandish to not want any setuid binary on the filesystem, especially for an embedded system.
+Anyway, if this breaks logins, you could add an assertion conditioned on `!users.allowLoginless`.
