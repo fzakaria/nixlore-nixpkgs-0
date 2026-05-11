@@ -1,17 +1,81 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 6.19.1 -> 7.0
-Date: Mon, 11 May 2026 12:52:27 +0000
-Message-ID: <518634.c4420852099@nixpkgs.nixlore.dev>
-In-Reply-To: <518634@nixpkgs.nixlore.dev>
-References: <518634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] COSMIC: enable __structuredAttrs and strictDeps
+Date: Mon, 11 May 2026 13:13:18 +0000
+Message-ID: <518601.c4421016531@nixpkgs.nixlore.dev>
+In-Reply-To: <518601@nixpkgs.nixlore.dev>
+References: <518601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518634#issuecomment-4420852099
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518601#issuecomment-4421016531
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3015
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518601 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland`
+Commit: `8052a4973db756bd79f6a466867f90b71591ea55`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 48 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-protocols
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- onagre
+- pop-launcher
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
