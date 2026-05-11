@@ -1,45 +1,62 @@
-From: "Gilberto Bertin" <me@jibi.io>
+From: "rcherrueau" <rcherrueau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust.lib: restore required trailing \
-Date: Mon, 11 May 2026 12:11:51 +0000
-Message-ID: <519017.patch.42955023b2aa@nixpkgs.nixlore.dev>
-In-Reply-To: <519017@nixpkgs.nixlore.dev>
-References: <519017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.zenburn: add license
+Date: Mon, 11 May 2026 12:12:46 +0000
+Message-ID: <519018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519017/commits/42955023b2aa6d0ebfef5dbff0c9bc474e343a08
-X-GitHub-Login: jibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519018
+X-GitHub-Login: rcherrueau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit c4f5dfad0dfd was intended as a stylistic cleanup, but the trailing \ it
-removed from pkgs/build-support/rust/lib/default.nix was not stylistic: it is a
-shell line continuation that joins the cross-only env var block to the cargo
-command added by consumers. Without it, `CC_*`, `CXX_*`, and
-`CARGO_TARGET_*_LINKER` are silently not passed to cargo when
-rustTargetPlatform != rustHostPlatform.
+Fix the "unfree" license (See  #516769).
 
-This in turn can break cross compilation of Rust packages.
+## Things done
 
-Fix it by adding back the trailing \
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Fixes: #497857
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Signed-off-by: Gilberto Bertin <me@jibi.io>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package vimPlugins.zenburn`
+Commit: `ff43a3c43a85b972495043995d3391d0ddb0d141`
+
 ---
- pkgs/build-support/rust/lib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-index 7198fa961a91..e492d03e3026 100644
---- a/pkgs/build-support/rust/lib/default.nix
-+++ b/pkgs/build-support/rust/lib/default.nix
-@@ -77,7 +77,7 @@
-       + lib.optionalString (rustTargetPlatform != rustHostPlatform) ''
-         "CC_${stdenv.targetPlatform.rust.cargoEnvVarTarget}=${ccForTarget}" \
-         "CXX_${stdenv.targetPlatform.rust.cargoEnvVarTarget}=${cxxForTarget}" \
--        "CARGO_TARGET_${stdenv.targetPlatform.rust.cargoEnvVarTarget}_LINKER=${ccForTarget}"
-+        "CARGO_TARGET_${stdenv.targetPlatform.rust.cargoEnvVarTarget}_LINKER=${ccForTarget}" \
-       '';
-     };
- }
+  :white_check_mark: 1 package built:
+
+- vimPlugins.zenburn
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519018
+base-commit: be6d22d2f38f41c8a7babff923467acb97914597
