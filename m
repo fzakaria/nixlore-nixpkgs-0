@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heynote: 2.8.2 -> 2.9.0
-Date: Mon, 11 May 2026 20:57:33 +0000
-Message-ID: <518477.merged.1778533053@nixpkgs.nixlore.dev>
-In-Reply-To: <518477@nixpkgs.nixlore.dev>
-References: <518477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goimapnotify: 2.5.4 -> 2.5.5
+Date: Mon, 11 May 2026 21:14:47 +0000
+Message-ID: <518464.merged.1778534087@nixpkgs.nixlore.dev>
+In-Reply-To: <518464@nixpkgs.nixlore.dev>
+References: <518464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518477
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518464
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 910ee53a64b22c2b063676e692e6fb49a0151054.
+Merged into master as c58f764b123b4a4a83d0bc814996dffb62a86bb3.
