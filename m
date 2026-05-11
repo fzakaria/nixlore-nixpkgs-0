@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wine: use installFonts hook
-Date: Mon, 11 May 2026 10:58:23 +0000
-Message-ID: <519005.closed.1778497103@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2026 10:58:25 +0000
+Message-ID: <519005.reopened.1778497105@nixpkgs.nixlore.dev>
 In-Reply-To: <519005@nixpkgs.nixlore.dev>
 References: <519005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
