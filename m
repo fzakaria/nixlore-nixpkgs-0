@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] exiftool: 13.52 -> 13.58
-Date: Mon, 11 May 2026 21:22:58 +0000
-Message-ID: <518822.merged.1778534578@nixpkgs.nixlore.dev>
-In-Reply-To: <518822@nixpkgs.nixlore.dev>
-References: <518822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.galois: 0.4.10 -> 0.4.11
+Date: Mon, 11 May 2026 21:23:57 +0000
+Message-ID: <518911.merged.1778534637@nixpkgs.nixlore.dev>
+In-Reply-To: <518911@nixpkgs.nixlore.dev>
+References: <518911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518822
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518911
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as eb1f1d28fb3e7f7c1731afa4c7f4308febe956ab.
+Merged into master as a18742d194eb030d637bf43361047d6b85b7d2e8.
