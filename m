@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] box64: 0.4.0 -> 0.4.2
-Date: Mon, 11 May 2026 13:26:10 +0000
-Message-ID: <512337.merged.1778505970@nixpkgs.nixlore.dev>
-In-Reply-To: <512337@nixpkgs.nixlore.dev>
-References: <512337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapina-cli: Init at 0.11.0
+Date: Mon, 11 May 2026 15:31:11 +0000
+Message-ID: <512111.r4265047047@nixpkgs.nixlore.dev>
+In-Reply-To: <512111@nixpkgs.nixlore.dev>
+References: <512111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512337
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512111#pullrequestreview-4265047047
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cf366e7174be6c997a444291801b7daab01196f.
+Changes requested.
+
+Welcome to Nixpkgs! Thanks for working on this.
+
+Your code looks good, but your commits are in the wrong order. The commit adding you as a maintainer must come first; otherwise the package commit would fail to evaluate individually.
