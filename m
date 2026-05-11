@@ -1,19 +1,19 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tirith: 0.2.12 -> 0.3.1
-Date: Mon, 11 May 2026 10:09:01 +0000
-Message-ID: <518701.r4262570517@nixpkgs.nixlore.dev>
-In-Reply-To: <518701@nixpkgs.nixlore.dev>
-References: <518701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evtx: 0.10.0 -> 0.11.2
+Date: Mon, 11 May 2026 10:23:31 +0000
+Message-ID: <518703.r4262699352@nixpkgs.nixlore.dev>
+In-Reply-To: <518703@nixpkgs.nixlore.dev>
+References: <518703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518701#pullrequestreview-4262570517
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518703#pullrequestreview-4262699352
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Change looks good to me.
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
