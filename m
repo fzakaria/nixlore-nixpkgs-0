@@ -1,36 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.launchdarkly_launchdarkly: 2.28.0 -> 2.29.0
-Date: Tue, 12 May 2026 01:39:21 +0000
-Message-ID: <519217.patch.f519cfd8f430@nixpkgs.nixlore.dev>
-In-Reply-To: <519217@nixpkgs.nixlore.dev>
-References: <519217@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_FluffyChat_2.4.1_=E2=86=92_2.4.1?=
+Date: Tue, 12 May 2026 01:39:42 +0000
+Message-ID: <519218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519217/commits/f519cfd8f43082483dbd1e34c1fed237cb315ad0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519218
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 5119c7def0bf..1b85ee139edb 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -833,11 +833,11 @@
-     "vendorHash": "sha256-SJUlHerlt7Z3g1UJ7QKoCwEYolKL7SZp2O537poje3I="
-   },
-   "launchdarkly_launchdarkly": {
--    "hash": "sha256-sFCms2grd7R52ILnRhVubLSEBTaeryS5WBL6+rcTZ/k=",
-+    "hash": "sha256-DCc+qQdVVDdFiHaDv6jc4MUuWPemk3XEeBEKAbTUi7M=",
-     "homepage": "https://registry.terraform.io/providers/launchdarkly/launchdarkly",
-     "owner": "launchdarkly",
-     "repo": "terraform-provider-launchdarkly",
--    "rev": "v2.28.0",
-+    "rev": "v2.29.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-OgKOjLwDQxJiv+VWdOzjMcUDPu9LOuhyTRyLyM39vLM="
-   },
+- Stable (25.11)
+
+### Package name
+
+fluffychat
+
+### Upstream version
+
+2.4.1
+
+### Nixpkgs version
+
+25.11
+
+### Changelog
+
+N/A
+
+### Additional context
+
+(I used this template because it's kinda an update and nothing else seemed super relevant)
+
+Can you please add `startupWMClass` to the `.desktop` file, value `fluffychat` so that it has the correct icon association on gnome? Thank you!
+
+### Notify maintainers
+
+
+@mkg20001 @tebriel @Aleksanaa
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519218
