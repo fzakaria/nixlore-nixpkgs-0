@@ -1,60 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chatlas: 0.16.0 -> 0.17.0
-Date: Tue, 12 May 2026 08:51:18 +0000
-Message-ID: <519225.c4428853074@nixpkgs.nixlore.dev>
-In-Reply-To: <519225@nixpkgs.nixlore.dev>
-References: <519225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/starship: respect pre-set STARSHIP_CONFIG env variable
+Date: Tue, 12 May 2026 08:54:48 +0000
+Message-ID: <519081.r4270713075@nixpkgs.nixlore.dev>
+In-Reply-To: <519081@nixpkgs.nixlore.dev>
+References: <519081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519225#issuecomment-4428853074
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519081#pullrequestreview-4270713075
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+NixOS tests pass, and calling starship with the env var set overrides the NixOS config.
 
-Command: `nixpkgs-review pr 519225`
-Commit: `e1de4f46292cc8d1b895889030cb40598d5c17b4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-- python314Packages.chatlas
-- python314Packages.chatlas.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-- python314Packages.chatlas
-- python314Packages.chatlas.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-- python314Packages.chatlas
-- python314Packages.chatlas.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-- python314Packages.chatlas
-- python314Packages.chatlas.dist
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
