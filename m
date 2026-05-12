@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdjson: 4.6.0 -> 4.6.4
-Date: Mon, 11 May 2026 22:53:56 +0000
-Message-ID: <509080.merged.1778540036@nixpkgs.nixlore.dev>
-In-Reply-To: <509080@nixpkgs.nixlore.dev>
-References: <509080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.arxiv: 2.4.1 -> 3.0.0
+Date: Tue, 12 May 2026 14:46:37 +0000
+Message-ID: <509454.c4431680127@nixpkgs.nixlore.dev>
+In-Reply-To: <509454@nixpkgs.nixlore.dev>
+References: <509454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509080
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509454#issuecomment-4431680127
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b9c225f730b4907e1e724c013cad8ab13770c6be.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-509454-to-release-25.11 origin/release-25.11
+cd .worktree/backport-509454-to-release-25.11
+git switch --create backport-509454-to-release-25.11
+git cherry-pick -x ce430e4d510a4f9ae7ad97640e2a2f3826a96666
+```
