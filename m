@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ImageMagick: Stack buffer overflow in XTileImage
-Date: Tue, 12 May 2026 10:52:48 +0000
-Message-ID: <519331.closed.1778583168@nixpkgs.nixlore.dev>
-In-Reply-To: <519331@nixpkgs.nixlore.dev>
-References: <519331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: add stable release regex to update script
+Date: Tue, 12 May 2026 10:54:11 +0000
+Message-ID: <519273.r4271554779@nixpkgs.nixlore.dev>
+In-Reply-To: <519273@nixpkgs.nixlore.dev>
+References: <519273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519331
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519273#pullrequestreview-4271554779
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
