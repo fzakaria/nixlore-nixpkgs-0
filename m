@@ -1,51 +1,40 @@
 From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bleur: init at 0.0.7
-Date: Tue, 12 May 2026 14:48:17 +0000
-Message-ID: <518042.c4431695080@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 14:48:42 +0000
+Message-ID: <518042.r4273449851@nixpkgs.nixlore.dev>
 In-Reply-To: <518042@nixpkgs.nixlore.dev>
 References: <518042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#issuecomment-4431695080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#pullrequestreview-4273449851
 X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#518042](https://github.com/NixOS/nixpkgs/pull/518042)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+approving following successful run of `nixpkgs-review`
 
-Command: `nixpkgs-review pr 518042`
-Commit: [`5dfaead13cf51a91b6c23ca1ffcbadfffc3b369a`](https://github.com/NixOS/nixpkgs/commit/5dfaead13cf51a91b6c23ca1ffcbadfffc3b369a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5dfaead13cf51a91b6c23ca1ffcbadfffc3b369a..pull/518042/head))
-Merge: [`4703096096d6caa50e48170b5804e9fb7636c625`](https://github.com/NixOS/nixpkgs/commit/4703096096d6caa50e48170b5804e9fb7636c625)
+##### Reviewed points
 
-Logs: https://github.com/sotormd/nixpkgs-review-gha/actions/runs/25740141837
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`
+- [x] executables tested locally on `x86_64-linux`
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched from an official or trusted location
+- [x] source is fetched using the appropriate function
+- [ ] (NA) the motives for any special packaging choices are documented
+- [x] the list of `phases` is not overridden
+- [ ] (NA) when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [ ] (NA) patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [ ] (NA) patches that are remotely available are fetched rather than vendored
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bleur
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bleur
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- bleur
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- bleur
+Reviewed-by: sotormd <sotormd@users.noreply.github.com>
