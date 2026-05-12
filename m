@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.detachhead.basedpyright: 1.39.3 -> 1.39.6
-Date: Tue, 12 May 2026 19:59:31 +0000
-Message-ID: <519531.patch.852b4f37c4d1@nixpkgs.nixlore.dev>
-In-Reply-To: <519531@nixpkgs.nixlore.dev>
-References: <519531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snx-rs: 6.0.4 -> 6.0.5
+Date: Tue, 12 May 2026 20:03:40 +0000
+Message-ID: <519511.c4434316709@nixpkgs.nixlore.dev>
+In-Reply-To: <519511@nixpkgs.nixlore.dev>
+References: <519511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519531/commits/852b4f37c4d1f0fc53a04bdf10572b1941d38cf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519511#issuecomment-4434316709
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/detachhead.basedpyright/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Shavyn wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-index 68f9f7bbe333..f21f58fc6b29 100644
---- a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "basedpyright";
-     publisher = "detachhead";
--    version = "1.39.3";
--    hash = "sha256-uuWkSxjsY7ZL1QUwqkiwPTN8oGUktfm7/Hgv3Enmgqc=";
-+    version = "1.39.6";
-+    hash = "sha256-shxV0g1XDu7qjrGiwyHGpY2qBCJt23tz7SuDbm5AXws=";
-   };
-   meta = {
-     changelog = "https://github.com/detachhead/basedpyright/releases";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Shavyn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Shavyn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
