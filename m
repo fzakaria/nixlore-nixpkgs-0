@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: init at 2.1.0
-Date: Tue, 12 May 2026 15:46:03 +0000
-Message-ID: <508631.c4432287316@nixpkgs.nixlore.dev>
-In-Reply-To: <508631@nixpkgs.nixlore.dev>
-References: <508631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_martin:_1.4.0_=E2=86=92_1.9.1?=
+Date: Tue, 12 May 2026 16:53:44 +0000
+Message-ID: <508728.c4432835472@nixpkgs.nixlore.dev>
+In-Reply-To: <508728@nixpkgs.nixlore.dev>
+References: <508728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508631#issuecomment-4432287316
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508728#issuecomment-4432835472
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gram 2.0 requires Rust 1.95 unfortunately, so that'd need to wait for the staging cycle to finish
+I'm wondering if we shouldn't set  `MLN_PRECOMPILE=1`, MLN_CORE_LIBRARY_PATH and  MLN_CORE_HEADERS_PATH (by default this version download maplibre-native from the internet when trying to build maplibre-native-rs). This means we write a derivation for maplibre-native.
