@@ -1,27 +1,27 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
-Date: Tue, 12 May 2026 12:33:43 +0000
-Message-ID: <515614.rc3226393017@nixpkgs.nixlore.dev>
-In-Reply-To: <515614.rc3223426428@nixpkgs.nixlore.dev>
-References: <515614@nixpkgs.nixlore.dev> <515614.rc3223426428@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 12:38:17 +0000
+Message-ID: <515614.rc3226422145@nixpkgs.nixlore.dev>
+In-Reply-To: <515614.patch.1860b778a5a8@nixpkgs.nixlore.dev>
+References: <515614@nixpkgs.nixlore.dev> <515614.patch.1860b778a5a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3226393017
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3226422145
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libfyaml/package.nix b/pkgs/by-name/li/libfyaml/package.nix
-> @@ -25,10 +25,21 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/li/libfyaml/pthread-darwin.patch b/pkgs/by-name/li/libfyaml/pthread-darwin.patch
+> @@ -0,0 +1,12 @@
 > [...]
-> +      hash = "sha256-0YfOqdqHdELFMqr52TDAC3BNFLkcuxvuJY5b9yZ7NFk=";
-> +    })
->      (fetchpatch {
->        url = "https://github.com/pantoniou/libfyaml/commit/9192deaac095f9881cc1e5756dede683f36b09d6.diff";
->        hash = "sha256-cNL9wQtxIRg/ShZLJP4qHYNFRrYo9kRG+/U+3FiUeaI=";
->      })
-> +    # Fixing the pthread issues
-> +    ./pthread-darwin.patch
+> +@@ -99,6 +99,7 @@
+> + AX_PTHREAD([], [AC_MSG_ERROR("Missing required pthread support")])
+> + 
+> +-# in some cases PTHREAD_LIBS is empty - force -lpthread */
+> +-if test "x$PTHREAD_LIBS" = "x"; then
+> ++# In some cases PTHREAD_LIBS is empty; force -lpthread only when PTHREAD_CFLAGS
+> ++# also provides no pthread support (e.g. on Darwin, -pthread in CFLAGS suffices).
+> ++if test "x$PTHREAD_LIBS" = "x" && test "x$PTHREAD_CFLAGS" = "x"; then
 
-Think we're on the same page, then -- thanks so much for your help this PR!
+I know we have been bugging you a lot as for the patches but I was wondering, perhaps we should send upstream this patch too?
