@@ -1,60 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pendulum: use finalAttrs
-Date: Tue, 12 May 2026 18:26:47 +0000
-Message-ID: <519504.patch.82701cb0ab81@nixpkgs.nixlore.dev>
-In-Reply-To: <519504@nixpkgs.nixlore.dev>
-References: <519504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot-chat: 0.44.2 -> 0.45.1
+Date: Tue, 12 May 2026 18:31:11 +0000
+Message-ID: <519468.merged.1778610671@nixpkgs.nixlore.dev>
+In-Reply-To: <519468@nixpkgs.nixlore.dev>
+References: <519468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519504/commits/82701cb0ab8146c97b313ea5031ef937aef437dc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519468
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pendulum/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pendulum/default.nix b/pkgs/development/python-modules/pendulum/default.nix
-index da2332bc0220..662acb08c292 100644
---- a/pkgs/development/python-modules/pendulum/default.nix
-+++ b/pkgs/development/python-modules/pendulum/default.nix
-@@ -19,7 +19,7 @@
-   time-machine,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pendulum";
-   version = "3.2.0";
-   pyproject = true;
-@@ -27,14 +27,14 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "sdispater";
-     repo = "pendulum";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-zpBymeYhCy+yu6RPhOuN5xOVk6928hd3+oRsfiBPPuY=";
-   };
- 
-   cargoRoot = "rust";
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
--    sourceRoot = "${src.name}/rust";
-+    inherit (finalAttrs) pname version src;
-+    sourceRoot = "${finalAttrs.src.name}/rust";
-     hash = "sha256-tC65lxI561ygOhBFujWzGk32XiQH6QB42nqboWSfQrg=";
-   };
- 
-@@ -68,8 +68,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python datetimes made easy";
-     homepage = "https://github.com/sdispater/pendulum";
--    changelog = "https://github.com/sdispater/pendulum/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/sdispater/pendulum/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Merged into master as 85097c73c62d335a8ec66977a43bae4367bde0f8.
