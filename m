@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codex-acp: co-build codex in passthru tests
-Date: Tue, 12 May 2026 13:39:22 +0000
-Message-ID: <516784.c4431053237@nixpkgs.nixlore.dev>
-In-Reply-To: <516784@nixpkgs.nixlore.dev>
-References: <516784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: only expose unit tests in passthru
+Date: Tue, 12 May 2026 13:52:17 +0000
+Message-ID: <516804.c4431185748@nixpkgs.nixlore.dev>
+In-Reply-To: <516804@nixpkgs.nixlore.dev>
+References: <516804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516784#issuecomment-4431053237
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516804#issuecomment-4431185748
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6897
+Sorry for the delay, pushed. Feel free to mergebot after fresh approval or I can merge when I'm back in 1h (if approved)
