@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
-Date: Tue, 12 May 2026 03:02:02 +0000
-Message-ID: <515614.rc3223430780@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 03:35:49 +0000
+Message-ID: <515614.rc3223529221@nixpkgs.nixlore.dev>
 In-Reply-To: <515614.rc3223426428@nixpkgs.nixlore.dev>
 References: <515614@nixpkgs.nixlore.dev> <515614.rc3223426428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3223430780
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3223529221
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fixing the pthread issues
 > +    ./pthread-darwin.patch
 
-Whoops, I highlighted the wrong lines - but the intention should be clear here.
+You saw my comment about this?
