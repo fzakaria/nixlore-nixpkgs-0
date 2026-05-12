@@ -1,19 +1,32 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matcha: init at 0.37.0
-Date: Tue, 12 May 2026 06:27:23 +0000
-Message-ID: <518988.r4269663820@nixpkgs.nixlore.dev>
-In-Reply-To: <518988@nixpkgs.nixlore.dev>
-References: <518988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telemt: 3.4.5 -> 3.4.11
+Date: Tue, 12 May 2026 07:04:21 +0000
+Message-ID: <519034.c4428116696@nixpkgs.nixlore.dev>
+In-Reply-To: <519034@nixpkgs.nixlore.dev>
+References: <519034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518988#pullrequestreview-4269663820
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519034#issuecomment-4428116696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@r4v3n6101 wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: r4v3n6101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: r4v3n6101 is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: sotormd <sotormd@users.noreply.github.com>
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
