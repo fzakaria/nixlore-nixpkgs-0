@@ -1,17 +1,23 @@
-From: "langfingaz" <langfingaz@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] valkey: skip flaky test
-Date: Tue, 12 May 2026 11:21:57 +0000
-Message-ID: <519263.c4429991449@nixpkgs.nixlore.dev>
-In-Reply-To: <519263@nixpkgs.nixlore.dev>
-References: <519263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.3 -> 4.0.4
+Date: Tue, 12 May 2026 11:22:49 +0000
+Message-ID: <519212.rc3225953076@nixpkgs.nixlore.dev>
+In-Reply-To: <519212.rc3223824449@nixpkgs.nixlore.dev>
+References: <519212@nixpkgs.nixlore.dev> <519212.rc3223824449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519263#issuecomment-4429991449
-X-GitHub-Login: langfingaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519212#discussion_r3225953076
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After building valkey from stable nixpkgs failed ~2h ago, I tried this commit and valkey was sucessfully built on my machine. Thanks for the fix!
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -181,6 +181,8 @@ let
+>              // lib.optionalAttrs docSupport {
+>                # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
+>                NROFF = "${groff}/bin/nroff";
+> +              # RDoc parses referenced source files with the locale encoding.
+> +              LANG = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
 
-I tested it by using the commit hash of this merge request with: `nix build github:NixOS/nixpkgs/527fdf2f25fcb1802722a734309418f55e032dc0#valkey --print-build-logs --verbose`
+any reason to use en_US on darwin ? C.UTF-8 works on both, also target branch can be changed now
