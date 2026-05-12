@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-bin: 3.11.4 -> 3.11.6
-Date: Mon, 11 May 2026 21:02:29 +0000
-Message-ID: <517524.r4267379922@nixpkgs.nixlore.dev>
-In-Reply-To: <517524@nixpkgs.nixlore.dev>
-References: <517524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-rain: init at 0-unstable-2026-04-30
+Date: Tue, 12 May 2026 00:04:54 +0000
+Message-ID: <517059.merged.1778544294@nixpkgs.nixlore.dev>
+In-Reply-To: <517059@nixpkgs.nixlore.dev>
+References: <517059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517524#pullrequestreview-4267379922
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517059
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Merged into master as 8adb6438e93ed717ca458c8459d73b8c59fc9e36.
