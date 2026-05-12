@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] command-not-found: don't require lib.mkForce to set dbPath
-Date: Tue, 12 May 2026 13:14:27 +0000
-Message-ID: <517324.c4430844132@nixpkgs.nixlore.dev>
-In-Reply-To: <517324@nixpkgs.nixlore.dev>
-References: <517324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asha-pipewire-sink: 0-unstable-2024-10-22 -> 0-unstable-2025-05-20
+Date: Tue, 12 May 2026 13:56:57 +0000
+Message-ID: <517537.merged.1778594217@nixpkgs.nixlore.dev>
+In-Reply-To: <517537@nixpkgs.nixlore.dev>
+References: <517537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#issuecomment-4430844132
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517537
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would recommend following the docs and using `nixos/*: ...`. Nonetheless, we'll need to wait for someone with merge permission to come across this and merge it, since I don't have that permission.
+Merged into master as 0563ab92d13341d9dee31aec3f24e71046cd6a2a.
