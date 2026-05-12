@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openttd-jgrpp: 0.69.2 -> 0.72.0
-Date: Tue, 12 May 2026 14:34:29 +0000
-Message-ID: <516236.c4431574619@nixpkgs.nixlore.dev>
-In-Reply-To: <516236@nixpkgs.nixlore.dev>
-References: <516236@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.arxiv
+Date: Tue, 12 May 2026 14:47:11 +0000
+Message-ID: <516190.c4431685093@nixpkgs.nixlore.dev>
+In-Reply-To: <516190@nixpkgs.nixlore.dev>
+References: <516190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516236#issuecomment-4431574619
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516190#issuecomment-4431685093
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Fix for arxiv landed on [unstable][1], hence the papis build is also [fixed][2].
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6899
+Thanks for the heads-up @vcunat, I will have a look on how to backport.
+
+[1]: https://hydra.nixos.org/build/328374208
+[2]: https://hydra.nixos.org/build/328374448
