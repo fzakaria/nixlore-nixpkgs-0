@@ -1,15 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iocaine_3: init at 3.0.1
-Date: Sun, 10 May 2026 20:26:10 +0000
-Message-ID: <470420.c4416266778@nixpkgs.nixlore.dev>
-In-Reply-To: <470420@nixpkgs.nixlore.dev>
-References: <470420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/goupile: init; goupile: init at 3.12.1
+Date: Tue, 12 May 2026 16:57:02 +0000
+Message-ID: <470416.c4432861263@nixpkgs.nixlore.dev>
+In-Reply-To: <470416@nixpkgs.nixlore.dev>
+References: <470416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470420#issuecomment-4416266778
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470416#issuecomment-4432861263
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not convinced an extra package is needed here, I believe adding a comment to the release notes would be sufficient…
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-ngi-goupile-packaged-for-ngi-forge-and-nixpkgs/77581/1
