@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (unstable) caligula: update from v0.4.11 -> v0.5.0-rc.1
-Date: Tue, 12 May 2026 05:55:26 +0000
-Message-ID: <519251.c4427714918@nixpkgs.nixlore.dev>
-In-Reply-To: <519251@nixpkgs.nixlore.dev>
-References: <519251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: remove unused pcre dependency
+Date: Tue, 12 May 2026 05:59:53 +0000
+Message-ID: <519161.merged.1778565593@nixpkgs.nixlore.dev>
+In-Reply-To: <519161@nixpkgs.nixlore.dev>
+References: <519161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519251#issuecomment-4427714918
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519161
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ifd3f wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ifd3f is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ifd3f is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 1bc5854ba96ef4655649cd527f6fd8e911300e27.
