@@ -1,65 +1,31 @@
-From: "Rajveer Singh" <therajveersingh@icloud.com>
+From: "Rajveer Singh" <168363474+SINGH-RAJVEER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixbox: init at 0.1.0
-Date: Tue, 12 May 2026 10:15:27 +0000
-Message-ID: <519327.patch.d2da8ec9606c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pkgs/nixbox: enable __structuredAttrs and format package.nix
+Date: Tue, 12 May 2026 10:15:28 +0000
+Message-ID: <519327.patch.f3ce135dad2b@nixpkgs.nixlore.dev>
 In-Reply-To: <519327@nixpkgs.nixlore.dev>
 References: <519327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519327/commits/d2da8ec9606c440170e7b5fd4cbd63b209b385a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519327/commits/f3ce135dad2bc5fa465b7483b90cbc17c4f0df0d
 X-GitHub-Login: SINGH-RAJVEER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix    |  6 ++++++
- pkgs/by-name/ni/nixbox/package.nix | 22 ++++++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixbox/package.nix
+ pkgs/by-name/ni/nixbox/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2e12985a6319..3776e13dc976 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22702,6 +22702,12 @@
-     githubId = 314564;
-     name = "Ryan Lahfa";
-   };
-+  rajveer = {
-+    email = "therajveersingh@icloud.com";
-+    github = "SINGH-RAJVEER";
-+    githubId = 168363474;
-+    name = "Rajveer Singh";
-+  };
-   rake5k = {
-     email = "christian@harke.ch";
-     github = "rake5k";
 diff --git a/pkgs/by-name/ni/nixbox/package.nix b/pkgs/by-name/ni/nixbox/package.nix
-new file mode 100644
-index 000000000000..ad73cb60064e
---- /dev/null
+index ad73cb60064e..44eaef10d84f 100644
+--- a/pkgs/by-name/ni/nixbox/package.nix
 +++ b/pkgs/by-name/ni/nixbox/package.nix
-@@ -0,0 +1,22 @@
-+{ lib, rustPlatform, fetchCrate }:
+@@ -11,6 +11,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-3YJ56WxmTSNSSe8KhX0SLhMt1MXyDa1XAgUsyHHbLtI=";
+ 
++  __structuredAttrs = true;
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "nixbox";
-+  version = "0.1.0";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-+xOoEV4wUxLmeHZd7W32sVAMu6cCP4/NlSHAURkeCOM=";
-+  };
-+
-+  cargoHash = "sha256-3YJ56WxmTSNSSe8KhX0SLhMt1MXyDa1XAgUsyHHbLtI=";
-+
-+  meta = with lib; {
-+    description = "TUI package manager for NixOS that wires selections into your flake + home-manager config";
-+    homepage = "https://github.com/SINGH-RAJVEER/nix-box";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ rajveer ];
-+    mainProgram = "nixbox";
-+    platforms = platforms.linux;
-+  };
-+}
+   meta = with lib; {
+     description = "TUI package manager for NixOS that wires selections into your flake + home-manager config";
+     homepage = "https://github.com/SINGH-RAJVEER/nix-box";
