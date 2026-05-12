@@ -1,48 +1,33 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/toplevel: avoid elaborating crossSystem if not passed
-Date: Tue, 12 May 2026 02:05:41 +0000
-Message-ID: <519223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/toplevel: avoid elaborating crossSystem if not passed
+Date: Tue, 12 May 2026 02:05:42 +0000
+Message-ID: <519223.patch.75429919df44@nixpkgs.nixlore.dev>
+In-Reply-To: <519223@nixpkgs.nixlore.dev>
+References: <519223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519223/commits/75429919df44a2b9d036da4f2fca26cf6202a277
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Later on, `if crossSystem0 == null` is performed to avoid a `lib.systems.elaborate` if possible. We'd like to take that chance!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Later on, `if crossSystem0 == null` is performed to avoid a
+`lib.systems.elaborate` if possible. We'd like to take that chance!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519223
-base-commit: 0a0bf409f3593f415d0a554f33acc63dc7dccb43
+ pkgs/top-level/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index 12fdbed08197..42df9d2fc674 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -44,7 +44,7 @@ in
+   localSystem,
+ 
+   # The system packages will ultimately be run on.
+-  crossSystem ? localSystem,
++  crossSystem ? null,
+ 
+   # Allow a configuration attribute set to be passed in as an argument.
+   config ? { },
