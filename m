@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "ifd3f" <ifd3f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python: several performance cleanups
-Date: Tue, 12 May 2026 04:41:01 +0000
-Message-ID: <519216.merged.1778560861@nixpkgs.nixlore.dev>
-In-Reply-To: <519216@nixpkgs.nixlore.dev>
-References: <519216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (unstable) caligula: update from v0.4.11 -> v0.5.0-rc.1
+Date: Tue, 12 May 2026 04:45:11 +0000
+Message-ID: <519251.c4427410287@nixpkgs.nixlore.dev>
+In-Reply-To: <519251@nixpkgs.nixlore.dev>
+References: <519251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519216
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519251#issuecomment-4427410287
+X-GitHub-Login: ifd3f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d37dc10517f54d2d6be28192fec3c75ce34f553.
+@NixOS/nixpkgs-merge-bot merge
