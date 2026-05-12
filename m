@@ -1,27 +1,29 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Mon, 11 May 2026 22:27:19 +0000
-Message-ID: <514876.rc3222534939@nixpkgs.nixlore.dev>
-In-Reply-To: <514876.rc3222371411@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev> <514876.rc3222371411@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 00:19:05 +0000
+Message-ID: <514876.rc3222926514@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.rc3221153044@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.rc3221153044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3222534939
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3222926514
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cohomcalg/package.nix b/pkgs/by-name/co/cohomcalg/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/fr/frobby/package.nix b/pkgs/by-name/fr/frobby/package.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +  lib,
-> +  stdenv,
 > +
-> +  versionCheckHook,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "cohomcalg";
-> +  version = "0.32";
+> +  src = fetchFromGitHub {
+> +    owner = "Macaulay2";
+> +    repo = "frobby";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-aCNh73OAN7WT1xJWz8/v4wG3jwdIrAiKf0l6vya5QzU=";
+> +  };
+> +
 
-Whoops I missed that. I'd say the easiest thing would be to just fetch this one commit: https://github.com/BenjaminJurke/cohomCalg/commit/865f0f7cc4bcafd5d999adfd06fda14deb521c06
+> Okay, committing now. This seems like we can fix in upstream too (I'll look into this later today).
+
+@alejo7797 I was able to get a fix for this into upstream and they even bumped the version number to `v0.9.9`!
