@@ -1,19 +1,27 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.138 -> 2.1.139
-Date: Tue, 12 May 2026 06:30:50 +0000
-Message-ID: <519177.r4269684033@nixpkgs.nixlore.dev>
-In-Reply-To: <519177@nixpkgs.nixlore.dev>
-References: <519177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-chameleon-gnupg: install man pages and shell completions
+Date: Tue, 12 May 2026 06:31:41 +0000
+Message-ID: <519267.c4427911633@nixpkgs.nixlore.dev>
+In-Reply-To: <519267@nixpkgs.nixlore.dev>
+References: <519267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519177#pullrequestreview-4269684033
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519267#issuecomment-4427911633
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+Command: `nixpkgs-review pr 519267`
+Commit: `ece3d6015cd3afb007c02e7d827cf44210faed91`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sequoia-chameleon-gnupg
