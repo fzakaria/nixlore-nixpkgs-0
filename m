@@ -1,27 +1,15 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "cbrxyz" <cbrxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foundry: 1.5.1 -> 1.7.0
-Date: Tue, 12 May 2026 18:25:09 +0000
-Message-ID: <519307.rc3228821241@nixpkgs.nixlore.dev>
-In-Reply-To: <519307.rc3228777207@nixpkgs.nixlore.dev>
-References: <519307@nixpkgs.nixlore.dev> <519307.rc3228777207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.124.0 -> 3.126.0
+Date: Tue, 12 May 2026 18:28:40 +0000
+Message-ID: <519444.c4433546600@nixpkgs.nixlore.dev>
+In-Reply-To: <519444@nixpkgs.nixlore.dev>
+References: <519444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519307#discussion_r3228821241
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519444#issuecomment-4433546600
+X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foundry/package.nix b/pkgs/by-name/fo/foundry/package.nix
-> @@ -5,25 +5,33 @@
-> [...]
->  }:
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "foundry";
-> -  version = "1.5.1";
-> +  version = "1.7.0";
-> +
-> +  __structuredAttrs = true;
-
-If you look at open PRs and search for structuredAttrs you will see many doing the migration
+@NixOS/nixpkgs-merge-bot merge
