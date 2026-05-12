@@ -1,26 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Bump JDK packages
-Date: Tue, 12 May 2026 08:23:33 +0000
-Message-ID: <519192.rc3224837977@nixpkgs.nixlore.dev>
-In-Reply-To: <519192.patch.fb14bff941ed@nixpkgs.nixlore.dev>
-References: <519192@nixpkgs.nixlore.dev> <519192.patch.fb14bff941ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixl: 1.0.1 -> 1.1.0
+Date: Tue, 12 May 2026 08:23:34 +0000
+Message-ID: <519293.c4428656113@nixpkgs.nixlore.dev>
+In-Reply-To: <519293@nixpkgs.nixlore.dev>
+References: <519293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519192#discussion_r3224837977
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519293#issuecomment-4428656113
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-> @@ -125,9 +125,9 @@ let
->        mv * $out
->      ''
->      + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> -      mkdir -p $out/Library/Java/JavaVirtualMachines
->        bundle=$out/Library/Java/JavaVirtualMachines/zulu-${lib.versions.major version}.jdk
-> -      mv $out/zulu-${lib.versions.major version}.jdk $bundle
-> +      mkdir -p $bundle
-> +      mv $out/Contents $bundle
+## `nixpkgs-review` result
 
-Are you sure this is an equivalent change?  At a glance I'd say that you end up with the hierarchy one level deeper, as both `Contents` and `$bundle` are directories, surely.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519293 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `12461a3912e07e5f70100870fd2b7a2034ae4d60`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nixl
+- python313Packages.nixl
+- python313Packages.nixl.dist
+- python314Packages.nixl
+- python314Packages.nixl.dist
