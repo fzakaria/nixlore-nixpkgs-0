@@ -1,15 +1,24 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-language-tools: 0.10.4 -> 0.10.7
-Date: Tue, 12 May 2026 13:16:25 +0000
-Message-ID: <519303.merged.1778591785@nixpkgs.nixlore.dev>
-In-Reply-To: <519303@nixpkgs.nixlore.dev>
-References: <519303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] woodpecker-{agent,cli,server}: 3.14.0 -> 3.14.1
+Date: Tue, 12 May 2026 13:16:52 +0000
+Message-ID: <519421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519303
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519421
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96d70f7400bdc4b949deefb56bffd0ab6a5236c3.
+Bot-based backport to `release-25.11`, triggered by a label in #519342.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519421
+base-commit: f7b0b4cf8b1c91ccc81364414ed86e9333a42653
