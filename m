@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.translation-finder: 2.24 -> 3.1
-Date: Tue, 12 May 2026 07:49:20 +0000
-Message-ID: <519294.patch.64ab0e14ed4c@nixpkgs.nixlore.dev>
-In-Reply-To: <519294@nixpkgs.nixlore.dev>
-References: <519294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jay: 1.12.0 -> 1.13.0
+Date: Tue, 12 May 2026 07:52:33 +0000
+Message-ID: <519295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519294/commits/64ab0e14ed4c042a19829879d3a407d5f1e1c88b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519295
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/translation-finder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release notes: https://github.com/mahkoh/jay/releases/tag/v1.13.0
 
-diff --git a/pkgs/development/python-modules/translation-finder/default.nix b/pkgs/development/python-modules/translation-finder/default.nix
-index afbbf84b5185..f7bf943da299 100644
---- a/pkgs/development/python-modules/translation-finder/default.nix
-+++ b/pkgs/development/python-modules/translation-finder/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "translation-finder";
--  version = "2.24";
-+  version = "3.1";
- 
-   pyproject = true;
- 
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "WeblateOrg";
-     repo = "translation-finder";
-     tag = finalAttrs.version;
--    hash = "sha256-OVAsw+snISVyz3ZvcfqCpv0BRfTNzYSpI+YLafW5OQg=";
-+    hash = "sha256-sRqn7K39R4A83USCng5wu14eKq4VqUp9tPzg8Qb8MOU=";
-   };
- 
-   build-system = [ setuptools ];
+Additionally fixes a build failure on Lix and adds myself as maintainer.
+
+~Targets staging-next because of hard dependency on Rust 1.95.0.~
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519295
+base-commit: 23948bc5bed5b6c234e19806b7dd9cfbe356161e
