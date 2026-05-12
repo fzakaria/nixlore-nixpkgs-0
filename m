@@ -1,17 +1,27 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libressl: add 4.3.1, remove unsupported 4.1.2, add myself as maintainer
-Date: Tue, 12 May 2026 18:49:00 +0000
-Message-ID: <515600.c4433705448@nixpkgs.nixlore.dev>
-In-Reply-To: <515600@nixpkgs.nixlore.dev>
-References: <515600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjdns: 22.1 -> 22.3
+Date: Tue, 12 May 2026 22:31:11 +0000
+Message-ID: <516033.c4435358454@nixpkgs.nixlore.dev>
+In-Reply-To: <516033@nixpkgs.nixlore.dev>
+References: <516033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515600#issuecomment-4433705448
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516033#issuecomment-4435358454
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has fixed it very quickly. I pulled in the change as a patch here, and I added an additional check in `preCheck` to catch this early next time (because executable stack does not cause the build to fail, or even prevent the binary from running unless you explicitly disallow it). I also confirmed that this check works by disabling the patch. I also confirmed that the resulting libcrypto works with Nginx running under systemd with `MemoryDenyWriteExecute=true` (which it previously failed).
+## `nixpkgs-review` result
 
-If upstream releases 4.3.2 before this PR lands in Nixpkgs I’ll update the PR and we can drop the patch again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516033 --package nixosTests.cjdns`
+Commit: `67bf3bcc1ad15029ebedf0988461b6a162da0b0e`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.cjdns
