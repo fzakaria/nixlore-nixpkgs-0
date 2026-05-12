@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.38.3 -> 1.38.4
-Date: Tue, 12 May 2026 03:12:35 +0000
-Message-ID: <519231.patch.c0d109b8574b@nixpkgs.nixlore.dev>
-In-Reply-To: <519231@nixpkgs.nixlore.dev>
-References: <519231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scraper: 0.26.0 -> 0.27.0
+Date: Tue, 12 May 2026 03:22:23 +0000
+Message-ID: <519181.c4427062324@nixpkgs.nixlore.dev>
+In-Reply-To: <519181@nixpkgs.nixlore.dev>
+References: <519181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519231/commits/c0d109b8574bff8a5ce80f9450aabb56629aa7a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519181#issuecomment-4427062324
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telegraf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/telegraf/package.nix b/pkgs/by-name/te/telegraf/package.nix
-index 79011e7a8d80..09adb69afd7c 100644
---- a/pkgs/by-name/te/telegraf/package.nix
-+++ b/pkgs/by-name/te/telegraf/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "telegraf";
--  version = "1.38.3";
-+  version = "1.38.4";
- 
-   subPackages = [ "cmd/telegraf" ];
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-euWz4v9Xd4mjs0K6q+iU2pmyxybQdjhvsSKiVgC1Qmc=";
-+    hash = "sha256-sd0kZz2R+DusoBH6J2B3DRJmwaWYNWiIJ2QsOq8Y+3g=";
-   };
- 
--  vendorHash = "sha256-gCeGFjVRHD5LgFylWUETrCPR8rYO03sGyQVyQYhDHYM=";
-+  vendorHash = "sha256-ZBAeuDF2SgqZx2XeoE3yN8Q6fVj8/zjtU7GogF/Z1Kg=";
-   proxyVendor = true;
- 
-   ldflags = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
