@@ -1,38 +1,65 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] audiobookshelf: 2.32.0 -> 2.32.1
-Date: Tue, 12 May 2026 12:59:31 +0000
-Message-ID: <519412.patch.19937add3ee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] audiobookshelf: use Node.js 22 to resolve build failure
+Date: Tue, 12 May 2026 12:59:32 +0000
+Message-ID: <519412.patch.e4ecd2f2f10c@nixpkgs.nixlore.dev>
 In-Reply-To: <519412@nixpkgs.nixlore.dev>
 References: <519412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519412/commits/19937add3ee5ff4a1292122a69c6a2097706b212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519412/commits/e4ecd2f2f10cb91d60276dda283d361567f492b0
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/advplyr/audiobookshelf/releases/tag/v2.32.1
+Node.js 24 causes the following error duing a clean-install:
+
+    Missing: fsevents@ from lock file
+
+Perhaps upstream needs to switch to Node.js 24 and regenerate their
+lockfile. Until then, we can use Node.js 22.
+
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/au/audiobookshelf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/au/audiobookshelf/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
-index f447a6e4986d..d8a3370426b0 100644
+index d8a3370426b0..e86b27abbfa3 100644
 --- a/pkgs/by-name/au/audiobookshelf/package.nix
 +++ b/pkgs/by-name/au/audiobookshelf/package.nix
-@@ -15,10 +15,10 @@
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   runCommand,
+   buildNpmPackage,
+-  nodejs,
++  nodejs_22,
+   ffmpeg-full,
+   nunicode,
+   util-linux,
+@@ -32,6 +32,8 @@ let
+     pname = "audiobookshelf-client";
+     inherit (source) version;
  
- let
-   source = {
--    version = "2.32.0";
--    hash = "sha256-tLADYpeDv5p1U8K6o36ZeUdKxC5en9T44+AP4AnYFCw=";
--    npmDepsHash = "sha256-P5YHoaM0ZpeRz/lFa6zSlJxerpFEDlUepmIq/9fNbVE=";
--    clientNpmDepsHash = "sha256-QM2bQDhPtimQjApxtV6SELJW2219Hj8wUieb8gfcTi0=";
-+    version = "2.32.1";
-+    hash = "sha256-OABIRUVOLGt2Xj//u/GbzS9+Jxn4jI38FE1vsuyb5xw=";
-+    npmDepsHash = "sha256-kDq4k9iVuWo8+wdm1K/Ufz9vFIQD4ERHTsBXwtp9+Yc=";
-+    clientNpmDepsHash = "sha256-1O1f+Mg7f2nzmGQytzQdalDV2C4o5EBkuqtTCKpmiN8=";
-   };
++    nodejs = nodejs_22;
++
+     src = runCommand "cp-source" { } ''
+       cp -r ${src}/client $out
+     '';
+@@ -59,6 +61,7 @@ buildNpmPackage {
  
-   src = fetchFromGitHub {
+   inherit src;
+   inherit (source) npmDepsHash version;
++  nodejs = nodejs_22;
+ 
+   buildInputs = [ util-linux ];
+   nativeBuildInputs = [ python3 ];
+@@ -73,7 +76,7 @@ buildNpmPackage {
+     mkdir $out/bin
+ 
+     echo '${wrapper}' > $out/bin/audiobookshelf
+-    echo "  exec ${nodejs}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
++    echo "  exec ${nodejs_22}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
+ 
+     chmod +x $out/bin/audiobookshelf
+   '';
