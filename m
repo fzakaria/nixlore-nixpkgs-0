@@ -1,33 +1,27 @@
-From: "dotboris" <dotboris@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
-Date: Tue, 12 May 2026 23:19:32 +0000
-Message-ID: <513841.r4276914523@nixpkgs.nixlore.dev>
-In-Reply-To: <513841@nixpkgs.nixlore.dev>
-References: <513841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/keycloak: Add option for configuring a vault
+Date: Tue, 12 May 2026 23:55:41 +0000
+Message-ID: <513785.rc3230542000@nixpkgs.nixlore.dev>
+In-Reply-To: <513785.patch.8843bbe07e77@nixpkgs.nixlore.dev>
+References: <513785@nixpkgs.nixlore.dev> <513785.patch.8843bbe07e77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#pullrequestreview-4276914523
-X-GitHub-Login: dotboris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513785#discussion_r3230542000
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+> @@ -148,6 +148,20 @@ in
+>          '';
+>        };
+>  
+> +      vault = lib.mkOption {
+> +        type = lib.types.nullOr (lib.types.attrsOf lib.types.path);
 
-## `nixpkgs-review` result
+The other path-typed secret options in this module (`sslCertificate`, `sslCertificateKey`, `database.caCert`) run through `assertStringPath` to reject literal Nix paths that would otherwise be copied world-readable into /nix/store. Could we do the same here? Without it the following leaks the secret into the store:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513841 --package tokenizers-cpp --package fastflowlm --package xrt`
-Commit: `f14aeddb7a0ab0b19cdcbced2ca840f0de578ca8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- fastflowlm
-- tokenizers-cpp
-- xrt
-
-Reviewed-by: dotboris <dotboris@users.noreply.github.com>
+```nix
+services.keycloak.vault.master_smtpPassword = ./smtp-secret;
+```
