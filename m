@@ -1,15 +1,15 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LibreNMS has Stored Cross-Site Scripting via unsanitized /port-groups name
-Date: Tue, 12 May 2026 16:40:52 +0000
-Message-ID: <494375.closed.1778604052@nixpkgs.nixlore.dev>
-In-Reply-To: <494375@nixpkgs.nixlore.dev>
-References: <494375@nixpkgs.nixlore.dev>
+Subject: Re: LibreNMS: SQL Injection in ajax_table.php spreads through a covert data stream
+Date: Tue, 12 May 2026 16:41:02 +0000
+Message-ID: <494373.c4432732042@nixpkgs.nixlore.dev>
+In-Reply-To: <494373@nixpkgs.nixlore.dev>
+References: <494373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494373#issuecomment-4432732042
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #497777.
