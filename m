@@ -1,17 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Tue, 12 May 2026 13:51:21 +0000
-Message-ID: <514876.r4272601197@nixpkgs.nixlore.dev>
-In-Reply-To: <514876@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 14:02:36 +0000
+Message-ID: <514876.rc3227020700@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.rc3226890459@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.rc3226890459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#pullrequestreview-4272601197
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3227020700
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my fly-by review; I didn't check in depth of the build mechanism. So to committers: please check it thoroughly again, as this PR contains reasonably large changes and introduces quite a few packages (and contains some patterns that I don't really feel familiar with, so I've only reviewed what I'm confident in).
+> diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
+> @@ -0,0 +1,272 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +    bison
+> +    emacs-nox
+> +    flex
+> +    gdbm
 
-FYI: I get review-requested by the bot because of at some point the diff touches my package(s).
+The build process calls the `gdbm_load` executable.  I guess `gdbm` could be split into `out` and `lib`, if that's a preferable pattern.
