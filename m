@@ -1,52 +1,38 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "sotormd" <sotormd@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kloak: 0.7.8-1 -> 0.8.0-1, add nix-update-script
-Date: Tue, 12 May 2026 09:33:13 +0000
-Message-ID: <519315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kloak: 0.7.8-1 -> 0.8.0-1
+Date: Tue, 12 May 2026 09:33:14 +0000
+Message-ID: <519315.patch.a804b0a3340d@nixpkgs.nixlore.dev>
+In-Reply-To: <519315@nixpkgs.nixlore.dev>
+References: <519315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519315/commits/a804b0a3340de10d961dd58032ca2fbc5fb18a83
 X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog](https://github.com/Whonix/kloak/blob/0ed73c38f9e91718c3263adebb299229113d5559/changelog.upstream), no breaking changes
-
-tested on sway 1.11, nixos
-
-added nix-update-script for automatic updates
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519315
-base-commit: bba5bbe19d6d8104ede2b3510ea080ccfbbaeb4b
+ pkgs/by-name/kl/kloak/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/kl/kloak/package.nix b/pkgs/by-name/kl/kloak/package.nix
+index 59b2c18c2e5f..06e26d0c3fcb 100644
+--- a/pkgs/by-name/kl/kloak/package.nix
++++ b/pkgs/by-name/kl/kloak/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kloak";
+-  version = "0.7.8-1";
++  version = "0.8.0-1";
+ 
+   src = fetchFromGitHub {
+     owner = "Whonix";
+     repo = "kloak";
+     tag = finalAttrs.version;
+-    hash = "sha256-V9t7fQ3K5OIWKhvFiX5Hsf0WzAQUWiZojgbjc38Z1Nk=";
++    hash = "sha256-lOJLOkswGW5xvFxb9gKQBV3+UMh9/m1nGvH5oKLBkwE=";
+   };
+ 
+   strictDeps = true;
