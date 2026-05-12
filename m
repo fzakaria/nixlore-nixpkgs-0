@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-sss: 0.3.1 -> 0.4.0
-Date: Tue, 12 May 2026 20:44:41 +0000
-Message-ID: <519167.c4434635562@nixpkgs.nixlore.dev>
-In-Reply-To: <519167@nixpkgs.nixlore.dev>
-References: <519167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-vault: 7.10.4 -> 7.10.7
+Date: Tue, 12 May 2026 20:44:44 +0000
+Message-ID: <519328.c4434635985@nixpkgs.nixlore.dev>
+In-Reply-To: <519328@nixpkgs.nixlore.dev>
+References: <519328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519167#issuecomment-4434635562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519328#issuecomment-4434635985
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Arbel-arad wants to merge this PR.
+@er0k wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Arbel-arad is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Arbel-arad is a maintainer of all touched packages on the master branch.
+- :white_check_mark: er0k is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: er0k is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
