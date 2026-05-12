@@ -1,27 +1,20 @@
-From: "wolfram444" <wolfram444@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bleur: init at 0.0.7
-Date: Tue, 12 May 2026 07:17:14 +0000
-Message-ID: <518042.rc3224453575@nixpkgs.nixlore.dev>
-In-Reply-To: <518042.rc3209747955@nixpkgs.nixlore.dev>
-References: <518042@nixpkgs.nixlore.dev> <518042.rc3209747955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-05-08
+Date: Tue, 12 May 2026 08:21:01 +0000
+Message-ID: <517946.c4428638790@nixpkgs.nixlore.dev>
+In-Reply-To: <517946@nixpkgs.nixlore.dev>
+References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#discussion_r3224453575
-X-GitHub-Login: wolfram444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946#issuecomment-4428638790
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bleur/package.nix b/pkgs/by-name/bl/bleur/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  pname = "bleur";
-> +  version = "0.0.7";
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchurl {
-> +    url = "https://git.oss.uzinfocom.uz/bleur/bleur/archive/v${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-xbdAFdy/r34dyXX5B2iHjLWJaDx0Taj+hHW3Nw8g+TQ=";
-> +
+> * [x]  `ocamlPackages.ca-certs` fails
+>       We have this issue on 25.11 and now also here, all platforms, e.g.:
+>       https://hydra.nixos.org/build/328148628
+>       maintainer: @sternenseemann
 
-Done
+Should be resolved when #519288 propagates to staging-next.
