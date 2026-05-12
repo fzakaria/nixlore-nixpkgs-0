@@ -1,23 +1,28 @@
-From: "atomicptr" <atomicptr@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] odin: makes symlinks for wgpu-native library where odin expects and updates license to zlib
-Date: Tue, 12 May 2026 17:26:56 +0000
-Message-ID: <518950.rc3228481603@nixpkgs.nixlore.dev>
-In-Reply-To: <518950.rc3217068952@nixpkgs.nixlore.dev>
-References: <518950@nixpkgs.nixlore.dev> <518950.rc3217068952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 147.0.3912.98 -> 148.0.3967.54
+Date: Tue, 12 May 2026 18:41:04 +0000
+Message-ID: <518847.c4433645670@nixpkgs.nixlore.dev>
+In-Reply-To: <518847@nixpkgs.nixlore.dev>
+References: <518847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518950#discussion_r3228481603
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518847#issuecomment-4433645670
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-> @@ -5,6 +5,8 @@
->    makeBinaryWrapper,
->    which,
->    nix-update-script,
-> +  wgpu-native,
-> +  useWgpu ? false,
+## `nixpkgs-review` result
 
-Haha fair enough, my reasoning is mostly, if Odin ships it by default, we probably should do so as well
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518847`
+Commit: `eaa2fd12c04b43b1c0e5255c1c033f4ca25b09a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
