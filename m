@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.garmin_connect: 0.2.38 -> 3.0.5
-Date: Tue, 12 May 2026 09:26:21 +0000
-Message-ID: <518836.merged.1778577981@nixpkgs.nixlore.dev>
-In-Reply-To: <518836@nixpkgs.nixlore.dev>
-References: <518836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: fix voice mode native module load on Linux
+Date: Tue, 12 May 2026 09:35:25 +0000
+Message-ID: <518983.r4271009672@nixpkgs.nixlore.dev>
+In-Reply-To: <518983@nixpkgs.nixlore.dev>
+References: <518983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518836
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518983#pullrequestreview-4271009672
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23de377f71f43b837e946e4d02c1040fcadd734d.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
