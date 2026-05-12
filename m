@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 9.12.2 -> 9.12.3
-Date: Tue, 12 May 2026 16:23:24 +0000
-Message-ID: <519213.merged.1778603004@nixpkgs.nixlore.dev>
-In-Reply-To: <519213@nixpkgs.nixlore.dev>
-References: <519213@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: auto-patchelf
+Date: Tue, 12 May 2026 16:25:46 +0000
+Message-ID: <519275.c4432618032@nixpkgs.nixlore.dev>
+In-Reply-To: <519275@nixpkgs.nixlore.dev>
+References: <519275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519213
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519275#issuecomment-4432618032
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa6e56532d3ab3cf6661c79b020bf4c9c0f5b5d0.
+This looks more like a bug in `pyelftools` with the invalid offset seek for compressed sections. Maybe this requires an upstream issue report with the offending ELF file as reproducer. Skipping over the issue may fix the build, but does it produce a working binary with all functionality?
