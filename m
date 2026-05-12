@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.backports-zstd: 1.3.0 -> 1.4.0
-Date: Tue, 12 May 2026 09:02:20 +0000
-Message-ID: <518168.closed.1778576540@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 09:02:23 +0000
+Message-ID: <518168.reopened.1778576543@nixpkgs.nixlore.dev>
 In-Reply-To: <518168@nixpkgs.nixlore.dev>
 References: <518168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
