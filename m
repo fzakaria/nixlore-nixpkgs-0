@@ -1,27 +1,29 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Tue, 12 May 2026 13:27:55 +0000
-Message-ID: <514876.rc3226751439@nixpkgs.nixlore.dev>
-In-Reply-To: <514876.rc3226738217@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev> <514876.rc3226738217@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 13:32:07 +0000
+Message-ID: <514876.rc3226782575@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.patch.12538cf64146@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.patch.12538cf64146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3226751439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3226782575
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cohomcalg/package.nix b/pkgs/by-name/co/cohomcalg/package.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
+> @@ -0,0 +1,272 @@
 > [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "macaulay2";
+> +  version = "1.26.05";
 > +
-> +  strictDeps = true;
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/BenjaminJurke/cohomCalg/compare/v${finalAttrs.version}..7aa864b5655c91eb2afc79c419bbf2bf8a4f791b.patch";
-> +      hash = "sha256-AHLDwNK34NINbR6mH7K27l2riGhouSYU9wteTDR14Rw=";
-> +    })
+> +  src = fetchFromGitHub {
+> +    owner = "Macaulay2";
+> +    repo = "M2";
+> +    rev = "release-${finalAttrs.version}";
 
-Also, I would recommend using `fetchpatch2`, as that uses newer `patchutils`.
+```suggestion
+    tag = "release-${finalAttrs.version}";
+```
