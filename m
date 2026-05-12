@@ -1,32 +1,33 @@
 From: "Nathan Gill" <n@ngill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cdparanoia-iii: add maintainer `olduser101`
-Date: Tue, 12 May 2026 12:04:39 +0000
-Message-ID: <519402.patch.3103c5d052ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cdparanoia-iii: fix build on darwin
+Date: Tue, 12 May 2026 12:04:40 +0000
+Message-ID: <519402.patch.50e805c3dff2@nixpkgs.nixlore.dev>
 In-Reply-To: <519402@nixpkgs.nixlore.dev>
 References: <519402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519402/commits/3103c5d052abbda54914f9ecd9b55e9d75daebfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519402/commits/50e805c3dff2bf2ec625179a9e7ebf7f2cd17547
 X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+freebsd patches conflict with those applied for darwin, so
+disable the freebsd patches on darwin targets.
 ---
- pkgs/by-name/cd/cdparanoia-iii/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/cd/cdparanoia-iii/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/cd/cdparanoia-iii/package.nix b/pkgs/by-name/cd/cdparanoia-iii/package.nix
-index 39d5bfb97b32..644e2450431f 100644
+index 644e2450431f..813adc115078 100644
 --- a/pkgs/by-name/cd/cdparanoia-iii/package.nix
 +++ b/pkgs/by-name/cd/cdparanoia-iii/package.nix
-@@ -171,6 +171,9 @@ stdenv.mkDerivation (finalAttrs: {
-       gpl2Plus
-       lgpl21Plus
-     ];
-+    maintainers = with lib.maintainers; [
-+      olduser101
-+    ];
-     platforms = lib.platforms.unix;
-     mainProgram = "cdparanoia";
-   };
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+       })
+     ]
+     ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch
+-    ++ [
++    ++ lib.optional (!stdenv.hostPlatform.isDarwin) [
+       (fetchpatch {
+         url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_low__interface.h";
+         hash = "sha256-bXrcRFCbU7/7/N+J8VGKGSxIB1m8XwoAlc/KTnt9wN0=";
