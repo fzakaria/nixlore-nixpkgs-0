@@ -1,91 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pydantic: 2.12.5 -> 2.13.4
-Date: Tue, 12 May 2026 10:00:36 +0000
-Message-ID: <519324.patch.6764bd950069@nixpkgs.nixlore.dev>
-In-Reply-To: <519324@nixpkgs.nixlore.dev>
-References: <519324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] databricks-cli: 0.290.2 -> 1.1.0
+Date: Tue, 12 May 2026 10:01:47 +0000
+Message-ID: <519325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519324/commits/6764bd950069d47bfdfad465d585c3cd85f5810d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519325
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/pydantic/compare/v2.12.5...v2.13.4
+bunch of more tests had to be disabled
 
-Changelog: https://github.com/pydantic/pydantic/blob/v2.13.4/HISTORY.md
+Closes: #523613
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/pydantic/default.nix       | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-index a34ffbb95b29..b84ef6f5aace 100644
---- a/pkgs/development/python-modules/pydantic/default.nix
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -3,7 +3,6 @@
-   python,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
- 
-   # build-system
-   hatchling,
-@@ -19,32 +18,27 @@
-   cloudpickle,
-   email-validator,
-   dirty-equals,
-+  hypothesis,
-+  inline-snapshot,
-   jsonschema,
-   pytestCheckHook,
-   pytest-mock,
-   pytest-run-parallel,
-+  pytest-timeout,
- }:
- 
- buildPythonPackage rec {
-   pname = "pydantic";
--  version = "2.12.5";
-+  version = "2.13.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic";
-     tag = "v${version}";
--    hash = "sha256-9TRLtVNBw2WHQnS0XFHg16Q7FdpTf3e2nb5qE5rlLUA=";
-+    hash = "sha256-G4Xo6BF6tOn4g/qG3RNDP3/+lYnCOuw3AB1OrVOGcSA=";
-   };
- 
--  patches = lib.optionals (lib.versionAtLeast python.version "3.14.1") [
--    # Fix build with python 3.14.1
--    (fetchpatch {
--      url = "https://github.com/pydantic/pydantic/commit/53cb5f830207dd417d20e0e55aab2e6764f0d6fc.patch";
--      hash = "sha256-Y1Ob1Ei0rrw0ua+0F5L2iE2r2RdpI9DI2xuiu9pLr5Y=";
--    })
--  ];
--
-   postPatch = ''
-     sed -i "/--benchmark/d" pyproject.toml
-   '';
-@@ -68,15 +62,19 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     cloudpickle
-     dirty-equals
-+    hypothesis
-+    (inline-snapshot.overridePythonAttrs { doCheck = false; })
-     jsonschema
-     pytest-mock
-     pytest-run-parallel
-+    pytest-timeout
-     pytestCheckHook
-   ]
-   ++ lib.concatAttrValues optional-dependencies;
- 
-   disabledTestPaths = [
-     "tests/benchmarks"
-+    "tests/pydantic_core/benchmarks"
- 
-     # avoid cyclic dependency
-     "tests/test_docs.py"
+GitHub: https://github.com/NixOS/nixpkgs/pull/519325
+base-commit: 331800de5053fcebacf6813adb5db9c9dca22a0c
