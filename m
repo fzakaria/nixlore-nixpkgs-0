@@ -1,17 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add myself as maintainer for gruvbox tmuxplugin
-Date: Tue, 12 May 2026 06:14:56 +0000
-Message-ID: <519243.rc3224104988@nixpkgs.nixlore.dev>
-In-Reply-To: <519243.patch.fcb6d3e29a7d@nixpkgs.nixlore.dev>
-References: <519243@nixpkgs.nixlore.dev> <519243.patch.fcb6d3e29a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
+Date: Tue, 12 May 2026 06:15:00 +0000
+Message-ID: <519266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519243#discussion_r3224104988
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+Bot-based backport to `release-25.11`, triggered by a label in #519143.
 
-also `gpl3` is discouraged now. please use `gpl3Plus` or `gpl3Only`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519266
+base-commit: c417517f9d525181ee5619c683419d308ee29fe8
