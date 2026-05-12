@@ -1,52 +1,43 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jay: 1.12.0 -> 1.13.0
-Date: Tue, 12 May 2026 07:52:33 +0000
-Message-ID: <519295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jay: 1.12.0 -> 1.13.0
+Date: Tue, 12 May 2026 07:52:34 +0000
+Message-ID: <519295.patch.1073ba402252@nixpkgs.nixlore.dev>
+In-Reply-To: <519295@nixpkgs.nixlore.dev>
+References: <519295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519295/commits/1073ba402252f2abc27d73df4f9be709f7250117
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/mahkoh/jay/releases/tag/v1.13.0
-
-Additionally fixes a build failure on Lix and adds myself as maintainer.
-
-~Targets staging-next because of hard dependency on Rust 1.95.0.~
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519295
-base-commit: 23948bc5bed5b6c234e19806b7dd9cfbe356161e
+ pkgs/by-name/ja/jay/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
+index 3a05c1a848ac..7f229f096d74 100644
+--- a/pkgs/by-name/ja/jay/package.nix
++++ b/pkgs/by-name/ja/jay/package.nix
+@@ -19,16 +19,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jay";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mahkoh";
+     repo = "jay";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-JOt3xEONGDmLovk72hX0d3De01zTd51d2/J4HziBE9I=";
++    sha256 = "sha256-tC2V1BgUGsUMpZsKXjFSS8Mp28LrNI/QNu761zpgAkc=";
+   };
+ 
+-  cargoHash = "sha256-wK9v3YwP067etFAu6Ca9Sts+QrD4uL48chbL6tZKFkk=";
++  cargoHash = "sha256-96vCkZR/8dgZH0hJPeKzP7jQZ41W7XTi9yMnxFaIhoY=";
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
