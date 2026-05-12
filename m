@@ -1,13 +1,13 @@
-From: "ifd3f" <ifd3f@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (unstable) caligula: update from v0.4.11 -> v0.5.0-rc.1
-Date: Tue, 12 May 2026 17:31:14 +0000
-Message-ID: <519251.closed.1778607074@nixpkgs.nixlore.dev>
-In-Reply-To: <519251@nixpkgs.nixlore.dev>
-References: <519251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: refactor recipe using `finalAttrs`
+Date: Tue, 12 May 2026 17:32:42 +0000
+Message-ID: <519108.closed.1778607162@nixpkgs.nixlore.dev>
+In-Reply-To: <519108@nixpkgs.nixlore.dev>
+References: <519108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519251
-X-GitHub-Login: ifd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
