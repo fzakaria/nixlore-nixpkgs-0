@@ -1,15 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sgomezsal" <sgomezsal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pnpm_10.33.2_=E2=86=92_11.0.0?=
-Date: Tue, 12 May 2026 11:58:21 +0000
-Message-ID: <514444.closed.1778587101@nixpkgs.nixlore.dev>
-In-Reply-To: <514444@nixpkgs.nixlore.dev>
-References: <514444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tcia-utils: 3.2.1 -> 3.3.4
+Date: Tue, 12 May 2026 20:12:41 +0000
+Message-ID: <514381.r4275834363@nixpkgs.nixlore.dev>
+In-Reply-To: <514381@nixpkgs.nixlore.dev>
+References: <514381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514444
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514381#pullrequestreview-4275834363
+X-GitHub-Login: sgomezsal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Tested on NixOS x86_64-linux. Package imports successfully with all submodules present (`datacite`, `nbia`, `pathdb`, `utils`, `wordpress`).
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: sgomezsal <sgomezsal@users.noreply.github.com>
