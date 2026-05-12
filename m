@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] auto-patchelf: catch OSError for compressed ELF parsing failures
-Date: Tue, 12 May 2026 14:28:41 +0000
-Message-ID: <519339.closed.1778596121@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 14:28:43 +0000
+Message-ID: <519339.reopened.1778596123@nixpkgs.nixlore.dev>
 In-Reply-To: <519339@nixpkgs.nixlore.dev>
 References: <519339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
