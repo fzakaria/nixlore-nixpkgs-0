@@ -1,50 +1,83 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pydantic: 2.12.5 -> 2.13.4
-Date: Tue, 12 May 2026 10:00:34 +0000
-Message-ID: <519324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pydantic-core: 2.41.5 -> 2.46.4
+Date: Tue, 12 May 2026 10:00:35 +0000
+Message-ID: <519324.patch.7458d743793c@nixpkgs.nixlore.dev>
+In-Reply-To: <519324@nixpkgs.nixlore.dev>
+References: <519324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519324/commits/7458d743793cf25e4041487487f085841866bfdc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/pydantic/compare/v2.12.5...v2.13.4
-
-Changelog: https://github.com/pydantic/pydantic/blob/v2.13.4/HISTORY.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519324
-base-commit: 9e4a9f24ffd1e9467ec825048e6b72c3da227de5
+ .../python-modules/pydantic-core/default.nix  | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+index c59679649a88..6f580895976f 100644
+--- a/pkgs/development/python-modules/pydantic-core/default.nix
++++ b/pkgs/development/python-modules/pydantic-core/default.nix
+@@ -2,9 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  cargo,
+   rustPlatform,
+-  rustc,
+   typing-extensions,
+   pytestCheckHook,
+   hypothesis,
+@@ -21,26 +19,31 @@
+ let
+   pydantic-core = buildPythonPackage rec {
+     pname = "pydantic-core";
+-    version = "2.41.5";
++    version = "2.46.4";
+     pyproject = true;
+ 
+     src = fetchFromGitHub {
+       owner = "pydantic";
+-      repo = "pydantic-core";
+-      tag = "v${version}";
+-      hash = "sha256-oIYHLSep8tWOXEaUybXG8Gv9WBoPGQ1Aj7QyqYksvMw=";
++      repo = "pydantic";
++      tag = "core-v${version}";
++      hash = "sha256-G4Xo6BF6tOn4g/qG3RNDP3/+lYnCOuw3AB1OrVOGcSA=";
+     };
+ 
++    sourceRoot = "${src.name}/pydantic-core";
++
+     cargoDeps = rustPlatform.fetchCargoVendor {
+-      inherit pname version src;
+-      hash = "sha256-Kvc0a34C6oGc9oS/iaPaazoVUWn5ABUgrmPa/YocV+Y=";
++      inherit
++        pname
++        version
++        src
++        sourceRoot
++        ;
++      hash = "sha256-5L317YTV7/Bc/YJLLzc745oJntiYkcZupdeUxiQwcOU=";
+     };
+ 
+     nativeBuildInputs = [
+-      cargo
+       rustPlatform.cargoSetupHook
+       rustPlatform.maturinBuildHook
+-      rustc
+     ];
+ 
+     dependencies = [ typing-extensions ];
+@@ -64,9 +67,8 @@ let
+     ];
+ 
+     meta = {
+-      changelog = "https://github.com/pydantic/pydantic-core/releases/tag/${src.tag}";
+       description = "Core validation logic for pydantic written in rust";
+-      homepage = "https://github.com/pydantic/pydantic-core";
++      homepage = "https://github.com/pydantic/pydantic/tree/main/pydantic-core";
+       license = lib.licenses.mit;
+       inherit (pydantic.meta) maintainers;
+     };
