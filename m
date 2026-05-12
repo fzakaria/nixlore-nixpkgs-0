@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.marp-team.marp-vscode: 3.5.0 -> 3.5.1
-Date: Tue, 12 May 2026 15:01:46 +0000
-Message-ID: <519456.patch.a234430a54fd@nixpkgs.nixlore.dev>
-In-Reply-To: <519456@nixpkgs.nixlore.dev>
-References: <519456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf: catch OSError for compressed ELF parsing failures
+Date: Tue, 12 May 2026 15:12:15 +0000
+Message-ID: <519339.rc3227574591@nixpkgs.nixlore.dev>
+In-Reply-To: <519339.patch.e83721726332@nixpkgs.nixlore.dev>
+References: <519339@nixpkgs.nixlore.dev> <519339.patch.e83721726332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519456/commits/a234430a54fda56fd5b8cdaf4519beebaef5fe5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519339#discussion_r3227574591
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+> @@ -192,7 +192,7 @@ def populate_cache(initial: list[Path], recursive: bool =False) -> None:
+>                      lib_dirs += rpath
+>                      soname_cache[(path.name, arch)].append((resolved.parent, osabi))
+>  
+> -            except ELFError:
+> +            except (ELFError, OSError):
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9466541813e6..c9e5eac612d0 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2918,8 +2918,8 @@ let
-         mktplcRef = {
-           name = "marp-vscode";
-           publisher = "marp-team";
--          version = "3.5.0";
--          hash = "sha256-BH+9HK08+G2hZTanOuBplxl/cYpGrIqrapFGjNIX4QA=";
-+          version = "3.5.1";
-+          hash = "sha256-t8ozV99HBHLiVMYMxh8bJ2QzMd/2PEeEDpzvqHavwPw=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+You shouldn't catch all `OSError`s here. Only the one with `errno.EINVAL` (which doesn't have a specific subclass). https://docs.python.org/3/library/errno.html#errno.EINVAL
