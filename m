@@ -1,29 +1,32 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Tue, 12 May 2026 13:45:34 +0000
-Message-ID: <519117.rc3226886058@nixpkgs.nixlore.dev>
-In-Reply-To: <519117.rc3222596927@nixpkgs.nixlore.dev>
-References: <519117@nixpkgs.nixlore.dev> <519117.rc3222596927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove davisrichard437
+Date: Tue, 12 May 2026 13:46:07 +0000
+Message-ID: <519435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3226886058
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519435
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    description = "Notification in the style of ShadowPlay";
-> +    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about";
-> +    license = lib.licenses.gpl3Only;
-> +    mainProgram = "gsr-notify";
-> +    maintainers = with lib.maintainers; [
-> +      AhmedAmr
-> +    ];
-> +    platforms = [ "x86_64-linux" ];
+## Reasons
 
-Thanks for the clarification!
+- Last commented in [December 2024](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Adavisrichard437)
+- Hasn't created any PRs / Issues since [July 2024](https://github.com/NixOS/nixpkgs/issues?q=author%3Adavisrichard437)
+- About 24 [unanswered](https://github.com/NixOS/nixpkgs/issues?q=involves%3Adavisrichard437%20-commenter%3Adavisrichard437%20-author%3Adavisrichard437%20-reviewed-by%3Adavisrichard437) PRs / Issues
 
-I think we'll want to scope to `lib.platforms.linux` for all the GSR packages. That's probably better to do in another PR, though.
+See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
+
+## Packages
+
+Those packages only have them as their maintainer and would need at least one new maintainer.
+
+- [ ] fiji 
+- [ ] gscreenshot
+- [ ] pythonPackages.abjad
+- [ ] pythonPackages.abjad
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519435
+base-commit: 5b9001e9bf0eeb1c979f54c1254adc990458a319
