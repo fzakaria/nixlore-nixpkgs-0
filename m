@@ -1,17 +1,15 @@
-From: "d-r-a-b" <d-r-a-b@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] command-not-found: don't require lib.mkForce to set dbPath
-Date: Tue, 12 May 2026 17:16:55 +0000
-Message-ID: <517324.c4433001173@nixpkgs.nixlore.dev>
-In-Reply-To: <517324@nixpkgs.nixlore.dev>
-References: <517324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.96.5 -> 1.98.0
+Date: Tue, 12 May 2026 19:17:26 +0000
+Message-ID: <517099.c4433911445@nixpkgs.nixlore.dev>
+In-Reply-To: <517099@nixpkgs.nixlore.dev>
+References: <517099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#issuecomment-4433001173
-X-GitHub-Login: d-r-a-b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517099#issuecomment-4433911445
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, well change made.
-
-I'm hoping this is essentially a no-think merge, so I guess we have a natural experiment on what the current backlog for merge-bit-enabled maintainers looks like haha
+I do not think we should update to prerelease versions of tailscale. Currently https://github.com/tailscale/tailscale/releases/tag/v1.96.4 is still tagged as latest.
