@@ -1,39 +1,50 @@
-From: "6543" <6543@obermui.de>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-{agent,cli,server}: 3.14.0 -> 3.14.1
-Date: Tue, 12 May 2026 11:41:44 +0000
-Message-ID: <519342.patch.e2ba981d086e@nixpkgs.nixlore.dev>
-In-Reply-To: <519342@nixpkgs.nixlore.dev>
-References: <519342@nixpkgs.nixlore.dev>
+Subject: CVE-2026-4890
+Date: Tue, 12 May 2026 11:42:06 +0000
+Message-ID: <519343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519342/commits/e2ba981d086ec77e5117b9aac9df2500e9626e5a
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519343
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/woodpecker/common.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-4890](https://nvd.nist.gov/vuln/detail/CVE-2026-4890)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1486)
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index 66ececb749ba..51869f9e65cb 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- let
--  version = "3.14.0";
-+  version = "3.14.1";
-   vendorHash = "sha256-fibx+Ky2cfP71tPzeiDybx+0f/+XvZbDXC7PAWQMRIY=";
-   nodeModulesHash = "sha256-wQUOUB5uhWbdEP1nP02ihRZf3F1sEvQeZTDxOa5P1lQ=";
- in
-@@ -11,7 +11,7 @@ in
-     owner = "woodpecker-ci";
-     repo = "woodpecker";
-     tag = "v${version}";
--    hash = "sha256-FFGNjQa4W6T1BmbNh3rD1m7vtJFBWmgxocRV+OO5ZfA=";
-+    hash = "sha256-D9AC9D8O3n420yvEzYhV7ev7dLZULAZ55iUWDmla4z0=";
-   };
- 
-   postInstall = ''
+## Description
+
+A Denial of Service (DoS) vulnerability in the DNSSEC validation of dnsmasq allows remote attackers to cause a denial of service via a crafted DNS packet.
+
+## References
+
+- https://www.kb.cert.org/vuls/id/471747
+- https://lists.thekelleys.org.uk/pipermail/dnsmasq-discuss/2026q2/018471.html
+- https://github.com/NixOS/nixpkgs/pull/519093
+- https://github.com/NixOS/nixpkgs/pull/519082
+
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
+
+Affected packages
+- `dnsmasq` (2.92@nixos-25.11, 2.92@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519343
