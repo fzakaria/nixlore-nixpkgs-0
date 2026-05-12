@@ -1,45 +1,46 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kloak: 0.7.8-1 -> 0.8.0-1, add nix-update-script
-Date: Tue, 12 May 2026 09:39:07 +0000
-Message-ID: <519315.c4429204197@nixpkgs.nixlore.dev>
-In-Reply-To: <519315@nixpkgs.nixlore.dev>
-References: <519315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdp-tools: backport musl fix
+Date: Tue, 12 May 2026 09:39:16 +0000
+Message-ID: <519318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519315#issuecomment-4429204197
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519318
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 519315`
-Commit: [`0d262156e9d14b80db4e2d9dbeaa725665c4d14a`](https://github.com/NixOS/nixpkgs/commit/0d262156e9d14b80db4e2d9dbeaa725665c4d14a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d262156e9d14b80db4e2d9dbeaa725665c4d14a..pull/519315/head))
-Merge: [`8db429ff1220ae5260b99144754fa2dd9529b718`](https://github.com/NixOS/nixpkgs/commit/8db429ff1220ae5260b99144754fa2dd9529b718)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/sotormd/nixpkgs-review-gha/actions/runs/25726063730
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kloak
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kloak
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/519318
+base-commit: bba5bbe19d6d8104ede2b3510ea080ccfbbaeb4b
