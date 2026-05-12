@@ -1,27 +1,63 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-chameleon-gnupg: install man pages and shell completions
-Date: Tue, 12 May 2026 06:31:41 +0000
-Message-ID: <519267.c4427911633@nixpkgs.nixlore.dev>
-In-Reply-To: <519267@nixpkgs.nixlore.dev>
-References: <519267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bayespy: fix test_message_to_parent with numpy 2.4
+Date: Tue, 12 May 2026 06:33:11 +0000
+Message-ID: <519271.c4427921861@nixpkgs.nixlore.dev>
+In-Reply-To: <519271@nixpkgs.nixlore.dev>
+References: <519271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519267#issuecomment-4427911633
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519271#issuecomment-4427921861
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 519267`
-Commit: `ece3d6015cd3afb007c02e7d827cf44210faed91`
+Command: `nixpkgs-review pr 519271`
+Commit: [`0f452806cf6aed03adeea41d65eb965abf3c1410`](https://github.com/NixOS/nixpkgs/commit/0f452806cf6aed03adeea41d65eb965abf3c1410) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f452806cf6aed03adeea41d65eb965abf3c1410..pull/519271/head))
+Merge: [`79ff44e6538a3da622eba4b1bf24a57435e004eb`](https://github.com/NixOS/nixpkgs/commit/79ff44e6538a3da622eba4b1bf24a57435e004eb)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25717349540
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- sequoia-chameleon-gnupg
+- python313Packages.bayespy
+- python313Packages.bayespy.dist
+- python314Packages.bayespy
+- python314Packages.bayespy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bayespy
+- python313Packages.bayespy.dist
+- python314Packages.bayespy
+- python314Packages.bayespy.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bayespy
+- python313Packages.bayespy.dist
+- python314Packages.bayespy
+- python314Packages.bayespy.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bayespy
+- python313Packages.bayespy.dist
+- python314Packages.bayespy
+- python314Packages.bayespy.dist
