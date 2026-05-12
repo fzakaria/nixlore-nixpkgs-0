@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cef-binary: 142.0.10 -> 147.0.10
-Date: Mon, 11 May 2026 23:31:21 +0000
-Message-ID: <513755.merged.1778542281@nixpkgs.nixlore.dev>
-In-Reply-To: <513755@nixpkgs.nixlore.dev>
-References: <513755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.virtualenv: 20.36.1 -> 21.2.4
+Date: Tue, 12 May 2026 01:32:42 +0000
+Message-ID: <513754.merged.1778549562@nixpkgs.nixlore.dev>
+In-Reply-To: <513754@nixpkgs.nixlore.dev>
+References: <513754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513755
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513754
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ac539dff009c5a743b1e48cce716b4ebc1f141.
+Merged into python-updates as fd5cbd6cfbe31cf308b581d8183fe85c0d464ce2.
