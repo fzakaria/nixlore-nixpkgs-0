@@ -1,46 +1,109 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chkcrontab: inline with usage
-Date: Tue, 12 May 2026 23:10:29 +0000
-Message-ID: <519580.patch.b6595a154173@nixpkgs.nixlore.dev>
-In-Reply-To: <519580@nixpkgs.nixlore.dev>
-References: <519580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2026-05-12
+Date: Tue, 12 May 2026 23:10:41 +0000
+Message-ID: <519571.c4435577545@nixpkgs.nixlore.dev>
+In-Reply-To: <519571@nixpkgs.nixlore.dev>
+References: <519571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519580/commits/b6595a154173206ea04ecc8211b0eb1a45b8eeb5
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519571#issuecomment-4435577545
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chkcrontab/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/chkcrontab/package.nix b/pkgs/by-name/ch/chkcrontab/package.nix
-index 55445ae320a3..04b8a2c8bc45 100644
---- a/pkgs/by-name/ch/chkcrontab/package.nix
-+++ b/pkgs/by-name/ch/chkcrontab/package.nix
-@@ -1,12 +1,10 @@
- {
-   lib,
--  python3,
-+  python3Packages,
-   fetchPypi,
- }:
- 
--with python3.pkgs;
--
--buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "chkcrontab";
-   version = "1.7";
-   pyproject = true;
-@@ -22,7 +20,7 @@ buildPythonApplication (finalAttrs: {
-       --replace-fail "'doc/chkcrontab.1'" ""
-   '';
- 
--  build-system = [ setuptools ];
-+  build-system = [ python3Packages.setuptools ];
- 
-   meta = {
-     description = "Tool to detect crontab errors";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519571`
+Commit: `3dc29652299db5fe8fdf6a460ed87197ce9d7a40`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua55Packages.fzf-lua
+- lua55Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.vectorcode-nvim
+- vimPlugins.vim2nix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua55Packages.fzf-lua
+- lua55Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.vim2nix
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua55Packages.fzf-lua
+- lua55Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.vim2nix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua55Packages.fzf-lua
+- lua55Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.vim2nix
