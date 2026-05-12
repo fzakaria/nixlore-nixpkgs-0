@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
-Date: Tue, 12 May 2026 13:59:54 +0000
-Message-ID: <515614.rc3226998038@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 14:04:51 +0000
+Message-ID: <515614.rc3227039813@nixpkgs.nixlore.dev>
 In-Reply-To: <515614.rc3226422145@nixpkgs.nixlore.dev>
 References: <515614@nixpkgs.nixlore.dev> <515614.rc3226422145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3226998038
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3227039813
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > ++# also provides no pthread support (e.g. on Darwin, -pthread in CFLAGS suffices).
 > ++if test "x$PTHREAD_LIBS" = "x" && test "x$PTHREAD_CFLAGS" = "x"; then
 
-Probably `package.nix` can mention the upstream PR, then, just so we have something to refer to on future upstream releases.
+Done !!
+
+Also I really don't mind the bugging, this is the agreement I enter when contributing ! Helps me do better, too.
