@@ -1,23 +1,29 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litellm: 1.83.7 -> 1.83.14
-Date: Tue, 12 May 2026 22:55:46 +0000
-Message-ID: <519539.rc3230351828@nixpkgs.nixlore.dev>
-In-Reply-To: <519539.patch.025c5a333438@nixpkgs.nixlore.dev>
-References: <519539@nixpkgs.nixlore.dev> <519539.patch.025c5a333438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.7.11 -> 0.8.0
+Date: Tue, 12 May 2026 22:59:24 +0000
+Message-ID: <519465.c4435517192@nixpkgs.nixlore.dev>
+In-Reply-To: <519465@nixpkgs.nixlore.dev>
+References: <519465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519539#discussion_r3230351828
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519465#issuecomment-4435517192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-> @@ -115,12 +134,29 @@ buildPythonPackage rec {
->        # FIXME package redisvl
->        resend
->      ];
-> +
-> +    proxy-runtime = [
+@0x61nas wants to merge this PR.
 
-1.83.14 introduced a new optional dependency group that is needed at runtime https://github.com/BerriAI/litellm/blob/v1.83.14-stable/pyproject.toml#L90-L111
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: 0x61nas is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0x61nas is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
