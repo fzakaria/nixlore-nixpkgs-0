@@ -1,13 +1,13 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
-Date: Tue, 12 May 2026 12:25:39 +0000
-Message-ID: <515614.rc3226341865@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 12:33:43 +0000
+Message-ID: <515614.rc3226393017@nixpkgs.nixlore.dev>
 In-Reply-To: <515614.rc3223426428@nixpkgs.nixlore.dev>
 References: <515614@nixpkgs.nixlore.dev> <515614.rc3223426428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3226341865
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3226393017
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fixing the pthread issues
 > +    ./pthread-darwin.patch
 
-@philocalyst For what it's worth, while I do agree with the general idea that beyond a certain point it becomes more trouble than it's worth to pull in upstream patches (e.g. if it'd require _both_ a `fetchpatch` _and_ a custom patch on top of that), I think that in this case pulling in the two upstream patches is preferable.
-
-I would also say that, in such cases where it may be better to just use a custom patch, it'd still be good to link directly to the upstream patch with a code comment explaining why we're not using `fetchpatch` for it, rather than just having that in the PR thread.
-
-I'll defer to @eclairevoyant though.
+Think we're on the same page, then -- thanks so much for your help this PR!
