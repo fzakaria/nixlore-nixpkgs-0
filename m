@@ -1,69 +1,75 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "heilkn" <heilkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulse-visualizer: 1.2.2 -> 1.3.9
-Date: Tue, 12 May 2026 22:54:48 +0000
-Message-ID: <519573.patch.e6d314a3b332@nixpkgs.nixlore.dev>
-In-Reply-To: <519573@nixpkgs.nixlore.dev>
-References: <519573@nixpkgs.nixlore.dev>
+Subject: freecad: Crashes when opening Color Picker
+Date: Tue, 12 May 2026 22:55:37 +0000
+Message-ID: <519574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519573/commits/e6d314a3b33211ac3f39aef34da5cf954e2e8412
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519574
+X-GitHub-Login: heilkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Audio-Solutions/pulse-visualizer/compare/v1.2.2...v1.3.9
----
- pkgs/by-name/pu/pulse-visualizer/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pu/pulse-visualizer/package.nix b/pkgs/by-name/pu/pulse-visualizer/package.nix
-index d6daa5daff67..837ffe06f4df 100644
---- a/pkgs/by-name/pu/pulse-visualizer/package.nix
-+++ b/pkgs/by-name/pu/pulse-visualizer/package.nix
-@@ -6,12 +6,14 @@
-   ninja,
-   pkg-config,
-   sdl3,
-+  sdl3-image,
-   libpulseaudio,
-   pipewire,
-   fftwFloat,
-   freetype,
-   glew,
-   libGL,
-+  curl,
-   yaml-cpp,
-   libebur128,
-   clang,
-@@ -19,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pulse-visualizer";
--  version = "1.2.2";
-+  version = "1.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "Audio-Solutions";
-     repo = "pulse-visualizer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OnZDNNDmN+OgsfzyPOtlpy8alt62WA6BNhNPJTtrHsU=";
-+    hash = "sha256-IzJXFbsbpRszJEpU98exK4EKGU8kHH51BZzokJwzPzU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,12 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     sdl3
-+    sdl3-image
-     libpulseaudio
-     pipewire
-     fftwFloat
-     freetype
-     glew
-     libGL
-+    curl
-     yaml-cpp
-     libebur128
-   ];
+Please select a version.
+
+### Describe the bug
+
+Hi, this is a regression of #179228. Freecad 1.1.0 from 25.11 crashes when opening a color picker. When I add wrapGAppsHook3 to nativeBuildInputs of the package, the crash goes away and the color picker can be used.
+
+Kind regards
+
+### Steps to reproduce
+
+- Run FreeCAD
+- Select BIM workbench
+- In the menu, select Manage -> BIM Setup
+- Click on a color to open the color picker
+
+### Expected behaviour
+
+The color picker is shown and the user is able to select a color.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/a9b7299f-4c9e-4fa4-aeee-56b72fa3c5c2
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.12.87, NixOS, 25.11 (Xantusia), 25.11.20260510.8fd9daa`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.31.5`
+- nixpkgs: `/nix/store/43jk2n1njqk5hqb043r6rhjriav6fyb2-source`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519574
