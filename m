@@ -1,17 +1,19 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litellm: 1.83.7 -> 1.83.14
-Date: Tue, 12 May 2026 22:01:30 +0000
-Message-ID: <519539.c4435173046@nixpkgs.nixlore.dev>
-In-Reply-To: <519539@nixpkgs.nixlore.dev>
-References: <519539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 148.0.7778.96 -> 148.0.7778.167
+Date: Tue, 12 May 2026 22:04:07 +0000
+Message-ID: <519555.r4276557578@nixpkgs.nixlore.dev>
+In-Reply-To: <519555@nixpkgs.nixlore.dev>
+References: <519555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519539#issuecomment-4435173046
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519555#pullrequestreview-4276557578
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~need to hold and debug, I'm noticing some broken imports when I run certain commands~~
+Approved.
 
-Fixed: was missing a new dep: `restrictedpython`. Proxy server starts as expected now
+Tested on x86_64-linux.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
