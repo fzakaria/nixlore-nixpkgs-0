@@ -1,19 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "dec05eba" <dec05eba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiomultiprocess: fix tests on python 3.14
-Date: Tue, 12 May 2026 13:28:43 +0000
-Message-ID: <519281.r4272683558@nixpkgs.nixlore.dev>
-In-Reply-To: <519281@nixpkgs.nixlore.dev>
-References: <519281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
+Date: Tue, 12 May 2026 13:31:07 +0000
+Message-ID: <519117.rc3226775464@nixpkgs.nixlore.dev>
+In-Reply-To: <519117.rc3222596927@nixpkgs.nixlore.dev>
+References: <519117@nixpkgs.nixlore.dev> <519117.rc3222596927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519281#pullrequestreview-4272683558
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3226775464
+X-GitHub-Login: dec05eba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    description = "Notification in the style of ShadowPlay";
+> +    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about";
+> +    license = lib.licenses.gpl3Only;
+> +    mainProgram = "gsr-notify";
+> +    maintainers = with lib.maintainers; [
+> +      AhmedAmr
+> +    ];
+> +    platforms = [ "x86_64-linux" ];
 
-In regards to ZHF, I would merge this if it won't get fixed by upstream until branchoff.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+@keenanweaver aarch64 is supported, darwin is not
