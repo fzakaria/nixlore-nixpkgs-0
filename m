@@ -1,37 +1,31 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.aerosandbox: add missing pythonRemoveDeps
-Date: Tue, 12 May 2026 18:15:55 +0000
-Message-ID: <519501.patch.5aa291539ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] proxsuite: rev -> tag
+Date: Tue, 12 May 2026 18:15:56 +0000
+Message-ID: <519501.patch.626703c3ba30@nixpkgs.nixlore.dev>
 In-Reply-To: <519501@nixpkgs.nixlore.dev>
 References: <519501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519501/commits/5aa291539ccd670aca2ef2cebe0c868d5d6ef556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519501/commits/626703c3ba308c760ad7175f09c02d47a1343e32
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aerosandbox/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/pr/proxsuite/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aerosandbox/default.nix b/pkgs/development/python-modules/aerosandbox/default.nix
-index b8e0122fe1c4..7353c2e9ab91 100644
---- a/pkgs/development/python-modules/aerosandbox/default.nix
-+++ b/pkgs/development/python-modules/aerosandbox/default.nix
-@@ -44,6 +44,14 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/by-name/pr/proxsuite/package.nix b/pkgs/by-name/pr/proxsuite/package.nix
+index 039ee5746f7a..4c0516b67752 100644
+--- a/pkgs/by-name/pr/proxsuite/package.nix
++++ b/pkgs/by-name/pr/proxsuite/package.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "simple-robotics";
+     repo = "proxsuite";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-qJZQV9vNLQ/rtPMRdAfjwrYExyyDC2OP8uVeywkQ56Y=";
+   };
  
-   pythonImportsCheck = [ "aerosandbox" ];
- 
-+  pythonRemoveDeps = [
-+    # infinite recursion
-+    "neuralfoil"
-+    # not pypa-installed, so no metadata
-+    # good candidate for https://github.com/NixOS/nixpkgs/pull/518530
-+    "casadi"
-+  ];
-+
-   meta = {
-     description = "Aircraft design optimization made fast through modern automatic differentiation";
-     homepage = "https://peterdsharpe.github.io/AeroSandbox";
