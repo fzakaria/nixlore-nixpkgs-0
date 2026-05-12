@@ -1,66 +1,111 @@
 From: "gquetel" <quetel.gregor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mlflow-server: drop broken gunicorn shim
-Date: Tue, 12 May 2026 11:42:11 +0000
-Message-ID: <519345.patch.f19dc29153e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.mlflow-{skinny,tracing}: move to PyPI wheel build
+Date: Tue, 12 May 2026 11:42:12 +0000
+Message-ID: <519345.patch.5fb68dfd6aef@nixpkgs.nixlore.dev>
 In-Reply-To: <519345@nixpkgs.nixlore.dev>
 References: <519345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519345/commits/f19dc29153e60ae94a2338ad4a13a314fcd8329c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519345/commits/5fb68dfd6aef0825065c14dae561124c87eae2ec
 X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ml/mlflow-server/package.nix | 39 ++++-------------------
- 1 file changed, 6 insertions(+), 33 deletions(-)
+ .../python-modules/mlflow-skinny/default.nix  | 12 ++++++++++-
+ .../python-modules/mlflow-tracing/default.nix | 20 +++++++++++--------
+ 2 files changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ml/mlflow-server/package.nix b/pkgs/by-name/ml/mlflow-server/package.nix
-index 8155f9b5c0c5..5f9a71fdf047 100644
---- a/pkgs/by-name/ml/mlflow-server/package.nix
-+++ b/pkgs/by-name/ml/mlflow-server/package.nix
-@@ -1,37 +1,10 @@
--{ python3Packages, writers }:
-+{ python3Packages }:
+diff --git a/pkgs/development/python-modules/mlflow-skinny/default.nix b/pkgs/development/python-modules/mlflow-skinny/default.nix
+index 7683c7c045fb..9f5a818c7a82 100644
+--- a/pkgs/development/python-modules/mlflow-skinny/default.nix
++++ b/pkgs/development/python-modules/mlflow-skinny/default.nix
+@@ -1,5 +1,7 @@
+ {
++  lib,
+   buildPythonPackage,
++  fetchFromGitHub,
+   mlflow,
  
--let
--  py = python3Packages;
+   # build-system
+@@ -30,10 +32,17 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mlflow-skinny";
+-  inherit (mlflow) version src;
++  inherit (mlflow) version;
+   pyproject = true;
+   __structuredAttrs = true;
+ 
++  src = fetchFromGitHub {
++    owner = "mlflow";
++    repo = "mlflow";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-OxhM+KCem0sb9cwtyzrUD/MGfoiiCfgU47qipYRDaFk=";
++  };
++
+   sourceRoot = "${finalAttrs.src.name}/libs/skinny";
+ 
+   build-system = [ setuptools ];
+@@ -69,5 +78,6 @@ buildPythonPackage (finalAttrs: {
+   meta = mlflow.meta // {
+     description = "Lightweight version of MLflow that is designed to minimize package size";
+     homepage = "https://github.com/mlflow/mlflow/tree/master/libs/skinny";
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+   };
+ })
+diff --git a/pkgs/development/python-modules/mlflow-tracing/default.nix b/pkgs/development/python-modules/mlflow-tracing/default.nix
+index ca76c7112bad..9f78d2dcaa32 100644
+--- a/pkgs/development/python-modules/mlflow-tracing/default.nix
++++ b/pkgs/development/python-modules/mlflow-tracing/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchFromGitHub,
+   mlflow,
+ 
+   # build-system
+@@ -15,9 +16,6 @@
+   packaging,
+   protobuf,
+   pydantic,
 -
--  gunicornScript = writers.writePython3 "gunicornMlflow" { } ''
--    import re
--    import sys
--    from gunicorn.app.wsgiapp import run
--    if __name__ == '__main__':
--        sys.argv[0] = re.sub(r'(-script\.pyw|\.exe)?$', ''', sys.argv[0])
--        sys.exit(run())
--  '';
--in
--py.toPythonApplication (
--  py.mlflow.overridePythonAttrs (old: {
--
--    propagatedBuildInputs = old.dependencies ++ [
--      py.boto3
--      py.mysqlclient
-+python3Packages.toPythonApplication (
-+  python3Packages.mlflow.overridePythonAttrs (old: {
-+    propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [
-+      python3Packages.boto3
-+      python3Packages.mysqlclient
-     ];
--
--    postPatch = (old.postPatch or "") + ''
--      cat mlflow/utils/process.py
--
--      substituteInPlace mlflow/utils/process.py --replace-fail \
--        "process = subprocess.Popen(" \
--        "cmd[0]='${gunicornScript}'; process = subprocess.Popen("
--    '';
--
--    postInstall = ''
--      gpath=$out/bin/gunicornMlflow
--      cp ${gunicornScript} $gpath
--      chmod 555 $gpath
--    '';
-   })
- )
+-  # tests
+-  pytestCheckHook,
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "mlflow-tracing";
+@@ -25,13 +23,16 @@ buildPythonPackage (finalAttrs: {
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+-  inherit (mlflow) src;
++  src = fetchFromGitHub {
++    owner = "mlflow";
++    repo = "mlflow";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-OxhM+KCem0sb9cwtyzrUD/MGfoiiCfgU47qipYRDaFk=";
++  };
+ 
+   sourceRoot = "${finalAttrs.src.name}/libs/tracing";
+ 
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     cachetools
+@@ -53,6 +54,9 @@ buildPythonPackage (finalAttrs: {
+     description = "Open-Source SDK for observability and monitoring GenAI applications";
+     homepage = "https://github.com/mlflow/mlflow/tree/master/libs/tracing";
+     inherit (mlflow.meta) license;
+-    maintainers = with lib.maintainers; [ GaetanLepage ];
++    maintainers = with lib.maintainers; [
++      GaetanLepage
++      gquetel
++    ];
+   };
+ })
