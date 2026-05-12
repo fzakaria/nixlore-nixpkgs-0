@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Tue, 12 May 2026 14:47:35 +0000
-Message-ID: <514876.rc3227388687@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 14:48:50 +0000
+Message-ID: <514876.rc3227398126@nixpkgs.nixlore.dev>
 In-Reply-To: <514876.rc3226890459@nixpkgs.nixlore.dev>
 References: <514876@nixpkgs.nixlore.dev> <514876.rc3226890459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3227388687
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3227398126
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    flex
 > +    gdbm
 
-Is it also used as a library? If yes, we can keep it as is because we have `strictDeps` enabled, which enforces this exact separation.
+Yes, it is!
