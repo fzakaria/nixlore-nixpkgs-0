@@ -1,27 +1,18 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iortcw: 1.51c -> 1.51d
-Date: Tue, 12 May 2026 06:02:55 +0000
-Message-ID: <518405.rc3224056890@nixpkgs.nixlore.dev>
-In-Reply-To: <518405.rc3222969084@nixpkgs.nixlore.dev>
-References: <518405@nixpkgs.nixlore.dev> <518405.rc3222969084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pawn-appetit: 0.11.0 -> 0.12.0
+Date: Tue, 12 May 2026 06:55:37 +0000
+Message-ID: <518483.c4428055029@nixpkgs.nixlore.dev>
+In-Reply-To: <518483@nixpkgs.nixlore.dev>
+References: <518483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518405#discussion_r3224056890
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518483#issuecomment-4428055029
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/io/iortcw_sp/package.nix b/pkgs/by-name/io/iortcw_sp/package.nix
-> @@ -4,30 +4,38 @@
-> [...]
-> +  version = "1.51d";
->  
->    src = fetchFromGitHub {
->      owner = "iortcw";
->      repo = "iortcw";
-> -    tag = finalAttrs.version;
-> -    hash = "sha256-3F8JAEuPydufXqeOGwYCX0M8pEVRyFZAu2TUFxZ+vDw=";
-> +    rev = "438e7d413b5f7277187c35b032eb0ef9093ae778";
-
-The latest commit made 2 years ago. It supports arm64 MacOS, so I choose it over stable release.
+Well it still works. Audio playback appears more sluggish to me. They changed to spawn an extra http server for the audio files on Linux (as did en-croissant), as only NixOS ships the necessary Webkit GStreamer plugin for `asset://` playback. Upstream tauri still did not get around to merge that. Now I get GStreamer warnings (if run with `GST_DEBUG=2`) for failure to remove every temporary sound file location. They seem to be cleaned up correctly, though.
+```
+0:01:09.064144156 1736304 0x5f3baeaf4f30 WARN          downloadbuffer gstdownloadbuffer.c:973:gst_download_buffer_close_temp_location_file:<downloadbuffer65> Failed to remove temporary file /var/tmp/WebKit-Media-IRCFP3: No such file or directory
+```
