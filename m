@@ -1,31 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysma: 1.1.3 -> 1.1.2
-Date: Tue, 12 May 2026 17:09:31 +0000
-Message-ID: <519493.c4432948174@nixpkgs.nixlore.dev>
-In-Reply-To: <519493@nixpkgs.nixlore.dev>
-References: <519493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] synology-drive-client: 4.0.2-17889 -> 4.0.3-17892
+Date: Tue, 12 May 2026 17:10:39 +0000
+Message-ID: <519479.merged.1778605839@nixpkgs.nixlore.dev>
+In-Reply-To: <519479@nixpkgs.nixlore.dev>
+References: <519479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519493#issuecomment-4432948174
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519479
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519493`
-Commit: `0a74b28eac9287682b5a75f0b8282ad827473664`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pysma
-- python313Packages.pysma.dist
-- python314Packages.pysma
-- python314Packages.pysma.dist
-- tests.home-assistant-components.sma
+Merged into release-25.11 as 6aa1c6e1f980711005a03dd9237e0aa967c6c5a8.
