@@ -1,41 +1,52 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "ifd3f" <ifd3f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdist: migration to pyproject
-Date: Tue, 12 May 2026 22:58:47 +0000
-Message-ID: <519575.patch.3a0837644440@nixpkgs.nixlore.dev>
-In-Reply-To: <519575@nixpkgs.nixlore.dev>
-References: <519575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (unstable) caligula: update from v0.4.11 -> v0.5.0-rc.2
+Date: Tue, 12 May 2026 23:00:54 +0000
+Message-ID: <519576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519575/commits/3a08376444407e4bef0b119606119d8a3379b3e5
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519576
+X-GitHub-Login: ifd3f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdist/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+[Release notes](https://github.com/ifd3f/caligula/releases/tag/v0.5.0-rc.2)
 
-diff --git a/pkgs/by-name/cd/cdist/package.nix b/pkgs/by-name/cd/cdist/package.nix
-index b466d4cd01ac..b877f383572e 100644
---- a/pkgs/by-name/cd/cdist/package.nix
-+++ b/pkgs/by-name/cd/cdist/package.nix
-@@ -7,7 +7,8 @@
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "cdist";
-   version = "7.0.0";
--  format = "setuptools";
-+  pyproject = true;
-+
-   outputs = [
-     "out"
-     "man"
-@@ -22,6 +23,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-lIx0RtGQJdY2e00azI9yS6TV+5pCegpKOOD0dQmgMqA=";
-   };
- 
-+  build-system = with python3Packages; [ setuptools ];
-+
-   nativeBuildInputs = with python3Packages; [
-     six
-     sphinxHook
+This release candidate constitutes a very large refactor of 3000 or so lines, improving reliability significantly. It's been thoroughly tested on my machine and in CI, and I am very confident that it works, but I'd like to validate it in the wild on nixpkgs unstable first.
+
+I yanked the #519251 v0.5.0-rc.1 release for having a very minor security issue (social, non-technical -- see release notes for more info)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519576
+base-commit: 86b643a8e6789c151fa86e8b20439c100f5866e1
