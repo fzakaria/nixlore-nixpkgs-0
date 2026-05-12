@@ -1,51 +1,48 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins: resolve github repository redirects
-Date: Tue, 12 May 2026 22:53:59 +0000
-Message-ID: <519571.patch.66bee715929b@nixpkgs.nixlore.dev>
-In-Reply-To: <519571@nixpkgs.nixlore.dev>
-References: <519571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.black-macchiato: migration to pyproject
+Date: Tue, 12 May 2026 22:54:39 +0000
+Message-ID: <519572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519571/commits/66bee715929bb4a91c70018db32f42071d0cc0b1
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519572
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix    | 4 ++--
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/515974
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 162c63400842..1c59c0d43a67 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -22907,12 +22907,12 @@ final: prev: {
-     pname = "vim-polyglot";
-     version = "4.17.1-unstable-2025-08-27";
-     src = fetchFromGitHub {
--      owner = "sheerun";
-+      owner = "vim-polyglot";
-       repo = "vim-polyglot";
-       rev = "f061eddb7cdcc614c8406847b2bfb53099832a4e";
-       hash = "sha256-GcJRChc2cVXz6U1q4z3RmWnlpGllD4KiQ66U3uA/dg8=";
-     };
--    meta.homepage = "https://github.com/sheerun/vim-polyglot/";
-+    meta.homepage = "https://github.com/vim-polyglot/vim-polyglot/";
-     meta.license = unfree;
-     meta.hydraPlatforms = [ ];
-   };
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 54d0408a05b6..bd1a34991b13 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1633,7 +1633,7 @@ https://github.com/justinj/vim-pico8-syntax/,,
- https://github.com/junegunn/vim-plug/,,
- https://github.com/powerman/vim-plugin-AnsiEsc/,,
- https://github.com/hasundue/vim-pluto/,,
--https://github.com/sheerun/vim-polyglot/,,
-+https://github.com/vim-polyglot/vim-polyglot/,,
- https://github.com/jmcomets/vim-pony/,,
- https://github.com/haya14busa/vim-poweryank/,,
- https://github.com/prettier/vim-prettier/,,
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519572
+base-commit: eee71a733e346349ab651404e9ef2384a3639df0
