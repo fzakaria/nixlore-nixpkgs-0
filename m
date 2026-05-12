@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] synology-drive-client: 4.0.2-17889 -> 4.0.3-17892
-Date: Tue, 12 May 2026 16:21:02 +0000
-Message-ID: <519479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildLakePackage: force pname, version, and structured attrs
+Date: Tue, 12 May 2026 16:21:03 +0000
+Message-ID: <519478.patch.82b80522840c@nixpkgs.nixlore.dev>
+In-Reply-To: <519478@nixpkgs.nixlore.dev>
+References: <519478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519479
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519478/commits/82b80522840cef13d64123b66915470568dc27f4
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #519234.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+This is a new builder so we should force those attrs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519479
-base-commit: d1b456ac1e24fe458cd5495189053f86d731347b
+ pkgs/build-support/lake/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/lake/default.nix b/pkgs/build-support/lake/default.nix
+index 114a8354fa89..79befcbe7d41 100644
+--- a/pkgs/build-support/lake/default.nix
++++ b/pkgs/build-support/lake/default.nix
+@@ -43,6 +43,8 @@ lib.extendMkDerivation {
+   extendDrvArgs =
+     finalAttrs:
+     {
++      pname,
++      version,
+       nativeBuildInputs ? [ ],
+       passthru ? { },
+ 
+@@ -85,8 +87,7 @@ lib.extendMkDerivation {
+           null
+         else
+           (fetchLakeDeps {
+-            name = finalAttrs.name or "${finalAttrs.pname}-${finalAttrs.version}";
+-            inherit (finalAttrs) src;
++            inherit (finalAttrs) src pname version;
+             hash = lakeHash;
+             sourceRoot = finalAttrs.sourceRoot or "";
+             patches = finalAttrs.patches or [ ];
+@@ -112,6 +113,7 @@ lib.extendMkDerivation {
+     in
+     {
+       strictDeps = true;
++      __structuredAttrs = true;
+ 
+       nativeBuildInputs = nativeBuildInputs ++ [
+         lean4
+@@ -226,6 +228,8 @@ lib.extendMkDerivation {
+       };
+ 
+       meta = meta // {
++        # Note: This conflates the platforms that the Lean compiler can run on (a package build system) and the platforms the Lean compiler
++        # can target (build host)
+         platforms = meta.platforms or lean4.meta.platforms;
+       };
+     };
