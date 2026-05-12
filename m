@@ -1,29 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan3: 3.11.1 -> 3.12.0; haskellPackages.botan-low: 0.1.0.0 -> 0.2.0.1; haskellPackages.botan-bindings: 0.2.0.0 -> 0.3.0.0
-Date: Tue, 12 May 2026 13:14:24 +0000
-Message-ID: <518140.rc3226657001@nixpkgs.nixlore.dev>
-In-Reply-To: <518140.patch.6458bafb729f@nixpkgs.nixlore.dev>
-References: <518140@nixpkgs.nixlore.dev> <518140.patch.6458bafb729f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
+Date: Tue, 12 May 2026 13:32:38 +0000
+Message-ID: <518355.rc3226785907@nixpkgs.nixlore.dev>
+In-Reply-To: <518355.patch.a103ad9dd8b2@nixpkgs.nixlore.dev>
+References: <518355@nixpkgs.nixlore.dev> <518355.patch.a103ad9dd8b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518140#discussion_r3226657001
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#discussion_r3226785907
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3351,6 +3351,22 @@ with haskellLib;
+> diff --git a/pkgs/by-name/pk/pkgit/package.nix b/pkgs/by-name/pk/pkgit/package.nix
+> @@ -0,0 +1,67 @@
 > [...]
+> +  versionCheckHook,
+> +}:
 > +
-> +  # 2026-05-10: Remove again, when hackage bump is recent enough
-> +  botan-bindings = warnAfterVersion "0.3.0.0" (
-> +    overrideCabal {
-> +      version = "0.3.0.0";
-> +      sha256 = "sha256-tsarIc3LcUKPgSWZ+xcGPWGO2f9OF6SWHB6nmX/vJYw=";
-> +    } super.botan-bindings
-> +  );
+> +buildNimPackage (finalAttrs: {
+> +  __structuredAttrs = true;
+> +
+> +  pname = "pkgit";
+> +  version = "0.0.11-cleanup";
 
-My bad, in this case `warnAfterVersion` will not work as-is: This will always check the version of the overridden package, so will never warn.
-
-I think you need to do something *similar* to what `warnAfterVersion` does, but do the check on `super.botan-bindings`'s version instead.
+This tag does not exist. The correct tag for the 0.0.11-cleanup [release](https://github.com/dacctal/pkgit/releases/tag/0.0.11) is 0.0.11.
