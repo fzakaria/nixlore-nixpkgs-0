@@ -1,75 +1,48 @@
-From: "heilkn" <heilkn@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: freecad: Crashes when opening Color Picker
-Date: Tue, 12 May 2026 22:55:37 +0000
-Message-ID: <519574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdist: migration to pyproject
+Date: Tue, 12 May 2026 22:58:46 +0000
+Message-ID: <519575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519574
-X-GitHub-Login: heilkn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519575
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+- https://github.com/NixOS/nixpkgs/issues/515974
 
-Please select a version.
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Hi, this is a regression of #179228. Freecad 1.1.0 from 25.11 crashes when opening a color picker. When I add wrapGAppsHook3 to nativeBuildInputs of the package, the crash goes away and the color picker can be used.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Kind regards
-
-### Steps to reproduce
-
-- Run FreeCAD
-- Select BIM workbench
-- In the menu, select Manage -> BIM Setup
-- Click on a color to open the color picker
-
-### Expected behaviour
-
-The color picker is shown and the user is able to select a color.
-
-### Screenshots
-
-https://github.com/user-attachments/assets/a9b7299f-4c9e-4fa4-aeee-56b72fa3c5c2
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.12.87, NixOS, 25.11 (Xantusia), 25.11.20260510.8fd9daa`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.31.5`
-- nixpkgs: `/nix/store/43jk2n1njqk5hqb043r6rhjriav6fyb2-source`
-
-### Notify maintainers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/519574
+GitHub: https://github.com/NixOS/nixpkgs/pull/519575
+base-commit: 86b643a8e6789c151fa86e8b20439c100f5866e1
