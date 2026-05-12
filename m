@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.3 -> 4.0.4
-Date: Tue, 12 May 2026 01:30:38 +0000
-Message-ID: <519212.closed.1778549438@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 01:30:39 +0000
+Message-ID: <519212.reopened.1778549439@nixpkgs.nixlore.dev>
 In-Reply-To: <519212@nixpkgs.nixlore.dev>
 References: <519212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
