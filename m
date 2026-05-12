@@ -1,48 +1,48 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pyLoad: Unauthenticated traceback disclosure via global exception handler in WebUI
-Date: Tue, 12 May 2026 11:46:17 +0000
-Message-ID: <519376@nixpkgs.nixlore.dev>
+Subject: Grav: Twig sandbox allows editor-role users to exfiltrate all plugin secrets via Config::toArray()
+Date: Tue, 12 May 2026 11:46:18 +0000
+Message-ID: <519377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519377
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44226](https://nvd.nist.gov/vuln/detail/CVE-2026-44226)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1517)
-- affected package maintainers: cc @ruby0b
+- [CVE-2026-44738](https://nvd.nist.gov/vuln/detail/CVE-2026-44738)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1518)
+- affected package maintainers: cc @rycee
 
 ## Description
 
-pyLoad is a free and open-source download manager written in Python. Prior to 0.5.0b3.dev100, pyload-ng WebUI returns full Python traceback details to clients on unhandled exceptions. Because /web/<path:filename> is reachable without authentication and renders attacker-controlled template names, an unauthenticated user can reliably trigger a server exception (for example by requesting a non-existent template) and receive internal stack traces in the HTTP response. This vulnerability is fixed in 0.5.0b3.dev100.
+Grav is a file-based Web platform. Prior to 2.0.0-rc.2, the Twig sandbox allow-list permits any user with the admin.pages role to call config.toArray() from within a page body, dumping the entire merged site configuration — including all plugin secrets (SMTP passwords, AWS keys, OAuth client secrets, API tokens) — into the rendered HTML. No administrator privileges are required. This vulnerability is fixed in 2.0.0-rc.2.
 
 ## References
 
-- [https://github.com/pyload/pyload/security/advisories/GHSA-c3gc-9pf2-84gg](https://github.com/pyload/pyload/security/advisories/GHSA-c3gc-9pf2-84gg) (`x_refsource_CONFIRM`, `exploit`)
+- [https://github.com/getgrav/grav/security/advisories/GHSA-j274-39qw-32c9](https://github.com/getgrav/grav/security/advisories/GHSA-j274-39qw-32c9) (`x_refsource_CONFIRM`)
 
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+**7.7 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
 - Integrity (I): None (N)
 - Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Unchanged (U)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): None (N)
 
 Affected packages
-- `pyload-ng` (0.5.0b3.dev88@nixos-25.11)
+- `grav` (1.7.50.3@nixos-25.11, 1.7.50.3@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519376
+GitHub: https://github.com/NixOS/nixpkgs/issues/519377
