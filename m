@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cel-go: 0.28.0 -> 0.28.1
-Date: Tue, 12 May 2026 21:38:07 +0000
-Message-ID: <519554.patch.2e15e5475d99@nixpkgs.nixlore.dev>
-In-Reply-To: <519554@nixpkgs.nixlore.dev>
-References: <519554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: 148.0.7778.96 -> 148.0.7778.167
+Date: Tue, 12 May 2026 21:38:17 +0000
+Message-ID: <519555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519554/commits/2e15e5475d9935be0b747dfa3a9ef502ea5ee90c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/cel-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #519546.
 
-diff --git a/pkgs/by-name/ce/cel-go/package.nix b/pkgs/by-name/ce/cel-go/package.nix
-index c74d5151f09e..4680e0563c8a 100644
---- a/pkgs/by-name/ce/cel-go/package.nix
-+++ b/pkgs/by-name/ce/cel-go/package.nix
-@@ -26,18 +26,18 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "cel-go";
--  version = "0.28.0";
-+  version = "0.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "cel-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A+SiKpagf73u+dFclntoPTCNCG+7m4kutS6fpeZ+jDU=";
-+    hash = "sha256-fiFkoYVKdSdYkSMQxmC1SvEEGsalBasCl9tzsGSYwmw=";
-   };
- 
-   modRoot = "repl";
- 
--  vendorHash = "sha256-obxFjr++fSKJx7TxTZ28YFhts2e/pW32BFVhOGnY7XY=";
-+  vendorHash = "sha256-tMaDwKoE5tzbQD5b7EnpKqiT/CT9WDCKgoxQeyhIlXE=";
- 
-   subPackages = [
-     "main"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519555
+base-commit: 0ae1816723482e19d801448c124e9d9a6ce8ed6f
