@@ -1,49 +1,50 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jq: Signed-int overflow in `stack_reallocate` (jq VM stack)
-Date: Tue, 12 May 2026 11:47:10 +0000
-Message-ID: <519396@nixpkgs.nixlore.dev>
+Subject: Open5GS SMF OpenAPI_list_create denial of service
+Date: Tue, 12 May 2026 11:47:12 +0000
+Message-ID: <519397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519397
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41257](https://nvd.nist.gov/vuln/detail/CVE-2026-41257)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1537)
-- affected package maintainers: cc @06kellyjac, @ncfavier, @7c6f434c, @Artturin
+- [CVE-2026-8268](https://nvd.nist.gov/vuln/detail/CVE-2026-8268)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1538)
+- affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-jq is a command-line JSON processor. In 1.8.1 and earlier, the jq bytecode VM's data stack tracks its allocation size in a signed int. When the stack grows beyond ≈1 GiB (via deeply nested generator forks), the doubling arithmetic overflows. The wrapped value is passed to realloc and then used for a memmove with attacker-influenced offsets.
+A vulnerability has been found in Open5GS up to 2.7.7. This issue affects the function OpenAPI_list_create of the component SMF. Such manipulation leads to denial of service. The attack may be launched remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [https://github.com/jqlang/jq/security/advisories/GHSA-4jm8-m363-4539](https://github.com/jqlang/jq/security/advisories/GHSA-4jm8-m363-4539) (`x_refsource_CONFIRM`, `exploit`)
+- [VDB-362565 | Open5GS SMF OpenAPI_list_create denial of service](https://vuldb.com/vuln/362565) (`technical-description`, `vdb-entry`)
+- https://github.com/open5gs/open5gs/issues/4449 (`issue-tracking`, `exploit`)
 
-**6.4 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:P
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Exploit Maturity (E): POC (P)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -58,7 +59,7 @@ jq is a command-line JSON processor. In 1.8.1 and earlier, the jq bytecode VM's 
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `jq` (1.8.1@nixos-25.11, 1.8.1@nixos-unstable)
+- `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519396
+GitHub: https://github.com/NixOS/nixpkgs/issues/519397
