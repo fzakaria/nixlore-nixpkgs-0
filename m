@@ -1,46 +1,60 @@
-From: "Thomas Gerbet" <thomas.gerbet@3ds.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcaca: apply patch for CVE-2026-42046
-Date: Tue, 12 May 2026 11:59:07 +0000
-Message-ID: <519401.patch.00cd8e646c7d@nixpkgs.nixlore.dev>
-In-Reply-To: <519401@nixpkgs.nixlore.dev>
-References: <519401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cutlass: init at 0.4.0
+Date: Tue, 12 May 2026 12:01:22 +0000
+Message-ID: <519338.c4430283464@nixpkgs.nixlore.dev>
+In-Reply-To: <519338@nixpkgs.nixlore.dev>
+References: <519338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519401/commits/00cd8e646c7da669125ae26acf4b47079826e1f0
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519338#issuecomment-4430283464
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/519387
----
- pkgs/by-name/li/libcaca/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
-index 689257d7ff8e..d233cdabfe87 100644
---- a/pkgs/by-name/li/libcaca/package.nix
-+++ b/pkgs/by-name/li/libcaca/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   autoreconfHook,
-   imlib2,
-   libxext,
-@@ -23,6 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-N0Lfi0d4kjxirEbIjdeearYWvStkKMyV6lgeyNKXcVw=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2026-42046.patch";
-+      url = "https://github.com/cacalabs/libcaca/commit/fb77acff9ba6bb01d53940da34fb10f20b156a23.patch";
-+      hash = "sha256-AdpiE5Gw/CVET//7TTYZCb0glW5HY+T8xZkYs1XCBvY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519338`
+Commit: `4ebd3d12445c6a62c471678dc816a81ec50f5393`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cutlass
+- python313Packages.cutlass.dist
+- python314Packages.cutlass
+- python314Packages.cutlass.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cutlass
+- python313Packages.cutlass.dist
+- python314Packages.cutlass
+- python314Packages.cutlass.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cutlass
+- python313Packages.cutlass.dist
+- python314Packages.cutlass
+- python314Packages.cutlass.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cutlass
+- python313Packages.cutlass.dist
+- python314Packages.cutlass
+- python314Packages.cutlass.dist
