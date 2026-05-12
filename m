@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql84: 8.4.8 -> 8.4.9
-Date: Tue, 12 May 2026 00:32:33 +0000
-Message-ID: <519154.merged.1778545953@nixpkgs.nixlore.dev>
-In-Reply-To: <519154@nixpkgs.nixlore.dev>
-References: <519154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mysql84: 8.4.8 -> 8.4.9
+Date: Tue, 12 May 2026 00:34:10 +0000
+Message-ID: <519203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519154
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519203
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1730b70974f54cea2ebe1831fceb47abf774c79.
+Bot-based backport to `release-25.11`, triggered by a label in #519154.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519203
+base-commit: c417517f9d525181ee5619c683419d308ee29fe8
