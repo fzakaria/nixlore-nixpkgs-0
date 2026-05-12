@@ -1,35 +1,71 @@
-From: "lk251" <lk251@users.noreply.github.com>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] litellm: mark CVE-2026-40217 as known vulnerability
-Date: Tue, 12 May 2026 13:42:06 +0000
-Message-ID: <519432@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zotero: Fix build on x86_64-darwin
+Date: Tue, 12 May 2026 13:42:07 +0000
+Message-ID: <519431.patch.96a484e28e9b@nixpkgs.nixlore.dev>
+In-Reply-To: <519431@nixpkgs.nixlore.dev>
+References: <519431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519432
-X-GitHub-Login: lk251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519431/commits/96a484e28e9b210ec25b50c619344541aac69dee
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+When setting a non-`source` update channel, the build fails on
+x86_64-darwin.
 
-This marks `litellm` in the 25.11 release branch as having a known vulnerability due to CVE-2026-40217.
+The build fails with:
+```
+source not found twice in ChannelPrefs
 
-The Nixpkgs security tracker issue #508886 lists `litellm 1.75.5@nixos-25.11`, `python312Packages.litellm 1.75.5@nixos-25.11`, and `python313Packages.litellm 1.75.5@nixos-25.11` as affected.
+source
 
-The issue describes arbitrary code execution via bytecode rewriting at `/guardrails/test_custom_code`. Since LiteLLM is commonly used as an LLM proxy/gateway and may hold provider credentials, marking this as a known vulnerability seems appropriate so users do not keep evaluating/rebuilding it silently.
+stringWithCString:encoding:
+```
+Which definitely means it is caused by the strings command here.
 
-Related issue:
-- #508886
+When manually executing the strings command on the file, I can repeat
+getting only one `source` result on x86 mac, while getting two on arm64
+or linux. After digging around, I tried with the flag `-arch all`, and
+both `source` values are found on x86 mac. Full command: `strings -n 3
+-arch all $binary`.
 
-I am intentionally targeting `release-25.11` first because this affects the current stable channel.
-
-## Things done
-
-- [x] Added `meta.knownVulnerabilities` for CVE-2026-40217
-- [x] Verified `nix-instantiate -A python312Packages.litellm` fails as insecure
-- [x] Verified `nix-instantiate -A python313Packages.litellm` fails as insecure
-- [x] Verified `nix-instantiate -A litellm` fails as insecure
-
+Also reported to upstream in https://github.com/zotero/zotero/pull/5926
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519432
-base-commit: abd86c209d00a72058ea751e15fbff71c92e5ae5
+ pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch | 13 +++++++++++++
+ pkgs/by-name/zo/zotero/package.nix             |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch
+
+diff --git a/pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch b/pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch
+new file mode 100644
+index 000000000000..e8ffe53513a7
+--- /dev/null
++++ b/pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch
+@@ -0,0 +1,13 @@
++diff --git a/app/mac/set-channel-prefs-channel b/app/mac/set-channel-prefs-channel
++index 2431837584..ab85d7e5c0 100755
++--- a/app/mac/set-channel-prefs-channel
+++++ b/app/mac/set-channel-prefs-channel
++@@ -19,7 +19,7 @@ binary=$1
++ from_channel=$2
++ to_channel=$3
++ # `strings` has a 4-character minimum by default, but we need 3 for 'dev'
++-strings_cmd="strings -n 3"
+++strings_cmd="strings -n 3 -arch all"
++
++ if [ ${#to_channel} -gt 7 ]; then
++        echo "Channel length cannot exceed 7 characters -- aborting" >&2
+diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+index b9cbdf0a28b0..e36aa85c2d72 100644
+--- a/pkgs/by-name/zo/zotero/package.nix
++++ b/pkgs/by-name/zo/zotero/package.nix
+@@ -193,6 +193,7 @@ buildNpmPackage (finalAttrs: {
+     ./js-build-fixes.patch
+     ./avoid-xulrunner-fetch.patch
+     ./build-fixes.patch
++    ./fix-x86_64-darwin.patch
+   ];
+ 
+   postPatch = ''
