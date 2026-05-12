@@ -1,27 +1,29 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Tue, 12 May 2026 00:57:24 +0000
-Message-ID: <514876.rc3223031335@nixpkgs.nixlore.dev>
-In-Reply-To: <514876.rc3221153044@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev> <514876.rc3221153044@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 13:18:10 +0000
+Message-ID: <514876.rc3226682757@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.patch.9154ee9bcc56@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.patch.9154ee9bcc56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3223031335
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3226682757
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frobby/package.nix b/pkgs/by-name/fr/frobby/package.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/by-name/co/cohomcalg/package.nix b/pkgs/by-name/co/cohomcalg/package.nix
+> @@ -0,0 +1,53 @@
 > [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "cohomcalg";
+> +  version = "0.32";
 > +
 > +  src = fetchFromGitHub {
-> +    owner = "Macaulay2";
-> +    repo = "frobby";
+> +    owner = "BenjaminJurke";
+> +    repo = "cohomCalg";
 > +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-aCNh73OAN7WT1xJWz8/v4wG3jwdIrAiKf0l6vya5QzU=";
-> +  };
-> +
 
-Nice! That was quick :)
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
