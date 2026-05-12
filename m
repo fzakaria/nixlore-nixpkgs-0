@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS SMF OpenAPI_list_create denial of service
-Date: Tue, 12 May 2026 11:47:12 +0000
-Message-ID: <519397@nixpkgs.nixlore.dev>
+Subject: Open5GS SMF smf_nsmf_handle_create_sm_context denial of service
+Date: Tue, 12 May 2026 11:47:15 +0000
+Message-ID: <519398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519398
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8268](https://nvd.nist.gov/vuln/detail/CVE-2026-8268)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1538)
+- [CVE-2026-8269](https://nvd.nist.gov/vuln/detail/CVE-2026-8269)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1539)
 - affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A vulnerability has been found in Open5GS up to 2.7.7. This issue affects the function OpenAPI_list_create of the component SMF. Such manipulation leads to denial of service. The attack may be launched remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.
+A vulnerability was found in Open5GS up to 2.7.7. Impacted is the function smf_nsmf_handle_create_sm_context of the component SMF. Performing a manipulation results in denial of service. Remote exploitation of the attack is possible. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [VDB-362565 | Open5GS SMF OpenAPI_list_create denial of service](https://vuldb.com/vuln/362565) (`technical-description`, `vdb-entry`)
-- https://github.com/open5gs/open5gs/issues/4449 (`issue-tracking`, `exploit`)
+- [VDB-362566 | Open5GS SMF smf_nsmf_handle_create_sm_context denial of service](https://vuldb.com/vuln/362566) (`technical-description`, `vdb-entry`)
+- https://github.com/open5gs/open5gs/issues/4450 (`issue-tracking`, `exploit`)
 
 **2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -62,4 +62,4 @@ Affected packages
 - `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519397
+GitHub: https://github.com/NixOS/nixpkgs/issues/519398
