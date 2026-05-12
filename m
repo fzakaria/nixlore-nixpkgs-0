@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tensordict: 0.12.2 -> 0.12.3
-Date: Tue, 12 May 2026 23:05:55 +0000
-Message-ID: <519578.patch.c6c22c0cb42b@nixpkgs.nixlore.dev>
-In-Reply-To: <519578@nixpkgs.nixlore.dev>
-References: <519578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nvidia-cutlass: init at 4.2.0
+Date: Tue, 12 May 2026 23:07:08 +0000
+Message-ID: <519579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519578/commits/c6c22c0cb42bd1509d79f1ddd0b6fa377630c9a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519579
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tensordict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-index b2b4efbd8d5c..296c492da78a 100644
---- a/pkgs/development/python-modules/tensordict/default.nix
-+++ b/pkgs/development/python-modules/tensordict/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tensordict";
--  version = "0.12.2";
-+  version = "0.12.3";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "pytorch";
-     repo = "tensordict";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H01/z0bVjD4ORBQpNIomN8EvAuAVWsh4kHnW4RDFGTY=";
-+    hash = "sha256-umxBWVM9lXIDxNQKsg1kxJKkIHbRTyHXbd0lLs7GycA=";
-   };
- 
-   postPatch = ''
+Add [nvidia-cutlass](https://github.com/NVIDIA/cutlass/tree/main/python), CUTLASS Python interface.
+
+- **python3Packages.nvidia-cutlass: init at 4.2.0**
+- ~~**python3Packages.nvidia-cutlass-dsl: init at 4.5.0**~~
+
+cc @NixOS/cuda-maintainers
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519579
+base-commit: e0fb27bfd06bfd3b099a02f4ed3862d6d668abb7
