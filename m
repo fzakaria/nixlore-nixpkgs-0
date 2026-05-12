@@ -1,19 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-shell: 2.0.0 -> 2.2.0
-Date: Tue, 12 May 2026 16:18:58 +0000
-Message-ID: <513067.r4274211544@nixpkgs.nixlore.dev>
-In-Reply-To: <513067@nixpkgs.nixlore.dev>
-References: <513067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nix-direnv: 3.1.0 -> 3.1.1
+Date: Tue, 12 May 2026 19:38:53 +0000
+Message-ID: <513106.r4275576831@nixpkgs.nixlore.dev>
+In-Reply-To: <513106@nixpkgs.nixlore.dev>
+References: <513106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513067#pullrequestreview-4274211544
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513106#pullrequestreview-4275576831
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Should probably wait for @Mic92's approval...
+LGTM. Sorry for delay.
 
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Reviewed-by: bbenne10 <bbenne10@users.noreply.github.com>
