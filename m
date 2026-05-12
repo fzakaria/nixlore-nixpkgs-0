@@ -1,37 +1,24 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jay: 1.12.0 -> 1.13.0
-Date: Tue, 12 May 2026 08:18:05 +0000
-Message-ID: <519295.c4428618525@nixpkgs.nixlore.dev>
-In-Reply-To: <519295@nixpkgs.nixlore.dev>
-References: <519295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.142.0 -> 1.143.0
+Date: Tue, 12 May 2026 08:18:12 +0000
+Message-ID: <519301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519295#issuecomment-4428618525
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519301
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #519053.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 519295`
-Commit: [`8e2c14db25775132d42776785f8774d701df5dc9`](https://github.com/NixOS/nixpkgs/commit/8e2c14db25775132d42776785f8774d701df5dc9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e2c14db25775132d42776785f8774d701df5dc9..pull/519295/head))
-Merge: [`0c57a084bcb65536a7712da7188eb0f32976c10a`](https://github.com/NixOS/nixpkgs/commit/0c57a084bcb65536a7712da7188eb0f32976c10a)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/uku3lig/nixpkgs-review-gha/actions/runs/25721553458
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jay
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jay
+GitHub: https://github.com/NixOS/nixpkgs/pull/519301
+base-commit: 1cdf11d1f2c0d4de725ee7b4f1ad3a459302f827
