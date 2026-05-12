@@ -1,30 +1,25 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "Elias-Graf" <Elias-Graf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: init at 2.1.0
-Date: Tue, 12 May 2026 14:24:45 +0000
-Message-ID: <508631.c4431493009@nixpkgs.nixlore.dev>
-In-Reply-To: <508631@nixpkgs.nixlore.dev>
-References: <508631@nixpkgs.nixlore.dev>
+Subject: Re: COSMIC - Handle polkit upgrade from 126 -> 127
+Date: Tue, 12 May 2026 15:41:18 +0000
+Message-ID: <508829.c4432244203@nixpkgs.nixlore.dev>
+In-Reply-To: <508829@nixpkgs.nixlore.dev>
+References: <508829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508631#issuecomment-4431493009
-X-GitHub-Login: skykanin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508829#issuecomment-4432244203
+X-GitHub-Login: Elias-Graf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@thefossguy Let's continue the conversation about the NixOS tests here, as to not annoy the other subscribers of that thread.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm not too familiar with the iced toolkit. I would have to do some research to figure out if there are any sophisticated testing harnesses.
 
-Command: `nixpkgs-review pr 508631`
-Commit: `d3dfd42df58b085ae658332729a42c0978f1a61c`
+I've added several logs in my pull requests:
 
----
-### `x86_64-linux`
+https://github.com/user-attachments/assets/14c11d92-4c41-4be8-814d-289b8426f532
 
-  :white_check_mark: 2 packages built:
+If those are written to journalctl we could try to assert those. Although we may have to set `RUST_LOG` to something more verbose. And I'm not sure how env variables are propagated, since the binary is started by cosmic-session AFAIK. I can try to research this in the next few days if you wish.
 
-- gram
-- gram.remote_server
-
-Tested the binary and it works fine on wayland.Perhaps it's worth bumping the version to gram [2.0.0](https://gram.liten.app/posts/release-2.0-0/).
+I would also be willing to make a PR, just let me know :)
