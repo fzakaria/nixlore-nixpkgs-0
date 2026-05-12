@@ -1,48 +1,32 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <me@jfly.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update email address for jfly
-Date: Tue, 12 May 2026 18:02:39 +0000
-Message-ID: <519500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update my email address
+Date: Tue, 12 May 2026 18:02:40 +0000
+Message-ID: <519500.patch.3790ff0479e6@nixpkgs.nixlore.dev>
+In-Reply-To: <519500@nixpkgs.nixlore.dev>
+References: <519500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519500/commits/3790ff0479e6aa5a1a607dcfd699bd69c90bc3bb
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Goodbye, gmail!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519500
-base-commit: c1829b74d8b9875605d8a9fbd0d7bb815f6f69ed
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2ef9ecd39b5c..c6d9497b620d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12611,7 +12611,7 @@
+   };
+   jfly = {
+     name = "Jeremy Fleischman";
+-    email = "jeremyfleischman@gmail.com";
++    email = "me@jfly.fyi";
+     github = "jfly";
+     githubId = 277474;
+     keys = [ { fingerprint = "F1F1 3395 8E8E 9CC4 D9FC  9647 1931 9CD8 416A 642B"; } ];
