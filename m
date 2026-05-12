@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qcodes-contrib-drivers: 0.24.1 -> 0.25.0
-Date: Tue, 12 May 2026 21:32:41 +0000
-Message-ID: <519551.patch.23b83d3926b3@nixpkgs.nixlore.dev>
-In-Reply-To: <519551@nixpkgs.nixlore.dev>
-References: <519551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scrcpy: 3.3.4 -> 4.0
+Date: Tue, 12 May 2026 21:34:03 +0000
+Message-ID: <519552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519551/commits/23b83d3926b3223f239f7f7bbd7cab0fcc371469
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519552
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qcodes-contrib-drivers/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/Genymobile/scrcpy/releases/tag/v4.0
+Diff: https://github.com/Genymobile/scrcpy/compare/v3.3.4...v4.0
 
-diff --git a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-index fbe48ea2cd47..a277296bc61e 100644
---- a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-+++ b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "qcodes-contrib-drivers";
--  version = "0.24.1";
-+  version = "0.25.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "QCoDeS";
-     repo = "Qcodes_contrib_drivers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s3Q3UV2vvNBDrcYrcl9mh+3LRvnHGDxO7vUZd/OwJM8=";
-+    hash = "sha256-4ZVNd1cHqM3tuGcOxlBN8WX9i9u3XFlJ0zr06n7zpmI=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519552
+base-commit: 687ffcd41c5a7b818e19c9d92a91f90faa172614
