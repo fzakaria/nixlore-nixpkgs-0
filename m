@@ -1,29 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo: 15.0.1 -> 15.0.2, forgejo-lts: 11.0.13 -> 11.0.14
-Date: Tue, 12 May 2026 15:43:11 +0000
-Message-ID: <519454.c4432261815@nixpkgs.nixlore.dev>
-In-Reply-To: <519454@nixpkgs.nixlore.dev>
-References: <519454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] githooks: 3.0.5 -> 3.0.6
+Date: Tue, 12 May 2026 15:43:59 +0000
+Message-ID: <519147.r4273923877@nixpkgs.nixlore.dev>
+In-Reply-To: <519147@nixpkgs.nixlore.dev>
+References: <519147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519454#issuecomment-4432261815
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519147#pullrequestreview-4273923877
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519454 --package forgejo.passthru.tests`
-Commit: `3d2192d02288e270e808a7ae7f83ee4fe9f33596`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- forgejo.passthru.tests.mysql
-- forgejo.passthru.tests.postgres
-- forgejo.passthru.tests.sqlite3
+Reviewed-by: gabyx <gabyx@users.noreply.github.com>
