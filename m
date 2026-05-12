@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pnpm_11: init at 11.1.0
-Date: Mon, 11 May 2026 21:11:24 +0000
-Message-ID: <505103.c4425230475@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 05:59:38 +0000
+Message-ID: <505103.c4427734661@nixpkgs.nixlore.dev>
 In-Reply-To: <505103@nixpkgs.nixlore.dev>
 References: <505103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103#issuecomment-4425230475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103#issuecomment-4427734661
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,12 +17,12 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 505103`
-Commit: `0a5d7bf2131d5b1928b324f0e3cf2d92a3e5229f`
+Commit: `7d318dfe3b95f6ce5f97db40a3b2dee704d75227`
 
 ---
 ### `x86_64-linux`
 
-  :x: 9 packages failed to build:
+  :x: 7 packages failed to build:
 
 - documenso
 - gui-for-clash
@@ -31,10 +31,8 @@ Commit: `0a5d7bf2131d5b1928b324f0e3cf2d92a3e5229f`
 - kdePackages.audiotube.dev
 - kdePackages.audiotube.devtools
 - minitube
-- python314Packages.mpv
-- python314Packages.mpv.dist
 
-  :white_check_mark: 401 packages built:
+  :white_check_mark: 403 packages built:
 
 - adl
 - agent-browser
@@ -291,6 +289,8 @@ Commit: `0a5d7bf2131d5b1928b324f0e3cf2d92a3e5229f`
 - python314Packages.gradio-pdf
 - python314Packages.gradio-pdf.dist
 - python314Packages.gradio.dist
+- python314Packages.mpv
+- python314Packages.mpv.dist
 - python314Packages.smolagents
 - python314Packages.smolagents.dist
 - python314Packages.tubeup
@@ -487,45 +487,23 @@ compilation terminated.
 ninja: build stopped: subcommand failed.</pre>
 
 minitube
-<pre>      |                    ^~~~~~~~
-src/main.cpp:94:22: warning: ignoring return value of &#x27;bool QTranslator::load(const QString&amp;, const QString&amp;, const QString&amp;, const QString&amp;)&#x27;, declared with attribute &#x27;nodiscard&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-unused-result-Wunused-result8;;]
-   94 |     qtTranslator.load(QLatin1String(&quot;qt_&quot;) + QLocale::system().name(),
-      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   95 |                       QLibraryInfo::location(QLibraryInfo::TranslationsPath));
-      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtCore/QtCore:296:
-/nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtCore/qtranslator.h:34:24: note: declared here
-   34 |     [[nodiscard]] bool load(const QString &amp; filename,
-      |                        ^~~~
-src/main.cpp:114:20: warning: ignoring return value of &#x27;bool QTranslator::load(const QLocale&amp;, const QString&amp;, const QString&amp;, const QString&amp;, const QString&amp;)&#x27;, declared with attribute &#x27;nodiscard&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-unused-result-Wunused-result8;;]
-  114 |     translator.load(QLocale::system(), QString(), QString(), localeDir);
-      |     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtCore/qtranslator.h:38:24: note: declared here
-   38 |     [[nodiscard]] bool load(const QLocale &amp; locale,
-      |                        ^~~~
+<pre>                 from /nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtGui/qabstracttextdocumentlayout.h:9,
+                 from /nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtGui/QtGui:6,
+                 from /nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtWidgets/QtWidgetsDepends:4,
+                 from /nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtWidgets/QtWidgets:3,
+                 from src/subscriptionimportview.h:4,
+                 from src/subscriptionimportview.cpp:1:
+/nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtGui/qguiapplication.h:161:89: note: declared here
+  161 |     QT_DEPRECATED_VERSION_X_6_0(&quot;Handle QEvent::ApplicationPaletteChange instead&quot;) void paletteChanged(const QPalette &amp;pal);
+      |                                                                                         ^~~~~~~~~~~~~~
+lib/qt-reusable-widgets/iconutils.h: In static member function &#x27;static void IconUtils::setIcon(T*, const char*)&#x27;:
+lib/qt-reusable-widgets/iconutils.h:23:46: warning: &#x27;void QGuiApplication::paletteChanged(const QPalette&amp;)&#x27; is deprecated: Handle QEvent::ApplicationPaletteChange instead [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+   23 |         obj-&gt;connect(qApp, &amp;QGuiApplication::paletteChanged, obj, setObjIcon);
+      |                                              ^~~~~~~~~~~~~~
+/nix/store/1q8sx67miwfn3ws5k7mkmkcjbym4akkp-qtbase-6.11.0/include/QtGui/qguiapplication.h:161:89: note: declared here
+  161 |     QT_DEPRECATED_VERSION_X_6_0(&quot;Handle QEvent::ApplicationPaletteChange instead&quot;) void paletteChanged(const QPalette &amp;pal);
+      |                                                                                         ^~~~~~~~~~~~~~
 src/subscriptionimportview.cpp: In member function &#x27;virtual void SubscriptionImportView::showEvent(QShowEvent*)&#x27;:
-src/subscriptionimportview.cpp:100:52: warning: unused parameter &#x27;event&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-unused-parameter-Wunused-parameter8;;]
+src/subscriptionimportview.cpp:100:52: warning: unused parameter &#x27;event&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-unused-parameter-Wunused-parameter8;;]
   100 | void SubscriptionImportView::showEvent(QShowEvent *event) {}
       |                                        ~~~~~~~~~~~~^~~~~</pre>
-
-python314Packages.mpv
-<pre>	/homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/homeless-shelter/.cache/fontconfig
-=========================== short test summary info ============================
-FAILED tests/test_mpv.py::RegressionTests::test_wait_for_property_concurrency - SystemError: (&#x27;Error running mpv command&#x27;, -12, (&lt;MpvHandle object at 0x7ff...
-=================== 1 failed, 46 passed in 133.80s (0:02:13) ===================</pre>
