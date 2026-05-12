@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] perlPackages.{various}: fix build
-Date: Tue, 12 May 2026 16:32:39 +0000
-Message-ID: <517349.c4432668002@nixpkgs.nixlore.dev>
-In-Reply-To: <517349@nixpkgs.nixlore.dev>
-References: <517349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subversionClient: fix Perl bindings with SWIG 4.4
+Date: Tue, 12 May 2026 16:32:40 +0000
+Message-ID: <517383.c4432668100@nixpkgs.nixlore.dev>
+In-Reply-To: <517383@nixpkgs.nixlore.dev>
+References: <517383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517349#issuecomment-4432668002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517383#issuecomment-4432668100
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
