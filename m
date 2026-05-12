@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inklingreader: unstable-2017-09-07 -> 0.8-unstable-2026-05-06
-Date: Tue, 12 May 2026 14:14:38 +0000
-Message-ID: <517213.merged.1778595278@nixpkgs.nixlore.dev>
-In-Reply-To: <517213@nixpkgs.nixlore.dev>
-References: <517213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] perlPackages.{various}: fix build
+Date: Tue, 12 May 2026 16:32:39 +0000
+Message-ID: <517349.c4432668002@nixpkgs.nixlore.dev>
+In-Reply-To: <517349@nixpkgs.nixlore.dev>
+References: <517349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517213
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517349#issuecomment-4432668002
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be0cc0e8a9e577ef2ffa18ca54aa5c32040082cf.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6900
