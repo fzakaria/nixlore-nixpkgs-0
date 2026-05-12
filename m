@@ -1,27 +1,22 @@
-From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add zapp
-Date: Tue, 12 May 2026 21:31:06 +0000
-Message-ID: <515143.c4435005553@nixpkgs.nixlore.dev>
-In-Reply-To: <515143@nixpkgs.nixlore.dev>
-References: <515143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adslib: 0-unstable-2021-11-07 -> 0-unstable-2026-04-27
+Date: Tue, 12 May 2026 22:16:40 +0000
+Message-ID: <515286.rc3230187460@nixpkgs.nixlore.dev>
+In-Reply-To: <515286.rc3229531494@nixpkgs.nixlore.dev>
+References: <515286@nixpkgs.nixlore.dev> <515286.rc3229531494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143#issuecomment-4435005553
-X-GitHub-Login: Mr-Stoneman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515286#discussion_r3230187460
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ad/adslib/package.nix b/pkgs/by-name/ad/adslib/package.nix
+> @@ -28,5 +38,6 @@ stdenv.mkDerivation {
+>      homepage = "https://github.com/stlehmann/ADS";
+>      license = lib.licenses.mit;
+>      maintainers = with lib.maintainers; [ jamiemagee ];
+> +    platforms = lib.platforms.unix;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 515143`
-Commit: `52c3b821b9e27efbb77de8f9da01c55cc5fed027`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zapp
+I went with `lib.platforms.linux`
