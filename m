@@ -1,31 +1,54 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] porxie: 0.2.0 -> 0.3.0
-Date: Tue, 12 May 2026 07:56:09 +0000
-Message-ID: <519292.r4270277185@nixpkgs.nixlore.dev>
-In-Reply-To: <519292@nixpkgs.nixlore.dev>
-References: <519292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zensical: 0.0.39 -> 0.0.41
+Date: Tue, 12 May 2026 07:57:22 +0000
+Message-ID: <519296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519292#pullrequestreview-4270277185
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519296
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-## `nixpkgs-review` result
+Release Notes: https://github.com/zensical/zensical/releases/tag/v0.0.41
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+* Added `jinja2` to `dependencies` to address build error:
+```
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for zensical-0.0.41-cp310-abi3-macosx_14_0_arm64.whl
+       >   - jinja2 not installed
+```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 519292`
-Commit: `d3e90001a881f47cce38819aa1443ba0be2f256d`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- porxie
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/519296
+base-commit: a0bbb5374226d615079e0c621bda16f64b0cffb0
