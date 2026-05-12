@@ -1,16 +1,19 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
-Date: Tue, 12 May 2026 21:20:45 +0000
-Message-ID: <518519.c4434941607@nixpkgs.nixlore.dev>
-In-Reply-To: <518519@nixpkgs.nixlore.dev>
-References: <518519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp2: fix build
+Date: Tue, 12 May 2026 22:13:02 +0000
+Message-ID: <518518.r4276614346@nixpkgs.nixlore.dev>
+In-Reply-To: <518518@nixpkgs.nixlore.dev>
+References: <518518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519#issuecomment-4434941607
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518518#pullrequestreview-4276614346
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok found a bug in elflint on `i686-linux` and yeeted a patch upstream: https://sourceware.org/pipermail/elfutils-devel/2026q2/009267.html
-We can vendor it for now.
+Approved.
+
+oh wow!
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
