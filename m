@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-vision: 3.13.0 -> 3.14.0
-Date: Tue, 12 May 2026 17:44:07 +0000
-Message-ID: <519498.patch.8a430b36a664@nixpkgs.nixlore.dev>
-In-Reply-To: <519498@nixpkgs.nixlore.dev>
-References: <519498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.b2sdk: 2.11.0 -> 2.12.0
+Date: Tue, 12 May 2026 17:51:49 +0000
+Message-ID: <519472.c4433248099@nixpkgs.nixlore.dev>
+In-Reply-To: <519472@nixpkgs.nixlore.dev>
+References: <519472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519498/commits/8a430b36a664decb56d7f6ef9b9ca6167be9978e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519472#issuecomment-4433248099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-vision/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@philipmw wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/google-cloud-vision/default.nix b/pkgs/development/python-modules/google-cloud-vision/default.nix
-index 61a976635b11..5ec1b9321f34 100644
---- a/pkgs/development/python-modules/google-cloud-vision/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-vision/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-vision";
--  version = "3.13.0";
-+  version = "3.14.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_vision";
-     inherit (finalAttrs) version;
--    hash = "sha256-aA9mjTMYWKM0DqxBtzKQPTDcae0IAg/9HVyjJYC99UY=";
-+    hash = "sha256-Ga9pIYkjNYdmrP1lWtY/RQ0WaxSe6O7KrrOg05DEZ0k=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: philipmw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
