@@ -1,8 +1,8 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: Encourage use of python3Packages rather than python3.pkgs
-Date: Tue, 12 May 2026 16:30:30 +0000
-Message-ID: <439689.closed.1778603430@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 16:30:51 +0000
+Message-ID: <439689.reopened.1778603451@nixpkgs.nixlore.dev>
 In-Reply-To: <439689@nixpkgs.nixlore.dev>
 References: <439689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
