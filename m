@@ -1,15 +1,27 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuzzel: search for pixmaps in /run/current-system
-Date: Tue, 12 May 2026 15:40:26 +0000
-Message-ID: <519051.closed.1778600426@nixpkgs.nixlore.dev>
-In-Reply-To: <519051@nixpkgs.nixlore.dev>
-References: <519051@nixpkgs.nixlore.dev>
+Subject: Re: Why would someone disable `security.enableWrappers`?
+Date: Tue, 12 May 2026 15:44:30 +0000
+Message-ID: <518955.c4432273417@nixpkgs.nixlore.dev>
+In-Reply-To: <518955@nixpkgs.nixlore.dev>
+References: <518955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519051
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518955#issuecomment-4432273417
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for your suggestions :) I took 2 suggestions:
+
+> Emit a warning or error if security.enableWrappers = false; and any wrapper is enabled.
+
+And:
+
+> ... you could add an assertion conditioned on !users.allowLoginless.
+
+And both are enough to fix the issue... See:
+
+- https://github.com/NixOS/nixpkgs/pull/519464/changes?w=1
+
+Note it is better to ignore white spaces in the diff.
