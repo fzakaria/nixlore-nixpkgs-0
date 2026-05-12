@@ -1,159 +1,54 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "hesprs" <hesprs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.compas: init at 2.15.1
-Date: Tue, 12 May 2026 15:47:22 +0000
-Message-ID: <519459.c4432298692@nixpkgs.nixlore.dev>
-In-Reply-To: <519459@nixpkgs.nixlore.dev>
-References: <519459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obsidian: use the bundled Electron in Obsidian binary instead of from nixpkgs
+Date: Tue, 12 May 2026 15:47:53 +0000
+Message-ID: <519466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519459#issuecomment-4432298692
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519466
+X-GitHub-Login: hesprs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Obsidian's Nix derivation fetches the compiled Obsidian tarball from Obsidian GitHub release. The fetched tarball already has Electron bundled.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Original derivation enforces Obsidian to use `electron_39` from Nixpkgs instead of the one comes with it. Obsidian team seems to have patched Electron itself in the updates between v1.11.4 and v1.12.7. Using `electron_39` in Nixpkgs invalidates the patch and causes certain bugs. A known one is https://forum.obsidian.md/t/keyboard-triggered-context-menu-does-not-show-spell-suggestions/114141
 
-Command: `nixpkgs-review pr 519459`
-Commit: [`a8302fa3397dbb3970ba38d1dbf4b70fd8f05923`](https://github.com/NixOS/nixpkgs/commit/a8302fa3397dbb3970ba38d1dbf4b70fd8f05923) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8302fa3397dbb3970ba38d1dbf4b70fd8f05923..pull/519459/head))
-Merge: [`53243b29bd5868831ca3026ace2fc61f1bf3a7b8`](https://github.com/NixOS/nixpkgs/commit/53243b29bd5868831ca3026ace2fc61f1bf3a7b8)
+This commit removes `electron_39` and `_7zz` dependency, making Obsidian depend on the Electron that is complied with it.
 
-Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/25744986641
+This commit also attempts to improve Electron's secret store auto-detection. The original detection fails on non-KDE or non-Gnome environments. A wrapper script is added to detect the currently running secret service and set the secret store backend flag instead of relying on matching user's desktop environment. This issue has already been improved in Electron 42: electron/electron#49054. But since Obsidian uses Obsidian 39, this patch is still needed.
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 4 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- python313Packages.compas
-- python313Packages.compas.dist
-- python314Packages.compas
-- python314Packages.compas.dist
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.compas
-- python313Packages.compas.dist
-- python314Packages.compas
-- python314Packages.compas.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- python313Packages.compas
-- python313Packages.compas.dist
-- python314Packages.compas
-- python314Packages.compas.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-python313Packages.compas
-<pre>  /nix/build/nix-8544-1804417239/source/tests/compas/data/test_copy.py:4: PytestCollectionWarning: cannot collect test class &#x27;TestData&#x27; because it has a __init__ constructor (from: tests/compas/data/test_copy.py)
-    class TestData(Data):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:501: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:523: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:528: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:919: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:970: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:975: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:980: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:991: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:996: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1001: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1006: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1011: euh
-FAILED tests/compas/rpc/test_rpc.py::test_basic_rpc_call - compas.rpc.errors.RPCServerError: The server is not available.
-FAILED tests/compas/rpc/test_rpc.py::test_switch_package - compas.rpc.errors.RPCServerError: The server is not available.
-= 2 failed, 994 passed, 12 skipped, 3 deselected, 1 warning in 70.14s (0:01:10) =</pre>
-
-python314Packages.compas
-<pre>  /nix/build/nix-8544-1804417238/source/tests/compas/data/test_copy.py:4: PytestCollectionWarning: cannot collect test class &#x27;TestData&#x27; because it has a __init__ constructor (from: tests/compas/data/test_copy.py)
-    class TestData(Data):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:501: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:523: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:528: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:919: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:970: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:975: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:980: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:991: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:996: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1001: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1006: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1011: euh
-FAILED tests/compas/rpc/test_rpc.py::test_basic_rpc_call - compas.rpc.errors.RPCServerError: The server is not available.
-FAILED tests/compas/rpc/test_rpc.py::test_switch_package - compas.rpc.errors.RPCServerError: The server is not available.
-= 2 failed, 994 passed, 12 skipped, 3 deselected, 1 warning in 71.44s (0:01:11) =</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- python313Packages.compas
-- python313Packages.compas.dist
-- python314Packages.compas
-- python314Packages.compas.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python313Packages.compas
-<pre>  /nix/build/nix-4066-1612561380/source/tests/compas/data/test_copy.py:4: PytestCollectionWarning: cannot collect test class &#x27;TestData&#x27; because it has a __init__ constructor (from: tests/compas/data/test_copy.py)
-    class TestData(Data):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:501: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:523: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:528: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:919: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:970: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:975: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:980: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:991: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:996: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1001: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1006: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1011: euh
-FAILED tests/compas/rpc/test_rpc.py::test_basic_rpc_call - compas.rpc.errors.RPCServerError: The server is not available.
-FAILED tests/compas/rpc/test_rpc.py::test_switch_package - compas.rpc.errors.RPCServerError: The server is not available.
-===== 2 failed, 994 passed, 12 skipped, 3 deselected, 1 warning in 54.41s ======</pre>
-
-python314Packages.compas
-<pre>  /nix/build/nix-4066-1612561381/source/tests/compas/data/test_copy.py:4: PytestCollectionWarning: cannot collect test class &#x27;TestData&#x27; because it has a __init__ constructor (from: tests/compas/data/test_copy.py)
-    class TestData(Data):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:501: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:523: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:528: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:919: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:970: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:975: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:980: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:991: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:996: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1001: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1006: euh
-SKIPPED [1] tests/compas/datastructures/test_mesh.py:1011: euh
-FAILED tests/compas/rpc/test_rpc.py::test_basic_rpc_call - compas.rpc.errors.RPCServerError: The server is not available.
-FAILED tests/compas/rpc/test_rpc.py::test_switch_package - compas.rpc.errors.RPCServerError: The server is not available.
-===== 2 failed, 994 passed, 12 skipped, 3 deselected, 1 warning in 56.30s ======</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/519466
+base-commit: a02c1e1578e594c4d0071414716f294b5ee53f84
