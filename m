@@ -1,165 +1,75 @@
-From: "Fede Barcelona" <fede_rico_94@hotmail.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeroclaw: 0.5.1 -> 0.7.5
-Date: Tue, 12 May 2026 09:21:20 +0000
-Message-ID: <519312.patch.e457bd831553@nixpkgs.nixlore.dev>
-In-Reply-To: <519312@nixpkgs.nixlore.dev>
-References: <519312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
+Date: Tue, 12 May 2026 09:28:53 +0000
+Message-ID: <519313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519312/commits/e457bd8315538975e05b37d0930d94c875101157
-X-GitHub-Login: tembleking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zeroclaw/package.nix          | 82 +++++++++++++++----
- .../ze/zeroclaw/zeroclaw-web/default.nix      | 22 -----
- 2 files changed, 66 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
+## Review stack
 
-diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
-index 2c7180130586..6f172c69039e 100644
---- a/pkgs/by-name/ze/zeroclaw/package.nix
-+++ b/pkgs/by-name/ze/zeroclaw/package.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
--  callPackage,
-+  buildNpmPackage,
-   rustPlatform,
-   fetchFromGitHub,
-+  cargo,
-+  rustc,
-   pkg-config,
-   protobuf,
-   sqlite,
-@@ -12,27 +14,75 @@
-   nix-update-script,
- }:
- 
--rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "zeroclaw";
--  version = "0.5.1";
-+let
-+  version = "0.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "zeroclaw-labs";
-     repo = "zeroclaw";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-5P+TjAf7i0oUxBCyBtagrmIHPXW2iZ6620PNxVYYjlQ=";
-+    tag = "v${version}";
-+    hash = "sha256-hVHfsBw3u0CLWAbmizLA9ZrB+3B0qBIrSUuzsyChwW0=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-6MGIJsaqRp3k/ysjdu6BE2iM2sehERQR+QoSqiThSpg=";
-   };
- 
--  postPatch =
--    let
--      zeroclaw-web = callPackage ./zeroclaw-web { inherit (finalAttrs) src version; };
--    in
--    ''
--      mkdir -p web
--      ln -s ${zeroclaw-web} web/dist
-+  web = buildNpmPackage {
-+    pname = "zeroclaw-web";
-+    inherit version src cargoDeps;
-+
-+    sourceRoot = "${src.name}/web";
-+    cargoRoot = "..";
-+
-+    npmDepsHash = "sha256-DVL9kov8y1Eh3BM2Rpw+KbTDL6/AvT/epknM2X/Gf3E=";
-+
-+    nativeBuildInputs = [
-+      cargo
-+      rustc
-+      rustPlatform.cargoSetupHook
-+      pkg-config
-+      protobuf
-+    ];
-+
-+    buildInputs = [
-+      sqlite
-+    ];
-+
-+    postUnpack = ''
-+      chmod -R u+w ${src.name}
-     '';
- 
--  cargoHash = "sha256-tpgeRLWyye43fuzw2MRevQx8YKEbyOnIgLzjg8EzwCg=";
-+    preBuild = ''
-+      pushd ..
-+      mkdir -p web/dist && touch web/dist/index.html
-+      cargo build --release -p xtask --bin web
-+      ./target/release/web gen-api || true
-+      popd
-+      npx openapi-typescript ../target/openapi.json -o src/lib/api-generated.ts
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r dist $out
-+      runHook postInstall
-+    '';
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "zeroclaw";
-+  inherit version src cargoDeps;
-+
-+  postPatch = ''
-+    rm -rf web/dist
-+    ln -s ${web} web/dist
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/bin/web
-+    ln -s ${web} $out/bin/web/dist
-+  '';
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -62,9 +112,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Fast, small, and fully autonomous AI assistant infrastructure — deploy anywhere, swap anything";
-     homepage = "https://github.com/zeroclaw-labs/zeroclaw";
--    changelog = "https://github.com/zeroclaw-labs/zeroclaw/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/zeroclaw-labs/zeroclaw/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ drupol ];
-     mainProgram = "zeroclaw";
-   };
--})
-+}
-diff --git a/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix b/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
-deleted file mode 100644
-index 559460b0974c..000000000000
---- a/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{
--  buildNpmPackage,
--  src,
--  version,
--  ...
--}:
--buildNpmPackage (finalAttrs: {
--  pname = "zeroclaw-web";
--  inherit src version;
--
--  sourceRoot = "${finalAttrs.src.name}/web";
--
--  npmDepsHash = "sha256-4+raDJ7+w+RpdeZs2PJL10IWzfoT5B3EpOxsLUnlrRc=";
--
--  installPhase = ''
--    runHook preInstall
--
--    cp -r dist $out
--
--    runHook postInstall
--  '';
--})
+This is one of three PRs that go together. Each one is based on `master`, so
+every diff in nixpkgs repeats the commits that sit below it:
+
+1. [#566223](https://github.com/NixOS/nixpkgs/pull/566223): fetch the open kernel module sources from NVIDIA, and move `nvidia-modprobe` into `nvidiaPackages`
+2. [#519313](https://github.com/NixOS/nixpkgs/pull/519313): move the driver derivation into binaries.nix, and find `nvidia-settings` data via XDG
+3. [#570177](https://github.com/NixOS/nixpkgs/pull/570177): build each driver in a scope, and expose the userspace tools without a kernel
+
+This PR is 2 of 3.
+
+This step has no breaking changes of its own; they are in #566223 and #570177.
+
+## Task list
+
+- [x] Move the driver derivation into `binaries.nix` and give the tool files plain arguments
+  - [x] Split with help from an LLM
+
+The driver derivation moves from `generic.nix` to `binaries.nix`, and the tool
+files take plain arguments instead of the curried `nvidia_x11: sha256: { ... }`
+shape. `nvidia-settings` now looks for its application-profile key
+documentation in the XDG data directories, and the module keeps linking
+`share/nvidia` into the profile.
+
+Disclosure: drafted with assistance from Zed Agent (DeepSeek V4 Pro) and omp
+(DeepSeek V4.1 Flash), recorded in the commits as `Assisted-by:` trailers.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking. The `nvidia-settings` entry is in `doc/release-notes`.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519313
+base-commit: 343320ee36dcfa854570f8966e33af717060b94c
