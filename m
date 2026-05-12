@@ -1,41 +1,48 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: install nushell completions
-Date: Tue, 12 May 2026 18:00:51 +0000
-Message-ID: <519497.c4433312468@nixpkgs.nixlore.dev>
-In-Reply-To: <519497@nixpkgs.nixlore.dev>
-References: <519497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: refactor wrapping
+Date: Tue, 12 May 2026 18:01:54 +0000
+Message-ID: <519499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519497#issuecomment-4433312468
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519499
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+~~TODO: fix failing passthru tests (except i pulled too new of a branch, where stdenv isn't built yet)~~ they do not fail when cherry-picked to master (which i'm able to build)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 519497`
-Commit: [`77981d0d8e43ee2c652eaf835259665eb88a674d`](https://github.com/NixOS/nixpkgs/commit/77981d0d8e43ee2c652eaf835259665eb88a674d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77981d0d8e43ee2c652eaf835259665eb88a674d..pull/519497/head))
-Merge: [`34d1ef5da0a186c04c05f6c20611a123a21acd70`](https://github.com/NixOS/nixpkgs/commit/34d1ef5da0a186c04c05f6c20611a123a21acd70)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/25751602910
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- niri
-- niri.doc
-- stardust-xr-kiara
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- niri
-- niri.doc
-- stardust-xr-kiara
+GitHub: https://github.com/NixOS/nixpkgs/pull/519499
+base-commit: 209b55a0330c5afe2d6ed5ff76d4cd3e35d40b3a
