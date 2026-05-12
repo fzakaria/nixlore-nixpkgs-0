@@ -1,10 +1,12 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/anki-sync-server: Use hashed passwords for user accounts
-Date: Tue, 12 May 2026 01:24:22 +0000
-Message-ID: <519214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/anki-sync-server: Use hashed passwords for user accounts
+Date: Tue, 12 May 2026 01:24:23 +0000
+Message-ID: <519214.patch.8203a6274885@nixpkgs.nixlore.dev>
+In-Reply-To: <519214@nixpkgs.nixlore.dev>
+References: <519214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519214/commits/8203a6274885192b14ad962d598047c49ad96192
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,37 +24,20 @@ documentation [1].
 
 [1] https://docs.ankiweb.net/sync-server.html#hashed-passwords
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519214
-base-commit: f9d8b65950353691ab56561e7c73d2e1063d810b
+ nixos/modules/services/misc/anki-sync-server.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/anki-sync-server.nix b/nixos/modules/services/misc/anki-sync-server.nix
+index f5e7d10bd7c9..8defd5f82e70 100644
+--- a/nixos/modules/services/misc/anki-sync-server.nix
++++ b/nixos/modules/services/misc/anki-sync-server.nix
+@@ -122,6 +122,7 @@ in
+         SYNC_BASE = cfg.baseDirectory;
+         SYNC_HOST = specEscape cfg.address;
+         SYNC_PORT = toString cfg.port;
++        PASSWORDS_HASHED = lib.mkIf (lib.versionAtLeast config.system.stateVersion "26.11") "1";
+       };
+ 
+       serviceConfig = {
