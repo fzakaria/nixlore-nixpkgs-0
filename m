@@ -1,15 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 148.0.7778.96 -> 148.0.7778.167
-Date: Tue, 12 May 2026 21:37:21 +0000
-Message-ID: <519546.merged.1778621841@nixpkgs.nixlore.dev>
-In-Reply-To: <519546@nixpkgs.nixlore.dev>
-References: <519546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dovecot: 2.4.3 -> 2.4.4
+Date: Tue, 12 May 2026 21:37:38 +0000
+Message-ID: <519492.r4276431067@nixpkgs.nixlore.dev>
+In-Reply-To: <519492@nixpkgs.nixlore.dev>
+References: <519492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519546
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519492#pullrequestreview-4276431067
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94d5f8becc81aebfaa4c9590f11c063ce50ad279.
+Approved.
+
+diff lgtm, upstream says
+
+> No new supported distros have been added or old removed, no new dependencies have been added.
+
+I'm darwin-less, and we're aware of dovecot on darwin sometimes failing: https://github.com/NixOS/nixpkgs/pull/514894, https://github.com/NixOS/nixpkgs/pull/518214
+
+Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
