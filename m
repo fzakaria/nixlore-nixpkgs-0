@@ -1,50 +1,49 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS SMF gsm-handler.c denial of service
-Date: Tue, 12 May 2026 11:46:39 +0000
-Message-ID: <519384@nixpkgs.nixlore.dev>
+Subject: Squirrel sqobject.cpp Load heap-based overflow
+Date: Tue, 12 May 2026 11:46:40 +0000
+Message-ID: <519385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519385
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8288](https://nvd.nist.gov/vuln/detail/CVE-2026-8288)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1525)
-- affected package maintainers: cc @Bot-wxt1221, @xddxdd
+- [CVE-2026-8261](https://nvd.nist.gov/vuln/detail/CVE-2026-8261)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1526)
 
 ## Description
 
-A vulnerability was determined in Open5GS up to 2.7.7. This affects the function gsm_handle_pdu_session_modification_qos_flow_descriptions of the file src/smf/gsm-handler.c of the component SMF. Executing a manipulation of the argument n1SmMsg can lead to denial of service. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits acceptance.
+A vulnerability was determined in Squirrel up to 3.2. This affects the function SQFunctionProto::Load of the file squirrel/sqobject.cpp. This manipulation causes heap-based buffer overflow. The attack is restricted to local execution. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [VDB-362585 | Open5GS SMF gsm-handler.c denial of service](https://vuldb.com/vuln/362585) (`technical-description`, `vdb-entry`)
-- https://github.com/open5gs/open5gs/issues/4452 (`issue-tracking`, `exploit`)
-- https://github.com/open5gs/open5gs/pull/4513 (`issue-tracking`, `patch`)
+- [VDB-362558 | Squirrel sqobject.cpp Load heap-based overflow](https://vuldb.com/vuln/362558) (`technical-description`, `vdb-entry`)
+- https://github.com/albertodemichelis/squirrel/issues/326 (`issue-tracking`, `exploit`)
+- https://github.com/biniamf/pocs/tree/main/squirrel-sqobject-functionproto-load-intovf-lineinfos (`exploit`)
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
+**2.0 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Exploit Maturity (E): POC (P)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -60,7 +59,7 @@ A vulnerability was determined in Open5GS up to 2.7.7. This affects the function
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
+- `squirrel-sql` (5.0.0@nixos-25.11, 5.1.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519384
+GitHub: https://github.com/NixOS/nixpkgs/issues/519385
