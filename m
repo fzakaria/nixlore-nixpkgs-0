@@ -1,31 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-slang: 0.3.1-unstable-2025-09-01 -> 0-unstable-2025-09-01
-Date: Tue, 12 May 2026 05:01:40 +0000
-Message-ID: <519257.patch.4643e7b9da8b@nixpkgs.nixlore.dev>
-In-Reply-To: <519257@nixpkgs.nixlore.dev>
-References: <519257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.3 -> 4.0.4
+Date: Tue, 12 May 2026 05:03:09 +0000
+Message-ID: <519212.rc3223824449@nixpkgs.nixlore.dev>
+In-Reply-To: <519212.patch.1eb8919b259d@nixpkgs.nixlore.dev>
+References: <519212@nixpkgs.nixlore.dev> <519212.patch.1eb8919b259d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519257/commits/4643e7b9da8b6056b5bbec054b0f24d0a3463fd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519212#discussion_r3223824449
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -181,6 +181,8 @@ let
+>              // lib.optionalAttrs docSupport {
+>                # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
+>                NROFF = "${groff}/bin/nroff";
+> +              # RDoc parses referenced source files with the locale encoding.
+> +              LANG = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 42f674918f5c..05be81748bfe 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2372,7 +2372,7 @@
-   };
- 
-   slang = {
--    version = "0.3.1-unstable-2025-09-01";
-+    version = "0-unstable-2025-09-01";
-     url = "github:tree-sitter-grammars/tree-sitter-slang";
-     rev = "1dbcc4abc7b3cdd663eb03d93031167d6ed19f56";
-     hash = "sha256-UsZpXEJwbKn5M9dqbAv5eJgsCdNbsllbFWtNnDPvtoE=";
+can you add version guard here ( i assume it only applies to 4.0 branch ? that way we can reduce number of rebuilds and target master
