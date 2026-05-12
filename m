@@ -1,17 +1,34 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kloak: 0.7.8-1 -> 0.8.0-1, add nix-update-script
-Date: Tue, 12 May 2026 09:42:32 +0000
-Message-ID: <519315.c4429231489@nixpkgs.nixlore.dev>
-In-Reply-To: <519315@nixpkgs.nixlore.dev>
-References: <519315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mysql84: 8.4.8 -> 8.4.9
+Date: Tue, 12 May 2026 09:46:55 +0000
+Message-ID: <519203.r4271095466@nixpkgs.nixlore.dev>
+In-Reply-To: <519203@nixpkgs.nixlore.dev>
+References: <519203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519315#issuecomment-4429231489
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519203#pullrequestreview-4271095466
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6895
+Seems fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519203`
+Commit: `ca945792cfd32084c7d8477240a54360cb9eda22`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mysql84
+- mysql84.static
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
