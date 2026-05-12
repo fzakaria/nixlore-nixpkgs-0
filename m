@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: fix empty window and missing desktop entry
-Date: Tue, 12 May 2026 15:47:00 +0000
-Message-ID: <519438.merged.1778600820@nixpkgs.nixlore.dev>
-In-Reply-To: <519438@nixpkgs.nixlore.dev>
-References: <519438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: remove unnecessary dependency of cosmic-session.target on xdg-desktop-autostart.target
+Date: Tue, 12 May 2026 15:47:39 +0000
+Message-ID: <519447.r4273953797@nixpkgs.nixlore.dev>
+In-Reply-To: <519447@nixpkgs.nixlore.dev>
+References: <519447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519438
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519447#pullrequestreview-4273953797
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a02c1e1578e594c4d0071414716f294b5ee53f84.
+Approved.
+
+LGTM, didn't test yet.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
