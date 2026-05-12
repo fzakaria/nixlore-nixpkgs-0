@@ -1,15 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: remove unused pcre dependency
-Date: Tue, 12 May 2026 05:59:53 +0000
-Message-ID: <519161.merged.1778565593@nixpkgs.nixlore.dev>
-In-Reply-To: <519161@nixpkgs.nixlore.dev>
-References: <519161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add myself as maintainer for gruvbox tmuxplugin
+Date: Tue, 12 May 2026 06:05:00 +0000
+Message-ID: <519243.rc3224064500@nixpkgs.nixlore.dev>
+In-Reply-To: <519243.patch.fcb6d3e29a7d@nixpkgs.nixlore.dev>
+References: <519243@nixpkgs.nixlore.dev> <519243.patch.fcb6d3e29a7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519161
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519243#discussion_r3224064500
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc5854ba96ef4655649cd527f6fd8e911300e27.
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+
+`meta.keys` is not a thing, please remove this.
+
+
+```suggestion
+```
