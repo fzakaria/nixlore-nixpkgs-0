@@ -1,17 +1,27 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs/wrapper.nix: expose extra package binaries via PATH
-Date: Tue, 12 May 2026 07:27:54 +0000
-Message-ID: <519232.c4428267056@nixpkgs.nixlore.dev>
-In-Reply-To: <519232@nixpkgs.nixlore.dev>
-References: <519232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja-desktop: 2.2.2 -> 2.3.0
+Date: Tue, 12 May 2026 07:28:18 +0000
+Message-ID: <519259.c4428270275@nixpkgs.nixlore.dev>
+In-Reply-To: <519259@nixpkgs.nixlore.dev>
+References: <519259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519232#issuecomment-4428267056
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519259#issuecomment-4428270275
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ncaq, please squash the new commit onto the previous one, so that the PR only has one commit, as per the [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+## `nixpkgs-review` result
 
-Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519259`
+Commit: `1b283d8da5c1b7274e292df12ac7736cf4ceb3df`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vikunja-desktop
