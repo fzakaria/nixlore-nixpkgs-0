@@ -1,50 +1,96 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov Johansson" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.compas: init at 2.15.1
-Date: Tue, 12 May 2026 15:18:45 +0000
-Message-ID: <519459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.compas: init at 2.15.1
+Date: Tue, 12 May 2026 15:18:46 +0000
+Message-ID: <519459.patch.512bc62ad5b4@nixpkgs.nixlore.dev>
+In-Reply-To: <519459@nixpkgs.nixlore.dev>
+References: <519459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519459/commits/512bc62ad5b463c280b39ac22bde1cf1bd4bb7aa
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[compas](https://compas.dev/) is "The computational framework for research and collaboration in Architecture, Engineering, Fabrication, and Construction". The core deals with geometry and data (for importing different CAD formats). It has CAD integrations, the core package includes integrations for Blender and Rhino (available on OS X and Windows).
-
-It's MIT licensed and backed by the COMPAS association, an independent public benefit organisation established 2023 in Zürich. It was mainly developed at ETH Zürich.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519459
-base-commit: 7387b85bd88ea125935fc231d98dbeec84ca33da
+ .../python-modules/compas/default.nix         | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/compas/default.nix
+
+diff --git a/pkgs/development/python-modules/compas/default.nix b/pkgs/development/python-modules/compas/default.nix
+new file mode 100644
+index 000000000000..6170d1179d9e
+--- /dev/null
++++ b/pkgs/development/python-modules/compas/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++
++  jsonschema,
++  networkx,
++  numpy,
++  scipy,
++  watchdog,
++
++  pytestCheckHook,
++  pytest-mock,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "compas";
++  version = "2.15.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "compas-dev";
++    repo = "compas";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-HnHD/CZNdRU5v2hTPctBBfVUJ5cEWOw1+4YwtkVAkFw=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    jsonschema
++    networkx
++    numpy
++    scipy
++    watchdog
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-mock
++  ];
++
++  disabledTestPaths = [
++    # tests fetching and parsing network resources
++    "tests/compas/files/test_xml.py::test_xml_from_url"
++    "tests/compas/test_iotools.py::test_open_file_url_image"
++    "tests/compas/test_iotools.py::test_open_file_url_text"
++  ];
++
++  meta = {
++    description = "Computational framework for research and collaboration in Architecture, Engineering, Fabrication and Construction";
++    homepage = "https://github.com/compas-dev/compas";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ tetov ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 40fa449d95c9..55d95080b91c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3128,6 +3128,8 @@ self: super: with self; {
+ 
+   commonregex = callPackage ../development/python-modules/commonregex { };
+ 
++  compas = callPackage ../development/python-modules/compas { };
++
+   compit-inext-api = callPackage ../development/python-modules/compit-inext-api { };
+ 
+   compliance-trestle = callPackage ../development/python-modules/compliance-trestle { };
