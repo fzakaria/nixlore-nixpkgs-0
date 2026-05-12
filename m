@@ -1,17 +1,15 @@
-From: "zenMaya" <zenMaya@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut2004: init at OldUnreal patch 3374-preview-23
-Date: Tue, 12 May 2026 18:51:50 +0000
-Message-ID: <519077.c4433724456@nixpkgs.nixlore.dev>
-In-Reply-To: <519077@nixpkgs.nixlore.dev>
-References: <519077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dxmt: init at 0.80
+Date: Tue, 12 May 2026 19:23:58 +0000
+Message-ID: <519111.c4433968427@nixpkgs.nixlore.dev>
+In-Reply-To: <519111@nixpkgs.nixlore.dev>
+References: <519111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519077#issuecomment-4433724456
-X-GitHub-Login: zenMaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519111#issuecomment-4433968427
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested the executable on aarch64 (apple silicon) and the game runs perfectly
-
-(i modified the script so that it uses SystemARM64 instead of System)
+Also, based on some activity from the lead developer in the project Discord it looks like D3D12 support might be coming to DXMT, which would be fantastic for lessening the dependence on the proprietary D3DMetal
