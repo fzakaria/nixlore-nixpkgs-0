@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.96.5 -> 1.98.0
-Date: Tue, 12 May 2026 19:17:26 +0000
-Message-ID: <517099.c4433911445@nixpkgs.nixlore.dev>
-In-Reply-To: <517099@nixpkgs.nixlore.dev>
-References: <517099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apidog: 2.8.26 -> 2.8.27
+Date: Tue, 12 May 2026 20:12:01 +0000
+Message-ID: <517442.r4275829900@nixpkgs.nixlore.dev>
+In-Reply-To: <517442@nixpkgs.nixlore.dev>
+References: <517442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517099#issuecomment-4433911445
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517442#pullrequestreview-4275829900
+X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think we should update to prerelease versions of tailscale. Currently https://github.com/tailscale/tailscale/releases/tag/v1.96.4 is still tagged as latest.
+Approved.
+
+LGTM!
+
+Reviewed-by: DomagojAlaber <DomagojAlaber@users.noreply.github.com>
