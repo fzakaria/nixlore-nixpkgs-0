@@ -1,64 +1,26 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Audiobookshelf: Path Traversal vulnerability in the audiobookshelf project
-Date: Tue, 12 May 2026 11:45:19 +0000
-Message-ID: <519355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs/wrapper.nix: expose extra package binaries via PATH
+Date: Tue, 12 May 2026 11:45:20 +0000
+Message-ID: <519232.c4430163235@nixpkgs.nixlore.dev>
+In-Reply-To: <519232@nixpkgs.nixlore.dev>
+References: <519232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519355
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519232#issuecomment-4430163235
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-42888](https://nvd.nist.gov/vuln/detail/CVE-2026-42888)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1496)
-- affected package maintainers: cc @tebriel, @jvanbruegge, @adamcstephens
+> Also tackled in [marienz/nix-doom-emacs-unstraightened#117](https://github.com/marienz/nix-doom-emacs-unstraightened/pull/117) Pinging @marienz in case she wants to chime in.
 
-## Description
+(I'm a he)
 
-Audiobookshelf is a self-hosted audiobook and podcast server. Prior to 2.32.2, the podcast creation endpoint at server/controllers/PodcastController.js accepts a user-controlled file path without sufficient boundary validation to ensure it remains within the intended library directory. This vulnerability is fixed in 2.32.2.
+My 2 cents:  the PR LGTM. Keeping PATH in sync with exec-path (like this PR does) is probably best.
 
-## References
+When I first came across it, what nixpkgs is doing with exec-path seemed like a neat way of avoiding cluttering up $PATH when running programs / builds from within Emacs. but it's unusual enough it's brittle:
 
-- [https://github.com/advplyr/audiobookshelf/security/advisories/GHSA-phch-9734-wrp3](https://github.com/advplyr/audiobookshelf/security/advisories/GHSA-phch-9734-wrp3) (`x_refsource_CONFIRM`)
+- It doesn't mix with envrc as already mentioned
+- If an elisp library depends on a binary, it matters whether it invokes it exclusively through the `call-process` family of functions (in which case `exec-path` is sufficient) or also through `call-process-shell-command` and friends (in which case you need `PATH`). Libraries may use both interchangeably and behave strangely if one works but the other does not. Concrete example: [this](https://github.com/minad/consult/blob/c62e767869d640cf19c99401562f906cb20c9c55/consult.el#L5238-L5242) check for "does grep support a feature" breaks if it's only on exec-path while actually running grep with [this](https://github.com/minad/consult/blob/c62e767869d640cf19c99401562f906cb20c9c55/consult.el#L2553) code works. So it silently (slightly) misbehaves without this PR, which is hard to spot.
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-Affected packages
-- `audiobookshelf` (2.32.0@nixos-25.11, 2.34.0@nixos-unstable)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/519355
+(Tested n-d-e-u built against this PR, exec-path now matches $PATH except for the final libexec/emacs/... entry: doesn't look like we need that one on $PATH, it has just hexlify, rcs2log and emacs.pdmp, and Emacs looks for the first two in `exec-directory` which still works. Doublechecked that hexlify actually works in a buffer where envrc dropped that last one from $PATH)
