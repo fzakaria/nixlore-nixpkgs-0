@@ -1,13 +1,13 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flint: 3.4.0 -> 3.5.0
-Date: Tue, 12 May 2026 08:12:15 +0000
-Message-ID: <513976.rc3224768948@nixpkgs.nixlore.dev>
-In-Reply-To: <513976@nixpkgs.nixlore.dev>
-References: <513976@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 09:26:50 +0000
+Message-ID: <513976.rc3225247180@nixpkgs.nixlore.dev>
+In-Reply-To: <513976.rc3224768948@nixpkgs.nixlore.dev>
+References: <513976@nixpkgs.nixlore.dev> <513976.rc3224768948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513976#discussion_r3224768948
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513976#discussion_r3225247180
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          finalAttrs: previousAttrs: {
 > +            version = "3.4.0";
 
-Add a comment to brief explain why pinning the version.
+It seems that pinning the version isn't necessary. Could you check if graphest still builds on your end?
