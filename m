@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spirit: 0.12.0 -> 0.13.0
-Date: Tue, 12 May 2026 16:55:57 +0000
-Message-ID: <519490.patch.6bed2dcff651@nixpkgs.nixlore.dev>
-In-Reply-To: <519490@nixpkgs.nixlore.dev>
-References: <519490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] synology-drive-client: 4.0.2-17889 -> 4.0.3-17892
+Date: Tue, 12 May 2026 16:59:11 +0000
+Message-ID: <519479.c4432876546@nixpkgs.nixlore.dev>
+In-Reply-To: <519479@nixpkgs.nixlore.dev>
+References: <519479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519490/commits/6bed2dcff6519682260257f80b8819e322022ecc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519479#issuecomment-4432876546
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#519479](https://github.com/NixOS/nixpkgs/pull/519479)
 
-diff --git a/pkgs/by-name/sp/spirit/package.nix b/pkgs/by-name/sp/spirit/package.nix
-index bc8a14d7620f..99261d5dc914 100644
---- a/pkgs/by-name/sp/spirit/package.nix
-+++ b/pkgs/by-name/sp/spirit/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spirit";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "block";
-     repo = "spirit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5H/yDujoxzeslZ4rm6qrBIy9pM3F6o/XmqPyG960M/0=";
-+    hash = "sha256-6hdsJ20nI85ngDC6trA+85mMPAq9hT9bgBvkRzdONlE=";
-   };
- 
--  vendorHash = "sha256-dC+qryYDiYPuMlgkHsXYOsqHxl1O5QtGUFbNnkRE3eU=";
-+  vendorHash = "sha256-bJCwHmt8P6pnnIehYh8nBMHsB6Kff532c3mUTbtrogc=";
- 
-   subPackages = [ "cmd/spirit" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519479`
+Commit: [`25c3ce5bbd090939347200ee5fe91aea6c574693`](https://github.com/NixOS/nixpkgs/commit/25c3ce5bbd090939347200ee5fe91aea6c574693) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25c3ce5bbd090939347200ee5fe91aea6c574693..pull/519479/head))
+Merge: [`d98ef1fc65439b51698c21d00e0740beafa4b6ed`](https://github.com/NixOS/nixpkgs/commit/d98ef1fc65439b51698c21d00e0740beafa4b6ed)
+
+Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/25747510024
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- synology-drive-client
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- synology-drive-client
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- synology-drive-client
