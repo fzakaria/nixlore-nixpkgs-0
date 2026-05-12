@@ -1,36 +1,45 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pnpm: 11.1.0 -> 11.1.1
-Date: Tue, 12 May 2026 20:23:02 +0000
-Message-ID: <519536.patch.67d127c7214a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.pnpm.pnpm_11: fix binary
+Date: Tue, 12 May 2026 20:23:03 +0000
+Message-ID: <519536.patch.342203f13952@nixpkgs.nixlore.dev>
 In-Reply-To: <519536@nixpkgs.nixlore.dev>
 References: <519536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519536/commits/67d127c7214a32727f6620e49a81a1481c97f632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519536/commits/342203f139529d3154d819687a4c074ef6965ea0
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pnpm/pnpm/releases/tag/v11.1.1
+During refactoring, we forgot to update the lib path in the wrapper.
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/test/pnpm/pnpm_11/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index c1423124fc24..42f43ad121f8 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -26,8 +26,8 @@ let
-       hash = "sha256-jnDdxmSbGLw9iVzzqQjAKR6kw4A5rYcixH4Bja8enPw=";
-     };
-     "11" = {
--      version = "11.1.0";
--      hash = "sha256-VzyCrTVuiwl+bKxIG3OB+d7tM6MYr38xGYSFjr4fl+8=";
-+      version = "11.1.1";
-+      hash = "sha256-BbKC0GMyKVxzbwsgyL3xhTJb8bymgske2BFUo8aFHMA=";
-     };
-   };
+diff --git a/pkgs/test/pnpm/pnpm_11/default.nix b/pkgs/test/pnpm/pnpm_11/default.nix
+index bf3ab4d4f551..fed05255ff0b 100644
+--- a/pkgs/test/pnpm/pnpm_11/default.nix
++++ b/pkgs/test/pnpm/pnpm_11/default.nix
+@@ -44,8 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
  
+     install -Dm644 -t $out/lib/pnpm-11-test dist/index.js
+ 
+-    makeWrapper ${lib.getExe nodejs} $out/bin/pnpm11test \
+-      --add-flags "$out/lib/pnpm11test"
++    makeWrapper ${lib.getExe nodejs} $out/bin/pnpm-11-test \
++      --add-flags "$out/lib/pnpm-11-test"
+ 
+     runHook postInstall
+   '';
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     license = lib.licenses.mit;
+-    mainProgram = "pnpm11test";
++    mainProgram = "pnpm-11-test";
+     inherit (pnpm.meta) maintainers;
+   };
+ })
