@@ -1,79 +1,50 @@
-From: "Justin Suess" <utilityemal77@gmail.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] semcode: init at 0.1.1
-Date: Tue, 12 May 2026 15:13:21 +0000
-Message-ID: <519458.patch.d8d27afe4cb1@nixpkgs.nixlore.dev>
-In-Reply-To: <519458@nixpkgs.nixlore.dev>
-References: <519458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.compas: init at 2.15.1
+Date: Tue, 12 May 2026 15:18:45 +0000
+Message-ID: <519459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519458/commits/d8d27afe4cb12c3fb2c93992ab873874dc22c514
-X-GitHub-Login: RazeLighter777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519459
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semcode is a semantic code search tool. It's used heavily in kernel
-development workflows, including the popular Sashiko kernel AI review
-program. The upstream is actively maintained.
+[compas](https://compas.dev/) is "The computational framework for research and collaboration in Architecture, Engineering, Fabrication, and Construction". The core deals with geometry and data (for importing different CAD formats). It has CAD integrations, the core package includes integrations for Blender and Rhino (available on OS X and Windows).
 
-Signed-off-by: Justin Suess <utilityemal77@gmail.com>
+It's MIT licensed and backed by the COMPAS association, an independent public benefit organisation established 2023 in Zürich. It was mainly developed at ETH Zürich.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/se/semcode/package.nix | 49 +++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/se/semcode/package.nix
-
-diff --git a/pkgs/by-name/se/semcode/package.nix b/pkgs/by-name/se/semcode/package.nix
-new file mode 100644
-index 000000000000..0beed5b530a1
---- /dev/null
-+++ b/pkgs/by-name/se/semcode/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  openssl,
-+  protobuf,
-+  protobufc,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "semcode";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "facebookexperimental";
-+    repo = "semcode";
-+    tag = finalAttrs.version;
-+    hash = "sha256-nkb4a+H11gzMGz0zBAH+G77zE+oDl9elTu+bfYmIz9k=";
-+  };
-+  nativeBuildInputs = [
-+    pkg-config
-+    protobuf
-+  ];
-+  checkFlags = [
-+    # git test requires network connectivity
-+    "--skip=git"
-+  ];
-+  buildInputs = [
-+    openssl
-+    protobufc
-+  ];
-+  __structuredAttrs = true;
-+  cargoHash = "sha256-xOIaoOaHWYhV9z3IoIAfAaRd+AbVBuX8VKomfuFN2QM=";
-+  meta = {
-+    description = "Semantic code search tool for C/C++ codebases";
-+    homepage = "https://github.com/facebookexperimental/semcode";
-+    changelog = "https://github.com/facebookexperimental/semcode/releases/tag/${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [
-+      razelighter777
-+    ];
-+    mainProgram = "semcode";
-+    platforms = lib.platforms.all;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/519459
+base-commit: 7387b85bd88ea125935fc231d98dbeec84ca33da
