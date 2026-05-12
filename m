@@ -1,25 +1,23 @@
-From: "xeals" <xeals@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clonehero: 1.0.0.4080 -> 1.1.0.6085
-Date: Tue, 12 May 2026 04:20:27 +0000
-Message-ID: <518550.rc3223664020@nixpkgs.nixlore.dev>
-In-Reply-To: <518550.rc3215075643@nixpkgs.nixlore.dev>
-References: <518550@nixpkgs.nixlore.dev> <518550.rc3215075643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neofetch: improve documentation of removal
+Date: Tue, 12 May 2026 05:42:05 +0000
+Message-ID: <518497.rc3223977360@nixpkgs.nixlore.dev>
+In-Reply-To: <518497.rc3214742664@nixpkgs.nixlore.dev>
+References: <518497@nixpkgs.nixlore.dev> <518497.rc3214742664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518550#discussion_r3223664020
-X-GitHub-Login: xeals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518497#discussion_r3223977360
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clonehero/package.nix b/pkgs/by-name/cl/clonehero/package.nix
-> @@ -82,9 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
->      ln -s "$out/share/clonehero/Resources/UnityPlayer.png" "$out/share/icons/hicolor/128x128/apps/clonehero.png"
->      install -Dm644 "$desktopItem/share/applications/clonehero.desktop" "$out/share/applications/clonehero.desktop"
->  
-> -    mkdir -p "$doc/share/doc/clonehero"
-> -    cp -r CLONE_HERO_MANUAL.{pdf,txt} Custom EULA.txt THIRDPARTY.txt "$doc/share/doc/clonehero"
-> -
->      runHook postInstall
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1471,7 +1471,7 @@ mapAliases {
+>    nekoray = lib.warnOnInstantiate "nekoray has been renamed to throne" throne; # Added 2025-11-10
+>    neo4j-desktop = throw "neo4j-desktop has been removed as it was out-of-date"; # Added 2025-11-01
+>    neocities-cli = throw "'neocities-cli' has been renamed to/replaced by 'neocities'"; # Converted to throw 2025-10-27
+> -  neofetch = throw "'neofetch' has been removed because it is unmaintained upstream. Consider using 'fastfetch' instead."; # Added 2026-03-02
+> +  neofetch = throw "'neofetch' has been removed because it was unmaintained upstream. Consider using the updated fork 'neowofetch' provided by the 'hyfetch' package or the alternative 'fastfetch' instead."; # Added 2026-03-02
 
-Works for me
+Your argumentation is perfectly valid! Thanks for explaining!
