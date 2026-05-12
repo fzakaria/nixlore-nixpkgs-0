@@ -1,54 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "b1tflyyyy" <b1tflyyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.visualjj.visualjj: 0.28.1 -> 0.28.3
-Date: Tue, 12 May 2026 16:47:55 +0000
-Message-ID: <519485.patch.1a9ec0a3f012@nixpkgs.nixlore.dev>
-In-Reply-To: <519485@nixpkgs.nixlore.dev>
-References: <519485@nixpkgs.nixlore.dev>
+Subject: zed-editor 1.0.0 update appears stuck in CI
+Date: Tue, 12 May 2026 16:51:13 +0000
+Message-ID: <519486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519485/commits/1a9ec0a3f012a8a90fe679a5fc0a62556cca757d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519486
+X-GitHub-Login: b1tflyyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/visualjj.visualjj/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The zed-editor update to 1.0.0 [commit](https://github.com/NixOS/nixpkgs/commit/2f676ca75324535b66312585b33104dc0c74a07f) appears to have been stuck in CI for about 13 days now.
+Could someone please check whether the job is hanging, blocked, or simply needs to be re-run?
 
-diff --git a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-index 0788f9d121e1..f270553ed471 100644
---- a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-@@ -11,26 +11,26 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-xtbI0mqkjF21pL/0R0DReHVMlsf32ys2iprxp6AsTao=";
-+          hash = "sha256-YHerrkqMlLLHvbuM1fT6g4nBgO1DIkRBC+5ncw9ZA+I=";
-         };
-         "x86_64-darwin" = {
-           arch = "darwin-x64";
--          hash = "sha256-wpmx2RNAmGwwehBI/KpKNN3qxoWYFcESYKRRzc5pK/U=";
-+          hash = "sha256-iXRw+07xkSi6Gxhx+iezBaGlAaZM2L0BmzZ5ZfFUEbc=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-zp3V8o9BDV29PA8xSlZ/RglnYkuc1rd+N5CuXIqd4ME=";
-+          hash = "sha256-WkDu27TW1C+0UvNvNpWGKUhvqWo9rHMTWI9ro/gOYHs=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-7Scr8lumlZu5M1pGAWfQTMIpBXWU1/yp5kVE3LpFSVM=";
-+          hash = "sha256-5RDH+TAfSkEYIleb2gb9vg+akWXp2JDcSUqyHZNJh/M=";
-         };
-       };
-     in
-     {
-       name = "visualjj";
-       publisher = "visualjj";
--      version = "0.28.1";
-+      version = "0.28.3";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519486
