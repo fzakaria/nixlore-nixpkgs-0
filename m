@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfram444" <wolfram444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: 1.38.0 -> 1.38.2
-Date: Tue, 12 May 2026 00:50:35 +0000
-Message-ID: <517672.c4426339576@nixpkgs.nixlore.dev>
-In-Reply-To: <517672@nixpkgs.nixlore.dev>
-References: <517672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bleur: init at 0.0.7
+Date: Tue, 12 May 2026 07:17:14 +0000
+Message-ID: <518042.rc3224453575@nixpkgs.nixlore.dev>
+In-Reply-To: <518042.rc3209747955@nixpkgs.nixlore.dev>
+References: <518042@nixpkgs.nixlore.dev> <518042.rc3209747955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517672#issuecomment-4426339576
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#discussion_r3224453575
+X-GitHub-Login: wolfram444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #519208
+> diff --git a/pkgs/by-name/bl/bleur/package.nix b/pkgs/by-name/bl/bleur/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pname = "bleur";
+> +  version = "0.0.7";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchurl {
+> +    url = "https://git.oss.uzinfocom.uz/bleur/bleur/archive/v${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-xbdAFdy/r34dyXX5B2iHjLWJaDx0Taj+hHW3Nw8g+TQ=";
+> +
+
+Done
