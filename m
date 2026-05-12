@@ -1,34 +1,46 @@
-From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Tue, 12 May 2026 01:31:19 +0000
-Message-ID: <519117.rc3223124976@nixpkgs.nixlore.dev>
-In-Reply-To: <519117.rc3222596927@nixpkgs.nixlore.dev>
-References: <519117@nixpkgs.nixlore.dev> <519117.rc3222596927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python: several performance cleanups
+Date: Tue, 12 May 2026 01:37:45 +0000
+Message-ID: <519216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3223124976
-X-GitHub-Login: AhmedAmrNabil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519216
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    description = "Notification in the style of ShadowPlay";
-> +    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about";
-> +    license = lib.licenses.gpl3Only;
-> +    mainProgram = "gsr-notify";
-> +    maintainers = with lib.maintainers; [
-> +      AhmedAmr
-> +    ];
-> +    platforms = [ "x86_64-linux" ];
+## Things done
 
-Looking again at the NixOS manual:
-> `meta.platforms` takes the default value in many cases. It does not need to be set explicitly unless the package requires a specific platform.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-The package doesn't require a specific platform, so I could just remove it entirely, but I think it's better to follow whatever `gpu-screen-recorder` is using:
-```suggestion
-    platforms = gpu-screen-recorder.meta.platforms;
-```
-what do you think ?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519216
+base-commit: 5c92d0e4fc1e86219219a4edbb6d8a31941cb74e
