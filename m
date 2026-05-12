@@ -1,51 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.290.2 -> 1.1.0
-Date: Tue, 12 May 2026 10:33:31 +0000
-Message-ID: <519325.c4429623228@nixpkgs.nixlore.dev>
-In-Reply-To: <519325@nixpkgs.nixlore.dev>
-References: <519325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] valkey: skip flaky test
+Date: Tue, 12 May 2026 10:34:01 +0000
+Message-ID: <519263.c4429626438@nixpkgs.nixlore.dev>
+In-Reply-To: <519263@nixpkgs.nixlore.dev>
+References: <519263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519325#issuecomment-4429623228
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519263#issuecomment-4429626438
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I don't get it, [build logs](https://github.com/Prince213/nixpkgs-review-gha/actions/runs/25727329793/job/75543369725) show nothing during `checkPhase`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 519325`
-Commit: [`e5781dc2318f24e7b955da23e142424c3bb964e9`](https://github.com/NixOS/nixpkgs/commit/e5781dc2318f24e7b955da23e142424c3bb964e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5781dc2318f24e7b955da23e142424c3bb964e9..pull/519325/head))
-Merge: [`ed737884662f8c480e3e152aa780941b7868727c`](https://github.com/NixOS/nixpkgs/commit/ed737884662f8c480e3e152aa780941b7868727c)
-
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/25727568935
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
+On the other hand, [OfBorg build](https://logs.ofborg.org/?key=nixos/nixpkgs.519263&attempt_id=a054428c-b5fc-43e1-99be-72851f2d28de) seems fine.
