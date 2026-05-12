@@ -1,79 +1,170 @@
-From: "Justin Lovinger" <git@justinlovinger.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geoclue2: 2.7.2 -> 2.8.1
-Date: Tue, 12 May 2026 00:51:42 +0000
-Message-ID: <519210.patch.b3a0b1927112@nixpkgs.nixlore.dev>
-In-Reply-To: <519210@nixpkgs.nixlore.dev>
-References: <519210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql84: 8.4.8 -> 8.4.9
+Date: Tue, 12 May 2026 00:54:17 +0000
+Message-ID: <519154.c4426354336@nixpkgs.nixlore.dev>
+In-Reply-To: <519154@nixpkgs.nixlore.dev>
+References: <519154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519210/commits/b3a0b192711280d0f077c1b2da4795f3700c331d
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519154#issuecomment-4426354336
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/geoclue2.nix                        |  2 +-
- pkgs/by-name/ge/geoclue2/fix-sysusers_dir.patch | 13 +++++++++++++
- pkgs/by-name/ge/geoclue2/package.nix            |  5 +++--
- 3 files changed, 17 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ge/geoclue2/fix-sysusers_dir.patch
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/geoclue2.nix b/nixos/tests/geoclue2.nix
-index 0a2f311c286f..0b836c5699c2 100644
---- a/nixos/tests/geoclue2.nix
-+++ b/nixos/tests/geoclue2.nix
-@@ -31,6 +31,6 @@
-       assert ("Latitude:    12.345000°" in whereAmI), f"Incorrect latitude in:\n{whereAmI}"
-       assert ("Longitude:   -67.890000°" in whereAmI), f"Incorrect longitude in:\n{whereAmI}"
-       assert ("Altitude:    123.450000 meters" in whereAmI), f"Incorrect altitude in:\n{whereAmI}"
--      assert ("Accuracy:    1000.000000 meters" in whereAmI), f"Incorrect accuracy in:\n{whereAmI}"
-+      assert ("Accuracy:    1000 meters" in whereAmI), f"Incorrect accuracy in:\n{whereAmI}"
-     '';
- }
-diff --git a/pkgs/by-name/ge/geoclue2/fix-sysusers_dir.patch b/pkgs/by-name/ge/geoclue2/fix-sysusers_dir.patch
-new file mode 100644
-index 000000000000..4759d88a5813
---- /dev/null
-+++ b/pkgs/by-name/ge/geoclue2/fix-sysusers_dir.patch
-@@ -0,0 +1,13 @@
-+diff --git a/data/meson.build b/data/meson.build
-+index 2591e6a..dc1bd8d 100644
-+--- a/data/meson.build
-++++ b/data/meson.build
-+@@ -69,7 +69,7 @@ if get_option('enable-backend')
-+         if systemd.found()
-+             sysusers_dir = systemd.get_variable(pkgconfig: 'sysusersdir')
-+         else
-+-            sysusers_dir = '/usr/lib/sysusers.d'
-++            sysusers_dir = join_paths(get_option('prefix'), 'usr/lib/sysusers.d')
-+         endif
-+         configure_file(output: 'geoclue-sysusers.conf',
-+                        input: 'geoclue-sysusers.conf.in',
-diff --git a/pkgs/by-name/ge/geoclue2/package.nix b/pkgs/by-name/ge/geoclue2/package.nix
-index 95fb94098f4c..52db14252d4b 100644
---- a/pkgs/by-name/ge/geoclue2/package.nix
-+++ b/pkgs/by-name/ge/geoclue2/package.nix
-@@ -29,7 +29,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "geoclue";
--  version = "2.7.2";
-+  version = "2.8.1";
- 
-   outputs = [
-     "out"
-@@ -42,11 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "geoclue";
-     repo = "geoclue";
-     tag = finalAttrs.version;
--    hash = "sha256-LwL1WtCdHb/NwPr3/OLISwaAwplhJwiZT9vUdX29Bbs=";
-+    hash = "sha256-CyZhUMAa2vMUi61sL+gGBZFxGo0lu7Cm68fTjcbblTg=";
-   };
- 
-   patches = [
-     ./add-option-for-installation-sysconfdir.patch
-+    ./fix-sysusers_dir.patch
-   ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519154`
+Commit: [`c0cef1c5dd6137791260d0eb8d7d55726939571c`](https://github.com/NixOS/nixpkgs/commit/c0cef1c5dd6137791260d0eb8d7d55726939571c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0cef1c5dd6137791260d0eb8d7d55726939571c..pull/519154/head))
+Merge: [`9b47351bfc44ce1454e3c6bdc1e67f89694f8a4a`](https://github.com/NixOS/nixpkgs/commit/9b47351bfc44ce1454e3c6bdc1e67f89694f8a4a)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25701129789
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- sqlit-tui
+- sqlit-tui.dist
+- vep
+
+  :white_check_mark: 32 packages built:
+
+- exim
+- libmysqlconnectorcpp
+- longview
+- mylvmbackup
+- mysql-workbench
+- mysql84
+- mysql84.static
+- opendmarc
+- opendmarc.bin
+- opendmarc.dev
+- opendmarc.doc
+- percona-toolkit
+- percona-xtrabackup (percona-xtrabackup_8_4)
+- perlPackages.DBDmysql (perl5Packages.DBDmysql)
+- perlPackages.DBDmysql.devdoc (perl5Packages.DBDmysql.devdoc)
+- perlPackages.MinionBackendmysql (perl5Packages.MinionBackendmysql)
+- perlPackages.MinionBackendmysql.devdoc (perl5Packages.MinionBackendmysql.devdoc)
+- perlPackages.Mojomysql (perl5Packages.Mojomysql)
+- perlPackages.Mojomysql.devdoc (perl5Packages.Mojomysql.devdoc)
+- perlPackages.PerconaToolkit (perl5Packages.PerconaToolkit)
+- perlPackages.Testmysqld (perl5Packages.Testmysqld)
+- perlPackages.Testmysqld.devdoc (perl5Packages.Testmysqld.devdoc)
+- perlPackages.maatkit (perl5Packages.maatkit)
+- python313Packages.mysql-connector
+- python313Packages.mysql-connector.dist
+- python314Packages.mysql-connector
+- python314Packages.mysql-connector.dist
+- sqitchMysql
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist
+- sympa
+- zoneminder
+
+---
+
+Error logs: `x86_64-linux`
+
+sqlit-tui
+<pre>│ ❱ 1005 │   │   return self.query_one(&quot;#query-input&quot;, QueryTextArea)          │
+│   1006 │                                                                     │
+│   1007 │   @property                                                         │
+│   1008 │   def results_table(self) -&gt; SqlitDataTable:                        │
+│                                                                              │
+│ ╭───────────────────────── locals ─────────────────────────╮                 │
+│ │ self = SSMSTUI(                                          │                 │
+│ │        │   title=&#x27;sqlit&#x27;,                                │                 │
+│ │        │   classes={                                     │                 │
+│ │        │   │   &#x27;-theme-tokyo-night&#x27;,                     │                 │
+│ │        │   │   &#x27;-dark-mode&#x27;                              │                 │
+│ │        │   },                                            │                 │
+│ │        │   pseudo_classes={&#x27;dark&#x27;, &#x27;focus&#x27;}              │                 │
+│ │        )                                                 │                 │
+│ ╰──────────────────────────────────────────────────────────╯                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NoMatches: No nodes match &#x27;#query-input&#x27; on Screen(id=&#x27;_default&#x27;)
+=========================== short test summary info ============================
+FAILED tests/ui/keybindings/test_visual_mode.py::TestVisualModeOperators::test_visual_yank - textual.css.query.NoMatches: No nodes match &#x27;#query-input&#x27; on Screen(id=&#x27;_d...
+==== 1 failed, 1359 passed, 656 skipped, 2 deselected in 472.04s (0:07:52) =====</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vep
+
+  :white_check_mark: 33 packages built:
+
+- exim
+- libmysqlconnectorcpp
+- mylvmbackup
+- mysql-workbench
+- mysql84
+- mysql84.static
+- opendmarc
+- opendmarc.bin
+- opendmarc.dev
+- opendmarc.doc
+- percona-toolkit
+- percona-xtrabackup (percona-xtrabackup_8_4)
+- perlPackages.DBDmysql (perl5Packages.DBDmysql)
+- perlPackages.DBDmysql.devdoc (perl5Packages.DBDmysql.devdoc)
+- perlPackages.MinionBackendmysql (perl5Packages.MinionBackendmysql)
+- perlPackages.MinionBackendmysql.devdoc (perl5Packages.MinionBackendmysql.devdoc)
+- perlPackages.Mojomysql (perl5Packages.Mojomysql)
+- perlPackages.Mojomysql.devdoc (perl5Packages.Mojomysql.devdoc)
+- perlPackages.PerconaToolkit (perl5Packages.PerconaToolkit)
+- perlPackages.Testmysqld (perl5Packages.Testmysqld)
+- perlPackages.Testmysqld.devdoc (perl5Packages.Testmysqld.devdoc)
+- perlPackages.maatkit (perl5Packages.maatkit)
+- python313Packages.mysql-connector
+- python313Packages.mysql-connector.dist
+- python314Packages.mysql-connector
+- python314Packages.mysql-connector.dist
+- sqitchMysql
+- sqlit-tui
+- sqlit-tui.dist
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist
+- sympa
+- zoneminder
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 28 packages built:
+
+- libmysqlconnectorcpp
+- mysql84
+- mysql84.static
+- opendmarc
+- opendmarc.bin
+- opendmarc.dev
+- opendmarc.doc
+- percona-toolkit
+- perlPackages.DBDmysql (perl5Packages.DBDmysql)
+- perlPackages.DBDmysql.devdoc (perl5Packages.DBDmysql.devdoc)
+- perlPackages.MinionBackendmysql (perl5Packages.MinionBackendmysql)
+- perlPackages.MinionBackendmysql.devdoc (perl5Packages.MinionBackendmysql.devdoc)
+- perlPackages.Mojomysql (perl5Packages.Mojomysql)
+- perlPackages.Mojomysql.devdoc (perl5Packages.Mojomysql.devdoc)
+- perlPackages.PerconaToolkit (perl5Packages.PerconaToolkit)
+- perlPackages.Testmysqld (perl5Packages.Testmysqld)
+- perlPackages.Testmysqld.devdoc (perl5Packages.Testmysqld.devdoc)
+- perlPackages.maatkit (perl5Packages.maatkit)
+- python313Packages.mysql-connector
+- python313Packages.mysql-connector.dist
+- python314Packages.mysql-connector
+- python314Packages.mysql-connector.dist
+- sqitchMysql
+- sqlit-tui
+- sqlit-tui.dist
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist
+- sympa
