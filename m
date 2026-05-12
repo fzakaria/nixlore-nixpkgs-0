@@ -1,13 +1,13 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "ncaq" <ncaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs/wrapper.nix: expose extra package binaries via PATH
-Date: Tue, 12 May 2026 07:22:49 +0000
-Message-ID: <519232.rc3224487159@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 07:23:23 +0000
+Message-ID: <519232.rc3224490091@nixpkgs.nixlore.dev>
 In-Reply-To: <519232.rc3224429513@nixpkgs.nixlore.dev>
 References: <519232@nixpkgs.nixlore.dev> <519232.rc3224429513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519232#discussion_r3224487159
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519232#discussion_r3224490091
+X-GitHub-Login: ncaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          ;; still find them. See https://github.com/purcell/envrc/issues/9
 > +          (let* ((deps-bin "$out/bin")
 
-Roger that. As I said, up to you if you want to keep it or change it.
+I fixed.
