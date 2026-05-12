@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interlude: 0.7.28.1 -> 0.7.28.2
-Date: Tue, 12 May 2026 21:47:58 +0000
-Message-ID: <519553.merged.1778622478@nixpkgs.nixlore.dev>
-In-Reply-To: <519553@nixpkgs.nixlore.dev>
-References: <519553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] Firefox: 150.0.2 -> 150.0.3
+Date: Tue, 12 May 2026 21:50:06 +0000
+Message-ID: <519512.merged.1778622606@nixpkgs.nixlore.dev>
+In-Reply-To: <519512@nixpkgs.nixlore.dev>
+References: <519512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519553
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519512
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00bbc8eb00d9f2cfd918776ec3b996cc4f3f326b.
+Merged into release-25.11 as 8b56d63df6a03dd62269270228941e18ae580a95.
