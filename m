@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plezy: 1.30.0 -> 2.0.0
-Date: Tue, 12 May 2026 21:14:40 +0000
-Message-ID: <519112.merged.1778620480@nixpkgs.nixlore.dev>
-In-Reply-To: <519112@nixpkgs.nixlore.dev>
-References: <519112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.26.4 -> 2.27.0
+Date: Tue, 12 May 2026 21:24:50 +0000
+Message-ID: <519428.r4276368213@nixpkgs.nixlore.dev>
+In-Reply-To: <519428@nixpkgs.nixlore.dev>
+References: <519428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519112
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519428#pullrequestreview-4276368213
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91f9f9694af10d14f82c84c81d7fa263f91ec9f8.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
