@@ -1,108 +1,46 @@
 From: "mulatta" <67085791+mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vikunja-desktop: fix darwin build
-Date: Tue, 12 May 2026 05:08:52 +0000
-Message-ID: <519259.patch.7342b8f9d5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vikunja-desktop: 2.2.2 -> 2.3.0
+Date: Tue, 12 May 2026 05:08:53 +0000
+Message-ID: <519259.patch.1b283d8da5c1@nixpkgs.nixlore.dev>
 In-Reply-To: <519259@nixpkgs.nixlore.dev>
 References: <519259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519259/commits/7342b8f9d5f214245fe9cb4f9116f1eb4c4bdc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519259/commits/1b283d8da5c1b7274e292df12ac7736cf4ceb3df
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-electron-builder rewrites helper Info.plist files after copying the Electron app bundle. The Electron distribution from the Nix store is read-only, so Darwin builds failed with EACCES.
-
-Copy Electron.app to a writable temporary directory before packaging, disable electron-builder signing, and install the generated macOS app bundle on Darwin.
 ---
- pkgs/by-name/vi/vikunja-desktop/package.nix | 55 +++++++++++++++------
- 1 file changed, 40 insertions(+), 15 deletions(-)
+ pkgs/by-name/vi/vikunja-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
-index 169b0dd7cbed..1c75e7af8034 100644
+index 1c75e7af8034..001c2c7c99f6 100644
 --- a/pkgs/by-name/vi/vikunja-desktop/package.nix
 +++ b/pkgs/by-name/vi/vikunja-desktop/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   makeWrapper,
-   makeDesktopItem,
-+  darwin,
-   pnpm_10_29_2,
-   pnpmConfigHook,
-   nodejs,
-@@ -52,6 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpm_10_29_2
-     pnpmConfigHook
-     vikunja.passthru.frontend
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.autoSignDarwinBinariesHook
-   ];
+@@ -16,12 +16,12 @@
  
-   buildPhase = ''
-@@ -60,7 +64,18 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i "s/\$${version}/${version}/g" package.json
-     sed -i "s/\"version\": \".*\"/\"version\": \"${version}\"/" package.json
-     ln -s '${vikunja.passthru.frontend}' frontend
--    pnpm run pack -c.electronDist="${electron.dist}" -c.electronVersion="${electron.version}"
-+
-+    electronDist="${electron.dist}"
-+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      electronDist="$(mktemp -d)"
-+      cp -R "${electron.dist}/." "$electronDist"
-+      chmod -R u+w "$electronDist"
-+      export CSC_IDENTITY_AUTO_DISCOVERY=false
-+    ''}
-+    pnpm run pack \
-+      -c.electronDist="$electronDist" \
-+      -c.electronVersion="${electron.version}" \
-+      ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"}
+ let
+   executableName = "vikunja-desktop";
+-  version = "2.2.2";
++  version = "2.3.0";
+   src = fetchFromGitHub {
+     owner = "go-vikunja";
+     repo = "vikunja";
+     rev = "v${version}";
+-    hash = "sha256-+Tqo9z+QXzcYNWZl+DoHaClkMokTa6a2S1FlazZBDyI=";
++    hash = "sha256-bdHiSFaN0vNQMhy6GPlpoFeYrk2CLvO7E30d8J/9GC0=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_10_29_2;
+     fetcherVersion = 3;
+-    hash = "sha256-/dPjUxD01G1H3nRZfW8x046x33OaiChYuiLhZYOPrTo=";
++    hash = "sha256-phvNUUYh858CDt0O8GCWkgO402C0wiYtzEorOIV789M=";
+   };
  
-     runHook postBuild
-   '';
-@@ -70,20 +85,30 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p "$out/share/lib/vikunja-desktop"
--    cp -r ./dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/vikunja-desktop"
--    cp -r ./node_modules "$out/share/lib/vikunja-desktop/resources"
--
--    install -Dm644 "build/icon.png" "$out/share/icons/hicolor/256x256/apps/vikunja-desktop.png"
--
--    # use makeShellWrapper (instead of the makeBinaryWrapper provided by wrapGAppsHook3) for proper shell variable expansion
--    # see https://github.com/NixOS/nixpkgs/issues/172583
--    makeShellWrapper "${lib.getExe electron}" "$out/bin/vikunja-desktop" \
--      --add-flags "$out/share/lib/vikunja-desktop/resources/app.asar" \
--      "''${gappsWrapperArgs[@]}" \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=UseOzonePlatform,WaylandWindowDecorations,WebRTCPipeWireCapturer}}" \
--      --set-default ELECTRON_IS_DEV 0 \
--      --inherit-argv0
-+    ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+      mkdir -p "$out/share/lib/vikunja-desktop"
-+      cp -r ./dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/vikunja-desktop"
-+      cp -r ./node_modules "$out/share/lib/vikunja-desktop/resources"
-+
-+      install -Dm644 "build/icon.png" "$out/share/icons/hicolor/256x256/apps/vikunja-desktop.png"
-+
-+      # use makeShellWrapper (instead of the makeBinaryWrapper provided by wrapGAppsHook3) for proper shell variable expansion
-+      # see https://github.com/NixOS/nixpkgs/issues/172583
-+      makeShellWrapper "${lib.getExe electron}" "$out/bin/vikunja-desktop" \
-+        --add-flags "$out/share/lib/vikunja-desktop/resources/app.asar" \
-+        "''${gappsWrapperArgs[@]}" \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=UseOzonePlatform,WaylandWindowDecorations,WebRTCPipeWireCapturer}}" \
-+        --set-default ELECTRON_IS_DEV 0 \
-+        --inherit-argv0
-+    ''}
-+
-+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir -p "$out/Applications" "$out/bin"
-+      mv ./dist/mac*/*.app "$out/Applications"
-+      makeWrapper \
-+        "$out/Applications/Vikunja Desktop.app/Contents/MacOS/Vikunja Desktop" \
-+        "$out/bin/vikunja-desktop"
-+    ''}
- 
-     runHook postInstall
-   '';
+   env = {
