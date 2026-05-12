@@ -1,44 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SINGH-RAJVEER" <SINGH-RAJVEER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycelium: 0.7.6 -> 0.7.7
-Date: Tue, 12 May 2026 10:15:18 +0000
-Message-ID: <519326.patch.15eb8c038978@nixpkgs.nixlore.dev>
-In-Reply-To: <519326@nixpkgs.nixlore.dev>
-References: <519326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixbox: init at 0.1.8
+Date: Tue, 12 May 2026 10:15:26 +0000
+Message-ID: <519327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519326/commits/15eb8c038978d01fe11ea67993dc12bb85173fea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519327
+X-GitHub-Login: SINGH-RAJVEER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mycelium/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add [nixbox](https://github.com/SINGH-RAJVEER/nix-box), a TUI package manager for NixOS that wires package selections into your flake and home-manager config.
 
-diff --git a/pkgs/by-name/my/mycelium/package.nix b/pkgs/by-name/my/mycelium/package.nix
-index 7c0438c778c5..2350248cad8a 100644
---- a/pkgs/by-name/my/mycelium/package.nix
-+++ b/pkgs/by-name/my/mycelium/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mycelium";
--  version = "0.7.6";
-+  version = "0.7.7";
- 
-   sourceRoot = "${finalAttrs.src.name}/myceliumd";
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "threefoldtech";
-     repo = "mycelium";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6A93ySGmnkqu+TrPsIZJNl4iw26yrUW89TkkfouArn0=";
-+    hash = "sha256-amw0DkPT7As7L9Zhts+s4g3N67uu/BDZmbJXapr89XQ=";
-   };
- 
--  cargoHash = "sha256-Firp6R8JZXTzJhV2Psve0kmxP6bT74xHjNq8/q0/pOc=";
-+  cargoHash = "sha256-Shi7AbyuvWwWOm9RuUYYLS/wEqZ7/YiOo+8m2XDFAnM=";
- 
-   nativeBuildInputs = [ versionCheckHook ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests
+  - [ ] Package tests at `passthru.tests`
+  - [ ] Tests in lib/tests or pkgs/test
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519327
+base-commit: 691e5221f2c34b5807f3b00dd3ca374253c492a9
