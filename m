@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.chatlas: 0.16.0 -> 0.17.0
-Date: Tue, 12 May 2026 02:31:34 +0000
-Message-ID: <519225.patch.e1de4f46292c@nixpkgs.nixlore.dev>
-In-Reply-To: <519225@nixpkgs.nixlore.dev>
-References: <519225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpsolve: modernize
+Date: Tue, 12 May 2026 02:37:32 +0000
+Message-ID: <519219.c4426884251@nixpkgs.nixlore.dev>
+In-Reply-To: <519219@nixpkgs.nixlore.dev>
+References: <519219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519225/commits/e1de4f46292cc8d1b895889030cb40598d5c17b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519219#issuecomment-4426884251
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chatlas/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/chatlas/default.nix b/pkgs/development/python-modules/chatlas/default.nix
-index 19018d8f821f..5a5fb904d00f 100644
---- a/pkgs/development/python-modules/chatlas/default.nix
-+++ b/pkgs/development/python-modules/chatlas/default.nix
-@@ -31,14 +31,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "chatlas";
--  version = "0.16.0";
-+  version = "0.17.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "posit-dev";
-     repo = "chatlas";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8dME+zY+yzPiUK2WUKlOJS6GF7UA2qSym617P2DoV68=";
-+    hash = "sha256-wf+YYC7coJ9euOXIP9Oq7k2z8zhLZdfjVM+yxmM9MAY=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519219`
+Commit: [`7d3bf79abe0f72ed765296372992853c6f24a989`](https://github.com/NixOS/nixpkgs/commit/7d3bf79abe0f72ed765296372992853c6f24a989) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d3bf79abe0f72ed765296372992853c6f24a989..pull/519219/head))
+Merge: [`f3acda2f5e7a30192b9908a8d9bfcbede06db91c`](https://github.com/NixOS/nixpkgs/commit/f3acda2f5e7a30192b9908a8d9bfcbede06db91c)
+
+Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/25709515441
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mpsolve
+- mpsolve.dev
+- mpsolve.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mpsolve
+- mpsolve.dev
+- mpsolve.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- mpsolve
+- mpsolve.dev
+- mpsolve.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- mpsolve
+- mpsolve.dev
+- mpsolve.man
