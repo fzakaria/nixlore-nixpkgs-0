@@ -1,111 +1,50 @@
-From: "gquetel" <quetel.gregor@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.mlflow-{skinny,tracing}: move to PyPI wheel build
+Subject: CVE-2026-4892
 Date: Tue, 12 May 2026 11:42:12 +0000
-Message-ID: <519345.patch.5fb68dfd6aef@nixpkgs.nixlore.dev>
-In-Reply-To: <519345@nixpkgs.nixlore.dev>
-References: <519345@nixpkgs.nixlore.dev>
+Message-ID: <519346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519345/commits/5fb68dfd6aef0825065c14dae561124c87eae2ec
-X-GitHub-Login: gquetel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519346
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mlflow-skinny/default.nix  | 12 ++++++++++-
- .../python-modules/mlflow-tracing/default.nix | 20 +++++++++++--------
- 2 files changed, 23 insertions(+), 9 deletions(-)
+- [CVE-2026-4892](https://nvd.nist.gov/vuln/detail/CVE-2026-4892)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1488)
 
-diff --git a/pkgs/development/python-modules/mlflow-skinny/default.nix b/pkgs/development/python-modules/mlflow-skinny/default.nix
-index 7683c7c045fb..9f5a818c7a82 100644
---- a/pkgs/development/python-modules/mlflow-skinny/default.nix
-+++ b/pkgs/development/python-modules/mlflow-skinny/default.nix
-@@ -1,5 +1,7 @@
- {
-+  lib,
-   buildPythonPackage,
-+  fetchFromGitHub,
-   mlflow,
- 
-   # build-system
-@@ -30,10 +32,17 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mlflow-skinny";
--  inherit (mlflow) version src;
-+  inherit (mlflow) version;
-   pyproject = true;
-   __structuredAttrs = true;
- 
-+  src = fetchFromGitHub {
-+    owner = "mlflow";
-+    repo = "mlflow";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-OxhM+KCem0sb9cwtyzrUD/MGfoiiCfgU47qipYRDaFk=";
-+  };
-+
-   sourceRoot = "${finalAttrs.src.name}/libs/skinny";
- 
-   build-system = [ setuptools ];
-@@ -69,5 +78,6 @@ buildPythonPackage (finalAttrs: {
-   meta = mlflow.meta // {
-     description = "Lightweight version of MLflow that is designed to minimize package size";
-     homepage = "https://github.com/mlflow/mlflow/tree/master/libs/skinny";
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-   };
- })
-diff --git a/pkgs/development/python-modules/mlflow-tracing/default.nix b/pkgs/development/python-modules/mlflow-tracing/default.nix
-index ca76c7112bad..9f78d2dcaa32 100644
---- a/pkgs/development/python-modules/mlflow-tracing/default.nix
-+++ b/pkgs/development/python-modules/mlflow-tracing/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  fetchFromGitHub,
-   mlflow,
- 
-   # build-system
-@@ -15,9 +16,6 @@
-   packaging,
-   protobuf,
-   pydantic,
--
--  # tests
--  pytestCheckHook,
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "mlflow-tracing";
-@@ -25,13 +23,16 @@ buildPythonPackage (finalAttrs: {
-   pyproject = true;
-   __structuredAttrs = true;
- 
--  inherit (mlflow) src;
-+  src = fetchFromGitHub {
-+    owner = "mlflow";
-+    repo = "mlflow";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-OxhM+KCem0sb9cwtyzrUD/MGfoiiCfgU47qipYRDaFk=";
-+  };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/tracing";
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     cachetools
-@@ -53,6 +54,9 @@ buildPythonPackage (finalAttrs: {
-     description = "Open-Source SDK for observability and monitoring GenAI applications";
-     homepage = "https://github.com/mlflow/mlflow/tree/master/libs/tracing";
-     inherit (mlflow.meta) license;
--    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      gquetel
-+    ];
-   };
- })
+## Description
+
+A heap-based out-of-bounds write vulnerability in the DHCPv6 implementation of dnsmasq allows local attackers to execute arbitrary code with root privileges via a crafted DHCPv6 packet.
+
+## References
+
+- https://lists.thekelleys.org.uk/pipermail/dnsmasq-discuss/2026q2/018471.html
+- https://github.com/NixOS/nixpkgs/pull/519082
+- https://github.com/NixOS/nixpkgs/pull/519093
+- https://www.kb.cert.org/vuls/id/471747
+
+**8.4 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
+
+Affected packages
+- `dnsmasq` (2.92@nixos-25.11, 2.92@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519346
