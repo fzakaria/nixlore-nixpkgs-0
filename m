@@ -1,42 +1,48 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aocd: disable test_main_user_ambiguous on python 3.14
-Date: Tue, 12 May 2026 07:06:41 +0000
-Message-ID: <519287.patch.74f86d5bfdee@nixpkgs.nixlore.dev>
-In-Reply-To: <519287@nixpkgs.nixlore.dev>
-References: <519287@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ca-certs:_1.0.1_=E2=86=92_1.0.3?=
+Date: Tue, 12 May 2026 07:08:42 +0000
+Message-ID: <519288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519287/commits/74f86d5bfdee5886ae9f8e58576363e9f8881d2c
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519288
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aocd/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+In branch `release-25.11`, the `dune-release` package is broken. This PR would fix it.
 
-diff --git a/pkgs/development/python-modules/aocd/default.nix b/pkgs/development/python-modules/aocd/default.nix
-index 888742aafac2..bb1b1a0c4281 100644
---- a/pkgs/development/python-modules/aocd/default.nix
-+++ b/pkgs/development/python-modules/aocd/default.nix
-@@ -14,6 +14,7 @@
-   pytest-socket,
-   pytestCheckHook,
-   python-dateutil,
-+  pythonAtLeast,
-   requests,
-   requests-mock,
-   rich,
-@@ -63,6 +64,11 @@ buildPythonPackage rec {
-     "tests/"
-   ];
- 
-+  disabledTests = lib.optionals (pythonAtLeast "3.14") [
-+    # argparse prog detection changed in 3.14
-+    "test_main_user_ambiguous"
-+  ];
-+
-   pythonImportsCheck = [ "aocd" ];
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519288
+base-commit: 1d4ef58d4a61be2cec5a013b03fc91289b740474
