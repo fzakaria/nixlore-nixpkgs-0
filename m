@@ -1,46 +1,53 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devenv: 2.1.0 -> 2.1.1
-Date: Tue, 12 May 2026 19:33:11 +0000
-Message-ID: <519524.patch.a2b3c5643a84@nixpkgs.nixlore.dev>
-In-Reply-To: <519524@nixpkgs.nixlore.dev>
-References: <519524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pwvucontrol: 0.5.1 -> 0.5.2
+Date: Tue, 12 May 2026 19:33:45 +0000
+Message-ID: <519525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519524/commits/a2b3c5643a84750efa9362c7d9643dc2d4104237
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519525
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devenv/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Version 0.5.1 crashes directly after starting the application. Likely related to <https://github.com/saivert/pwvucontrol/issues/102>.
+The instant crashing is fixed with 0.5.2.
 
-diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-index 8fd35ea86969..99d276e666d3 100644
---- a/pkgs/by-name/de/devenv/package.nix
-+++ b/pkgs/by-name/de/devenv/package.nix
-@@ -24,7 +24,7 @@
- }:
- 
- let
--  version = "2.1.0";
-+  version = "2.1.1";
-   devenvNixVersion = "2.34";
-   devenvNixRev = "42d4b7de21c15f28c568410f4383fa06a8458a40";
- 
-@@ -49,11 +49,11 @@ rustPlatform.buildRustPackage {
-   src = fetchFromGitHub {
-     owner = "cachix";
-     repo = "devenv";
--    tag = "v2.1";
--    hash = "sha256-U7rb9FufadyCBLLsxVY6AJfy6TN24+uwaBBh8JVOP8s=";
-+    tag = "v2.1.1";
-+    hash = "sha256-j+Vh1tQx+JQc6psaykHUX8rFpnHHvJdwHo4bVUswTxg=";
-   };
- 
--  cargoHash = "sha256-aONHe6r+lvXC45y6QeJ/tnVSHAYhy2IGuGWCrz+KVWc=";
-+  cargoHash = "sha256-rfZ4HAEDiEcNceZ0Pge7s7eOMBvqJkc4HB5vzRSCOWU=";
- 
-   env = {
-     RUSTFLAGS = "--cfg tracing_unstable";
+https://github.com/saivert/pwvucontrol/compare/0.5.1...0.5.2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+CC maintainers: @Guanran928 @JohnRTitor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519525
+base-commit: 9ab64e2beeea8703898eec2596d1b28dc95163df
