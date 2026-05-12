@@ -1,17 +1,19 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
-Date: Tue, 12 May 2026 01:47:38 +0000
-Message-ID: <515614.c4426654452@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 01:53:07 +0000
+Message-ID: <515614.r4268590820@nixpkgs.nixlore.dev>
 In-Reply-To: <515614@nixpkgs.nixlore.dev>
 References: <515614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#issuecomment-4426654452
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#pullrequestreview-4268590820
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also upstream HAS fixed the main none required issue, but they did it in two commits ([left around some code](https://github.com/pantoniou/libfyaml/commits/HEAD/configure.ac))  I find the internal patch O.K for now rather than the awkward double-patch. Either one we will remove next update.
+Approved.
 
-I also [opened a PR](https://github.com/pantoniou/libfyaml/pull/294) for the other patch, which assuming it's merged, would open a door for both being removed next bump !!
+Thank you! This does fix the `appstream` build on `aarch64-darwin`.
+
+Reviewed-by: samestep <samestep@users.noreply.github.com>
