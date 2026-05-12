@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] errcheck: 1.10.0 -> 1.20.0
-Date: Tue, 12 May 2026 21:23:13 +0000
-Message-ID: <519547.patch.05a11a2d2599@nixpkgs.nixlore.dev>
-In-Reply-To: <519547@nixpkgs.nixlore.dev>
-References: <519547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 150.0.2 -> 150.0.3
+Date: Tue, 12 May 2026 21:23:46 +0000
+Message-ID: <519548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519547/commits/05a11a2d2599abc578e52f77f31ac840fa68a662
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/er/errcheck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #519522.
 
-diff --git a/pkgs/by-name/er/errcheck/package.nix b/pkgs/by-name/er/errcheck/package.nix
-index a2fb5a816181..9f94ce73dc35 100644
---- a/pkgs/by-name/er/errcheck/package.nix
-+++ b/pkgs/by-name/er/errcheck/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "errcheck";
--  version = "1.10.0";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "kisielk";
-     repo = "errcheck";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-aiZAFNTaXSzVOBhcMGc6Mxj208V7WxCbDYKqItBg3lc=";
-+    hash = "sha256-bXt0GuXV4Amg8dE261KC8f6C5sOclOzhFj1D4/kaBYs=";
-   };
- 
--  vendorHash = "sha256-znkT0S13wCB47InP2QBCZqeWxDdEeIwQPoVWoxiAosQ=";
-+  vendorHash = "sha256-mhpKZ47jaX3pp/5TOXADip0iPosIDl5FzpaID98rpHQ=";
- 
-   subPackages = [ "." ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519548
+base-commit: 0ae1816723482e19d801448c124e9d9a6ce8ed6f
