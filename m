@@ -1,127 +1,35 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "lk251" <lk251@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zotero: Use release channel
+Subject: [PATCH 0/1] [25.11] litellm: mark CVE-2026-40217 as known vulnerability
 Date: Tue, 12 May 2026 13:42:06 +0000
-Message-ID: <519431.patch.e12e83406075@nixpkgs.nixlore.dev>
-In-Reply-To: <519431@nixpkgs.nixlore.dev>
-References: <519431@nixpkgs.nixlore.dev>
+Message-ID: <519432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519431/commits/e12e83406075733de4214b70693223ed7bfd0cce
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519432
+X-GitHub-Login: lk251
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our zotero build had the version string 9.0.2.SOURCE.000000000, while
-upstream releases of course only have 9.0.2. This leaks in HTTP headers
-and JavaScript functions, which is used e.g. by Better BibTeX. This
-add-on actually partially fails due to the unexpected version string.
+## Description
 
-This commit switches to the release channel. This also would enable
-updates, which fail/hang because the firefox updater is not included in
-our firefox builds.
+This marks `litellm` in the 25.11 release branch as having a known vulnerability due to CVE-2026-40217.
 
-Instead of patching app/scripts/dir_build, I opt to call
-app/scripts/prepare_build and app/build.sh directly. This also brings us
-closer to cross-compile support (as we now select the build system and
-architecture from targetHost).
+The Nixpkgs security tracker issue #508886 lists `litellm 1.75.5@nixos-25.11`, `python312Packages.litellm 1.75.5@nixos-25.11`, and `python313Packages.litellm 1.75.5@nixos-25.11` as affected.
+
+The issue describes arbitrary code execution via bytecode rewriting at `/guardrails/test_custom_code`. Since LiteLLM is commonly used as an LLM proxy/gateway and may hold provider credentials, marking this as a known vulnerability seems appropriate so users do not keep evaluating/rebuilding it silently.
+
+Related issue:
+- #508886
+
+I am intentionally targeting `release-25.11` first because this affects the current stable channel.
+
+## Things done
+
+- [x] Added `meta.knownVulnerabilities` for CVE-2026-40217
+- [x] Verified `nix-instantiate -A python312Packages.litellm` fails as insecure
+- [x] Verified `nix-instantiate -A python313Packages.litellm` fails as insecure
+- [x] Verified `nix-instantiate -A litellm` fails as insecure
+
 ---
- pkgs/by-name/zo/zotero/avoid-git.patch | 13 ------
- pkgs/by-name/zo/zotero/package.nix     | 60 +++++++++++++++++---------
- 2 files changed, 39 insertions(+), 34 deletions(-)
-
-diff --git a/pkgs/by-name/zo/zotero/avoid-git.patch b/pkgs/by-name/zo/zotero/avoid-git.patch
-index f0c6b4ffdeaf..dda5290a3ab2 100644
---- a/pkgs/by-name/zo/zotero/avoid-git.patch
-+++ b/pkgs/by-name/zo/zotero/avoid-git.patch
-@@ -1,16 +1,3 @@
--diff --git a/app/scripts/dir_build b/app/scripts/dir_build
--index 493288ad47..ccabb3722b 100755
----- a/app/scripts/dir_build
--+++ b/app/scripts/dir_build
--@@ -86,7 +86,7 @@ fi
-- 
-- CHANNEL="source"
-- 
---hash=$(git -C "$ROOT_DIR" rev-parse --short HEAD)
--+hash="0000000000000000000000000000000000000000"
-- 
-- build_dir=$(mktemp -d)
-- cleanup() { rm -rf "$build_dir"; }
- diff --git a/js-build/note-editor.js b/js-build/note-editor.js
- index 1435730342..6eebb10c50 100644
- --- a/js-build/note-editor.js
-diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index ec1954aabc99..b9cbdf0a28b0 100644
---- a/pkgs/by-name/zo/zotero/package.nix
-+++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -223,30 +223,48 @@ buildNpmPackage (finalAttrs: {
-     done
-   '';
- 
--  buildPhase = ''
--    runHook preBuild
--
--    npm run build
-+  buildPhase =
-+    let
-+      zoteroArch =
-+        platform:
-+        if platform.isAarch64 then
-+          "arm64"
-+        else if platform.isx86_64 then
-+          "x64"
-+        else if platform.isx86_32 then
-+          "i686"
-+        else
-+          platform.parsed.cpu.name;
-+    in
-+    ''
-+      runHook preBuild
- 
--    # Place firefox files at the right place.
--    # The correct firefox version can be found in zotero/app/config.sh at `GECKO_VERSION_LINUX`.
--    mkdir -p app/xulrunner/
--  ''
--  + lib.optionalString stdenv.targetPlatform.isDarwin ''
--    cp -r "${firefox-esr-140-unwrapped}/Applications/Firefox ESR.app" app/xulrunner/Firefox.app
--  ''
--  + lib.optionalString (!stdenv.targetPlatform.isDarwin) ''
--    cp -r "${firefox-esr-140-unwrapped}/lib/firefox" "app/xulrunner/firefox-${stdenv.targetPlatform.parsed.kernel.name}-${
--      lib.replaceString "aarch64" "arm64" stdenv.targetPlatform.parsed.cpu.name
--    }"
--  ''
--  + ''
--    chmod -R u+w app/xulrunner/
-+      npm run build
- 
--    ./app/scripts/dir_build
-+      # Place firefox files at the right place.
-+      # The correct firefox version can be found in zotero/app/config.sh at `GECKO_VERSION_LINUX`.
-+      mkdir -p app/xulrunner/
-+    ''
-+    + lib.optionalString stdenv.targetPlatform.isDarwin ''
-+      cp -r "${firefox-esr-140-unwrapped}/Applications/Firefox ESR.app" app/xulrunner/Firefox.app
-+    ''
-+    + lib.optionalString (!stdenv.targetPlatform.isDarwin) ''
-+      cp -r "${firefox-esr-140-unwrapped}/lib/firefox" "app/xulrunner/firefox-${stdenv.targetPlatform.parsed.kernel.name}-${
-+        lib.replaceString "aarch64" "arm64" stdenv.targetPlatform.parsed.cpu.name
-+      }"
-+    ''
-+    + ''
-+      chmod -R u+w app/xulrunner/
-+
-+      build_dir=$(mktemp -d)
-+      ./app/scripts/prepare_build -s ./build -o "$build_dir" -c release
-+      ./app/build.sh -d "$build_dir" -c release -s \
-+        ${
-+          if stdenv.targetPlatform.isDarwin then "-p m" else "-p l -a ${zoteroArch stdenv.targetPlatform}"
-+        }
- 
--    runHook postBuild
--  '';
-+      runHook postBuild
-+    '';
- 
-   inherit doCheck;
-   # Build with test support if `doCheck` is enabled.
+GitHub: https://github.com/NixOS/nixpkgs/pull/519432
+base-commit: abd86c209d00a72058ea751e15fbff71c92e5ae5
