@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-subprocess: 1.5.4 -> 1.6.0
-Date: Tue, 12 May 2026 19:05:22 +0000
-Message-ID: <519516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-subprocess: 1.5.4 -> 1.6.0
+Date: Tue, 12 May 2026 19:05:23 +0000
+Message-ID: <519516.patch.bc33f9584f03@nixpkgs.nixlore.dev>
+In-Reply-To: <519516@nixpkgs.nixlore.dev>
+References: <519516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519516/commits/bc33f9584f03f2e8bee360c7b965f7c908fcb73c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,47 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/aklajnert/pytest-subprocess/compare/1.5.4...1.6.0
 
 Changelog: https://github.com/aklajnert/pytest-subprocess/blob/1.6.0/HISTORY.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519516
-base-commit: f9969ee50832b9ee12493a6d332ea89082e0f34d
+ .../python-modules/pytest-subprocess/default.nix   | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-subprocess/default.nix b/pkgs/development/python-modules/pytest-subprocess/default.nix
+index b46373b85b9b..bdb8d2ef8591 100644
+--- a/pkgs/development/python-modules/pytest-subprocess/default.nix
++++ b/pkgs/development/python-modules/pytest-subprocess/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   setuptools,
+   pytest,
+   pytestCheckHook,
+@@ -16,25 +15,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-subprocess";
+-  version = "1.5.4";
++  version = "1.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "aklajnert";
+     repo = "pytest-subprocess";
+     tag = version;
+-    hash = "sha256-TFTY6enuyzQx0U+qHVde71VHqVa0oEGbSJUwhMAsI7Q=";
++    hash = "sha256-zPKExIrCt8ZwhKGU0l3tyTcDhRIGPSiM8OWy5cpmsuE=";
+   };
+ 
+-  patches = [
+-    # https://github.com/aklajnert/pytest-subprocess/pull/202
+-    (fetchpatch {
+-      name = "fix-test_any_matching_program.patch";
+-      url = "https://github.com/aklajnert/pytest-subprocess/commit/14c571b9b72a7b7e429189a9455fc715e6f0dbce.patch";
+-      hash = "sha256-xDj5KSyv+JXRuMoUKpIr5oDN9y8V14LApRXbzNi9HI8=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   buildInputs = [ pytest ];
