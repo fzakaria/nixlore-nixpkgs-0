@@ -1,93 +1,27 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-kvrocks-exporter: init at 1.0.9
-Date: Tue, 12 May 2026 03:18:44 +0000
-Message-ID: <511657.c4427047884@nixpkgs.nixlore.dev>
-In-Reply-To: <511657@nixpkgs.nixlore.dev>
-References: <511657@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_stalwart_0.15.5_=E2=86=92_0.16.0_(+ui,spamr?= =?utf-8?q?ules)?=
+Date: Tue, 12 May 2026 10:22:55 +0000
+Message-ID: <511880.c4429542493@nixpkgs.nixlore.dev>
+In-Reply-To: <511880@nixpkgs.nixlore.dev>
+References: <511880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511657#issuecomment-4427047884
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511880#issuecomment-4429542493
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Are there any active branches working on migrating `services.stalwart` to be compatible with `0.16.x`?
+> 
+> Might take a stab at it tomorrow, if nobody is working on it.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+How is it going, did you end up working on this?
 
-Command: `nixpkgs-review pr 511657`
-Commit: [`bfcfb3c201e00645bbc42a2960e0e5e490e4ff74`](https://github.com/NixOS/nixpkgs/commit/bfcfb3c201e00645bbc42a2960e0e5e490e4ff74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bfcfb3c201e00645bbc42a2960e0e5e490e4ff74..pull/511657/head))
-Merge: [`e17c3af121f47449c9a752075f9201c176717929`](https://github.com/NixOS/nixpkgs/commit/e17c3af121f47449c9a752075f9201c176717929)
+The [declarative deployment](https://stalw.art/docs/configuration/declarative-deployments/) process seems a little more involved than just what is shown in the docs linked above. In particular we would want to run the Stalwart server itself in recovery mode (`STALWART_RECOVERY_MODE=1`), apply the plan, and then run the server in regular mode.
+Ideally, nothing should be exposed to untrusted parties during recovery mode in order to avoid any potential security issues.
 
-Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/25709733352
+Additionally, for new deployments where no `config.json` is present, Stalwarts starts into bootstrap mode. This is basically the same as recovery mode, but only the [`Bootstrap`](https://stalw.art/docs/ref/object/bootstrap/) object can be used.
+Ideally we'd skip the bootstrap mode entirely for declarative deployments (by setting up a config.json), but I've had some weird issues with that, where for example the `@Admin` role type didn't properly work. I'd have to do some more testing tho, and maybe figure out if skipping initial bootstrap is a valid/intended strategy according to @mdecimus .
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-511657-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/xxyvjva4d3kc76d9i25pvg58xksvd528-kvrocks_exporter-1.0.9
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-511657-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/m3karwidrh81sm3b972q9cq0ma6n8ly1-kvrocks_exporter-1.0.9
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-511657-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/3zmk4hgdh7qyc6an5w9wxp3ji5iaqppi-kvrocks_exporter-1.0.9
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-511657-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/kxmqilzwpqbkk5fsynm512jx1p73qy8n-kvrocks_exporter-1.0.9
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-kvrocks-exporter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-kvrocks-exporter
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- prometheus-kvrocks-exporter
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- prometheus-kvrocks-exporter
+Oh and of course we'd want to make sure that the generated `plan.njdson` is valid and reasonable (i.e. results in a good deployment and follows recommendations wrt. execution order etc.). That means having defaults which include a bunch of boilerplate basic setup which is required for a working deployment, and also dealing with ordering of entries.
