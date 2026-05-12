@@ -1,13 +1,13 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microcad: init at 0.5.0
-Date: Mon, 11 May 2026 19:57:41 +0000
-Message-ID: <491431.rc3221753077@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 08:24:13 +0000
+Message-ID: <491431.rc3224841694@nixpkgs.nixlore.dev>
 In-Reply-To: <491431.rc2935555154@nixpkgs.nixlore.dev>
 References: <491431@nixpkgs.nixlore.dev> <491431.rc2935555154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491431#discussion_r3221753077
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491431#discussion_r3224841694
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      # ---- Patch manifoldDeps.cmake (unchanged) ----
 
-Patches can either be fetched from upstream commits (like https://github.com/WilstonOreo/manifold-rs/commit/cba6b155f714a58777d7f0d45734aa1388265ec6) or vendored (i.e., added to the nixpkgs tree). Please read the [corresponding section in `pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/e8c7f3a3e9e17cda7299833ac8cdbd66d6f64f4a/pkgs/README.md#patches) on how to do either; it should provide sufficient guidance.
+So, I’ve read through the content of both links. Unfortunately, the README only explains how to incorporate patches into NIX package declarations. I already know that. What it doesn’t explain, unfortunately, is how to write such patch files. I’ve never written a patch file before, and my attempts at doing so haven’t been successful. So my solution seems to be working. That’s why I’m sticking with it.
