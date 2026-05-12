@@ -1,19 +1,17 @@
-From: "TurnrDev" <TurnrDev@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitkraken: 12.1.0 -> 12.1.1
-Date: Tue, 12 May 2026 10:13:56 +0000
-Message-ID: <518332.c4429478112@nixpkgs.nixlore.dev>
-In-Reply-To: <518332@nixpkgs.nixlore.dev>
-References: <518332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libedit: 20251016-3.1 -> 20260508-3.1
+Date: Tue, 12 May 2026 12:24:16 +0000
+Message-ID: <518231.r4272198149@nixpkgs.nixlore.dev>
+In-Reply-To: <518231@nixpkgs.nixlore.dev>
+References: <518231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518332#issuecomment-4429478112
-X-GitHub-Login: TurnrDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518231#pullrequestreview-4272198149
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just FYI, there's an automatic update script, so unless you _really_ need the latest version, your time may be better spent on something else. But do as you please 🙂
-> 
-> EDIT: see the automatic update logs [here](https://nixpkgs-update-logs.nix-community.org/gitkraken/)
+Approved.
 
-Oh, nice! What's the process there? How often does it run? I've just been sending in PRs whenever GitKraken prompts me there's an update.
+Reviewed-by: corngood <corngood@users.noreply.github.com>
