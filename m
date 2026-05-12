@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tcia-utils: 3.2.1 -> 3.3.4
-Date: Tue, 12 May 2026 20:44:12 +0000
-Message-ID: <514381.c4434631790@nixpkgs.nixlore.dev>
-In-Reply-To: <514381@nixpkgs.nixlore.dev>
-References: <514381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otpclient: 4.2.0 -> 5.1.1; libcotp: 3.1.1 -> 4.1.0
+Date: Tue, 12 May 2026 21:13:01 +0000
+Message-ID: <514497.r4276288140@nixpkgs.nixlore.dev>
+In-Reply-To: <514497@nixpkgs.nixlore.dev>
+References: <514497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514381#issuecomment-4434631790
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514497#pullrequestreview-4276288140
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sgomezsal wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :x: PR is not a draft
-- :white_check_mark: sgomezsal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Please update `libcotp` to version `4.1.0` to fix the failure on `darwin`. The `postPatch` phase has been redundant since version `3.0.0` and can safely be removed.
