@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jsonpath-python: 1.1.5 -> 1.1.6
-Date: Tue, 12 May 2026 19:31:03 +0000
-Message-ID: <519523.patch.c75130cf85a4@nixpkgs.nixlore.dev>
-In-Reply-To: <519523@nixpkgs.nixlore.dev>
-References: <519523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devenv: 2.1.0 -> 2.1.1
+Date: Tue, 12 May 2026 19:33:10 +0000
+Message-ID: <519524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519523/commits/c75130cf85a46b04ca233e682412cb280e558f53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519524
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsonpath-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release notes: https://github.com/cachix/devenv/releases/tag/v2.1.1
 
-diff --git a/pkgs/development/python-modules/jsonpath-python/default.nix b/pkgs/development/python-modules/jsonpath-python/default.nix
-index 3b3ca106f7e4..b08e2203447d 100644
---- a/pkgs/development/python-modules/jsonpath-python/default.nix
-+++ b/pkgs/development/python-modules/jsonpath-python/default.nix
-@@ -8,12 +8,12 @@
- }:
- buildPythonPackage rec {
-   pname = "jsonpath-python";
--  version = "1.1.5";
-+  version = "1.1.6";
-   pyproject = true;
-   src = fetchPypi {
-     inherit version;
-     pname = "jsonpath_python";
--    hash = "sha256-zuou/Z5WrdCTMKLJYx6j1VKXuWGTSMEFXlv7nLC4xTg=";
-+    hash = "sha256-3e2ZMrTsQfuHJuCcg6+k5r5hj5OMLbKHzCqBcjxjlnE=";
-   };
-   build-system = [ hatchling ];
-   nativeCheckInputs = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519524
+base-commit: 9ab64e2beeea8703898eec2596d1b28dc95163df
