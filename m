@@ -1,15 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.3 -> 4.0.4
-Date: Tue, 12 May 2026 20:41:04 +0000
-Message-ID: <519212.c4434607304@nixpkgs.nixlore.dev>
-In-Reply-To: <519212@nixpkgs.nixlore.dev>
-References: <519212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-sss: 0.3.1 -> 0.4.0
+Date: Tue, 12 May 2026 20:44:41 +0000
+Message-ID: <519167.c4434635562@nixpkgs.nixlore.dev>
+In-Reply-To: <519167@nixpkgs.nixlore.dev>
+References: <519167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519212#issuecomment-4434607304
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519167#issuecomment-4434635562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mfukuba target branch can now be changed to master, also please include link to release notes in the commit
+@Arbel-arad wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Arbel-arad is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Arbel-arad is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
