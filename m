@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_25.11]_ocamlPackages.ca-certs:_1.0.1_?= =?utf-8?q?=E2=86=92_1.0.3?=
+Subject: Re: [PATCH 0/1] [Backport release-25.11] woodpecker-{agent,cli,server}: 3.14.0 -> 3.14.1
 Date: Tue, 12 May 2026 13:42:35 +0000
-Message-ID: <519304.merged.1778593355@nixpkgs.nixlore.dev>
-In-Reply-To: <519304@nixpkgs.nixlore.dev>
-References: <519304@nixpkgs.nixlore.dev>
+Message-ID: <519421.merged.1778593355@nixpkgs.nixlore.dev>
+In-Reply-To: <519421@nixpkgs.nixlore.dev>
+References: <519421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519304
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519421
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as abd86c209d00a72058ea751e15fbff71c92e5ae5.
+Merged into release-25.11 as ae93ac580faae1e54fd3776c817aec2a2a3a9f7a.
