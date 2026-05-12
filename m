@@ -1,63 +1,21 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mapclassify: fix darwin build
-Date: Tue, 12 May 2026 19:54:08 +0000
-Message-ID: <519528.patch.f6c09427a790@nixpkgs.nixlore.dev>
-In-Reply-To: <519528@nixpkgs.nixlore.dev>
-References: <519528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: use the bundled Electron in Obsidian binary instead of from nixpkgs
+Date: Tue, 12 May 2026 19:55:22 +0000
+Message-ID: <519466.c4434253467@nixpkgs.nixlore.dev>
+In-Reply-To: <519466@nixpkgs.nixlore.dev>
+References: <519466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519528/commits/f6c09427a7906364ead74b35d0514cd79705b4fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519466#issuecomment-4434253467
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mapclassify/default.nix    | 28 +++++++++++++++++++
- 1 file changed, 28 insertions(+)
+I understand this PR fixes a real problem, however I'm not sure how I feel about switching to a binary distribution of Electron (that is being binary-patched anyway, by the derivation), instead of relying on the one built by Hydra.
 
-diff --git a/pkgs/development/python-modules/mapclassify/default.nix b/pkgs/development/python-modules/mapclassify/default.nix
-index b5c1fabea97a..3700e9a85473 100644
---- a/pkgs/development/python-modules/mapclassify/default.nix
-+++ b/pkgs/development/python-modules/mapclassify/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-@@ -56,6 +57,33 @@ buildPythonPackage rec {
-     # depends on remote datasets
-     "test_legendgram_map"
-     "test_legendgram_most_recent_cmap"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-+    "test_legendgram_returns_axis"
-+    "test_legendgram_standalone"
-+    "test_legendgram_inset_false"
-+    "test_legendgram_clip"
-+    "test_legendgram_tick_params"
-+    "test_legendgram_frameon"
-+    "test_legendgram_default"
-+    "test_legendgram_vlines"
-+    "test_legendgram_cmap"
-+    "test_legendgram_cmap_class"
-+    "test_legendgram_position"
-+    "test_legendgram_kwargs"
-+    "test_histogram_plot"
-+    "test_histogram_plot_despine"
-+    "test_histogram_plot_linewidth"
-+    "test_no_classify_default"
-+    "test_pass_in_ax"
-+    "test_classify_xy_redblue"
-+    "test_divergent_revert_alpha_min_alpha"
-+    "test_userdefined_colors"
-+    "test_shifted_colormap"
-+    "test_truncated_colormap"
-+    "test_legend"
-+    "test_legend_kwargs"
-   ];
- 
-   pythonImportsCheck = [ "mapclassify" ];
+> A known one is https://forum.obsidian.md/t/keyboard-triggered-context-menu-does-not-show-spell-suggestions/114141
+
+I read through the discussion, but I haven't seen any mentions made by the maintainers about custom patches made on Electron. While Electron is MIT-licensed (hence Obsidian's team is not forced to release the source code with their modifications) I am sure they have interest in upstreaming any improvements they make to it.
+
+Have you tried keeping the other changes you made in this PR, but keeping `electron_39`?
