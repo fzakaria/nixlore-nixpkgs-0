@@ -1,51 +1,40 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiotarfile: skip tests on python 3.14
-Date: Tue, 12 May 2026 07:05:48 +0000
-Message-ID: <519283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiotarfile: skip tests on python 3.14
+Date: Tue, 12 May 2026 07:05:49 +0000
+Message-ID: <519283.patch.1bb8e5da7c1e@nixpkgs.nixlore.dev>
+In-Reply-To: <519283@nixpkgs.nixlore.dev>
+References: <519283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519283/commits/1bb8e5da7c1ee426696402290c34ec19bf4b297b
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327130974)](https://hydra.nixos.org/build/327130974)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519283
-base-commit: 604b7b4b92fb1781684d2b9505a3466fbb8edb83
+ pkgs/development/python-modules/aiotarfile/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aiotarfile/default.nix b/pkgs/development/python-modules/aiotarfile/default.nix
+index 84068164ee63..6234535a9836 100644
+--- a/pkgs/development/python-modules/aiotarfile/default.nix
++++ b/pkgs/development/python-modules/aiotarfile/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildPythonPackage,
++  pythonOlder,
+   unittestCheckHook,
+   cargo,
+   rustc,
+@@ -36,6 +37,9 @@ buildPythonPackage rec {
+ 
+   unittestFlagsArray = [ "tests/" ]; # Not sure why it isn't autodiscovered
+ 
++  # pyo3-asyncio 0.20 segfaults on the python 3.14 interpreter state.
++  doCheck = pythonOlder "3.14";
++
+   pythonImportsCheck = [ "aiotarfile" ];
+ 
+   meta = {
