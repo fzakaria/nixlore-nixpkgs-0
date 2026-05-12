@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.arxiv: 2.4.1 -> 3.0.0
-Date: Tue, 12 May 2026 14:46:37 +0000
-Message-ID: <509454.c4431680127@nixpkgs.nixlore.dev>
-In-Reply-To: <509454@nixpkgs.nixlore.dev>
-References: <509454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gupnp-tools: Work around `xmlIndentTreeOutput` deprecation
+Date: Tue, 12 May 2026 19:36:30 +0000
+Message-ID: <509245.r4275560192@nixpkgs.nixlore.dev>
+In-Reply-To: <509245@nixpkgs.nixlore.dev>
+References: <509245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509454#issuecomment-4431680127
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509245#pullrequestreview-4275560192
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-509454-to-release-25.11 origin/release-25.11
-cd .worktree/backport-509454-to-release-25.11
-git switch --create backport-509454-to-release-25.11
-git cherry-pick -x ce430e4d510a4f9ae7ad97640e2a2f3826a96666
-```
+- #516381
+
+Reviewed-by: wishstudio <wishstudio@users.noreply.github.com>
