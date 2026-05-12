@@ -1,27 +1,44 @@
-From: "dec05eba" <dec05eba@users.noreply.github.com>
+From: "vomba" <vomba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Tue, 12 May 2026 13:31:07 +0000
-Message-ID: <519117.rc3226775464@nixpkgs.nixlore.dev>
-In-Reply-To: <519117.rc3222596927@nixpkgs.nixlore.dev>
-References: <519117@nixpkgs.nixlore.dev> <519117.rc3222596927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terax: init at 0.6.1
+Date: Tue, 12 May 2026 13:33:06 +0000
+Message-ID: <519426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3226775464
-X-GitHub-Login: dec05eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519426
+X-GitHub-Login: vomba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    description = "Notification in the style of ShadowPlay";
-> +    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about";
-> +    license = lib.licenses.gpl3Only;
-> +    mainProgram = "gsr-notify";
-> +    maintainers = with lib.maintainers; [
-> +      AhmedAmr
-> +    ];
-> +    platforms = [ "x86_64-linux" ];
+## Description
 
-@keenanweaver aarch64 is supported, darwin is not
+Add the [Terax](https://github.com/crynta/terax-ai) package — an open-source AI-native terminal emulator built with Tauri 2, Rust, and pnpm.
+
+### Package details
+
+- **Name:** terax
+- **Version:** 0.6.1
+- **License:** Apache 2.0
+- **Platforms:** linux, darwin
+- **By-name path:** pkgs/by-name/te/terax/package.nix
+
+### Build
+
+Built using the standard Tauri 2 nixpkgs pattern:
+- `cargo-tauri.hook` for the Tauri build pipeline
+- `pnpm_9` + `fetchPnpmDeps` + `pnpmConfigHook` for frontend dependencies
+- `wrapGAppsHook4` for Linux desktop integration
+
+The package builds successfully on `x86_64-linux".
+
+### Checklist
+
+- [x] Package builds on `x86_64-linux` (tested)
+- [x] `pkgs/by-name` convention followed
+- [x] Maintainer entry added
+- [x] `meta.mainProgram` set to `terax`
+- [x] `passthru.updateScript` configured
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519426
+base-commit: fff01864e6ad190854821934b9d453075c280a2c
