@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 148.0.7778.96 -> 148.0.7778.167
-Date: Tue, 12 May 2026 22:20:01 +0000
-Message-ID: <519534.c4435274725@nixpkgs.nixlore.dev>
-In-Reply-To: <519534@nixpkgs.nixlore.dev>
-References: <519534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.7.11 -> 0.8.0
+Date: Tue, 12 May 2026 22:35:59 +0000
+Message-ID: <519465.r4276734902@nixpkgs.nixlore.dev>
+In-Reply-To: <519465@nixpkgs.nixlore.dev>
+References: <519465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519534#issuecomment-4435274725
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519465#pullrequestreview-4276734902
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #519563
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
