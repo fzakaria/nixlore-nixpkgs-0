@@ -1,20 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-05-08
-Date: Tue, 12 May 2026 08:21:01 +0000
-Message-ID: <517946.c4428638790@nixpkgs.nixlore.dev>
-In-Reply-To: <517946@nixpkgs.nixlore.dev>
-References: <517946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bleur: init at 0.0.7
+Date: Tue, 12 May 2026 12:27:12 +0000
+Message-ID: <518042.rc3226351757@nixpkgs.nixlore.dev>
+In-Reply-To: <518042.patch.5dfaead13cf5@nixpkgs.nixlore.dev>
+References: <518042@nixpkgs.nixlore.dev> <518042.patch.5dfaead13cf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946#issuecomment-4428638790
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#discussion_r3226351757
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [x]  `ocamlPackages.ca-certs` fails
->       We have this issue on 25.11 and now also here, all platforms, e.g.:
->       https://hydra.nixos.org/build/328148628
->       maintainer: @sternenseemann
+> diff --git a/pkgs/by-name/bl/bleur/package.nix b/pkgs/by-name/bl/bleur/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  cargoHash = "sha256-edeegm0QeXqj0E46+BHcmJMU1Ewn6p9hi3WArDtyVnI=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ];
+> +  strictDeps = true;
+> +
+> +  meta = {
+> +    description = "That buddy that will get everything ready for you";
 
-Should be resolved when #519288 propagates to staging-next.
+consider replacing this with a more informative description, eg. from upstream `Template manager & buddy for bleur templates`
