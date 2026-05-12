@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why would someone disable `security.enableWrappers`?
-Date: Tue, 12 May 2026 15:44:30 +0000
-Message-ID: <518955.c4432273417@nixpkgs.nixlore.dev>
-In-Reply-To: <518955@nixpkgs.nixlore.dev>
-References: <518955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spire-tpm-plugin: 1.11.1 -> 1.11.3
+Date: Tue, 12 May 2026 16:38:26 +0000
+Message-ID: <519028.merged.1778603906@nixpkgs.nixlore.dev>
+In-Reply-To: <519028@nixpkgs.nixlore.dev>
+References: <519028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518955#issuecomment-4432273417
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519028
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your suggestions :) I took 2 suggestions:
-
-> Emit a warning or error if security.enableWrappers = false; and any wrapper is enabled.
-
-And:
-
-> ... you could add an assertion conditioned on !users.allowLoginless.
-
-And both are enough to fix the issue... See:
-
-- https://github.com/NixOS/nixpkgs/pull/519464/changes?w=1
-
-Note it is better to ignore white spaces in the diff.
+Merged into master as 63de4ca37353f0f35762ee99509678302a25ba97.
