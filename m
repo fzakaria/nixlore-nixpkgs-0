@@ -1,12 +1,12 @@
 From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
-Date: Tue, 12 May 2026 11:11:24 +0000
-Message-ID: <515614.rc3225883645@nixpkgs.nixlore.dev>
+Date: Tue, 12 May 2026 11:26:28 +0000
+Message-ID: <515614.rc3225975417@nixpkgs.nixlore.dev>
 In-Reply-To: <515614.rc3223426428@nixpkgs.nixlore.dev>
 References: <515614@nixpkgs.nixlore.dev> <515614.rc3223426428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3225883645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3225975417
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Fixing the pthread issues
 > +    ./pthread-darwin.patch
 
-At face-value, I could not just import that patch. It breaks the build with a misc fi.  
-
-That's what the comment explains. 
-
-It will be fixed.
+It's up! So, for future reference, fetchpatch is prioritized over all other solutions, regardless of size/effort? If it was four patches we had to pull in, that would still be the preference?
