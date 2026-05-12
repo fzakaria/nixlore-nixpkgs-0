@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: pass result of lib.systems.equals around rather than recomputing
-Date: Tue, 12 May 2026 01:45:00 +0000
-Message-ID: <516034.merged.1778550300@nixpkgs.nixlore.dev>
-In-Reply-To: <516034@nixpkgs.nixlore.dev>
-References: <516034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
+Date: Tue, 12 May 2026 01:47:38 +0000
+Message-ID: <515614.c4426654452@nixpkgs.nixlore.dev>
+In-Reply-To: <515614@nixpkgs.nixlore.dev>
+References: <515614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516034
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#issuecomment-4426654452
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 326ceafcc7d7d2c31d84860305c4e07994aa680e.
+Also upstream HAS fixed the main none required issue, but they did it in two commits ([left around some code](https://github.com/pantoniou/libfyaml/commits/HEAD/configure.ac))  I find the internal patch O.K for now rather than the awkward double-patch. Either one we will remove next update.
+
+I also [opened a PR](https://github.com/pantoniou/libfyaml/pull/294) for the other patch, which assuming it's merged, would open a door for both being removed next bump !!
