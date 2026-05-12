@@ -1,21 +1,50 @@
-From: "b1tflyyyy" <b1tflyyyy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed-editor 1.0.0 update appears stuck in CI
-Date: Tue, 12 May 2026 19:03:18 +0000
-Message-ID: <519486.c4433805482@nixpkgs.nixlore.dev>
-In-Reply-To: <519486@nixpkgs.nixlore.dev>
-References: <519486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-subprocess: 1.5.4 -> 1.6.0
+Date: Tue, 12 May 2026 19:05:22 +0000
+Message-ID: <519516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519486#issuecomment-4433805482
-X-GitHub-Login: b1tflyyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519516
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixos-unstable` already ships `1.1.7`: https://nixpk.gs/pr-tracker.html?pr=514752 
-> 
-> Did you forget to update a channel or pinned nixpkgs input?
+Diff: https://github.com/aklajnert/pytest-subprocess/compare/1.5.4...1.6.0
 
-Yeah, I know, I meant nixos-stable  specifically this [CI](https://github.com/NixOS/nixpkgs/runs/73647964911).
+Changelog: https://github.com/aklajnert/pytest-subprocess/blob/1.6.0/HISTORY.rst
 
-The build finishes fine, but the job status still seems stuck. Though I might be missing something here.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519516
+base-commit: f9969ee50832b9ee12493a6d332ea89082e0f34d
