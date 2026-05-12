@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.starlette: 0.52.1 -> 1.0.0
-Date: Tue, 12 May 2026 01:35:18 +0000
-Message-ID: <514641.merged.1778549718@nixpkgs.nixlore.dev>
-In-Reply-To: <514641@nixpkgs.nixlore.dev>
-References: <514641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perry: init at 0.5.345
+Date: Tue, 12 May 2026 01:55:18 +0000
+Message-ID: <514630.c4426694733@nixpkgs.nixlore.dev>
+In-Reply-To: <514630@nixpkgs.nixlore.dev>
+References: <514630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514641
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514630#issuecomment-4426694733
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 083be7388c6c620f3cacbfca750ac2028720028b.
+Due to limited effort, I am unable to advance this PR in the near future. If somebody wants to try perry in nix, you can set `doCheck` flag to false and build it yourself. I can't pass the check temporarily. For those who want to take over perry, feel free to modify based on this PR.
