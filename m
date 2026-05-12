@@ -1,83 +1,91 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydantic-core: 2.41.5 -> 2.46.4
-Date: Tue, 12 May 2026 10:00:35 +0000
-Message-ID: <519324.patch.7458d743793c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pydantic: 2.12.5 -> 2.13.4
+Date: Tue, 12 May 2026 10:00:36 +0000
+Message-ID: <519324.patch.6764bd950069@nixpkgs.nixlore.dev>
 In-Reply-To: <519324@nixpkgs.nixlore.dev>
 References: <519324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519324/commits/7458d743793cf25e4041487487f085841866bfdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519324/commits/6764bd950069d47bfdfad465d585c3cd85f5810d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydantic-core/default.nix  | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+Diff: https://github.com/pydantic/pydantic/compare/v2.12.5...v2.13.4
 
-diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
-index c59679649a88..6f580895976f 100644
---- a/pkgs/development/python-modules/pydantic-core/default.nix
-+++ b/pkgs/development/python-modules/pydantic-core/default.nix
-@@ -2,9 +2,7 @@
-   lib,
+Changelog: https://github.com/pydantic/pydantic/blob/v2.13.4/HISTORY.md
+---
+ .../python-modules/pydantic/default.nix       | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index a34ffbb95b29..b84ef6f5aace 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -3,7 +3,6 @@
+   python,
    buildPythonPackage,
    fetchFromGitHub,
--  cargo,
-   rustPlatform,
--  rustc,
-   typing-extensions,
+-  fetchpatch,
+ 
+   # build-system
+   hatchling,
+@@ -19,32 +18,27 @@
+   cloudpickle,
+   email-validator,
+   dirty-equals,
++  hypothesis,
++  inline-snapshot,
+   jsonschema,
    pytestCheckHook,
-   hypothesis,
-@@ -21,26 +19,31 @@
- let
-   pydantic-core = buildPythonPackage rec {
-     pname = "pydantic-core";
--    version = "2.41.5";
-+    version = "2.46.4";
-     pyproject = true;
+   pytest-mock,
+   pytest-run-parallel,
++  pytest-timeout,
+ }:
  
-     src = fetchFromGitHub {
-       owner = "pydantic";
--      repo = "pydantic-core";
--      tag = "v${version}";
--      hash = "sha256-oIYHLSep8tWOXEaUybXG8Gv9WBoPGQ1Aj7QyqYksvMw=";
-+      repo = "pydantic";
-+      tag = "core-v${version}";
-+      hash = "sha256-G4Xo6BF6tOn4g/qG3RNDP3/+lYnCOuw3AB1OrVOGcSA=";
-     };
+ buildPythonPackage rec {
+   pname = "pydantic";
+-  version = "2.12.5";
++  version = "2.13.4";
+   pyproject = true;
  
-+    sourceRoot = "${src.name}/pydantic-core";
-+
-     cargoDeps = rustPlatform.fetchCargoVendor {
--      inherit pname version src;
--      hash = "sha256-Kvc0a34C6oGc9oS/iaPaazoVUWn5ABUgrmPa/YocV+Y=";
-+      inherit
-+        pname
-+        version
-+        src
-+        sourceRoot
-+        ;
-+      hash = "sha256-5L317YTV7/Bc/YJLLzc745oJntiYkcZupdeUxiQwcOU=";
-     };
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "pydantic";
+     tag = "v${version}";
+-    hash = "sha256-9TRLtVNBw2WHQnS0XFHg16Q7FdpTf3e2nb5qE5rlLUA=";
++    hash = "sha256-G4Xo6BF6tOn4g/qG3RNDP3/+lYnCOuw3AB1OrVOGcSA=";
+   };
  
-     nativeBuildInputs = [
--      cargo
-       rustPlatform.cargoSetupHook
-       rustPlatform.maturinBuildHook
--      rustc
-     ];
+-  patches = lib.optionals (lib.versionAtLeast python.version "3.14.1") [
+-    # Fix build with python 3.14.1
+-    (fetchpatch {
+-      url = "https://github.com/pydantic/pydantic/commit/53cb5f830207dd417d20e0e55aab2e6764f0d6fc.patch";
+-      hash = "sha256-Y1Ob1Ei0rrw0ua+0F5L2iE2r2RdpI9DI2xuiu9pLr5Y=";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed -i "/--benchmark/d" pyproject.toml
+   '';
+@@ -68,15 +62,19 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     cloudpickle
+     dirty-equals
++    hypothesis
++    (inline-snapshot.overridePythonAttrs { doCheck = false; })
+     jsonschema
+     pytest-mock
+     pytest-run-parallel
++    pytest-timeout
+     pytestCheckHook
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
  
-     dependencies = [ typing-extensions ];
-@@ -64,9 +67,8 @@ let
-     ];
+   disabledTestPaths = [
+     "tests/benchmarks"
++    "tests/pydantic_core/benchmarks"
  
-     meta = {
--      changelog = "https://github.com/pydantic/pydantic-core/releases/tag/${src.tag}";
-       description = "Core validation logic for pydantic written in rust";
--      homepage = "https://github.com/pydantic/pydantic-core";
-+      homepage = "https://github.com/pydantic/pydantic/tree/main/pydantic-core";
-       license = lib.licenses.mit;
-       inherit (pydantic.meta) maintainers;
-     };
+     # avoid cyclic dependency
+     "tests/test_docs.py"
