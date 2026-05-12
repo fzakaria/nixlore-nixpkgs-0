@@ -1,58 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-language-tools: 0.10.4 -> 0.10.7
-Date: Tue, 12 May 2026 08:35:37 +0000
-Message-ID: <519303.patch.1b3291df7eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <519303@nixpkgs.nixlore.dev>
-References: <519303@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_25.11]_ocamlPackages.ca-certs:_1.0.1_?= =?utf-8?q?=E2=86=92_1.0.3?=
+Date: Tue, 12 May 2026 08:36:55 +0000
+Message-ID: <519304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519303/commits/1b3291df7eb62ce5a0f579018396c8355f92dc7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519304
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/gplane.wasm-language-tools/default.nix       | 4 ++--
- pkgs/by-name/wa/wasm-language-tools/package.nix             | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/editors/vscode/extensions/gplane.wasm-language-tools/default.nix b/pkgs/applications/editors/vscode/extensions/gplane.wasm-language-tools/default.nix
-index fe6f30fa0b53..543b8ef5fa53 100644
---- a/pkgs/applications/editors/vscode/extensions/gplane.wasm-language-tools/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/gplane.wasm-language-tools/default.nix
-@@ -14,8 +14,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "gplane";
-     name = "wasm-language-tools";
--    version = "1.16.0";
--    hash = "sha256-H2exVPaF8tYdpXBcooFi5bysp85OLOwxbKrB3HJes0Y=";
-+    version = "1.20.0";
-+    hash = "sha256-AXLwEp6uospVZwd2NxLEfABsNQOt1uRJTQ4HMTXbrJc=";
-   };
- 
-   buildPhase = ''
-diff --git a/pkgs/by-name/wa/wasm-language-tools/package.nix b/pkgs/by-name/wa/wasm-language-tools/package.nix
-index 028de3651040..904bb262eab3 100644
---- a/pkgs/by-name/wa/wasm-language-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-language-tools/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasm-language-tools";
--  version = "0.10.4";
-+  version = "0.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "g-plane";
-     repo = "wasm-language-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0E4bifmjx0sr9pp8vycqS0EcTI73A90hiyLTAlkw954=";
-+    hash = "sha256-iPZAF4BJ+uVUADsltJpkjc1O1X4dJOIQB5V6Nv5L3TU=";
-   };
- 
--  cargoHash = "sha256-nN07OSzq29Z08o0s5ozGQAI0Dh/125UmFO7G+28B8Qc=";
-+  cargoHash = "sha256-KrKtTcQFVHaaxTxozszH7V3qkOK/EVrCk17OWGkJa3E=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/wat_server";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519304
+base-commit: ce0a89a655e0b9d7507edc6fc34c0688a67a736b
