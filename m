@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: perseus
-Date: Wed, 13 May 2026 18:32:32 +0000
-Message-ID: <497618.closed.1778697152@nixpkgs.nixlore.dev>
-In-Reply-To: <497618@nixpkgs.nixlore.dev>
-References: <497618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase{,-gui}: 6.5.1 -> 6.6.3
+Date: Wed, 13 May 2026 21:20:25 +0000
+Message-ID: <497751.c4445297553@nixpkgs.nixlore.dev>
+In-Reply-To: <497751@nixpkgs.nixlore.dev>
+References: <497751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497618
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497751#issuecomment-4445297553
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The commit name should reference the correct version :)
