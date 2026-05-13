@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serpl: 0.3.4 -> 0.3.5
-Date: Wed, 13 May 2026 19:59:32 +0000
-Message-ID: <519736.r4284937610@nixpkgs.nixlore.dev>
-In-Reply-To: <519736@nixpkgs.nixlore.dev>
-References: <519736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.redhat.ansible: 26.4.6 -> 26.5.0
+Date: Wed, 13 May 2026 19:59:50 +0000
+Message-ID: <519738.r4284939466@nixpkgs.nixlore.dev>
+In-Reply-To: <519738@nixpkgs.nixlore.dev>
+References: <519738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519736#pullrequestreview-4284937610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519738#pullrequestreview-4284939466
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
