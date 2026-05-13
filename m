@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: fix gdk-pixbuf-loader on Darwin
-Date: Wed, 13 May 2026 19:24:31 +0000
-Message-ID: <516039.r4284713731@nixpkgs.nixlore.dev>
-In-Reply-To: <516039@nixpkgs.nixlore.dev>
-References: <516039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] laszip: 3.4.4 -> 3.5.0, adopt
+Date: Wed, 13 May 2026 20:59:47 +0000
+Message-ID: <515979.c4445168303@nixpkgs.nixlore.dev>
+In-Reply-To: <515979@nixpkgs.nixlore.dev>
+References: <515979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516039#pullrequestreview-4284713731
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515979#issuecomment-4445168303
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@SuperSandro2000 sorry if I haven't communicated this clearly but the build is currently broken on darwin (this is a regression). Due to some `cflags`. Could you remove it from the merge-queue please?
