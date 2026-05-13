@@ -1,24 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complgen: 0.9.1 -> 0.10.0
-Date: Wed, 13 May 2026 11:40:56 +0000
-Message-ID: <519721.r4281140510@nixpkgs.nixlore.dev>
-In-Reply-To: <519721@nixpkgs.nixlore.dev>
-References: <519721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 26.4.0 -> 26.5.2
+Date: Wed, 13 May 2026 11:40:57 +0000
+Message-ID: <519756.c4440562796@nixpkgs.nixlore.dev>
+In-Reply-To: <519756@nixpkgs.nixlore.dev>
+References: <519756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519721#pullrequestreview-4281140510
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519756#issuecomment-4440562796
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-changelog: https://github.com/adaszko/complgen/releases/tag/v0.10.0
-diff: https://github.com/adaszko/complgen/compare/v0.9.1...v0.10.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Complgen built fine on native `x86_64-darwin` for me. Failure is probably just flaky.
+Command: `nixpkgs-review pr 519756`
+Commit: `625fd050f204040ca0f74487f5fa7049f0b4c385`
 
-@NixOS/nixpkgs-merge-bot merge
+---
+### `aarch64-darwin`
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- actual-server
