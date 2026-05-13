@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asf-search: skip tests with missing helper and network access
-Date: Wed, 13 May 2026 07:46:47 +0000
-Message-ID: <519272.merged.1778658407@nixpkgs.nixlore.dev>
-In-Reply-To: <519272@nixpkgs.nixlore.dev>
-References: <519272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.138 -> 2.1.139
+Date: Wed, 13 May 2026 08:03:59 +0000
+Message-ID: <519177.c4438730390@nixpkgs.nixlore.dev>
+In-Reply-To: <519177@nixpkgs.nixlore.dev>
+References: <519177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519272
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519177#issuecomment-4438730390
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b42809cf0ea26d298e5601cb49db47bbac786c6.
+Superseded by #519672, which bumps to 2.1.140.
