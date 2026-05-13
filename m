@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] laszip: 3.4.4 -> 3.5.0, adopt
-Date: Wed, 13 May 2026 20:59:47 +0000
-Message-ID: <515979.c4445168303@nixpkgs.nixlore.dev>
-In-Reply-To: <515979@nixpkgs.nixlore.dev>
-References: <515979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 26.2 -> 26.3
+Date: Wed, 13 May 2026 21:00:46 +0000
+Message-ID: <516009.merged.1778706046@nixpkgs.nixlore.dev>
+In-Reply-To: <516009@nixpkgs.nixlore.dev>
+References: <516009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515979#issuecomment-4445168303
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516009
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 sorry if I haven't communicated this clearly but the build is currently broken on darwin (this is a regression). Due to some `cflags`. Could you remove it from the merge-queue please?
+Merged into master as 56abfa3c0ef35f0ac99fb616f1e6dcb554843b4a.
