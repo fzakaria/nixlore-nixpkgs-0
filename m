@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: 4.1.2-unstable-2025-09-06 -> 4.1.4
-Date: Wed, 13 May 2026 09:17:54 +0000
-Message-ID: <519542.c4439325826@nixpkgs.nixlore.dev>
-In-Reply-To: <519542@nixpkgs.nixlore.dev>
-References: <519542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 150.0.2 -> 150.0.3
+Date: Wed, 13 May 2026 09:20:33 +0000
+Message-ID: <519548.c4439351783@nixpkgs.nixlore.dev>
+In-Reply-To: <519548@nixpkgs.nixlore.dev>
+References: <519548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519542#issuecomment-4439325826
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519548#issuecomment-4439351783
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports to anything that has 7.0 kernels
+@NixOS/nixpkgs-merge-bot merge
