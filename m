@@ -1,25 +1,17 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_4: 2.4.1 -> 2.4.2
-Date: Wed, 13 May 2026 08:49:59 +0000
-Message-ID: <519604.c4439077890@nixpkgs.nixlore.dev>
-In-Reply-To: <519604@nixpkgs.nixlore.dev>
-References: <519604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zeroclaw: 0.5.1 -> 0.7.5; update maintainer
+Date: Wed, 13 May 2026 08:50:18 +0000
+Message-ID: <519665.r4279914918@nixpkgs.nixlore.dev>
+In-Reply-To: <519665@nixpkgs.nixlore.dev>
+References: <519665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604#issuecomment-4439077890
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665#pullrequestreview-4279914918
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> handle this by increasing the kernelMinSupportedMajorMinor to 5.14
+Approved.
 
-that will work, along with a comment noting that this is a temporary workaround, and a link to https://github.com/openzfs/zfs/issues/18528
-
-> Or patch the kernel with this commit that introduced the function? There shouldn't be any regressions, right?
-
-you never know with these things, let's aim for the safer option above
-
-> The unavailability of zfs in a version that's officially deemed compatible with 7.0 is blocking kernel 7 adoption, after all.
-
-yup, that's fair; the 7.0 tests pass, after all
+Reviewed-by: drupol <drupol@users.noreply.github.com>
