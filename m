@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "lnk3" <lnk3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] discord: enable strictDeps
-Date: Wed, 13 May 2026 09:37:10 +0000
-Message-ID: <519731.merged.1778665030@nixpkgs.nixlore.dev>
-In-Reply-To: <519731@nixpkgs.nixlore.dev>
-References: <519731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] appimageTools.wrapType2: fnOrAttrs argument support
+Date: Wed, 13 May 2026 09:40:54 +0000
+Message-ID: <519730.c4439542138@nixpkgs.nixlore.dev>
+In-Reply-To: <519730@nixpkgs.nixlore.dev>
+References: <519730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519731
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519730#issuecomment-4439542138
+X-GitHub-Login: lnk3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as dea99d1a58267518cee2bf6b84439168af9fae26.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519730`
+Commit: `cf7b62c290bb162418b5f55533d2b622edd546d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
