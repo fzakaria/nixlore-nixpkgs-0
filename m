@@ -1,185 +1,367 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] yaziPlugins: update on 2026-05-13
-Date: Wed, 13 May 2026 15:08:00 +0000
-Message-ID: <519819.patch.7a1811364626@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yaziPlugins: fix versioning scheme
+Date: Wed, 13 May 2026 15:08:01 +0000
+Message-ID: <519819.patch.dc18288e1a9a@nixpkgs.nixlore.dev>
 In-Reply-To: <519819@nixpkgs.nixlore.dev>
 References: <519819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519819/commits/7a1811364626eb0667d619ebd75243f6db455aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519819/commits/dc18288e1a9a830963b372fdca1a876b3d22d5b8
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- clipboard: 0-unstable-2026-04-24 → 0-unstable-2026-05-10
-  Compare: https://github.com/XYenon/clipboard.yazi/compare/d6fc53152a20aebad8dc6e2550940f7efe226838...68b506d9a9c2c5dde01a078a589520f551d05fe5
-- lazygit: 0-unstable-2026-03-12 → 0-unstable-2026-05-02
-  Compare: https://github.com/Lil-Dank/lazygit.yazi/compare/8c4086c813c5856ab9571ae9142ed7d40ed3211e...e73fd74c2af3300368b33da1cfbab6a8649a41a8
-- split-tabs: 0-unstable-2026-04-13 → 0-unstable-2026-05-13
-  Compare: https://github.com/terrakok/split-tabs.yazi/compare/6c0931840d764bffa0c38677b6a84e69928e283f...ca95efc94a3a62e6e58c741f60801c1a0ddba1a6
-- sshfs: 2.0.0-unstable-2026-04-15 → 2.1.0
-  Compare: https://github.com/uhs-robert/sshfs.yazi/compare/7ba17a8c8498fca9f0a9c437704e74b56d96ed96...b770d7323af8847e13c0b8af18044493e7b43a1f
-- sudo: 0-unstable-2025-11-05 → 0-unstable-2026-05-07
-  Compare: https://github.com/TD-Sky/sudo.yazi/compare/86205aa8044f10b02471be1087f3381bbadc967e...afd61cedbcd13c549c552766755645069561d28c
-- toggle-pane: 25.5.31-unstable-2025-06-18 → 0-unstable-2026-05-07
-  Compare: https://github.com/yazi-rs/plugins/compare/86d28e4fb4f25f36cc501b8cb0badb37a6b14263...4ffa48f33465c22cce48c5d506295a3eb27c1979
-- yafg: 0-unstable-2026-01-10 → 0-unstable-2026-05-06
-  Compare: https://github.com/XYenon/yafg.yazi/compare/dd03b133d6cd1ff92368360558da193517169f9e...e6ba85125bfa4e3a60ef28b70949299712103b2a
+Follow nixpkgs standard of tag/release based versioning of repository
+itself, stop using yazi versioning.
 ---
- pkgs/by-name/ya/yazi/plugins/clipboard/default.nix   | 6 +++---
- pkgs/by-name/ya/yazi/plugins/lazygit/default.nix     | 6 +++---
- pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix  | 6 +++---
- pkgs/by-name/ya/yazi/plugins/sshfs/default.nix       | 6 +++---
- pkgs/by-name/ya/yazi/plugins/sudo/default.nix        | 6 +++---
- pkgs/by-name/ya/yazi/plugins/toggle-pane/default.nix | 6 +++---
- pkgs/by-name/ya/yazi/plugins/yafg/default.nix        | 6 +++---
- 7 files changed, 21 insertions(+), 21 deletions(-)
+ pkgs/by-name/ya/yazi/plugins/bypass/default.nix               | 2 +-
+ pkgs/by-name/ya/yazi/plugins/chmod/default.nix                | 2 +-
+ .../by-name/ya/yazi/plugins/close-and-restore-tab/default.nix | 2 +-
+ pkgs/by-name/ya/yazi/plugins/compress/default.nix             | 4 ++--
+ pkgs/by-name/ya/yazi/plugins/convert/default.nix              | 2 +-
+ pkgs/by-name/ya/yazi/plugins/diff/default.nix                 | 2 +-
+ pkgs/by-name/ya/yazi/plugins/full-border/default.nix          | 2 +-
+ pkgs/by-name/ya/yazi/plugins/git/default.nix                  | 2 +-
+ pkgs/by-name/ya/yazi/plugins/gvfs/default.nix                 | 2 +-
+ pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix         | 2 +-
+ pkgs/by-name/ya/yazi/plugins/lsar/default.nix                 | 2 +-
+ pkgs/by-name/ya/yazi/plugins/mactag/default.nix               | 2 +-
+ pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix            | 2 +-
+ pkgs/by-name/ya/yazi/plugins/mount/default.nix                | 2 +-
+ pkgs/by-name/ya/yazi/plugins/office/default.nix               | 2 +-
+ pkgs/by-name/ya/yazi/plugins/piper/default.nix                | 2 +-
+ pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix     | 2 +-
+ pkgs/by-name/ya/yazi/plugins/restore/default.nix              | 2 +-
+ pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix          | 2 +-
+ pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix         | 2 +-
+ pkgs/by-name/ya/yazi/plugins/smart-paste/default.nix          | 2 +-
+ pkgs/by-name/ya/yazi/plugins/starship/default.nix             | 2 +-
+ pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix            | 2 +-
+ pkgs/by-name/ya/yazi/plugins/yatline/default.nix              | 4 ++--
+ 24 files changed, 26 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix b/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
-index b3b3ead59157..7c707e014e94 100644
---- a/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/by-name/ya/yazi/plugins/bypass/default.nix b/pkgs/by-name/ya/yazi/plugins/bypass/default.nix
+index e268db5441af..785193f71016 100644
+--- a/pkgs/by-name/ya/yazi/plugins/bypass/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/bypass/default.nix
+@@ -5,7 +5,7 @@
  }:
  mkYaziPlugin {
-   pname = "clipboard.yazi";
--  version = "0-unstable-2026-04-24";
-+  version = "0-unstable-2026-05-10";
+   pname = "bypass.yazi";
+-  version = "25.3.2-unstable-2025-06-01";
++  version = "0-unstable-2025-06-01";
  
    src = fetchFromGitHub {
-     owner = "XYenon";
-     repo = "clipboard.yazi";
--    rev = "d6fc53152a20aebad8dc6e2550940f7efe226838";
--    hash = "sha256-6jlMzVPgkbQRwVbfUCEtXVWLxBKdPymQeHVoh5z9mO8=";
-+    rev = "68b506d9a9c2c5dde01a078a589520f551d05fe5";
-+    hash = "sha256-jNBwkcFb9i5Z6BSMfkTOyrK7HZohAT/yB3cxcCOG54w=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ya/yazi/plugins/lazygit/default.nix b/pkgs/by-name/ya/yazi/plugins/lazygit/default.nix
-index f3abdcbc89a7..a548405ff8ba 100644
---- a/pkgs/by-name/ya/yazi/plugins/lazygit/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/lazygit/default.nix
-@@ -5,13 +5,13 @@
+     owner = "Rolv-Apneseth";
+diff --git a/pkgs/by-name/ya/yazi/plugins/chmod/default.nix b/pkgs/by-name/ya/yazi/plugins/chmod/default.nix
+index 5138920721c4..9ad1462cdbc8 100644
+--- a/pkgs/by-name/ya/yazi/plugins/chmod/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/chmod/default.nix
+@@ -5,7 +5,7 @@
  }:
  mkYaziPlugin {
-   pname = "lazygit.yazi";
--  version = "0-unstable-2026-03-12";
-+  version = "0-unstable-2026-05-02";
- 
-   src = fetchFromGitHub {
-     owner = "Lil-Dank";
-     repo = "lazygit.yazi";
--    rev = "8c4086c813c5856ab9571ae9142ed7d40ed3211e";
--    hash = "sha256-YpRWnR5fEXzHY9yBFNKy1NvTzHa8B1UhS2Qrfe9+Tpg=";
-+    rev = "e73fd74c2af3300368b33da1cfbab6a8649a41a8";
-+    hash = "sha256-KPvjXjYE0W4Q2xZiVfMwZbtalHt0FbgLtEK4sUWbYOI=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix b/pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix
-index d8542fdcb333..a15e5869cf6e 100644
---- a/pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/split-tabs/default.nix
-@@ -6,13 +6,13 @@
- 
- mkYaziPlugin {
-   pname = "split-tabs.yazi";
--  version = "0-unstable-2026-04-13";
-+  version = "0-unstable-2026-05-13";
- 
-   src = fetchFromGitHub {
-     owner = "terrakok";
-     repo = "split-tabs.yazi";
--    rev = "6c0931840d764bffa0c38677b6a84e69928e283f";
--    hash = "sha256-FqeXVVFk4+aXn8d+LLs8idRBkLLzRPeVol6vMCh6mQ4=";
-+    rev = "ca95efc94a3a62e6e58c741f60801c1a0ddba1a6";
-+    hash = "sha256-ic09opWZcoJ874bU2HN+5Y9mbnZEnvds+abqRQYuiYE=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ya/yazi/plugins/sshfs/default.nix b/pkgs/by-name/ya/yazi/plugins/sshfs/default.nix
-index afd6833bd08c..38278e8e4eb2 100644
---- a/pkgs/by-name/ya/yazi/plugins/sshfs/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/sshfs/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "sshfs.yazi";
--  version = "2.0.0-unstable-2026-04-15";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "uhs-robert";
-     repo = "sshfs.yazi";
--    rev = "7ba17a8c8498fca9f0a9c437704e74b56d96ed96";
--    hash = "sha256-TS3/xl8jbbCoF1LzPYvmG9BRqvlzPg4EZRErlL7S2/M=";
-+    tag = "v2.1.0";
-+    hash = "sha256-02LzKNptzs6o+YPGJRyYCly/Xqzi/5mvVBS+b28nY6U=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ya/yazi/plugins/sudo/default.nix b/pkgs/by-name/ya/yazi/plugins/sudo/default.nix
-index 22bc4af3eb35..29bb21a557b3 100644
---- a/pkgs/by-name/ya/yazi/plugins/sudo/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/sudo/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "sudo.yazi";
--  version = "0-unstable-2025-11-05";
-+  version = "0-unstable-2026-05-07";
- 
-   src = fetchFromGitHub {
-     owner = "TD-Sky";
-     repo = "sudo.yazi";
--    rev = "86205aa8044f10b02471be1087f3381bbadc967e";
--    hash = "sha256-mpQLij+Sg88RarCC+0u7JfZ2EqcX4gB7jvy8bfBt90w=";
-+    rev = "afd61cedbcd13c549c552766755645069561d28c";
-+    hash = "sha256-5wa4fdYo7wOXOzdrigWMtADZIL/7alG8Jw7r8iWz9yA=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ya/yazi/plugins/toggle-pane/default.nix b/pkgs/by-name/ya/yazi/plugins/toggle-pane/default.nix
-index c11e14011956..939c16325536 100644
---- a/pkgs/by-name/ya/yazi/plugins/toggle-pane/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/toggle-pane/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "toggle-pane.yazi";
--  version = "25.5.31-unstable-2025-06-18";
-+  version = "0-unstable-2026-05-07";
+   pname = "chmod.yazi";
+-  version = "26.1.22-unstable-2026-02-27";
++  version = "0-unstable-2026-02-27";
  
    src = fetchFromGitHub {
      owner = "yazi-rs";
-     repo = "plugins";
--    rev = "86d28e4fb4f25f36cc501b8cb0badb37a6b14263";
--    hash = "sha256-m/gJTDm0cVkIdcQ1ZJliPqBhNKoCW1FciLkuq7D1mxo=";
-+    rev = "4ffa48f33465c22cce48c5d506295a3eb27c1979";
-+    hash = "sha256-wr5QL493A175dRjYSyYpMMJax1RKWaZ3jAdFdL3XXTw=";
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ya/yazi/plugins/yafg/default.nix b/pkgs/by-name/ya/yazi/plugins/yafg/default.nix
-index 9caad715c4a2..d9ad954d73d2 100644
---- a/pkgs/by-name/ya/yazi/plugins/yafg/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/yafg/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/by-name/ya/yazi/plugins/close-and-restore-tab/default.nix b/pkgs/by-name/ya/yazi/plugins/close-and-restore-tab/default.nix
+index 5bb425b0d2cb..97551e90107d 100644
+--- a/pkgs/by-name/ya/yazi/plugins/close-and-restore-tab/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/close-and-restore-tab/default.nix
+@@ -5,7 +5,7 @@
  }:
  mkYaziPlugin {
-   pname = "yafg.yazi";
--  version = "0-unstable-2026-01-10";
-+  version = "0-unstable-2026-05-06";
+   pname = "close-and-restore-tab.yazi";
+-  version = "0-unstable-2026-04-22";
++  version = "0-unstable-2025-05-29";
  
    src = fetchFromGitHub {
-     owner = "XYenon";
-     repo = "yafg.yazi";
--    rev = "dd03b133d6cd1ff92368360558da193517169f9e";
--    hash = "sha256-xTZ+6KRr85A4QpPWAE9QN1AnUVnCw/tvRvsWOmmayao=";
-+    rev = "e6ba85125bfa4e3a60ef28b70949299712103b2a";
-+    hash = "sha256-IKQscTTirtfbsXKzCmaokPDrQZqXa4MSY2+6DbEQluU=";
+     owner = "MasouShizuka";
+diff --git a/pkgs/by-name/ya/yazi/plugins/compress/default.nix b/pkgs/by-name/ya/yazi/plugins/compress/default.nix
+index d86773d569b2..b79a44d66447 100644
+--- a/pkgs/by-name/ya/yazi/plugins/compress/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/compress/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ mkYaziPlugin {
+   pname = "compress.yazi";
+-  version = "25.12.29-unstable-2026-03-15";
++  version = "0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "KKV9";
+     repo = "compress.yazi";
+-    rev = "46a6b9f02ff2f8aced466a1f01a3fe241f1cd45f";
++    tag = "0.6";
+     hash = "sha256-Mby185FCJY6nqHcHDQu+D5SLk+wGcyeUHK8yAvrd4TM=";
    };
  
-   meta = {
+diff --git a/pkgs/by-name/ya/yazi/plugins/convert/default.nix b/pkgs/by-name/ya/yazi/plugins/convert/default.nix
+index c2413c30a459..974e3c091c92 100644
+--- a/pkgs/by-name/ya/yazi/plugins/convert/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/convert/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "convert.yazi";
+-  version = "0-unstable-2026-04-22";
++  version = "0-unstable-2025-06-28";
+ 
+   src = fetchFromGitHub {
+     owner = "atareao";
+diff --git a/pkgs/by-name/ya/yazi/plugins/diff/default.nix b/pkgs/by-name/ya/yazi/plugins/diff/default.nix
+index 91cad01652c3..e95b1bf31644 100644
+--- a/pkgs/by-name/ya/yazi/plugins/diff/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/diff/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "diff.yazi";
+-  version = "26.1.22-unstable-2026-01-24";
++  version = "0-unstable-2026-01-24";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/full-border/default.nix b/pkgs/by-name/ya/yazi/plugins/full-border/default.nix
+index 8e8e858cba13..4311dd9a6007 100644
+--- a/pkgs/by-name/ya/yazi/plugins/full-border/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/full-border/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "full-border.yazi";
+-  version = "25.2.26-unstable-2026-04-22";
++  version = "0-unstable-2026-04-22";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/git/default.nix b/pkgs/by-name/ya/yazi/plugins/git/default.nix
+index 7123d4b3f2c0..49c011ffe106 100644
+--- a/pkgs/by-name/ya/yazi/plugins/git/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/git/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "git.yazi";
+-  version = "26.1.22-unstable-2026-02-27";
++  version = "0-unstable-2026-02-27";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/gvfs/default.nix b/pkgs/by-name/ya/yazi/plugins/gvfs/default.nix
+index 3a7652c8b276..078da3e2925f 100644
+--- a/pkgs/by-name/ya/yazi/plugins/gvfs/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/gvfs/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "gvfs.yazi";
+-  version = "25.5.31-unstable-2026-03-29";
++  version = "0-unstable-2026-03-29";
+ 
+   src = fetchFromGitHub {
+     owner = "boydaihungst";
+diff --git a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
+index 8b4c7ba5e578..8f25f31fdb44 100644
+--- a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "jump-to-char.yazi";
+-  version = "25.5.31-unstable-2025-06-18";
++  version = "0-unstable-2025-06-18";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/lsar/default.nix b/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
+index 7587f0db6d45..edc8aff144a5 100644
+--- a/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "lsar.yazi";
+-  version = "26.1.22-unstable-2026-01-24";
++  version = "0-unstable-2026-01-24";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/mactag/default.nix b/pkgs/by-name/ya/yazi/plugins/mactag/default.nix
+index 5162d0384852..1fef4524019a 100644
+--- a/pkgs/by-name/ya/yazi/plugins/mactag/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/mactag/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "mactag.yazi";
+-  version = "26.1.22-unstable-2026-04-10";
++  version = "0-unstable-2026-04-10";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix b/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
+index c01d405f5b99..ef59d489e107 100644
+--- a/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "mediainfo.yazi";
+-  version = "26.1.22-unstable-2026-04-10";
++  version = "0-unstable-2026-04-10";
+ 
+   src = fetchFromGitHub {
+     owner = "boydaihungst";
+diff --git a/pkgs/by-name/ya/yazi/plugins/mount/default.nix b/pkgs/by-name/ya/yazi/plugins/mount/default.nix
+index 4a13b1103470..6f542ca83c1f 100644
+--- a/pkgs/by-name/ya/yazi/plugins/mount/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/mount/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "mount.yazi";
+-  version = "25.12.29-unstable-2026-04-09";
++  version = "0-unstable-2026-04-09";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/office/default.nix b/pkgs/by-name/ya/yazi/plugins/office/default.nix
+index 08d6f42d187d..d725827c88cc 100644
+--- a/pkgs/by-name/ya/yazi/plugins/office/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/office/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "office.yazi";
+-  version = "0-unstable-2026-04-22";
++  version = "0-unstable-2025-09-20";
+ 
+   src = fetchFromGitHub {
+     owner = "macydnah";
+diff --git a/pkgs/by-name/ya/yazi/plugins/piper/default.nix b/pkgs/by-name/ya/yazi/plugins/piper/default.nix
+index b5f35832915a..9ad5c00b1ea5 100644
+--- a/pkgs/by-name/ya/yazi/plugins/piper/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/piper/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "piper.yazi";
+-  version = "26.1.22-unstable-2026-01-24";
++  version = "0-unstable-2026-01-24";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix b/pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix
+index bc8b2a4a16dd..b426adadeb74 100644
+--- a/pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/relative-motions/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "relative-motions.yazi";
+-  version = "25.5.28-unstable-2025-07-09";
++  version = "0-unstable-2025-07-09";
+ 
+   src = fetchFromGitHub {
+     owner = "dedukun";
+diff --git a/pkgs/by-name/ya/yazi/plugins/restore/default.nix b/pkgs/by-name/ya/yazi/plugins/restore/default.nix
+index 0391e1e1dead..f74f703e9a35 100644
+--- a/pkgs/by-name/ya/yazi/plugins/restore/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/restore/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "restore.yazi";
+-  version = "25.5.31-unstable-2026-04-04";
++  version = "0-unstable-2026-04-04";
+ 
+   src = fetchFromGitHub {
+     owner = "boydaihungst";
+diff --git a/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix b/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
+index e1dbd7bd79f2..5ed0a25ff33e 100644
+--- a/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "smart-enter.yazi";
+-  version = "25.5.31-unstable-2025-06-18";
++  version = "0-unstable-2025-06-18";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix b/pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix
+index 409ec8875835..66717f54aeb2 100644
+--- a/pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "smart-filter.yazi";
+-  version = "25.12.29-unstable-2025-12-29";
++  version = "0-unstable-2025-12-29";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/smart-paste/default.nix b/pkgs/by-name/ya/yazi/plugins/smart-paste/default.nix
+index 0463f8ae3f71..379a47669414 100644
+--- a/pkgs/by-name/ya/yazi/plugins/smart-paste/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/smart-paste/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "smart-paste.yazi";
+-  version = "25.5.31-unstable-2025-06-18";
++  version = "0-unstable-2025-06-18";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/starship/default.nix b/pkgs/by-name/ya/yazi/plugins/starship/default.nix
+index 78670046e3c9..7f9f40d8a45e 100644
+--- a/pkgs/by-name/ya/yazi/plugins/starship/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/starship/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "starship.yazi";
+-  version = "25.4.8-unstable-2026-03-22";
++  version = "0-unstable-2026-03-22";
+ 
+   src = fetchFromGitHub {
+     owner = "Rolv-Apneseth";
+diff --git a/pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix b/pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix
+index 8f64eb90c992..9660b8ae78cf 100644
+--- a/pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ mkYaziPlugin {
+   pname = "vcs-files.yazi";
+-  version = "26.1.22-unstable-2026-04-10";
++  version = "0-unstable-2026-04-10";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+diff --git a/pkgs/by-name/ya/yazi/plugins/yatline/default.nix b/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
+index c89fd10e2518..aa46ae45eee8 100644
+--- a/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ mkYaziPlugin {
+   pname = "yatline.yazi";
+-  version = "25.12.29-unstable-2026-01-27";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "imsi32";
+     repo = "yatline.yazi";
+-    rev = "c5d4b487d6277dd68ea9d3c6537641bf4ae9cf8e";
++    tag = "v0.5.0";
+     hash = "sha256-HjTRAfUHs6vlEWKruQWeA2wT/Mcd+WEHM90egFTYcWQ=";
+   };
+ 
