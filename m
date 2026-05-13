@@ -1,48 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314Packages.torch: remove unused astunparse dependency
-Date: Wed, 13 May 2026 18:26:50 +0000
-Message-ID: <519874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.torch: remove unused astunparse dependency
+Date: Wed, 13 May 2026 18:26:51 +0000
+Message-ID: <519874.patch.10ef71939894@nixpkgs.nixlore.dev>
+In-Reply-To: <519874@nixpkgs.nixlore.dev>
+References: <519874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519874/commits/10ef71939894ab0510a56bee5d60288ff0bde950
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It was removed in https://github.com/pytorch/pytorch/commit/af3d06909400413801b726a96f3ff52b5ee9ebb5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519874
-base-commit: 661ba81d9dccdf94550ce820b404eda7b1e03495
+ pkgs/development/python-modules/torch/source/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index d9a475d7512e..c9246b236e2a 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -48,7 +48,6 @@
+   llvmPackages,
+ 
+   # dependencies
+-  astunparse,
+   binutils,
+   expecttest,
+   filelock,
+@@ -620,7 +619,6 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+     "sympy"
+   ];
+   dependencies = [
+-    astunparse
+     expecttest
+     filelock
+     fsspec
