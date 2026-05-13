@@ -1,57 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] splayer: 3.0.0 -> 3.0.0-beta.9
-Date: Wed, 13 May 2026 11:05:17 +0000
-Message-ID: <519750.patch.c02bcd2857a5@nixpkgs.nixlore.dev>
-In-Reply-To: <519750@nixpkgs.nixlore.dev>
-References: <519750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-esr-bin-unwrapped: 140.10.1esr -> 140.10.2esr
+Date: Wed, 13 May 2026 11:09:15 +0000
+Message-ID: <519751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519750/commits/c02bcd2857a5f3e16741f684c1aa082da11c307b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519751
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/splayer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #519314.
 
-diff --git a/pkgs/by-name/sp/splayer/package.nix b/pkgs/by-name/sp/splayer/package.nix
-index c9532cfabb7d..c938641116ca 100644
---- a/pkgs/by-name/sp/splayer/package.nix
-+++ b/pkgs/by-name/sp/splayer/package.nix
-@@ -25,14 +25,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "splayer";
--  version = "3.0.0";
-+  version = "3.0.0-beta.9";
- 
-   src = fetchFromGitHub {
-     owner = "imsyy";
-     repo = "SPlayer";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = false;
--    hash = "sha256-E29TJlp7nMokJbbi/YLuYf9qWmwvo/r4qQckKrVyumI=";
-+    hash = "sha256-+9F4ckATxRE+/PhMi5c1GVDq5V9QMOogCD9uT6QkREM=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-NaKI2369TlF8DDMy6Q3RUqb2B2/T756Zd6gu4ATz/yc=";
-+    hash = "sha256-Bme0gyCtJns/8P1jsEBeI72A2duzHQqk2KEGUYYiVjs=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-       version
-       src
-       ;
--    hash = "sha256-gd/5f3yraTQI5bu1VE6HHsGDeKJLR1oTm2H+pg1PAOA=";
-+    hash = "sha256-QKk1coOuZNaqKgvbBgorvOotHmTJ+YXTHBfyhF0L37E=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519751
+base-commit: 800574e544b01820a84e73499fa1b23a606473ea
