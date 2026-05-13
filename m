@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebridge: 2.0.1 -> 2.0.2
-Date: Wed, 13 May 2026 16:25:09 +0000
-Message-ID: <519844.patch.fefa65731726@nixpkgs.nixlore.dev>
-In-Reply-To: <519844@nixpkgs.nixlore.dev>
-References: <519844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] rucio: 38.5.1 -> 38.5.5
+Date: Wed, 13 May 2026 16:25:36 +0000
+Message-ID: <519835.c4443150381@nixpkgs.nixlore.dev>
+In-Reply-To: <519835@nixpkgs.nixlore.dev>
+References: <519835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519844/commits/fefa65731726f0a72f52166e5c6f4d074cee942a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519835#issuecomment-4443150381
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebridge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/homebridge/package.nix b/pkgs/by-name/ho/homebridge/package.nix
-index 43a82b3e2957..afc14f348b94 100644
---- a/pkgs/by-name/ho/homebridge/package.nix
-+++ b/pkgs/by-name/ho/homebridge/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "homebridge";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "homebridge";
-     repo = "homebridge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JHeyyPh2ePIrUhqfo1Cb4pNf+lB3ldE6NR0OunbLuKk=";
-+    hash = "sha256-bs7h9qHAWPNEqomTbit2LBtM5yLHQnFLjCMJ/ybHxHU=";
-   };
- 
--  npmDepsHash = "sha256-zJ9WPnhtC0rnyT5dqPfC/eg+TRlKlDDQW3XYx67pl5s=";
-+  npmDepsHash = "sha256-/1mIwWFa6L7bLao0/Q3I+nniVt5crVa8ufuvkYeoJUY=";
- 
-   meta = {
-     description = "Lightweight emulator of iOS HomeKit API";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519835`
+Commit: [`6035e0565a53f3f874a0fe1fb6d0c99495e2b7c3`](https://github.com/NixOS/nixpkgs/commit/6035e0565a53f3f874a0fe1fb6d0c99495e2b7c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6035e0565a53f3f874a0fe1fb6d0c99495e2b7c3..pull/519835/head))
+Merge: [`00f914dcf45580a8b81c110bc7bbd2961e740da5`](https://github.com/NixOS/nixpkgs/commit/00f914dcf45580a8b81c110bc7bbd2961e740da5)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/25811478153
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rucio (python312Packages.rucio)
+- rucio.dist (python312Packages.rucio.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rucio (python312Packages.rucio)
+- rucio.dist (python312Packages.rucio.dist)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- rucio (python312Packages.rucio)
+- rucio.dist (python312Packages.rucio.dist)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- rucio (python312Packages.rucio)
+- rucio.dist (python312Packages.rucio.dist)
