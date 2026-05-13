@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picocrypt-ng: 2.08 -> 2.09
-Date: Wed, 13 May 2026 20:45:31 +0000
-Message-ID: <519909.patch.fc62e28f2fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <519909@nixpkgs.nixlore.dev>
-References: <519909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.uarray: remove unused astunparse dependency
+Date: Wed, 13 May 2026 20:47:03 +0000
+Message-ID: <519872.c4445087383@nixpkgs.nixlore.dev>
+In-Reply-To: <519872@nixpkgs.nixlore.dev>
+References: <519872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519909/commits/fc62e28f2fcbe8e1e7a0d457c58e8a5103d57572
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519872#issuecomment-4445087383
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picocrypt-ng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/picocrypt-ng/package.nix b/pkgs/by-name/pi/picocrypt-ng/package.nix
-index 1cce6a166ae4..db87aefd62e9 100644
---- a/pkgs/by-name/pi/picocrypt-ng/package.nix
-+++ b/pkgs/by-name/pi/picocrypt-ng/package.nix
-@@ -16,18 +16,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "picocrypt-ng";
--  version = "2.08";
-+  version = "2.09";
- 
-   src = fetchFromGitHub {
-     owner = "Picocrypt-NG";
-     repo = "Picocrypt-NG";
-     tag = finalAttrs.version;
--    hash = "sha256-dXIJTpoupfmHtxhnqroQaxrcTsW07G4zxSib1vs1DaA=";
-+    hash = "sha256-s+93NoJ1O6/Af33pUobSA0kAhpw7W0IdA9H6CVxShQY=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src";
- 
--  vendorHash = "sha256-qluJIsd7g2UNYQwsDW7ugVzh5Z0xJkHe6OlMt04d/cc=";
-+  vendorHash = "sha256-2c8Q7+97jSGo8lwWOYBg76K04+TFXG1DdQzVMR8G7ik=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519872`
+Commit: `7f9e77bc789741deeb12e9024f6ec03d07b25e73`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.uarray
+- python313Packages.uarray.dist
+- python314Packages.uarray
+- python314Packages.uarray.dist
