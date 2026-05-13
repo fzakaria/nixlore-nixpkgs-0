@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update email address for vuks (#51289041)
-Date: Wed, 13 May 2026 21:36:12 +0000
-Message-ID: <519910.r4285528819@nixpkgs.nixlore.dev>
-In-Reply-To: <519910@nixpkgs.nixlore.dev>
-References: <519910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zeroclaw: 0.5.1 -> 0.7.5; update maintainer
+Date: Wed, 13 May 2026 21:36:32 +0000
+Message-ID: <519665.merged.1778708192@nixpkgs.nixlore.dev>
+In-Reply-To: <519665@nixpkgs.nixlore.dev>
+References: <519665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519910#pullrequestreview-4285528819
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 6c7f03d83d78519cc56be53c1e6194bab58c5d05.
