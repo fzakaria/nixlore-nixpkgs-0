@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-aws: 1.4.5 -> 1.4.6
-Date: Wed, 13 May 2026 16:06:20 +0000
-Message-ID: <519817.r4283370334@nixpkgs.nixlore.dev>
-In-Reply-To: <519817@nixpkgs.nixlore.dev>
-References: <519817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs_2_4: 2.4.1 -> 2.4.2
+Date: Wed, 13 May 2026 16:06:32 +0000
+Message-ID: <519604.c4442951152@nixpkgs.nixlore.dev>
+In-Reply-To: <519604@nixpkgs.nixlore.dev>
+References: <519604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519817#pullrequestreview-4283370334
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604#issuecomment-4442951152
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+I propose `fetchpatch2` :P
