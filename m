@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinniped: 0.45.0 -> 0.46.0
-Date: Wed, 13 May 2026 19:44:06 +0000
-Message-ID: <519135.r4284831477@nixpkgs.nixlore.dev>
-In-Reply-To: <519135@nixpkgs.nixlore.dev>
-References: <519135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.discloud.discloud: 2.29.5 -> 2.29.6
+Date: Wed, 13 May 2026 19:44:11 +0000
+Message-ID: <519279.merged.1778701451@nixpkgs.nixlore.dev>
+In-Reply-To: <519279@nixpkgs.nixlore.dev>
+References: <519279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519135#pullrequestreview-4284831477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519279
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as e99a8001c5e793ae672c215e71453c7d5596dbea.
