@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 2.1.1 -> 2.1.2
-Date: Wed, 13 May 2026 21:34:24 +0000
-Message-ID: <519920.merged.1778708064@nixpkgs.nixlore.dev>
-In-Reply-To: <519920@nixpkgs.nixlore.dev>
-References: <519920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyd: misc updates
+Date: Wed, 13 May 2026 21:34:31 +0000
+Message-ID: <519904.c4445380377@nixpkgs.nixlore.dev>
+In-Reply-To: <519904@nixpkgs.nixlore.dev>
+References: <519904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519920
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519904#issuecomment-4445380377
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74d0e97d5ec67fed91b7f236ac5ffc6cc0130fc7.
+Thanks for working with me (and helping get things into the actual repo) :)
