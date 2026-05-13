@@ -1,42 +1,42 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python3Packages.pyadjoint-ad: 2025.10.1 -> 2026.4.1
-Date: Wed, 13 May 2026 18:17:03 +0000
-Message-ID: <519873.patch.9f7fe9320ff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python3Packages.fenics-ufl: 2025.2.1 -> 2026.1.0
+Date: Wed, 13 May 2026 18:17:04 +0000
+Message-ID: <519873.patch.40a4176dff76@nixpkgs.nixlore.dev>
 In-Reply-To: <519873@nixpkgs.nixlore.dev>
 References: <519873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873/commits/9f7fe9320ff31836c6f946b8ef9efd85c853fe9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873/commits/40a4176dff767d76cf729976a811e1907103603c
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dolfin-adjoint/pyadjoint/compare/2025.10.1...2026.4.1
+Diff: https://github.com/FEniCS/ufl/compare/2025.2.1...2026.1.0
 
-Changelog: https://github.com/dolfin-adjoint/pyadjoint/releases/tag/2026.4.1
+Changelog: https://github.com/FEniCS/ufl/releases/tag/2026.1.0
 ---
- pkgs/development/python-modules/pyadjoint-ad/default.nix | 4 ++--
+ pkgs/development/python-modules/fenics-ufl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyadjoint-ad/default.nix b/pkgs/development/python-modules/pyadjoint-ad/default.nix
-index c20a2787f2f8..bc595c23d248 100644
---- a/pkgs/development/python-modules/pyadjoint-ad/default.nix
-+++ b/pkgs/development/python-modules/pyadjoint-ad/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/fenics-ufl/default.nix b/pkgs/development/python-modules/fenics-ufl/default.nix
+index 3770d4feff56..53cd87f976ce 100644
+--- a/pkgs/development/python-modules/fenics-ufl/default.nix
++++ b/pkgs/development/python-modules/fenics-ufl/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pyadjoint-ad";
--  version = "2025.10.1";
-+  version = "2026.4.1";
+   pname = "fenics-ufl";
+-  version = "2025.2.1";
++  version = "2026.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "dolfin-adjoint";
-     repo = "pyadjoint";
+     owner = "fenics";
+     repo = "ufl";
      tag = finalAttrs.version;
--    hash = "sha256-UI1eRB9hy4lb/s18NjaAyjH3HvDwRbRzk0ZuWxf1Uuc=";
-+    hash = "sha256-ChtZQ5MJeQt1CqAsFHTCwbIJrcwBKlNxSF5zi6pHLsA=";
+-    hash = "sha256-7hibe/oVueK5YORhA81641b5UcE4MVyQvgVD0Fngje4=";
++    hash = "sha256-FwU9QmkyYuUfxt4v8sHFv+YNHldx1g0e/TDezijTUb4=";
    };
  
    build-system = [
