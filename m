@@ -1,64 +1,45 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pocketbase: Account pre-hijacking via OAuth2 unverfied->verified autolinking upgrade
-Date: Wed, 13 May 2026 09:07:36 +0000
-Message-ID: <519717@nixpkgs.nixlore.dev>
+Subject: YAML::Syck versions before 1.38 for Perl has an out-of-bounds read
+Date: Wed, 13 May 2026 09:07:38 +0000
+Message-ID: <519718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519718
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44166](https://nvd.nist.gov/vuln/detail/CVE-2026-44166)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1554)
-- affected package maintainers: cc @thilobillerbeck, @dit7ya
+- [CVE-2026-5089](https://nvd.nist.gov/vuln/detail/CVE-2026-5089)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1555)
 
 ## Description
 
-Pocketbase is an open source web backend written in go. Prior to 0.22.42 and 0.37.4, in some situations, if an attacker knows the email address of the victim they can create and link an unverified PocketBase user in advance by authenticating with one of the OAuth2 app providers, e.g. "A". When the victim gets invited or decides to sign up to your app on their own with provider "B" (PocketBase OAuth2 auth requires to be with a different provider because we don't allow multiple OAuth2 accounts from the same provider to be associated to a single PocketBase user), the user created previously by the attacker will be autolinked, upgraded to "verified" and its old password reset. This vulnerability is fixed in 0.22.42 and 0.37.4.
+YAML::Syck versions before 1.38 for Perl  has an out-of-bounds read.
+
+The base60 (sexagesimal) parsing code in perl_syck.h has a buffer underflow bug in both int#base60 and float#base60 handlers. When processing the leftmost segment of a colon-separated value (e.g., the 1 in 1:30:45), the inner while loop can decrement a pointer past the start of the string buffer:
+
+    while ( colon >= ptr && *colon != ':' )
+    {
+        colon--;
+    }
+    if ( *colon == ':' ) *colon = '\0';  // colon may be ptr-1 here
+
+When no colon is found (final/leftmost segment), colon becomes ptr-1, and the subsequent *colon dereference reads one byte before the allocated buffer.
 
 ## References
 
-- [https://github.com/pocketbase/pocketbase/security/advisories/GHSA-pq7p-mc74-g65w](https://github.com/pocketbase/pocketbase/security/advisories/GHSA-pq7p-mc74-g65w) (`x_refsource_CONFIRM`)
-
-**6.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- https://metacpan.org/release/TODDR/YAML-Syck-1.38/changes (`release-notes`)
+- https://github.com/cpan-authors/YAML-Syck/issues/132 (`issue-tracking`)
+- https://github.com/cpan-authors/YAML-Syck/pull/133 (`issue-tracking`)
+- https://github.com/cpan-authors/YAML-Syck/commit/208a4d3bd1b5cdb4a791a6e3905bd6bd45e9d005.patch (`patch`)
+- http://www.openwall.com/lists/oss-security/2026/05/12/16
 
 Affected packages
-- `pocketbase` (0.33.0@nixos-25.11, 0.37.4@nixos-unstable)
+- `perlPackages.YAMLSyck` (1.36@nixos-25.11, 1.36@nixos-unstable)
+- `perl5Packages.YAMLSyck` (1.36@nixos-unstable)
+- `perl538Packages.YAMLSyck` (1.36@nixos-25.11)
+- `perl540Packages.YAMLSyck` (1.36@nixos-25.11)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519717
+GitHub: https://github.com/NixOS/nixpkgs/issues/519718
