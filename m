@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.jaxlib: update homepage
-Date: Wed, 13 May 2026 21:45:10 +0000
-Message-ID: <519878.merged.1778708710@nixpkgs.nixlore.dev>
-In-Reply-To: <519878@nixpkgs.nixlore.dev>
-References: <519878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.supabase: fix meta.description typo
+Date: Wed, 13 May 2026 21:45:12 +0000
+Message-ID: <519928.r4285591999@nixpkgs.nixlore.dev>
+In-Reply-To: <519928@nixpkgs.nixlore.dev>
+References: <519928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519878
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519928#pullrequestreview-4285591999
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 553f1b5cf19ffeeedcd05ffd650a9b56eb9c172b.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
