@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: enable strictDeps
-Date: Wed, 13 May 2026 09:27:43 +0000
-Message-ID: <509536.c4439422666@nixpkgs.nixlore.dev>
-In-Reply-To: <509536@nixpkgs.nixlore.dev>
-References: <509536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gupnp-tools: Work around `xmlIndentTreeOutput` deprecation
+Date: Wed, 13 May 2026 20:08:27 +0000
+Message-ID: <509245.r4284987532@nixpkgs.nixlore.dev>
+In-Reply-To: <509245@nixpkgs.nixlore.dev>
+References: <509245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509536#issuecomment-4439422666
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509245#pullrequestreview-4284987532
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #519731
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
