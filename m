@@ -1,27 +1,17 @@
-From: "albertchae" <albertchae@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inngest: init at 1.34.0
-Date: Wed, 13 May 2026 21:38:24 +0000
-Message-ID: <513849.c4445404771@nixpkgs.nixlore.dev>
-In-Reply-To: <513849@nixpkgs.nixlore.dev>
-References: <513849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stage-1: Fix inconsistency with fonts and no earlySetup
+Date: Wed, 13 May 2026 21:44:06 +0000
+Message-ID: <513860.r4285585062@nixpkgs.nixlore.dev>
+In-Reply-To: <513860@nixpkgs.nixlore.dev>
+References: <513860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513849#issuecomment-4445404771
-X-GitHub-Login: albertchae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513860#pullrequestreview-4285585062
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513849`
-Commit: `2a692a021d09edd83cbbd25b4eb19560ec504e68`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- inngest
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
