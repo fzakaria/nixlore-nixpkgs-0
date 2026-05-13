@@ -1,59 +1,28 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.138 -> 2.1.140
-Date: Wed, 13 May 2026 07:25:09 +0000
-Message-ID: <519672.c4438397630@nixpkgs.nixlore.dev>
-In-Reply-To: <519672@nixpkgs.nixlore.dev>
-References: <519672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pykickstart: 3.66 -> 3.72
+Date: Wed, 13 May 2026 07:26:49 +0000
+Message-ID: <519650.c4438412102@nixpkgs.nixlore.dev>
+In-Reply-To: <519650@nixpkgs.nixlore.dev>
+References: <519650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519672#issuecomment-4438397630
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519650#issuecomment-4438412102
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 519672`
-Commit: [`892c896f98f1ac71f05ae8306ec4e7b983151b65`](https://github.com/NixOS/nixpkgs/commit/892c896f98f1ac71f05ae8306ec4e7b983151b65) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/892c896f98f1ac71f05ae8306ec4e7b983151b65..pull/519672/head))
-Merge: [`98873d66a23298a46c9b198902832ed7563fff26`](https://github.com/NixOS/nixpkgs/commit/98873d66a23298a46c9b198902832ed7563fff26)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/25784462201
+Command: `nixpkgs-review pr 519650 --extra-nixpkgs-config '{ allowBroken = false; }'`
+Commit: `b6280b948df7624e54d256944b413a76b18a09af`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+- pykickstart
+- pykickstart.dist
