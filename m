@@ -1,235 +1,198 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.torch-bin: 2.11.0 -> 2.12.0
-Date: Wed, 13 May 2026 21:03:43 +0000
-Message-ID: <519914.patch.461de5c011cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.torchvision: 0.26.0 -> 0.27.0
+Date: Wed, 13 May 2026 21:03:44 +0000
+Message-ID: <519914.patch.fce521804d60@nixpkgs.nixlore.dev>
 In-Reply-To: <519914@nixpkgs.nixlore.dev>
 References: <519914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519914/commits/461de5c011cdf1015d26f7a5c9f4a25404e6d90e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519914/commits/fce521804d60d7e387aec1607c4302ca637a6af9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/pytorch/compare/v2.11.0...v2.12.0
+Diff: https://github.com/pytorch/vision/compare/v0.26.0...v0.27.0
 
-Changelog: https://github.com/pytorch/pytorch/releases/tag/v2.12.0
+Changelog: https://github.com/pytorch/vision/releases/tag/v0.27.0
 ---
- .../torch/bin/binary-hashes.nix               | 92 +++++++++----------
- .../python-modules/torch/bin/default.nix      | 23 ++++-
- .../python-modules/torch/bin/prefetch.sh      | 12 +--
- 3 files changed, 70 insertions(+), 57 deletions(-)
+ .../python-modules/torchvision/bin.nix        |  2 +-
+ .../torchvision/binary-hashes.nix             | 92 +++++++++----------
+ .../python-modules/torchvision/prefetch.sh    | 12 +--
+ 3 files changed, 53 insertions(+), 53 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/bin/binary-hashes.nix b/pkgs/development/python-modules/torch/bin/binary-hashes.nix
-index f521fbe1903a..d12619192470 100644
---- a/pkgs/development/python-modules/torch/bin/binary-hashes.nix
-+++ b/pkgs/development/python-modules/torch/bin/binary-hashes.nix
+diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
+index 47165f8cf40c..25e2b0bc2c5f 100644
+--- a/pkgs/development/python-modules/torchvision/bin.nix
++++ b/pkgs/development/python-modules/torchvision/bin.nix
+@@ -22,7 +22,7 @@ let
+   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
+   srcs = import ./binary-hashes.nix version;
+   unsupported = throw "Unsupported system";
+-  version = "0.26.0";
++  version = "0.27.0";
+ in
+ buildPythonPackage {
+   inherit version;
+diff --git a/pkgs/development/python-modules/torchvision/binary-hashes.nix b/pkgs/development/python-modules/torchvision/binary-hashes.nix
+index 4488399fede9..37e622879b4f 100644
+--- a/pkgs/development/python-modules/torchvision/binary-hashes.nix
++++ b/pkgs/development/python-modules/torchvision/binary-hashes.nix
 @@ -7,81 +7,81 @@
  
  version:
  builtins.getAttr version {
--  "2.11.0" = {
-+  "2.12.0" = {
+-  "0.26.0" = {
++  "0.27.0" = {
      x86_64-linux-310 = {
--      name = "torch-2.11.0+cu128-cp310-cp310-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl";
--      hash = "sha256-ctU/MXamnMIHEMTsuV99xMa6EMTk7aRbg5buee5A91o=";
-+      name = "torch-2.12.0+cu130-cp310-cp310-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu130/torch-2.12.0%2Bcu130-cp310-cp310-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-hFoXKaUq7HZh0bbauuiBXrFNurXHxnpf4LrxlKr6Ef4=";
+-      name = "torchvision-0.26.0-cp310-cp310-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchvision-0.26.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-9Ev8Ybm+gLz1KnYtNNo2POoxJdEMAfN+JxWDgDx7uXs=";
++      name = "torchvision-0.27.0-cp310-cp310-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu130/torchvision-0.27.0%2Bcu130-cp310-cp310-manylinux_2_28_x86_64.whl";
++      hash = "sha256-Xs5N8/Jq7zmBicaHP5vpW7FUhu8GTElx0WHhpkcMVqI=";
      };
      x86_64-linux-311 = {
--      name = "torch-2.11.0+cu128-cp311-cp311-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl";
--      hash = "sha256-yafKTHT64QpY5hdbSyzqlT+TIrtlYrvzOa1qBfUhkK0=";
-+      name = "torch-2.12.0+cu130-cp311-cp311-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu130/torch-2.12.0%2Bcu130-cp311-cp311-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-UDjwnuFhM5pSFF0Ab2BfYM6qc1Yn4uNRuTQZy6YGlsM=";
+-      name = "torchvision-0.26.0-cp311-cp311-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchvision-0.26.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-jyYp0FZXDJKbCh1Uc9nLAyC5C9oXZL2jU1U6csxrIGk=";
++      name = "torchvision-0.27.0-cp311-cp311-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu130/torchvision-0.27.0%2Bcu130-cp311-cp311-manylinux_2_28_x86_64.whl";
++      hash = "sha256-+QI3OY77jOcAG4DhhwySGzo3XZHIkrqLRkFfgIWjcR0=";
      };
      x86_64-linux-312 = {
--      name = "torch-2.11.0+cu128-cp312-cp312-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl";
--      hash = "sha256-0lLPl1+xjJSoUzYyOtQl9HPfVtqzWkSwA5m9cMejuZc=";
-+      name = "torch-2.12.0+cu130-cp312-cp312-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu130/torch-2.12.0%2Bcu130-cp312-cp312-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-n1EupRwXCnzBoEh8CPAVS3je+6TrhhnK0BMMhhXthSY=";
+-      name = "torchvision-0.26.0-cp312-cp312-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchvision-0.26.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-zPJrS2Wc/ObyIIy4MmBx1RxwIZo0hW399GjR4Zr1LA0=";
++      name = "torchvision-0.27.0-cp312-cp312-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu130/torchvision-0.27.0%2Bcu130-cp312-cp312-manylinux_2_28_x86_64.whl";
++      hash = "sha256-Zk3/RvrJenMMkKl2o3CuLK1SeA32rkD610vnfu6LRSg=";
      };
      x86_64-linux-313 = {
--      name = "torch-2.11.0+cu128-cp313-cp313-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl";
--      hash = "sha256-25ZLM8VQNacqs+IWIoevjxzCdgOcZdAVdAzIjCbc7fc=";
-+      name = "torch-2.12.0+cu130-cp313-cp313-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu130/torch-2.12.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-/l/vt4SjcNG6SVneboe807NUQQQKmb/+MvXNA7vINMA=";
+-      name = "torchvision-0.26.0-cp313-cp313-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchvision-0.26.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-yx9hhKe6MPukBYDhoBpmBKhsVeef3aGH9AEW7mgEQew=";
++      name = "torchvision-0.27.0-cp313-cp313-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu130/torchvision-0.27.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl";
++      hash = "sha256-r6QSjzcGa4OvnUJoQaUxR908II7+qJPJPcPrb6KvIoc=";
      };
      x86_64-linux-314 = {
--      name = "torch-2.11.0+cu128-cp314-cp314-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314-manylinux_2_28_x86_64.whl";
--      hash = "sha256-04moUGd/DSTa+uFXNkQDRCjY07nIC1HVW6Yv7X5sh3c=";
-+      name = "torch-2.12.0+cu130-cp314-cp314-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu130/torch-2.12.0%2Bcu130-cp314-cp314-manylinux_2_28_x86_64.whl";
-+      hash = "sha256-P/c2b2kZIy8JnvcCw+vTUJyRqzfDZ+QIyzeZxr7SFKQ=";
+-      name = "torchvision-0.26.0-cp314-cp314-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu128/torchvision-0.26.0%2Bcu128-cp314-cp314-manylinux_2_28_x86_64.whl";
+-      hash = "sha256-qsZHyRMPHyX1yPW8o9lc/Za9+sk6tUUpaQsIjmTk+mQ=";
++      name = "torchvision-0.27.0-cp314-cp314-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu130/torchvision-0.27.0%2Bcu130-cp314-cp314-manylinux_2_28_x86_64.whl";
++      hash = "sha256-dMLjPv/NrSV4AMF4+H8iz/MR7+cDdWiz/q57Thkc4gk=";
      };
      aarch64-darwin-310 = {
--      name = "torch-2.11.0-cp310-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0-cp310-cp310-macosx_11_0_arm64.whl";
--      hash = "sha256-kSCcfYokYLduj/Wyi3Yj2kqx0nR0t54d6D6VSHGYWv4=";
-+      name = "torch-2.12.0-cp310-none-macosx_14_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0-cp310-cp310-macosx_14_0_arm64.whl";
-+      hash = "sha256-GDS9mE+KL08WvfvuzKkUYYSyIKpGJ2v1dWc1tdrhKBI=";
+-      name = "torchvision-0.26.0-cp310-cp310-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0-cp310-cp310-macosx_11_0_arm64.whl";
+-      hash = "sha256-oG1HcqjhPncpBu1zbMU+xmOeXmBVT45fpsoWWqvrxGQ=";
++      name = "torchvision-0.27.0-cp310-cp310-macosx_14_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0-cp310-cp310-macosx_14_0_arm64.whl";
++      hash = "sha256-CCK1jSxdMlzQxxUrdErL0V+JjAdXLiz7cLB1qGWk9vk=";
      };
      aarch64-darwin-311 = {
--      name = "torch-2.11.0-cp311-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0-cp311-cp311-macosx_11_0_arm64.whl";
--      hash = "sha256-116tzZf+DcfNDu3E1yFSSEwZyyz+Rs5VdmyOEpEWQl8=";
-+      name = "torch-2.12.0-cp311-none-macosx_14_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0-cp311-cp311-macosx_14_0_arm64.whl";
-+      hash = "sha256-EIAv04O7/tZGIS52WnLDfSGFIF1PJusZeiVOisfdyyU=";
+-      name = "torchvision-0.26.0-cp311-cp311-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0-cp311-cp311-macosx_11_0_arm64.whl";
+-      hash = "sha256-Vb1q1K53vgG6Z6QQsFtR9TsNDuRfFG62oN+5AH5wqzw=";
++      name = "torchvision-0.27.0-cp311-cp311-macosx_14_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0-cp311-cp311-macosx_14_0_arm64.whl";
++      hash = "sha256-3wwWa2vffEf4joHotDvAhUUdXFDQxdFpG8R0wSJ9b+0=";
      };
      aarch64-darwin-312 = {
--      name = "torch-2.11.0-cp312-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0-cp312-cp312-macosx_11_0_arm64.whl";
--      hash = "sha256-Q7NRFoAshfuI2Z9KOWuL1Ecr/KHdguaUmeWk+bi04lI=";
-+      name = "torch-2.12.0-cp312-none-macosx_14_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0-cp312-cp312-macosx_14_0_arm64.whl";
-+      hash = "sha256-tBM535PUkUNeeQ/4vLrhwM53cXWIm/0SgdEZhieT5qI=";
+-      name = "torchvision-0.26.0-cp312-cp312-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0-cp312-cp312-macosx_11_0_arm64.whl";
+-      hash = "sha256-xAnhw/3r7Ho4NEZQhtvai/doDv95q/f9LxDGtZUgp6Q=";
++      name = "torchvision-0.27.0-cp312-cp312-macosx_14_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0-cp312-cp312-macosx_14_0_arm64.whl";
++      hash = "sha256-Gm3XQqFQZFEm354LLkSYdMHWNYl8dzsyLC4Gfpg4Lf4=";
      };
      aarch64-darwin-313 = {
--      name = "torch-2.11.0-cp313-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0-cp313-cp313-macosx_11_0_arm64.whl";
--      hash = "sha256-RC7J3HhZJWT9rWnPC+qp2i+Cq4EMy08TkDhpqQvz8V0=";
-+      name = "torch-2.12.0-cp313-none-macosx_14_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0-cp313-cp313-macosx_14_0_arm64.whl";
-+      hash = "sha256-kN1Yel9hv+EwcUi1geIIT8W8SgbiuQog6aNrgQh/8Ws=";
+-      name = "torchvision-0.26.0-cp313-cp313-macosx_12_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0-cp313-cp313-macosx_12_0_arm64.whl";
+-      hash = "sha256-XWPdQxYmkSWLGzUpuQQbrH1UyqN+rgkl+ZcQgmjL98Q=";
++      name = "torchvision-0.27.0-cp313-cp313-macosx_14_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0-cp313-cp313-macosx_14_0_arm64.whl";
++      hash = "sha256-Qdba5z4a8J+oLe1ZeuV/KiMUKFrN5UsliQqPjlG5mdc=";
      };
      aarch64-darwin-314 = {
--      name = "torch-2.11.0-cp314-cp314-macosx_14_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0-cp314-cp314-macosx_11_0_arm64.whl";
--      hash = "sha256-ByoNbkhl6LDcDb/m6+1o+uI1EkIig17wPlgU1BTYwBI=";
-+      name = "torch-2.12.0-cp314-cp314-macosx_14_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0-cp314-cp314-macosx_14_0_arm64.whl";
-+      hash = "sha256-99+uSlGRl9+gUOmNjjY3ig+1iZYlqHXCtURFAFouQE4=";
+-      name = "torchvision-0.26.0-cp314-cp314-macosx_12_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0-cp314-cp314-macosx_12_0_arm64.whl";
+-      hash = "sha256-62GATrnb6IxaKmxNqN7B2A0tCm8YyZnFJOMiZssevNM=";
++      name = "torchvision-0.27.0-cp314-cp314-macosx_14_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0-cp314-cp314-macosx_14_0_arm64.whl";
++      hash = "sha256-wfrA/Cp63ylIH8GTig54RcV7oRR6mGeEEJxNmPQ06ow=";
      };
      aarch64-linux-310 = {
--      name = "torch-2.11.0+cpu-cp310-cp310-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl";
--      hash = "sha256-x9uuOlzQpKPqt2B0K5vjvXkoIllIjPgxdhl87zHOFhA=";
-+      name = "torch-2.12.0+cpu-cp310-cp310-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-x0pEmtf5e4eXNLWk8QkqkbF4DizVJew2nCn9mHfvc8A=";
+-      name = "torchvision-0.26.0-cp310-cp310-linux_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-l9+ahZXc4lbS5t0Wu80caN0A7scS431LbseYVFPdwqo=";
++      name = "torchvision-0.27.0-cp310-cp310-linux_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl";
++      hash = "sha256-J5oFamQ29p92dnWx8dgrZ+ysoboYcbEc4K9HRKMkqiI=";
      };
      aarch64-linux-311 = {
--      name = "torch-2.11.0+cpu-cp311-cp311-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl";
--      hash = "sha256-RvuwqiV7t4Hvv61kj1sEXA4jJXO2YfFGFZPbYTQukJY=";
-+      name = "torch-2.12.0+cpu-cp311-cp311-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-Ts2OzbnqGv+l810QUBgJ1i3HE/feljXoCY52DdvrhSw=";
+-      name = "torchvision-0.26.0-cp311-cp311-linux_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-wR5VBB9rhKbE+yiYG5AUdaqBw4aVzOxt38xUw/qfrE8=";
++      name = "torchvision-0.27.0-cp311-cp311-linux_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl";
++      hash = "sha256-mdBdBx/zQwUzTuGFT17ffCdnuWuln+kudthKH6csjgY=";
      };
      aarch64-linux-312 = {
--      name = "torch-2.11.0+cpu-cp312-cp312-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl";
--      hash = "sha256-cOyyZZr2Nzt8UzbmkuZlYFsCAeoh/1Gq6kfh116mtao=";
-+      name = "torch-2.12.0+cpu-cp312-cp312-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-zi3biAsIE/zJGnN/CP3Zc6gRWnTGTMs06cCaeWS01Eg=";
+-      name = "torchvision-0.26.0-cp312-cp312-linux_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-F/C1QjMfyUIwtCFMbRI/A4r3Mw/YEBlgjA0kAvO8MHk=";
++      name = "torchvision-0.27.0-cp312-cp312-linux_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl";
++      hash = "sha256-Gwb0LUi2IJgRSSPYo/6fqGQYJxXbBlhKUVFV2wqo6zA=";
      };
      aarch64-linux-313 = {
--      name = "torch-2.11.0+cpu-cp313-cp313-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl";
--      hash = "sha256-SLPiGjEURazdCyfxODDiHZOt73DUch4FHp8Fm665uPk=";
-+      name = "torch-2.12.0+cpu-cp313-cp313-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-aLfd1NtGA6A+EG50xwmMjYyJQ9M8HlraAJykzYhXWcM=";
+-      name = "torchvision-0.26.0-cp313-cp313-linux_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-LpMq8SOjkTeBXf0VLGTMaD+ny9MnyWXoB8lyjHqklxo=";
++      name = "torchvision-0.27.0-cp313-cp313-linux_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl";
++      hash = "sha256-aQk7ZLJ2LEPfF74tsr4WMCmWPZC8PxgBUA/etyPlSDM=";
      };
      aarch64-linux-314 = {
--      name = "torch-2.11.0+cpu-cp314-cp314-manylinux_2_28_aarch64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl";
--      hash = "sha256-cWdvapqEu9OF4BAZi1H6HCMk+488USoy0sga9l9o9Mk=";
-+      name = "torch-2.12.0+cpu-cp314-cp314-manylinux_2_28_aarch64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl";
-+      hash = "sha256-eXwGY2d5LJLrl8r7p/0Mqo10VeYHik7ogGMAdzeNw3I=";
+-      name = "torchvision-0.26.0-cp314-cp314-linux_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchvision-0.26.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl";
+-      hash = "sha256-eFdsjVqGZd5sqqbnw6P7fKpdwRIDK6YOEpqeeKRGoDs=";
++      name = "torchvision-0.27.0-cp314-cp314-linux_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchvision-0.27.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl";
++      hash = "sha256-x+PFZiJ4q11k0VDMF2lAYOnOWHW4c5CU2t8HpLpFuQ4=";
      };
    };
  }
-diff --git a/pkgs/development/python-modules/torch/bin/default.nix b/pkgs/development/python-modules/torch/bin/default.nix
-index 14f9c523d3ef..f17261ccb712 100644
---- a/pkgs/development/python-modules/torch/bin/default.nix
-+++ b/pkgs/development/python-modules/torch/bin/default.nix
-@@ -38,10 +38,11 @@ let
-   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-   srcs = import ./binary-hashes.nix version;
-   unsupported = throw "Unsupported system";
--  version = "2.11.0";
-+  version = "2.12.0";
- in
- buildPythonPackage {
-   inherit version;
-+  __structuredAttrs = true;
- 
-   pname = "torch";
-   # Don't forget to update torch to the same version.
-@@ -92,10 +93,11 @@ buildPythonPackage {
- 
-   pythonRemoveDeps = [
-     "cuda-toolkit"
--    "nvidia-cudnn-cu12"
--    "nvidia-cusparselt-cu12"
--    "nvidia-nccl-cu12"
--    "nvidia-nvshmem-cu12"
-+    "nvidia-cublas"
-+    "nvidia-cudnn-cu13"
-+    "nvidia-cusparselt-cu13"
-+    "nvidia-nccl-cu13"
-+    "nvidia-nvshmem-cu13"
-   ];
-   dependencies = [
-     filelock
-@@ -178,5 +180,16 @@ buildPythonPackage {
-       GaetanLepage
-       junjihashimoto
-     ];
-+    # cuda-bindings<14,>=13.0.3 not satisfied by version 12.9.7
-+    problems = lib.optionalAttrs (lib.versionOlder cuda-bindings.version "13.0.3") {
-+      unsupported-cuda-version = {
-+        message = ''
-+          cudaPackages is too old (${cudaPackages.cudaMajorMinorVersion}).
-+          PyTorch expects cuda-bindings>=13.0.3, current is ${cuda-bindings.version}.
-+          Please override cudaPackages with a more recent version.
-+        '';
-+        kind = "broken";
-+      };
-+    };
-   };
- }
-diff --git a/pkgs/development/python-modules/torch/bin/prefetch.sh b/pkgs/development/python-modules/torch/bin/prefetch.sh
-index bf649d504e5a..8d9ae2e1367f 100755
---- a/pkgs/development/python-modules/torch/bin/prefetch.sh
-+++ b/pkgs/development/python-modules/torch/bin/prefetch.sh
+diff --git a/pkgs/development/python-modules/torchvision/prefetch.sh b/pkgs/development/python-modules/torchvision/prefetch.sh
+index 6285ab06fed8..78975139c8bf 100755
+--- a/pkgs/development/python-modules/torchvision/prefetch.sh
++++ b/pkgs/development/python-modules/torchvision/prefetch.sh
 @@ -5,7 +5,7 @@ set -eou pipefail
  
  version=$1
  
 -linux_cuda_version="cu128"
 +linux_cuda_version="cu130"
- linux_cuda_bucket="https://download.pytorch.org/whl/${linux_cuda_version}"
- linux_cpu_bucket="https://download.pytorch.org/whl/cpu"
- darwin_bucket="https://download.pytorch.org/whl/cpu"
-@@ -16,11 +16,11 @@ url_and_key_list=(
-   "x86_64-linux-312 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp312-cp312-manylinux_2_28_x86_64.whl torch-${version}+${linux_cuda_version}-cp312-cp312-linux_x86_64.whl"
-   "x86_64-linux-313 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp313-cp313-manylinux_2_28_x86_64.whl torch-${version}+${linux_cuda_version}-cp313-cp313-linux_x86_64.whl"
-   "x86_64-linux-314 $linux_cuda_bucket/torch-${version}%2B${linux_cuda_version}-cp314-cp314-manylinux_2_28_x86_64.whl torch-${version}+${linux_cuda_version}-cp314-cp314-linux_x86_64.whl"
--  "aarch64-darwin-310 $darwin_bucket/torch-${version}-cp310-cp310-macosx_11_0_arm64.whl torch-${version}-cp310-none-macosx_11_0_arm64.whl"
--  "aarch64-darwin-311 $darwin_bucket/torch-${version}-cp311-cp311-macosx_11_0_arm64.whl torch-${version}-cp311-none-macosx_11_0_arm64.whl"
--  "aarch64-darwin-312 $darwin_bucket/torch-${version}-cp312-cp312-macosx_11_0_arm64.whl torch-${version}-cp312-none-macosx_11_0_arm64.whl"
--  "aarch64-darwin-313 $darwin_bucket/torch-${version}-cp313-cp313-macosx_11_0_arm64.whl torch-${version}-cp313-none-macosx_11_0_arm64.whl"
--  "aarch64-darwin-314 $darwin_bucket/torch-${version}-cp314-cp314-macosx_11_0_arm64.whl torch-${version}-cp314-cp314-macosx_14_0_arm64.whl"
-+  "aarch64-darwin-310 $darwin_bucket/torch-${version}-cp310-cp310-macosx_14_0_arm64.whl torch-${version}-cp310-none-macosx_14_0_arm64.whl"
-+  "aarch64-darwin-311 $darwin_bucket/torch-${version}-cp311-cp311-macosx_14_0_arm64.whl torch-${version}-cp311-none-macosx_14_0_arm64.whl"
-+  "aarch64-darwin-312 $darwin_bucket/torch-${version}-cp312-cp312-macosx_14_0_arm64.whl torch-${version}-cp312-none-macosx_14_0_arm64.whl"
-+  "aarch64-darwin-313 $darwin_bucket/torch-${version}-cp313-cp313-macosx_14_0_arm64.whl torch-${version}-cp313-none-macosx_14_0_arm64.whl"
-+  "aarch64-darwin-314 $darwin_bucket/torch-${version}-cp314-cp314-macosx_14_0_arm64.whl torch-${version}-cp314-cp314-macosx_14_0_arm64.whl"
-   "aarch64-linux-310 $linux_cpu_bucket/torch-${version}%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl torch-${version}+cpu-cp310-cp310-manylinux_2_28_aarch64.whl"
-   "aarch64-linux-311 $linux_cpu_bucket/torch-${version}%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl torch-${version}+cpu-cp311-cp311-manylinux_2_28_aarch64.whl"
-   "aarch64-linux-312 $linux_cpu_bucket/torch-${version}%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl torch-${version}+cpu-cp312-cp312-manylinux_2_28_aarch64.whl"
+ linux_bucket="https://download.pytorch.org/whl/${linux_cuda_version}"
+ cpu_bucket="https://download.pytorch.org/whl/cpu"
+ 
+@@ -15,11 +15,11 @@ url_and_key_list=(
+   "x86_64-linux-312 $linux_bucket/torchvision-${version}%2B${linux_cuda_version}-cp312-cp312-manylinux_2_28_x86_64.whl torchvision-${version}-cp312-cp312-linux_x86_64.whl"
+   "x86_64-linux-313 $linux_bucket/torchvision-${version}%2B${linux_cuda_version}-cp313-cp313-manylinux_2_28_x86_64.whl torchvision-${version}-cp313-cp313-linux_x86_64.whl"
+   "x86_64-linux-314 $linux_bucket/torchvision-${version}%2B${linux_cuda_version}-cp314-cp314-manylinux_2_28_x86_64.whl torchvision-${version}-cp314-cp314-linux_x86_64.whl"
+-  "aarch64-darwin-310 $cpu_bucket/torchvision-${version}-cp310-cp310-macosx_11_0_arm64.whl torchvision-${version}-cp310-cp310-macosx_11_0_arm64.whl"
+-  "aarch64-darwin-311 $cpu_bucket/torchvision-${version}-cp311-cp311-macosx_11_0_arm64.whl torchvision-${version}-cp311-cp311-macosx_11_0_arm64.whl"
+-  "aarch64-darwin-312 $cpu_bucket/torchvision-${version}-cp312-cp312-macosx_11_0_arm64.whl torchvision-${version}-cp312-cp312-macosx_11_0_arm64.whl"
+-  "aarch64-darwin-313 $cpu_bucket/torchvision-${version}-cp313-cp313-macosx_12_0_arm64.whl torchvision-${version}-cp313-cp313-macosx_12_0_arm64.whl"
+-  "aarch64-darwin-314 $cpu_bucket/torchvision-${version}-cp314-cp314-macosx_12_0_arm64.whl torchvision-${version}-cp314-cp314-macosx_12_0_arm64.whl"
++  "aarch64-darwin-310 $cpu_bucket/torchvision-${version}-cp310-cp310-macosx_14_0_arm64.whl torchvision-${version}-cp310-cp310-macosx_14_0_arm64.whl"
++  "aarch64-darwin-311 $cpu_bucket/torchvision-${version}-cp311-cp311-macosx_14_0_arm64.whl torchvision-${version}-cp311-cp311-macosx_14_0_arm64.whl"
++  "aarch64-darwin-312 $cpu_bucket/torchvision-${version}-cp312-cp312-macosx_14_0_arm64.whl torchvision-${version}-cp312-cp312-macosx_14_0_arm64.whl"
++  "aarch64-darwin-313 $cpu_bucket/torchvision-${version}-cp313-cp313-macosx_14_0_arm64.whl torchvision-${version}-cp313-cp313-macosx_14_0_arm64.whl"
++  "aarch64-darwin-314 $cpu_bucket/torchvision-${version}-cp314-cp314-macosx_14_0_arm64.whl torchvision-${version}-cp314-cp314-macosx_14_0_arm64.whl"
+   "aarch64-linux-310 $cpu_bucket/torchvision-${version}%2Bcpu-cp310-cp310-manylinux_2_28_aarch64.whl torchvision-${version}-cp310-cp310-linux_aarch64.whl"
+   "aarch64-linux-311 $cpu_bucket/torchvision-${version}%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl torchvision-${version}-cp311-cp311-linux_aarch64.whl"
+   "aarch64-linux-312 $cpu_bucket/torchvision-${version}%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl torchvision-${version}-cp312-cp312-linux_aarch64.whl"
