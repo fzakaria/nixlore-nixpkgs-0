@@ -1,27 +1,29 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap: only create one derivation for mes sources
-Date: Wed, 13 May 2026 17:52:45 +0000
-Message-ID: <519568.rc3236378221@nixpkgs.nixlore.dev>
-In-Reply-To: <519568.patch.2351a8df54be@nixpkgs.nixlore.dev>
-References: <519568@nixpkgs.nixlore.dev> <519568.patch.2351a8df54be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] qbz: 1.2.10 -> 1.2.12
+Date: Wed, 13 May 2026 17:53:26 +0000
+Message-ID: <519862.c4443836436@nixpkgs.nixlore.dev>
+In-Reply-To: <519862@nixpkgs.nixlore.dev>
+References: <519862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519568#discussion_r3236378221
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519862#issuecomment-4443836436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-> @@ -254,39 +259,33 @@ let
-> [...]
-> +        mkdir ''${out}
-> +        cd ''${out}
-> +        ${CC} -c ${srcPrefix}/lib/linux/${arch}-mes-mescc/crt1.c
-> +      '';
->  
-> -  archive = out: sources: "catm ${out} ${lib.concatMapStringsSep " " (getRes ".o") sources}";
-> -  sourceArchive = out: sources: "catm ${out} ${lib.concatMapStringsSep " " (getRes ".s") sources}";
-> +  # crt1 = compile "/lib/linux/${arch}-mes-mescc/crt1.c";
+@felixsinger wants to merge this PR.
 
-Lets clean up this comment
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
