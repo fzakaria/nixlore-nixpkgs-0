@@ -1,15 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau: 0.718 -> 0.720
-Date: Wed, 13 May 2026 01:43:50 +0000
-Message-ID: <516374.merged.1778636630@nixpkgs.nixlore.dev>
-In-Reply-To: <516374@nixpkgs.nixlore.dev>
-References: <516374@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: incus
+Date: Wed, 13 May 2026 07:24:12 +0000
+Message-ID: <516070.c4438390163@nixpkgs.nixlore.dev>
+In-Reply-To: <516070@nixpkgs.nixlore.dev>
+References: <516070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516374
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516070#issuecomment-4438390163
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 833a21654bd2fe6f8b1c0646807a8f91114650c0.
+That shouldn't be the case. I would suspect that you're using the `incus.client` package somewhere when you should be using the `incus-lts.client` package.
+
+The default for the `virtualisation.incus.clientPackage` option is `config.virtualisation.incus.package.client` so the client package for whatever incus package you're using. I've just validated that this works as expected for me.
