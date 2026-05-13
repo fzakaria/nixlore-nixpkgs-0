@@ -1,68 +1,51 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] dolfinx: 0.10.0.post5 -> 0.11.0.post0
-Date: Wed, 13 May 2026 18:17:07 +0000
-Message-ID: <519873.patch.14ffb1b87aac@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] libsupermesh: 2025.4 -> 2026.0
+Date: Wed, 13 May 2026 18:17:08 +0000
+Message-ID: <519873.patch.0b41afabcf20@nixpkgs.nixlore.dev>
 In-Reply-To: <519873@nixpkgs.nixlore.dev>
 References: <519873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873/commits/14ffb1b87aac7dd706439363c3ee6362284e079f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873/commits/0b41afabcf20bc1ed93d653e950e003e50b011f2
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FEniCS/dolfinx/compare/v0.10.0.post5...v0.11.0.post0
+Diff: https://github.com/firedrakeproject/libsupermesh/compare/2025.4...2026.0
 
-Changelog: https://github.com/FEniCS/dolfinx/releases/tag/v0.11.0.post0
+Changelog: https://github.com/firedrakeproject/libsupermesh/releases/tag/2026.0
 ---
- pkgs/by-name/do/dolfinx/package.nix | 21 ++-------------------
- 1 file changed, 2 insertions(+), 19 deletions(-)
+ pkgs/by-name/li/libsupermesh/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/do/dolfinx/package.nix b/pkgs/by-name/do/dolfinx/package.nix
-index 8f544b2857ed..402f9b7aa820 100644
---- a/pkgs/by-name/do/dolfinx/package.nix
-+++ b/pkgs/by-name/do/dolfinx/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   spdlog,
-@@ -26,32 +25,16 @@ let
-   );
- in
+diff --git a/pkgs/by-name/li/libsupermesh/package.nix b/pkgs/by-name/li/libsupermesh/package.nix
+index 3608367671c8..e523f9a89026 100644
+--- a/pkgs/by-name/li/libsupermesh/package.nix
++++ b/pkgs/by-name/li/libsupermesh/package.nix
+@@ -14,13 +14,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
--  version = "0.10.0.post5";
-+  version = "0.11.0.post0";
-   pname = "dolfinx";
+   pname = "libsupermesh";
+-  version = "2025.4";
++  version = "2026.0";
  
    src = fetchFromGitHub {
-     owner = "fenics";
-     repo = "dolfinx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CK7YEtJtrx/Mto72RHT4Qjg5StO28Et+FeCYxk5T+8s=";
-+    hash = "sha256-brmU6AA7lN4TyHjHcg4mHUIj/OvJ16pfspEN95M4oOE=";
+     owner = "firedrakeproject";
+     repo = "libsupermesh";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-VIGfuSVneCBapZyU0GXyi6isUSdhD2Ylm4mCymSvzbo=";
++    tag = finalAttrs.version;
++    hash = "sha256-f/5y3XherRbN/Eq3tfivrOHByF8LAXtYN3v9Vx82m8Q=";
    };
  
--  patches = [
--    # Fix wrong span extent in _lift_bc_interior_facets
--    # https://github.com/FEniCS/dolfinx/pull/4102
--    (fetchpatch {
--      url = "https://github.com/FEniCS/dolfinx/commit/6daca34a075a6dcdfdf77feb13d55d5dbd20e4dd.patch";
--      hash = "sha256-b/C1MqslS2OBCt+kK/+vJjW8pmsJx2FQ36qDtFA1ewI=";
--      includes = [ "cpp/dolfinx/fem/assemble_vector_impl.h" ];
--    })
--    # Fix hdf5 interface for rank 1
--    # https://github.com/FEniCS/dolfinx/pull/4043
--    (fetchpatch {
--      url = "https://github.com/FEniCS/dolfinx/commit/fce7c44f220d4cb94c5149ad28cd1ab00909c319.patch";
--      hash = "sha256-EVm4Rx5UO/3pKIVvjgYAkN+i5QR+u0Nxwxotlf41t+Q=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+   strictDeps = true;
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://github.com/firedrakeproject/libsupermesh";
+     description = "Parallel supermeshing library";
+-    changelog = "https://github.com/firedrakeproject/libsupermesh/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/firedrakeproject/libsupermesh/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.lgpl2Plus;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ qbisi ];
