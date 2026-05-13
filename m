@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.beets-alternatives: 0.14.0 -> 0.14.1
-Date: Wed, 13 May 2026 21:25:16 +0000
-Message-ID: <509360.c4445326295@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2026 21:55:31 +0000
+Message-ID: <509360.c4445505269@nixpkgs.nixlore.dev>
 In-Reply-To: <509360@nixpkgs.nixlore.dev>
 References: <509360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509360#issuecomment-4445326295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509360#issuecomment-4445505269
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 509360`
 Commit: [`a8244813090f0b095209dba50956a4116ce869dd`](https://github.com/NixOS/nixpkgs/commit/a8244813090f0b095209dba50956a4116ce869dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8244813090f0b095209dba50956a4116ce869dd..pull/509360/head))
 Merge: [`e78f3dcdf94e9652dbea128c983c46f79500a9ee`](https://github.com/NixOS/nixpkgs/commit/e78f3dcdf94e9652dbea128c983c46f79500a9ee)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/25826853823
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/25828202929
 
 Download packages from cache:
 
@@ -59,7 +59,9 @@ nix-store -r --add-root nixpkgs-pr-509360-x86_64-darwin \
   mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
   ' \
   /nix/store/wa2cjsigxr1j38rw3kr7mf0rkgggfn18-python3.13-beets-alternatives-0.14.1 \
-  /nix/store/646fj1z5q0yb9csh5j9qf3p4gshfphhr-python3.13-beets-alternatives-0.14.1-dist
+  /nix/store/646fj1z5q0yb9csh5j9qf3p4gshfphhr-python3.13-beets-alternatives-0.14.1-dist \
+  /nix/store/y604kbpl01l31pps3bz8qm2immm55rhw-python3.14-beets-alternatives-0.14.1 \
+  /nix/store/7adnma4j0iqykk7764isy0cyqbfgjcsh-python3.14-beets-alternatives-0.14.1-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -95,20 +97,17 @@ nix-store -r --add-root nixpkgs-pr-509360-aarch64-darwin \
 - python314Packages.beets-alternatives.dist
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin` (sandbox = false)
 
-  :x: 2 packages failed to build:
-
-- python314Packages.beets-alternatives
-- python314Packages.beets-alternatives.dist
-
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 4 packages built:
 
 - python313Packages.beets-alternatives
 - python313Packages.beets-alternatives.dist
+- python314Packages.beets-alternatives
+- python314Packages.beets-alternatives.dist
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin` (sandbox = false)
 
   :white_check_mark: 4 packages built:
 
