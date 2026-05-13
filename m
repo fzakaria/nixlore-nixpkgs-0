@@ -1,31 +1,38 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.torch: remove runtime requirement on ninja
-Date: Wed, 13 May 2026 21:23:50 +0000
-Message-ID: <519925.patch.a2c0782bcf37@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.bitsandbytes: add missing ninja build-system
+Date: Wed, 13 May 2026 21:23:51 +0000
+Message-ID: <519925.patch.710fac44d6d4@nixpkgs.nixlore.dev>
 In-Reply-To: <519925@nixpkgs.nixlore.dev>
 References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/a2c0782bcf3727cdc2b62440413d648c62e35168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/710fac44d6d4ba57492a642d2e7a6889a926968e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/python-modules/torch/source/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/bitsandbytes/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index e85a9d2cce28..1936a0c89abd 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -598,7 +598,6 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-     hypothesis
-     jinja2
-     networkx
--    ninja
-     packaging
-     psutil
-     pyyaml
+diff --git a/pkgs/development/python-modules/bitsandbytes/default.nix b/pkgs/development/python-modules/bitsandbytes/default.nix
+index b814a9825022..1f63860b7934 100644
+--- a/pkgs/development/python-modules/bitsandbytes/default.nix
++++ b/pkgs/development/python-modules/bitsandbytes/default.nix
+@@ -9,6 +9,7 @@
+   cmake,
+ 
+   # build-system
++  ninja,
+   scikit-build-core,
+   setuptools,
+ 
+@@ -121,6 +122,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   build-system = [
++    ninja
+     scikit-build-core
+     setuptools
+   ];
