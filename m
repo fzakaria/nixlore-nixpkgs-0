@@ -1,29 +1,19 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt-smi: mark as broken
-Date: Wed, 13 May 2026 19:04:27 +0000
-Message-ID: <519885.patch.bd0fec7ed986@nixpkgs.nixlore.dev>
-In-Reply-To: <519885@nixpkgs.nixlore.dev>
-References: <519885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] kata-runtime: 3.16.0 -> 3.29.0
+Date: Wed, 13 May 2026 19:04:45 +0000
+Message-ID: <519794.r4284596640@nixpkgs.nixlore.dev>
+In-Reply-To: <519794@nixpkgs.nixlore.dev>
+References: <519794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519885/commits/bd0fec7ed9863e098491c454d2625e879cecce47
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519794#pullrequestreview-4284596640
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/tt-smi/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/tt/tt-smi/package.nix b/pkgs/by-name/tt/tt-smi/package.nix
-index 9fced72b8bfd..b27dfbc385d8 100644
---- a/pkgs/by-name/tt/tt-smi/package.nix
-+++ b/pkgs/by-name/tt/tt-smi/package.nix
-@@ -48,5 +48,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     homepage = "https://github.com/tenstorrent/tt-smi";
-     maintainers = with lib.maintainers; [ RossComputerGuy ];
-     license = with lib.licenses; [ asl20 ];
-+    broken = true;
-   };
- })
+SGTM
+
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
