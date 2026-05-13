@@ -1,15 +1,24 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.22.2 -> 22.22.3
-Date: Wed, 13 May 2026 22:31:42 +0000
-Message-ID: <519938.merged.1778711502@nixpkgs.nixlore.dev>
-In-Reply-To: <519938@nixpkgs.nixlore.dev>
-References: <519938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tirith: 0.2.12 -> 0.3.1
+Date: Wed, 13 May 2026 22:34:04 +0000
+Message-ID: <519941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519938
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519941
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de3dde90fd6fefdd1bb2238ff75a9080e4fba5e2.
+Bot-based backport to `release-25.11`, triggered by a label in #518701.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519941
+base-commit: cf631a1478acf84d2934f85f27b62c2dfa15b384
