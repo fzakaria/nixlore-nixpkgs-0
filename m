@@ -1,15 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] woodpecker-{agent,cli,server}: 3.14.0 -> 3.14.1
-Date: Wed, 13 May 2026 17:03:16 +0000
-Message-ID: <519422.c4443442059@nixpkgs.nixlore.dev>
-In-Reply-To: <519422@nixpkgs.nixlore.dev>
-References: <519422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdm: use systemd-userdbd
+Date: Wed, 13 May 2026 17:03:30 +0000
+Message-ID: <519148.rc3236104092@nixpkgs.nixlore.dev>
+In-Reply-To: <519148.patch.d0e9d50fb3e7@nixpkgs.nixlore.dev>
+References: <519148@nixpkgs.nixlore.dev> <519148.patch.d0e9d50fb3e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519422#issuecomment-4443442059
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519148#discussion_r3236104092
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the branch-off taken from `master`/`nixos-unstable`?
+> diff --git a/nixos/modules/services/display-managers/gdm.nix b/nixos/modules/services/display-managers/gdm.nix
+> @@ -397,6 +349,13 @@ in
+> [...]
+>              }
+> +            {
+> +              name = "env";
+> +              control = "required";
+> +              modulePath = "${config.security.pam.package}/lib/security/pam_env.so";
+> +              settings.conffile = "/etc/pam/environment";
+> +              settings.readenv = 0;
+> +            }
+
+Why the move here? (Not doubting it, but some detail in the commit message would be great.)
