@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.3 -> 4.0.4
-Date: Wed, 13 May 2026 00:35:44 +0000
-Message-ID: <519212.c4435990666@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2026 00:37:46 +0000
+Message-ID: <519212.c4436000490@nixpkgs.nixlore.dev>
 In-Reply-To: <519212@nixpkgs.nixlore.dev>
 References: <519212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519212#issuecomment-4435990666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519212#issuecomment-4436000490
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,9 @@ Command: `nixpkgs-review pr 519212`
 Commit: `1eb8919b259dc94f6232eced2a0dd5b6f5541583`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 424 packages built:
+  :white_check_mark: 420 packages built:
 
 - rubyPackages_4_0.CFPropertyList
 - rubyPackages_4_0.actioncable
@@ -290,7 +290,6 @@ Commit: `1eb8919b259dc94f6232eced2a0dd5b6f5541583`
 - rubyPackages_4_0.opus-ruby
 - rubyPackages_4_0.os
 - rubyPackages_4_0.ostruct
-- rubyPackages_4_0.ovirt-engine-sdk
 - rubyPackages_4_0.pandocomatic
 - rubyPackages_4_0.pango
 - rubyPackages_4_0.parallel
@@ -351,7 +350,6 @@ Commit: `1eb8919b259dc94f6232eced2a0dd5b6f5541583`
 - rubyPackages_4_0.rmagick
 - rubyPackages_4_0.rmate
 - rubyPackages_4_0.rouge
-- rubyPackages_4_0.rpam2
 - rubyPackages_4_0.rspec
 - rubyPackages_4_0.rspec-core
 - rubyPackages_4_0.rspec-expectations
@@ -364,7 +362,6 @@ Commit: `1eb8919b259dc94f6232eced2a0dd5b6f5541583`
 - rubyPackages_4_0.ruby-keychain
 - rubyPackages_4_0.ruby-libvirt
 - rubyPackages_4_0.ruby-lsp
-- rubyPackages_4_0.ruby-lxc
 - rubyPackages_4_0.ruby-macho
 - rubyPackages_4_0.ruby-progressbar
 - rubyPackages_4_0.ruby-terminfo
@@ -447,4 +444,3 @@ Commit: `1eb8919b259dc94f6232eced2a0dd5b6f5541583`
 - rubyPackages_4_0.zeitwerk
 - rubyPackages_4_0.zookeeper
 - ruby_4_0
-- ruby_4_0.devdoc
