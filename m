@@ -1,19 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `-fobject-determinism` is enabled by default in the generic Haskell package builder
-Date: Wed, 13 May 2026 12:23:26 +0000
-Message-ID: <517443.c4440921894@nixpkgs.nixlore.dev>
-In-Reply-To: <517443@nixpkgs.nixlore.dev>
-References: <517443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidden-bar: 1.9 -> 1.10
+Date: Wed, 13 May 2026 12:31:06 +0000
+Message-ID: <517318.c4440986232@nixpkgs.nixlore.dev>
+In-Reply-To: <517318@nixpkgs.nixlore.dev>
+References: <517318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517443#issuecomment-4440921894
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517318#issuecomment-4440986232
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can pass `enableObjectDeterminism = false;` yourself if necessary. In general, we are our own packaging effort with our own priorities. Since reproducible builds are a major goal, we enable this flag even though it has some drawbacks (like longer compilation times).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> It is a GHC panic in 9.12.2 that occurs in the additional renaming pass that `-fobject-determinism` enables. I don't think we can fix this in nixpkgs..
-
-Can you give more details here? I have not observed this, though it may no longer be an issue as we are defaulting to a (patched) 9.12.3.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6906
