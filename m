@@ -1,19 +1,37 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] COSMIC stable 1.0.13
-Date: Wed, 13 May 2026 17:27:54 +0000
-Message-ID: <519611.r4283974967@nixpkgs.nixlore.dev>
-In-Reply-To: <519611@nixpkgs.nixlore.dev>
-References: <519611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xcp: 0.24.2 -> 0.24.8
+Date: Wed, 13 May 2026 17:30:51 +0000
+Message-ID: <519860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519611#pullrequestreview-4283974967
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519860
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Update to 0.24.8
 
-LGTM, tested ~10 manually and ran the cosmic test interactively.
+## Things done
 
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519860
+base-commit: e72a4039facf65c2770d940ff710e5034f638d86
