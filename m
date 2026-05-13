@@ -1,41 +1,48 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsync: enable tests
-Date: Wed, 13 May 2026 08:18:40 +0000
-Message-ID: <519689.patch.eeec1cc1d523@nixpkgs.nixlore.dev>
-In-Reply-To: <519689@nixpkgs.nixlore.dev>
-References: <519689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.libcusolvermp: 0.7.0 -> 0.8.0
+Date: Wed, 13 May 2026 08:20:17 +0000
+Message-ID: <519690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519689/commits/eeec1cc1d5232e38f91680699d6dd3a98fef2271
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519690
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsync/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/zs/zsync/package.nix b/pkgs/by-name/zs/zsync/package.nix
-index d7f0fa2a63f8..95a2db88f9e6 100644
---- a/pkgs/by-name/zs/zsync/package.nix
-+++ b/pkgs/by-name/zs/zsync/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   autoreconfHook,
-+  perl,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -41,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
-     autoreconfHook
-   ];
- 
-+  doCheck = true;
-+
-+  nativeCheckInputs = [ perl ];
-+
-   meta = {
-     homepage = "https://github.com/cph6/zsync";
-     description = "File distribution system using the rsync algorithm";
+Changelog: https://docs.nvidia.com/cuda/cusolvermp/release_notes/index.html#cusolvermp-v0-8-0
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519690
+base-commit: c6dd6a2950398f289178a035ee096f22f943a024
