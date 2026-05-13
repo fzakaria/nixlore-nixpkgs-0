@@ -1,19 +1,17 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap: only create one derivation for mes sources
-Date: Wed, 13 May 2026 10:30:56 +0000
-Message-ID: <519568.r4280645098@nixpkgs.nixlore.dev>
-In-Reply-To: <519568@nixpkgs.nixlore.dev>
-References: <519568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_zen: 7.0.5-zen1 -> 7.0.6-zen1
+Date: Wed, 13 May 2026 10:31:10 +0000
+Message-ID: <519700.r4280646582@nixpkgs.nixlore.dev>
+In-Reply-To: <519700@nixpkgs.nixlore.dev>
+References: <519700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519568#pullrequestreview-4280645098
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519700#pullrequestreview-4280646582
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks, I forgot about this one! Maybe we could backport this for 26.05 eventually as well.
-
-Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
