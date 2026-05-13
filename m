@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] audit: 4.1.2-unstable-2025-09-06 -> 4.1.4
-Date: Wed, 13 May 2026 07:13:52 +0000
-Message-ID: <519671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audit: 4.1.2-unstable-2025-09-06 -> 4.1.4
+Date: Wed, 13 May 2026 07:13:53 +0000
+Message-ID: <519671.patch.5aece021f4b2@nixpkgs.nixlore.dev>
+In-Reply-To: <519671@nixpkgs.nixlore.dev>
+References: <519671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519671/commits/5aece021f4b248331fa6813c13255bab33dfa220
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #519542.
+Upstream diff: https://github.com/linux-audit/audit-userspace/compare/cb13fe75ee2c36d5c525ed9de22aae10dbc8caf4...v4.1.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Adds support for io_uring and syscalls of Linux 7.0 kernels.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2b8ed1fe219eb6783afc4081e3ab62e8ee99ee39)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519671
-base-commit: e682a0e50ac6a972e00b2347abfdc0d907e5e433
+ pkgs/by-name/au/audit/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
+index 197df3501597..3b2389e7843c 100644
+--- a/pkgs/by-name/au/audit/package.nix
++++ b/pkgs/by-name/au/audit/package.nix
+@@ -30,13 +30,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "audit";
+-  version = "4.1.2-unstable-2025-09-06"; # fixes to non-static builds right after 4.1.2 release
++  version = "4.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-audit";
+     repo = "audit-userspace";
+-    rev = "cb13fe75ee2c36d5c525ed9de22aae10dbc8caf4";
+-    hash = "sha256-NX0TWA+LtcZgbM9aQfokWv2rGNAAb3ksGqAH8URAkYM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GdJ9nzlDAdOazOHH/YWuEoELrJh+G5ZJUKwIqAKAzpo=";
+   };
+ 
+   postPatch = ''
+@@ -132,10 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
+   # Instead, we load audit rules in a dedicated module.
+   postFixup = ''
+     moveToOutput bin/augenrules $scripts
+-    substituteInPlace $scripts/bin/augenrules \
+-      --replace-fail "/sbin/auditctl -R" "$bin/bin/auditctl -R" \
+-      --replace-fail "auditctl -s" "$bin/bin/auditctl -s" \
+-      --replace-fail "/bin/ls" "ls"
+     wrapProgram $scripts/bin/augenrules \
+       --prefix PATH : ${
+         lib.makeBinPath [
