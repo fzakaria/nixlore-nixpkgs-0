@@ -1,17 +1,17 @@
-From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/autokuma: init module
-Date: Wed, 13 May 2026 09:35:42 +0000
-Message-ID: <509610.c4439494987@nixpkgs.nixlore.dev>
-In-Reply-To: <509610@nixpkgs.nixlore.dev>
-References: <509610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kwin: backport https://invent.kde.org/plasma/kwin/-/merge_requests/8716 from 6.6 to fix https://bugs.kde.org/show_bug.cgi?id=511611
+Date: Wed, 13 May 2026 12:48:27 +0000
+Message-ID: <510034.r4281746310@nixpkgs.nixlore.dev>
+In-Reply-To: <510034@nixpkgs.nixlore.dev>
+References: <510034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509610#issuecomment-4439494987
-X-GitHub-Login: Kruemmelspalter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510034#pullrequestreview-4281746310
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated to add release notes to rl-2611 instead of rl-2605 as this will pretty surely not make it in the release (ie get merged in the next five days)
+Approved.
 
-in hindsight, i should probably have waited until in five days; if someone looks at this and is willing to merge this, i'll be able to push it back to rl-2605 within <24h
+Reviewed-by: wegank <wegank@users.noreply.github.com>
