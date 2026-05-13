@@ -1,15 +1,16 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qbittorrent: fix legacy default mode on declarative installs
-Date: Wed, 13 May 2026 18:48:34 +0000
-Message-ID: <518616.c4444249924@nixpkgs.nixlore.dev>
-In-Reply-To: <518616@nixpkgs.nixlore.dev>
-References: <518616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tirith: 0.2.12 -> 0.3.1
+Date: Wed, 13 May 2026 22:34:06 +0000
+Message-ID: <518701.c4445716783@nixpkgs.nixlore.dev>
+In-Reply-To: <518701@nixpkgs.nixlore.dev>
+References: <518701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518616#issuecomment-4444249924
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518701#issuecomment-4445716783
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm only seeing that guideline for the global `maintainer-list.nix` file specifically. But, looking at some recent PRs, it seems like convention agrees with you. Splitting in the next push.
+Successfully created backport PR for `release-25.11`:
+- #519941
