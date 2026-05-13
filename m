@@ -1,39 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sogo: 5.12.7 -> 5.12.8
-Date: Wed, 13 May 2026 01:58:38 +0000
-Message-ID: <519616.patch.6059be87c3e9@nixpkgs.nixlore.dev>
-In-Reply-To: <519616@nixpkgs.nixlore.dev>
-References: <519616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Cosmic stable 1.0.13
+Date: Wed, 13 May 2026 02:02:36 +0000
+Message-ID: <519587.c4436510021@nixpkgs.nixlore.dev>
+In-Reply-To: <519587@nixpkgs.nixlore.dev>
+References: <519587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519616/commits/6059be87c3e968d6cfe7f894d91cf5a71febf5dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519587#issuecomment-4436510021
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sogo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sogo/package.nix b/pkgs/by-name/so/sogo/package.nix
-index 0c3a45ba5c00..0979a2c8245e 100644
---- a/pkgs/by-name/so/sogo/package.nix
-+++ b/pkgs/by-name/so/sogo/package.nix
-@@ -25,14 +25,14 @@
- 
- clangStdenv.mkDerivation rec {
-   pname = "sogo";
--  version = "5.12.7";
-+  version = "5.12.8";
- 
-   # always update the sope package as well, when updating sogo
-   src = fetchFromGitHub {
-     owner = "Alinto";
-     repo = "sogo";
-     rev = "SOGo-${version}";
--    hash = "sha256-HMnJQTC9P6gOVP1hViRtshIS0oWj0AKoRkeNr/udlso=";
-+    hash = "sha256-UkqXOInp6z5x8HzIqD9YOuD1oqXIdTEzC+paf6FDkIg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519587 --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic`
+Commit: `399b870e3a6eecf67c72ae847ec81971e2bab4cf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 68 packages built:
+
+- cosmic-applets
+- cosmic-applets.debug
+- cosmic-applibrary
+- cosmic-applibrary.debug
+- cosmic-bg
+- cosmic-bg.debug
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-design-demo.debug
+- cosmic-edit
+- cosmic-edit.debug
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-ext-tweaks.debug
+- cosmic-files
+- cosmic-files.debug
+- cosmic-greeter
+- cosmic-greeter.debug
+- cosmic-icons
+- cosmic-idle
+- cosmic-idle.debug
+- cosmic-initial-setup
+- cosmic-initial-setup.debug
+- cosmic-launcher
+- cosmic-launcher.debug
+- cosmic-notifications
+- cosmic-notifications.debug
+- cosmic-osd
+- cosmic-osd.debug
+- cosmic-panel
+- cosmic-panel.debug
+- cosmic-player
+- cosmic-player.debug
+- cosmic-randr
+- cosmic-randr.debug
+- cosmic-reader
+- cosmic-reader.debug
+- cosmic-screenshot
+- cosmic-screenshot.debug
+- cosmic-session
+- cosmic-session.debug
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-settings-daemon.debug
+- cosmic-settings.debug
+- cosmic-store
+- cosmic-store.debug
+- cosmic-term
+- cosmic-term.debug
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
