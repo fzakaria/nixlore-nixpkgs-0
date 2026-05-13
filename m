@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win2xcur: 0.2.0 -> 0.2.1
-Date: Wed, 13 May 2026 22:35:22 +0000
-Message-ID: <519838.merged.1778711722@nixpkgs.nixlore.dev>
-In-Reply-To: <519838@nixpkgs.nixlore.dev>
-References: <519838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: 0.2.12 -> 0.3.1
+Date: Wed, 13 May 2026 22:35:44 +0000
+Message-ID: <519941.c4445724975@nixpkgs.nixlore.dev>
+In-Reply-To: <519941@nixpkgs.nixlore.dev>
+References: <519941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519838
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519941#issuecomment-4445724975
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50f8cc5bc57510b87e9f05b845e75df94c4ca8e8.
+version number would seem to indicate a breaking change, but i cant find one, at least not in terms of the user experience
