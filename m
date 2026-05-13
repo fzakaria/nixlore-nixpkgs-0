@@ -1,31 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.jaxlib: update homepage
-Date: Wed, 13 May 2026 18:31:30 +0000
-Message-ID: <519878.patch.cef175d5225d@nixpkgs.nixlore.dev>
-In-Reply-To: <519878@nixpkgs.nixlore.dev>
-References: <519878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.torch: remove unused astunparse dependency
+Date: Wed, 13 May 2026 18:31:47 +0000
+Message-ID: <519874.r4284379318@nixpkgs.nixlore.dev>
+In-Reply-To: <519874@nixpkgs.nixlore.dev>
+References: <519874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519878/commits/cef175d5225d2a1fd9f34f01cefc3ec85c250ecf
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519874#pullrequestreview-4284379318
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jaxlib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index 449665d68b02..9ba7319bb5d7 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -66,7 +66,7 @@ let
- 
-   meta = {
-     description = "Source-built JAX backend. JAX is Autograd and XLA, brought together for high-performance machine learning research";
--    homepage = "https://github.com/google/jax";
-+    homepage = "https://github.com/jax-ml/jax";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ ndl ];
- 
+The PR's base branch is set to `master`, and this PR causes 596 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
