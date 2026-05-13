@@ -1,17 +1,17 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.amazon-ion: disable broken benchmark spec tests
-Date: Wed, 13 May 2026 08:10:28 +0000
-Message-ID: <519285.r4279642080@nixpkgs.nixlore.dev>
-In-Reply-To: <519285@nixpkgs.nixlore.dev>
-References: <519285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terax: init at 0.6.1
+Date: Wed, 13 May 2026 08:29:47 +0000
+Message-ID: <519426.rc3232667904@nixpkgs.nixlore.dev>
+In-Reply-To: <519426.patch.10f433bf7127@nixpkgs.nixlore.dev>
+References: <519426@nixpkgs.nixlore.dev> <519426.patch.10f433bf7127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519285#pullrequestreview-4279642080
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519426#discussion_r3232667904
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Reviewed-by: terlar <terlar@users.noreply.github.com>
+This should be in a separate commit.
