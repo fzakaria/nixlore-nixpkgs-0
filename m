@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: 1.2.10 -> 1.2.12
-Date: Wed, 13 May 2026 17:34:56 +0000
-Message-ID: <518525.c4443706440@nixpkgs.nixlore.dev>
-In-Reply-To: <518525@nixpkgs.nixlore.dev>
-References: <518525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] t3code: 0.0.22 -> 0.0.23
+Date: Wed, 13 May 2026 17:59:21 +0000
+Message-ID: <518555.merged.1778695161@nixpkgs.nixlore.dev>
+In-Reply-To: <518555@nixpkgs.nixlore.dev>
+References: <518555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518525#issuecomment-4443706440
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518555
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #519862
+Merged into master as 666d0070c61b7ce8fe5d7cd42552dd025769a45b.
