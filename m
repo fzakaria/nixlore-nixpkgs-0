@@ -1,70 +1,15 @@
-From: "Conor" <conorbhoyle@gmail.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vnstat: modernise package and add choco98 as maintainer
-Date: Wed, 13 May 2026 20:53:22 +0000
-Message-ID: <519911.patch.12e5233307d0@nixpkgs.nixlore.dev>
-In-Reply-To: <519911@nixpkgs.nixlore.dev>
-References: <519911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] pkgs-lib/formats: fix tests
+Date: Wed, 13 May 2026 20:53:26 +0000
+Message-ID: <519891.c4445127441@nixpkgs.nixlore.dev>
+In-Reply-To: <519891@nixpkgs.nixlore.dev>
+References: <519891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519911/commits/12e5233307d0429889d77778f2553810820b7a70
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519891#issuecomment-4445127441
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vn/vnstat/package.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/vn/vnstat/package.nix b/pkgs/by-name/vn/vnstat/package.nix
-index ab7ad969d06f..30c88749b3e8 100644
---- a/pkgs/by-name/vn/vnstat/package.nix
-+++ b/pkgs/by-name/vn/vnstat/package.nix
-@@ -13,25 +13,30 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "vnstat";
-   version = "2.13";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "vergoh";
-     repo = "vnstat";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Xd3s4Wrtfwis0dxRijeWhfloHcXPUNAj0P91uWi1C3M=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Xd3s4Wrtfwis0dxRijeWhfloHcXPUNAj0P91uWi1C3M=";
-   };
- 
-+  strictDeps = true;
-+
-   postPatch = ''
--    substituteInPlace src/cfg.c --replace /usr/local $out
-+    substituteInPlace src/cfg.c --replace-fail /usr/local $out
-   '';
- 
-   nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [
-     gd
-     ncurses
-     sqlite
-   ];
- 
--  nativeCheckInputs = [ check ];
-+  checkInputs = [ check ];
- 
-   doCheck = true;
- 
-@@ -44,9 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
-       This means that vnStat won't actually be sniffing any traffic and also
-       ensures light use of system resources.
-     '';
-+    mainProgram = "vnstat";
-     homepage = "https://humdi.net/vnstat/";
-     license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ choco98 ];
-     platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-   };
- })
+Right, I just realized that, my bad lol
