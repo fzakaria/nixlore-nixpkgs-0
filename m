@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyd: misc updates
-Date: Wed, 13 May 2026 21:29:38 +0000
-Message-ID: <519904.c4445351352@nixpkgs.nixlore.dev>
-In-Reply-To: <519904@nixpkgs.nixlore.dev>
-References: <519904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-execute-time:build from github source, fix build system
+Date: Wed, 13 May 2026 21:30:18 +0000
+Message-ID: <519888.rc3237564000@nixpkgs.nixlore.dev>
+In-Reply-To: <519888.rc3237325069@nixpkgs.nixlore.dev>
+References: <519888@nixpkgs.nixlore.dev> <519888.rc3237325069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519904#issuecomment-4445351352
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519888#discussion_r3237564000
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-really appreciate your (prior) work and then help on this @alfarelcynthesis :heart:
+> diff --git a/pkgs/development/python-modules/jupyterlab-execute-time/default.nix b/pkgs/development/python-modules/jupyterlab-execute-time/default.nix
+> @@ -21,6 +21,7 @@ buildPythonPackage rec {
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+>        --replace-fail '"jupyterlab~=4.0.0"' ""
+
+Apologies for the increased scope.
