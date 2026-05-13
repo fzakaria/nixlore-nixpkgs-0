@@ -1,31 +1,17 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsync: enable tests
-Date: Wed, 13 May 2026 10:21:37 +0000
-Message-ID: <519689.c4439879163@nixpkgs.nixlore.dev>
-In-Reply-To: <519689@nixpkgs.nixlore.dev>
-References: <519689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: 4.99.2 -> 4.99.3
+Date: Wed, 13 May 2026 10:22:45 +0000
+Message-ID: <519615.c4439887232@nixpkgs.nixlore.dev>
+In-Reply-To: <519615@nixpkgs.nixlore.dev>
+References: <519615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519689#issuecomment-4439879163
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519615#issuecomment-4439887232
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519689`
-Commit: `eeec1cc1d5232e38f91680699d6dd3a98fef2271`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
-- zsync
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3017
