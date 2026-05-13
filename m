@@ -1,52 +1,64 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nomad vulnerable to arbitrary file read/write on client host through symlink attack
-Date: Wed, 13 May 2026 09:07:21 +0000
-Message-ID: <519712@nixpkgs.nixlore.dev>
+Subject: Grav: Low-privileged API users can create super-admin accounts via blueprint-upload
+Date: Wed, 13 May 2026 09:07:23 +0000
+Message-ID: <519713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519713
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-6959](https://nvd.nist.gov/vuln/detail/CVE-2026-6959)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1549)
-- affected package maintainers: cc @rushmorem, @techknowlogick, @cottand
+- [CVE-2026-42844](https://nvd.nist.gov/vuln/detail/CVE-2026-42844)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1550)
+- affected package maintainers: cc @rycee
 
 ## Description
 
-HashiCorp Nomad and Nomad Enterprise prior to 2.0.1 are vulnerable to arbitrary file read and write on the client host as the Nomad process user through a symlink attack. This vulnerability (CVE-2026-6959) is fixed in Nomad 2.0.1, 1.11.5 and 1.10.11.
+Grav is a file-based Web platform. In Grav 2.0.0-beta.2, a low-privileged authenticated API user with api.media.write can abuse /api/v1/blueprint-upload to write an arbitrary YAML file into user/accounts/, then log in as the newly created account with api.super privileges. This results in full administrative compromise of the Grav API. This vulnerability is fixed in API 1.0.0-beta.17.
 
 ## References
 
-- https://discuss.hashicorp.com/t/hcsec-2026-14-nomad-arbitrary-file-read-write-on-client-host-through-symlink-attack/77416
+- [https://github.com/getgrav/grav/security/advisories/GHSA-6xx2-m8wv-756h](https://github.com/getgrav/grav/security/advisories/GHSA-6xx2-m8wv-756h) (`x_refsource_CONFIRM`)
 
-**6.0 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:N/I:H/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
 Affected packages
-- `nomad` (1.10.5@nixos-25.11, 1.11.3@nixos-unstable)
-- `nomad_1_9` (1.9.7@nixos-25.11, 1.9.7@nixos-unstable)
-- `nomad-pack` (0.4.0@nixos-25.11, 0.4.2@nixos-unstable)
-- `nomad_1_10` (1.10.5@nixos-25.11, 1.10.5@nixos-unstable)
-- `nomad_1_11` (1.11.3@nixos-unstable)
+- `grav` (1.7.50.3@nixos-25.11, 1.7.50.3@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519712
+GitHub: https://github.com/NixOS/nixpkgs/issues/519713
