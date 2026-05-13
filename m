@@ -1,71 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixosclaw" <nixosclaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.helium: migrate to finalAttrs
-Date: Wed, 13 May 2026 06:48:57 +0000
-Message-ID: <519664.patch.bd7ccb197bb8@nixpkgs.nixlore.dev>
-In-Reply-To: <519664@nixpkgs.nixlore.dev>
-References: <519664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] zeroclaw: 0.5.1 -> 0.7.5; update maintainer
+Date: Wed, 13 May 2026 06:49:07 +0000
+Message-ID: <519665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519664/commits/bd7ccb197bb8f4077bef1df4d48c51d76bddd3ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665
+X-GitHub-Login: nixosclaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/helium/default.nix         | 20 +++++++------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+Update zeroclaw from 0.5.1 to 0.7.5 and take over maintainership.
 
-diff --git a/pkgs/development/python-modules/helium/default.nix b/pkgs/development/python-modules/helium/default.nix
-index 3871dc20107e..224b96664346 100644
---- a/pkgs/development/python-modules/helium/default.nix
-+++ b/pkgs/development/python-modules/helium/default.nix
-@@ -13,7 +13,7 @@
-   stdenv,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "helium";
-   version = "7.0.1";
-   pyproject = true;
-@@ -21,17 +21,13 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "mherrmann";
-     repo = "helium";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-gIezXLVlPOpc5GY0eK7ua6TOiAlWV9/oGZQbimKnzjI=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  dependencies = [
--    selenium
--  ];
-+  dependencies = [ selenium ];
- 
-   nativeCheckInputs = [
-     firefox
-@@ -59,15 +55,13 @@ buildPythonPackage rec {
-     "tests/api/test_write.py"
-   ];
- 
--  pythonImportsCheck = [
--    "helium"
--  ];
-+  pythonImportsCheck = [ "helium" ];
- 
-   meta = {
-     description = "Lighter web automation with Python";
-     homepage = "https://github.com/mherrmann/helium";
--    changelog = "https://github.com/mherrmann/helium/releases/tag/v${version}";
-+    changelog = "https://github.com/mherrmann/helium/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     teams = with lib.teams; [ ngi ];
-   };
--}
-+})
+### Changes
+- Bump version, `hash`, `cargoHash`, and `npmDepsHash`
+- Add `preBuild` stub for `api-generated.ts` in `zeroclaw-web`: upstream now generates this file at build time via `cargo web gen-api` (runs the gateway binary to emit an OpenAPI spec, then pipes it through `openapi-typescript`). Since we can't run the gateway during the nix web build, a minimal type stub is provided. The re-exported types are compile-time only and stripped by Vite during bundling.
+- Remove obsolete `checkFlags` — the 3 skipped `memory::lucid` tests no longer exist in v0.7.5
+- Adding myself as co-maintainer alongside @drupol.
+
+Upstream changelog: https://github.com/zeroclaw-labs/zeroclaw/blob/v0.7.5/CHANGELOG.md
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519665
+base-commit: 1693c26132ddbdd74e0f0caf6d03482aa766fb50
