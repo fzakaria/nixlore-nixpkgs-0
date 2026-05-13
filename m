@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 11.6.1 -> 11.6.2
-Date: Wed, 13 May 2026 12:45:46 +0000
-Message-ID: <519781.patch.9cec97deeaf7@nixpkgs.nixlore.dev>
-In-Reply-To: <519781@nixpkgs.nixlore.dev>
-References: <519781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librearp & librearp-lv2: 2.4 -> 2.5
+Date: Wed, 13 May 2026 12:46:05 +0000
+Message-ID: <519778.c4441114802@nixpkgs.nixlore.dev>
+In-Reply-To: <519778@nixpkgs.nixlore.dev>
+References: <519778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519781/commits/9cec97deeaf70279f8fbfb2aebca510728f53c89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519778#issuecomment-4441114802
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 51e25ec144dc..78e38b3ed2c9 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -24,10 +24,10 @@
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
-     regex = "^v(11\\.[67]\\.[0-9]+)$";
--    version = "11.6.1";
--    srcHash = "sha256-0TUh5qKi64jt3YhgCTceoizOGzqyt70Rh8VH+bSfS5o=";
-+    version = "11.6.2";
-+    srcHash = "sha256-yyTIE/RfaQ2d+0B78KZhDALMyPVVuXXDw687cIoHCJQ=";
-     vendorHash = "sha256-bWl1rdVRTOJzS2HKKsSRhzVcH1sPgEAlRLjrc+/o0lo=";
--    npmDepsHash = "sha256-30xwoizNh6fAWS0YdEheXtcO6I9MjoFdCekvLnnoBMc=";
-+    npmDepsHash = "sha256-EVOUQpOfZIN2r6jHCI3iolLWcPKm8cTCUoxK61DQZoM=";
-   },
-   ...
- }:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519778`
+Commit: [`81226bd9d89f60cd5f9291cd106b1fc61027e25b`](https://github.com/NixOS/nixpkgs/commit/81226bd9d89f60cd5f9291cd106b1fc61027e25b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81226bd9d89f60cd5f9291cd106b1fc61027e25b..pull/519778/head))
+Merge: [`a111302ae726697f76a1bfbb2afff8355ac9b59d`](https://github.com/NixOS/nixpkgs/commit/a111302ae726697f76a1bfbb2afff8355ac9b59d)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/25799522119
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- librearp
+- librearp-lv2
