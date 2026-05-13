@@ -1,31 +1,39 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] cosmic-notifications: 1.0.12 -> 1.0.13
-Date: Wed, 13 May 2026 01:53:45 +0000
-Message-ID: <519611.patch.a1eecaa9662f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] cosmic-osd: 1.0.12 -> 1.0.13
+Date: Wed, 13 May 2026 01:53:46 +0000
+Message-ID: <519611.patch.7221168eb59d@nixpkgs.nixlore.dev>
 In-Reply-To: <519611@nixpkgs.nixlore.dev>
 References: <519611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519611/commits/a1eecaa9662f0f5d3dbe2e44aa47c83103c9805b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519611/commits/7221168eb59d5f75143ed669b8d99d3499a971db
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-notifications/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-osd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-notifications/package.nix b/pkgs/by-name/co/cosmic-notifications/package.nix
-index d1269df6d353..1279ec7bd55f 100644
---- a/pkgs/by-name/co/cosmic-notifications/package.nix
-+++ b/pkgs/by-name/co/cosmic-notifications/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
+index ffddd73dacab..638ac576c928 100644
+--- a/pkgs/by-name/co/cosmic-osd/package.nix
++++ b/pkgs/by-name/co/cosmic-osd/package.nix
+@@ -15,14 +15,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-notifications";
+   pname = "cosmic-osd";
 -  version = "1.0.12";
 +  version = "1.0.13";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-osd";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-XpjU0Pad/xUK1vnpq4qT4UmfkBH8yuiOaC4EZWiphkE=";
++    hash = "sha256-zQL4kr7QpGKHD8Jwqv5h/U+QrCiHW5MEYTz+2/Oo1zY=";
+   };
+ 
+   cargoHash = "sha256-1YRWWI2qhCI0GrxBAAkGT/AbtkTHgdbYsG8obriZ+zg=";
