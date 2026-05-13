@@ -1,54 +1,92 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ghostfolio: 2.254.0 -> 3.3.0
-Date: Wed, 13 May 2026 14:06:58 +0000
-Message-ID: <519800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ghostfolio: reduce closure size
+Date: Wed, 13 May 2026 14:06:59 +0000
+Message-ID: <519800.patch.014cee4ea662@nixpkgs.nixlore.dev>
+In-Reply-To: <519800@nixpkgs.nixlore.dev>
+References: <519800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519800/commits/014cee4ea6623854f054c26ff3ff6d2aeebeb87e
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ghostfolio/ghostfolio/releases/tag/3.3.0
-```
-➜ nix path-info github:nixos/nixpkgs/3f3e7c72959829ed3e2c0764928a671e1ad576fa#ghostfolio --closure-size --human-readable
-/nix/store/hqvsq7fpnyj5x1sl4qd9jz3dxrfgawvb-ghostfolio-2.254.0     1.8 GiB
-
-➜ nix path-info github:moraxyc/nixpkgs/a2bce4fdec13308bb6d709448da09d96ec01c445#ghostfolio --closure-size --human-readable
-/nix/store/n07g14icip2kkwnqqwvsfxcw34lxzkgr-ghostfolio-3.2.0     995.0 MiB
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519800
-base-commit: 8eff708f201cd8129db62fd66a729654c08c1926
+ pkgs/by-name/gh/ghostfolio/package.nix | 29 +++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
+index 89af6e6a53dd..30868d9bfbe1 100644
+--- a/pkgs/by-name/gh/ghostfolio/package.nix
++++ b/pkgs/by-name/gh/ghostfolio/package.nix
+@@ -9,14 +9,14 @@
+   prisma-engines_6,
+ }:
+ 
+-buildNpmPackage rec {
++buildNpmPackage (finalAttrs: {
+   pname = "ghostfolio";
+   version = "2.254.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ghostfolio";
+     repo = "ghostfolio";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-bcUr0tzq/X2pOmg7ZYj46+TQO9NBKmevm+C6PbyV/yc=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+@@ -48,8 +48,7 @@ buildNpmPackage rec {
+     # Workaround for https://github.com/nrwl/nx/issues/22445
+     faketty npm run build:production
+ 
+-    cp -r node_modules dist/apps/api/
+-    cp -r prisma dist/apps/api/
++    npm prune --omit=dev --no-save
+ 
+     runHook postBuild
+   '';
+@@ -57,10 +56,11 @@ buildNpmPackage rec {
+   installPhase = ''
+     runHook preInstall
+ 
++    cp -r {node_modules,prisma} dist/apps/api/
++
+     mkdir -p "$out/lib/node_modules/ghostfolio"
+     cp -r dist/apps/{api,client} "$out/lib/node_modules/ghostfolio/"
+ 
+-    mkdir "$out/bin"
+     makeWrapper ${lib.getExe nodejs} "$out/bin/ghostfolio" \
+       --add-flags "$out/lib/node_modules/ghostfolio/api/main" "''${user_args[@]}" \
+       --prefix PATH : ${lib.makeBinPath [ openssl ]} \
+@@ -78,12 +78,27 @@ buildNpmPackage rec {
+     runHook postInstall
+   '';
+ 
++  # Remove dev deps not needed at runtime
++  preFixup = ''
++    find $out/lib/node_modules -name "*.py" -delete
++    apiModules="$out/lib/node_modules/ghostfolio/api/node_modules"
++    rm -rf \
++      "$out/lib/node_modules/ghostfolio/client/development" \
++      "$apiModules"/sass-embedded* \
++      "$apiModules"/{@,}esbuild \
++      "$apiModules"/{@,}rollup \
++      "$apiModules"/@rolldown \
++      "$apiModules"/@parcel/watcher-* \
++      "$apiModules"/typescript \
++      "$apiModules"/.{bin,cache} \
++  '';
++
+   meta = {
+     description = "Open Source Wealth Management Software";
+     homepage = "https://github.com/ghostfolio/ghostfolio";
+-    changelog = "https://github.com/ghostfolio/ghostfolio/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/ghostfolio/ghostfolio/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ moraxyc ];
+     mainProgram = "ghostfolio";
+   };
+-}
++})
