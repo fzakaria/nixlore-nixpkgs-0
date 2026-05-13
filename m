@@ -1,17 +1,15 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyd: misc updates
-Date: Wed, 13 May 2026 20:51:09 +0000
-Message-ID: <519904.c4445113240@nixpkgs.nixlore.dev>
-In-Reply-To: <519904@nixpkgs.nixlore.dev>
-References: <519904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] scrcpy: 3.3.4 -> 4.0
+Date: Wed, 13 May 2026 20:52:00 +0000
+Message-ID: <519837.merged.1778705520@nixpkgs.nixlore.dev>
+In-Reply-To: <519837@nixpkgs.nixlore.dev>
+References: <519837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519904#issuecomment-4445113240
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I'll hold off on removing `systemd` in the original PR for now to prevent dismissing the existing reviews. If you could rebase this if/once that PR is merged, I would be perfectly happy to make sure things work well and approve your PR instead.
-
-I would definitely still appreciate the reviews over there to prevent any other conflicts like this.
+Merged into release-25.11 as b4b573a378740e584df33174142579567dfbeb98.
