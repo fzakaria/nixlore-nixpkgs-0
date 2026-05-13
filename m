@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmb: 1.2.13 -> 1.2.14
-Date: Wed, 13 May 2026 19:57:11 +0000
-Message-ID: <519330.r4284922011@nixpkgs.nixlore.dev>
-In-Reply-To: <519330@nixpkgs.nixlore.dev>
-References: <519330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yangson: 1.7.5 -> 1.7.6
+Date: Wed, 13 May 2026 19:57:44 +0000
+Message-ID: <519341.r4284925964@nixpkgs.nixlore.dev>
+In-Reply-To: <519341@nixpkgs.nixlore.dev>
+References: <519341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519330#pullrequestreview-4284922011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519341#pullrequestreview-4284925964
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
