@@ -1,19 +1,19 @@
-From: "nixosclaw" <nixosclaw@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zeroclaw: 0.5.1 -> 0.7.5; update maintainer
-Date: Wed, 13 May 2026 20:36:06 +0000
-Message-ID: <519665.c4445008247@nixpkgs.nixlore.dev>
-In-Reply-To: <519665@nixpkgs.nixlore.dev>
-References: <519665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: supported structuredAttrs with subPackages
+Date: Wed, 13 May 2026 20:36:44 +0000
+Message-ID: <519903.r4285164702@nixpkgs.nixlore.dev>
+In-Reply-To: <519903@nixpkgs.nixlore.dev>
+References: <519903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665#issuecomment-4445008247
-X-GitHub-Login: nixosclaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519903#pullrequestreview-4285164702
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest push addresses the remaining darwin failures and the missing web dashboard:
+Changes requested.
 
-- Added `postInstall` to symlink web assets next to the binary, fixing the 503 on the web dashboard (thanks @tembleking for catching this)
-- Extended `checkFlags` to skip all wiremock-based integration tests on darwin (`telegram_attachment_fallback::` and `telegram_finalize_draft::`)
-- Verified web dashboard loads locally
+The PR's base branch is set to `master`, but this PR causes 3644 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
