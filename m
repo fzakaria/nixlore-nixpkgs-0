@@ -1,56 +1,21 @@
-From: "Moraxyc" <i@qaq.li>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ghostfolio: 3.2.0 -> 3.3.0
-Date: Wed, 13 May 2026 14:07:02 +0000
-Message-ID: <519800.patch.0487571275fd@nixpkgs.nixlore.dev>
-In-Reply-To: <519800@nixpkgs.nixlore.dev>
-References: <519800@nixpkgs.nixlore.dev>
+Subject: Re: zed-editor update to 1.0 on 25.11 stuck on CI checks
+Date: Wed, 13 May 2026 14:09:47 +0000
+Message-ID: <519755.c4441852117@nixpkgs.nixlore.dev>
+In-Reply-To: <519755@nixpkgs.nixlore.dev>
+References: <519755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519800/commits/0487571275fd4fc52c7483bdbb5e5b8dcc2c15e6
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519755#issuecomment-4441852117
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Sorry for closing the other ticket before understanding the request fully. The zed-editor package hasn't received stable backports since https://github.com/NixOS/nixpkgs/pull/478027 - none of the later updates has a `backport-release-25.11` label. The `25.11` channel is still on `0.218.6` and not on `0.233.10`. I'm not sure who decides on the stable version policy for each package in NixOS, but the missing backports look intentional. Maybe just nobody asked for it explicitly yet.
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 9a4aa2f0f529..04d19f30a190 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "ghostfolio";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = finalAttrs.version;
--    hash = "sha256-KmjGHiuPbXxJ9IkTA8PtjeNfhSyZnqdEp5yn8ypdM2g=";
-+    hash = "sha256-74CqCDyLrn3//FiTfo6xR5jLyo4jU+daBF9ES/uQE3E=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
-     '';
-   };
- 
--  npmDepsHash = "sha256-YLS1tT15bj9WF9xzOn9UhXIA7Qe0FcQgfOQFSntPYm4=";
-+  npmDepsHash = "sha256-klWmB6LYf6h1WPi3AasDrdVdaPCyb5ePWuO9zqMcXys=";
- 
-   postPatch = ''
-     substituteInPlace replace.build.mjs \
-@@ -37,6 +37,8 @@ buildNpmPackage (finalAttrs: {
-     substituteInPlace prisma/seed.mts \
-       --replace-fail "import { PrismaClient } from '@prisma/client';" \
-         "import prismaClientPkg from '@prisma/client'; const { PrismaClient } = prismaClientPkg;"
-+    # storybook output is not used, skip it
-+    substituteInPlace package.json --replace-fail "nx run ui:build-storybook" "true"
-   '';
- 
-   nativeBuildInputs = [
+I don't think it has anything to do with the Darwin builders of the CI being the bottleneck. Do you have proof this is blocking the backport?
+
+Maybe a question for the package maintainers (@GaetanLepage @niklaskorz).
+
+(I still think this is working as intended, with just no backports planned since https://github.com/NixOS/nixpkgs/pull/480332)
