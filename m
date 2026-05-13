@@ -1,25 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devenv: 2.1.1 -> 2.1.2
-Date: Wed, 13 May 2026 21:13:09 +0000
-Message-ID: <519920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deezer-desktop: 7.1.180 -> 7.1.190
+Date: Wed, 13 May 2026 21:13:10 +0000
+Message-ID: <519636.r4285396521@nixpkgs.nixlore.dev>
+In-Reply-To: <519636@nixpkgs.nixlore.dev>
+References: <519636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519920
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519636#pullrequestreview-4285396521
+X-GitHub-Login: FelixLusseau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/cachix/devenv/releases/tag/v2.1.2
+Approved.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/519920
-base-commit: f19cfd8b79cc751e8013c5163266b2400fe846b7
+Reviewed-by: FelixLusseau <FelixLusseau@users.noreply.github.com>
