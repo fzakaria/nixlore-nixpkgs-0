@@ -1,71 +1,62 @@
 From: "Mutasem-mk4" <140179052+Mutasem-mk4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nix-secret-bridge: init at 0.1.0
-Date: Wed, 13 May 2026 03:03:13 +0000
-Message-ID: <519627.patch.c438390efaf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.nix-secret-bridge: init
+Date: Wed, 13 May 2026 03:03:14 +0000
+Message-ID: <519627.patch.a58a1b62b002@nixpkgs.nixlore.dev>
 In-Reply-To: <519627@nixpkgs.nixlore.dev>
 References: <519627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519627/commits/c438390efaf574d2f5c8004c5980833583cbd8e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519627/commits/a58a1b62b002b1cca12cbded9386292fb08ac260
 X-GitHub-Login: Mutasem-mk4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nix-secret-bridge/package.nix | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-secret-bridge/package.nix
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/nix-secret-bridge.nix | 24 ++++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 nixos/tests/nix-secret-bridge.nix
 
-diff --git a/pkgs/by-name/ni/nix-secret-bridge/package.nix b/pkgs/by-name/ni/nix-secret-bridge/package.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e49f415dc2a1..bba977d70606 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1119,6 +1119,7 @@ in
+   nix-ld = runTest ./nix-ld.nix;
+   nix-misc = handleTest ./nix/misc.nix { };
+   nix-required-mounts = runTest ./nix-required-mounts;
++  nix-secret-bridge = handleTest ./nix-secret-bridge.nix { };
+   nix-serve = runTest ./nix-serve.nix;
+   nix-serve-ssh = runTest ./nix-serve-ssh.nix;
+   nix-store-veritysetup = runTest ./nix-store-veritysetup.nix;
+diff --git a/nixos/tests/nix-secret-bridge.nix b/nixos/tests/nix-secret-bridge.nix
 new file mode 100644
-index 000000000000..f3e0776bb70a
+index 000000000000..6882f4a7d6ef
 --- /dev/null
-+++ b/pkgs/by-name/ni/nix-secret-bridge/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  sops,
-+}:
++++ b/nixos/tests/nix-secret-bridge.nix
+@@ -0,0 +1,24 @@
++import ./make-test-python.nix (
++  { pkgs, ... }:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nix-secret-bridge";
-+  version = "0.1.0";
++  {
++    name = "nix-secret-bridge";
 +
-+  src = fetchFromGitHub {
-+    owner = "Mutasem-mk4";
-+    repo = "nix-secret-bridge";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5HuQfJWO9zUz9qYhaEtoTWZJIZWupXHy87osg7FMyqg=";
-+  };
++    meta = {
++      maintainers = [ pkgs.lib.maintainers."mutasem-mk4" ];
++    };
 +
-+  cargoHash = "sha256-F7/9++8i03Ku0/Kbfu/eP6q91IBO5oWJwU8ZEZc8GDU=";
++    nodes.machine =
++      { ... }:
++      {
++        environment.systemPackages = [
++          pkgs.nix-secret-bridge
++        ];
++      };
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram "$out/bin/nix-secret-bridge" \
-+      --prefix PATH : ${lib.makeBinPath [ sops ]}
-+  '';
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Bootstrap secret bridge for NixOS disko LUKS keys";
-+    longDescription = ''
-+      nix-secret-bridge decrypts age or SOPS-encrypted bootstrap secrets in
-+      the installer environment and exposes the plaintext only on tmpfs so
-+      disko can consume LUKS keys before the target NixOS system has booted.
++    testScript = ''
++      machine.wait_for_unit("multi-user.target")
++      machine.succeed("nix-secret-bridge --help")
 +    '';
-+    homepage = "https://github.com/Mutasem-mk4/nix-secret-bridge";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers."mutasem-mk4" ];
-+    mainProgram = "nix-secret-bridge";
-+    platforms = lib.platforms.linux;
-+  };
-+})
++  }
++)
