@@ -1,229 +1,147 @@
 From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/bazarr: add settings option
-Date: Wed, 13 May 2026 06:11:02 +0000
-Message-ID: <519655.patch.a60a97b67477@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/bazarr: cover declarative settings
+Date: Wed, 13 May 2026 06:11:03 +0000
+Message-ID: <519655.patch.106ef2dc482e@nixpkgs.nixlore.dev>
 In-Reply-To: <519655@nixpkgs.nixlore.dev>
 References: <519655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655/commits/a60a97b67477507edc0c1065b5eb7257359aced6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655/commits/106ef2dc482efcaaac290e7d0126558d1fd0b23c
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a declarative `services.bazarr.settings` option. Values are emitted
-as `DYNACONF_*` environment variables at startup, overriding any value
-Bazarr previously wrote to `config.yaml`. Secret values use the
-`_secret` marker to load contents from a file via systemd's
-`LoadCredential=`, with the start script reading them from
-`$CREDENTIALS_DIRECTORY`. The previous `services.bazarr.listenPort`
-option is moved to `services.bazarr.settings.general.port` via
-`mkRenamedOptionModule`.
+Replaces the prior smoke-only test with end-to-end coverage of
+`services.bazarr.settings`. Two machines exercise the populated and
+empty-settings paths; an override subtest mutates `config.yaml` between
+stop and start to verify env vars win. The fixture spans every value
+type the emitter handles, including `_secret`, and the depth-3
+`subsync.checker.*` path. Assertions use case-sensitive direct dict
+access so a regression of the case bug from the prior PR iteration fails
+fast with a clear path-keyed error.
 ---
- nixos/modules/services/misc/bazarr.nix | 152 ++++++++++++++++++++++---
- 1 file changed, 137 insertions(+), 15 deletions(-)
+ nixos/tests/bazarr.nix | 99 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 90 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
-index 6d798b4213ef..f6064efcc965 100644
---- a/nixos/modules/services/misc/bazarr.nix
-+++ b/nixos/modules/services/misc/bazarr.nix
-@@ -6,8 +6,82 @@
- }:
+diff --git a/nixos/tests/bazarr.nix b/nixos/tests/bazarr.nix
+index 4e6f7fd86663..46d77574b924 100644
+--- a/nixos/tests/bazarr.nix
++++ b/nixos/tests/bazarr.nix
+@@ -1,7 +1,31 @@
+ { lib, ... }:
+-
  let
-   cfg = config.services.bazarr;
+-  port = 42069;
++  apikey = "0123456789abcdef0123456789abcdef";
++  geminiKeys = [
++    "AIzaSyA0000000000000000000000000000000"
++    ''AIzaSyB'"\1111111111111111111111111111''
++  ];
++  radarrApikey = ''fedcba9876543210'"\cba9876543210'';
++  port = 12345;
 +
-+  secretType = lib.types.attrTag {
-+    _secret = lib.mkOption {
-+      type = lib.types.either lib.types.externalPath (lib.types.listOf lib.types.externalPath);
++  expected = {
++    analytics.enabled = false;
++    auth = {
++      inherit apikey;
++      type = null;
 +    };
++    general = {
++      inherit port;
++      instance_name = "from-settings";
++    };
++    plex.migration_timestamp = 1700000000.1234567;
++    radarr.apikey = radarrApikey;
++    translator.gemini_keys = geminiKeys;
++    subsync.checker.blacklisted_providers = [
++      "fake-provider-a"
++      "fake-provider-b"
++    ];
 +  };
-+  secretCheck =
-+    v:
-+    secretType.check v
-+    || lib.isList v && lib.any secretCheck v
-+    || lib.isAttrs v && lib.any secretCheck (lib.attrValues v);
-+  settingsType =
-+    lib.types.oneOf [
-+      secretType
-+      (lib.types.attrsOf settingsType)
-+      (lib.types.addCheck lib.types.json (v: !secretCheck v))
-+    ]
-+    // {
-+      description = "${lib.types.json.description}, where an attribute value may instead be an ${secretType.description}";
-+    };
-+
-+  settings = lib.pipe cfg.settings [
-+    (lib.mapAttrsToListRecursiveCond (_: as: !secretType.check as) lib.nameValuePair)
-+    (lib.partition ({ value, ... }: secretType.check value))
-+  ];
-+  secretSettings = map ({ name, value }: lib.nameValuePair name value._secret) settings.right;
-+
-+  envName = name: "DYNACONF_${lib.join "__" name}";
-+  environment = lib.pipe settings.wrong [
-+    (map ({ name, value }: lib.nameValuePair (envName name) "@json ${lib.toJSON value}"))
-+    lib.listToAttrs
-+  ];
-+
-+  mapSecret =
-+    f:
-+    { name, value }:
-+    let
-+      id = lib.join "." name;
-+    in
-+    if lib.isList value then lib.imap0 (i: f "${id}.${toString i}") value else f id value;
-+
-+  secretFiles = lib.flip lib.pipe [
-+    (mapSecret (id: _: "--rawfile ${id} $CREDENTIALS_DIRECTORY/${id}"))
-+    toString
-+  ];
-+  secretTemplate = lib.flip lib.pipe [
-+    (mapSecret (id: _: id))
-+    lib.toJSON
-+    lib.escapeShellArg
-+  ];
-+  secretScript = lib.concatMapStrings (
-+    setting@{ name, ... }:
-+    ''
-+      ${envName name}="@json $(
-+        ${lib.getExe pkgs.jq} --compact-output \
-+        ${secretFiles setting} \
-+        '(.. | strings) |= ($ARGS.named[.] | trim)' \
-+        <<<${secretTemplate setting}
-+      )"
-+      export ${envName name}
-+    ''
-+  ) secretSettings;
-+
-+  credentials = lib.pipe secretSettings [
-+    (map (mapSecret (id: value: "${id}:${value}")))
-+    lib.flatten
-+  ];
  in
  {
-+  imports = [
-+    (lib.mkRenamedOptionModule
-+      [ "services" "bazarr" "listenPort" ]
-+      [ "services" "bazarr" "settings" "general" "port" ]
-+    )
-+  ];
-+
-   options = {
-     services.bazarr = {
-       enable = lib.mkEnableOption "bazarr, a subtitle manager for Sonarr and Radarr";
-@@ -26,12 +100,6 @@ in
-         description = "Open ports in the firewall for the bazarr web interface.";
-       };
+   name = "bazarr";
+@@ -11,18 +35,75 @@ in
+     diogotcorreia
+   ];
  
--      listenPort = lib.mkOption {
--        type = lib.types.port;
--        default = 6767;
--        description = "Port on which the bazarr web interface should listen";
--      };
--
-       user = lib.mkOption {
-         type = lib.types.str;
-         default = "bazarr";
-@@ -43,6 +111,54 @@ in
-         default = "bazarr";
-         description = "Group under which bazarr runs.";
-       };
-+
-+      settings = lib.mkOption {
-+        type = lib.types.submodule {
-+          freeformType = settingsType;
-+          options = {
-+            analytics.enabled = lib.mkEnableOption "sending anonymous usage statistics to Bazarr's developers";
-+
-+            general = {
-+              auto_update = lib.mkOption {
-+                type = lib.types.bool;
-+                default = false;
-+                readOnly = true;
-+                description = ''
-+                  Whether Bazarr self-updates.
-+                  Always `false`, because the package is managed by Nix.
-+                '';
-+              };
-+
-+              port = lib.mkOption {
-+                type = lib.types.port;
-+                default = 6767;
-+                description = "Port on which the Bazarr web interface listens.";
-+              };
-+            };
-+          };
-+        };
-+        default = { };
-+        description = ''
-+          Bazarr configuration.
-+          Settings are emitted as `DYNACONF_*` environment variables at startup,
-+          overriding any value previously written by Bazarr's web UI to `config.yaml`.
-+
-+          Use `_secret` to load values from files via systemd's `LoadCredential=`.
-+          Secret contents are exported into Bazarr's environment at service start,
-+          as either a string or a list of strings.
-+        '';
-+        example = {
-+          general = {
-+            instance_name = "NixOS Bazarr";
-+            port = 12345;
-+          };
-+          auth.apikey._secret = "/run/secrets/bazarr-apikey";
-+          translator.gemini_keys._secret = [
-+            "/run/secrets/bazarr-gemini-key-0"
-+            "/run/secrets/bazarr-gemini-key-1"
-+          ];
-+        };
+-  nodes.machine =
+-    { pkgs, ... }:
+-    {
++  nodes = {
++    configured = {
++      environment.etc = {
++        "bazarr-apikey".text = apikey;
++        "bazarr-gemini-key-0".text = lib.elemAt geminiKeys 0;
++        "bazarr-gemini-key-1".text = lib.elemAt geminiKeys 1;
++        "bazarr-radarr-apikey".text = radarrApikey;
 +      };
+       services.bazarr = {
+         enable = true;
+-        listenPort = port;
++        settings = lib.recursiveUpdate expected {
++          auth.apikey._secret = "/etc/bazarr-apikey";
++          translator.gemini_keys._secret = [
++            "/etc/bazarr-gemini-key-0"
++            "/etc/bazarr-gemini-key-1"
++          ];
++          radarr.apikey._secret = "/etc/bazarr-radarr-apikey";
++        };
+       };
      };
-   };
  
-@@ -57,32 +173,38 @@ in
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
- 
-+      inherit environment;
-+      script = ''
-+        ${secretScript}
-+        exec ${lib.getExe cfg.package} ${
-+          lib.cli.toCommandLineShellGNU { } {
-+            config = cfg.dataDir;
-+            no-update = true;
-+          }
-+        }
-+      '';
++    defaults.services.bazarr.enable = true;
++  };
 +
-       serviceConfig = {
--        Type = "simple";
-+        Type = "exec";
-         User = cfg.user;
-         Group = cfg.group;
-         SyslogIdentifier = "bazarr";
--        ExecStart = pkgs.writeShellScript "start-bazarr" ''
--          ${cfg.package}/bin/bazarr \
--            --config '${cfg.dataDir}' \
--            --port ${toString cfg.listenPort} \
--            --no-update True
--        '';
-         Restart = "on-failure";
-         KillSignal = "SIGINT";
-         SuccessExitStatus = "0 156";
-+        LoadCredential = credentials;
-       };
-       unitConfig.RequiresMountsFor = [ cfg.dataDir ];
-     };
- 
-     networking.firewall = lib.mkIf cfg.openFirewall {
--      allowedTCPPorts = [ cfg.listenPort ];
-+      allowedTCPPorts = [ cfg.settings.general.port ];
-     };
- 
-     users.users = lib.mkIf (cfg.user == "bazarr") {
-       bazarr = {
-+        inherit (cfg) group;
-         isSystemUser = true;
--        group = cfg.group;
-         home = cfg.dataDir;
-       };
-     };
+   testScript = ''
+-    machine.wait_for_unit("bazarr.service")
+-    machine.wait_for_open_port(${toString port})
+-    machine.succeed("curl --fail http://localhost:${toString port}/")
++    import json
++
++    with open("${lib.toFile "bazarr-expected.json" (lib.toJSON expected)}") as f:
++      expected = json.load(f)
++
++    def assert_subset(expected, actual, path=()):
++      assert (expected_is_dict := isinstance(expected, dict)) == isinstance(actual, dict), (
++        f"{path}: type mismatch (expected {type(expected).__name__}, got {type(actual).__name__})"
++      )
++      if expected_is_dict:
++        for k, v in expected.items():
++          assert_subset(v, actual[k], path + (k,))
++      else:
++        assert expected == actual, f"{path}: expected {expected!r}, got {actual!r}"
++
++    def assert_declared():
++      response = configured.succeed(
++        "curl --fail -H 'X-API-KEY: ${apikey}' http://localhost:${toString port}/api/system/settings"
++      )
++      actual = json.loads(response)
++      assert_subset(expected, actual)
++
++    start_all()
++
++    with subtest("declarative settings reach Bazarr at correct paths"):
++      configured.wait_for_unit("bazarr.service")
++      configured.wait_for_open_port(${toString port})
++      configured.wait_until_succeeds("curl --fail http://localhost:${toString port}/api/system/ping")
++      assert_declared()
++
++    with subtest("declarative settings override conflicting values in on-disk config.yaml"):
++      configured.succeed("systemctl stop bazarr.service")
++      configured.succeed(
++        "sed -i -E 's|^( *instance_name: *)from-settings$|\\1from-disk|' /var/lib/bazarr/config/config.yaml"
++      )
++      configured.succeed("grep -qE '^ *instance_name: *from-disk$' /var/lib/bazarr/config/config.yaml")
++      configured.succeed("systemctl start bazarr.service")
++      configured.wait_for_open_port(${toString port})
++      configured.wait_until_succeeds("curl --fail http://localhost:${toString port}/api/system/ping")
++      assert_declared()
++
++    with subtest("Bazarr starts cleanly with no user-set settings"):
++      defaults.wait_for_unit("bazarr.service")
++      defaults.wait_for_open_port(6767)
++      defaults.wait_until_succeeds("curl --fail http://localhost:6767/api/system/ping")
+   '';
+ }
