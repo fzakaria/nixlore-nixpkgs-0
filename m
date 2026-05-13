@@ -1,15 +1,15 @@
-From: "ZachDavies" <ZachDavies@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
-Date: Wed, 13 May 2026 05:30:12 +0000
-Message-ID: <516731.c4437644491@nixpkgs.nixlore.dev>
-In-Reply-To: <516731@nixpkgs.nixlore.dev>
-References: <516731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeHaskell: allow providing function for libraries
+Date: Wed, 13 May 2026 07:01:17 +0000
+Message-ID: <516955.r4279121578@nixpkgs.nixlore.dev>
+In-Reply-To: <516955@nixpkgs.nixlore.dev>
+References: <516955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731#issuecomment-4437644491
-X-GitHub-Login: ZachDavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516955#pullrequestreview-4279121578
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acid-bong @natsukium any feedback on this PR please. Thank you.
+This is obviously correct and an improvement. But isn't this a breaking change? Shouldn't this be mentioned in the changelog?
