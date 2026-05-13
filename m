@@ -1,53 +1,52 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "moversity" <moversity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matter-python-client: 0.6.4 -> 0.6.8
-Date: Wed, 13 May 2026 01:09:10 +0000
-Message-ID: <519603.c4436188653@nixpkgs.nixlore.dev>
-In-Reply-To: <519603@nixpkgs.nixlore.dev>
-References: <519603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zfs_2_4: 2.4.1 -> 2.4.2
+Date: Wed, 13 May 2026 01:11:13 +0000
+Message-ID: <519604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519603#issuecomment-4436188653
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604
+X-GitHub-Login: moversity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+For official kernel 7.0 compatibility.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: openzfs/zfs@zfs-2.4.1...zfs-2.4.2
 
-Command: `nixpkgs-review pr 519603`
-Commit: `0f3facedfe6bc382926858b8aced0c2c70461f5e`
+Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.4.2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- python313Packages.matter-python-client
-- python313Packages.matter-python-client.dist
-- python314Packages.matter-python-client
-- python314Packages.matter-python-client.dist
-- tests.home-assistant-components.alexa
-- tests.home-assistant-components.automation
-- tests.home-assistant-components.cast
-- tests.home-assistant-components.cloud
-- tests.home-assistant-components.default_config
-- tests.home-assistant-components.google_assistant
-- tests.home-assistant-components.http
-- tests.home-assistant-components.loqed
-- tests.home-assistant-components.matter
-- tests.home-assistant-components.miele
-- tests.home-assistant-components.mobile_app
-- tests.home-assistant-components.netatmo
-- tests.home-assistant-components.onedrive
-- tests.home-assistant-components.onedrive_for_business
-- tests.home-assistant-components.overseerr
-- tests.home-assistant-components.owntracks
-- tests.home-assistant-components.plaato
-- tests.home-assistant-components.rachio
-- tests.home-assistant-components.script
-- tests.home-assistant-components.toon
-- tests.home-assistant-components.watts
-- tests.home-assistant-components.withings
-- tests.home-assistant-components.yolink
+GitHub: https://github.com/NixOS/nixpkgs/pull/519604
+base-commit: 681aca54e63b92d205ae38dfc1715616b768b925
