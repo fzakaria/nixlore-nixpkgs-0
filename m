@@ -1,15 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_4: 2.4.1 -> 2.4.2
-Date: Wed, 13 May 2026 22:50:10 +0000
-Message-ID: <519604.c4445791864@nixpkgs.nixlore.dev>
-In-Reply-To: <519604@nixpkgs.nixlore.dev>
-References: <519604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cxxheaderparser: 1.7.0 -> 1.7.3
+Date: Wed, 13 May 2026 22:50:32 +0000
+Message-ID: <519892.r4285878620@nixpkgs.nixlore.dev>
+In-Reply-To: <519892@nixpkgs.nixlore.dev>
+References: <519892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604#issuecomment-4445791864
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519892#pullrequestreview-4285878620
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/519944 that should supersede this.
+Approved.
+
+upstream diff lgtm
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
