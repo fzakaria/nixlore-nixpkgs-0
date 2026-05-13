@@ -1,350 +1,48 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.buildNeovimPlugin: fix lua c modules
-Date: Wed, 13 May 2026 10:53:27 +0000
-Message-ID: <519733.c4440140119@nixpkgs.nixlore.dev>
-In-Reply-To: <519733@nixpkgs.nixlore.dev>
-References: <519733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.11] pocket-id: fix CVE-2026-43983, 1.15.0 -> 1.16.0
+Date: Wed, 13 May 2026 10:59:11 +0000
+Message-ID: <519749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519733#issuecomment-4440140119
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519749
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes https://github.com/NixOS/nixpkgs/issues/519706.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 519733`
-Commit: `5041e78434381fdef9f9adb81e09f11a64036ee7`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 10 packages marked as broken and skipped:
-
-- lua52Packages.orgmode
-- lua53Packages.orgmode
-- lua54Packages.neotest
-- lua54Packages.orgmode
-- lua54Packages.papis-nvim
-- lua54Packages.sqlite
-- lua55Packages.neotest
-- lua55Packages.orgmode
-- lua55Packages.papis-nvim
-- lua55Packages.sqlite
-
-  :white_check_mark: 311 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.neotest
-- lua51Packages.orgmode
-- lua51Packages.papis-nvim
-- lua51Packages.sqlite
-- lua52Packages.fzf-lua
-- lua52Packages.neotest
-- lua52Packages.papis-nvim
-- lua52Packages.sqlite
-- lua53Packages.fzf-lua
-- lua53Packages.neotest
-- lua53Packages.papis-nvim
-- lua53Packages.sqlite
-- lua54Packages.fzf-lua
-- lua55Packages.fzf-lua
-- luajitPackages.fzf-lua
-- luajitPackages.neotest
-- luajitPackages.orgmode
-- luajitPackages.papis-nvim
-- luajitPackages.sqlite
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.GPTModels-nvim
-- vimPlugins.LuaSnip-snippets-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.agitator-nvim
-- vimPlugins.animation-nvim
-- vimPlugins.arshlib-nvim
-- vimPlugins.auto-session
-- vimPlugins.autosave-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.bamboo-nvim
-- vimPlugins.barbar-nvim
-- vimPlugins.blink-cmp-dictionary
-- vimPlugins.blink-cmp-git
-- vimPlugins.bluloco-nvim
-- vimPlugins.cheatsheet-nvim
-- vimPlugins.checkmate-nvim
-- vimPlugins.claude-code-nvim
-- vimPlugins.claude-fzf-history-nvim
-- vimPlugins.claude-fzf-nvim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.cmp-ai
-- vimPlugins.cmp-async-path
-- vimPlugins.cmp-beancount
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-cmdline
-- vimPlugins.cmp-conjure
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-ctags
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-digraphs
-- vimPlugins.cmp-dotenv
-- vimPlugins.cmp-fish
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-git
-- vimPlugins.cmp-greek
-- vimPlugins.cmp-look
-- vimPlugins.cmp-neosnippet
-- vimPlugins.cmp-nixpkgs-maintainers
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-nvim-lsp-signature-help
-- vimPlugins.cmp-nvim-lua
-- vimPlugins.cmp-nvim-tags
-- vimPlugins.cmp-nvim-ultisnips
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-pandoc-references
-- vimPlugins.cmp-path
-- vimPlugins.cmp-rg
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-tabby
-- vimPlugins.cmp-tabnine
-- vimPlugins.cmp-tmux
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimtex
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.cmp-vsnip
-- vimPlugins.cmp-zsh
-- vimPlugins.cmp_luasnip
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.codediff-nvim
-- vimPlugins.competitest-nvim
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.compiler-nvim
-- vimPlugins.conjure
-- vimPlugins.copilot-lualine
-- vimPlugins.corePlugins
-- vimPlugins.crates-nvim
-- vimPlugins.cspell-nvim
-- vimPlugins.darkearth-nvim
-- vimPlugins.diagram-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.dotnet-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.elixir-tools-nvim
-- vimPlugins.executor-nvim
-- vimPlugins.faust-nvim
-- vimPlugins.fidget-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fugit2-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-lsp-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.git-worktree-nvim
-- vimPlugins.gitlinker-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.go-nvim
-- vimPlugins.grug-far-nvim
-- vimPlugins.hardhat-nvim
-- vimPlugins.harpoon
-- vimPlugins.harpoon2
-- vimPlugins.haskell-snippets-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.himalaya-vim
-- vimPlugins.hunk-nvim
-- vimPlugins.hurl-nvim
-- vimPlugins.idris2-nvim
-- vimPlugins.image-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.jdd-nvim
-- vimPlugins.jellybeans-nvim
-- vimPlugins.just-nvim
-- vimPlugins.lazyjj-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leetcode-nvim
-- vimPlugins.lightline-bufferline
-- vimPlugins.lightswitch-nvim
-- vimPlugins.lir-nvim
-- vimPlugins.lispdocs-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.lsp-format-modifications-nvim
-- vimPlugins.lsp-progress-nvim
-- vimPlugins.lsp_extensions-nvim
-- vimPlugins.lualine-lsp-progress
-- vimPlugins.lualine-nvim
-- vimPlugins.luasnip
-- vimPlugins.luasnip-latex-snippets-nvim
-- vimPlugins.luau-lsp-nvim
-- vimPlugins.lush-nvim
-- vimPlugins.lz-n
-- vimPlugins.lze
-- vimPlugins.lzextras
-- vimPlugins.lzn-auto-require
-- vimPlugins.maple-nvim
-- vimPlugins.mason-null-ls-nvim
-- vimPlugins.material-vim
-- vimPlugins.mcphub-nvim
-- vimPlugins.middleclass
-- vimPlugins.mini-test
-- vimPlugins.minuet-ai-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.muren-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neorg-interim-ls
-- vimPlugins.neorg-telescope
-- vimPlugins.neotest
-- vimPlugins.neotest-bash
-- vimPlugins.neotest-ctest
-- vimPlugins.neotest-dart
-- vimPlugins.neotest-deno
-- vimPlugins.neotest-dotnet
-- vimPlugins.neotest-elixir
-- vimPlugins.neotest-foundry
-- vimPlugins.neotest-go
-- vimPlugins.neotest-golang
-- vimPlugins.neotest-gradle
-- vimPlugins.neotest-gtest
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-java
-- vimPlugins.neotest-jest
-- vimPlugins.neotest-minitest
-- vimPlugins.neotest-mocha
-- vimPlugins.neotest-pest
-- vimPlugins.neotest-phpunit
-- vimPlugins.neotest-playwright
-- vimPlugins.neotest-plenary
-- vimPlugins.neotest-python
-- vimPlugins.neotest-rspec
-- vimPlugins.neotest-rust
-- vimPlugins.neotest-scala
-- vimPlugins.neotest-testthat
-- vimPlugins.neotest-vitest
-- vimPlugins.neotest-zig
-- vimPlugins.neovim-tips
-- vimPlugins.neovim-trunk
-- vimPlugins.netman-nvim
-- vimPlugins.noctis-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.none-ls-nvim
-- vimPlugins.nui-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-biscuits
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-cokeline
-- vimPlugins.nvim-coverage
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-dbee
-- vimPlugins.nvim-java
-- vimPlugins.nvim-k8s-crd
-- vimPlugins.nvim-lsp-file-operations
-- vimPlugins.nvim-metals
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-nio
-- vimPlugins.nvim-nonicons
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-nu
-- vimPlugins.nvim-scissors
-- vimPlugins.nvim-snippets
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-tinygit
-- vimPlugins.nvim-web-devicons
-- vimPlugins.nvzone-menu
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.oil-git-nvim
-- vimPlugins.oil-git-status-nvim
-- vimPlugins.oil-lsp-diagnostics-nvim
-- vimPlugins.oil-nvim
-- vimPlugins.ollama-nvim
-- vimPlugins.org-notebook-nvim
-- vimPlugins.org-roam-nvim
-- vimPlugins.orgmode
-- vimPlugins.overseer-nvim
-- vimPlugins.package-info-nvim
-- vimPlugins.papis-nvim
-- vimPlugins.parrot-nvim
-- vimPlugins.perfanno-nvim
-- vimPlugins.plenary-nvim
-- vimPlugins.popup-nvim
-- vimPlugins.project-nvim
-- vimPlugins.qmk-nvim
-- vimPlugins.remote-nvim-nvim
-- vimPlugins.remote-sshfs-nvim
-- vimPlugins.renamer-nvim
-- vimPlugins.repolink-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.rocks-config-nvim
-- vimPlugins.rocks-dev-nvim
-- vimPlugins.rocks-git-nvim
-- vimPlugins.rocks-nvim
-- vimPlugins.rtp-nvim
-- vimPlugins.run-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.samodostal-image-nvim
-- vimPlugins.schema-companion-nvim
-- vimPlugins.searchbox-nvim
-- vimPlugins.sg-nvim
-- vimPlugins.smart-open-nvim
-- vimPlugins.solarized-osaka-nvim
-- vimPlugins.startup-nvim
-- vimPlugins.switcher-nvim
-- vimPlugins.tardis-nvim
-- vimPlugins.telekasten-nvim
-- vimPlugins.telescope-asynctasks-nvim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-coc-nvim
-- vimPlugins.telescope-dap-nvim
-- vimPlugins.telescope-emoji-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-git-conflicts-nvim
-- vimPlugins.telescope-github-nvim
-- vimPlugins.telescope-glyph-nvim
-- vimPlugins.telescope-hierarchy-nvim
-- vimPlugins.telescope-live-grep-args-nvim
-- vimPlugins.telescope-lsp-handlers-nvim
-- vimPlugins.telescope-manix
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-project-nvim
-- vimPlugins.telescope-smart-history-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-ui-select-nvim
-- vimPlugins.telescope-ultisnips-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-vim-bookmarks-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zf-native-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.todo-comments-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.triptych-nvim
-- vimPlugins.typescript-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.vectorcode-nvim
-- vimPlugins.vimtex
-- vimPlugins.vs-tasks-nvim
-- vimPlugins.whichpy-nvim
-- vimPlugins.wiki-vim
-- vimPlugins.windows-nvim
-- vimPlugins.windsurf-nvim
-- vimPlugins.wtf-nvim
-- vimPlugins.yaml-companion-nvim
-- vimPlugins.yaml-schema-detect-nvim
-- vimPlugins.yanky-nvim
-- vimPlugins.yazi-nvim
-- vimPlugins.zenbones-nvim
-- vimPlugins.zk-nvim
-- vimPlugins.zotcite
+GitHub: https://github.com/NixOS/nixpkgs/pull/519749
+base-commit: 24ba0653333135c696176322605b91ff0e5a4c21
