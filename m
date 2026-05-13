@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yangson: 1.7.5 -> 1.7.6
-Date: Wed, 13 May 2026 20:08:29 +0000
-Message-ID: <519341.merged.1778702909@nixpkgs.nixlore.dev>
-In-Reply-To: <519341@nixpkgs.nixlore.dev>
-References: <519341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: init at 3.68.0
+Date: Wed, 13 May 2026 20:19:52 +0000
+Message-ID: <519226.rc3237197956@nixpkgs.nixlore.dev>
+In-Reply-To: <519226.patch.9812036e856e@nixpkgs.nixlore.dev>
+References: <519226@nixpkgs.nixlore.dev> <519226.patch.9812036e856e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519341
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519226#discussion_r3237197956
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cff2c1a65f4acea1839e3e5fcb365a2945e4180d.
+> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+> @@ -0,0 +1,176 @@
+> [...]
+> +    repo = "lossless-cut";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-LNh9F2aKxVegZTAPuEAqo2f78ynGMgnpwnDXEP1u2+M=";
+> +  };
+> +
+> +  patches = [
+> +    # fixes a few things that try to guess whether it's a dev build
+> +    ./undev.patch
+
+```suggestion
+```
