@@ -1,18 +1,17 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_4: 2.4.1 -> 2.4.2
-Date: Wed, 13 May 2026 14:09:50 +0000
-Message-ID: <519604.c4441852643@nixpkgs.nixlore.dev>
-In-Reply-To: <519604@nixpkgs.nixlore.dev>
-References: <519604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.libcusolvermp: 0.7.0 -> 0.8.0
+Date: Wed, 13 May 2026 14:10:21 +0000
+Message-ID: <519690.r4282437692@nixpkgs.nixlore.dev>
+In-Reply-To: <519690@nixpkgs.nixlore.dev>
+References: <519690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604#issuecomment-4441852643
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519690#pullrequestreview-4282437692
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it's already approved there
+Approved.
 
-there's only one approval there, which is mine
-I am not an OpenZFS contributor, so the review is mostly meaningless
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
