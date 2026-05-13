@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: supported structuredAttrs with subPackages
-Date: Wed, 13 May 2026 20:37:25 +0000
-Message-ID: <519903.reopened.1778704645@nixpkgs.nixlore.dev>
-In-Reply-To: <519903@nixpkgs.nixlore.dev>
-References: <519903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] scrcpy: 3.3.4 -> 4.0
+Date: Wed, 13 May 2026 20:37:38 +0000
+Message-ID: <519837.c4445019729@nixpkgs.nixlore.dev>
+In-Reply-To: <519837@nixpkgs.nixlore.dev>
+References: <519837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519837#issuecomment-4445019729
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
