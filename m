@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20260227 -> 20260512
-Date: Wed, 13 May 2026 17:38:20 +0000
-Message-ID: <519502.c4443730229@nixpkgs.nixlore.dev>
-In-Reply-To: <519502@nixpkgs.nixlore.dev>
-References: <519502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repak: 0.2.2 -> 0.2.3
+Date: Wed, 13 May 2026 17:50:48 +0000
+Message-ID: <519488.merged.1778694648@nixpkgs.nixlore.dev>
+In-Reply-To: <519488@nixpkgs.nixlore.dev>
+References: <519488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519502#issuecomment-4443730229
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519488
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #519865
+Merged into master as 006572c130086cf37cf1954697531873af409d04.
