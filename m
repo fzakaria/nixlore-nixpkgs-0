@@ -1,38 +1,36 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "stefan" <stefan.r.boca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python3Packages.bitsandbytes: add missing ninja build-system
-Date: Wed, 13 May 2026 21:23:51 +0000
-Message-ID: <519925.patch.710fac44d6d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python3Packages.torch: gate CUDAToolkit_VERSION cmake flag on cudaSupport
+Date: Wed, 13 May 2026 21:23:52 +0000
+Message-ID: <519925.patch.3eb4f1b56feb@nixpkgs.nixlore.dev>
 In-Reply-To: <519925@nixpkgs.nixlore.dev>
 References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/710fac44d6d4ba57492a642d2e7a6889a926968e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/3eb4f1b56feb3a0ee83d0cfc2871e708d456d298
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix a cache miss when `cudaSupport = false` but
+`cudaPackages.cudaMajorMinorVersion` is not the default (as could be the
+case with an overlay like `cudaPackages = cudaPackages_13_1;`)
 ---
- pkgs/development/python-modules/bitsandbytes/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/torch/source/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/bitsandbytes/default.nix b/pkgs/development/python-modules/bitsandbytes/default.nix
-index b814a9825022..1f63860b7934 100644
---- a/pkgs/development/python-modules/bitsandbytes/default.nix
-+++ b/pkgs/development/python-modules/bitsandbytes/default.nix
-@@ -9,6 +9,7 @@
-   cmake,
- 
-   # build-system
-+  ninja,
-   scikit-build-core,
-   setuptools,
- 
-@@ -121,6 +122,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   build-system = [
-+    ninja
-     scikit-build-core
-     setuptools
-   ];
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index 1936a0c89abd..c83efca823d4 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -493,9 +493,9 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeFeature "PYTHON_SIX_SOURCE_DIR" "${six.src}")
+     # (lib.cmakeBool "CMAKE_FIND_DEBUG_MODE" true)
+-    (lib.cmakeFeature "CUDAToolkit_VERSION" cudaPackages.cudaMajorMinorVersion)
+   ]
+   ++ lib.optionals cudaSupport [
++    (lib.cmakeFeature "CUDAToolkit_VERSION" cudaPackages.cudaMajorMinorVersion)
+     # Unbreaks version discovery in enable_language(CUDA) when wrapping nvcc with ccache
+     # Cf. https://gitlab.kitware.com/cmake/cmake/-/issues/26363
+     (lib.cmakeFeature "CMAKE_CUDA_COMPILER_TOOLKIT_VERSION" cudaPackages.cudaMajorMinorVersion)
