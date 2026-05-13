@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.61 -> 0.62
-Date: Wed, 13 May 2026 02:21:33 +0000
-Message-ID: <486893.closed.1778638893@nixpkgs.nixlore.dev>
-In-Reply-To: <486893@nixpkgs.nixlore.dev>
-References: <486893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pnpmBuildHook: init and migrate some packages
+Date: Wed, 13 May 2026 22:16:15 +0000
+Message-ID: <487046.c4445622882@nixpkgs.nixlore.dev>
+In-Reply-To: <487046@nixpkgs.nixlore.dev>
+References: <487046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486893
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487046#issuecomment-4445622882
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased and updated.
+
+1. Added `pnpmRoot` variable
+2. Added `pnpmWorkspaces` variable
