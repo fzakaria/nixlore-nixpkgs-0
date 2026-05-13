@@ -1,38 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.uarray: remove unused astunparse dependency
-Date: Wed, 13 May 2026 18:12:38 +0000
-Message-ID: <519872.patch.7f9e77bc7897@nixpkgs.nixlore.dev>
-In-Reply-To: <519872@nixpkgs.nixlore.dev>
-References: <519872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.gast: remove astunparse
+Date: Wed, 13 May 2026 18:15:01 +0000
+Message-ID: <519870.r4284271099@nixpkgs.nixlore.dev>
+In-Reply-To: <519870@nixpkgs.nixlore.dev>
+References: <519870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519872/commits/7f9e77bc789741deeb12e9024f6ec03d07b25e73
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519870#pullrequestreview-4284271099
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uarray/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
-index 168e85e2a231..acf010a08e74 100644
---- a/pkgs/development/python-modules/uarray/default.nix
-+++ b/pkgs/development/python-modules/uarray/default.nix
-@@ -9,7 +9,6 @@
-   ninja,
-   matchpy,
-   numpy,
--  astunparse,
-   typing-extensions,
-   nix-update-script,
-   pytestCheckHook,
-@@ -39,7 +38,6 @@ buildPythonPackage rec {
-   dontUseCmakeConfigure = true;
- 
-   dependencies = [
--    astunparse
-     matchpy
-     numpy
-     typing-extensions
+The PR's base branch is set to `master`, but this PR causes 2899 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
