@@ -1,65 +1,15 @@
-From: "Vilem Liepelt" <17603372+buggymcbugfix@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: 3.51.2 -> 3.53.1
-Date: Wed, 13 May 2026 09:14:53 +0000
-Message-ID: <519724.patch.3b9aea2467ea@nixpkgs.nixlore.dev>
-In-Reply-To: <519724@nixpkgs.nixlore.dev>
-References: <519724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] audit: 4.1.2-unstable-2025-09-06 -> 4.1.4
+Date: Wed, 13 May 2026 09:18:50 +0000
+Message-ID: <519671.merged.1778663930@nixpkgs.nixlore.dev>
+In-Reply-To: <519671@nixpkgs.nixlore.dev>
+References: <519671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519724/commits/3b9aea2467ea586ad703b1e390fd7f0a47f4a206
-X-GitHub-Login: buggymcbugfix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519671
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 54b4ef4557f2..bc27578cda3d 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -28,17 +28,17 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite${lib.optionalString interactive "-interactive"}";
--  version = "3.51.2";
-+  version = "3.53.1";
- 
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
--    hash = "sha256-hREPdi1QeUFNmd1deRe8P/fgWHbmzL0T2ElqOBfyCCk=";
-+    hash = "sha256-GytXVdkGTE1dGwv1MHtIsImWPikcQMxzUTGKobYcRg4=";
-   };
-   docsrc = fetchurl {
-     url = "https://sqlite.org/2026/sqlite-doc-${archiveVersion version}.zip";
--    hash = "sha256-xuMNB8XpwSaQHFTY18kKnBo3B4JFUX8GCzxpxN5Dv10=";
-+    hash = "sha256-n9Bgv33YwseOdBHQb7gdyKqgWeth7sgMZeBlioVFtDM=";
-   };
- 
-   outputs = [
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index 932366a1b595..9755b3733273 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -19,14 +19,14 @@ let
-     }:
-     stdenv.mkDerivation rec {
-       inherit pname;
--      version = "3.51.2";
-+      version = "3.53.1";
- 
-       # nixpkgs-update: no auto update
-       src =
-         assert version == sqlite.version;
-         fetchurl {
-           url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
--          hash = "sha256-hREPdi1QeUFNmd1deRe8P/fgWHbmzL0T2ElqOBfyCCk=";
-+          hash = "sha256-GytXVdkGTE1dGwv1MHtIsImWPikcQMxzUTGKobYcRg4=";
-         };
- 
-       nativeBuildInputs = [ unzip ];
+Merged into staging-26.05 as f4ede7c7bee536cc7d19952729e564dc58dcabe5.
