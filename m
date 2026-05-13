@@ -1,55 +1,39 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-utils.buildVscodeExtension: fix cross-compilation
-Date: Wed, 13 May 2026 11:31:19 +0000
-Message-ID: <519759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-utils.buildVscodeExtension: fix cross-compilation
+Date: Wed, 13 May 2026 11:31:20 +0000
+Message-ID: <519759.patch.8378af45ea1d@nixpkgs.nixlore.dev>
+In-Reply-To: <519759@nixpkgs.nixlore.dev>
+References: <519759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519759/commits/8378af45ea1d67233ad82885a799cc909d63a34c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discovered in #514753:
-```
-Running phase: unpackPhase
-unpacking source archive /nix/store/148w0vr6yz7z3byly0dgdg3pjdxfv1vs-oliver-ni-scheme-fmt.vsix
-/nix/store/hr1i2bvp34gfvw2am3cgqb51bmk0q4rg-unpack-vsix-setup-hook/nix-support/setup-hook: line 10: /nix/store/qvlgkpszrqa3bybdgjzmp3alyg35k5cw-unzip-aarch64-unknown-linux-gnu-6.0/bin/unzip: cannot execute binary file: Exec format error
-do not know how to unpack source archive /nix/store/148w0vr6yz7z3byly0dgdg3pjdxfv1vs-oliver-ni-scheme-fmt.vsix
-```
-Tested with `pkgsCross.aarch64-multiplatform.vscode-extensions.oliver-ni.scheme-fmt`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519759
-base-commit: f3d0de75a935f260c8f04829b2f77dc4b6276cba
+ pkgs/applications/editors/vscode/extensions/vscode-utils.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+index 3805fd0af1c6..b95723b7e49d 100644
+--- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
++++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+@@ -5,6 +5,7 @@
+   writeShellScriptBin,
+   fetchurl,
+   vscode,
++  buildPackages,
+   unzip,
+   makeSetupHook,
+   writeScript,
+@@ -15,7 +16,7 @@ let
+   unpackVsixSetupHook = makeSetupHook {
+     name = "unpack-vsix-setup-hook";
+     substitutions = {
+-      unzip = "${unzip}/bin/unzip";
++      unzip = "${buildPackages.unzip}/bin/unzip";
+     };
+   } ./unpack-vsix-setup-hook.sh;
+   buildVscodeExtension = lib.extendMkDerivation {
