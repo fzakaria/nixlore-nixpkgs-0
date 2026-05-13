@@ -1,15 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nominatim: 5.2.0 -> 5.3.2
-Date: Tue, 12 May 2026 18:22:03 +0000
-Message-ID: <514767.merged.1778610123@nixpkgs.nixlore.dev>
-In-Reply-To: <514767@nixpkgs.nixlore.dev>
-References: <514767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `defaultConfig` for setting the default value of a extension config to a package's `meta.mainProgram` or arbitary value
+Date: Wed, 13 May 2026 10:07:54 +0000
+Message-ID: <514753.rc3233280279@nixpkgs.nixlore.dev>
+In-Reply-To: <514753.patch.a95332976e52@nixpkgs.nixlore.dev>
+References: <514753@nixpkgs.nixlore.dev> <514753.patch.a95332976e52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514767
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514753#discussion_r3233280279
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d9f55af4b512c2469183816d282a72abf70a97.
+> diff --git a/pkgs/applications/editors/vscode/extensions/tecosaur.latex-utilities/default.nix b/pkgs/applications/editors/vscode/extensions/tecosaur.latex-utilities/default.nix
+> @@ -14,18 +12,9 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
+> [...]
+>    buildInputs = [ texlivePackages.texcount ];
+>  
+> -  postInstall = ''
+> -    cd "$out/$installPrefix"
+> -    echo -n ${finalAttrs.version} > VERSION
+> -    jq '.contributes.configuration.properties."latex-utilities.countWord.path".default = "${texlivePackages.texcount}/bin/texcount"' package.json | sponge package.json
+> -  '';
+> +  executableConfig."latex-utilities.countWord.path".package = texlivePackages.texcount;
+
+`texcount` doesn't have `meta.mainProgram`.
