@@ -1,50 +1,25 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faustlive: 2.5.17 -> 2.5.19
-Date: Wed, 13 May 2026 12:13:44 +0000
-Message-ID: <519770.patch.63127edc7d58@nixpkgs.nixlore.dev>
-In-Reply-To: <519770@nixpkgs.nixlore.dev>
-References: <519770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.2.15 -> 3.2.16
+Date: Wed, 13 May 2026 12:13:59 +0000
+Message-ID: <519760.r4281415318@nixpkgs.nixlore.dev>
+In-Reply-To: <519760@nixpkgs.nixlore.dev>
+References: <519760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519770/commits/63127edc7d58e368cacdbd4c6404ee132db60e2f
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519760#pullrequestreview-4281415318
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faustlive/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fa/faustlive/package.nix b/pkgs/by-name/fa/faustlive/package.nix
-index 33c9a3553d02..9dab53630b8f 100644
---- a/pkgs/by-name/fa/faustlive/package.nix
-+++ b/pkgs/by-name/fa/faustlive/package.nix
-@@ -28,25 +28,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "faustlive";
--  version = "2.5.17";
-+  version = "2.5.19";
-   src = fetchFromGitHub {
-     owner = "grame-cncm";
-     repo = "faustlive";
-     tag = finalAttrs.version;
--    hash = "sha256-RqtdDkP63l/30sL5PDocvpar5TI4LdKfeeliSNeOHog=";
-+    hash = "sha256-IBMgesMkT+0Oh1TjHa+bcSp6YziLNBtNPoUCzbyhMFI=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    # move mutex initialization outside assert call
--    # https://github.com/grame-cncm/faustlive/pull/59
--    (fetchpatch {
--      name = "initalize-mutexes.patch";
--      url = "https://github.com/grame-cncm/faustlive/commit/fdd46b12202def9731b9ed2f6363287af16be892.patch";
--      hash = "sha256-yH95Y4Jbqgs8siE9rtutmu5C2sNZwQMJzCgDYqNBDj4=";
--    })
--  ];
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+diff: https://github.com/ebkr/r2modmanPlus/compare/v3.2.15...v3.2.16
+
+Did some small testing with a few games / mods. Works. Tested on both `x86_64-linux` and `x86_64-darwin`.
+Also feel free to add yourself as a maintainer if you wish.
+
+https://github.com/user-attachments/assets/3df2a074-d804-4fdc-8b8b-045a5b9c87c7
+https://github.com/user-attachments/assets/20c7c3ce-20f0-470c-8ade-c190fe1bcc17
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
