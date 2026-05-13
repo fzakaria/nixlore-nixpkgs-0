@@ -1,26 +1,48 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildGoModule: Only the first subPackage is built when __structuredAttrs is enabled
-Date: Wed, 13 May 2026 14:17:44 +0000
-Message-ID: <519801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] macaulay2: add darwin support
+Date: Wed, 13 May 2026 14:18:14 +0000
+Message-ID: <519802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519801
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519802
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `subPackages` is a list of multiple elements, only the first will be built while `__,structuredAttrs` is enabled.
+As the title says (and probably also ZHF? https://hydra.nixos.org/job/nixpkgs/unstable/macaulay2.aarch64-darwin)
 
-This can be easily tested in the `neo-cowsay` package:
-1. Build `neo-cowsay` and see it results in two binaries
-2. Set `__structuredAttrs = true`
-3. Rebuild and see it results in only a single binary
+## Things done
 
-The issue does not occur if the subpackages are manually concatenated into a single string.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Found in review of #515061
-Part of #205690
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519801
+GitHub: https://github.com/NixOS/nixpkgs/pull/519802
+base-commit: 5520a37d107aa997933065fa167668c657d89104
