@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpsolve: modernize
-Date: Wed, 13 May 2026 13:28:09 +0000
-Message-ID: <519219.c4441490319@nixpkgs.nixlore.dev>
-In-Reply-To: <519219@nixpkgs.nixlore.dev>
-References: <519219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-cli: remove as end-of-life
+Date: Wed, 13 May 2026 13:35:29 +0000
+Message-ID: <519153.merged.1778679329@nixpkgs.nixlore.dev>
+In-Reply-To: <519153@nixpkgs.nixlore.dev>
+References: <519153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519219#issuecomment-4441490319
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519153
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased post-M2-merge
+Merged into master as f4f885fdde949be2ff62bb232f7a3290b9896745.
