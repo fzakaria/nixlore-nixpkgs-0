@@ -1,50 +1,39 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keyd: misc updates
-Date: Wed, 13 May 2026 20:32:03 +0000
-Message-ID: <519904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keyd: remove unused systemd dependency
+Date: Wed, 13 May 2026 20:32:04 +0000
+Message-ID: <519904.patch.12046cc453a3@nixpkgs.nixlore.dev>
+In-Reply-To: <519904@nixpkgs.nixlore.dev>
+References: <519904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519904/commits/12046cc453a3870d9b05aeddb67da062580e68e7
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i looked through `keyd` source and there was _zero_ usage of `systemd`... not sure how that got in there :man_shrugging:
-
-~~while we're at it... let's add `mainProgram`!~~ thanks @alfarelcynthesis!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519904
-base-commit: d413871b2282ed74e97e8ed235bcee3adcc1dcaf
+ pkgs/by-name/ke/keyd/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keyd/package.nix b/pkgs/by-name/ke/keyd/package.nix
+index 3faaee367268..7eeb3ad62f87 100644
+--- a/pkgs/by-name/ke/keyd/package.nix
++++ b/pkgs/by-name/ke/keyd/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  systemd,
+   runtimeShell,
+   python3Packages,
+   nixosTests,
+@@ -54,8 +53,6 @@ stdenv.mkDerivation {
+ 
+   installFlags = [ "DESTDIR=${placeholder "out"}" ];
+ 
+-  buildInputs = [ systemd ];
+-
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
