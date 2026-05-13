@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.16.1-envoy -> 1.16.2-envoy
-Date: Wed, 13 May 2026 17:12:35 +0000
-Message-ID: <519434.merged.1778692355@nixpkgs.nixlore.dev>
-In-Reply-To: <519434@nixpkgs.nixlore.dev>
-References: <519434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] woodpecker-{agent,cli,server}: 3.14.0 -> 3.14.1
+Date: Wed, 13 May 2026 17:15:22 +0000
+Message-ID: <519422.c4443540115@nixpkgs.nixlore.dev>
+In-Reply-To: <519422@nixpkgs.nixlore.dev>
+References: <519422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519434
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519422#issuecomment-4443540115
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67926749cd9a349b23581e9c789ba8dc2dc7c80d.
+Yes. On the 18th, check the release schedule.
