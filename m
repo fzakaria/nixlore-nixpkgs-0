@@ -1,15 +1,29 @@
-From: "tcurdt" <tcurdt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm: 11.1.0 -> 11.1.1
-Date: Wed, 13 May 2026 11:07:03 +0000
-Message-ID: <519536.c4440279145@nixpkgs.nixlore.dev>
-In-Reply-To: <519536@nixpkgs.nixlore.dev>
-References: <519536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.32.0 -> 0.33.1
+Date: Wed, 13 May 2026 11:32:16 +0000
+Message-ID: <519535.c4440488726@nixpkgs.nixlore.dev>
+In-Reply-To: <519535@nixpkgs.nixlore.dev>
+References: <519535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519536#issuecomment-4440279145
-X-GitHub-Login: tcurdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519535#issuecomment-4440488726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was looking for `pnpm_11` and this got merged with a previous 11 version already existing - but I don't see it in unstable yet. I feel I am missing something.
+@amadejkastelic wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amadejkastelic is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
