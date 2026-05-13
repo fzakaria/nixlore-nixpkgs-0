@@ -1,19 +1,57 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: supported structuredAttrs with subPackages
-Date: Wed, 13 May 2026 20:36:44 +0000
-Message-ID: <519903.r4285164702@nixpkgs.nixlore.dev>
-In-Reply-To: <519903@nixpkgs.nixlore.dev>
-References: <519903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] scrcpy: 3.3.4 -> 4.0
+Date: Wed, 13 May 2026 20:36:58 +0000
+Message-ID: <519837.r4285166161@nixpkgs.nixlore.dev>
+In-Reply-To: <519837@nixpkgs.nixlore.dev>
+References: <519837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519903#pullrequestreview-4285164702
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519837#pullrequestreview-4285166161
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, but this PR causes 3644 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result for [#519837](https://github.com/NixOS/nixpkgs/pull/519837)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519837`
+Commit: [`fc7e9d2ca420a8cf428bb539baefd5d5b6819d9e`](https://github.com/NixOS/nixpkgs/commit/fc7e9d2ca420a8cf428bb539baefd5d5b6819d9e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc7e9d2ca420a8cf428bb539baefd5d5b6819d9e..pull/519837/head))
+Merge: [`c8fa75da4580d51c7dadc0ccef25d6a1a4470d43`](https://github.com/NixOS/nixpkgs/commit/c8fa75da4580d51c7dadc0ccef25d6a1a4470d43)
+
+Logs: https://github.com/ryand56/nixpkgs-review-gha/actions/runs/25824580593
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qtscrcpy
+- scrcpy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qtscrcpy
+- scrcpy
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scrcpy
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scrcpy
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
