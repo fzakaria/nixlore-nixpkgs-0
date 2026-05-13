@@ -1,35 +1,27 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrkflw: 0.7.3 -> 0.8.0
-Date: Wed, 13 May 2026 04:33:45 +0000
-Message-ID: <512536.rc3231520831@nixpkgs.nixlore.dev>
-In-Reply-To: <512536.patch.19ca7f6a89a7@nixpkgs.nixlore.dev>
-References: <512536@nixpkgs.nixlore.dev> <512536.patch.19ca7f6a89a7@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2026 04:35:58 +0000
+Message-ID: <512536.c4437314192@nixpkgs.nixlore.dev>
+In-Reply-To: <512536@nixpkgs.nixlore.dev>
+References: <512536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512536#discussion_r3231520831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512536#issuecomment-4437314192
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wr/wrkflw/package.nix b/pkgs/by-name/wr/wrkflw/package.nix
-> @@ -3,34 +3,52 @@
-> [...]
-> +    git init -b main
-> +    git add .
-> +    git -c user.name="John Smith" -c user.email=john.smith@example.com commit -m "initial commit"
-> +    export HOME=$(mktemp -d)
-> +  '';
-> +
->    doInstallCheck = true;
->    nativeInstallCheckInputs = [ versionCheckHook ];
+## `nixpkgs-review` result
 
-```suggestion
-  '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-doInstallCheck = true;
-nativeInstallCheckInputs = [ 
-  writableTmpDirAsHomeHook
-  versionCheckHook 
-];
-```
+Command: `nixpkgs-review pr 512536`
+Commit: `ca5b122599b2dd1f84006f2089a079ca44293115`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wrkflw
