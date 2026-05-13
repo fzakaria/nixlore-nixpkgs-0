@@ -1,50 +1,71 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.xiaomi-vacuum-map-card: init at 2.3.2
-Date: Wed, 13 May 2026 04:34:17 +0000
-Message-ID: <519640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.xiaomi-vacuum-map-card: init at 2.3.2
+Date: Wed, 13 May 2026 04:34:18 +0000
+Message-ID: <519640.patch.695526965282@nixpkgs.nixlore.dev>
+In-Reply-To: <519640@nixpkgs.nixlore.dev>
+References: <519640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519640/commits/6955269652823c379b7ad89deab4f6ca430c9bfb
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Lovelace card from https://github.com/PiotrMachowski/lovelace-xiaomi-vacuum-map-card.
-
-One quirk: rollup-plugin-typescript2 0.30 brings an old tslib whose `exports` uses the legacy `"./": "./"` subpath. Newer Node won't honour that, so the build can't read `tslib/package.json` and dies. `preBuild` rewrites it to `"./*": "./*"`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519640
-base-commit: 62b115397ad52504108116da8e005821e4632185
+ .../xiaomi-vacuum-map-card/package.nix        | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/xiaomi-vacuum-map-card/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/xiaomi-vacuum-map-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/xiaomi-vacuum-map-card/package.nix
+new file mode 100644
+index 000000000000..0f5624aa41b3
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/xiaomi-vacuum-map-card/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
++
++buildNpmPackage rec {
++  pname = "lovelace-xiaomi-vacuum-map-card";
++  version = "2.3.2";
++
++  src = fetchFromGitHub {
++    owner = "PiotrMachowski";
++    repo = "lovelace-xiaomi-vacuum-map-card";
++    tag = "v${version}";
++    hash = "sha256-3329L+2Su2XvrKQIKa5btJz3CQWgS+c8qHD/9vxuEbM=";
++  };
++
++  npmDepsHash = "sha256-vLxmzqDSmB+6VKjiwG5WH9FUvn0NlVHo9TBmbx5UkG0=";
++
++  # rollup-plugin-typescript2 tries to require tslib/package.json, but the
++  # bundled tslib 2.1.0 uses the legacy "./": "./" exports subpath pattern that
++  # newer Node no longer honours. Rewrite it to the supported wildcard form.
++  preBuild = ''
++    substituteInPlace node_modules/rollup-plugin-typescript2/node_modules/tslib/package.json \
++      --replace-fail '"./": "./"' '"./*": "./*"'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp dist/xiaomi-vacuum-map-card.js $out
++
++    runHook postInstall
++  '';
++
++  passthru.entrypoint = "xiaomi-vacuum-map-card.js";
++
++  meta = {
++    description = "Interactive map card for map-based vacuums in Home Assistant";
++    homepage = "https://github.com/PiotrMachowski/lovelace-xiaomi-vacuum-map-card";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++    platforms = lib.platforms.all;
++  };
++}
