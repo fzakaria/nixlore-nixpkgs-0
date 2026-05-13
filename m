@@ -1,15 +1,17 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_martin:_1.4.0_=E2=86=92_1.9.1?=
-Date: Tue, 12 May 2026 16:53:44 +0000
-Message-ID: <508728.c4432835472@nixpkgs.nixlore.dev>
-In-Reply-To: <508728@nixpkgs.nixlore.dev>
-References: <508728@nixpkgs.nixlore.dev>
+Subject: Re: COSMIC - Wallpaper page in `cosmic-settings` is black
+Date: Wed, 13 May 2026 00:03:32 +0000
+Message-ID: <508831.c4435803602@nixpkgs.nixlore.dev>
+In-Reply-To: <508831@nixpkgs.nixlore.dev>
+References: <508831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508728#issuecomment-4432835472
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508831#issuecomment-4435803602
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering if we shouldn't set  `MLN_PRECOMPILE=1`, MLN_CORE_LIBRARY_PATH and  MLN_CORE_HEADERS_PATH (by default this version download maplibre-native from the internet when trying to build maplibre-native-rs). This means we write a derivation for maplibre-native.
+Yeah epoch-1.0.12 still has the same issue for me as well.
+
+https://github.com/user-attachments/assets/0af22181-5f29-445b-83dd-fd9ce69626e2
