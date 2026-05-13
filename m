@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.robotframework-databaselibrary: 2.4.1 -> 2.5.0
-Date: Wed, 13 May 2026 08:52:56 +0000
-Message-ID: <519702.patch.9ba23796051b@nixpkgs.nixlore.dev>
-In-Reply-To: <519702@nixpkgs.nixlore.dev>
-References: <519702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 6.4.0 -> 6.4.1
+Date: Wed, 13 May 2026 08:53:21 +0000
+Message-ID: <519694.c4439102833@nixpkgs.nixlore.dev>
+In-Reply-To: <519694@nixpkgs.nixlore.dev>
+References: <519694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519702/commits/9ba23796051b9a27427d96bb66c17867e5cc87ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519694#issuecomment-4439102833
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/robotframework-databaselibrary/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-index f20ec8f29cbb..07eece366d59 100644
---- a/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-+++ b/pkgs/development/python-modules/robotframework-databaselibrary/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "robotframework-databaselibrary";
--  version = "2.4.1";
-+  version = "2.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MarketSquare";
-     repo = "Robotframework-Database-Library";
-     tag = "v${version}";
--    hash = "sha256-RGTx5Xn40MHr5M6DUb3dkR2OU7B0JKuFYP1o18o3Ct4=";
-+    hash = "sha256-lKzPZBF5ocDUxSqx5VNIMaL8PJ7MYsP6OAFqHCWRrlU=";
-   };
- 
-   build-system = [
+@NixOS/nixpkgs-merge-bot merge
