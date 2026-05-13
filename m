@@ -1,13 +1,13 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: 0.3.9 -> 0.4.2
-Date: Wed, 13 May 2026 02:50:22 +0000
-Message-ID: <519455.c4436720706@nixpkgs.nixlore.dev>
-In-Reply-To: <519455@nixpkgs.nixlore.dev>
-References: <519455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirit: 0.12.0 -> 0.13.0
+Date: Wed, 13 May 2026 03:23:02 +0000
+Message-ID: <519490.c4436869193@nixpkgs.nixlore.dev>
+In-Reply-To: <519490@nixpkgs.nixlore.dev>
+References: <519490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519455#issuecomment-4436720706
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519490#issuecomment-4436869193
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
