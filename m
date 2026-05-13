@@ -1,64 +1,51 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pocket ID: OIDC refresh token flow bypasses authorization revocation, account disabling, and group restrictions
-Date: Wed, 13 May 2026 09:07:06 +0000
-Message-ID: <519706@nixpkgs.nixlore.dev>
+Subject: Granian: DoS via WSGI response header panic
+Date: Wed, 13 May 2026 09:07:08 +0000
+Message-ID: <519707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519707
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-43983](https://nvd.nist.gov/vuln/detail/CVE-2026-43983)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1543)
-- affected package maintainers: cc @gepbird, @ymstnt, @marcusramberg, @hesiod
+- [CVE-2026-42545](https://nvd.nist.gov/vuln/detail/CVE-2026-42545)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1544)
+- affected package maintainers: cc @lucastso10, @pbsds
 
 ## Description
 
-Pocket ID is an OIDC provider that allows users to authenticate with their passkeys to your services. Prior to 2.6.0, The createTokenFromRefreshToken function (oidc_service.go) validates the refresh token's cryptographic integrity but does not re-validate the user's current authorization state before issuing new tokens. This allows (1) the client to refresh the token indefinitely after authorization revocation, (2) the refresh token to continue to work after the account is disabled, and (3) the token to work after the client is removed from the group. This vulnerability is fixed in 2.6.0.
+Granian is a Rust HTTP server for Python applications. From 0.2.0 to 2.7.4, Granian aborts a worker process if a WSGI application returns an invalid HTTP response header name or value. The WSGI response conversion path uses .unwrap() on both the header name and header value constructors, so malformed output from the application becomes a process abort instead of a handled error. This vulnerability is fixed in 2.7.4.
 
 ## References
 
-- [https://github.com/pocket-id/pocket-id/security/advisories/GHSA-w6p7-2fxx-4f44](https://github.com/pocket-id/pocket-id/security/advisories/GHSA-w6p7-2fxx-4f44) (`x_refsource_CONFIRM`)
+- [https://github.com/emmett-framework/granian/security/advisories/GHSA-f5p7-9fr5-8jmj](https://github.com/emmett-framework/granian/security/advisories/GHSA-f5p7-9fr5-8jmj) (`x_refsource_CONFIRM`)
 
-**8.5 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
 Affected packages
-- `pocket-id` (1.15.0@nixos-25.11, 2.6.2@nixos-unstable)
+- `granian` (2.5.6@nixos-25.11, 2.7.2@nixos-unstable)
+- `python312Packages.granian` (2.5.6@nixos-25.11)
+- `python313Packages.granian` (2.5.6@nixos-25.11, 2.7.2@nixos-unstable)
+- `python314Packages.granian` (2.7.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519706
+GitHub: https://github.com/NixOS/nixpkgs/issues/519707
