@@ -1,15 +1,22 @@
-From: "airone01" <airone01@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junit_5: init at 5.14.4
-Date: Mon, 11 May 2026 11:07:56 +0000
-Message-ID: <496402.c4420095931@nixpkgs.nixlore.dev>
-In-Reply-To: <496402@nixpkgs.nixlore.dev>
-References: <496402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages{,_latest}: drop and throw
+Date: Wed, 13 May 2026 16:56:12 +0000
+Message-ID: <496365.c4443381349@nixpkgs.nixlore.dev>
+In-Reply-To: <496365@nixpkgs.nixlore.dev>
+References: <496365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496402#issuecomment-4420095931
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496365#issuecomment-4443381349
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whatever I do, I don't seem to get the package to build on Darwin. If someone has spare time, help would be appreciated.
+While I understand the situation of node modules i have to admit that I am not very happy how sudden it seems nodePackages was removed.
+
+ There was not prior warning or announcement that I remember seeing.
+
+People and companies still reference them today and will be pretty annoyed when they update to the next release and notice that without warning (lib.warn) or prior communication - (apologies if I am wrong) - their configuration now aborts during evaluation. 
+
+They didn't have time to help on migration for packages that might have been important for them. 
+Let's hope everything they need is available in the top-level packages. Usually I remember our policy was to introduce a warning before removal so people have time to migrate.
