@@ -1,15 +1,15 @@
-From: "cbarlin" <cbarlin@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-{,jre-}bin-26: init at 26.0.1
-Date: Mon, 11 May 2026 07:30:54 +0000
-Message-ID: <506356.c4418446421@nixpkgs.nixlore.dev>
-In-Reply-To: <506356@nixpkgs.nixlore.dev>
-References: <506356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gui-for-singbox: 1.21.0 -> 1.23.2
+Date: Wed, 13 May 2026 00:01:00 +0000
+Message-ID: <506500.c4435793289@nixpkgs.nixlore.dev>
+In-Reply-To: <506500@nixpkgs.nixlore.dev>
+References: <506500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506356#issuecomment-4418446421
-X-GitHub-Login: cbarlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506500#issuecomment-4435793289
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a random observer who is also keen to get a JDK 26 into Nix... should this be bumped to 26.0.1 now that it's available?
+Superseded by https://github.com/NixOS/nixpkgs/pull/515082
