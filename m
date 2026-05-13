@@ -1,27 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: fix build on Darwin
-Date: Wed, 13 May 2026 05:53:20 +0000
-Message-ID: <519643.c4437780125@nixpkgs.nixlore.dev>
-In-Reply-To: <519643@nixpkgs.nixlore.dev>
-References: <519643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 2.2.3 -> 2.2.5
+Date: Wed, 13 May 2026 06:00:58 +0000
+Message-ID: <519648.c4437829726@nixpkgs.nixlore.dev>
+In-Reply-To: <519648@nixpkgs.nixlore.dev>
+References: <519648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519643#issuecomment-4437780125
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519648#issuecomment-4437829726
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519643`
-Commit: `6f2c0a34f359f019a961a8b63d92c70c4995ff5f`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jextract
+@NixOS/nixpkgs-merge-bot merge
