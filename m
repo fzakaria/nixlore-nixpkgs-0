@@ -1,15 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "rostby" <rostby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: add argon2
-Date: Mon, 11 May 2026 21:09:35 +0000
-Message-ID: <490147.c4425219017@nixpkgs.nixlore.dev>
-In-Reply-To: <490147@nixpkgs.nixlore.dev>
-References: <490147@nixpkgs.nixlore.dev>
+Subject: Re: nixos/homepage-dashboard: Quotes arround environment variable are misinterpreted.
+Date: Wed, 13 May 2026 03:13:10 +0000
+Message-ID: <490489.c4436825727@nixpkgs.nixlore.dev>
+In-Reply-To: <490489@nixpkgs.nixlore.dev>
+References: <490489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490147#issuecomment-4425219017
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490489#issuecomment-4436825727
+X-GitHub-Login: rostby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Is there an easier way around this other than using something like `$(cat ${config.sops.secrets.app_key.path})` just ran into the same problem
