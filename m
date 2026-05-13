@@ -1,39 +1,38 @@
-From: "rachyandco" <rachyandco@users.noreply.github.com>
+From: "rachyandco" <alexis@nymtech.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nym-wg-go: init at 1.29.3
-Date: Wed, 13 May 2026 21:05:14 +0000
-Message-ID: <519916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rachyandco
+Date: Wed, 13 May 2026 21:05:15 +0000
+Message-ID: <519916.patch.9a320e422647@nixpkgs.nixlore.dev>
+In-Reply-To: <519916@nixpkgs.nixlore.dev>
+References: <519916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519916/commits/9a320e422647319e0161db2676b0b2d0d2de3f05
 X-GitHub-Login: rachyandco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial packaging of `nym-wg-go`, the Go-based WireGuard userspace
-library (`libwg`) used by NymVPN clients. Built as a C static archive
-that exposes ~13 C-exported functions consumed by the Rust `nym-wg-go`
-FFI crate in the upstream `nym-vpn-core` workspace.
-
-This package is a prerequisite for the forthcoming `nym-vpn` (daemon +
-CLI) and `nym-vpn-app` (Tauri GUI) packages.
-
-Source: https://github.com/nymtech/nym-vpn-client/tree/nym-vpn-core-v1.29.3/wireguard/libwg
-
-Output layout (chosen to be Nix-idiomatic rather than mirroring upstream's
-`build/lib/$TARGET/` layout):
-- `$out/lib/libwg.a`
-- `$out/include/libwg.h`
-
-The future `nym-vpn` derivation will arrange these into the path expected
-by upstream's `build.rs` via a `preBuild` hook setting `BUILD_TOP`.
-
-This PR now also contains the `maintainers: add rachyandco` commit
-(cherry-picked from the now-closed #519908 per @GraysonTinker's review).
-
-Disclosure: I work for Nym Technologies; this packaging is offered as a
-community contribution.
-
+I work for Nym Technologies SA; this maintainer entry is used on
+Nym-related packages including nym, nym-wg-go, and the forthcoming
+nym-vpn and nym-vpn-app packages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519916
-base-commit: 62b115397ad52504108116da8e005821e4632185
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c75c0dfde4f2..eac92ad423ff 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22670,6 +22670,12 @@
+     github = "DaRacci";
+     githubId = 90304606;
+   };
++  rachyandco = {
++    name = "rachyandco";
++    email = "alexis@nymtech.net";
++    github = "rachyandco";
++    githubId = 2358699;
++  };
+   RadxaYuntian = {
+     # This is the work account for @MakiseKurisu
+     name = "ZHANG Yuntian";
