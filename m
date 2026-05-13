@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossmacro: 1.0.1 -> 1.1.0
-Date: Wed, 13 May 2026 02:05:37 +0000
-Message-ID: <519000.merged.1778637937@nixpkgs.nixlore.dev>
-In-Reply-To: <519000@nixpkgs.nixlore.dev>
-References: <519000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossmacro-daemon: 1.0.1 -> 1.1.0
+Date: Wed, 13 May 2026 02:05:54 +0000
+Message-ID: <519002.merged.1778637954@nixpkgs.nixlore.dev>
+In-Reply-To: <519002@nixpkgs.nixlore.dev>
+References: <519002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519002
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7bcd114749abafb52612188427ebdf74a2d7c73.
+Merged into master as 54402b393940b01e061a866ac1448bd209425501.
