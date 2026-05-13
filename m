@@ -1,17 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.libcusolvermp: 0.7.0 -> 0.8.0
-Date: Wed, 13 May 2026 14:10:21 +0000
-Message-ID: <519690.r4282437692@nixpkgs.nixlore.dev>
-In-Reply-To: <519690@nixpkgs.nixlore.dev>
-References: <519690@nixpkgs.nixlore.dev>
+Subject: Re: Request: onionbalance via `services.tor`
+Date: Wed, 13 May 2026 14:11:12 +0000
+Message-ID: <519771.c4441864878@nixpkgs.nixlore.dev>
+In-Reply-To: <519771@nixpkgs.nixlore.dev>
+References: <519771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519690#pullrequestreview-4282437692
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519771#issuecomment-4441864878
+X-GitHub-Login: ForgottenBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can propose an integration but I'm not sure it's my place to do so. I haven't got an accepted NixosModule PR under my belt yet and I don't want to overstep in the services.tor part of the codebase.
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+I'd love to see that too, currently I have it setup in a custom personal nixos module and I'd love to upstream it.
