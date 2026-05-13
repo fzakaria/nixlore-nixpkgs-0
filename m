@@ -1,41 +1,59 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] spirv-cross: 1.4.341.0 -> 1.4.350.0
-Date: Wed, 13 May 2026 08:08:02 +0000
-Message-ID: <519687.patch.b0cff5e20f35@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] spirv-tools: 1.4.341.0 -> 1.4.350.0
+Date: Wed, 13 May 2026 08:08:03 +0000
+Message-ID: <519687.patch.ea3998dd4348@nixpkgs.nixlore.dev>
 In-Reply-To: <519687@nixpkgs.nixlore.dev>
 References: <519687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519687/commits/b0cff5e20f3598e0bf581ab2942614bb49a69d00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519687/commits/ea3998dd4348525ca588cb7ffa797b57f8457ba6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/SPIRV-Cross/compare/vulkan-sdk-1.4.341.0...vulkan-sdk-1.4.350.0
-
-Changelog: https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/vulkan-sdk-1.4.350.0
+Diff: https://github.com/KhronosGroup/SPIRV-Tools/compare/vulkan-sdk-1.4.341.0...vulkan-sdk-1.4.350.0
 ---
- pkgs/by-name/sp/spirv-cross/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sp/spirv-tools/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spirv-cross/package.nix b/pkgs/by-name/sp/spirv-cross/package.nix
-index 81ba6c313fa8..ed353a8f884a 100644
---- a/pkgs/by-name/sp/spirv-cross/package.nix
-+++ b/pkgs/by-name/sp/spirv-cross/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
+index e08ae33d33e6..16a2bdef93e7 100644
+--- a/pkgs/by-name/sp/spirv-tools/package.nix
++++ b/pkgs/by-name/sp/spirv-tools/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   python3,
+   spirv-headers,
+@@ -9,18 +10,25 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-cross";
+   pname = "spirv-tools";
 -  version = "1.4.341.0";
 +  version = "1.4.350.0";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "SPIRV-Cross";
+     repo = "SPIRV-Tools";
      rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-F3/j2+B/qv3sDiOiOy1OhR9G+DnM7I4LJqljZXL4S7Q=";
-+    hash = "sha256-JdVAS5uVSfe0mOGtyodkgmvgD4of9Amq8PbDSAtgaXc=";
+-    hash = "sha256-8haVqfmTBvNuv5jEc/LaAO34pWjTZAJ04FIxuxfJNUc=";
++    hash = "sha256-tR3POZH/LXaAljMUS9aHBBvIvlr6o7d6+YUtJCRMS1w=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+     # https://github.com/KhronosGroup/SPIRV-Tools/pull/6483
+     ./0001-Fix-generated-pkg-config-modules-with-absolute-insta.patch
++
++    # backport to fix glslang tests
++    # FIXME: remove in next update
++    (fetchpatch {
++      url = "https://github.com/KhronosGroup/SPIRV-Tools/commit/2ec8457ab33d539b6f1fecc998360c0b8b05ed4f.diff";
++      hash = "sha256-YHbYBwXMm4rTKpmMW6I3LUafhA4RuNUdXqUBUAXwXpE=";
++    })
+   ]
+   # The cmake options are sufficient for turning on static building, but not
+   # for disabling shared building, just trim the shared lib from the CMake
