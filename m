@@ -1,21 +1,23 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpantom-lsp: init at 0.7.0
-Date: Wed, 13 May 2026 20:47:18 +0000
-Message-ID: <504192.rc3237355833@nixpkgs.nixlore.dev>
-In-Reply-To: <504192.patch.0b46bb1b0a91@nixpkgs.nixlore.dev>
-References: <504192@nixpkgs.nixlore.dev> <504192.patch.0b46bb1b0a91@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2026 20:49:03 +0000
+Message-ID: <504192.r4285245459@nixpkgs.nixlore.dev>
+In-Reply-To: <504192@nixpkgs.nixlore.dev>
+References: <504192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504192#discussion_r3237355833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504192#pullrequestreview-4285245459
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phpantom-lsp/package.nix b/pkgs/by-name/ph/phpantom-lsp/package.nix
+Sorry, two more nitpicks 😅 I hope these to be the last ones 🤞 
 
-```suggestion
-    changelog = "https://github.com/AJenbo/phpantom_lsp/releases/tag/${finalAttrs.src.tag}";
+Could you add https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook ?
+
+i.e.,
+```nix
+nativeInstallCheckInputs = [ versionCheckHook ];
+doInstallCheck = true;
 ```
-
-(use `finalAttrs.src.tag` instead of `finalAttrs.version`)
