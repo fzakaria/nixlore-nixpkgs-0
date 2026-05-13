@@ -1,32 +1,29 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libva1: fix build
-Date: Wed, 13 May 2026 21:22:37 +0000
-Message-ID: <519924.patch.96bfc2ebf67c@nixpkgs.nixlore.dev>
-In-Reply-To: <519924@nixpkgs.nixlore.dev>
-References: <519924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/bazarr: add settings option
+Date: Wed, 13 May 2026 21:22:50 +0000
+Message-ID: <519655.rc3237530988@nixpkgs.nixlore.dev>
+In-Reply-To: <519655.patch.a60a97b67477@nixpkgs.nixlore.dev>
+References: <519655@nixpkgs.nixlore.dev> <519655.patch.a60a97b67477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519924/commits/96bfc2ebf67c2113858128f1a1923ea8bb647e57
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#discussion_r3237530988
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libva/1.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
+> @@ -43,6 +57,43 @@ in
+> [...]
+> +            general.auto_update = lib.mkOption {
+> +              type = lib.types.bool;
+> +              default = false;
+> +              description = ''
+> +                Whether Bazarr should automatically update itself. Disabled by
+> +                default on NixOS since the package is managed by Nix.
+> +              '';
+> +            };
 
-diff --git a/pkgs/development/libraries/libva/1.nix b/pkgs/development/libraries/libva/1.nix
-index 95f6bcf688b7..7d71371b1bb5 100644
---- a/pkgs/development/libraries/libva/1.nix
-+++ b/pkgs/development/libraries/libva/1.nix
-@@ -63,6 +63,9 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [ "dummy_drv_video_ladir=$(out)/lib/dri" ];
- 
-+  # error: conflicting types for 'close_display'
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-   meta = {
-     homepage = "https://www.freedesktop.org/wiki/Software/vaapi/";
-     license = lib.licenses.mit;
+```suggestion
+            general.auto_update = lib.mkEnableOption "automatic updates by Bazarr itself. Disabled by default on NixOS since the package is managed by Nix";
+```
