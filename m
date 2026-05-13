@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gscan2pdf
-Date: Wed, 13 May 2026 15:59:13 +0000
-Message-ID: <518688.c4442874010@nixpkgs.nixlore.dev>
-In-Reply-To: <518688@nixpkgs.nixlore.dev>
-References: <518688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlrose: disable broken test
+Date: Wed, 13 May 2026 17:04:20 +0000
+Message-ID: <518697.merged.1778691860@nixpkgs.nixlore.dev>
+In-Reply-To: <518697@nixpkgs.nixlore.dev>
+References: <518697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518688#issuecomment-4442874010
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518697
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at https://nixpk.gs/pr-tracker.html?pr=518741 right now it’s already available in `nixos-25.11-small`, an will eventually show up in ``nixos-25.11`, so depending on what you are tracking you should be able to test it right away.
+Merged into master as 1ce4c1332ebd2dc97fd765256f569a0b0b78e8bb.
