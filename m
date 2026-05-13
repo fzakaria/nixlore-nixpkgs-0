@@ -1,36 +1,109 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] maintainers: add coolcuber
-Date: Wed, 13 May 2026 19:07:52 +0000
-Message-ID: <519886.patch.d82bbff13d11@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] topcom: init at 1.1.2
+Date: Wed, 13 May 2026 19:07:53 +0000
+Message-ID: <519886.patch.a16f886f04a8@nixpkgs.nixlore.dev>
 In-Reply-To: <519886@nixpkgs.nixlore.dev>
 References: <519886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519886/commits/d82bbff13d110b3c8fda3e5449fd1d147bebf634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519886/commits/a16f886f04a845389834a6046fb9a96dd6b50fc9
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit baa1fd0958af059dc4fa350ed6136aedfc942cdf)
+(cherry picked from commit aa65d6f3cb27593fbc426023fd44cd6a1a1267b7)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/to/topcom/package.nix | 83 ++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/to/topcom/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e5c0746de42c..7d97beefffd1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5327,6 +5327,12 @@
-     githubId = 32609395;
-     name = "B YI";
-   };
-+  coolcuber = {
-+    email = "rpgeorg@clemson.edu";
-+    github = "coolcuber";
-+    githubId = 35880825;
-+    name = "Ross George";
+diff --git a/pkgs/by-name/to/topcom/package.nix b/pkgs/by-name/to/topcom/package.nix
+new file mode 100644
+index 000000000000..38772035df8e
+--- /dev/null
++++ b/pkgs/by-name/to/topcom/package.nix
+@@ -0,0 +1,83 @@
++{
++  fetchpatch,
++  fetchzip,
++  lib,
++  stdenv,
++
++  autoreconfHook,
++  cddlib,
++  gmpxx,
++
++  programPrefix ? "topcom-",
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "topcom";
++  version = "1.1.2";
++
++  versionUrl = builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version;
++
++  src = fetchzip {
++    url = "https://www.wm.uni-bayreuth.de/de/team/rambau_joerg/TOPCOM-Downloads/TOPCOM-${finalAttrs.versionUrl}.tgz";
++    hash = "sha256-r6dA2rQzxMu0Xxq5yl9rBZ5MJTRnmWVLav/F/QpkZ1A=";
 +  };
-   corbanr = {
-     email = "corban@raunco.co";
-     github = "CorbanR";
++
++  buildInputs = [
++    cddlib
++    gmpxx
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  __structuredAttrs = true;
++
++  strictDeps = true;
++
++  patches = [
++    (fetchpatch {
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/topcom/-/raw/67c9a20c8e1597898f3950b486b4287641823363/system-libs.patch";
++      hash = "sha256-F+1ZtluGL3i+LKWp0poQnx2ZlV5TSp6WSK5yl2FmOP4";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace lib-src/Makefile.am lib-src-reg/Makefile.am src/Makefile.am src-reg/Makefile.am \
++      --replace-fail '$(includedir)/cddlib' '${lib.getDev cddlib}/include/cddlib'
++  '';
++
++  configureFlags = [
++    "--program-prefix=${programPrefix}"
++  ];
++
++  enableParallelBuilding = true;
++
++  doCheck = true;
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++    for prog in $(find "$out/bin" -type f); do
++      echo "Checking $prog"
++      grep -q '^usage: ' <(echo "" | "$prog" 2>&1) && continue
++      "$prog" --help &>/dev/null && continue
++      echo "$prog doesn't seem to be working" >&2
++      exit 1
++    done
++    runHook postInstallCheck
++  '';
++
++  doInstallCheck = true;
++
++  meta = {
++    description = "Package for computing Triangulations Of Point Configurations and Oriented Matroid";
++    longDescription = ''
++      TOPCOM is a package for computing Triangulations Of Point Configurations
++      and Oriented Matroids. It was very much inspired by the maple program
++      PUNTOS, which was written by Jesus de Loera. TOPCOM is entirely written
++      in C++, so there is a significant speed up compared to PUNTOS.
++    '';
++    homepage = "https://www.wm.uni-bayreuth.de/de/team/rambau_joerg/TOPCOM/index.html";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ coolcuber ];
++  };
++})
