@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] scrcpy: 3.3.4 -> 4.0
-Date: Wed, 13 May 2026 16:04:38 +0000
-Message-ID: <519837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrcpy: 3.3.4 -> 4.0
+Date: Wed, 13 May 2026 16:04:39 +0000
+Message-ID: <519837.patch.fc7e9d2ca420@nixpkgs.nixlore.dev>
+In-Reply-To: <519837@nixpkgs.nixlore.dev>
+References: <519837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519837/commits/fc7e9d2ca420a8cf428bb539baefd5d5b6819d9e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #519552.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/Genymobile/scrcpy/releases/tag/v4.0
+Diff: https://github.com/Genymobile/scrcpy/compare/v3.3.4...v4.0
+(cherry picked from commit c3688b7462c78e0690d7a56634ffe8a5e5785543)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519837
-base-commit: d2aa1f17f281ec5d776035f1fb8cd4989aa474b7
+ pkgs/by-name/sc/scrcpy/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scrcpy/package.nix b/pkgs/by-name/sc/scrcpy/package.nix
+index 34621b2637ac..0d684e77db3d 100644
+--- a/pkgs/by-name/sc/scrcpy/package.nix
++++ b/pkgs/by-name/sc/scrcpy/package.nix
+@@ -12,16 +12,16 @@
+   android-tools,
+   ffmpeg,
+   libusb1,
+-  SDL2,
++  sdl3,
+ }:
+ 
+ let
+-  version = "3.3.4";
++  version = "4.0";
+   prebuilt_server = fetchurl {
+     name = "scrcpy-server";
+     inherit version;
+     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
+-    hash = "sha256-hYgjjJpaAKpUKQa27H5tVUHZ/7m10PbhvA42XiMDB54=";
++    hash = "sha256-hJJL1WSh62CJyHLHUh+WgFiXf5H1/wJRSox0r/MhDzo=";
+   };
+ in
+ stdenv.mkDerivation rec {
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     owner = "Genymobile";
+     repo = "scrcpy";
+     tag = "v${version}";
+-    hash = "sha256-5yd4YHVJH5+iBN5z0SYdTB0ay6vY4XwM/CCDjbEux74=";
++    hash = "sha256-o8jZXVwNub8KU7k2BjC9jvpX4Y7bKFySBUYw/dVHck0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     ffmpeg
+-    SDL2
++    sdl3
+     libusb1
+   ];
+ 
