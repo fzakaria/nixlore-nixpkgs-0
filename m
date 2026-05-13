@@ -1,43 +1,40 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lemurs: drop configurable runtime PATH based dependencies
-Date: Wed, 13 May 2026 20:53:50 +0000
-Message-ID: <519912.patch.23e8d1c11c44@nixpkgs.nixlore.dev>
-In-Reply-To: <519912@nixpkgs.nixlore.dev>
-References: <519912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [release-25.11] python3Packages.granian: 2.5.6 -> 2.7.4
+Date: Wed, 13 May 2026 20:54:20 +0000
+Message-ID: <519846.c4445133190@nixpkgs.nixlore.dev>
+In-Reply-To: <519846@nixpkgs.nixlore.dev>
+References: <519846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519912/commits/23e8d1c11c4435dc027d24c2d73e2968333e442b
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519846#issuecomment-4445133190
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lemurs/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/lemurs/package.nix b/pkgs/by-name/le/lemurs/package.nix
-index aecef0a5ad67..4417f762fe16 100644
---- a/pkgs/by-name/le/lemurs/package.nix
-+++ b/pkgs/by-name/le/lemurs/package.nix
-@@ -1,10 +1,8 @@
- {
-   fetchFromGitHub,
-   lib,
--  bash,
-   linux-pam,
-   rustPlatform,
--  systemdMinimal,
-   versionCheckHook,
-   nixosTests,
- }:
-@@ -22,9 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-XoGtIHYCGXNuwnpDTU7NbZAs6rCO+69CAG89VCv9aAc=";
- 
-   buildInputs = [
--    bash
-     linux-pam
--    systemdMinimal
-   ];
- 
-   postInstall = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519846`
+Commit: `6840ca6e55bff6b289f3484c6a1751a8b9dd994e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- granian (python313Packages.granian)
+- granian.dist (python313Packages.granian.dist)
+- paperless-ngx
+- paperless-ngx.dist
+- python312Packages.granian
+- python312Packages.granian.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
