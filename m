@@ -1,49 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sentry-sdk: 2.59.0 -> 2.60.0
-Date: Wed, 13 May 2026 23:07:41 +0000
-Message-ID: <519949.patch.ff5cca89acf5@nixpkgs.nixlore.dev>
-In-Reply-To: <519949@nixpkgs.nixlore.dev>
-References: <519949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: 0.2.12 -> 0.3.1
+Date: Wed, 13 May 2026 23:08:31 +0000
+Message-ID: <519941.c4445878467@nixpkgs.nixlore.dev>
+In-Reply-To: <519941@nixpkgs.nixlore.dev>
+References: <519941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519949/commits/ff5cca89acf5340d493e2fa9d841201e6cfc2e4f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519941#issuecomment-4445878467
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getsentry/sentry-python/blob/2.60.0/CHANGELOG.md
----
- pkgs/development/python-modules/sentry-sdk/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index d8daca0434ec..aac63e40f1de 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -69,14 +69,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sentry-sdk";
--  version = "2.59.0";
-+  version = "2.60.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
-     tag = finalAttrs.version;
--    hash = "sha256-CNGo0jVVRvHm7mLKT8ciw6oIlY600BBwCAVOCR12F74=";
-+    hash = "sha256-ny1MDl0J/TeYtlzpIuNUy9FR/+pEDF0+AOZNU4nJey4=";
-   };
- 
-   postPatch = ''
-@@ -220,6 +220,8 @@ buildPythonPackage (finalAttrs: {
-     # KeyError: 'sentry.release'
-     "test_logs_attributes"
-     "test_logger_with_all_attributes"
-+    "test_span_templates_ai_dicts"
-+    "test_span_templates_ai_objects"
-   ]
-   ++
-     lib.optionals (pythonAtLeast "3.14" && stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform.isDarwin)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519941`
+Commit: [`654a4ee5b33995bc18c8ed193e95790c69fcbc69`](https://github.com/NixOS/nixpkgs/commit/654a4ee5b33995bc18c8ed193e95790c69fcbc69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/654a4ee5b33995bc18c8ed193e95790c69fcbc69..pull/519941/head))
+Merge: [`d6efc7351ecef49233fe1a31f932cd516307310a`](https://github.com/NixOS/nixpkgs/commit/d6efc7351ecef49233fe1a31f932cd516307310a)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/25830426407
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tirith
