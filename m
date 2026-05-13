@@ -1,34 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.libcusolvermp: fix build
-Date: Wed, 13 May 2026 14:32:22 +0000
-Message-ID: <519810.patch.a2baf7bb693c@nixpkgs.nixlore.dev>
-In-Reply-To: <519810@nixpkgs.nixlore.dev>
-References: <519810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] audit: 4.1.2-unstable-2025-09-06 -> 4.1.4
+Date: Wed, 13 May 2026 14:32:28 +0000
+Message-ID: <519670.c4442069456@nixpkgs.nixlore.dev>
+In-Reply-To: <519670@nixpkgs.nixlore.dev>
+References: <519670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519810/commits/a2baf7bb693c314782b07c5e649b41bf979eb325
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519670#issuecomment-4442069456
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/libcusolvermp.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/cuda-modules/packages/libcusolvermp.nix b/pkgs/development/cuda-modules/packages/libcusolvermp.nix
-index eb18e2cb7b25..8ece258a3ba1 100644
---- a/pkgs/development/cuda-modules/packages/libcusolvermp.nix
-+++ b/pkgs/development/cuda-modules/packages/libcusolvermp.nix
-@@ -24,6 +24,11 @@ buildRedist {
-     nccl
-   ];
- 
-+  autoPatchelfIgnoreMissingDeps = [
-+    # Needs to be dynamically loaded as it depends on the hardware
-+    "libcuda.so.1"
-+  ];
-+
-   meta = {
-     description = "High-performance, distributed-memory, GPU-accelerated library that provides tools for solving dense linear systems and eigenvalue problems";
-     longDescription = ''
+reran the tests, all green
