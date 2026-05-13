@@ -1,17 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrcx: 2026.02.11 -> 2026.05.03
-Date: Tue, 12 May 2026 22:43:28 +0000
-Message-ID: <518196.r4276773761@nixpkgs.nixlore.dev>
-In-Reply-To: <518196@nixpkgs.nixlore.dev>
-References: <518196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfyaml: fix libfyaml.pc for musl
+Date: Wed, 13 May 2026 01:21:10 +0000
+Message-ID: <518290.c4436281985@nixpkgs.nixlore.dev>
+In-Reply-To: <518290@nixpkgs.nixlore.dev>
+References: <518290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518196#pullrequestreview-4276773761
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518290#issuecomment-4436281985
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>
+Superseded by #515614.
