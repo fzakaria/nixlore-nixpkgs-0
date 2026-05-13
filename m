@@ -1,29 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-run-bin: remove maintainer mightyiam
-Date: Wed, 13 May 2026 07:23:02 +0000
-Message-ID: <519632.c4438381672@nixpkgs.nixlore.dev>
-In-Reply-To: <519632@nixpkgs.nixlore.dev>
-References: <519632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-05-02 -> 0-unstable-2026-05-12
+Date: Wed, 13 May 2026 07:23:06 +0000
+Message-ID: <519639.r4279306973@nixpkgs.nixlore.dev>
+In-Reply-To: <519639@nixpkgs.nixlore.dev>
+References: <519639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519632#issuecomment-4438381672
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519639#pullrequestreview-4279306973
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+## `nixpkgs-review` result
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519639`
+Commit: `4930f9af9b5dbf667a8160e275ad0f7f461db8a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
