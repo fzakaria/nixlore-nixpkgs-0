@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] context7-mcp: 2.2.3 -> 2.2.5
-Date: Wed, 13 May 2026 05:20:21 +0000
-Message-ID: <519648.patch.46407b9000d1@nixpkgs.nixlore.dev>
-In-Reply-To: <519648@nixpkgs.nixlore.dev>
-References: <519648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] livepeer: 0.8.8 -> 0.8.10
+Date: Wed, 13 May 2026 05:20:44 +0000
+Message-ID: <519649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519648/commits/46407b9000d1880c03eaa591c7f0cdf12cc25e51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519649
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/context7-mcp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to 0.8.10
 
-diff --git a/pkgs/by-name/co/context7-mcp/package.nix b/pkgs/by-name/co/context7-mcp/package.nix
-index 7544d9edaa64..5cc0be16a4c2 100644
---- a/pkgs/by-name/co/context7-mcp/package.nix
-+++ b/pkgs/by-name/co/context7-mcp/package.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "context7-mcp";
--  version = "2.2.3";
-+  version = "2.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "upstash";
-     repo = "context7";
-     tag = "${tag-prefix}@${finalAttrs.version}";
--    hash = "sha256-Vse6mOfzDC65V3qoL1tZu5S9DU93PmVNI8NRm94Gcn8=";
-+    hash = "sha256-ozUFnUFyxQ8M0W2e2Pr+uXrinI4LJoeSEQi3ZMPwPc4=";
-   };
- 
-   nativeBuildInputs = [
+Fix build for ffmpeg-livepeer (which is a dependency)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519649
+base-commit: 20640ec1fcbb65f3809c5e21392cc1c2ecef1026
