@@ -1,22 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-05-08
-Date: Wed, 13 May 2026 09:13:59 +0000
-Message-ID: <517946.c4439288154@nixpkgs.nixlore.dev>
-In-Reply-To: <517946@nixpkgs.nixlore.dev>
-References: <517946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinty: 0.29.0 -> 0.32.2
+Date: Wed, 13 May 2026 10:02:43 +0000
+Message-ID: <517557.c4439737049@nixpkgs.nixlore.dev>
+In-Reply-To: <517557@nixpkgs.nixlore.dev>
+References: <517557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946#issuecomment-4439288154
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517557#issuecomment-4439737049
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [ ]  `electron` has some broken rust stuff
->       https://hydra.nixos.org/build/328841153
->       maintainers: @TomaSajt @yayayayaka @teutat3s
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It's not just `electron`, `chromium` is affected, too. Maintainers are aware.
-https://hydra.nixos.org/build/328839157
-
-There is some context [on Matrix](https://matrix.to/#/!UNVBThoJtlIiVwiDjU:nixos.org/$znrzzgDnXyeuQKjsPxFsTSBjFFRX7e1WDeAihcDVHSA?via=nixos.org&via=matrix.org&via=tchncs.de).
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6904
