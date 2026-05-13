@@ -1,47 +1,40 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snipe-it: 8.4.1 -> 8.6.1
-Date: Wed, 13 May 2026 18:34:10 +0000
-Message-ID: <519879.patch.2bb92cd25e46@nixpkgs.nixlore.dev>
-In-Reply-To: <519879@nixpkgs.nixlore.dev>
-References: <519879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jabcode-{reader,writer}: migrate overrides to by-name
+Date: Wed, 13 May 2026 18:36:09 +0000
+Message-ID: <519876.c4444158546@nixpkgs.nixlore.dev>
+In-Reply-To: <519876@nixpkgs.nixlore.dev>
+References: <519876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519879/commits/2bb92cd25e46fd0beb605ff2aec5fa06b3e62d8e
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519876#issuecomment-4444158546
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-  - https://github.com/grokability/snipe-it/releases/tag/v8.5.0
-  - https://github.com/grokability/snipe-it/releases/tag/v8.6.0
-  - https://github.com/grokability/snipe-it/releases/tag/v8.6.1
-Full changelog: https://github.com/grokability/snipe-it/compare/v8.4.1...v8.6.1
----
- pkgs/by-name/sn/snipe-it/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index 3040580084b4..faae6c4aea6a 100644
---- a/pkgs/by-name/sn/snipe-it/package.nix
-+++ b/pkgs/by-name/sn/snipe-it/package.nix
-@@ -12,16 +12,16 @@ let
- in
- php.buildComposerProject2 (finalAttrs: {
-   pname = "snipe-it";
--  version = "8.4.1";
-+  version = "8.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "grokability";
-     repo = "snipe-it";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SSz0bFhspS3c5z0+mpub6gIqiMwzJ/5YfzPs9NdClCo=";
-+    hash = "sha256-lawidSRq7109/J05OLMswGEuonLEbAbVbWNZD+moUFQ=";
-   };
- 
--  vendorHash = "sha256-crHl0CU5nf1SuXWf2O4tDLiNW1T7ku5cfNXjeNE6bDw=";
-+  vendorHash = "sha256-9CAUNDh7x9FiYPNGZoDedT7xB9Fve801OIm7aie502o=";
- 
-   postInstall = ''
-     snipe_it_out="$out/share/php/snipe-it"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519876`
+Commit: [`0409d71232889750a1314e222baeff31ff8b0372`](https://github.com/NixOS/nixpkgs/commit/0409d71232889750a1314e222baeff31ff8b0372) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0409d71232889750a1314e222baeff31ff8b0372..pull/519876/head))
+Merge: [`6e500fb5860c43fb0bc332f4d36fa0c94ef65090`](https://github.com/NixOS/nixpkgs/commit/6e500fb5860c43fb0bc332f4d36fa0c94ef65090)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/25818554641
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
