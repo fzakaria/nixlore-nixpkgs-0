@@ -1,35 +1,35 @@
-From: "vernalan" <vernalan@users.noreply.github.com>
+From: "vernalan" <vernalan01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] termrex: init at 1.0.2
-Date: Wed, 13 May 2026 01:42:14 +0000
-Message-ID: <519610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add vernalan
+Date: Wed, 13 May 2026 01:42:15 +0000
+Message-ID: <519610.patch.ed536beb2d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <519610@nixpkgs.nixlore.dev>
+References: <519610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519610/commits/ed536beb2d0f606fdc438d48bd1631eccfb6425e
 X-GitHub-Login: vernalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-Add [termrex](https://github.com/SATYADAHAL/termrex), a terminal-based endless runner game inspired by the Chrome Dino offline game. Written in C++17, no external dependencies.
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests
-  - [ ] Package tests
-  - [ ] Tests in lib/tests or pkgs/test
-- [x] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files (`./result/bin/termrex --help`, `--version`).
-- Nixpkgs Release Notes
-  - [ ] Package update
-- NixOS Release Notes
-  - [ ] Module addition
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519610
-base-commit: 8181cddbbcf8332aa5e259e5dd90525f98a6c18c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b4c7e05a6e88..3a4b703ff50c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28889,6 +28889,12 @@
+     githubId = 245573;
+     name = "Dmitry Kalinkin";
+   };
++  vernalan = {
++    email = "vernalan01@gmail.com";
++    github = "vernalan";
++    githubId = 151489013;
++    name = "vernalan";
++  };
+   versality = {
+     email = "artyom@pertsovsky.com";
+     github = "versality";
