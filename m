@@ -1,35 +1,53 @@
 From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ffmpeg-livepeer: fix build
-Date: Wed, 13 May 2026 05:20:45 +0000
-Message-ID: <519649.patch.79c52ce88784@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] livepeer: 0.8.8 -> 0.8.10
+Date: Wed, 13 May 2026 05:20:46 +0000
+Message-ID: <519649.patch.101723048610@nixpkgs.nixlore.dev>
 In-Reply-To: <519649@nixpkgs.nixlore.dev>
 References: <519649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519649/commits/79c52ce88784cbc3985a50d363985b73a6477829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519649/commits/10172304861000b20abab27629b2c06abe325d8e
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ff/ffmpeg-livepeer/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/livepeer/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ff/ffmpeg-livepeer/package.nix b/pkgs/by-name/ff/ffmpeg-livepeer/package.nix
-index 9cbd88f92ae4..2545fd2e28f3 100644
---- a/pkgs/by-name/ff/ffmpeg-livepeer/package.nix
-+++ b/pkgs/by-name/ff/ffmpeg-livepeer/package.nix
-@@ -17,6 +17,12 @@
-   (old: {
-     pname = "ffmpeg-livepeer";
+diff --git a/pkgs/by-name/li/livepeer/package.nix b/pkgs/by-name/li/livepeer/package.nix
+index ad10b7ef8a1e..8c9451d47023 100644
+--- a/pkgs/by-name/li/livepeer/package.nix
++++ b/pkgs/by-name/li/livepeer/package.nix
+@@ -10,16 +10,16 @@
  
-+    postPatch = (old.postPatch or "") + ''
-+            substituteInPlace libavcodec/tableprint_vlc.h \
-+              --replace-fail 'define av_mallocz(s) NULL' 'define av_mallocz(s) NULL
-+      #define av_malloc(s) NULL'
-+    '';
+ buildGoModule (finalAttrs: {
+   pname = "livepeer";
+-  version = "0.8.8";
++  version = "0.8.10";
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-cEpRLnLR0ia5vvoJ8Fwk/0qgvsnYw7vSpyS9BJQ8UfY=";
++  vendorHash = "sha256-Cn7GHNrFjGgzKPjSVGnoRE9Q2gd3Ji/ZrdVGB9v+0A8=";
+ 
+   src = fetchFromGitHub {
+     owner = "livepeer";
+     repo = "go-livepeer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DVgB/pE3nq6oHzLi+g/WUMQqrmXvJhPub7bmeLgyEDQ=";
++    hash = "sha256-jz8lgZItPDzAGKJrAFLiEUJ5nyTdw6kGneP6LtmWDYw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,6 +31,10 @@ buildGoModule (finalAttrs: {
+     gnutls
+   ];
+ 
++  CGO_LDFLAGS = [
++    "-lm"
++  ];
 +
-     meta = {
-       inherit (old.meta)
-         license
+   __darwinAllowLocalNetworking = true;
+ 
+   postPatch = ''
