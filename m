@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprgraphics: v0.5.0 -> 0.5.1, hyprland: 0.54.3 -> 0.55.0
-Date: Wed, 13 May 2026 10:02:32 +0000
-Message-ID: <519692.r4280459258@nixpkgs.nixlore.dev>
-In-Reply-To: <519692@nixpkgs.nixlore.dev>
-References: <519692@nixpkgs.nixlore.dev>
+Subject: Re: Kyverno: [policy-reporter-ui] XSS via Stored Property Values in PropertyCard Component
+Date: Wed, 13 May 2026 10:05:51 +0000
+Message-ID: <519720.c4439760550@nixpkgs.nixlore.dev>
+In-Reply-To: <519720@nixpkgs.nixlore.dev>
+References: <519720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519692#pullrequestreview-4280459258
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519720#issuecomment-4439760550
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+The CLI is not affected
