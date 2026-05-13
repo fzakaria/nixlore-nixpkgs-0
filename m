@@ -1,29 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win2xcur: 0.2.0 -> 0.2.1
-Date: Wed, 13 May 2026 17:07:58 +0000
-Message-ID: <519838.c4443485857@nixpkgs.nixlore.dev>
-In-Reply-To: <519838@nixpkgs.nixlore.dev>
-References: <519838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lektor: 3.4.0b12 -> 3.4.0b14
+Date: Wed, 13 May 2026 17:08:40 +0000
+Message-ID: <519830.c4443491889@nixpkgs.nixlore.dev>
+In-Reply-To: <519830@nixpkgs.nixlore.dev>
+References: <519830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519838#issuecomment-4443485857
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519830#issuecomment-4443491889
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teatwig wants to merge this PR.
+## `nixpkgs-review` result for [#519830](https://github.com/NixOS/nixpkgs/pull/519830)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: teatwig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: teatwig is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 519830`
+Commit: [`b7afdc35ba495294e046b6fb103b51b31907ce88`](https://github.com/NixOS/nixpkgs/commit/b7afdc35ba495294e046b6fb103b51b31907ce88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7afdc35ba495294e046b6fb103b51b31907ce88..pull/519830/head))
+Merge: [`7d0e131ad56c72dfe86a6f27a1f1a4d5b84b7d9b`](https://github.com/NixOS/nixpkgs/commit/7d0e131ad56c72dfe86a6f27a1f1a4d5b84b7d9b)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/25813473925
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lektor
+- lektor.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lektor
+- lektor.dist
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- lektor
+- lektor.dist
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- lektor
+- lektor.dist
