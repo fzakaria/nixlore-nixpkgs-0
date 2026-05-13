@@ -1,28 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] win2xcur: 0.2.0 -> 0.2.1
-Date: Wed, 13 May 2026 22:25:53 +0000
-Message-ID: <519838.c4445670885@nixpkgs.nixlore.dev>
-In-Reply-To: <519838@nixpkgs.nixlore.dev>
-References: <519838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.yandex-cloud_yandex: 0.201.0 -> 0.202.0
+Date: Wed, 13 May 2026 22:26:59 +0000
+Message-ID: <519823.merged.1778711219@nixpkgs.nixlore.dev>
+In-Reply-To: <519823@nixpkgs.nixlore.dev>
+References: <519823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519838#issuecomment-4445670885
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519823
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519838`
-Commit: `6351c0caeaf43ac7685b6b6bb91e5c9a4cc386d8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- win2xcur
-- win2xcur.dist
+Merged into master as 39052fe9e2a8f2e8131302727358fd80d02a2bbb.
