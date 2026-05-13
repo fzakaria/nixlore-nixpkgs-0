@@ -1,45 +1,46 @@
 From: "moversity" <148445403+moversity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zfs_2_4: 2.4.1 -> 2.4.2
-Date: Wed, 13 May 2026 01:11:14 +0000
-Message-ID: <519604.patch.c7e2f5b8ad54@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zfs_2_4: patch for pre-5.14-kernel compat
+Date: Wed, 13 May 2026 01:11:15 +0000
+Message-ID: <519604.patch.e6fd6dfbefdb@nixpkgs.nixlore.dev>
 In-Reply-To: <519604@nixpkgs.nixlore.dev>
 References: <519604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604/commits/c7e2f5b8ad54e4193e6b630cf462678cbf24e203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604/commits/e6fd6dfbefdbf9641318b11cc8b711055b0af0bd
 X-GitHub-Login: moversity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: openzfs/zfs@zfs-2.4.1...zfs-2.4.2
-
-Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.4.2
+zfs 2.4.2 breaks pre-5.14 kernel compatibility by using the vfs_parse_fs_param_source function. This commit replaces its call by patching on a fixing zfs commit: https://github.com/openzfs/zfs/commit/6f5ee6c173feb7abbda3c2a73cb17b3e5a182779 . It is already merged in zfs but will not be in a new release for a while: https://github.com/openzfs/zfs/pull/18529
 ---
- pkgs/os-specific/linux/zfs/2_4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/zfs/2_4.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
-index e63787fd7a4b..5752d198e755 100644
+index 5752d198e755..ba485d5724a1 100644
 --- a/pkgs/os-specific/linux/zfs/2_4.nix
 +++ b/pkgs/os-specific/linux/zfs/2_4.nix
-@@ -13,10 +13,10 @@ callPackage ./generic.nix args {
-   kernelModuleAttribute = "zfs_2_4";
+@@ -3,7 +3,7 @@
+   lib,
+   nixosTests,
+   stdenv,
+-  fetchpatch,
++  fetchpatch2,
+   ...
+ }@args:
  
-   kernelMinSupportedMajorMinor = "4.18";
--  kernelMaxSupportedMajorMinor = "6.19";
-+  kernelMaxSupportedMajorMinor = "7.0";
+@@ -25,6 +25,13 @@ callPackage ./generic.nix args {
+     inherit (nixosTests.zfs) installer;
+   };
  
-   # this package should point to the latest release.
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   tests = {
-     inherit (nixosTests.zfs) series_2_4;
-@@ -30,5 +30,5 @@ callPackage ./generic.nix args {
++  extraPatches = [
++    (fetchpatch2 {
++      url = "https://github.com/openzfs/zfs/commit/58c8dc5f6926eb96903a3f38b141e8998ef9261b.diff";
++      sha256 = "sha256-ZEhexjy+yWX0CkztdcZva6depjMoqYasClfW4lppZBA=";
++    })
++  ];
++
+   maintainers = with lib.maintainers; [
+     adamcstephens
      amarshall
-   ];
- 
--  hash = "sha256-gapM2PNVOjhwGw6TAZF6QDxLza7oqOf1tpj7q0EN9Vg=";
-+  hash = "sha256-OqsKHzyFjjyX8CoajDGydY4TbuQqMA37PIaEOL+vDug=";
- }
