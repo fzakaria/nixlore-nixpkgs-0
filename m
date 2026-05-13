@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.300 -> 1.301
-Date: Wed, 13 May 2026 19:56:14 +0000
-Message-ID: <519298.r4284914359@nixpkgs.nixlore.dev>
-In-Reply-To: <519298@nixpkgs.nixlore.dev>
-References: <519298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysmb: 1.2.13 -> 1.2.14
+Date: Wed, 13 May 2026 19:57:11 +0000
+Message-ID: <519330.r4284922011@nixpkgs.nixlore.dev>
+In-Reply-To: <519330@nixpkgs.nixlore.dev>
+References: <519330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519298#pullrequestreview-4284914359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519330#pullrequestreview-4284922011
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
