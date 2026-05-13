@@ -1,196 +1,370 @@
 From: "epicrazzmatazz" <epicrazzmatazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/suricata: add option extraArgs, runtime fixes
-Date: Wed, 13 May 2026 23:57:40 +0000
-Message-ID: <519957.patch.c3d24beb8c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/suricata: code quality improvements
+Date: Wed, 13 May 2026 23:57:41 +0000
+Message-ID: <519957.patch.0be008b7aa14@nixpkgs.nixlore.dev>
 In-Reply-To: <519957@nixpkgs.nixlore.dev>
 References: <519957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957/commits/c3d24beb8c152aa7671f9f35af7c11283b657cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957/commits/0be008b7aa14412cd083cb39f72070ce22fa7aad
 X-GitHub-Login: epicrazzmatazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, the tests relied on machine.succeed which was failing due to
-a missing socket file. Probably a race condition. Switched to using
-machine.wait_until_succeeds with a 5 second timeout. Removed support for
-specifying fwmarks as hexadecimal strings due to types.coercedTo
-throwing errors. Added missing descriptions to options in settings.nfq.
+Optimized consecutive list of integers function implementation. Removed
+redundant assertion. Replaced conditional construct with implication
+operator. Removed `with` statements in option type definitions.
 ---
- .../services/networking/suricata/default.nix  | 27 ++++++++++++++-----
- .../services/networking/suricata/settings.nix | 21 ++++++++++++---
- nixos/tests/suricata/af-packet.nix            |  2 +-
- nixos/tests/suricata/common.nix               |  2 +-
- nixos/tests/suricata/nfqueue.nix              |  7 ++++-
- 5 files changed, 46 insertions(+), 13 deletions(-)
+ .../services/networking/suricata/default.nix  |  24 +---
+ .../services/networking/suricata/settings.nix | 122 +++++++++---------
+ 2 files changed, 67 insertions(+), 79 deletions(-)
 
 diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
-index 89d8c4c0571a..205a87e1a276 100644
+index 205a87e1a276..02115bb8102e 100644
 --- a/nixos/modules/services/networking/suricata/default.nix
 +++ b/nixos/modules/services/networking/suricata/default.nix
-@@ -152,7 +152,7 @@ in
- 
-     netfilterQueues = mkOption {
-       type = types.listOf types.ints.u16;
--      default = [];
-+      default = [ ];
-       example = literalExpression ''
-         [ 67 68 69 ];
-       '';
-@@ -160,6 +160,18 @@ in
-         The netfilter queue numbers to listen on. They should be consecutive. Use in conjunction with `settings.nfq`.
-       '';
-     };
-+
-+    extraArgs = mkOption {
-+      type = lib.types.listOf lib.types.str;
-+      default = [ ];
-+      example = [
-+        "-v"
-+        "--simulate-ips"
-+      ];
-+      description = ''
-+        Additional command-line arguments to pass to suricata.
-+      '';
-+    };
-   };
- 
-   config =
-@@ -194,7 +206,9 @@ in
+@@ -191,17 +191,7 @@ in
+           )
+         );
+       netfilterQueuesSorted = builtins.sort (a: b: a < b) cfg.netfilterQueues;
+-      listIsSequential =
+-        l:
+-        if lists.length l < 2 then
+-          true
+-        else
+-          let
+-            first = lists.head l;
+-            # using tail recursively is slow
+-            second = lists.head (lists.tail l);
+-          in
+-          second == first + 1 && listIsSequential (lists.tail l);
++      listIsConsecutive = l: l == lib.genList (lib.add (lib.head l)) (lib.length l);
+     in
      mkIf cfg.enable {
        assertions = [
-         {
--          assertion = lib.xor ((builtins.length captureInterfaces) > 0) ((builtins.length netfilterQueuesSorted) > 0);
-+          assertion = lib.xor ((builtins.length captureInterfaces) > 0) (
-+            (builtins.length netfilterQueuesSorted) > 0
-+          );
-           message = "services.suricata.netfilterQueues is mutually exclusive with other capture modes (e.g. af-packet).";
-         }
-         {
-@@ -209,7 +223,8 @@ in
+@@ -209,12 +199,11 @@ in
+           assertion = lib.xor ((builtins.length captureInterfaces) > 0) (
+             (builtins.length netfilterQueuesSorted) > 0
+           );
+-          message = "services.suricata.netfilterQueues is mutually exclusive with other capture modes (e.g. af-packet).";
+-        }
+-        {
+-          assertion = (builtins.length captureInterfaces) > 0 || (builtins.length netfilterQueuesSorted) > 0;
+           message = ''
+-            At least one layer 2 capture interface must be configured, or `services.suricata.netfilterQueues` must be nonempty.
++            At least one layer 2 capture interface must be configured, or
++            `services.suricata.netfilterQueues` must be nonempty. Netfilter
++            capture mode is mutually exclusive with layer 2 capture modes.
++
+             Layer 2 capture interfaces:
+             - `services.suricata.settings.af-packet`
+             - `services.suricata.settings.af-xdp`
+@@ -223,8 +212,7 @@ in
            '';
          }
          {
--          assertion = if builtins.length captureInterfaces == 0 then listIsSequential netfilterQueuesSorted else true;
-+          assertion =
-+            if builtins.length captureInterfaces == 0 then listIsSequential netfilterQueuesSorted else true;
+-          assertion =
+-            if builtins.length captureInterfaces == 0 then listIsSequential netfilterQueuesSorted else true;
++          assertion = builtins.length captureInterfaces == 0 -> listIsConsecutive netfilterQueuesSorted;
            message = "`services.suricata.netfilterQueues` must be consecutive (e.g. [ 5 6 7 8 ]).";
          }
        ];
-@@ -289,12 +304,12 @@ in
-               nfqueueOptions = lib.concatStringsSep " " (
-                 map (s: "-q " + builtins.toString s) cfg.netfilterQueues
-               );
-+              extraOptions = lib.concatStringsSep " " cfg.extraArgs;
-+              captureModeOptions = if cfg.settings.nfq != null then nfqueueOptions else interfaceOptions;
-             in
-             {
-               ExecStartPre = "!${pkg}/bin/suricata -c ${cfg.configFile} -T";
--              ExecStart = "!${pkg}/bin/suricata -c ${cfg.configFile} ${
--                (if cfg.settings.nfq != null then nfqueueOptions else interfaceOptions)
--              }";
-+              ExecStart = "!${pkg}/bin/suricata -c ${cfg.configFile} ${captureModeOptions} ${extraOptions}";
-               Restart = "on-failure";
- 
-               User = cfg.settings.run-as.user;
 diff --git a/nixos/modules/services/networking/suricata/settings.nix b/nixos/modules/services/networking/suricata/settings.nix
-index b607840012d7..644bc40677c4 100644
+index 644bc40677c4..59a338eef0c7 100644
 --- a/nixos/modules/services/networking/suricata/settings.nix
 +++ b/nixos/modules/services/networking/suricata/settings.nix
-@@ -526,34 +526,47 @@ in
-                 "route"
-               ];
-               default = "accept";
-+              description = ''
-+                The mode determines how packets are handled.
-+                - `accept`: Suricata accepts or rejects the packet, and does not send it back through the kernel network stack.
-+                - `repeat`: Suricata sends packets back through the kernel network stack after processing.
-+                - `route`: Suricata sends packets to another netfilter queue.
-+              '';
+@@ -150,7 +150,7 @@ in
              };
-             repeat-mark = mkOption {
--              type = types.either types.ints.u32 (types.coercedTo (types.str lib.fromHexString types.ints.u32));
-+              type = types.ints.u32;
-               default = 1;
-+              description = "Firewall mark to apply to packets in repeat mode.";
-             };
-             repeat-mask = mkOption {
--              type = types.either types.ints.u32 (types.coercedTo (types.str lib.fromHexString types.ints.u32));
-+              type = types.ints.u32;
-               default = 1;
-+              description = "Firewall mark mask to apply to packets in repeat mode.";
-             };
-             bypass-mark = mkOption {
--              type = types.either types.ints.u32 (types.coercedTo (types.str lib.fromHexString types.ints.u32));
-+              type = types.ints.u32;
-               default = 1;
-+              description = "Firewall mark to apply to packets in bypass mode.";
-             };
-             bypass-mask = mkOption {
--              type = types.either types.ints.u32 (types.coercedTo (types.str lib.fromHexString types.ints.u32));
-+              type = types.ints.u32;
-               default = 1;
-+              description = "Firewall mark mask to apply to packets in bypass mode";
-             };
-             route-queue = mkOption {
-               type = types.ints.u16;
-               default = 2;
-+              description = "Netfilter queue to route packets to in route mode.";
-             };
-             batchcount = mkOption {
-               type = types.int;
-               default = 1;
-+              description = "Process this many packets before sending a verdict (worker runmode only).";
-             };
-             fail-open = mkOption {
-               type = types.bool;
-               default = true;
-+              description = "Whether to accept packets if Suricata is not able to keep pace.";
+ 
+             port-groups = mkOption {
+-              type = with types; nullOr (attrsOf str);
++              type = types.nullOr (types.attrsOf types.str);
+               default = {
+                 HTTP_PORTS = "80";
+                 SHELLCODE_PORTS = "!80";
+@@ -178,9 +178,8 @@ in
+     };
+ 
+     stats = mkOption {
+-      type =
+-        with types;
+-        nullOr (submodule {
++      type = types.nullOr (
++        types.submodule {
+           options = {
+             enable = mkEnableOption "suricata global stats";
+ 
+@@ -218,7 +217,8 @@ in
+               '';
              };
            };
-         });
-diff --git a/nixos/tests/suricata/af-packet.nix b/nixos/tests/suricata/af-packet.nix
-index 9eaea7d4cf67..81bf9136d012 100644
---- a/nixos/tests/suricata/af-packet.nix
-+++ b/nixos/tests/suricata/af-packet.nix
-@@ -19,7 +19,7 @@
-     # check that configuration has been applied correctly with suricatasc
-     with subtest("suricata configuration test"):
-         ids.wait_for_unit("suricata.service")
--        assert '1' in ids.succeed("suricatasc -c 'iface-list' | ${pkgs.jq}/bin/jq .message.count")
-+        assert '1' in ids.wait_until_succeeds("suricatasc -c 'iface-list' | ${pkgs.jq}/bin/jq .message.count", timeout=5)
+-        });
++        }
++      );
+       default = null; # do not add to config unless specified
+       description = ''
+         Engine statistics such as packet counters, memory use counters and others can be logged in several ways. A separate text log 'stats.log' and an EVE record type 'stats' are enabled by default.
+@@ -226,7 +226,7 @@ in
+     };
  
-     # test detection of events based on a static ruleset (output of id command)
-     with subtest("suricata rule test"):
-diff --git a/nixos/tests/suricata/common.nix b/nixos/tests/suricata/common.nix
-index 11dbd7704561..f71979fa3ec4 100644
---- a/nixos/tests/suricata/common.nix
-+++ b/nixos/tests/suricata/common.nix
-@@ -1,7 +1,7 @@
- { lib, pkgs, ... }:
- {
-   # shared configuration module for suricata tests. it not a NixOS test by itself.
--  meta.maintainers= with lib.maintainers; [ felbinger ];
-+  meta.maintainers = with lib.maintainers; [ felbinger ];
+     plugins = mkOption {
+-      type = with types; nullOr (listOf path);
++      type = types.nullOr (types.listOf types.path);
+       default = null;
+       description = ''
+         Plugins -- Experimental -- specify the filename for each plugin shared object.
+@@ -234,18 +234,18 @@ in
+     };
  
-   nodes = {
-     ids = {
-diff --git a/nixos/tests/suricata/nfqueue.nix b/nixos/tests/suricata/nfqueue.nix
-index c9d8150228eb..7e1de28397b0 100644
---- a/nixos/tests/suricata/nfqueue.nix
-+++ b/nixos/tests/suricata/nfqueue.nix
-@@ -24,7 +24,12 @@
-       '';
-       services.suricata = {
-         enable = true;
--        netfilterQueues = [ 100 101 102 103 ];
-+        netfilterQueues = [
-+          100
-+          101
-+          102
-+          103
-+        ];
-         settings.nfq = {
-           mode = "accept";
-           fail-open = true;
+     outputs = mkOption {
+-      type =
+-        with types;
+-        nullOr (
+-          listOf (
+-            attrsOf (submodule {
++      type = types.nullOr (
++        types.listOf (
++          types.attrsOf (
++            types.submodule {
+               freeformType = yaml.type;
+               options = {
+                 enabled = mkEnableOption "<NAME>";
+               };
+-            })
++            }
+           )
+-        );
++        )
++      );
+       default = null;
+       example = literalExpression ''
+         [
+@@ -422,10 +422,9 @@ in
+     };
+ 
+     "af-packet" = mkOption {
+-      type =
+-        with types;
+-        nullOr (
+-          listOf (submodule {
++      type = types.nullOr (
++        types.listOf (
++          types.submodule {
+             freeformType = yaml.type;
+             options = {
+               interface = mkOption {
+@@ -436,8 +435,9 @@ in
+                 '';
+               };
+             };
+-          })
+-        );
++          }
++        )
++      );
+       default = null;
+       description = ''
+         Linux high speed capture support.
+@@ -445,10 +445,9 @@ in
+     };
+ 
+     "af-xdp" = mkOption {
+-      type =
+-        with types;
+-        nullOr (
+-          listOf (submodule {
++      type = types.nullOr (
++        types.listOf (
++          types.submodule {
+             freeformType = yaml.type;
+             options = {
+               interface = mkOption {
+@@ -459,8 +458,9 @@ in
+                 '';
+               };
+             };
+-          })
+-        );
++          }
++        )
++      );
+       default = null;
+       description = ''
+         Linux high speed af-xdp capture support, see
+@@ -469,22 +469,20 @@ in
+     };
+ 
+     "dpdk" = mkOption {
+-      type =
+-        with types;
+-        nullOr (submodule {
++      type = types.nullOr (
++        types.submodule {
+           options = {
+             eal-params.proc-type = mkOption {
+-              type = with types; nullOr str;
++              type = types.nullOr types.str;
+               default = null;
+               description = ''
+                 dpdk eal-params.proc-type, see [data plane development kit docs](https://doc.dpdk.org/guides/linux_gsg/linux_eal_parameters.html#multiprocessing-related-options).
+               '';
+             };
+             interfaces = mkOption {
+-              type =
+-                with types;
+-                nullOr (
+-                  listOf (submodule {
++              type = types.nullOr (
++                types.listOf (
++                  types.submodule {
+                     freeformType = yaml.type;
+                     options = {
+                       interface = mkOption {
+@@ -495,15 +493,17 @@ in
+                         '';
+                       };
+                     };
+-                  })
+-                );
++                  }
++                )
++              );
+               default = null;
+               description = ''
+                 See upstream docs: [docs/capture-hardware/dpdk](https://docs.suricata.io/en/suricata-7.0.7/capture-hardware/dpdk.html) and [docs/configuration/suricata-yaml.html#data-plane-development-kit-dpdk](https://docs.suricata.io/en/suricata-7.0.7/configuration/suricata-yaml.html#data-plane-development-kit-dpdk).
+               '';
+             };
+           };
+-        });
++        }
++      );
+       default = null;
+       description = ''
+         Data Plane Development Kit is a framework for fast packet processing in data plane applications running on a wide variety of CPU architectures. DPDK's Environment Abstraction Layer (EAL) provides a generic interface to low-level resources. It is a unique way how DPDK libraries access NICs. EAL creates an API for an application to access NIC resources from the userspace level. In DPDK, packets are not retrieved via interrupt handling. Instead, the application polls the NIC for newly received packets.
+@@ -515,9 +515,8 @@ in
+ 
+     # set defaults according to upstream suricata.yaml.in
+     "nfq" = mkOption {
+-      type =
+-        with types;
+-        nullOr (submodule {
++      type = types.nullOr (
++        types.submodule {
+           options = {
+             mode = mkOption {
+               type = types.enum [
+@@ -569,7 +568,8 @@ in
+               description = "Whether to accept packets if Suricata is not able to keep pace.";
+             };
+           };
+-        });
++        }
++      );
+       default = null;
+       description = ''
+         NFQUEUE settings, see [upstream docs](https://docs.suricata.io/en/latest/configuration/suricata-yaml.html#nfq) and [upstream defaults](https://github.com/OISF/suricata/blob/main/suricata.yaml.in). Incompatible with the layer 2 packet capture modes (af-packet, af-xdp, dpdk). Requires a queue rule in the firewall.
+@@ -577,10 +577,9 @@ in
+     };
+ 
+     "pcap" = mkOption {
+-      type =
+-        with types;
+-        nullOr (
+-          listOf (submodule {
++      type = types.nullOr (
++        types.listOf (
++          types.submodule {
+             freeformType = yaml.type;
+             options = {
+               interface = mkOption {
+@@ -591,8 +590,9 @@ in
+                 '';
+               };
+             };
+-          })
+-        );
++          }
++        )
++      );
+       default = null;
+       description = ''
+         Cross platform libpcap capture support.
+@@ -617,9 +617,8 @@ in
+     };
+ 
+     "app-layer" = mkOption {
+-      type =
+-        with types;
+-        nullOr (submodule {
++      type = types.nullOr (
++        types.submodule {
+           options = {
+             "error-policy" = mkOption {
+               type = types.enum [
+@@ -639,10 +638,9 @@ in
+               '';
+             };
+             protocols = mkOption {
+-              type =
+-                with types;
+-                nullOr (
+-                  attrsOf (submodule {
++              type = types.nullOr (
++                types.attrsOf (
++                  types.submodule {
+                     freeformType = yaml.type;
+                     options = {
+                       enabled = mkOption {
+@@ -659,15 +657,17 @@ in
+                         '';
+                       };
+                     };
+-                  })
+-                );
++                  }
++                )
++              );
+               default = null;
+               description = ''
+                 app-layer protocols, see [upstream docs](https://docs.suricata.io/en/latest/rules/app-layer.html).
+               '';
+             };
+           };
+-        });
++        }
++      );
+       default = null; # do not add to config unless specified
+       description = ''
+         app-layer configuration, see [upstream docs](https://docs.suricata.io/en/latest/rules/app-layer.html).
+@@ -703,9 +703,8 @@ in
+     };
+ 
+     "unix-command" = mkOption {
+-      type =
+-        with types;
+-        nullOr (submodule {
++      type = types.nullOr (
++        types.submodule {
+           options = {
+             enabled = mkOption {
+               type = types.either types.bool (types.enum [ "auto" ]);
+@@ -722,7 +721,8 @@ in
+               '';
+             };
+           };
+-        });
++        }
++      );
+       default = { };
+       description = ''
+         Unix command socket that can be used to pass commands to Suricata.
+@@ -791,7 +791,7 @@ in
+     };
+ 
+     includes = mkOption {
+-      type = with types; nullOr (listOf path);
++      type = types.nullOr (types.listOf types.path);
+       default = null;
+       description = ''
+         Files to include in the suricata configuration. See
