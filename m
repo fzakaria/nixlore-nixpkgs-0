@@ -1,17 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] composia: init at 0.4.0
-Date: Wed, 13 May 2026 14:27:51 +0000
-Message-ID: <515061.c4442030035@nixpkgs.nixlore.dev>
-In-Reply-To: <515061@nixpkgs.nixlore.dev>
-References: <515061@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: warp-terminal LICENSE
+Date: Wed, 13 May 2026 16:17:18 +0000
+Message-ID: <515098.c4443077893@nixpkgs.nixlore.dev>
+In-Reply-To: <515098@nixpkgs.nixlore.dev>
+References: <515098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515061#issuecomment-4442030035
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515098#issuecomment-4443077893
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree it is still early, so I am fine with the committer making the final call here. If the consensus is that it should live in NUR first, I can close this PR and revisit nixpkgs after more external usage.
-
-Sure, we can wait for a third opinion from a committer.
+@FlameFlag @Eveeifyeve I was just about to start packaging the open-source version myself when I found this thread. Since I really want to see this land soon, I'd love to help out rather than start a competing PR, what is the status? It's there a PR? What's missing?
