@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matcha: init at 0.37.0
-Date: Wed, 13 May 2026 18:42:42 +0000
-Message-ID: <518988.c4444208178@nixpkgs.nixlore.dev>
-In-Reply-To: <518988@nixpkgs.nixlore.dev>
-References: <518988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iocx: skip flaky scaling perf test
+Date: Wed, 13 May 2026 19:27:38 +0000
+Message-ID: <519035.r4284732704@nixpkgs.nixlore.dev>
+In-Reply-To: <519035@nixpkgs.nixlore.dev>
+References: <519035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518988#issuecomment-4444208178
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519035#pullrequestreview-4284732704
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3019
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
