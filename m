@@ -1,55 +1,50 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audit: 4.1.2-unstable-2025-09-06 -> 4.1.4
-Date: Wed, 13 May 2026 07:13:53 +0000
-Message-ID: <519671.patch.5aece021f4b2@nixpkgs.nixlore.dev>
-In-Reply-To: <519671@nixpkgs.nixlore.dev>
-References: <519671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.138 -> 2.1.140
+Date: Wed, 13 May 2026 07:14:32 +0000
+Message-ID: <519672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519671/commits/5aece021f4b248331fa6813c13255bab33dfa220
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519672
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream diff: https://github.com/linux-audit/audit-userspace/compare/cb13fe75ee2c36d5c525ed9de22aae10dbc8caf4...v4.1.4
+Update claude-code and vscode-extensions.anthropic.claude-code to 2.1.140.
 
-Adds support for io_uring and syscalls of Linux 7.0 kernels.
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
-(cherry picked from commit 2b8ed1fe219eb6783afc4081e3ab62e8ee99ee39)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/au/audit/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index 197df3501597..3b2389e7843c 100644
---- a/pkgs/by-name/au/audit/package.nix
-+++ b/pkgs/by-name/au/audit/package.nix
-@@ -30,13 +30,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audit";
--  version = "4.1.2-unstable-2025-09-06"; # fixes to non-static builds right after 4.1.2 release
-+  version = "4.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "linux-audit";
-     repo = "audit-userspace";
--    rev = "cb13fe75ee2c36d5c525ed9de22aae10dbc8caf4";
--    hash = "sha256-NX0TWA+LtcZgbM9aQfokWv2rGNAAb3ksGqAH8URAkYM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GdJ9nzlDAdOazOHH/YWuEoELrJh+G5ZJUKwIqAKAzpo=";
-   };
- 
-   postPatch = ''
-@@ -132,10 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # Instead, we load audit rules in a dedicated module.
-   postFixup = ''
-     moveToOutput bin/augenrules $scripts
--    substituteInPlace $scripts/bin/augenrules \
--      --replace-fail "/sbin/auditctl -R" "$bin/bin/auditctl -R" \
--      --replace-fail "auditctl -s" "$bin/bin/auditctl -s" \
--      --replace-fail "/bin/ls" "ls"
-     wrapProgram $scripts/bin/augenrules \
-       --prefix PATH : ${
-         lib.makeBinPath [
+GitHub: https://github.com/NixOS/nixpkgs/pull/519672
+base-commit: acc75af6563c9c15acf7a483252692ce1114fc93
