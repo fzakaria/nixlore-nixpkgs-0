@@ -1,60 +1,37 @@
-From: "maikelthedev" <maikelthedev@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_Zed-editor_0.218_=E2=86=92_1.18?=
-Date: Wed, 13 May 2026 04:11:41 +0000
-Message-ID: <519638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitterentropy-rngd: fix systemd mlock
+Date: Wed, 13 May 2026 04:12:03 +0000
+Message-ID: <519637.c4437193578@nixpkgs.nixlore.dev>
+In-Reply-To: <519637@nixpkgs.nixlore.dev>
+References: <519637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519638
-X-GitHub-Login: maikelthedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519637#issuecomment-4437193578
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 519637`
+Commit: [`e729527465d3221be6ac960b5b7f1e86abd4286d`](https://github.com/NixOS/nixpkgs/commit/e729527465d3221be6ac960b5b7f1e86abd4286d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e729527465d3221be6ac960b5b7f1e86abd4286d..pull/519637/head))
+Merge: [`70e829b3ed2fa2a95d2262a5cc01963699270f67`](https://github.com/NixOS/nixpkgs/commit/70e829b3ed2fa2a95d2262a5cc01963699270f67)
 
-zed-editor
-
-### Upstream version
-
-1.18
-
-### Nixpkgs version
-
-0.218
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@GaetanLepage 
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25777669052
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- jitterentropy-rngd
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519638
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jitterentropy-rngd
