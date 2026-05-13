@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-run-bin: 1.7.4 -> 1.7.5
-Date: Wed, 13 May 2026 07:22:33 +0000
-Message-ID: <519601.c4438378195@nixpkgs.nixlore.dev>
-In-Reply-To: <519601@nixpkgs.nixlore.dev>
-References: <519601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-run-bin: remove maintainer mightyiam
+Date: Wed, 13 May 2026 07:23:02 +0000
+Message-ID: <519632.c4438381672@nixpkgs.nixlore.dev>
+In-Reply-To: <519632@nixpkgs.nixlore.dev>
+References: <519632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519601#issuecomment-4438378195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519632#issuecomment-4438381672
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
