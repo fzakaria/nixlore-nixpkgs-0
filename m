@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mutasem-mk4" <Mutasem-mk4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapzap: 6.4.0 -> 6.4.1
-Date: Wed, 13 May 2026 09:34:02 +0000
-Message-ID: <519694.c4439479371@nixpkgs.nixlore.dev>
-In-Reply-To: <519694@nixpkgs.nixlore.dev>
-References: <519694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-secret-bridge: init at 0.1.0
+Date: Wed, 13 May 2026 09:34:03 +0000
+Message-ID: <519627.c4439479579@nixpkgs.nixlore.dev>
+In-Reply-To: <519627@nixpkgs.nixlore.dev>
+References: <519627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519694#issuecomment-4439479371
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519627#issuecomment-4439479579
+X-GitHub-Login: Mutasem-mk4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Thanks for the review.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-519694-to-release-25.11 origin/release-25.11
-cd .worktree/backport-519694-to-release-25.11
-git switch --create backport-519694-to-release-25.11
-git cherry-pick -x ef008508b82706d88280e654edeca2f7463472a0
-```
+I addressed the two concrete packaging comments:
+
+- Removed the copied `Cargo.lock` and now use the upstream lockfile from the fetched source.
+- Removed the release notes entry.
+
+On the inclusion-scope concern: I understand the hesitation. The project is intentionally small, but it targets a concrete NixOS installer workflow gap: making a standalone CLI available for bootstrap secret handling around nixos-anywhere/disko-style deployments, while keeping the higher-level NixOS module out of nixpkgs for now. I am happy to keep the nixpkgs submission limited to the CLI package and continue maintaining the module in the upstream flake. If maintainers still feel this should incubate in NUR first, I can accept that direction, but I would prefer to keep the package PR open for review because the package is low-surface-area, version-tagged, tested, and does not introduce module integration risk.
