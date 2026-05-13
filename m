@@ -1,19 +1,20 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-run-bin: 1.7.4 -> 1.7.5
-Date: Wed, 13 May 2026 05:40:30 +0000
-Message-ID: <519601.r4278643326@nixpkgs.nixlore.dev>
-In-Reply-To: <519601@nixpkgs.nixlore.dev>
-References: <519601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-run-bin: remove maintainer mightyiam
+Date: Wed, 13 May 2026 05:40:39 +0000
+Message-ID: <519632.c4437703788@nixpkgs.nixlore.dev>
+In-Reply-To: <519632@nixpkgs.nixlore.dev>
+References: <519632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519601#pullrequestreview-4278643326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519632#issuecomment-4437703788
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 519632`
+Commit: `31b8b0bb9b686f1b0211cc3d490a107f4126fafe`
