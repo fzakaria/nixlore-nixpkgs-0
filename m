@@ -1,23 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-file-transfer: 4.5 -> 4.5-unstable-2026-04-17
-Date: Wed, 13 May 2026 06:59:20 +0000
-Message-ID: <519660.rc3232137781@nixpkgs.nixlore.dev>
-In-Reply-To: <519660.rc3232081347@nixpkgs.nixlore.dev>
-References: <519660@nixpkgs.nixlore.dev> <519660.rc3232081347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.ktextaddons: 2.0.1 -> 2.0.2
+Date: Wed, 13 May 2026 07:01:11 +0000
+Message-ID: <519612.merged.1778655671@nixpkgs.nixlore.dev>
+In-Reply-To: <519612@nixpkgs.nixlore.dev>
+References: <519612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519660#discussion_r3232137781
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519612
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/android-file-transfer/package.nix b/pkgs/by-name/an/android-file-transfer/package.nix
-> @@ -11,13 +11,17 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "android-file-transfer";
-> -  version = "4.5";
-> +  version = "4.5-unstable-2026-04-17";
-
-sorry about the noise
+Merged into master as 17c18773fa1966c5fb1ca395aebe00f2e7fdf010.
