@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AJenbo" <AJenbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Extract xiso init
-Date: Wed, 13 May 2026 21:21:39 +0000
-Message-ID: <504292.merged.1778707299@nixpkgs.nixlore.dev>
-In-Reply-To: <504292@nixpkgs.nixlore.dev>
-References: <504292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpantom-lsp: init at 0.7.0
+Date: Wed, 13 May 2026 22:24:35 +0000
+Message-ID: <504192.c4445665048@nixpkgs.nixlore.dev>
+In-Reply-To: <504192@nixpkgs.nixlore.dev>
+References: <504192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504192#issuecomment-4445665048
+X-GitHub-Login: AJenbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d25b2f3e4bdb3f0019163c6f8de175e907c98961.
+Should I hold back on the next release :thinking:
