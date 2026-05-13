@@ -1,26 +1,23 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/bazarr: add settings option
-Date: Wed, 13 May 2026 23:03:00 +0000
-Message-ID: <519655.c4445854191@nixpkgs.nixlore.dev>
-In-Reply-To: <519655@nixpkgs.nixlore.dev>
-References: <519655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa-demos: split out essential utilities as mesa-utils
+Date: Wed, 13 May 2026 23:03:17 +0000
+Message-ID: <519946.rc3237937708@nixpkgs.nixlore.dev>
+In-Reply-To: <519946@nixpkgs.nixlore.dev>
+References: <519946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#issuecomment-4445854191
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519946#discussion_r3237937708
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works as expected but config options are ignored. This is probably an upstream bug but for some reason it's creating all defined keys as uppercase in the config file.
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+> @@ -50,7 +50,7 @@
+>      # Firefox for reading the manual.
+>      firefox
+>  
+> -    mesa-demos
+> +    mesa-utils
 
-```
-services.bazarr.settings.general.instance_name = "Test";
-```
-
-```
-> grep -i instance_name /var/lib/bazarr/config/config.yaml
-  INSTANCE_NAME: Test
-```
-
-Also if you check in the ui the settings field is blank.
+Do we want to keep demos here and in profiles/graphical?
