@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.libcusolvermp: fix build
-Date: Wed, 13 May 2026 14:50:21 +0000
-Message-ID: <519810.merged.1778683821@nixpkgs.nixlore.dev>
-In-Reply-To: <519810@nixpkgs.nixlore.dev>
-References: <519810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs_2_4: 2.4.1 -> 2.4.2
+Date: Wed, 13 May 2026 14:51:16 +0000
+Message-ID: <519604.c4442257752@nixpkgs.nixlore.dev>
+In-Reply-To: <519604@nixpkgs.nixlore.dev>
+References: <519604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519810
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604#issuecomment-4442257752
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fd6a2b93a2f974e60a32d0996110ea59b07e9df.
+we can fetchpatch now that it's merged.
