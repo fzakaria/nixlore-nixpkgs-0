@@ -1,27 +1,17 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
-Date: Wed, 13 May 2026 19:53:21 +0000
-Message-ID: <518355.c4444719258@nixpkgs.nixlore.dev>
-In-Reply-To: <518355@nixpkgs.nixlore.dev>
-References: <518355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchPnpmDeps: deprecate fetcherVersion = 2, schedule removal for 26.11
+Date: Wed, 13 May 2026 20:01:01 +0000
+Message-ID: <518360.r4284946452@nixpkgs.nixlore.dev>
+In-Reply-To: <518360@nixpkgs.nixlore.dev>
+References: <518360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#issuecomment-4444719258
-X-GitHub-Login: Ra77a3l3-jar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518360#pullrequestreview-4284946452
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# nixpkgs-review result
+Approved.
 
-Generated using nixpkgs-review.
-
-- Command: `nixpkgs-review pr 518355`
-- Commit: `6fbaacb2d92f393eda7913906776ac4f1d282ffe`
-- System: `x86_64-linux`
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkgit
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
