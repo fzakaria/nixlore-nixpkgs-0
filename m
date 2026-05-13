@@ -1,51 +1,18 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva1: fix build
-Date: Wed, 13 May 2026 21:28:26 +0000
-Message-ID: <519924.c4445344271@nixpkgs.nixlore.dev>
-In-Reply-To: <519924@nixpkgs.nixlore.dev>
-References: <519924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.triton: 3.6.0 -> 3.7.0; python3Packages.torch: 2.11.0 -> 2.12.0
+Date: Wed, 13 May 2026 21:28:27 +0000
+Message-ID: <519925.r4285487577@nixpkgs.nixlore.dev>
+In-Reply-To: <519925@nixpkgs.nixlore.dev>
+References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519924#issuecomment-4445344271
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#pullrequestreview-4285487577
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 519924`
-Commit: [`96bfc2ebf67c2113858128f1a1923ea8bb647e57`](https://github.com/NixOS/nixpkgs/commit/96bfc2ebf67c2113858128f1a1923ea8bb647e57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96bfc2ebf67c2113858128f1a1923ea8bb647e57..pull/519924/head))
-Merge: [`5ba0d13762c034acc4c90294e8e67f43988d4d09`](https://github.com/NixOS/nixpkgs/commit/5ba0d13762c034acc4c90294e8e67f43988d4d09)
-
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/25827208791
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- libva1
-- libva1-minimal
-- libva1-minimal.dev
-- libva1.dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- libva1
-- libva1-minimal
-- libva1-minimal.dev
-- libva1.dev
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+The PR's base branch is set to `master`, and this PR causes 608 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
