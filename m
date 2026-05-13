@@ -1,51 +1,48 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Granian: DoS via WSGI response header panic
-Date: Wed, 13 May 2026 09:07:08 +0000
-Message-ID: <519707@nixpkgs.nixlore.dev>
+Subject: Warpgate: SSO CSRF -- State Token Not Validated on Return
+Date: Wed, 13 May 2026 09:07:10 +0000
+Message-ID: <519708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519708
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-42545](https://nvd.nist.gov/vuln/detail/CVE-2026-42545)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1544)
-- affected package maintainers: cc @lucastso10, @pbsds
+- [CVE-2026-44347](https://nvd.nist.gov/vuln/detail/CVE-2026-44347)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1545)
+- affected package maintainers: cc @alemonmk
 
 ## Description
 
-Granian is a Rust HTTP server for Python applications. From 0.2.0 to 2.7.4, Granian aborts a worker process if a WSGI application returns an invalid HTTP response header name or value. The WSGI response conversion path uses .unwrap() on both the header name and header value constructors, so malformed output from the application becomes a process abort instead of a handled error. This vulnerability is fixed in 2.7.4.
+Warpgate is an open source SSH, HTTPS and MySQL bastion host for Linux. Prior to 0.23.3, the SSO flow does not validate the state parameter, which makes it possible for an attacker to trick a user into logging into the attacker's account, possibly convincing them to perform sensitive actions on the attacker's account (such as writing sensitive data to the attacker's SSH target, or logging into an HTTP target that the attacker set up). This vulnerability is fixed in 0.23.3.
 
 ## References
 
-- [https://github.com/emmett-framework/granian/security/advisories/GHSA-f5p7-9fr5-8jmj](https://github.com/emmett-framework/granian/security/advisories/GHSA-f5p7-9fr5-8jmj) (`x_refsource_CONFIRM`)
+- [https://github.com/warp-tech/warpgate/security/advisories/GHSA-rj86-hm3r-c275](https://github.com/warp-tech/warpgate/security/advisories/GHSA-rj86-hm3r-c275) (`x_refsource_CONFIRM`)
 
-**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
+**5.8 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
 - Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
 - Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
 Affected packages
-- `granian` (2.5.6@nixos-25.11, 2.7.2@nixos-unstable)
-- `python312Packages.granian` (2.5.6@nixos-25.11)
-- `python313Packages.granian` (2.5.6@nixos-25.11, 2.7.2@nixos-unstable)
-- `python314Packages.granian` (2.7.2@nixos-unstable)
+- `warpgate` (0.18.0@nixos-25.11, 0.23.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519707
+GitHub: https://github.com/NixOS/nixpkgs/issues/519708
