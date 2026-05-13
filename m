@@ -1,51 +1,48 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.6.2 -> 2.7.0
-Date: Wed, 13 May 2026 18:08:22 +0000
-Message-ID: <519847.c4443959132@nixpkgs.nixlore.dev>
-In-Reply-To: <519847@nixpkgs.nixlore.dev>
-References: <519847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.gast: remove astunparse
+Date: Wed, 13 May 2026 18:10:09 +0000
+Message-ID: <519870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519847#issuecomment-4443959132
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519870
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Not required since https://github.com/serge-sans-paille/gast/commit/c9d91d26a21d9951f43f4ea5beeafa682757644f
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 519847`
-Commit: [`23a848786bea609a5ab2d99d073f34c4c9d17740`](https://github.com/NixOS/nixpkgs/commit/23a848786bea609a5ab2d99d073f34c4c9d17740) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23a848786bea609a5ab2d99d073f34c4c9d17740..pull/519847/head))
-Merge: [`4623e46d14a57bad61bcb842fca1998e9fe07a76`](https://github.com/NixOS/nixpkgs/commit/4623e46d14a57bad61bcb842fca1998e9fe07a76)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/25816432922
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
+GitHub: https://github.com/NixOS/nixpkgs/pull/519870
+base-commit: 8edd789084791917833c0e17ebe04605f559ce00
