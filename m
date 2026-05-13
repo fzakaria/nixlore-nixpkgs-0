@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stellar-core: 19.14.0 -> 26.0.1; adopt package
-Date: Tue, 12 May 2026 16:32:38 +0000
-Message-ID: <517032.c4432667898@nixpkgs.nixlore.dev>
-In-Reply-To: <517032@nixpkgs.nixlore.dev>
-References: <517032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate-utils: 1.28.0 -> 1.28.1
+Date: Wed, 13 May 2026 00:27:08 +0000
+Message-ID: <516924.merged.1778632028@nixpkgs.nixlore.dev>
+In-Reply-To: <516924@nixpkgs.nixlore.dev>
+References: <516924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517032#issuecomment-4432667898
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516924
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6900
+Merged into master as fd5a90a22fa3161d6dd8b886fad4d4cf3ba8d6b5.
