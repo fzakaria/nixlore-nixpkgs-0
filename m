@@ -1,36 +1,74 @@
-From: "stefan" <stefan.r.boca@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python3Packages.torch: gate CUDAToolkit_VERSION cmake flag on cudaSupport
-Date: Wed, 13 May 2026 21:23:52 +0000
-Message-ID: <519925.patch.3eb4f1b56feb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python3Packages.torchcodec: 0.11.1 -> 0.14.0
+Date: Wed, 13 May 2026 21:23:53 +0000
+Message-ID: <519925.patch.a712faddf242@nixpkgs.nixlore.dev>
 In-Reply-To: <519925@nixpkgs.nixlore.dev>
 References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/3eb4f1b56feb3a0ee83d0cfc2871e708d456d298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/a712faddf2422ca92cb7fe0429cf3e7b1505a6c1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix a cache miss when `cudaSupport = false` but
-`cudaPackages.cudaMajorMinorVersion` is not the default (as could be the
-case with an overlay like `cudaPackages = cudaPackages_13_1;`)
----
- pkgs/development/python-modules/torch/source/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff:
+https://github.com/meta-pytorch/torchcodec/compare/v0.11.1...v0.14.0
 
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 1936a0c89abd..c83efca823d4 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -493,9 +493,9 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeFeature "PYTHON_SIX_SOURCE_DIR" "${six.src}")
-     # (lib.cmakeBool "CMAKE_FIND_DEBUG_MODE" true)
--    (lib.cmakeFeature "CUDAToolkit_VERSION" cudaPackages.cudaMajorMinorVersion)
+Changelog:
+https://github.com/meta-pytorch/torchcodec/releases/tag/v0.14.0
+
+Co-authored-by: Luna Nova <git@lunnova.dev>
+---
+ .../python-modules/torchcodec/default.nix      | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
+index a6213d827649..07ad8ff72b81 100644
+--- a/pkgs/development/python-modules/torchcodec/default.nix
++++ b/pkgs/development/python-modules/torchcodec/default.nix
+@@ -26,14 +26,15 @@
+ 
+ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   pname = "torchcodec";
+-  version = "0.11.1";
++  version = "0.14.0";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "meta-pytorch";
+     repo = "torchcodec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aYQp9vEVQJgF1n/KsfnDvLQf5nD0/gsG+RAgVlhk7t8=";
++    hash = "sha256-eGof2Rk/dGYPlKVRSuJ+ZeeMh2u4K6/qXmROo187HTA=";
+   };
+ 
+   postPatch = ''
+@@ -60,6 +61,9 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
    ]
    ++ lib.optionals cudaSupport [
-+    (lib.cmakeFeature "CUDAToolkit_VERSION" cudaPackages.cudaMajorMinorVersion)
-     # Unbreaks version discovery in enable_language(CUDA) when wrapping nvcc with ccache
-     # Cf. https://gitlab.kitware.com/cmake/cmake/-/issues/26363
-     (lib.cmakeFeature "CMAKE_CUDA_COMPILER_TOOLKIT_VERSION" cudaPackages.cudaMajorMinorVersion)
+     cudaPackages.cuda_nvcc
++  ]
++  ++ lib.optionals rocmSupport [
++    torch.rocmPackages.clr
+   ];
+ 
+   buildInputs = [
+@@ -110,7 +114,15 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   ];
+ 
+   disabledTests =
+-    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    lib.optionals rocmSupport [
++      # HSA runtime logs topology error in sandbox breaking test that asserts no output
++      "test_python_logger"
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++      # Fails in the sandbox:
++      # Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
++      "test_python_logger"
++
+       # AssertionError: index 0
+       "test_get_frames_played_at"
+ 
