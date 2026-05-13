@@ -1,17 +1,30 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [25.11] pocketbase: 0.33.0 -> 0.37.5
-Date: Wed, 13 May 2026 21:19:41 +0000
-Message-ID: <519881.r4285436749@nixpkgs.nixlore.dev>
-In-Reply-To: <519881@nixpkgs.nixlore.dev>
-References: <519881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-execute-time:build from github source, fix build system
+Date: Wed, 13 May 2026 21:19:52 +0000
+Message-ID: <519888.c4445294131@nixpkgs.nixlore.dev>
+In-Reply-To: <519888@nixpkgs.nixlore.dev>
+References: <519888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519881#pullrequestreview-4285436749
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519888#issuecomment-4445294131
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519888`
+Commit: `72c9b96cc16d7b3e00308b19669f69158e30fc0e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.jupyterlab-execute-time
+- python313Packages.jupyterlab-execute-time.dist
+- python314Packages.jupyterlab-execute-time
+- python314Packages.jupyterlab-execute-time.dist
