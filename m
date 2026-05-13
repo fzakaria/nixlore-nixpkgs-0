@@ -1,21 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: Use runtime instruction dispatch for massive speedups
-Date: Wed, 13 May 2026 15:06:17 +0000
-Message-ID: <518204.c4442418648@nixpkgs.nixlore.dev>
-In-Reply-To: <518204@nixpkgs.nixlore.dev>
-References: <518204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
+Date: Wed, 13 May 2026 15:41:53 +0000
+Message-ID: <518355.rc3235566177@nixpkgs.nixlore.dev>
+In-Reply-To: <518355.rc3226836496@nixpkgs.nixlore.dev>
+References: <518355@nixpkgs.nixlore.dev> <518355.rc3226836496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518204#issuecomment-4442418648
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#discussion_r3235566177
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan Sorry, my force-push didn't go through, so the overridability wasn't actually visible yet; pushed now.
+> diff --git a/pkgs/by-name/pk/pkgit/package.nix b/pkgs/by-name/pk/pkgit/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  git,
+> +  makeWrapper,
+> +  nix-update-script,
+> +  versionCheckHook,
+> +}:
+> +
+> +buildNimPackage (finalAttrs: {
+> +  __structuredAttrs = true;
 
-Link to the commit that your line-number feedback is referring to:
-
-https://github.com/NixOS/nixpkgs/commit/814d0646f71b4be43cdd49098c87eea1e6fd2173#diff-6b83e9ede4f19f8117ad8663f9ff687797b38d2dc68b41d05136d565d0fb9547R142-R152
-
-https://github.com/NixOS/nixpkgs/blob/814d0646f71b4be43cdd49098c87eea1e6fd2173/pkgs/by-name/ll/llama-cpp/package.nix#L141-L152
+Ah sorry for the noise.. I didn't know this was being enforced on new packages and that `nim_builder` was incompatible...I'll look into updating `nim_builder`.
