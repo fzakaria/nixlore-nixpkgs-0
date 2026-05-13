@@ -1,15 +1,16 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gui-for-singbox: 1.21.0 -> 1.23.2
-Date: Wed, 13 May 2026 00:01:00 +0000
-Message-ID: <506500.closed.1778630460@nixpkgs.nixlore.dev>
-In-Reply-To: <506500@nixpkgs.nixlore.dev>
-References: <506500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-development: fix darwin hash
+Date: Wed, 13 May 2026 09:23:18 +0000
+Message-ID: <506324.c4439380497@nixpkgs.nixlore.dev>
+In-Reply-To: <506324@nixpkgs.nixlore.dev>
+References: <506324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506500
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506324#issuecomment-4439380497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-25.11`:
+- #519725
