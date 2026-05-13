@@ -1,19 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots_0_18: drop
-Date: Wed, 13 May 2026 09:22:16 +0000
-Message-ID: <519698.c4439370094@nixpkgs.nixlore.dev>
-In-Reply-To: <519698@nixpkgs.nixlore.dev>
-References: <519698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] discord-development: fix darwin hash
+Date: Wed, 13 May 2026 09:23:15 +0000
+Message-ID: <519725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519698#issuecomment-4439370094
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519725
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Gamescope can be switched to use the inputs from wlroots 0.19, as that's what it's actually using.
-> 
-> Gamescope uses a forked version of wlroots 0.18, rather than the version provided by nixpkgs.
+Bot-based backport to `release-25.11`, triggered by a label in #506324.
 
-Correct, but @K900's point is still made if you replace "actually using" to "actually tracking" :).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519725
+base-commit: 0d3088301b003a1ca2293e365ba1f331c1484ba8
