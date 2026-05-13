@@ -1,22 +1,29 @@
-From: "betaigeuze" <betaigeuze@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: journalctl datasources stop immediately when PrivateUsers=true hides the systemd-journal group
-Date: Wed, 13 May 2026 19:42:32 +0000
-Message-ID: <509038.c4444640253@nixpkgs.nixlore.dev>
-In-Reply-To: <509038@nixpkgs.nixlore.dev>
-References: <509038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprcap: init at 1.5.1
+Date: Wed, 13 May 2026 19:58:08 +0000
+Message-ID: <508733.rc3237087603@nixpkgs.nixlore.dev>
+In-Reply-To: <508733.patch.7affadfc36ff@nixpkgs.nixlore.dev>
+References: <508733@nixpkgs.nixlore.dev> <508733.patch.7affadfc36ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509038#issuecomment-4444640253
-X-GitHub-Login: betaigeuze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508733#discussion_r3237087603
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if that's obvious to others but... How do I do that?
+> diff --git a/pkgs/by-name/hy/hyprcap/package.nix b/pkgs/by-name/hy/hyprcap/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  strictDeps = true;
+> +  pname = "hyprcap";
+> +  version = "1.5.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "alonso-herreros";
+> +    repo = "hyprcap";
+> +    rev = "v${finalAttrs.version}";
 
-I did some research, but It seemed quite involved tbh. I'm only a nix beginner.. I'm using flakes in my config, And one option is to use an overlay...?
-
-> The PR is basically done and I just need some reviews of the maintainers with merge-power.
-You could maybe test my PR but that's all.
-
-Have you tried posting on [the prs ready for review thread](https://discourse.nixos.org/t/prs-ready-for-review/3032)?
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
