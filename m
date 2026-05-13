@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serpl: 0.3.4 -> 0.3.5
-Date: Wed, 13 May 2026 20:09:41 +0000
-Message-ID: <519736.merged.1778702981@nixpkgs.nixlore.dev>
-In-Reply-To: <519736@nixpkgs.nixlore.dev>
-References: <519736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2026-04-30 -> 0-unstable-2026-05-12
+Date: Wed, 13 May 2026 20:10:04 +0000
+Message-ID: <519581.r4284995696@nixpkgs.nixlore.dev>
+In-Reply-To: <519581@nixpkgs.nixlore.dev>
+References: <519581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519581#pullrequestreview-4284995696
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45df5c02320791b755f3a90e653e3199f98501c8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
