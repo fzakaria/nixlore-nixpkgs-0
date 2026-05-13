@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] woodpecker-{agent,cli,server}: 3.14.0 -> 3.14.1
-Date: Wed, 13 May 2026 14:32:21 +0000
-Message-ID: <519422.c4442068259@nixpkgs.nixlore.dev>
-In-Reply-To: <519422@nixpkgs.nixlore.dev>
-References: <519422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests/cosmic: move core logic into a dedicated script
+Date: Wed, 13 May 2026 15:00:48 +0000
+Message-ID: <519448.c4442367259@nixpkgs.nixlore.dev>
+In-Reply-To: <519448@nixpkgs.nixlore.dev>
+References: <519448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519422#issuecomment-4442068259
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#issuecomment-4442367259
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Branch-off is on the 18th and staging-26.05 will take much longer than that.
+> I'm up for whatever we decide. Do we have any official guidelines on this?
+
+I would guess its OK to just do it.
