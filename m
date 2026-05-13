@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocomelit: 2.0.3 -> 2.0.4
+Subject: Re: [PATCH 0/1] python3Packages.py-netgear-plus: 0.6.3 -> 0.6.4
 Date: Wed, 13 May 2026 07:36:23 +0000
-Message-ID: <519558.merged.1778657783@nixpkgs.nixlore.dev>
-In-Reply-To: <519558@nixpkgs.nixlore.dev>
-References: <519558@nixpkgs.nixlore.dev>
+Message-ID: <519644.merged.1778657783@nixpkgs.nixlore.dev>
+In-Reply-To: <519644@nixpkgs.nixlore.dev>
+References: <519644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519644
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b7fc0532716ac48866ea0ff012f69429ebf228a.
+Merged into master as c86f8fc7023210cb234af938ddeaf0a063f36e48.
