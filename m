@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pocketbase: 0.37.3 -> 0.37.4
-Date: Wed, 13 May 2026 18:31:10 +0000
-Message-ID: <513955.c4444121061@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2026 18:31:24 +0000
+Message-ID: <513955.c4444122953@nixpkgs.nixlore.dev>
 In-Reply-To: <513955@nixpkgs.nixlore.dev>
 References: <513955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513955#issuecomment-4444121061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513955#issuecomment-4444122953
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
 
 Please cherry-pick the changes locally and resolve any conflicts.
 ```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-513955-to-release-25.11 origin/release-25.11
-cd .worktree/backport-513955-to-release-25.11
-git switch --create backport-513955-to-release-25.11
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-513955-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-513955-to-staging-26.05
+git switch --create backport-513955-to-staging-26.05
 git cherry-pick -x be3c9982ae2395b0c7ac7b9f79318db90a636a97
 ```
