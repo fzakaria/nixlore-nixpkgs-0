@@ -1,50 +1,47 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "Sean Gilligan" <sean@msgilligan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jextract: fix build on Darwin
-Date: Wed, 13 May 2026 05:04:54 +0000
-Message-ID: <519643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jextract: fix build on Darwin
+Date: Wed, 13 May 2026 05:04:55 +0000
+Message-ID: <519643.patch.6f2c0a34f359@nixpkgs.nixlore.dev>
+In-Reply-To: <519643@nixpkgs.nixlore.dev>
+References: <519643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519643/commits/6f2c0a34f359f019a961a8b63d92c70c4995ff5f
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply the Linux patch to the initialization string for `clang_path_include` instead of replacing `clang_path_include` with the patched string. This allows the correct value for Darwin to be selected by the ternary expression.
-
-It looks like the Darwin build has been broken since:  6fe1b5b11010b2b5c4f3e5a20f3c702be92c1490
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Apply the Linux patch to the initialization string for `clang_path_include`
+instead of replacing `clang_path_include` with the patched string. This
+allows the correct value for Darwin to be selected by the ternary expression.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519643
-base-commit: 20640ec1fcbb65f3809c5e21392cc1c2ecef1026
+ pkgs/by-name/je/jextract/copy_lib_clang.patch | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/je/jextract/copy_lib_clang.patch b/pkgs/by-name/je/jextract/copy_lib_clang.patch
+index 4b910ae275bd..5c636b5ea21c 100644
+--- a/pkgs/by-name/je/jextract/copy_lib_clang.patch
++++ b/pkgs/by-name/je/jextract/copy_lib_clang.patch
+@@ -1,13 +1,13 @@
+ diff --git a/build.gradle b/build.gradle
+-index 9ce544a..0c77609 100644
++index 9ce544a..9445e97 100644
+ --- a/build.gradle
+ +++ b/build.gradle
+-@@ -79,7 +79,7 @@ task copyLibClang(type: Sync) {
+-             "libclang.so.${clang_version}" : "*clang*"
++@@ -76,7 +76,7 @@ task copyLibClang(type: Sync) {
++     // make sure we only pick up the "real" shared library file from LLVM installation
++     // (e.g. exclude symlinks on Linux)
++     def clang_path_include = (Os.isFamily(Os.FAMILY_UNIX) && !Os.isFamily(Os.FAMILY_MAC)) ?
++-            "libclang.so.${clang_version}" : "*clang*"
+++            "libclang.so*" : "*clang*"
+  
+      from("${libclang_dir}") {
+--        include(clang_path_include)
+-+        include("libclang.so*")
+-         include("libLLVM.*")
+-         exclude("clang.exe")
+-         into("libs")
++         include(clang_path_include)
