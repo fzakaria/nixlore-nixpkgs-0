@@ -1,15 +1,15 @@
-From: "alejandroqh" <alejandroqh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] term39: init at 1.5.1
-Date: Wed, 13 May 2026 19:37:18 +0000
-Message-ID: <496895.c4444604906@nixpkgs.nixlore.dev>
-In-Reply-To: <496895@nixpkgs.nixlore.dev>
-References: <496895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typeshed-client: 2.8.2 -> 2.11.0
+Date: Wed, 13 May 2026 21:01:30 +0000
+Message-ID: <496910.merged.1778706090@nixpkgs.nixlore.dev>
+In-Reply-To: <496910@nixpkgs.nixlore.dev>
+References: <496910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496895#issuecomment-4444604906
-X-GitHub-Login: alejandroqh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496910
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GraysonTinker Thanks for the welcome. I am really happy I use Nix and now contribute a little bit. It feels great.
+Merged into master as 19883ca7bc3558b58db4a9cf589e640695b20d8c.
