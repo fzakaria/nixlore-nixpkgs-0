@@ -1,54 +1,103 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlequalizer: 1.1.0 -> 1.1.1
-Date: Wed, 13 May 2026 13:17:29 +0000
-Message-ID: <519792.patch.8e8e78d9f658@nixpkgs.nixlore.dev>
-In-Reply-To: <519792@nixpkgs.nixlore.dev>
-References: <519792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zam-plugins: 4.4 -> 4.5
+Date: Wed, 13 May 2026 13:18:42 +0000
+Message-ID: <519785.c4441402507@nixpkgs.nixlore.dev>
+In-Reply-To: <519785@nixpkgs.nixlore.dev>
+References: <519785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519792/commits/8e8e78d9f658b27f7465054e63d63ae876140135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519785#issuecomment-4441402507
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zl/zlequalizer/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zl/zlequalizer/package.nix b/pkgs/by-name/zl/zlequalizer/package.nix
-index 23c73cf7e126..7ad6f4e59d8c 100644
---- a/pkgs/by-name/zl/zlequalizer/package.nix
-+++ b/pkgs/by-name/zl/zlequalizer/package.nix
-@@ -8,6 +8,7 @@
-   darwin,
-   ninja,
-   pkg-config,
-+  python3,
-   writableTmpDirAsHomeHook,
- 
-   # buildInputs
-@@ -29,13 +30,13 @@
- 
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "zlequalizer";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "ZL-Audio";
-     repo = "ZLEqualizer";
-     tag = finalAttrs.version;
--    hash = "sha256-ix3UcTs9CEJ2TCJLdpvZOaoB0wgNDrvSQhZzer8yMRw=";
-+    hash = "sha256-H6j4e9V0Nf3kkm1ds9zSjLsHeDXU5PIHreJVRpjf/Ts=";
-     fetchSubmodules = true;
-   };
- 
-@@ -43,6 +44,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     cmake
-     ninja
-     pkg-config
-+    python3
-     writableTmpDirAsHomeHook
-   ]
-   ++ lib.optionals clangStdenv.hostPlatform.isDarwin [ darwin.sigtool ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519785`
+Commit: [`ab91b820b71a21dd8040705fdce55823abeaee23`](https://github.com/NixOS/nixpkgs/commit/ab91b820b71a21dd8040705fdce55823abeaee23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab91b820b71a21dd8040705fdce55823abeaee23..pull/519785/head))
+Merge: [`9819df106cf752b1743987ba416790438904f169`](https://github.com/NixOS/nixpkgs/commit/9819df106cf752b1743987ba416790438904f169)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/25800228959
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pulseeffects-legacy
+
+  :white_check_mark: 4 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+- zam-plugins
+
+---
+
+Error logs: `x86_64-linux`
+
+pulseeffects-legacy
+<pre>      |                     ^~~~~
+../src/pulse_info_ui.cpp:187:12: error: &#x27;pipe_stream&#x27; was not declared in this scope; did you mean &#x27;pa_stream&#x27;?
+  187 |     while (pipe_stream &amp;&amp; std::getline(pipe_stream, line) &amp;&amp; !line.empty()) {
+      |            ^~~~~~~~~~~
+      |            pa_stream
+../src/pulse_info_ui.cpp: In member function &#x27;void PulseInfoUi::get_resamplers()&#x27;:
+../src/pulse_info_ui.cpp:234:21: error: &#x27;ipstream&#x27; is not a member of &#x27;boost::process&#x27;
+  234 |     boost::process::ipstream pipe_stream;
+      |                     ^~~~~~~~
+../src/pulse_info_ui.cpp:235:21: error: &#x27;child&#x27; is not a member of &#x27;boost::process&#x27;
+  235 |     boost::process::child c(command, boost::process::std_out &gt; pipe_stream);
+      |                     ^~~~~
+../src/pulse_info_ui.cpp:239:12: error: &#x27;pipe_stream&#x27; was not declared in this scope; did you mean &#x27;pa_stream&#x27;?
+  239 |     while (pipe_stream &amp;&amp; std::getline(pipe_stream, line) &amp;&amp; !line.empty()) {
+      |            ^~~~~~~~~~~
+      |            pa_stream
+[21/136] Compiling C++ object src/pulseeffects.p/sink_input_effects.cpp.o
+[22/136] Compiling C++ object src/pulseeffects.p/source_output_effects_ui.cpp.o
+[23/136] Compiling C++ object src/pulseeffects.p/sink_input_effects_ui.cpp.o
+ninja: build stopped: subcommand failed.</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pulseeffects-legacy
+
+  :white_check_mark: 4 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+- zam-plugins
+
+---
+
+Error logs: `aarch64-linux`
+
+pulseeffects-legacy
+<pre>      |                     ^~~~~
+../src/pulse_info_ui.cpp:187:12: error: &#x27;pipe_stream&#x27; was not declared in this scope; did you mean &#x27;pa_stream&#x27;?
+  187 |     while (pipe_stream &amp;&amp; std::getline(pipe_stream, line) &amp;&amp; !line.empty()) {
+      |            ^~~~~~~~~~~
+      |            pa_stream
+../src/pulse_info_ui.cpp: In member function &#x27;void PulseInfoUi::get_resamplers()&#x27;:
+../src/pulse_info_ui.cpp:234:21: error: &#x27;ipstream&#x27; is not a member of &#x27;boost::process&#x27;
+  234 |     boost::process::ipstream pipe_stream;
+      |                     ^~~~~~~~
+../src/pulse_info_ui.cpp:235:21: error: &#x27;child&#x27; is not a member of &#x27;boost::process&#x27;
+  235 |     boost::process::child c(command, boost::process::std_out &gt; pipe_stream);
+      |                     ^~~~~
+../src/pulse_info_ui.cpp:239:12: error: &#x27;pipe_stream&#x27; was not declared in this scope; did you mean &#x27;pa_stream&#x27;?
+  239 |     while (pipe_stream &amp;&amp; std::getline(pipe_stream, line) &amp;&amp; !line.empty()) {
+      |            ^~~~~~~~~~~
+      |            pa_stream
+[21/136] Compiling C++ object src/pulseeffects.p/sink_input_effects.cpp.o
+[22/136] Compiling C++ object src/pulseeffects.p/source_output_effects_ui.cpp.o
+[23/136] Compiling C++ object src/pulseeffects.p/sink_input_effects_ui.cpp.o
+ninja: build stopped: subcommand failed.</pre>
