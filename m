@@ -1,15 +1,28 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: onionbalance via `services.tor`
-Date: Wed, 13 May 2026 16:16:14 +0000
-Message-ID: <519771.c4443065007@nixpkgs.nixlore.dev>
-In-Reply-To: <519771@nixpkgs.nixlore.dev>
-References: <519771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] win2xcur: 0.2.0 -> 0.2.1
+Date: Wed, 13 May 2026 16:17:54 +0000
+Message-ID: <519838.c4443084510@nixpkgs.nixlore.dev>
+In-Reply-To: <519838@nixpkgs.nixlore.dev>
+References: <519838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519771#issuecomment-4443065007
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519838#issuecomment-4443084510
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet! Let's see what [the maintainers of the module](https://github.com/NixOS/nixpkgs/blob/8fd9daa3db09ced9700431c5b7ad0e8ba199b575/nixos/modules/services/security/tor.nix#L1495) have to say. There's no rush. In the meantime: Could you share the module you use?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519838`
+Commit: `6351c0caeaf43ac7685b6b6bb91e5c9a4cc386d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- win2xcur
+- win2xcur.dist
