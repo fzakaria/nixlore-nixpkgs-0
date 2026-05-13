@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rattler-build: 0.64.0 -> 0.64.1
-Date: Wed, 13 May 2026 03:37:52 +0000
-Message-ID: <519635.patch.2cb56ee86623@nixpkgs.nixlore.dev>
-In-Reply-To: <519635@nixpkgs.nixlore.dev>
-References: <519635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] COSMIC stable 1.0.13
+Date: Wed, 13 May 2026 03:38:29 +0000
+Message-ID: <519611.c4436944887@nixpkgs.nixlore.dev>
+In-Reply-To: <519611@nixpkgs.nixlore.dev>
+References: <519611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519635/commits/2cb56ee86623a714b09ec9bcd128afdf7506def3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519611#issuecomment-4436944887
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rattler-build/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ra/rattler-build/package.nix b/pkgs/by-name/ra/rattler-build/package.nix
-index 0aa70e3d15cf..490870953ec2 100644
---- a/pkgs/by-name/ra/rattler-build/package.nix
-+++ b/pkgs/by-name/ra/rattler-build/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rattler-build";
--  version = "0.64.0";
-+  version = "0.64.1";
- 
-   src = fetchFromGitHub {
-     owner = "prefix-dev";
-     repo = "rattler-build";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Dv31XdSgGQZ9X8CtyhPVYT2HIMbkghk6BxFbHS8rWHU=";
-+    hash = "sha256-crEcS1umg2NT3i+vOjQRgGlQHYujh/BwceuJz5GmRU4=";
-   };
- 
--  cargoHash = "sha256-YWo91GdNLthvkD62L3ouzpu46JqFjCOOkX2deI7HHt8=";
-+  cargoHash = "sha256-eqOZkXlzBXGRdL8CnNjTaH3VzGQqY4f77Onp71g8usQ=";
- 
-   doCheck = false; # test requires network access
- 
+@thefossguy  I opened it in draft state just in case anything needed to be discussed prior to merging. I can close it if needed, my pr is missing the package upgrade for [cosmic-reader: 0-unstable-2026-04-16 -> 0-unstable-2026-05-12](https://github.com/NixOS/nixpkgs/pull/519611/changes/debd0b2883f563251c3a25df57068c1ea26da40f)
