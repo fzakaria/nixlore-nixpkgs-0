@@ -1,55 +1,29 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: enable strictDeps
-Date: Wed, 13 May 2026 09:27:42 +0000
-Message-ID: <519731.patch.ef07a3082c55@nixpkgs.nixlore.dev>
-In-Reply-To: <519731@nixpkgs.nixlore.dev>
-References: <519731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 6.4.0 -> 6.4.1
+Date: Wed, 13 May 2026 09:28:16 +0000
+Message-ID: <519694.c4439427490@nixpkgs.nixlore.dev>
+In-Reply-To: <519694@nixpkgs.nixlore.dev>
+References: <519694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519731/commits/ef07a3082c55a34d9e2f140d98af64d98390bf14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519694#issuecomment-4439427490
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93cfcf1f08ae55cdedb345a6d7bf1526881b0f47)
----
- .../networking/instant-messengers/discord/linux.nix  | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+@hatch01 wants to merge this PR.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index 272e68447aed..0f43b3fe0369 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -111,7 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ;
- 
-   nativeBuildInputs = [
--    alsa-lib
-     autoPatchelfHook
-     cups
-     libdrm
-@@ -122,14 +121,21 @@ stdenv.mkDerivation (finalAttrs: {
-     libXtst
-     libxcb
-     libxshmfence
--    libgbm
--    nss
-     wrapGAppsHook3
-     makeShellWrapper
-   ];
- 
-   dontWrapGApps = true;
- 
-+  buildInputs = [
-+    alsa-lib
-+    libgbm
-+    nspr
-+    nss
-+  ];
-+
-+  strictDeps = true;
-+
-   libPath = lib.makeLibraryPath (
-     [
-       libcxx
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hatch01 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
