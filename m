@@ -1,15 +1,60 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "byronogis" <byronogis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots_0_18: drop
-Date: Wed, 13 May 2026 09:24:17 +0000
-Message-ID: <519698.c4439389531@nixpkgs.nixlore.dev>
-In-Reply-To: <519698@nixpkgs.nixlore.dev>
-References: <519698@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_fnm_1.38.1_=E2=86=92_1.39.0?=
+Date: Wed, 13 May 2026 09:24:26 +0000
+Message-ID: <519727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519698#issuecomment-4439389531
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519727
+X-GitHub-Login: byronogis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fork is from 0.18, but they cherry-picked a lot of 0.19 things, and not a lot of 0.20 things, so I'd argue it is closer to 0.19. That said, maybe we should just treat it as its own thing entirely, and inline the dependency list.
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+fnm
+
+### Upstream version
+
+1.39.0
+
+### Nixpkgs version
+
+1.38.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+see https://github.com/Schniz/fnm/releases/tag/v1.39.0
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519727
