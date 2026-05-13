@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_aws: 6.43.0 -> 6.44.0
-Date: Wed, 13 May 2026 07:53:17 +0000
-Message-ID: <519676.merged.1778658797@nixpkgs.nixlore.dev>
-In-Reply-To: <519676@nixpkgs.nixlore.dev>
-References: <519676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netcdf: enable szip with libaec
+Date: Wed, 13 May 2026 07:58:17 +0000
+Message-ID: <519654.r4279554057@nixpkgs.nixlore.dev>
+In-Reply-To: <519654@nixpkgs.nixlore.dev>
+References: <519654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519676
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519654#pullrequestreview-4279554057
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20e26bfefa6b9b42a8c2b42fb3ee6b73075e67b6.
+Approved.
+
+Thanks for the fix. I thought we checked netcdf, but I guess we did overlook this one.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
