@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scantpaper: init at 3.0.6
-Date: Tue, 12 May 2026 18:57:21 +0000
-Message-ID: <504660.c4433763814@nixpkgs.nixlore.dev>
-In-Reply-To: <504660@nixpkgs.nixlore.dev>
-References: <504660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeroclaw: 0.5.1 -> 0.6.5
+Date: Wed, 13 May 2026 07:06:21 +0000
+Message-ID: <504655.c4438258785@nixpkgs.nixlore.dev>
+In-Reply-To: <504655@nixpkgs.nixlore.dev>
+References: <504655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660#issuecomment-4433763814
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504655#issuecomment-4438258785
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #519513
+Superseeded by https://github.com/NixOS/nixpkgs/pull/519312
