@@ -1,73 +1,95 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python3Packages.triton: better stdenv selection
-Date: Wed, 13 May 2026 21:23:47 +0000
-Message-ID: <519925.patch.45c99f4fc258@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] rocmPackages.rocprofiler-sdk: fix segfault when importing torch
+Date: Wed, 13 May 2026 21:23:48 +0000
+Message-ID: <519925.patch.27654d5863de@nixpkgs.nixlore.dev>
 In-Reply-To: <519925@nixpkgs.nixlore.dev>
 References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/45c99f4fc258d97ebce0b5ea93535dd68dc46664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/27654d5863de1ed8eea01a9e8ec72d355a5cf1fc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Luna Nova <git@lunnova.dev>
 ---
- .../python-modules/triton/default.nix            | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ ...ocprofiler-sdk-guard-ompt-auto-start.patch | 50 +++++++++++++++++++
+ .../rocm-modules/rocprofiler-sdk/default.nix  |  7 +++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/rocm-modules/rocprofiler-sdk/0009-rocprofiler-sdk-guard-ompt-auto-start.patch
 
-diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index ee789827b3e9..72e8df58f076 100644
---- a/pkgs/development/python-modules/triton/default.nix
-+++ b/pkgs/development/python-modules/triton/default.nix
-@@ -42,7 +42,10 @@
-   cudaSupport ? config.cudaSupport,
- }:
- 
--buildPythonPackage (finalAttrs: {
-+let
-+  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-+in
-+buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-   pname = "triton";
-   version = "3.7.0";
-   pyproject = true;
-@@ -105,9 +108,7 @@ buildPythonPackage (finalAttrs: {
-       substituteInPlace python/triton/runtime/build.py \
-         --replace-fail \
-           'cc = os.environ.get("CC")' \
--          'cc = os.environ.get("CC", "${
--            lib.getExe' (if cudaSupport then cudaPackages.backendStdenv.cc else stdenv.cc) "cc"
--          }")'
-+          'cc = os.environ.get("CC", "${lib.getExe' effectiveStdenv.cc "cc"}")'
-     ''
- 
-     # triton will try dlopening libcublas.so at runtime
-@@ -178,9 +179,6 @@ buildPythonPackage (finalAttrs: {
-     TRITON_OFFLINE_BUILD = true;
-   }
-   // lib.optionalAttrs cudaSupport {
--    CC = lib.getExe' cudaPackages.backendStdenv.cc "cc";
--    CXX = lib.getExe' cudaPackages.backendStdenv.cc "c++";
--
-     NIX_CFLAGS_COMPILE = toString [
-       # Pybind11 started generating strange errors since python 3.12. Observed only in the CUDA branch.
-       # https://gist.github.com/SomeoneSerge/7d390b2b1313957c378e99ed57168219#file-gistfile0-txt-L1042
-@@ -220,7 +218,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/rocm-modules/rocprofiler-sdk/0009-rocprofiler-sdk-guard-ompt-auto-start.patch b/pkgs/development/rocm-modules/rocprofiler-sdk/0009-rocprofiler-sdk-guard-ompt-auto-start.patch
+new file mode 100644
+index 000000000000..147d79483318
+--- /dev/null
++++ b/pkgs/development/rocm-modules/rocprofiler-sdk/0009-rocprofiler-sdk-guard-ompt-auto-start.patch
+@@ -0,0 +1,50 @@
++From 502d2df0ddd84f0f2fa718b9a02ee0f01f36dac1 Mon Sep 17 00:00:00 2001
++From: Luna Nova <git@lunnova.dev>
++Date: Tue, 2 Jun 2026 01:31:05 -0700
++Subject: [PATCH] [rocprofiler-sdk] don't auto-start OMPT tool before glog is
++ initialized
++
++The OpenMP runtime resolves its weak ompt_start_tool to the strong symbol we
++export and calls it during OpenMP init. That can fire from an unrelated
++library's constructor (observed: OpenBLAS calling omp_get_num_places) while
++librocprofiler-sdk is still being dlopen'd. init_logging() then dereferences
++glog's gflags FLAGS_vmodule, whose backing pointer is still null until glog's
++static initializers run, and the process segfaults on `import torch`.
++
++The init order is not reliably fixable from here: a dependency cycle among the
++ROCm libraries makes the loader run our constructors before libglog's, so a
++flag set by our own constructor does not imply glog is ready. Instead gate the
++tool start on glog itself, by testing whether gflags has populated FLAGS_vmodule
++yet; reading the raw pointer is safe even before construction. It is read via an
++asm label because the gflags header only exposes it as a reference, which the
++compiler assumes is never null. Declining (nullptr) when glog is not yet ready
++is a valid OMPT "no tool" response; deliberate profiling (rocprofv3 preloads the
++tool early, before such constructors) is unaffected.
++---
++ source/lib/rocprofiler-sdk/ompt.cpp | 4 ++++
++ 1 file changed, 4 insertions(+)
++
++diff --git a/source/lib/rocprofiler-sdk/ompt.cpp b/source/lib/rocprofiler-sdk/ompt.cpp
++index a9ccc57..3231087 100644
++--- a/source/lib/rocprofiler-sdk/ompt.cpp
+++++ b/source/lib/rocprofiler-sdk/ompt.cpp
++@@ -199,6 +199,8 @@ finalize_ompt()
++ }  // namespace ompt
++ }  // namespace rocprofiler
++
+++extern void* const rocprofiler_glog_vmodule_flag asm("_ZN3fLS13FLAGS_vmoduleB5cxx11E");
+++
++ extern "C" {
++
++ rocprofiler_status_t
++@@ -245,6 +247,8 @@ ompt_start_tool(unsigned int omp_version, const char* runtime_version) ROCPROFIL
++ ompt_start_tool_result_t*
++ ompt_start_tool(unsigned int omp_version, const char* runtime_version)
++ {
+++    if(rocprofiler_glog_vmodule_flag == nullptr) return nullptr;
+++
++     ::rocprofiler::registration::init_logging();
++     ::rocprofiler::registration::initialize();
++     return rocprofiler_ompt_start_tool(omp_version, runtime_version);
++--
++2.54.0
+diff --git a/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix b/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix
+index eef20eb51927..5806bc23c40f 100644
+--- a/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix
++++ b/pkgs/development/rocm-modules/rocprofiler-sdk/default.nix
+@@ -135,6 +135,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0006-rocprofiler-sdk-allow-using-system-otf2-dependency.patch
+     ./0007-rocprofiler-sdk-Allow-using-system-json-dependency.patch
+     ./0008-rocprofiler-sdk-stop-manually-setting-warning-flags-.patch
++    # Prevent a segfault on `import torch` (and other consumers that link
++    # librocprofiler-sdk for tracing) when OpenMP auto-discovers our
++    # ompt_start_tool before glog is initialized. Upstream incidentally fixes
++    # this by dropping glog in rocm-systems d80117889b3f
++    # "[rocprofiler-sdk] Migrate from glog to Abseil Logging (#4668)", which
++    # is too invasive (40 files + new abseil submodule) to backport.
++    ./0009-rocprofiler-sdk-guard-ompt-auto-start.patch
    ];
  
-   passthru = {
--    gpuCheck = stdenv.mkDerivation {
-+    gpuCheck = effectiveStdenv.mkDerivation {
-       pname = "triton-pytest";
-       inherit (triton) version src;
- 
-@@ -384,7 +382,7 @@ buildPythonPackage (finalAttrs: {
-               if os.environ.get("HOME", None) == "/homeless-shelter":
-                 os.environ["HOME"] = os.environ.get("TMPDIR", "/tmp")
-               if "CC" not in os.environ:
--                os.environ["CC"] = "${lib.getExe' cudaPackages.backendStdenv.cc "cc"}"
-+                os.environ["CC"] = "${lib.getExe' effectiveStdenv.cc "cc"}"
-               torch.manual_seed(0)
-               size = 12345
-               x = torch.rand(size, device='cuda')
+   postPatch = ''
