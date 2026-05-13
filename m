@@ -1,43 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [release-25.11] python3Packages.granian: 2.5.6 -> 2.7.4
-Date: Wed, 13 May 2026 17:41:22 +0000
-Message-ID: <519846.c4443750728@nixpkgs.nixlore.dev>
-In-Reply-To: <519846@nixpkgs.nixlore.dev>
-References: <519846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.785 -> 4.2.808
+Date: Wed, 13 May 2026 17:42:27 +0000
+Message-ID: <519863.c4443758110@nixpkgs.nixlore.dev>
+In-Reply-To: <519863@nixpkgs.nixlore.dev>
+References: <519863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519846#issuecomment-4443750728
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519863#issuecomment-4443758110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@zh4ngx wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zh4ngx is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 519846 --extra-nixpkgs-config '{  }'`
-Commit: `6840ca6e55bff6b289f3484c6a1751a8b9dd994e`
-
----
-### `x86_64-linux`
-
-  :x: 8 packages failed to build:
-
-- python312Packages.reflex
-- python312Packages.reflex-chakra
-- python312Packages.reflex-chakra.dist
-- python312Packages.reflex.dist
-- python313Packages.reflex
-- python313Packages.reflex-chakra
-- python313Packages.reflex-chakra.dist
-- python313Packages.reflex.dist
-
-  :white_check_mark: 6 packages built:
-
-- granian (python313Packages.granian)
-- granian.dist (python313Packages.granian.dist)
-- paperless-ngx
-- paperless-ngx.dist
-- python312Packages.granian
-- python312Packages.granian.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
