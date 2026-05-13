@@ -1,33 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "dbeecham" <dbeecham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ob-xf: set strictDeps and __structuredAttrs
-Date: Wed, 13 May 2026 21:55:31 +0000
-Message-ID: <519933.patch.0102d452a361@nixpkgs.nixlore.dev>
-In-Reply-To: <519933@nixpkgs.nixlore.dev>
-References: <519933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg_textsearch: 1.1.0 -> 1.2.0
+Date: Wed, 13 May 2026 21:56:35 +0000
+Message-ID: <519813.rc3237688943@nixpkgs.nixlore.dev>
+In-Reply-To: <519813.rc3237430719@nixpkgs.nixlore.dev>
+References: <519813@nixpkgs.nixlore.dev> <519813.rc3237430719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519933/commits/0102d452a3615f9de6753a7e9350da534870837f
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519813#discussion_r3237688943
+X-GitHub-Login: dbeecham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/actions/runs/25826931072/job/75882374953
----
- pkgs/by-name/ob/ob-xf/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_textsearch.nix b/pkgs/servers/sql/postgresql/ext/pg_textsearch.nix
+> @@ -8,36 +8,13 @@
+> [...]
+> -    '';
+> -    asserts = [
+> -      {
+> -        query = "SELECT count(*) FROM documents ORDER BY content <@> 'nix' LIMIT 10";
+> -        expected = "2";
+> -        description = "BM25 index can be queried successfully.";
+> -      }
+> -    ];
 
-diff --git a/pkgs/by-name/ob/ob-xf/package.nix b/pkgs/by-name/ob/ob-xf/package.nix
-index 903840edf8f7..c0112305c657 100644
---- a/pkgs/by-name/ob/ob-xf/package.nix
-+++ b/pkgs/by-name/ob/ob-xf/package.nix
-@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
-     EOF
-   '';
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+It's broken. Selecting `count(*)` is not valid here. I didn't verify enough when I set up the tests - I was too excited over becoming a maintainer in nixpkgs. Even if it was possible, having worked with this extension now, the idea of the test is not super reasonable to begin with. I'd rather set up a new proper test.
