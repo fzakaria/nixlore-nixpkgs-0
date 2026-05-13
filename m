@@ -1,15 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.buildNeovimPlugin: fix lua c modules
-Date: Wed, 13 May 2026 14:04:35 +0000
-Message-ID: <519733.c4441798640@nixpkgs.nixlore.dev>
-In-Reply-To: <519733@nixpkgs.nixlore.dev>
-References: <519733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.4.20 -> 2026.5.6
+Date: Wed, 13 May 2026 14:05:27 +0000
+Message-ID: <519752.c4441810011@nixpkgs.nixlore.dev>
+In-Reply-To: <519752@nixpkgs.nixlore.dev>
+References: <519752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519733#issuecomment-4441798640
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519752#issuecomment-4441810011
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only small concern I would have is anyone externally manually referencing old install locations and might technically be a surprising breaking change if they had workarounds implemented that no longer work and break. Not sure if it's enough of a concern to prevent merging before release cutoff. (Will let others weigh in on that)
+@konradmalik wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
