@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] githooks: 3.0.5 -> 3.0.6
-Date: Wed, 13 May 2026 19:50:44 +0000
-Message-ID: <519147.merged.1778701844@nixpkgs.nixlore.dev>
-In-Reply-To: <519147@nixpkgs.nixlore.dev>
-References: <519147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.236.0 -> 3.237.0
+Date: Wed, 13 May 2026 19:53:00 +0000
+Message-ID: <519409.r4284888080@nixpkgs.nixlore.dev>
+In-Reply-To: <519409@nixpkgs.nixlore.dev>
+References: <519409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519409#pullrequestreview-4284888080
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10feefbce3f34a2e2e46f71557b9f7bfbf17da9c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
