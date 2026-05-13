@@ -1,48 +1,91 @@
-From: "Gambled23" <Gambled23@users.noreply.github.com>
+From: "Gambled23" <ipog71@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] future-cursors: init
-Date: Wed, 13 May 2026 21:24:26 +0000
-Message-ID: <519926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] future-cursors: init
+Date: Wed, 13 May 2026 21:24:27 +0000
+Message-ID: <519926.patch.6f8419187f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <519926@nixpkgs.nixlore.dev>
+References: <519926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519926/commits/6f8419187f6b1a2647b089feab6a513e6ad874b6
 X-GitHub-Login: Gambled23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Future-cursors](https://github.com/yeyushengfan258/Future-cursors) is a x-cursor theme based on capitaine-cursors and inspired by macOS design
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519926
-base-commit: 3d42c0a0ac9d57c015f2a273be745fae94b628c5
+ pkgs/by-name/fu/future-cursors/package.nix | 65 ++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/fu/future-cursors/package.nix
+
+diff --git a/pkgs/by-name/fu/future-cursors/package.nix b/pkgs/by-name/fu/future-cursors/package.nix
+new file mode 100644
+index 000000000000..953fc0fd0ef8
+--- /dev/null
++++ b/pkgs/by-name/fu/future-cursors/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  cairosvg,
++  inkscape,
++  xcursorgen,
++}:
++stdenvNoCC.mkDerivation {
++  pname = "future-cursors";
++  version = "0-unstable-2021-09-18";
++
++  src = fetchFromGitHub {
++    owner = "yeyushengfan258";
++    repo = "future-cursors";
++    rev = "587c14d2f5bd2dc34095a4efbb1a729eb72a1d36";
++    hash = "sha256-ziEgMasNVhfzqeURjYJK1l5BeIHk8GK6C4ONHQR7FyY=";
++  };
++
++  nativeBuildInputs = [
++    cairosvg
++    inkscape
++    xcursorgen
++  ];
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Set up fontconfig cache directory to avoid errors
++    export FONTCONFIG_FILE=${inkscape}/etc/fonts/fonts.conf
++    export XDG_CACHE_HOME="$TMPDIR/cache"
++    mkdir -p "$XDG_CACHE_HOME/fontconfig"
++    
++    HOME="$NIX_BUILD_ROOT" ./build.sh
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -dm 755 $out/share/icons
++    
++    # Only copy directories that were actually built
++    for color in "" "-black" "-cyan" "-dark"; do
++      if [ -d "dist$color" ]; then
++        cp -pr "dist$color/"  "$out/share/icons/Future$color-cursors"
++      fi
++    done
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Future cursors for linux desktops";
++    homepage = "https://github.com/yeyushengfan258/future-cursors";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ gambled23 ];
++    platforms = platforms.linux;
++  };
++}
+\ No newline at end of file
