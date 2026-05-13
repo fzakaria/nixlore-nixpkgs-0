@@ -1,46 +1,45 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hugo: Node tool execution allows file system access outside the project directory
-Date: Wed, 13 May 2026 09:07:02 +0000
-Message-ID: <519705@nixpkgs.nixlore.dev>
+Subject: Pocket ID: OIDC refresh token flow bypasses authorization revocation, account disabling, and group restrictions
+Date: Wed, 13 May 2026 09:07:06 +0000
+Message-ID: <519706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519706
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44301](https://nvd.nist.gov/vuln/detail/CVE-2026-44301)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1542)
-- affected package maintainers: cc @MiniHarinn, @savtrip, @Frostman
+- [CVE-2026-43983](https://nvd.nist.gov/vuln/detail/CVE-2026-43983)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1543)
+- affected package maintainers: cc @gepbird, @ymstnt, @marcusramberg, @hesiod
 
 ## Description
 
-Hugo is a static site generator. From 0.43 to before 0.161.0, when building a Hugo site that uses Node-based asset pipelines (PostCSS, Babel, TailwindCSS), Hugo invoked the configured Node tools without restrictions on file system access. As a result, executing hugo against an untrusted site could allow code running through these tools to read or write files outside the project's working directory. Users who do not use PostCSS, Babel, or TailwindCSS, or who only build trusted sites, are not affected. This vulnerability is fixed in 0.161.0.
+Pocket ID is an OIDC provider that allows users to authenticate with their passkeys to your services. Prior to 2.6.0, The createTokenFromRefreshToken function (oidc_service.go) validates the refresh token's cryptographic integrity but does not re-validate the user's current authorization state before issuing new tokens. This allows (1) the client to refresh the token indefinitely after authorization revocation, (2) the refresh token to continue to work after the account is disabled, and (3) the token to work after the client is removed from the group. This vulnerability is fixed in 2.6.0.
 
 ## References
 
-- [https://github.com/gohugoio/hugo/security/advisories/GHSA-x597-9fr4-5857](https://github.com/gohugoio/hugo/security/advisories/GHSA-x597-9fr4-5857) (`x_refsource_CONFIRM`)
+- [https://github.com/pocket-id/pocket-id/security/advisories/GHSA-w6p7-2fxx-4f44](https://github.com/pocket-id/pocket-id/security/advisories/GHSA-w6p7-2fxx-4f44) (`x_refsource_CONFIRM`)
 
-**6.2 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:U
+**8.5 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): Unreported (U)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
@@ -56,9 +55,10 @@ Hugo is a static site generator. From 0.43 to before 0.161.0, when building a Hu
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
 Affected packages
-- `hugo` (0.152.2@nixos-25.11, 0.160.1@nixos-unstable)
+- `pocket-id` (1.15.0@nixos-25.11, 2.6.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519705
+GitHub: https://github.com/NixOS/nixpkgs/issues/519706
