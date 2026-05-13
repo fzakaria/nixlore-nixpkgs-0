@@ -1,48 +1,47 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs_22: 22.22.2 -> 22.22.3
-Date: Wed, 13 May 2026 22:07:45 +0000
-Message-ID: <519938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_22: 22.22.2 -> 22.22.3
+Date: Wed, 13 May 2026 22:07:46 +0000
+Message-ID: <519938.patch.d011285c5a3a@nixpkgs.nixlore.dev>
+In-Reply-To: <519938@nixpkgs.nixlore.dev>
+References: <519938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519938/commits/d011285c5a3add26f79064aa312a7eb66bbf5127
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nodejs.org/en/blog/release/v22.22.3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519938
-base-commit: 65d2bd7a4a9cafdde9bc9fb8cd5c0e140567ac61
+ pkgs/development/web/nodejs/v22.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index b2c6f961b601..b7974e9c030a 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -23,8 +23,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "22.22.2";
+-  sha256 = "b6bedd3a8cacd5df7df015a5088264b12c74a277ba60684cb9642ae8eb743132";
++  version = "22.22.3";
++  sha256 = "f3e6a578db1ab335a4a72785c1e87ad18a2cf6d2fc25747a1d741fb34af0bd0f";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+@@ -57,13 +57,6 @@ buildNodejs {
+       ./use-correct-env-in-tests.patch
+       ./bin-sh-node-run-v22.patch
+       ./use-nix-codesign.patch
+-
+-      # TODO: remove this when included in a next release
+-      (fetchpatch2 {
+-        url = "https://github.com/nodejs/node/commit/a5e534c21af49ae1b34854846b6913daa7df0808.patch?full_index=1";
+-        hash = "sha256-4cr94fsJrq5iCAHOf60wJQQkP/K2YWYY5W7GHs8Sbxg=";
+-        includes = [ "test/*" ];
+-      })
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
+       # Fix builds with shared llhttp
