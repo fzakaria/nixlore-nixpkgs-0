@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zeroclaw: 0.5.1 -> 0.7.5; update maintainer
-Date: Wed, 13 May 2026 21:36:32 +0000
-Message-ID: <519665.merged.1778708192@nixpkgs.nixlore.dev>
-In-Reply-To: <519665@nixpkgs.nixlore.dev>
-References: <519665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyd: misc updates
+Date: Wed, 13 May 2026 21:37:22 +0000
+Message-ID: <519904.merged.1778708242@nixpkgs.nixlore.dev>
+In-Reply-To: <519904@nixpkgs.nixlore.dev>
+References: <519904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519904
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c7f03d83d78519cc56be53c1e6194bab58c5d05.
+Merged into master as dcb65ab167d7b695645277fc649bdd5bd0ee1b24.
