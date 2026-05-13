@@ -1,106 +1,66 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] zfs_2_4: 2.4.1 -> 2.4.2
-Date: Wed, 13 May 2026 22:38:24 +0000
-Message-ID: <519944.patch.3b309571891d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zfs_2_3: 2.3.6 -> 2.3.7
+Date: Wed, 13 May 2026 22:38:25 +0000
+Message-ID: <519944.patch.5a71c7cdef40@nixpkgs.nixlore.dev>
 In-Reply-To: <519944@nixpkgs.nixlore.dev>
 References: <519944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519944/commits/3b309571891dd7985f32b2c1b755aead316ebe08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519944/commits/5a71c7cdef40248a52ff95350e4853095d2fd9eb
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update zfs_unstable as well as it currently matches zfs_2_4.
-
-Fails to build on older Kernel, so backport a patch to fix (that has
-been merged upstream already). See also
-https://github.com/openzfs/zfs/issues/18528.
+The patch already applied on zfs_2_4 also needs to be applied here.
 ---
- pkgs/os-specific/linux/zfs/2_4.nix      |  6 +++---
- pkgs/os-specific/linux/zfs/generic.nix  | 11 ++++++++++-
- pkgs/os-specific/linux/zfs/unstable.nix |  6 +++---
- 3 files changed, 16 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/zfs/2_3.nix     |  6 +++---
+ pkgs/os-specific/linux/zfs/generic.nix | 11 ++++-------
+ 2 files changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
-index e63787fd7a4b..5752d198e755 100644
---- a/pkgs/os-specific/linux/zfs/2_4.nix
-+++ b/pkgs/os-specific/linux/zfs/2_4.nix
+diff --git a/pkgs/os-specific/linux/zfs/2_3.nix b/pkgs/os-specific/linux/zfs/2_3.nix
+index b28159b0c1ac..bf6701cc0ff8 100644
+--- a/pkgs/os-specific/linux/zfs/2_3.nix
++++ b/pkgs/os-specific/linux/zfs/2_3.nix
 @@ -13,10 +13,10 @@ callPackage ./generic.nix args {
-   kernelModuleAttribute = "zfs_2_4";
+   kernelModuleAttribute = "zfs_2_3";
  
    kernelMinSupportedMajorMinor = "4.18";
 -  kernelMaxSupportedMajorMinor = "6.19";
 +  kernelMaxSupportedMajorMinor = "7.0";
  
    # this package should point to the latest release.
--  version = "2.4.1";
-+  version = "2.4.2";
+-  version = "2.3.6";
++  version = "2.3.7";
  
    tests = {
-     inherit (nixosTests.zfs) series_2_4;
+     inherit (nixosTests.zfs) series_2_3;
 @@ -30,5 +30,5 @@ callPackage ./generic.nix args {
      amarshall
    ];
  
--  hash = "sha256-gapM2PNVOjhwGw6TAZF6QDxLza7oqOf1tpj7q0EN9Vg=";
-+  hash = "sha256-OqsKHzyFjjyX8CoajDGydY4TbuQqMA37PIaEOL+vDug=";
+-  hash = "sha256-5p9UbOQ0WY+XeAO+btDyJ04nRnOQuEuwszduEV7cbso=";
++  hash = "sha256-67Yo5bAJP3dXC94xybrC4xhwz7pGtrp0MUT9P6OInog=";
  }
 diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index ea017985f78e..f1ee2eb7d6fe 100644
+index f1ee2eb7d6fe..1dc98829da38 100644
 --- a/pkgs/os-specific/linux/zfs/generic.nix
 +++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -4,6 +4,7 @@ let
-       lib,
-       stdenv,
-       fetchFromGitHub,
-+      fetchpatch2,
-       autoreconfHook269,
-       util-linux,
-       nukeReferences,
-@@ -99,7 +100,15 @@ let
-         inherit rev hash;
-       };
+@@ -102,13 +102,10 @@ let
  
--      patches = extraPatches;
-+      patches =
-+        extraPatches
-+        ++
-+          lib.optional
-+            (kernel != null && lib.versionAtLeast version "2.4" && lib.versionOlder kernel.version "5.14")
-+            (fetchpatch2 {
-+              url = "https://github.com/openzfs/zfs/commit/58c8dc5f6926eb96903a3f38b141e8998ef9261b.patch?full_index=1";
-+              hash = "sha256-eYkMhHsHBA9MKXnB/GuHpuv44g1SCGV5Or0InPBeNkU=";
-+            });
+       patches =
+         extraPatches
+-        ++
+-          lib.optional
+-            (kernel != null && lib.versionAtLeast version "2.4" && lib.versionOlder kernel.version "5.14")
+-            (fetchpatch2 {
+-              url = "https://github.com/openzfs/zfs/commit/58c8dc5f6926eb96903a3f38b141e8998ef9261b.patch?full_index=1";
+-              hash = "sha256-eYkMhHsHBA9MKXnB/GuHpuv44g1SCGV5Or0InPBeNkU=";
+-            });
++        ++ lib.optional (kernel != null && lib.versionOlder kernel.version "5.14") (fetchpatch2 {
++          url = "https://github.com/openzfs/zfs/commit/58c8dc5f6926eb96903a3f38b141e8998ef9261b.patch?full_index=1";
++          hash = "sha256-eYkMhHsHBA9MKXnB/GuHpuv44g1SCGV5Or0InPBeNkU=";
++        });
  
        postPatch =
          optionalString buildKernel ''
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 698c3ba41646..f72e792a16c0 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -10,20 +10,20 @@ callPackage ./generic.nix args {
-   kernelModuleAttribute = "zfs_unstable";
- 
-   kernelMinSupportedMajorMinor = "4.18";
--  kernelMaxSupportedMajorMinor = "6.19";
-+  kernelMaxSupportedMajorMinor = "7.0";
- 
-   # this package should point to a version / git revision compatible with the latest kernel release
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.4.1";
-+  version = "2.4.2";
-   # rev = "";
- 
-   tests = {
-     inherit (nixosTests.zfs) unstable;
-   };
- 
--  hash = "sha256-gapM2PNVOjhwGw6TAZF6QDxLza7oqOf1tpj7q0EN9Vg=";
-+  hash = "sha256-OqsKHzyFjjyX8CoajDGydY4TbuQqMA37PIaEOL+vDug=";
- 
-   extraLongDescription = ''
-     This is "unstable" ZFS, and will usually be a pre-release version of ZFS.
