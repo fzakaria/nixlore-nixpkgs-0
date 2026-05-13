@@ -1,48 +1,81 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pilot-link: 0.13.0-unstable-2022-09-26 -> 0.13.0-unstable-2026-04-25
-Date: Wed, 13 May 2026 21:35:28 +0000
-Message-ID: <519930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pilot-link: 0.13.0-unstable-2022-09-26 -> 0.13.0-unstable-2026-04-25
+Date: Wed, 13 May 2026 21:35:29 +0000
+Message-ID: <519930.patch.90ce7ec4bb40@nixpkgs.nixlore.dev>
+In-Reply-To: <519930@nixpkgs.nixlore.dev>
+References: <519930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519930/commits/90ce7ec4bb409aac75df7f7ad786727267784605
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519930
-base-commit: 74d0e97d5ec67fed91b7f236ac5ffc6cc0130fc7
+ .../pi/pilot-link/configure-checks.patch      | 27 -------------------
+ pkgs/by-name/pi/pilot-link/package.nix        |  7 +++--
+ 2 files changed, 3 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/pi/pilot-link/configure-checks.patch
+
+diff --git a/pkgs/by-name/pi/pilot-link/configure-checks.patch b/pkgs/by-name/pi/pilot-link/configure-checks.patch
+deleted file mode 100644
+index 4533d463cff8..000000000000
+--- a/pkgs/by-name/pi/pilot-link/configure-checks.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+---- pilot-link/configure.ac
+-+++ pilot-link/configure.ac
+-@@ -63,8 +63,8 @@
+- dnl Eat -Werror so configure will run properly, if the user provided it
+- enable_werror=no
+- save_CFLAGS="$CFLAGS"
+--CFLAGS=$(echo $save_CFLAGS | sed -e s/-Werror//g)
+--CXXFLAGS=$(echo $save_CXXFLAGS | sed -e s/-Werror//g)
+-+CFLAGS=$(echo "$save_CFLAGS" | sed -e 's/-Werror[^=]//g')
+-+CXXFLAGS=$(echo "$save_CXXFLAGS" | sed -e 's/-Werror[^=]//g')
+- if test "x$CFLAGS" != "x$save_CFLAGS"; then
+- 	dnl -Werror was set; treat it as implicit --enable-werror below
+- 	enable_werror="yes"
+-@@ -392,11 +392,8 @@
+- 		dnl Determine if system popt is good enough
+- 		save_LIBS="$LIBS"
+- 		AC_CHECK_HEADER(popt.h,
+--			AC_CHECK_DECL(POPT_BIT_SET,
+--				AC_CHECK_LIB(popt, poptStrippedArgv,,
+--					[with_included_popt="yes"]),
+--				[with_included_popt="yes"],
+--				[#include <popt.h>]),
+-+			AC_CHECK_LIB(popt, poptStrippedArgv,,
+-+				[with_included_popt="yes"]),
+- 			[with_included_popt="yes"]
+- 		)
+- 		LIBS="$save_LIBS"
+diff --git a/pkgs/by-name/pi/pilot-link/package.nix b/pkgs/by-name/pi/pilot-link/package.nix
+index ea3f75aad9b9..dab17aea2417 100644
+--- a/pkgs/by-name/pi/pilot-link/package.nix
++++ b/pkgs/by-name/pi/pilot-link/package.nix
+@@ -19,20 +19,19 @@
+ 
+ stdenv.mkDerivation {
+   pname = "pilot-link";
+-  version = "0.13.0-unstable-2022-09-26";
++  version = "0.13.0-unstable-2026-04-25";
+ 
+   src = fetchFromGitHub {
+     owner = "desrod";
+     repo = "pilot-link";
+-    rev = "14338868111ce592c7ca7918a1f8a32ceecb7caf";
+-    hash = "sha256-3b5T/QnRZawnjTgwvQKUbJTE/NiJ93eU2+qbRFuI13I";
++    rev = "fa3c832fb0aabd9465664309168abf278fd38f2a";
++    hash = "sha256-EZwE2iO1QZCzv5uVYTpUaHS9tIlBASs5W8i9f3QV4Ks=";
+   };
+ 
+   # Resolve build issues on modern systems.
+   # https://github.com/desrod/pilot-link/issues/16
+   # https://aur.archlinux.org/packages/pilot-link-git
+   patches = [
+-    ./configure-checks.patch
+     ./incompatible-pointer-type.patch
+   ]
+   ++ lib.optionals enableConduits [ ./format-string-literals.patch ]
