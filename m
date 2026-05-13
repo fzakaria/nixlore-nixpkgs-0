@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.4.20 -> 2026.5.3
-Date: Wed, 13 May 2026 16:04:24 +0000
-Message-ID: <518266.closed.1778688264@nixpkgs.nixlore.dev>
-In-Reply-To: <518266@nixpkgs.nixlore.dev>
-References: <518266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: Use runtime instruction dispatch for massive speedups
+Date: Wed, 13 May 2026 16:25:24 +0000
+Message-ID: <518204.c4443148748@nixpkgs.nixlore.dev>
+In-Reply-To: <518204@nixpkgs.nixlore.dev>
+References: <518204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518266
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518204#issuecomment-4443148748
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+you are still not doing the arch checks for what the target is and the comments are still there.
