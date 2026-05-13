@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spaceship-prompt: 4.22.1 -> 4.22.3
-Date: Wed, 13 May 2026 13:08:55 +0000
-Message-ID: <519791.patch.836596790cae@nixpkgs.nixlore.dev>
-In-Reply-To: <519791@nixpkgs.nixlore.dev>
-References: <519791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.cloudamqp_cloudamqp: 1.45.2 -> 1.45.3
+Date: Wed, 13 May 2026 13:14:50 +0000
+Message-ID: <519765.merged.1778678090@nixpkgs.nixlore.dev>
+In-Reply-To: <519765@nixpkgs.nixlore.dev>
+References: <519765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519791/commits/836596790cae2c21fef9b1e6723fb2da7e836d32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519765
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spaceship-prompt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sp/spaceship-prompt/package.nix b/pkgs/by-name/sp/spaceship-prompt/package.nix
-index e212a8bdcf61..e411a473be3c 100644
---- a/pkgs/by-name/sp/spaceship-prompt/package.nix
-+++ b/pkgs/by-name/sp/spaceship-prompt/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "spaceship-prompt";
--  version = "4.22.1";
-+  version = "4.22.3";
- 
-   src = fetchFromGitHub {
-     owner = "denysdovhan";
-     repo = "spaceship-prompt";
-     rev = "v${version}";
--    sha256 = "sha256-shZf1IfSkHnaHnQ4idiDrmaJYXtViwGntpfEOBUDyBk=";
-+    sha256 = "sha256-v2D8+EwOV5gzzawjgn99WJnYjI9N6bxqbHtTTfNWBNo=";
-   };
- 
-   strictDeps = true;
+Merged into master as d69ce47e8ff176f14a513194021eecba46caf81a.
