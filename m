@@ -1,32 +1,66 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/5]_clickhouse-lts:_25.8.20.4_=E2=86=92_26.3.10.62?=
-Date: Wed, 13 May 2026 08:33:40 +0000
-Message-ID: <519696.patch.a9ff72e09a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] clickhouse: Drop unncessary version gate and patches
+Date: Wed, 13 May 2026 08:33:41 +0000
+Message-ID: <519696.patch.219bbbc9ac8f@nixpkgs.nixlore.dev>
 In-Reply-To: <519696@nixpkgs.nixlore.dev>
 References: <519696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519696/commits/a9ff72e09a6a2281a7a6e9e71db24d0ebffcebd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519696/commits/219bbbc9ac8fad5fd0b9c045a21483455a3c2c1e
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clickhouse/lts.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cl/clickhouse/generic.nix | 23 +----------------------
+ 1 file changed, 1 insertion(+), 22 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
-index 100c72de62fb..2dbde7ae2868 100644
---- a/pkgs/by-name/cl/clickhouse/lts.nix
-+++ b/pkgs/by-name/cl/clickhouse/lts.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "25.8.20.4-lts";
--  rev = "2e1cd6354ae8898072e5dbf97aa6e5945761e3d7";
--  hash = "sha256-Xd9hLb4sXnSQby8NuKnD0b8R6iGb+M4u0L0yYASNvzw=";
-+  version = "26.3.10.62-lts";
-+  rev = "e1c11930c28196f954a93287e43c1aa112c8c607";
-+  hash = "sha256-2vU3PRJISFqrh1KWRKub95QA0cawWGP+wzrn2Kwo5Bc=";
-   lts = true;
- }
+diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
+index 71d8ebe41985..4b9b9cfaded9 100644
+--- a/pkgs/by-name/cl/clickhouse/generic.nix
++++ b/pkgs/by-name/cl/clickhouse/generic.nix
+@@ -8,7 +8,6 @@
+ {
+   lib,
+   stdenv,
+-  llvmPackages_19,
+   llvmPackages_21,
+   fetchFromGitHub,
+   fetchpatch,
+@@ -32,7 +31,7 @@
+   versionCheckHook,
+ }:
+ let
+-  llvmPackages = if lib.versionAtLeast version "26" then llvmPackages_21 else llvmPackages_19;
++  llvmPackages = llvmPackages_21;
+   llvmStdenv = llvmPackages.stdenv;
+ in
+ llvmStdenv.mkDerivation (finalAttrs: {
+@@ -129,26 +128,6 @@ llvmStdenv.mkDerivation (finalAttrs: {
+ 
+   dontCargoSetupPostUnpack = true;
+ 
+-  patches =
+-    lib.optional (lib.versions.majorMinor version == "25.8") (fetchpatch {
+-      # Disable building WASM lexer
+-      url = "https://github.com/ClickHouse/ClickHouse/commit/67a42b78cdf1c793e78c1adbcc34162f67044032.patch";
+-      hash = "sha256-7VF+JSztqTWD+aunCS3UVNxlRdwHc2W5fNqzDyeo3Fc=";
+-    })
+-    ++
+-
+-      lib.optional (lib.versions.majorMinor version == "25.8" && stdenv.hostPlatform.isDarwin)
+-        (fetchpatch {
+-          # Do not intercept memalign on darwin
+-          url = "https://github.com/ClickHouse/ClickHouse/commit/0cfd2dbe981727fb650f3b9935f5e7e7e843180f.patch";
+-          hash = "sha256-1iNYZbugX2g2dxNR1ZiUthzPnhLUR8g118aG23yhgUo=";
+-        })
+-    ++ lib.optional (!lib.versionAtLeast version "25.11" && stdenv.hostPlatform.isDarwin) (fetchpatch {
+-      # Remove flaky macOS SDK version detection
+-      url = "https://github.com/ClickHouse/ClickHouse/commit/11e172a37bd0507d595d27007170090127273b33.patch";
+-      hash = "sha256-oI7MrjMgJpIPTsci2IqEOs05dUGEMnjI/WqGp2N+rps=";
+-    });
+-
+   postPatch = ''
+     patchShebangs src/ utils/
+   ''
