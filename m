@@ -1,12 +1,12 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] COSMIC stable 1.0.13
-Date: Wed, 13 May 2026 04:01:08 +0000
-Message-ID: <519611.c4437116817@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2026 04:01:22 +0000
+Message-ID: <519611.c4437118737@nixpkgs.nixlore.dev>
 In-Reply-To: <519611@nixpkgs.nixlore.dev>
 References: <519611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519611#issuecomment-4437116817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519611#issuecomment-4437118737
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 519611 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland`
+Command: `nixpkgs-review pr 519611 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland`
 Commit: `e872b0d136394b0e8cf560d08a2a894f74a8e05a`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :white_check_mark: 4 tests built:
 
