@@ -1,26 +1,24 @@
-From: "nixosclaw" <nixosclaw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zeroclaw: 0.5.1 -> 0.7.5; update maintainer
-Date: Wed, 13 May 2026 07:11:46 +0000
-Message-ID: <519665.rc3232209100@nixpkgs.nixlore.dev>
-In-Reply-To: <519665.rc3232151893@nixpkgs.nixlore.dev>
-References: <519665@nixpkgs.nixlore.dev> <519665.rc3232151893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] audit: 4.1.2-unstable-2025-09-06 -> 4.1.4
+Date: Wed, 13 May 2026 07:13:34 +0000
+Message-ID: <519670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665#discussion_r3232209100
-X-GitHub-Login: nixosclaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
-> @@ -64,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      homepage = "https://github.com/zeroclaw-labs/zeroclaw";
->      changelog = "https://github.com/zeroclaw-labs/zeroclaw/blob/${finalAttrs.src.tag}/CHANGELOG.md";
->      license = lib.licenses.mit;
-> -    maintainers = with lib.maintainers; [ drupol ];
-> +    maintainers = with lib.maintainers; [ nixosclaw ];
+Bot-based backport to `staging-25.11`, triggered by a label in #519542.
 
-Hi @drupol, thanks for adding zeroclaw to nixpkgs! I noticed the package
-has been on 0.5.1 since the initial submission and I'd like to actively
-maintain it going forward. Happy to keep you as a co-maintainer if you'd
-prefer — just let me know.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519670
+base-commit: 479d0f0bf3194c33e7ce80b4f3022cfb5add147d
