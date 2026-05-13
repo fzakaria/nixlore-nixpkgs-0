@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comigo: init at 1.2.30
-Date: Wed, 13 May 2026 18:42:40 +0000
-Message-ID: <518908.c4444207799@nixpkgs.nixlore.dev>
-In-Reply-To: <518908@nixpkgs.nixlore.dev>
-References: <518908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matcha: init at 0.37.0
+Date: Wed, 13 May 2026 18:42:42 +0000
+Message-ID: <518988.c4444208178@nixpkgs.nixlore.dev>
+In-Reply-To: <518988@nixpkgs.nixlore.dev>
+References: <518988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518908#issuecomment-4444207799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518988#issuecomment-4444208178
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
