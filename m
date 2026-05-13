@@ -1,23 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraftServers: move to by-name
-Date: Wed, 13 May 2026 12:18:53 +0000
-Message-ID: <512168.c4440881604@nixpkgs.nixlore.dev>
-In-Reply-To: <512168@nixpkgs.nixlore.dev>
-References: <512168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrkflw: 0.7.3 -> 0.8.0
+Date: Wed, 13 May 2026 13:46:23 +0000
+Message-ID: <512536.rc3234752524@nixpkgs.nixlore.dev>
+In-Reply-To: <512536.rc3231520831@nixpkgs.nixlore.dev>
+References: <512536@nixpkgs.nixlore.dev> <512536.rc3231520831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512168#issuecomment-4440881604
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512536#discussion_r3234752524
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually this worked
+> diff --git a/pkgs/by-name/wr/wrkflw/package.nix b/pkgs/by-name/wr/wrkflw/package.nix
+> @@ -3,34 +3,52 @@
+> [...]
+> +    git init -b main
+> +    git add .
+> +    git -c user.name="John Smith" -c user.email=john.smith@example.com commit -m "initial commit"
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
+>    doInstallCheck = true;
+>    nativeInstallCheckInputs = [ versionCheckHook ];
 
-- moving the package.nix to a versions.nix.
-  - no need to remove the `lib.recurseIntoAttrs`
-- moving the pkgs/by-name/minecraftServers to pkgs/by-name/minecraft-server
-  - as `minecraft-server` is an existing package the new `strictDeps` and `__structuredAttrs` are not required to be added.
-- adding a package.nix with `{callPackage}: (callPackage ./versions.nix { }).vanilla`
-  - remove the `minecraft-server = minecraftServers.vanilla;` in all-packages
-  - set `minecraftServers = callPackage ../by-name/mi/minecraft-server/versions.nix { };`
+Ok, added the hook.
