@@ -1,52 +1,44 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singular: fix aarch64-darwin build
-Date: Wed, 13 May 2026 17:26:43 +0000
-Message-ID: <519859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singular: fix aarch64-darwin build
+Date: Wed, 13 May 2026 17:26:44 +0000
+Message-ID: <519859.patch.b5612f660975@nixpkgs.nixlore.dev>
+In-Reply-To: <519859@nixpkgs.nixlore.dev>
+References: <519859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519859/commits/b5612f66097582fcb1efef0111284cc6dec1811a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381
-
-https://hydra.nixos.org/job/nixpkgs/unstable/singular.aarch64-darwin
-
-NB: This PR does not fix `sage`, as `linbox` likely depends on #513589.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519859
-base-commit: 3339e864ae217c72b03ef6876495d9e8bb46de42
+ pkgs/by-name/si/singular/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/si/singular/package.nix b/pkgs/by-name/si/singular/package.nix
+index 916a48e81297..6c5afc5b4f00 100644
+--- a/pkgs/by-name/si/singular/package.nix
++++ b/pkgs/by-name/si/singular/package.nix
+@@ -26,7 +26,8 @@
+   latex2html,
+   texinfo,
+   texliveSmall,
+-  enableDocs ? true,
++  # Error: while running example drawTropicalCurve from d2t_singular/tropical_lib.doc:610
++  enableDocs ? !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64),
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -54,6 +55,11 @@ stdenv.mkDerivation rec {
+     "--with-ntl=${ntl}"
+     "--with-flint=${flint}"
+   ]
++  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
++    # omalloc does not support pagesizes >= 16K
++    # https://github.com/Singular/Singular/blob/spielwiese/omalloc/configure.ac
++    "--disable-omalloc"
++  ]
+   ++ lib.optionals enableDocs [
+     "--enable-doc-build"
+   ];
