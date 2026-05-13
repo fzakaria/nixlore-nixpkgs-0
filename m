@@ -1,18 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm: 11.1.0 -> 11.1.1
-Date: Wed, 13 May 2026 12:58:37 +0000
-Message-ID: <519536.c4441228212@nixpkgs.nixlore.dev>
-In-Reply-To: <519536@nixpkgs.nixlore.dev>
-References: <519536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] obsidian: use the bundled Electron in Obsidian binary instead of from nixpkgs
+Date: Wed, 13 May 2026 13:07:43 +0000
+Message-ID: <519461.c4441310320@nixpkgs.nixlore.dev>
+In-Reply-To: <519461@nixpkgs.nixlore.dev>
+References: <519461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519536#issuecomment-4441228212
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519461#issuecomment-4441310320
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was looking for `pnpm_11` and this got merged with a previous 11 version already existing - but I don't see it in unstable yet. I feel I am missing something.
-
-This and #505103 is merged into master. Nixos-unstable and nixpkgs-unstable are a few hours/days behind master because CI needs some time to build all packages.
-You can track that PR here: https://nixpk.gs/pr-tracker.html?pr=505103
+1. you can change commit names through ammending commits, squashing, and rebasing. it is common practice and expected in nixpkgs
+2. it is best practice to crate branches in your fork for prs instead of using the master branch, which would make the aforementioned operations easier.
+3. i fail to understand why you would have to open a new pr.
