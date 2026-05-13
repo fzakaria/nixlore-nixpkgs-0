@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.granian: 2.7.2 -> 2.7.4
-Date: Wed, 13 May 2026 15:39:38 +0000
-Message-ID: <517882.merged.1778686778@nixpkgs.nixlore.dev>
-In-Reply-To: <517882@nixpkgs.nixlore.dev>
-References: <517882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: fix greeter
+Date: Wed, 13 May 2026 16:42:31 +0000
+Message-ID: <517777.r4283665804@nixpkgs.nixlore.dev>
+In-Reply-To: <517777@nixpkgs.nixlore.dev>
+References: <517777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517882
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517777#pullrequestreview-4283665804
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40bf9d80140173d38be4197a60c920367ded7623.
+Approved.
+
+The patch looks benign to me, so I’m going to merge this to unblock GNOME 50 for the cycle. Sorry to the GNOME team if this is overstepping; please feel free to revert if necessary.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
