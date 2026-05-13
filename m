@@ -1,18 +1,19 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "nemeott" <nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyd: misc updates
-Date: Wed, 13 May 2026 20:57:22 +0000
-Message-ID: <519904.c4445152916@nixpkgs.nixlore.dev>
-In-Reply-To: <519904@nixpkgs.nixlore.dev>
-References: <519904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins.updater: leverage nixpkgs-plugin-update
+Date: Wed, 13 May 2026 20:57:47 +0000
+Message-ID: <519819.r4285305460@nixpkgs.nixlore.dev>
+In-Reply-To: <519819@nixpkgs.nixlore.dev>
+References: <519819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519904#issuecomment-4445152916
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519819#pullrequestreview-4285305460
+X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you use `keyd-application-mapper`, it might also be helpful to get another review on #478140, but that's definitely above and beyond the scope of this PR.
+Approved.
 
-In the spirit of how I handled that PR, if you remove the duplicate `mainProgram` addition (since it's already in #477894), I can approve this one and just rebase the remaining ones as necessary if this one ends up getting merged first.
-Let me know if you want to go that way and I can do the testing soon.
+The three plugins I've worked with look fine, they only have version updates.
+
+Reviewed-by: nemeott <nemeott@users.noreply.github.com>
