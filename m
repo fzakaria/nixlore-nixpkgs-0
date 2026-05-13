@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bleur: init at 0.0.7
-Date: Wed, 13 May 2026 18:42:38 +0000
-Message-ID: <518042.c4444207581@nixpkgs.nixlore.dev>
-In-Reply-To: <518042@nixpkgs.nixlore.dev>
-References: <518042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subjack: init at 3.0.0
+Date: Wed, 13 May 2026 18:42:41 +0000
+Message-ID: <517998.c4444208056@nixpkgs.nixlore.dev>
+In-Reply-To: <517998@nixpkgs.nixlore.dev>
+References: <517998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042#issuecomment-4444207581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517998#issuecomment-4444208056
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
