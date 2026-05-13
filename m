@@ -1,15 +1,37 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: replace `replace` with `sed`
-Date: Wed, 13 May 2026 18:57:41 +0000
-Message-ID: <519764.c4444321705@nixpkgs.nixlore.dev>
-In-Reply-To: <519764@nixpkgs.nixlore.dev>
-References: <519764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sngrep: 1.8.2 -> 1.8.3
+Date: Wed, 13 May 2026 19:00:04 +0000
+Message-ID: <519883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519764#issuecomment-4444321705
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519883
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is definitely recommended to use `substituteInPlace` and `--replace-fail` rather than sed
+update to 1.8.3
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519883
+base-commit: 5527975e5c29dae47de1a9d05e2c484321bed0ab
