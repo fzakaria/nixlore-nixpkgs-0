@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-windows-ai-studio.windows-ai-studio: 1.0.1 -> 1.4.2
-Date: Wed, 13 May 2026 10:27:44 +0000
-Message-ID: <519744.patch.6602b3e2fcc0@nixpkgs.nixlore.dev>
-In-Reply-To: <519744@nixpkgs.nixlore.dev>
-References: <519744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qdrant-client: 1.17.1 -> 1.18.0
+Date: Wed, 13 May 2026 10:30:34 +0000
+Message-ID: <519659.merged.1778668234@nixpkgs.nixlore.dev>
+In-Reply-To: <519659@nixpkgs.nixlore.dev>
+References: <519659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519744/commits/6602b3e2fcc00d25b2d76ed346427ef198ca7285
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519659
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ms-windows-ai-studio.windows-ai-studio/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-index 6e9d6f6d72eb..1e1b60a79010 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "windows-ai-studio";
-     publisher = "ms-windows-ai-studio";
--    version = "1.0.1";
--    hash = "sha256-85bFomfGcFiXJuTUv46B47PEtzFP6H7rggCZzf5/fK8=";
-+    version = "1.4.2";
-+    hash = "sha256-0Jg6kKnQAQfIgxH5l0v1V+ikStPHITdfHh02G0iZJxc=";
-   };
- 
-   meta = {
+Merged into master as 3f3e7c72959829ed3e2c0764928a671e1ad576fa.
