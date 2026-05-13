@@ -1,46 +1,37 @@
-From: "Gambled23" <Gambled23@users.noreply.github.com>
+From: =?utf-8?q?C=C3=A9sar_Gonz=C3=A1lez_Gir=C3=B3n?= <ipog71@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] altus: 5.7.2 -> 5.8.0
-Date: Wed, 13 May 2026 00:30:18 +0000
-Message-ID: <519594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] altus: 5.7.2 -> 5.8.0
+Date: Wed, 13 May 2026 00:30:19 +0000
+Message-ID: <519594.patch.83d80c9a4b82@nixpkgs.nixlore.dev>
+In-Reply-To: <519594@nixpkgs.nixlore.dev>
+References: <519594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519594/commits/83d80c9a4b82cbe49e15f8e28dd325a854fbc650
 X-GitHub-Login: Gambled23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519594
-base-commit: fd5a90a22fa3161d6dd8b886fad4d4cf3ba8d6b5
+ pkgs/by-name/al/altus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/al/altus/package.nix b/pkgs/by-name/al/altus/package.nix
+index c0ed153c0a47..6b089dcdad8e 100644
+--- a/pkgs/by-name/al/altus/package.nix
++++ b/pkgs/by-name/al/altus/package.nix
+@@ -7,12 +7,12 @@
+ 
+ let
+   pname = "altus";
+-  version = "5.7.2";
++  version = "5.8.0";
+ 
+   src = fetchurl {
+     name = "altus-${version}.AppImage";
+     url = "https://github.com/amanharwara/altus/releases/download/${version}/Altus-${version}.AppImage";
+-    hash = "sha256-sB4ONFLTNN2Dd3LIVtpXIGTyHDFcXako7nlKxzNEOtA=";
++    hash = "sha256-1cdjhrpzsl5m6h2f15bl0vaczw9ynd91p95vjydk4k5wcf2l03ac";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
