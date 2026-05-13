@@ -1,17 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: 3.21.0 -> 3.29.0
-Date: Wed, 13 May 2026 13:12:56 +0000
-Message-ID: <514346.c4441352307@nixpkgs.nixlore.dev>
-In-Reply-To: <514346@nixpkgs.nixlore.dev>
-References: <514346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty-img: 1.1.0 -> 1.1.1
+Date: Wed, 13 May 2026 14:15:02 +0000
+Message-ID: <514505.c4441904843@nixpkgs.nixlore.dev>
+In-Reply-To: <514505@nixpkgs.nixlore.dev>
+References: <514505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514346#issuecomment-4441352307
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514505#issuecomment-4441904843
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-41326 / https://github.com/kata-containers/kata-containers/security/advisories/GHSA-q49m-57vm-c8cc
+## `nixpkgs-review` result
 
-Backport in #519794
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514505`
+Commit: `4453cba1baae5c9a1439623f9a2e7700bb1834d7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kitty-img
