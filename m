@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singular: fix aarch64-darwin build
-Date: Wed, 13 May 2026 23:15:48 +0000
-Message-ID: <519859.c4445912282@nixpkgs.nixlore.dev>
-In-Reply-To: <519859@nixpkgs.nixlore.dev>
-References: <519859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa-demos: split out essential utilities as mesa-utils
+Date: Wed, 13 May 2026 23:17:37 +0000
+Message-ID: <519946.rc3237985848@nixpkgs.nixlore.dev>
+In-Reply-To: <519946.patch.46eab8fa7c24@nixpkgs.nixlore.dev>
+References: <519946@nixpkgs.nixlore.dev> <519946.patch.46eab8fa7c24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519859#issuecomment-4445912282
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519946#discussion_r3237985848
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/me/mesa-utils/package.nix b/pkgs/by-name/me/mesa-utils/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +stdenvNoCC.mkDerivation {
+> +  pname = "mesa-utils";
+> +  inherit (mesa-demos) version;
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  nativeBuildInputs = [ lndir ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519859 --package singular`
-Commit: `b5612f66097582fcb1efef0111284cc6dec1811a`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- singular
+Did not use symlinkJoin here cause #510526 not in master
