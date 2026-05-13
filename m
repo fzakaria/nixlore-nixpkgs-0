@@ -1,51 +1,46 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] ocamlPackages.linenoise: migrate to finalAttrs
-Date: Wed, 13 May 2026 12:17:52 +0000
-Message-ID: <519772.patch.ddbacd27ed33@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] ocamlPackages.lo: migrate to finalAttrs
+Date: Wed, 13 May 2026 12:17:53 +0000
+Message-ID: <519772.patch.1d9de6ec2096@nixpkgs.nixlore.dev>
 In-Reply-To: <519772@nixpkgs.nixlore.dev>
 References: <519772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519772/commits/ddbacd27ed3387438cc2411776b1a22b5ca8a227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519772/commits/1d9de6ec2096980f8b7fc20112e73ea1dbcadc2e
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/linenoise/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/lo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/linenoise/default.nix b/pkgs/development/ocaml-modules/linenoise/default.nix
-index 05596866b070..2ee7401e59af 100644
---- a/pkgs/development/ocaml-modules/linenoise/default.nix
-+++ b/pkgs/development/ocaml-modules/linenoise/default.nix
-@@ -5,7 +5,7 @@
-   result,
+diff --git a/pkgs/development/ocaml-modules/lo/default.nix b/pkgs/development/ocaml-modules/lo/default.nix
+index f5ee5cfecc2d..3c5f33194cf8 100644
+--- a/pkgs/development/ocaml-modules/lo/default.nix
++++ b/pkgs/development/ocaml-modules/lo/default.nix
+@@ -7,7 +7,7 @@
+   liblo,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "linenoise";
-   version = "1.5.1";
+   pname = "lo";
+   version = "0.2.0";
  
-@@ -13,8 +13,8 @@ buildDunePackage rec {
- 
+@@ -16,7 +16,7 @@ buildDunePackage rec {
    src = fetchFromGitHub {
-     owner = "fxfactorial";
--    repo = "ocaml-${pname}";
+     owner = "savonet";
+     repo = "ocaml-lo";
 -    rev = "v${version}";
-+    repo = "ocaml-linenoise";
 +    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-yWBWMbk1anXaF4hIakTOcRZFCYmxI0xG3bHFFOAyEDA=";
+     sha256 = "0mi8h6f6syxjkxz493l5c3l270pvxx33pz0k3v5465wqjsnppar2";
    };
  
-@@ -24,6 +24,6 @@ buildDunePackage rec {
-     description = "OCaml bindings to linenoise";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.vbgl ];
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
+@@ -36,4 +36,4 @@ buildDunePackage rec {
+     license = lib.licenses.lgpl21Plus;
+     maintainers = with lib.maintainers; [ dandellion ];
    };
 -}
 +})
