@@ -1,46 +1,60 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "Yuxuan Shui" <yshuiv7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/i3lock: drop special treatment of u2f support
-Date: Wed, 13 May 2026 00:15:01 +0000
-Message-ID: <519589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/i3lock: drop special treatment of u2f support
+Date: Wed, 13 May 2026 00:15:02 +0000
+Message-ID: <519589.patch.cb0d65eb3d91@nixpkgs.nixlore.dev>
+In-Reply-To: <519589@nixpkgs.nixlore.dev>
+References: <519589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519589/commits/cb0d65eb3d91903682b6d966c1a3ce991d13f281
 X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519589
-base-commit: 15e3e8263a6293106baaa144e18faf250da820cf
+ nixos/modules/programs/i3lock.nix | 24 ------------------------
+ 1 file changed, 24 deletions(-)
+
+diff --git a/nixos/modules/programs/i3lock.nix b/nixos/modules/programs/i3lock.nix
+index 79b62635a454..b5f0a3e9149a 100644
+--- a/nixos/modules/programs/i3lock.nix
++++ b/nixos/modules/programs/i3lock.nix
+@@ -19,21 +19,6 @@ in
+       enable = lib.mkEnableOption "i3lock";
+       package = lib.mkPackageOption pkgs "i3lock" {
+         example = "i3lock-color";
+-        extraDescription = ''
+-          ::: {.note}
+-          The i3lock package must include a i3lock file or link in its out directory in order for the u2fSupport option to work correctly.
+-          :::
+-        '';
+-      };
+-      u2fSupport = lib.mkOption {
+-        type = lib.types.bool;
+-        default = false;
+-        example = true;
+-        description = ''
+-          Whether to enable U2F support in the i3lock program.
+-          U2F enables authentication using a hardware device, such as a security key.
+-          When U2F support is enabled, the i3lock program will set the setuid bit on the i3lock binary and enable the pam u2f service,
+-        '';
+       };
+     };
+   };
+@@ -44,15 +29,6 @@ in
+ 
+     environment.systemPackages = [ cfg.package ];
+ 
+-    security.wrappers.i3lock = lib.mkIf cfg.u2fSupport {
+-      setuid = true;
+-      owner = "root";
+-      group = "root";
+-      source = "${cfg.package.out}/bin/i3lock";
+-    };
+-
+-    security.pam.services.i3lock.u2f.enable = cfg.u2fSupport;
+-
+   };
+ 
+ }
