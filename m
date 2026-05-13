@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-language-server: 5.1.3 -> 5.2.0
-Date: Wed, 13 May 2026 18:56:00 +0000
-Message-ID: <519855.merged.1778698560@nixpkgs.nixlore.dev>
-In-Reply-To: <519855@nixpkgs.nixlore.dev>
-References: <519855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: replace `replace` with `sed`
+Date: Wed, 13 May 2026 18:57:41 +0000
+Message-ID: <519764.c4444321705@nixpkgs.nixlore.dev>
+In-Reply-To: <519764@nixpkgs.nixlore.dev>
+References: <519764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519855
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519764#issuecomment-4444321705
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5527975e5c29dae47de1a9d05e2c484321bed0ab.
+It is definitely recommended to use `substituteInPlace` and `--replace-fail` rather than sed
