@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-user-dirs: 0.19 -> 0.20
-Date: Wed, 13 May 2026 23:50:11 +0000
-Message-ID: <519953.r4286148499@nixpkgs.nixlore.dev>
-In-Reply-To: <519953@nixpkgs.nixlore.dev>
-References: <519953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport 25.11] macaulay2: init at 1.26.05
+Date: Wed, 13 May 2026 23:52:37 +0000
+Message-ID: <519886.c4446104334@nixpkgs.nixlore.dev>
+In-Reply-To: <519886@nixpkgs.nixlore.dev>
+References: <519886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519953#pullrequestreview-4286148499
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519886#issuecomment-4446104334
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 591 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Yeah the `4ti2` executables are in `PATH` but when it tries running `markov -h` it gets a non-zero exit code (related to https://github.com/NixOS/nixpkgs/pull/519886#issuecomment-4446079659)  and gives up.
