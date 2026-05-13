@@ -1,15 +1,17 @@
-From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-jgrpp: 0.69.2 -> 0.72.1
-Date: Tue, 12 May 2026 18:20:28 +0000
-Message-ID: <517944.closed.1778610028@nixpkgs.nixlore.dev>
-In-Reply-To: <517944@nixpkgs.nixlore.dev>
-References: <517944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-05-08
+Date: Wed, 13 May 2026 04:41:15 +0000
+Message-ID: <517946.c4437351808@nixpkgs.nixlore.dev>
+In-Reply-To: <517946@nixpkgs.nixlore.dev>
+References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517944
-X-GitHub-Login: ArtifyCZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946#issuecomment-4437351808
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- [x] `electron` has some broken rust stuff
+  https://hydra.nixos.org/build/328841153
+  maintainers: @TomaSajt @yayayayaka @teutat3s
