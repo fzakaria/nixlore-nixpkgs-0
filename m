@@ -1,29 +1,46 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] projectm_3: set meta.mainProgram
-Date: Tue, 12 May 2026 23:58:36 +0000
-Message-ID: <519586.patch.79ae2e529829@nixpkgs.nixlore.dev>
-In-Reply-To: <519586@nixpkgs.nixlore.dev>
-References: <519586@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/25] Cosmic stable 1.0.13
+Date: Wed, 13 May 2026 00:02:55 +0000
+Message-ID: <519587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519586/commits/79ae2e5298293b0e2a52dbaa9c060fdb469bf115
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519587
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/projectm_3/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Things done
 
-diff --git a/pkgs/by-name/pr/projectm_3/package.nix b/pkgs/by-name/pr/projectm_3/package.nix
-index fb283966c723..e963de012442 100644
---- a/pkgs/by-name/pr/projectm_3/package.nix
-+++ b/pkgs/by-name/pr/projectm_3/package.nix
-@@ -64,5 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
-       The open-source project that reimplements the esteemed Winamp Milkdrop by Geiss in a more modern, cross-platform reusable library.
-       Read an audio input and produces mesmerizing visuals, detecting tempo, and rendering advanced equations into a limitless array of user-contributed visualizations.
-     '';
-+    mainProgram = "projectMSDL";
-   };
- })
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519587
+base-commit: 15e3e8263a6293106baaa144e18faf250da820cf
