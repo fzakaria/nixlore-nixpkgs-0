@@ -1,45 +1,40 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] tests.pnpm.pnpm_11: fix binary
-Date: Wed, 13 May 2026 12:18:40 +0000
-Message-ID: <519772.patch.342203f13952@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] linuxKernel.kernels.linux_zen: 7.0.5-zen1 -> 7.0.6-zen1
+Date: Wed, 13 May 2026 12:18:41 +0000
+Message-ID: <519772.patch.62d1d730fb8e@nixpkgs.nixlore.dev>
 In-Reply-To: <519772@nixpkgs.nixlore.dev>
 References: <519772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519772/commits/342203f139529d3154d819687a4c074ef6965ea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519772/commits/62d1d730fb8ece0d8cd13bfd38d10ff1624f5e5a
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During refactoring, we forgot to update the lib path in the wrapper.
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/test/pnpm/pnpm_11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/test/pnpm/pnpm_11/default.nix b/pkgs/test/pnpm/pnpm_11/default.nix
-index bf3ab4d4f551..fed05255ff0b 100644
---- a/pkgs/test/pnpm/pnpm_11/default.nix
-+++ b/pkgs/test/pnpm/pnpm_11/default.nix
-@@ -44,8 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index ca2ca6fbb412..fbb01f03780e 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -18,7 +18,7 @@ in
+ buildLinux (
+   args
+   // rec {
+-    version = "7.0.5";
++    version = "7.0.6";
+     pname = "linux-zen";
+     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
+     isZen = true;
+@@ -27,7 +27,7 @@ buildLinux (
+       owner = "zen-kernel";
+       repo = "zen-kernel";
+       rev = "v${version}-${suffix}";
+-      sha256 = "1xnxjknlsx4fr6jf62ncvnad7r7nxkjpkaj9fdj0fqq8h4bpkhh1";
++      sha256 = "10kmw6nrcvgxmwz9mp6bjqs72ld2717zdvi7mgy4940q6rfz802f";
+     };
  
-     install -Dm644 -t $out/lib/pnpm-11-test dist/index.js
- 
--    makeWrapper ${lib.getExe nodejs} $out/bin/pnpm11test \
--      --add-flags "$out/lib/pnpm11test"
-+    makeWrapper ${lib.getExe nodejs} $out/bin/pnpm-11-test \
-+      --add-flags "$out/lib/pnpm-11-test"
- 
-     runHook postInstall
-   '';
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     license = lib.licenses.mit;
--    mainProgram = "pnpm11test";
-+    mainProgram = "pnpm-11-test";
-     inherit (pnpm.meta) maintainers;
-   };
- })
+     # This is based on the following source:
