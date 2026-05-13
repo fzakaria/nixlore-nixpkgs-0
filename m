@@ -1,36 +1,49 @@
-From: "Mutasem-mk4" <140179052+Mutasem-mk4@users.noreply.github.com>
+From: "bet4it" <bet4it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] debug workflow
-Date: Wed, 13 May 2026 02:20:59 +0000
-Message-ID: <519619.patch.2c051f6948a5@nixpkgs.nixlore.dev>
-In-Reply-To: <519619@nixpkgs.nixlore.dev>
-References: <519619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marktext: fix build
+Date: Wed, 13 May 2026 02:25:14 +0000
+Message-ID: <519620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519619/commits/2c051f6948a5ef664d620e8e4f28702310453c36
-X-GitHub-Login: Mutasem-mk4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519620
+X-GitHub-Login: bet4it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Things done
+
+Added node-gyp as dependency.
+Fixes #494430. Refer: #494867.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .github/workflows/debug.yml | Bin 0 -> 616 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
- create mode 100644 .github/workflows/debug.yml
-
-diff --git a/.github/workflows/debug.yml b/.github/workflows/debug.yml
-new file mode 100644
-index 0000000000000000000000000000000000000000..5739e19d0b6c581ef96a46e6910bde41906fe4ae
-GIT binary patch
-literal 616
-zcmezWFOMOSA(tVQ!HPkF!G$4}A&H@sA)SGXA)g@+EEdgBz);Fi%#gtl%fQ8u#gNaC
-z#8Av&#lXd&z@Wg80@nc(0f`ndlrrQo6f@|;O(_MNo5xVXP|Bdoki(G3P{NSPP|Q#Q
-zH3y^%#7ku;Kr$U93c|V!3Sc*Ybb#EM$dJrX!jK6zy_i9tA(<hAA(bJSA)6tep_HM7
-z!GWQS!34=<Y-S`gfK16?$YiKs&}Ya5ySIcPks*g6he4Mi4=k<=Rs*vMWU3K^ITmvv
-z{sp-VrVkW~nG87$DGUk>x(tpC3Q!aC8HyS77;+gB8S)rP!M1_qb;04A&rr^w%TU5l
-z1hzGmL4l!$p@u;LEK<slN|e2zcuEEP0c36gRCg*vDnlAWE<*|29T1)_LlHw7Lox%%
-z{t|{th8zZvt-1^#aZn5@Ferg-N7fILO=C!80Qn9Qzq;V?2l*(SA(cT1!`-|LTnqq}
-CPh^|`
-
-literal 0
-HcmV?d00001
-
+GitHub: https://github.com/NixOS/nixpkgs/pull/519620
+base-commit: 54402b393940b01e061a866ac1448bd209425501
