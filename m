@@ -1,46 +1,29 @@
-From: "moversity" <148445403+moversity@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zfs_2_4: patch for pre-5.14-kernel compat
-Date: Wed, 13 May 2026 01:11:15 +0000
-Message-ID: <519604.patch.e6fd6dfbefdb@nixpkgs.nixlore.dev>
-In-Reply-To: <519604@nixpkgs.nixlore.dev>
-References: <519604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.40.1 -> 0.42.0
+Date: Wed, 13 May 2026 01:12:47 +0000
+Message-ID: <519591.c4436218120@nixpkgs.nixlore.dev>
+In-Reply-To: <519591@nixpkgs.nixlore.dev>
+References: <519591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604/commits/e6fd6dfbefdbf9641318b11cc8b711055b0af0bd
-X-GitHub-Login: moversity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519591#issuecomment-4436218120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zfs 2.4.2 breaks pre-5.14 kernel compatibility by using the vfs_parse_fs_param_source function. This commit replaces its call by patching on a fixing zfs commit: https://github.com/openzfs/zfs/commit/6f5ee6c173feb7abbda3c2a73cb17b3e5a182779 . It is already merged in zfs but will not be in a new release for a while: https://github.com/openzfs/zfs/pull/18529
----
- pkgs/os-specific/linux/zfs/2_4.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+@ljxfstorm wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
-index 5752d198e755..ba485d5724a1 100644
---- a/pkgs/os-specific/linux/zfs/2_4.nix
-+++ b/pkgs/os-specific/linux/zfs/2_4.nix
-@@ -3,7 +3,7 @@
-   lib,
-   nixosTests,
-   stdenv,
--  fetchpatch,
-+  fetchpatch2,
-   ...
- }@args:
- 
-@@ -25,6 +25,13 @@ callPackage ./generic.nix args {
-     inherit (nixosTests.zfs) installer;
-   };
- 
-+  extraPatches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/openzfs/zfs/commit/58c8dc5f6926eb96903a3f38b141e8998ef9261b.diff";
-+      sha256 = "sha256-ZEhexjy+yWX0CkztdcZva6depjMoqYasClfW4lppZBA=";
-+    })
-+  ];
-+
-   maintainers = with lib.maintainers; [
-     adamcstephens
-     amarshall
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ljxfstorm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
