@@ -1,15 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] woodpecker-{agent,cli,server}: 3.14.0 -> 3.14.1
-Date: Wed, 13 May 2026 17:32:42 +0000
-Message-ID: <519422.c4443690179@nixpkgs.nixlore.dev>
-In-Reply-To: <519422@nixpkgs.nixlore.dev>
-References: <519422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nono: 0.43.1 -> 0.53.0
+Date: Wed, 13 May 2026 17:34:05 +0000
+Message-ID: <519280.merged.1778693645@nixpkgs.nixlore.dev>
+In-Reply-To: <519280@nixpkgs.nixlore.dev>
+References: <519280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519422#issuecomment-4443690179
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519280
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-missed that :/ my bad ...
+Merged into master as 96e9ff389582a5fe098f68a8f288aff84367e7b4.
