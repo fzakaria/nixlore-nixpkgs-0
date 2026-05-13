@@ -1,85 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins: set __structuredAttrs = true;
-Date: Wed, 13 May 2026 21:39:12 +0000
-Message-ID: <519929.c4445409918@nixpkgs.nixlore.dev>
-In-Reply-To: <519929@nixpkgs.nixlore.dev>
-References: <519929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.jaxlib: update homepage
+Date: Wed, 13 May 2026 21:39:58 +0000
+Message-ID: <519878.r4285556166@nixpkgs.nixlore.dev>
+In-Reply-To: <519878@nixpkgs.nixlore.dev>
+References: <519878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519929#issuecomment-4445409918
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519878#pullrequestreview-4285556166
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519929`
-Commit: `504fdfe0f542ddad237708b7112a7d500e67298b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 59 packages built:
-
-- tmuxPlugins.battery
-- tmuxPlugins.better-mouse-mode
-- tmuxPlugins.catppuccin
-- tmuxPlugins.continuum
-- tmuxPlugins.copy-toolkit
-- tmuxPlugins.copycat
-- tmuxPlugins.cpu
-- tmuxPlugins.ctrlw
-- tmuxPlugins.dotbar
-- tmuxPlugins.dracula
-- tmuxPlugins.extrakto
-- tmuxPlugins.fingers
-- tmuxPlugins.fpp
-- tmuxPlugins.fuzzback
-- tmuxPlugins.fzf-tmux-url
-- tmuxPlugins.gruvbox
-- tmuxPlugins.harpoon
-- tmuxPlugins.jump
-- tmuxPlugins.lazy-restore
-- tmuxPlugins.logging
-- tmuxPlugins.maildir-counter
-- tmuxPlugins.minimal-tmux-status
-- tmuxPlugins.mode-indicator
-- tmuxPlugins.net-speed
-- tmuxPlugins.nord
-- tmuxPlugins.onedark-theme
-- tmuxPlugins.online-status
-- tmuxPlugins.open
-- tmuxPlugins.pain-control
-- tmuxPlugins.pass
-- tmuxPlugins.plumb
-- tmuxPlugins.power-theme
-- tmuxPlugins.prefix-highlight
-- tmuxPlugins.resurrect
-- tmuxPlugins.rose-pine
-- tmuxPlugins.sensible
-- tmuxPlugins.session-wizard
-- tmuxPlugins.sessionist
-- tmuxPlugins.sidebar
-- tmuxPlugins.sysstat
-- tmuxPlugins.t-smart-tmux-session-manager
-- tmuxPlugins.tilish
-- tmuxPlugins.tmux-colors-solarized
-- tmuxPlugins.tmux-floax
-- tmuxPlugins.tmux-fzf
-- tmuxPlugins.tmux-nova
-- tmuxPlugins.tmux-powerline
-- tmuxPlugins.tmux-session-manager
-- tmuxPlugins.tmux-sessionx
-- tmuxPlugins.tmux-thumbs
-- tmuxPlugins.tmux-toggle-popup
-- tmuxPlugins.tmux-which-key
-- tmuxPlugins.tokyo-night-tmux
-- tmuxPlugins.ukiyo
-- tmuxPlugins.urlview
-- tmuxPlugins.vim-tmux-focus-events
-- tmuxPlugins.vim-tmux-navigator
-- tmuxPlugins.weather
-- tmuxPlugins.yank
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
