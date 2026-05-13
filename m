@@ -1,62 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.datagrip: 2026.1.2 -> 2026.1.3
-Date: Wed, 13 May 2026 15:41:24 +0000
-Message-ID: <519826.patch.e6f3d5813e58@nixpkgs.nixlore.dev>
-In-Reply-To: <519826@nixpkgs.nixlore.dev>
-References: <519826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-secret-bridge: init at 0.1.0
+Date: Wed, 13 May 2026 15:41:47 +0000
+Message-ID: <519627.rc3235565562@nixpkgs.nixlore.dev>
+In-Reply-To: <519627.patch.c438390efaf5@nixpkgs.nixlore.dev>
+References: <519627@nixpkgs.nixlore.dev> <519627.patch.c438390efaf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519826/commits/e6f3d5813e58fc1a9124151276d1170e4840c8a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519627#discussion_r3235565562
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/ides/datagrip.nix       | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/by-name/ni/nix-secret-bridge/package.nix b/pkgs/by-name/ni/nix-secret-bridge/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +  sops,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/datagrip.nix b/pkgs/applications/editors/jetbrains/ides/datagrip.nix
-index 6fcbecb4f837..dfe4ed7f7d3f 100644
---- a/pkgs/applications/editors/jetbrains/ides/datagrip.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/datagrip.nix
-@@ -12,20 +12,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.2.tar.gz";
--      hash = "sha256-DaAqg6Xce1RkvEM6++7CxC72AvB1SHKFBWOzJD9RIuY=";
-+      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.3.tar.gz";
-+      hash = "sha256-XxwvXiaWAfK318BjbzKPLVDeMBlOr5BFuD2bqU8+12o=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.2-aarch64.tar.gz";
--      hash = "sha256-QY7ZX4OiON7km4wjBEDCIcD8HxALAW9PRAHJNZ0t+YM=";
-+      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.3-aarch64.tar.gz";
-+      hash = "sha256-G+tinD/+qM5HVR4u2E0cNXtdVsbwgK8/PdZ3ic6hf4M=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.2.dmg";
--      hash = "sha256-CdhVxjc7wbvTSA/RU39bnek6kU3/G8z9Tj2uEadsZKA=";
-+      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.3.dmg";
-+      hash = "sha256-vW2LEonl0D9S0VxbeJX4jRrwhELGBwlOXwiHslvh06E=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.2-aarch64.dmg";
--      hash = "sha256-rMiVEmkbJIIeBfOXpPVXFBFLmkW6TLnzsPCheQWszhc=";
-+      url = "https://download.jetbrains.com/datagrip/datagrip-2026.1.3-aarch64.dmg";
-+      hash = "sha256-Kyt3fYPXzwTVxPFVKd+atiHWb/i7gjGahz1MJ4iXxy8=";
-     };
-   };
-   # update-script-end: urls
-@@ -39,8 +39,8 @@ mkJetBrainsProduct {
-   product = "DataGrip";
- 
-   # update-script-start: version
--  version = "2026.1.2";
--  buildNumber = "261.23567.23";
-+  version = "2026.1.3";
-+  buildNumber = "261.24374.56";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+`rec` is no longer preferred; use `finalAttrs` instead. See #315337.
