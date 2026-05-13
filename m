@@ -1,38 +1,197 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sql-formatter: 15.7.3 -> 15.7.4
-Date: Wed, 13 May 2026 12:21:01 +0000
-Message-ID: <519774.patch.e97160808107@nixpkgs.nixlore.dev>
-In-Reply-To: <519774@nixpkgs.nixlore.dev>
-References: <519774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprgraphics: v0.5.0 -> 0.5.1, hyprland: 0.54.3 -> 0.55.0
+Date: Wed, 13 May 2026 12:22:56 +0000
+Message-ID: <519692.c4440917633@nixpkgs.nixlore.dev>
+In-Reply-To: <519692@nixpkgs.nixlore.dev>
+References: <519692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519774/commits/e97160808107f0cc171bdd8ba23a4e371e5d456d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519692#issuecomment-4440917633
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-formatter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sql-formatter/package.nix b/pkgs/by-name/sq/sql-formatter/package.nix
-index 60ad64b97be2..366882296017 100644
---- a/pkgs/by-name/sq/sql-formatter/package.nix
-+++ b/pkgs/by-name/sq/sql-formatter/package.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sql-formatter";
--  version = "15.7.3";
-+  version = "15.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "sql-formatter-org";
-     repo = "sql-formatter";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-wRzGm8t0z3e/CdvawvAqi/bbc8owpVP07kvVmTrTnsI=";
-+    hash = "sha256-cUTijVuBerUlK8xDbq1u6f0P6aSgXjcDaTf/F9jMBAA=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519692`
+Commit: `74681567f66eca1ac6e93bc31b782df311201983`
+
+---
+### `x86_64-linux`
+
+  :x: 7 packages failed to build:
+
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-darkwindow
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.imgborders
+
+  :white_check_mark: 25 packages built:
+
+- grimblast
+- hdrop
+- hyprgraphics
+- hyprgraphics.dev
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprfocus
+- hyprlauncher
+- hyprlock
+- hyprpanel
+- hyprpaper
+- hyprpwcenter
+- hyprshade
+- hyprshade.dist
+- hyprshell
+- hyprshot
+- hyprshutdown
+- hyprtoolkit
+- nwg-panel
+- nwg-panel.dist
+- xdg-desktop-portal-hyprland
+
+---
+
+Error logs: `x86_64-linux`
+
+hyprlandPlugins.hy3
+<pre>/build/source/src/Hy3Layout.cpp:1058:84: error: template argument 2 is invalid
+ 1058 |         static const auto p_gaps_in = ConfigValue&lt;Hyprlang::CUSTOMTYPE, CCssGapData&gt;(&quot;general:gaps_in&quot;);
+      |                                                                                    ^
+/build/source/src/Hy3Layout.cpp:1063:31: error: &#x27;g_pConfigManager&#x27; was not declared in this scope; did you mean &#x27;g_pPointerManager&#x27;?
+ 1063 |         auto workspace_rule = g_pConfigManager-&gt;getWorkspaceRuleFor(node.layout()-&gt;workspace());
+      |                               ^~~~~~~~~~~~~~~~
+      |                               g_pPointerManager
+/build/source/src/Hy3Layout.cpp: In member function &#x27;void Hy3Layout::killFocusedNode(const CWorkspace*)&#x27;:
+/build/source/src/Hy3Layout.cpp:1227:32: error: &#x27;class CCompositor&#x27; has no member named &#x27;closeWindow&#x27;
+ 1227 |                 g_pCompositor-&gt;closeWindow(last_window);
+      |                                ^~~~~~~~~~~
+/build/source/src/Hy3Layout.cpp:1237:40: error: &#x27;class CCompositor&#x27; has no member named &#x27;closeWindow&#x27;
+ 1237 |                         g_pCompositor-&gt;closeWindow(window);
+      |                                        ^~~~~~~~~~~
+make[2]: *** [CMakeFiles/hy3.dir/build.make:121: CMakeFiles/hy3.dir/src/Hy3Node.cpp.o] Error 1
+make[2]: *** [CMakeFiles/hy3.dir/build.make:135: CMakeFiles/hy3.dir/src/TabGroup.cpp.o] Error 1
+make[2]: *** [CMakeFiles/hy3.dir/build.make:93: CMakeFiles/hy3.dir/src/dispatchers.cpp.o] Error 1
+make[2]: *** [CMakeFiles/hy3.dir/build.make:107: CMakeFiles/hy3.dir/src/Hy3Layout.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/hy3.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2</pre>
+
+hyprlandPlugins.hypr-darkwindow
+<pre>      |                      ^~~~~~~~
+src/CustomShader.cpp: In member function &#x27;void CompiledShaders::TestCompilation(const Uniforms&amp;)&#x27;:
+src/CustomShader.cpp:179:22: error: &#x27;class Render::IHyprRenderer&#x27; has no member named &#x27;makeEGLCurrent&#x27;
+  179 |     g_pHyprRenderer-&gt;makeEGLCurrent();
+      |                      ^~~~~~~~~~~~~~
+src/CustomShader.cpp: In lambda function:
+src/CustomShader.cpp:180:63: error: &#x27;class Render::IHyprRenderer&#x27; has no member named &#x27;unsetEGL&#x27;
+  180 |     Hyprutils::Utils::CScopeGuard _egl([&amp;] { g_pHyprRenderer-&gt;unsetEGL(); });
+      |                                                               ^~~~~~~~
+src/CustomShader.cpp: In member function &#x27;void CompiledShaders::TestCompilation(const Uniforms&amp;)&#x27;:
+src/CustomShader.cpp:182:36: error: &#x27;g_pHyprOpenGL&#x27; was not declared in this scope; did you mean &#x27;Render::GL::g_pHyprOpenGL&#x27;?
+  182 |     if (!testShader-&gt;createProgram(g_pHyprOpenGL-&gt;m_shaders-&gt;TEXVERTSRC, testFrag, true, true)) {
+      |                                    ^~~~~~~~~~~~~
+      |                                    Render::GL::g_pHyprOpenGL
+In file included from /nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/render/Renderer.hpp:10,
+                 from src/State.h:31:
+/nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/render/OpenGL.hpp:358:32: note: &#x27;Render::GL::g_pHyprOpenGL&#x27; declared here
+  358 |     inline UP&lt;CHyprOpenGLImpl&gt; g_pHyprOpenGL;
+      |                                ^~~~~~~~~~~~~
+make: *** [Makefile:25: out/obj/CustomShader.o] Error 1</pre>
+
+hyprlandPlugins.hypr-dynamic-cursors
+<pre>      |       ^~~~~~~~~~~~~~~
+In file included from /nix/store/0k7clapa02whrg0kagh2yl61vywcfqdz-hyprutils-0.13.1-dev/include/hyprutils/memory/WeakPtr.hpp:4:
+/nix/store/0k7clapa02whrg0kagh2yl61vywcfqdz-hyprutils-0.13.1-dev/include/hyprutils/memory/UniquePtr.hpp: In instantiation of &#x27;Hyprutils::Memory::CUniquePointer&lt;T&gt; Hyprutils::Memory::makeUnique(Args&amp;&amp; ...) [with U = CCursorPassElement; Args = {CCursorPassElement::SRenderData&amp;}]&#x27;:
+src/cursor.cpp:148:69:   required from here
+  148 |     g_pHyprRenderer-&gt;m_renderPass.add(makeUnique&lt;CCursorPassElement&gt;(data));
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/nix/store/0k7clapa02whrg0kagh2yl61vywcfqdz-hyprutils-0.13.1-dev/include/hyprutils/memory/UniquePtr.hpp:137:38: error: invalid new-expression of abstract class type &#x27;CCursorPassElement&#x27;
+  137 |             return CUniquePointer&lt;U&gt;(new U(std::forward&lt;Args&gt;(args)...));
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from src/cursor.cpp:31:
+src/render/CursorPassElement.hpp:10:7: note:   because the following virtual functions are pure within &#x27;CCursorPassElement&#x27;:
+   10 | class CCursorPassElement : public IPassElement {
+      |       ^~~~~~~~~~~~~~~~~~
+In file included from /nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/render/pass/Pass.hpp:4,
+                 from /nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/render/OpenGL.hpp:26,
+                 from src/cursor.cpp:16:
+/nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/render/pass/PassElement.hpp:31:33: note:     &#x27;virtual ePassElementType IPassElement::type()&#x27;
+   31 |     virtual ePassElementType    type()                = 0;
+      |                                 ^~~~
+make: *** [Makefile:26: out/cursor.o] Error 1</pre>
+
+hyprlandPlugins.hyprspace
+<pre>src/Globals.hpp:8:10: fatal error: hyprland/src/managers/LayoutManager.hpp: No such file or directory
+    8 | #include &lt;hyprland/src/managers/LayoutManager.hpp&gt;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from src/Overview.cpp:2:
+src/Globals.hpp:8:10: fatal error: hyprland/src/managers/LayoutManager.hpp: No such file or directory
+    8 | #include &lt;hyprland/src/managers/LayoutManager.hpp&gt;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from src/Render.cpp:2:
+src/Globals.hpp:8:10: fatal error: hyprland/src/managers/LayoutManager.hpp: No such file or directory
+    8 | #include &lt;hyprland/src/managers/LayoutManager.hpp&gt;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from src/main.cpp:5:
+src/Globals.hpp:8:10: fatal error: hyprland/src/managers/LayoutManager.hpp: No such file or directory
+    8 | #include &lt;hyprland/src/managers/LayoutManager.hpp&gt;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Makefile:7: all] Error 1</pre>
+
+hyprlandPlugins.hyprsplit
+<pre>      |                                 ^~~~~~~~~~~~~~
+../src/main.cpp:506:32: warning: &#x27;bool HyprlandAPI::addConfigValue(void*, const std::string&amp;, const Hyprlang::CConfigValue&amp;)&#x27; is deprecated [-Wdeprecated-declarations]
+  506 |     HyprlandAPI::addConfigValue(PHANDLE, &quot;plugin:hyprsplit:persistent_workspaces&quot;, Hyprlang::INT{0});
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/plugins/PluginAPI.hpp:140:33: note: declared here
+  140 |     APICALL [[deprecated]] bool addConfigValue(HANDLE handle, const std::string&amp; name, const Hyprlang::CConfigValue&amp; value);
+      |                                 ^~~~~~~~~~~~~~
+../src/main.cpp: In function &#x27;void pluginExit()&#x27;:
+../src/main.cpp:539:23: error: &#x27;g_pConfigManager&#x27; was not declared in this scope; did you mean &#x27;g_pInputManager&#x27;?
+  539 |         std::erase_if(g_pConfigManager-&gt;m_workspaceRules, [](SWorkspaceRule const&amp; rule) { return rule.layoutopts.contains(&quot;hyprsplit&quot;); });
+      |                       ^~~~~~~~~~~~~~~~
+      |                       g_pInputManager
+../src/main.cpp: In lambda function:
+../src/main.cpp:539:99: error: invalid use of incomplete type &#x27;const struct SWorkspaceRule&#x27;
+  539 |         std::erase_if(g_pConfigManager-&gt;m_workspaceRules, [](SWorkspaceRule const&amp; rule) { return rule.layoutopts.contains(&quot;hyprsplit&quot;); });
+      |                                                                                                   ^~~~
+/nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/Compositor.hpp:19:8: note: forward declaration of &#x27;struct SWorkspaceRule&#x27;
+   19 | struct SWorkspaceRule;
+      |        ^~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.</pre>
+
+hyprlandPlugins.imgborders
+<pre>                 from /nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/plugins/PluginAPI.hpp:23:
+/nix/store/0k7clapa02whrg0kagh2yl61vywcfqdz-hyprutils-0.13.1-dev/include/hyprutils/memory/UniquePtr.hpp: In instantiation of &#x27;Hyprutils::Memory::CUniquePointer&lt;T&gt; Hyprutils::Memory::makeUnique(Args&amp;&amp; ...) [with U = CImgBorderPassElement; Args = {CImgBorderPassElement::SData&amp;}]&#x27;:
+/build/source/ImgBorder.cpp:56:70:   required from here
+   56 |   g_pHyprRenderer-&gt;m_renderPass.add(makeUnique&lt;CImgBorderPassElement&gt;(data));
+      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/nix/store/0k7clapa02whrg0kagh2yl61vywcfqdz-hyprutils-0.13.1-dev/include/hyprutils/memory/UniquePtr.hpp:137:38: error: invalid new-expression of abstract class type &#x27;CImgBorderPassElement&#x27;
+  137 |             return CUniquePointer&lt;U&gt;(new U(std::forward&lt;Args&gt;(args)...));
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /build/source/ImgBorder.cpp:2:
+/build/source/ImgBorderPassElement.hpp:11:7: note:   because the following virtual functions are pure within &#x27;CImgBorderPassElement&#x27;:
+   11 | class CImgBorderPassElement : public IPassElement {
+      |       ^~~~~~~~~~~~~~~~~~~~~
+In file included from /build/source/ImgBorderPassElement.hpp:4:
+/nix/store/b8c2fcpvidjsdzncavmxbp7v5f62vyic-hyprland-0.55.0-dev/include/hyprland/src/render/pass/PassElement.hpp:31:33: note:     &#x27;virtual ePassElementType IPassElement::type()&#x27;
+   31 |     virtual ePassElementType    type()                = 0;
+      |                                 ^~~~
+make[2]: *** [CMakeFiles/imgborders.dir/build.make:135: CMakeFiles/imgborders.dir/main.cpp.o] Error 1
+make[2]: *** [CMakeFiles/imgborders.dir/build.make:79: CMakeFiles/imgborders.dir/ImgBorder.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/imgborders.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2</pre>
