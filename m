@@ -1,91 +1,72 @@
 From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] gitea-actions-runner: 0.4.0 -> 1.0.3
-Date: Wed, 13 May 2026 14:31:43 +0000
-Message-ID: <519809.patch.46f7c5801917@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/gitea-actions-runner: use dynamic binary reference
+Date: Wed, 13 May 2026 14:31:44 +0000
+Message-ID: <519809.patch.1ee4929585a6@nixpkgs.nixlore.dev>
 In-Reply-To: <519809@nixpkgs.nixlore.dev>
 References: <519809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519809/commits/46f7c5801917748fae4508db55d337ce04cb98ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519809/commits/1ee4929585a60498e76e3b4769d6607099183710
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream renamed from act_runner to gitea-runner. Changes:
-- Update source repo from act_runner to runner
-- Update ldflags version path
-- Update mainProgram to gitea-runner
-- Update changelog and homepage URLs
-- Disable tests (need network access)
-- Add postInstall to rename binary runner -> gitea-runner
-
-https://gitea.com/gitea/runner/releases/tag/v1.0.3
-https://gitea.com/gitea/runner/releases/tag/v1.0.2
-https://gitea.com/gitea/runner/releases/tag/v1.0.1
-https://gitea.com/gitea/runner/releases/tag/v1.0.0
-https://gitea.com/gitea/runner/releases/tag/v0.6.1
-https://gitea.com/gitea/runner/releases/tag/v0.6.0
-https://gitea.com/gitea/runner/releases/tag/v0.5.0
-https://gitea.com/gitea/runner/releases/tag/v0.4.1
+Replace hardcoded act_runner binary path with getExe which
+dynamically resolves the binary via meta.mainProgram. This
+future-proofs the module against further binary name changes.
+Also update URLs from act_runner to runner.
 ---
- .../gi/gitea-actions-runner/package.nix       | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ .../continuous-integration/gitea-actions-runner.nix   | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitea-actions-runner/package.nix b/pkgs/by-name/gi/gitea-actions-runner/package.nix
-index b0732b0dbd6b..4040504bdd65 100644
---- a/pkgs/by-name/gi/gitea-actions-runner/package.nix
-+++ b/pkgs/by-name/gi/gitea-actions-runner/package.nix
-@@ -8,35 +8,42 @@
+diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
+index dd08a89ffcdb..34aa7ee9f2f9 100644
+--- a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
+@@ -12,6 +12,7 @@ let
+     attrValues
+     concatStringsSep
+     escapeShellArg
++    getExe
+     hasInfix
+     hasSuffix
+     optionalAttrs
+@@ -36,7 +37,7 @@ let
  
- buildGoModule (finalAttrs: {
-   pname = "gitea-actions-runner";
--  version = "0.4.0";
-+  version = "1.0.3";
+   # Check whether any runner instance label requires a container runtime
+   # Empty label strings result in the upstream defined defaultLabels, which require docker
+-  # https://gitea.com/gitea/act_runner/src/tag/v0.1.5/internal/app/cmd/register.go#L93-L98
++  # https://gitea.com/gitea/runner/src/tag/v0.1.5/internal/app/cmd/register.go#L93-L98
+   hasDockerScheme =
+     instance: instance.labels == [ ] || any (label: hasInfix ":docker:" label) instance.labels;
+   wantsContainerRuntime = any hasDockerScheme (attrValues cfg.instances);
+@@ -123,8 +124,8 @@ in
+           };
+           settings = mkOption {
+             description = ''
+-              Configuration for `act_runner daemon`.
+-              See <https://gitea.com/gitea/act_runner/src/branch/main/internal/pkg/config/config.example.yaml> for an example configuration
++              Configuration for gitea-runner daemon.
++              See <https://gitea.com/gitea/runner/src/branch/main/internal/pkg/config/config.example.yaml> for an example configuration
+             '';
  
-   src = fetchFromGitea {
-     domain = "gitea.com";
-     owner = "gitea";
--    repo = "act_runner";
-+    repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-trKp5tIhvvb6VJ04iIpFD4Q/VK/V1urkbXEpGMwaEsE=";
-+    hash = "sha256-p6NdkQiZiEeuQjJp3CKTayStZlyk3d1XGigSI5uuLp0=";
-   };
+             type = types.submodule {
+@@ -252,7 +253,7 @@ in
+                     rm -v "$INSTANCE_DIR/.runner" || true
  
--  vendorHash = "sha256-dUUe4BbBmRP9MImq/PYTGssv3M2Zn84oCxH5BKf9btg=";
-+  vendorHash = "sha256-T1T5ZpGqGmipIkTWlYxlsLdAthW8bhcAvr0xyZ74+wQ=";
-+
-+  # Tests require network access (artifactcache tests try to determine outbound IP)
-+  doCheck = false;
+                     # perform the registration
+-                    ${cfg.package}/bin/act_runner register --no-interactive \
++                    ${getExe cfg.package} register --no-interactive \
+                       --instance ${escapeShellArg instance.url} \
+                       --token "$TOKEN" \
+                       --name ${escapeShellArg instance.name} \
+@@ -266,7 +267,7 @@ in
  
-   ldflags = [
-     "-s"
-     "-w"
--    "-X gitea.com/gitea/act_runner/internal/pkg/ver.version=v${finalAttrs.version}"
-+    "-X gitea.com/gitea/runner/internal/pkg/ver.version=v${finalAttrs.version}"
-   ];
- 
-+  postInstall = ''
-+    mv "$out/bin/runner" "$out/bin/gitea-runner"
-+  '';
-+
-   passthru.tests.version = testers.testVersion {
-     package = gitea-actions-runner;
-     version = "v${finalAttrs.version}";
-   };
- 
-   meta = {
--    mainProgram = "act_runner";
--    maintainers = with lib.maintainers; [ techknowlogick ];
--    license = lib.licenses.mit;
--    changelog = "https://gitea.com/gitea/act_runner/releases/tag/v${finalAttrs.version}";
--    homepage = "https://gitea.com/gitea/act_runner";
-+    changelog = "https://gitea.com/gitea/runner/releases/tag/v${finalAttrs.version}";
-     description = "Runner for Gitea based on act";
-+    homepage = "https://gitea.com/gitea/runner";
-+    license = lib.licenses.mit;
-+    mainProgram = "gitea-runner";
-+    maintainers = with lib.maintainers; [ techknowlogick ];
-   };
- })
+                 '')
+               ];
+-              ExecStart = "${cfg.package}/bin/act_runner daemon --config ${configFile}";
++              ExecStart = "${getExe cfg.package} daemon --config ${configFile}";
+               SupplementaryGroups =
+                 optionals wantsDocker [
+                   "docker"
