@@ -1,41 +1,30 @@
 From: "Notarin Steele" <424c414e4b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sillytavern: 1.17.0 -> 1.18.0
-Date: Wed, 13 May 2026 22:00:34 +0000
-Message-ID: <519934.patch.309a913a57f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sillytavern: Dropped wrvsrx as a maintainer
+Date: Wed, 13 May 2026 22:00:35 +0000
+Message-ID: <519934.patch.4fdbfec2849a@nixpkgs.nixlore.dev>
 In-Reply-To: <519934@nixpkgs.nixlore.dev>
 References: <519934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519934/commits/309a913a57f2abecc04f6763d8300cb107e6790b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519934/commits/4fdbfec2849a49cf1cdf7d8629fb78bd829757d5
 X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sillytavern/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/sillytavern/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/si/sillytavern/package.nix b/pkgs/by-name/si/sillytavern/package.nix
-index 77df1f5e8698..01e40ecd85db 100644
+index 01e40ecd85db..e08b664a902a 100644
 --- a/pkgs/by-name/si/sillytavern/package.nix
 +++ b/pkgs/by-name/si/sillytavern/package.nix
-@@ -5,15 +5,15 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "sillytavern";
--  version = "1.17.0";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "SillyTavern";
-     repo = "SillyTavern";
-     tag = finalAttrs.version;
--    hash = "sha256-M4YvPsiCimbxHZoPO4+aIdwmYa4o5By+qnSl7FeAD5k=";
-+    hash = "sha256-1FDqbV+t9JF93aTgy7Hnwe4lCJZHooHw0J3zOsCZWDA=";
+@@ -36,6 +36,6 @@ buildNpmPackage (finalAttrs: {
+     homepage = "https://docs.sillytavern.app/";
+     mainProgram = "sillytavern";
+     license = lib.licenses.agpl3Only;
+-    maintainers = [ lib.maintainers.wrvsrx lib.maintainers.Notarin ];
++    maintainers = [ lib.maintainers.Notarin ];
    };
--  npmDepsHash = "sha256-BE8B7yALOi5WLWHAvSPC2lUCgAFjUCOUMc4Ru2RBdJM=";
-+  npmDepsHash = "sha256-jDySPn354gh1gFI8I2apGmXDxOz4d4STfJX+iFVFhdg=";
- 
-   dontNpmBuild = true;
- 
+ })
