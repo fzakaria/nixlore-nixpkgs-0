@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-duplicates: 0.8.4 -> 0.9.0
-Date: Wed, 13 May 2026 07:22:29 +0000
-Message-ID: <519598.c4438377791@nixpkgs.nixlore.dev>
-In-Reply-To: <519598@nixpkgs.nixlore.dev>
-References: <519598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-run-bin: 1.7.4 -> 1.7.5
+Date: Wed, 13 May 2026 07:22:33 +0000
+Message-ID: <519601.c4438378195@nixpkgs.nixlore.dev>
+In-Reply-To: <519601@nixpkgs.nixlore.dev>
+References: <519601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519598#issuecomment-4438377791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519601#issuecomment-4438378195
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
