@@ -1,15 +1,15 @@
-From: "chatziko" <chatziko@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clevis: build and wrap clevis-luks-askpass and add boot.initrd.clevisLuksAskpass module
-Date: Tue, 12 May 2026 13:39:00 +0000
-Message-ID: <491919.c4431049423@nixpkgs.nixlore.dev>
-In-Reply-To: <491919@nixpkgs.nixlore.dev>
-References: <491919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] various: migrate i3 window managers to by-name, modernize derivations
+Date: Wed, 13 May 2026 00:25:50 +0000
+Message-ID: <491803.merged.1778631950@nixpkgs.nixlore.dev>
+In-Reply-To: <491803@nixpkgs.nixlore.dev>
+References: <491803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491919#issuecomment-4431049423
-X-GitHub-Login: chatziko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491803
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope I'm adding something useful rather than noise, but I've been also testing this on a server for almost 3 weeks, with no issues. Thanks a lot!
+Merged into master as 58ec25c11c23ea9c67b999913d469eee43c9a34c.
