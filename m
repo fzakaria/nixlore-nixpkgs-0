@@ -1,37 +1,15 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.pyads: disable flaky network tests
-Date: Wed, 13 May 2026 12:19:02 +0000
-Message-ID: <519772.patch.52c8e469c10a@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.migen: fix build with python 3.14 (#518698)
+Date: Wed, 13 May 2026 12:19:03 +0000
+Message-ID: <519772.patch.ff1af5351359@nixpkgs.nixlore.dev>
 In-Reply-To: <519772@nixpkgs.nixlore.dev>
 References: <519772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519772/commits/52c8e469c10ac95cc367b3b6cadc42ef19b8c6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519772/commits/ff1af53513593adb41eec425c18bda6ce978058c
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both tests bind UDP 48899 in a daemon thread without SO_REUSEADDR,
-so they race each other and sometimes segfault Python on shutdown.
----
- pkgs/development/python-modules/pyads/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pyads/default.nix b/pkgs/development/python-modules/pyads/default.nix
-index 6b1e06cf6669..bf6f8dedc8b1 100644
---- a/pkgs/development/python-modules/pyads/default.nix
-+++ b/pkgs/development/python-modules/pyads/default.nix
-@@ -44,6 +44,12 @@ buildPythonPackage rec {
-   # Test suite has port reuse races and UDP timing issues on darwin
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
-+  disabledTests = [
-+    # Race over UDP 48899 (no SO_REUSEADDR), occasionally segfaulting on shutdown
-+    "test_correct_route"
-+    "test_get_ams"
-+  ];
-+
-   pythonImportsCheck = [ "pyads" ];
- 
-   passthru.updateScript = nix-update-script {
+[nixlore: commit ff1af53513593adb41eec425c18bda6ce978058c is a merge and has no patch of its own.]
