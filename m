@@ -1,70 +1,51 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsign: 0.9.6 -> 1.0.4
-Date: Wed, 13 May 2026 14:37:38 +0000
-Message-ID: <519811.patch.d08398304160@nixpkgs.nixlore.dev>
-In-Reply-To: <519811@nixpkgs.nixlore.dev>
-References: <519811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlcompressor: 0.4.0 -> 0.5.0
+Date: Wed, 13 May 2026 14:37:42 +0000
+Message-ID: <519804.c4442136238@nixpkgs.nixlore.dev>
+In-Reply-To: <519804@nixpkgs.nixlore.dev>
+References: <519804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519811/commits/d08398304160437b061faf040748f518d68faed4
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519804#issuecomment-4442136238
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsign/package.nix | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zs/zsign/package.nix b/pkgs/by-name/zs/zsign/package.nix
-index 40f58d68e1c6..e7a946ab4da1 100644
---- a/pkgs/by-name/zs/zsign/package.nix
-+++ b/pkgs/by-name/zs/zsign/package.nix
-@@ -4,9 +4,7 @@
-   stdenv,
-   openssl,
-   pkg-config,
--  minizip,
-   nix-update-script,
--  zlib,
-   versionCheckHook,
- }:
- let
-@@ -14,33 +12,24 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zsign";
--  version = "0.9.6";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "zhlynn";
-     repo = "zsign";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e4k3W+FkdydqPy3DuhH6MbC+IilLZfqOb7FAbIiv/kM=";
-+    hash = "sha256-NuwV8s+rzsXBha/vqnemvUo6Etm70ZVYL/CZKBJ1szA=";
-   };
- 
--  postPatch = ''
--    substituteInPlace ../../src/common/archive.cpp \
--      --replace-fail "#include <zip.h>" "#include <minizip/zip.h>" \
--      --replace-fail "#include <unzip.h>" "#include <minizip/unzip.h>"
--  '';
--
-   sourceRoot = "${finalAttrs.src.name}/build/${platformName}";
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [
--    openssl
--    minizip
--    zlib
--  ];
-+  buildInputs = [ openssl ];
- 
-   makeFlags = [
-     "BINDIR=bin/"
-     "CXX=${stdenv.cc.targetPrefix}c++"
-+    "VERSION=${finalAttrs.version}"
-   ];
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519804`
+Commit: [`f7d81cede9004757910cc44d2e78267d490cf77c`](https://github.com/NixOS/nixpkgs/commit/f7d81cede9004757910cc44d2e78267d490cf77c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7d81cede9004757910cc44d2e78267d490cf77c..pull/519804/head))
+Merge: [`9abcff80ef45a6034afce3db905d47cdd8579b21`](https://github.com/NixOS/nixpkgs/commit/9abcff80ef45a6034afce3db905d47cdd8579b21)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/25805257538
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zlcompressor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zlcompressor
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zlcompressor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zlcompressor
