@@ -1,49 +1,76 @@
 From: "NixClaw" <github@nixclaw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] zeroclaw: add nixosclaw as co-maintainer
-Date: Wed, 13 May 2026 06:49:09 +0000
-Message-ID: <519665.patch.e810c5feb0e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] zeroclaw-web: use patch file for api-generated.ts stub
+Date: Wed, 13 May 2026 06:49:10 +0000
+Message-ID: <519665.patch.a8212a1ab771@nixpkgs.nixlore.dev>
 In-Reply-To: <519665@nixpkgs.nixlore.dev>
 References: <519665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665/commits/e810c5feb0e8730e19f6628f0c379a989fc4b4dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665/commits/a8212a1ab771579cf27b586867ec69a397ff836a
 X-GitHub-Login: nixosclaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix      | 6 ++++++
- pkgs/by-name/ze/zeroclaw/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/ze/zeroclaw/package.nix                |  2 +-
+ .../zeroclaw-web/add-api-generated-stub.patch       | 13 +++++++++++++
+ pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix   | 12 +-----------
+ 3 files changed, 15 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/by-name/ze/zeroclaw/zeroclaw-web/add-api-generated-stub.patch
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b4c7e05a6e88..d5523e14c929 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19810,6 +19810,12 @@
-     name = "nixbitcoindev";
-     keys = [ { fingerprint = "577A 3452 7F3E 2A85 E80F  E164 DD11 F9AD 5308 B3BA"; } ];
-   };
-+  nixosclaw = {
-+    email = "github@nixclaw.io";
-+    github = "nixosclaw";
-+    githubId = 283803283;
-+    name = "NixClaw";
-+  };
-   nixy = {
-     email = "nixy@nixy.moe";
-     github = "nixy";
 diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
-index 244b833860bf..bb9790a635b7 100644
+index bb9790a635b7..2339d4283612 100644
 --- a/pkgs/by-name/ze/zeroclaw/package.nix
 +++ b/pkgs/by-name/ze/zeroclaw/package.nix
 @@ -58,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      homepage = "https://github.com/zeroclaw-labs/zeroclaw";
      changelog = "https://github.com/zeroclaw-labs/zeroclaw/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ drupol ];
-+    maintainers = with lib.maintainers; [ nixosclaw ];
+-    maintainers = with lib.maintainers; [ nixosclaw ];
++    maintainers = with lib.maintainers; [ drupol nixosclaw ];
      mainProgram = "zeroclaw";
    };
  })
+diff --git a/pkgs/by-name/ze/zeroclaw/zeroclaw-web/add-api-generated-stub.patch b/pkgs/by-name/ze/zeroclaw/zeroclaw-web/add-api-generated-stub.patch
+new file mode 100644
+index 000000000000..0c5636be177c
+--- /dev/null
++++ b/pkgs/by-name/ze/zeroclaw/zeroclaw-web/add-api-generated-stub.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/lib/api-generated.ts b/src/lib/api-generated.ts
++new file mode 100644
++index 0000000..f6a1c72
++--- /dev/null
+++++ b/src/lib/api-generated.ts
++@@ -0,0 +1,7 @@
+++// Stub for Nix build: api-generated.ts is normally produced by
+++// `cargo web gen-api` which runs the Rust gateway binary to emit an
+++// OpenAPI spec and pipes it through openapi-typescript.  Since we
+++// cannot run the gateway during the web build, provide minimal type
+++// exports.  These are compile-time only and do not affect the bundle.
+++export type paths = Record<string, never>;
+++export type components = Record<string, never>;
+diff --git a/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix b/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
+index a35f6a0c129e..e5bda498b036 100644
+--- a/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
++++ b/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
+@@ -12,17 +12,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsHash = "sha256-DVL9kov8y1Eh3BM2Rpw+KbTDL6/AvT/epknM2X/Gf3E=";
+ 
+-  # api-generated.ts is normally produced by `cargo web gen-api` which runs
+-  # the Rust gateway binary to emit an OpenAPI spec and pipes it through
+-  # openapi-typescript. Since we can't run the gateway during the web build,
+-  # provide a minimal stub — the re-exported types are compile-time only and
+-  # do not affect the runtime bundle.
+-  preBuild = ''
+-    cat > src/lib/api-generated.ts << 'STUB'
+-    export type paths = Record<string, never>;
+-    export type components = Record<string, never>;
+-    STUB
+-  '';
++  patches = [ ./add-api-generated-stub.patch ];
+ 
+   installPhase = ''
+     runHook preInstall
