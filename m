@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: quote client mods on darwin
-Date: Wed, 13 May 2026 09:42:22 +0000
-Message-ID: <487505.c4439557324@nixpkgs.nixlore.dev>
-In-Reply-To: <487505@nixpkgs.nixlore.dev>
-References: <487505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acltoolkit: update to use python3Packages and enable pyproject support
+Date: Wed, 13 May 2026 20:52:59 +0000
+Message-ID: <487310.r4285275727@nixpkgs.nixlore.dev>
+In-Reply-To: <487310@nixpkgs.nixlore.dev>
+References: <487310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487505#issuecomment-4439557324
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487310#pullrequestreview-4285275727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #519734
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
