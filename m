@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyprusalink: 2.1.1 -> 3.0.0
-Date: Wed, 13 May 2026 07:42:25 +0000
-Message-ID: <519508.merged.1778658145@nixpkgs.nixlore.dev>
-In-Reply-To: <519508@nixpkgs.nixlore.dev>
-References: <519508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.13.0 -> 12.14.0
+Date: Wed, 13 May 2026 07:43:59 +0000
+Message-ID: <519543.r4279459404@nixpkgs.nixlore.dev>
+In-Reply-To: <519543@nixpkgs.nixlore.dev>
+References: <519543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519508
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519543#pullrequestreview-4279459404
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54c57b3670fd96451116bd55e096fcb65d17452c.
+Approved.
+
+Smoke-tested on x86_64-linux as always.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
