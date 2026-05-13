@@ -1,27 +1,29 @@
-From: "dbeecham" <dbeecham@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg_textsearch: 1.1.0 -> 1.2.0
-Date: Wed, 13 May 2026 21:56:35 +0000
-Message-ID: <519813.rc3237688943@nixpkgs.nixlore.dev>
-In-Reply-To: <519813.rc3237430719@nixpkgs.nixlore.dev>
-References: <519813@nixpkgs.nixlore.dev> <519813.rc3237430719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratty: 0.2.0 -> 0.3.0
+Date: Wed, 13 May 2026 21:57:55 +0000
+Message-ID: <519896.c4445519525@nixpkgs.nixlore.dev>
+In-Reply-To: <519896@nixpkgs.nixlore.dev>
+References: <519896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519813#discussion_r3237688943
-X-GitHub-Login: dbeecham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519896#issuecomment-4445519525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_textsearch.nix b/pkgs/servers/sql/postgresql/ext/pg_textsearch.nix
-> @@ -8,36 +8,13 @@
-> [...]
-> -    '';
-> -    asserts = [
-> -      {
-> -        query = "SELECT count(*) FROM documents ORDER BY content <@> 'nix' LIMIT 10";
-> -        expected = "2";
-> -        description = "BM25 index can be queried successfully.";
-> -      }
-> -    ];
+@imnotpoz wants to merge this PR.
 
-It's broken. Selecting `count(*)` is not valid here. I didn't verify enough when I set up the tests - I was too excited over becoming a maintainer in nixpkgs. Even if it was possible, having worked with this extension now, the idea of the test is not super reasonable to begin with. I'd rather set up a new proper test.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: imnotpoz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: imnotpoz is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
