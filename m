@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-generate-config: substitute bcachefs
-Date: Tue, 12 May 2026 07:09:59 +0000
-Message-ID: <510314.c4428154002@nixpkgs.nixlore.dev>
-In-Reply-To: <510314@nixpkgs.nixlore.dev>
-References: <510314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decibels: 49.0 -> 49.6.1
+Date: Wed, 13 May 2026 12:47:08 +0000
+Message-ID: <510321.c4441125571@nixpkgs.nixlore.dev>
+In-Reply-To: <510321@nixpkgs.nixlore.dev>
+References: <510321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510314#issuecomment-4428154002
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510321#issuecomment-4441125571
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6894
+Probably not much sense for `master` anymore, but maybe suitable for 25.11.
