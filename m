@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-regex: 0.25.0 -> 1.0.0
-Date: Wed, 13 May 2026 19:34:01 +0000
-Message-ID: <519039.merged.1778700841@nixpkgs.nixlore.dev>
-In-Reply-To: <519039@nixpkgs.nixlore.dev>
-References: <519039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataproperty: 1.1.0 -> 1.1.1
+Date: Wed, 13 May 2026 19:34:35 +0000
+Message-ID: <518932.r4284770601@nixpkgs.nixlore.dev>
+In-Reply-To: <518932@nixpkgs.nixlore.dev>
+References: <518932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518932#pullrequestreview-4284770601
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d01e833cc02a725e40aba9bd4c16b68b64fc77c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
