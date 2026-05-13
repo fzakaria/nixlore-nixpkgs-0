@@ -1,35 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yacas: fix build with jsoncpp 1.9.7
-Date: Wed, 13 May 2026 15:08:04 +0000
-Message-ID: <519820.patch.6870f80bb0a7@nixpkgs.nixlore.dev>
-In-Reply-To: <519820@nixpkgs.nixlore.dev>
-References: <519820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: 1.74.0 -> 1.74.1
+Date: Wed, 13 May 2026 15:11:19 +0000
+Message-ID: <519821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519820/commits/6870f80bb0a75abca79fabe98aa76d0d9844b4a1
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yacas/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Diff: https://github.com/rclone/rclone/compare/v1.74.0...v1.74.1
 
-diff --git a/pkgs/by-name/ya/yacas/package.nix b/pkgs/by-name/ya/yacas/package.nix
-index 51914b99cceb..4be4eb5aee79 100644
---- a/pkgs/by-name/ya/yacas/package.nix
-+++ b/pkgs/by-name/ya/yacas/package.nix
-@@ -46,6 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
-       sha256 = "sha256-aPO5T8iYNkGtF8j12YxNJyUPJJPKrXje1DmfCPt317A=";
-     })
-   ];
-+  # jsoncpp 1.9.7 rejects std::sub_match in Json::Value::operator[].
-+  postPatch = ''
-+    substituteInPlace cyacas/yacas-kernel/src/yacas_kernel.cpp \
-+      --replace-fail 'content_data[m[2]] = base64_encode(img);' \
-+                     'content_data[m[2].str()] = base64_encode(img);'
-+  '';
-   preCheck = ''
-     patchShebangs ../tests/test-yacas
-   '';
+Changelog: https://github.com/rclone/rclone/blob/v1.74.1/docs/content/changelog.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519821
+base-commit: 059d175775f3ef44ad8e2767f9e732e97d10f6a6
