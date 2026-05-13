@@ -1,50 +1,64 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "Devin Droddy" <devin@justdeeevin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grimoire-deadlock: init at 1.35.1
-Date: Wed, 13 May 2026 01:22:23 +0000
-Message-ID: <519608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vpkmerge-cli: init at 0.30.1
+Date: Wed, 13 May 2026 01:22:24 +0000
+Message-ID: <519608.patch.f3b0b1dde682@nixpkgs.nixlore.dev>
+In-Reply-To: <519608@nixpkgs.nixlore.dev>
+References: <519608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519608/commits/f3b0b1dde6829845f412921c5140deb0bcef8b47
 X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Grimoire mod manager for deadlock.
-
-The package is taken almost verbatim from upstream's flake.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: gegnep <96670443+gegnep@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519608
-base-commit: 7b635f2e7df9403b3c4b58c8f8099a94ac299cc6
+ pkgs/by-name/vp/vpkmerge-cli/package.nix | 38 ++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/vp/vpkmerge-cli/package.nix
+
+diff --git a/pkgs/by-name/vp/vpkmerge-cli/package.nix b/pkgs/by-name/vp/vpkmerge-cli/package.nix
+new file mode 100644
+index 000000000000..eec2166008b3
+--- /dev/null
++++ b/pkgs/by-name/vp/vpkmerge-cli/package.nix
+@@ -0,0 +1,38 @@
++{
++  rustPlatform,
++  fetchFromGitHub,
++  lib,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "vpkmerge-cli";
++  version = "0.30.1";
++
++  src = fetchFromGitHub {
++    owner = "Slush97";
++    repo = "vpkmerge";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mPMSHBLE3BROnTUis7d+7v0tc2BpOx9nHOVGmjJXRx4=";
++  };
++
++  cargoHash = "sha256-vq9DZJPa/nCR3RszyLWtylG73cDoIrB9jXFpb+6supw=";
++
++  buildAndTestSubdir = "vpkmerge-cli";
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Command-line tool to combine and split Valve Pak (VPK) files";
++    homepage = "https://github.com/Slush97/vpkmerge";
++    license = lib.licenses.mit;
++    mainProgram = "vpkmerge";
++    maintainers = with lib.maintainers; [
++      justdeeevin
++      gegnep
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++  };
++})
