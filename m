@@ -1,79 +1,85 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] python3Packages.firedrake-fiat: 2025.10.1 -> 2026.4.0
-Date: Wed, 13 May 2026 18:17:11 +0000
-Message-ID: <519873.patch.19432ddf3e47@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] python3Packages.firedrake: 2025.10.3 -> 2026.4.1
+Date: Wed, 13 May 2026 18:17:12 +0000
+Message-ID: <519873.patch.383e038e0bda@nixpkgs.nixlore.dev>
 In-Reply-To: <519873@nixpkgs.nixlore.dev>
 References: <519873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873/commits/19432ddf3e4716c6dfd328b874b63162b9d63156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873/commits/383e038e0bda3a899772886e56f33616c12326b0
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/firedrakeproject/fiat/compare/2025.10.1...2026.4.0
+Diff: https://github.com/firedrakeproject/firedrake/compare/2025.10.3...2026.4.1
 
-Changelog: https://github.com/firedrakeproject/fiat/releases/tag/2026.4.0
+Changelog: https://github.com/firedrakeproject/firedrake/releases/tag/2026.4.1
 ---
- .../python-modules/firedrake-fiat/default.nix   | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ .../python-modules/firedrake/default.nix           | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/firedrake-fiat/default.nix b/pkgs/development/python-modules/firedrake-fiat/default.nix
-index 533819f139a1..f49f8551eb61 100644
---- a/pkgs/development/python-modules/firedrake-fiat/default.nix
-+++ b/pkgs/development/python-modules/firedrake-fiat/default.nix
-@@ -2,37 +2,36 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchFromBitbucket,
-   setuptools,
-   numpy,
-   scipy,
-   sympy,
-   recursivenodes,
-   symengine,
+diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
+index 21864dfe0891..dbff6724aa46 100644
+--- a/pkgs/development/python-modules/firedrake/default.nix
++++ b/pkgs/development/python-modules/firedrake/default.nix
+@@ -15,7 +15,7 @@
+   decorator,
+   cachetools,
+   mpi4py,
 -  fenics-ufl,
 +  firedrake-ufl,
-   pytestCheckHook,
-   nix-update-script,
- }:
+   firedrake-fiat,
+   h5py,
+   libsupermesh,
+@@ -34,7 +34,6 @@
+   scipy,
+   sympy,
+   islpy,
+-  vtk,
+   matplotlib,
+   immutabledict,
  
+@@ -59,20 +58,20 @@ let
+ in
  buildPythonPackage (finalAttrs: {
-   pname = "firedrake-fiat";
--  version = "2025.10.1";
-+  version = "2026.4.0";
+   pname = "firedrake";
+-  version = "2025.10.3";
++  version = "2026.4.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "firedrakeproject";
-     repo = "fiat";
+     repo = "firedrake";
      tag = finalAttrs.version;
--    hash = "sha256-x1/gf/QVez6GxPUafxdhxqyT0MkL6w2Qz6VAxRNufdc=";
-+    hash = "sha256-aO4iFDwt9l5+s+96kjxja92OWnJb64OBpYXu6oxk51c=";
+-    hash = "sha256-9AkyVM0dpjdQqpuOBN60lCKIZJR0HXpp0g1Am/xUwbI=";
++    hash = "sha256-scsxxs9k280R9+mM5CC7aIkKJ8rR1faexnUuMrDO9+k=";
    };
  
-   postPatch =
-     let
--      fiat-reference-data = fetchFromBitbucket {
--        owner = "fenics-project";
-+      fiat-reference-data = fetchFromGitHub {
-+        owner = "firedrakeproject";
-         repo = "fiat-reference-data";
--        rev = "0c8c97f7e4919402129e5ff3b54e3f0b9e902b7c";
--        hash = "sha256-vdCkmCkKvLSYACF6MnZ/WuKuCNAoC3uu1A/9m9KwBK8=";
-+        rev = "508bd755e024010f6fc691a36e51a8f4d7de7efe";
-+        hash = "sha256-Ylq5u3d54SnCiB3nLRkkQu7IkRVuMcUWPgIjn7SIQ0M=";
-       };
-     in
-     ''
-@@ -46,7 +45,7 @@ buildPythonPackage (finalAttrs: {
-     scipy
-     sympy
-     recursivenodes
+   # relax build-dependency petsc4py
+   postPatch = ''
+     substituteInPlace pyproject.toml --replace-fail \
+-      "petsc4py==3.24.5" "petsc4py"
++      "petsc4py==3.25.0" "petsc4py"
+   '';
+ 
+   pythonRelaxDeps = [
+@@ -99,7 +98,7 @@ buildPythonPackage (finalAttrs: {
+     decorator
+     cachetools
+     firedrakePackages.mpi4py
 -    fenics-ufl
 +    firedrake-ufl
-     symengine
-   ];
- 
+     firedrake-fiat
+     firedrakePackages.h5py
+     immutabledict
+@@ -118,9 +117,6 @@ buildPythonPackage (finalAttrs: {
+     rtree
+     scipy
+     sympy
+-    # vtk optional required by IO module, we can make it a hard dependency in nixpkgs,
+-    # see https://github.com/firedrakeproject/firedrake/pull/4713
+-    vtk
+     # required by script spydump
+     matplotlib
+   ]
