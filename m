@@ -1,53 +1,52 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vLLM: extract_hidden_states speculative decoding crashes server on any request with penalty parameters
-Date: Wed, 13 May 2026 09:07:15 +0000
-Message-ID: <519710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Exim_before_4.99.3,_in_certain_GnuTLS_configurations,_has_a_rem?= =?utf-8?q?otely_=E2=80=A6?=
+Date: Wed, 13 May 2026 09:07:18 +0000
+Message-ID: <519711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519711
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44223](https://nvd.nist.gov/vuln/detail/CVE-2026-44223)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1547)
-- affected package maintainers: cc @happysalada, @LunNova, @CertainLach, @daniel-fahey
+- [CVE-2026-45185](https://nvd.nist.gov/vuln/detail/CVE-2026-45185)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1548)
+- affected package maintainers: cc @dasJ, @helsinki-Jo, @4z3
 
 ## Description
 
-vLLM is an inference and serving engine for large language models (LLMs). From  to before 0.20.0, the extract_hidden_states speculative decoding proposer in vLLM returns a tensor with an incorrect shape after the first decode step, causing a RuntimeError that crashes the EngineCore process. The crash is triggered when any request in the batch uses sampling penalty parameters (repetition_penalty, frequency_penalty, or presence_penalty). A single request with a penalty parameter (e.g., "repetition_penalty": 1.1) is sufficient to crash the server. This vulnerability is fixed in 0.20.0.
+Exim before 4.99.3, in certain GnuTLS configurations, has a remotely reachable use-after-free in the BDAT body parsing path. It is triggered when a client sends a TLS close_notify mid-body during a CHUNKING transfer, followed by a final cleartext byte on the same TCP connection. This can lead to heap corruption. An unauthenticated network attacker exploiting this vulnerability could execute arbitrary code.
 
 ## References
 
-- [https://github.com/vllm-project/vllm/security/advisories/GHSA-83vm-p52w-f9pw](https://github.com/vllm-project/vllm/security/advisories/GHSA-83vm-p52w-f9pw) (`x_refsource_CONFIRM`)
-- [https://github.com/vllm-project/vllm/pull/38610](https://github.com/vllm-project/vllm/pull/38610) (`x_refsource_MISC`)
+- https://exim.org/static/doc/security/CVE-2026-45185.txt
+- https://xbow.com/blog/dead-letter-cve-2026-45185-xbow-found-rce-exim
+- https://news.ycombinator.com/item?id=48111748
+- https://www.openwall.com/lists/oss-security/2026/05/12/4
+- https://exim.org/static/doc/security/EXIM-Security-2026-05-01.1/
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
+**9.8 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
 - Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
+- Modified Integrity (MI): High (H)
 - Modified Availability (MA): High (H)
 
 Affected packages
-- `vllm` (0.11.2@nixos-25.11, 0.16.0@nixos-unstable)
-- `pkgsRocm.vllm` (0.11.2@nixos-25.11, 0.16.0@nixos-unstable)
-- `python312Packages.vllm` (0.11.2@nixos-25.11)
-- `python313Packages.vllm` (0.11.2@nixos-25.11, 0.16.0@nixos-unstable)
-- `pkgsRocm.python3Packages.vllm` (0.11.2@nixos-25.11, 0.16.0@nixos-unstable)
+- `exim` (4.99.2@nixos-25.11, 4.99.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/519710
+GitHub: https://github.com/NixOS/nixpkgs/issues/519711
