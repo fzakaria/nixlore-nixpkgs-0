@@ -1,52 +1,48 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/niri: don't restart niri.service on switch
-Date: Wed, 13 May 2026 10:16:32 +0000
-Message-ID: <519740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/niri: don't restart niri.service on switch
+Date: Wed, 13 May 2026 10:16:33 +0000
+Message-ID: <519740.patch.5c7bdcef0398@nixpkgs.nixlore.dev>
+In-Reply-To: <519740@nixpkgs.nixlore.dev>
+References: <519740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519740/commits/5c7bdcef039893d4da45ac8fd006f074c6d05397
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #507588, switch-to-configuration restarts changed user units. The packaged `niri.service` bakes the niri store path into `ExecStart=`, so any rebuild of niri (including transitive dependency bumps) now causes s-t-c to restart the compositor mid-switch, killing the graphical session.
+The packaged user unit bakes the niri store path into ExecStart, so
+any rebuild of niri (including transitive dependency bumps) makes
+switch-to-configuration restart it, killing the graphical session.
 
-Mirror what the display-manager modules do and mark `niri.service` as `restartIfChanged = false`. `enableDefaultPath = false` keeps the generated drop-in from injecting the NixOS default `Environment="PATH=…"`, which would otherwise override the environment that `niri-session` imported into the user manager and break `spawn` actions that rely on it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-cc @getchoo @sodiboo
-
+Mirror the display-manager modules and mark the unit
+restartIfChanged = false. Disable the default PATH injection so the
+generated drop-in does not override the environment imported by
+niri-session.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519740
-base-commit: 29c8cdc8cd1f4146962a5d11923afaa32f72f632
+ nixos/modules/programs/wayland/niri.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/nixos/modules/programs/wayland/niri.nix b/nixos/modules/programs/wayland/niri.nix
+index 05a9deadf33e..31cc485c4e00 100644
+--- a/nixos/modules/programs/wayland/niri.nix
++++ b/nixos/modules/programs/wayland/niri.nix
+@@ -40,6 +40,17 @@ in
+ 
+         systemd.packages = [ cfg.package ];
+ 
++        # Restarting the compositor kills the graphical session; same
++        # treatment as the display-manager modules.
++        systemd.user.services.niri = {
++          restartIfChanged = false;
++          # Defining the unit here generates a drop-in; without this it
++          # would carry the NixOS default Environment="PATH=coreutils:…",
++          # clobbering the PATH that niri-session imported into the user
++          # manager and breaking spawn actions that rely on it.
++          enableDefaultPath = false;
++        };
++
+         xdg.portal = {
+           enable = lib.mkDefault true;
+ 
