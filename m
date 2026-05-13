@@ -1,19 +1,19 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pykickstart: 3.66 -> 3.72
-Date: Wed, 13 May 2026 07:27:27 +0000
-Message-ID: <519650.r4279344880@nixpkgs.nixlore.dev>
-In-Reply-To: <519650@nixpkgs.nixlore.dev>
-References: <519650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterleaks: 1.1.2 -> 1.2.0
+Date: Wed, 13 May 2026 07:27:42 +0000
+Message-ID: <519646.r4279346979@nixpkgs.nixlore.dev>
+In-Reply-To: <519646@nixpkgs.nixlore.dev>
+References: <519646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519650#pullrequestreview-4279344880
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519646#pullrequestreview-4279346979
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Packages build and run well but I should really invest some time in automated tests as well.
+Change looks good to me.
 
-Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
