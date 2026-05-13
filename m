@@ -1,46 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nginx: 1.30.0 -> 1.30.1, nginxMainline: 1.29.7 -> 1.31.0
-Date: Wed, 13 May 2026 19:45:54 +0000
-Message-ID: <519893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginx: 1.30.0 -> 1.30.1
+Date: Wed, 13 May 2026 19:45:55 +0000
+Message-ID: <519893.patch.562cb7f3e874@nixpkgs.nixlore.dev>
+In-Reply-To: <519893@nixpkgs.nixlore.dev>
+References: <519893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519893/commits/562cb7f3e87436ad01a414bd96167409d0c6bfad
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519893
-base-commit: c52a611454fb3f3f6bcb69a93fa76aa6accd5989
+ pkgs/servers/http/nginx/generic.nix | 2 +-
+ pkgs/servers/http/nginx/stable.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index cffe00f39527..983b003d2748 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -309,7 +309,7 @@ stdenv.mkDerivation {
+       {
+         description = "Reverse proxy and lightweight webserver";
+         mainProgram = "nginx";
+-        homepage = "http://nginx.org";
++        homepage = "https://nginx.org";
+         license = [ lib.licenses.bsd2 ] ++ lib.concatMap (m: m.meta.license) modules;
+         broken = lib.any (m: m.meta.broken or false) modules;
+         platforms = lib.platforms.all;
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index 8e9facc7fc1f..7d01bc4c7942 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.30.0";
+-  hash = "sha256-BYGIxkvyK67KpyuAmmMYpPm6YjiJxVT+qwP3y4U6sxs=";
++  version = "1.30.1";
++  hash = "sha256-mXZQANl0iWsxyliC2MJ5zj/n729cb58Kln7X/TQH+cw=";
+ }
