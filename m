@@ -1,33 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.redhat.ansible: 26.4.6 -> 26.5.0
-Date: Wed, 13 May 2026 09:58:13 +0000
-Message-ID: <519738.patch.69e8d6c152df@nixpkgs.nixlore.dev>
-In-Reply-To: <519738@nixpkgs.nixlore.dev>
-References: <519738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyradio: 0.9.3.11.30 -> 0.9.3.11.31
+Date: Wed, 13 May 2026 09:58:43 +0000
+Message-ID: <519737.c4439706823@nixpkgs.nixlore.dev>
+In-Reply-To: <519737@nixpkgs.nixlore.dev>
+References: <519737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519738/commits/69e8d6c152df9bb10769cae6e07510087f6273ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519737#issuecomment-4439706823
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c9e5eac612d0..7a830b60878a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3861,8 +3861,8 @@ let
-         mktplcRef = {
-           name = "ansible";
-           publisher = "redhat";
--          version = "26.4.6";
--          hash = "sha256-ckirgCt6+mdnWkvmLwpH7YwqOxQ+JEeRE0/NJGCi7rU=";
-+          version = "26.5.0";
-+          hash = "sha256-gKe+LC0OOZi5I1Tei64JtQUR1gpWyTex9MoLGT6jgWU=";
-         };
-         meta = {
-           description = "Ansible language support";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519737`
+Commit: [`688c2e1e6ec9af0c9cd320bd887be0dd46b379a4`](https://github.com/NixOS/nixpkgs/commit/688c2e1e6ec9af0c9cd320bd887be0dd46b379a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/688c2e1e6ec9af0c9cd320bd887be0dd46b379a4..pull/519737/head))
+Merge: [`020a58097b389af7f56f51f8a6c2e793dd1c41a3`](https://github.com/NixOS/nixpkgs/commit/020a58097b389af7f56f51f8a6c2e793dd1c41a3)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/25791732660
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pyradio
+- pyradio.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pyradio
+- pyradio.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pyradio
+- pyradio.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- pyradio
+- pyradio.dist
