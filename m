@@ -1,17 +1,27 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "albertchae" <albertchae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.37.3 -> 0.37.4
-Date: Wed, 13 May 2026 21:25:23 +0000
-Message-ID: <513955.c4445326946@nixpkgs.nixlore.dev>
-In-Reply-To: <513955@nixpkgs.nixlore.dev>
-References: <513955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inngest: init at 1.34.0
+Date: Wed, 13 May 2026 21:38:24 +0000
+Message-ID: <513849.c4445404771@nixpkgs.nixlore.dev>
+In-Reply-To: <513849@nixpkgs.nixlore.dev>
+References: <513849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513955#issuecomment-4445326946
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513849#issuecomment-4445404771
+X-GitHub-Login: albertchae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, makes sense :D
+## `nixpkgs-review` result
 
-I thought the triggered action (whose source I did not read) would be handling the process of figuring out how to go to the target PRs version by itself since most commits just change the version and hashes anyway. But having the changes to finalAttrs this wouldn't have worked anyway.  Thanks for your effort. :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513849`
+Commit: `2a692a021d09edd83cbbd25b4eb19560ec504e68`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- inngest
