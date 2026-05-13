@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ngkhuy" <ngkhuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-rest-api: 4.16.1 -> 4.18.0
-Date: Wed, 13 May 2026 07:48:34 +0000
-Message-ID: <519680.patch.21beaf3ef604@nixpkgs.nixlore.dev>
-In-Reply-To: <519680@nixpkgs.nixlore.dev>
-References: <519680@nixpkgs.nixlore.dev>
+Subject: Module Request: nixos/Antigravity
+Date: Wed, 13 May 2026 07:48:40 +0000
+Message-ID: <519681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519680/commits/21beaf3ef6048c7c89d8924b5437a2a066835942
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519681
+X-GitHub-Login: ngkhuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-rest-api/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ch/chirpstack-rest-api/package.nix b/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-index 5f4157fdea59..7cef8d846206 100644
---- a/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "chirpstack-rest-api";
--  version = "4.16.1";
-+  version = "4.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
-     repo = "chirpstack-rest-api";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-utXayqQGlBYzmf7xW+s1Fh4oRhpBdfnV5g73X2ILKko=";
-+    hash = "sha256-d8DoU5iqBtWLu8I0xzM8+ny16iylAbjRku7EC1m0o50=";
-   };
- 
--  vendorHash = "sha256-JnQaClgU+Yyz07lELoEyLYHLJwcmET5SLci2XQoFGKc=";
-+  vendorHash = "sha256-b0m3a0U/XgRFR1lvfOUB1yQFZZ9j558WBiymnysjuGg=";
- 
-   ldflags = [
-     "-s"
+- Stable (25.11)
+
+### Describe the proposed module
+
+I cannot choose model gemini 3 flash in Antigravity, but others models is fine. I try to use fhs pkg but it seems nothing fixed. I hope it will be fixed in short. Thanks
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [ ] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519681
