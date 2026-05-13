@@ -1,15 +1,28 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrkflw: 0.7.3 -> 0.8.0
-Date: Wed, 13 May 2026 04:36:11 +0000
-Message-ID: <512536.r4278305032@nixpkgs.nixlore.dev>
-In-Reply-To: <512536@nixpkgs.nixlore.dev>
-References: <512536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnote: init at 0.1.3
+Date: Wed, 13 May 2026 05:55:05 +0000
+Message-ID: <512095.rc3231830859@nixpkgs.nixlore.dev>
+In-Reply-To: <512095.patch.726c36a210db@nixpkgs.nixlore.dev>
+References: <512095@nixpkgs.nixlore.dev> <512095.patch.726c36a210db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512536#pullrequestreview-4278305032
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512095#discussion_r3231830859
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+> diff --git a/pkgs/by-name/nn/nnote/package.nix b/pkgs/by-name/nn/nnote/package.nix
+> @@ -0,0 +1,39 @@
+> +{
+> +  lib,
+> +  python3Packages,
+> +  fetchPypi,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+
+```suggestion
+python3Packages.buildPythonApplication (finalAttrs: {
+```
+`rec` is no longer preferred; use `finalAttrs` instead. See #315337.
