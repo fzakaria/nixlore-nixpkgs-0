@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: 0.2.12 -> 0.3.1
-Date: Wed, 13 May 2026 23:40:27 +0000
-Message-ID: <519941.merged.1778715627@nixpkgs.nixlore.dev>
-In-Reply-To: <519941@nixpkgs.nixlore.dev>
-References: <519941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretspec: 0.8.2 -> 0.10.1
+Date: Wed, 13 May 2026 23:40:45 +0000
+Message-ID: <519940.merged.1778715645@nixpkgs.nixlore.dev>
+In-Reply-To: <519940@nixpkgs.nixlore.dev>
+References: <519940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519940
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d3cd4241d4343408d87e9edc3a81f9d6c5da1564.
+Merged into master as 43f19e5f64b5f0ca26bd25342ff2f97e4d9304b7.
