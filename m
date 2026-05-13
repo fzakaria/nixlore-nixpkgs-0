@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc: clear stale opaque markers from mutable overlay upperdir
-Date: Wed, 13 May 2026 16:45:21 +0000
-Message-ID: <507963.merged.1778690721@nixpkgs.nixlore.dev>
-In-Reply-To: <507963@nixpkgs.nixlore.dev>
-References: <507963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Wed, 13 May 2026 23:03:01 +0000
+Message-ID: <507754.c4445854280@nixpkgs.nixlore.dev>
+In-Reply-To: <507754@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507963
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4445854280
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 5d8dc420a0032e12f3d534481835ad146c0e0d0a.
+Thank you @xilec! Very well worded as always! Please try the latest PR, I think it caps off our development :)
