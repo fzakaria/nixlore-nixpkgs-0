@@ -1,19 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] link-grammar: 5.10.5 -> 5.13.0
-Date: Wed, 13 May 2026 12:36:05 +0000
-Message-ID: <517021.r4281638587@nixpkgs.nixlore.dev>
-In-Reply-To: <517021@nixpkgs.nixlore.dev>
-References: <517021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost191: init at 1.91.0
+Date: Wed, 13 May 2026 12:51:54 +0000
+Message-ID: <517008.c4441168691@nixpkgs.nixlore.dev>
+In-Reply-To: <517008@nixpkgs.nixlore.dev>
+References: <517008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517021#pullrequestreview-4281638587
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517008#issuecomment-4441168691
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looking fine by me, but I cannot comment on the darwin changes.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+boost python is broken here, and to fix it does trigger rebuild of all other versions, so let's open this on staging instead: #519782
