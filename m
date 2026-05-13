@@ -1,29 +1,18 @@
-From: "n0099" <git@n0099.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texlivePackages.texcount: set `meta.mainProgram`
-Date: Wed, 13 May 2026 11:19:18 +0000
-Message-ID: <519754.patch.e58fd1175712@nixpkgs.nixlore.dev>
-In-Reply-To: <519754@nixpkgs.nixlore.dev>
-References: <519754@nixpkgs.nixlore.dev>
+Subject: zed-editor update to 1.0 on 25.11 stuck on CI checks
+Date: Wed, 13 May 2026 11:22:56 +0000
+Message-ID: <519755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519754/commits/e58fd1175712fc4ed72b47190bd45c2021d05d5b
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519755
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Continuation of #519486
+zed-editor should've been updated to 1.0 long ago on 25.11, but it's stuck on 2 checks for darwin in this commit (https://github.com/NixOS/nixpkgs/commit/2f676ca75324535b66312585b33104dc0c74a07f)
+This is not about unstable, this is about 25.11.
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-index f2321c21cbc5..80b7128ca334 100644
---- a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-@@ -627,4 +627,6 @@ lib.recursiveUpdate orig rec {
-       fi
-     '';
-   };
-+
-+  texcount.mainProgram = "texcount";
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/519755
