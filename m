@@ -1,79 +1,106 @@
 From: "epicrazzmatazz" <epicrazzmatazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/suricata: add submodule option for "nfq" setting
-Date: Wed, 13 May 2026 23:57:36 +0000
-Message-ID: <519957.patch.e7cb3cf0348a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/suricata: add nfqueue capture mode support
+Date: Wed, 13 May 2026 23:57:37 +0000
+Message-ID: <519957.patch.dfbb8ceeb151@nixpkgs.nixlore.dev>
 In-Reply-To: <519957@nixpkgs.nixlore.dev>
 References: <519957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957/commits/e7cb3cf0348a68c8b95f2bbe40136ec0a03be8b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957/commits/dfbb8ceeb151f4209d3f3fd5e9ed1a210694e18b
 X-GitHub-Login: epicrazzmatazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Suricata supports integration with iptables and nftables. Such an
+integration is useful for controlling which packets go to Suricata and
+distributing the firewall ruleset outside of iptables/nftables only. The
+current module does not expose options to enable this mode.
 ---
- .../services/networking/suricata/settings.nix | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ .../services/networking/suricata/default.nix  | 45 +++++++++++++++++--
+ 1 file changed, 41 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/suricata/settings.nix b/nixos/modules/services/networking/suricata/settings.nix
-index 438de696e120..b607840012d7 100644
---- a/nixos/modules/services/networking/suricata/settings.nix
-+++ b/nixos/modules/services/networking/suricata/settings.nix
-@@ -513,6 +513,56 @@ in
+diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
+index 2e17655fc1e8..89d8c4c0571a 100644
+--- a/nixos/modules/services/networking/suricata/default.nix
++++ b/nixos/modules/services/networking/suricata/default.nix
+@@ -149,6 +149,17 @@ in
+         List of rules that should be disabled.
        '';
      };
- 
-+    # set defaults according to upstream suricata.yaml.in
-+    "nfq" = mkOption {
-+      type =
-+        with types;
-+        nullOr (submodule {
-+          options = {
-+            mode = mkOption {
-+              type = types.enum [
-+                "accept"
-+                "repeat"
-+                "route"
-+              ];
-+              default = "accept";
-+            };
-+            repeat-mark = mkOption {
-+              type = types.either types.ints.u32 (types.coercedTo (types.str lib.fromHexString types.ints.u32));
-+              default = 1;
-+            };
-+            repeat-mask = mkOption {
-+              type = types.either types.ints.u32 (types.coercedTo (types.str lib.fromHexString types.ints.u32));
-+              default = 1;
-+            };
-+            bypass-mark = mkOption {
-+              type = types.either types.ints.u32 (types.coercedTo (types.str lib.fromHexString types.ints.u32));
-+              default = 1;
-+            };
-+            bypass-mask = mkOption {
-+              type = types.either types.ints.u32 (types.coercedTo (types.str lib.fromHexString types.ints.u32));
-+              default = 1;
-+            };
-+            route-queue = mkOption {
-+              type = types.ints.u16;
-+              default = 2;
-+            };
-+            batchcount = mkOption {
-+              type = types.int;
-+              default = 1;
-+            };
-+            fail-open = mkOption {
-+              type = types.bool;
-+              default = true;
-+            };
-+          };
-+        });
-+      default = null;
++
++    netfilterQueues = mkOption {
++      type = types.listOf types.ints.u16;
++      default = [];
++      example = literalExpression ''
++        [ 67 68 69 ];
++      '';
 +      description = ''
-+        NFQUEUE settings, see [upstream docs](https://docs.suricata.io/en/latest/configuration/suricata-yaml.html#nfq) and [upstream defaults](https://github.com/OISF/suricata/blob/main/suricata.yaml.in). Incompatible with the layer 2 packet capture modes (af-packet, af-xdp, dpdk). Requires a queue rule in the firewall.
++        The netfilter queue numbers to listen on. They should be consecutive. Use in conjunction with `settings.nfq`.
 +      '';
 +    };
-+
-     "pcap" = mkOption {
-       type =
-         with types;
+   };
+ 
+   config =
+@@ -167,19 +178,40 @@ in
+             ++ (optionals (cfg.settings.pcap != null) cfg.settings.pcap)
+           )
+         );
++      netfilterQueuesSorted = builtins.sort (a: b: a < b) cfg.netfilterQueues;
++      listIsSequential =
++        l:
++        if lists.length l < 2 then
++          true
++        else
++          let
++            first = lists.head l;
++            # using tail recursively is slow
++            second = lists.head (lists.tail l);
++          in
++          second == first + 1 && listIsSequential (lists.tail l);
+     in
+     mkIf cfg.enable {
+       assertions = [
+         {
+-          assertion = (builtins.length captureInterfaces) > 0;
++          assertion = lib.xor ((builtins.length captureInterfaces) > 0) ((builtins.length netfilterQueuesSorted) > 0);
++          message = "services.suricata.netfilterQueues is mutually exclusive with other capture modes (e.g. af-packet).";
++        }
++        {
++          assertion = (builtins.length captureInterfaces) > 0 || (builtins.length netfilterQueuesSorted) > 0;
+           message = ''
+-            At least one capture interface must be configured:
++            At least one layer 2 capture interface must be configured, or `services.suricata.netfilterQueues` must be nonempty.
++            Layer 2 capture interfaces:
+             - `services.suricata.settings.af-packet`
+             - `services.suricata.settings.af-xdp`
+             - `services.suricata.settings.dpdk.interfaces`
+             - `services.suricata.settings.pcap`
+           '';
+         }
++        {
++          assertion = if builtins.length captureInterfaces == 0 then listIsSequential netfilterQueuesSorted else true;
++          message = "`services.suricata.netfilterQueues` must be consecutive (e.g. [ 5 6 7 8 ]).";
++        }
+       ];
+ 
+       boot.kernelModules = mkIf (cfg.settings.af-packet != null) [ "af_packet" ];
+@@ -253,11 +285,16 @@ in
+           after = [ "suricata-update.service" ];
+           serviceConfig =
+             let
+-              interfaceOptions = strings.concatMapStrings (interface: " -i ${interface}") captureInterfaces;
++              interfaceOptions = strings.concatMapStrings (interface: "-i ${interface}") captureInterfaces;
++              nfqueueOptions = lib.concatStringsSep " " (
++                map (s: "-q " + builtins.toString s) cfg.netfilterQueues
++              );
+             in
+             {
+               ExecStartPre = "!${pkg}/bin/suricata -c ${cfg.configFile} -T";
+-              ExecStart = "!${pkg}/bin/suricata -c ${cfg.configFile}${interfaceOptions}";
++              ExecStart = "!${pkg}/bin/suricata -c ${cfg.configFile} ${
++                (if cfg.settings.nfq != null then nfqueueOptions else interfaceOptions)
++              }";
+               Restart = "on-failure";
+ 
+               User = cfg.settings.run-as.user;
