@@ -1,21 +1,51 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_4: 2.4.1 -> 2.4.2
-Date: Wed, 13 May 2026 11:51:24 +0000
-Message-ID: <519604.c4440642315@nixpkgs.nixlore.dev>
-In-Reply-To: <519604@nixpkgs.nixlore.dev>
-References: <519604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.2.15 -> 3.2.16
+Date: Wed, 13 May 2026 11:51:25 +0000
+Message-ID: <519760.c4440642399@nixpkgs.nixlore.dev>
+In-Reply-To: <519760@nixpkgs.nixlore.dev>
+References: <519760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519604#issuecomment-4440642315
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519760#issuecomment-4440642399
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this by increasing the kernelMinSupportedMajorMinor to 5.14
+## `nixpkgs-review` result
 
-This is a breaking change and generally prohibited right now per the 26.05 release schedule.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> Or patch the kernel with [this commit](https://github.com/torvalds/linux/commit/d1d488d813703618f0dd93f0e4c4a05928114aa8) that introduced the function
+Command: `nixpkgs-review pr 519760`
+Commit: [`52c097fb47bacff84b29d842d70e1e540f99070b`](https://github.com/NixOS/nixpkgs/commit/52c097fb47bacff84b29d842d70e1e540f99070b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52c097fb47bacff84b29d842d70e1e540f99070b..pull/519760/head))
+Merge: [`f775c2cd24a273290f0bfea673ec4d96c50b6119`](https://github.com/NixOS/nixpkgs/commit/f775c2cd24a273290f0bfea673ec4d96c50b6119)
 
-This is not a Kernel bug, it is a ZFS bug. There’s already a pending patch in upstream ZFS, we can wait for that to at least be approved, merged, and pass upstream CI.
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/25796819859
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- r2modman
