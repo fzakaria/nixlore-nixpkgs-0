@@ -1,27 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gdm: use systemd-userdbd
-Date: Wed, 13 May 2026 16:43:42 +0000
-Message-ID: <519148.rc3235984707@nixpkgs.nixlore.dev>
-In-Reply-To: <519148.patch.2c869daef1e3@nixpkgs.nixlore.dev>
-References: <519148@nixpkgs.nixlore.dev> <519148.patch.2c869daef1e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja-desktop: 2.2.2 -> 2.3.0
+Date: Wed, 13 May 2026 16:43:58 +0000
+Message-ID: <519259.r4283676572@nixpkgs.nixlore.dev>
+In-Reply-To: <519259@nixpkgs.nixlore.dev>
+References: <519259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519148#discussion_r3235984707
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519259#pullrequestreview-4283676572
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -2554,7 +2554,18 @@ in
-> [...]
-> +                nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
-> +              }
-> +              ''
-> +                makeWrapper ${package}/bin/unix_chkpwd $out \
-> +                  --prefix LD_LIBRARY_PATH : ${config.system.nssModules.path}
-> +              ''
-> +          else
-> +            "${package}/bin/unix_chkpwd";
+Approved.
 
-The `LD_LIBRARY_PATH` here makes me a little nervous and I wonder if this can’t be done in a better way. cc @Majiir @LordGrimmauld
+Thanks, I was trying to get Vikunja Desktop to work with OIDC auth and the update to 2.3.0 seems to fix some issues. The PR looks good to me.
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
