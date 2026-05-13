@@ -1,21 +1,31 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghasec: init at 0.15.0
-Date: Wed, 13 May 2026 05:28:52 +0000
-Message-ID: <515502.r4278563762@nixpkgs.nixlore.dev>
-In-Reply-To: <515502@nixpkgs.nixlore.dev>
-References: <515502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add zapp
+Date: Wed, 13 May 2026 06:38:20 +0000
+Message-ID: <515143.rc3232028979@nixpkgs.nixlore.dev>
+In-Reply-To: <515143.patch.11a88ed4561e@nixpkgs.nixlore.dev>
+References: <515143@nixpkgs.nixlore.dev> <515143.patch.11a88ed4561e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515502#pullrequestreview-4278563762
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143#discussion_r3232028979
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/za/zapp/package.nix b/pkgs/by-name/za/zapp/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    systemdLibs
+> +  ];
 
-Welcome to Nixpkgs! Thanks for working on this.
-
-The code looks good for the most part; I've left you just a few small comments. However, I am a bit concerned that this package might not meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
-
-Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being?
+```suggestion
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    udev
+  ];
+```
