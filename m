@@ -1,19 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
-Date: Wed, 13 May 2026 19:51:49 +0000
-Message-ID: <498806.r4284876497@nixpkgs.nixlore.dev>
-In-Reply-To: <498806@nixpkgs.nixlore.dev>
-References: <498806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/formats: use structuredAttrs instead of passAsFile
+Date: Wed, 13 May 2026 20:27:21 +0000
+Message-ID: <498928.c4444946116@nixpkgs.nixlore.dev>
+In-Reply-To: <498928@nixpkgs.nixlore.dev>
+References: <498928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#pullrequestreview-4284876497
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498928#issuecomment-4444946116
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+i just tested this again... fails...
 
-Looks good to me.
+I am sorry.
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+I found the old clone branch names. And sadly I mixed up my local branches :see_no_evil:
