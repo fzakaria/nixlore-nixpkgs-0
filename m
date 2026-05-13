@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts: 2026.04.01 -> 2026.05.01
-Date: Wed, 13 May 2026 09:20:32 +0000
-Message-ID: <515357.merged.1778664032@nixpkgs.nixlore.dev>
-In-Reply-To: <515357@nixpkgs.nixlore.dev>
-References: <515357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 4.6.0
+Date: Wed, 13 May 2026 17:52:37 +0000
+Message-ID: <515494.c4443830720@nixpkgs.nixlore.dev>
+In-Reply-To: <515494@nixpkgs.nixlore.dev>
+References: <515494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515357
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515494#issuecomment-4443830720
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fe061a5e59bde4adad2e118afbc1955747afe2f.
+duplicate of #378092
