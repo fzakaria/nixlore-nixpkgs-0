@@ -1,83 +1,70 @@
-From: "Anh Nguyen" <anhdhnguyen@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomodorange: init at 0.1.2
-Date: Wed, 13 May 2026 10:24:45 +0000
-Message-ID: <519743.patch.f1a7ff8af859@nixpkgs.nixlore.dev>
-In-Reply-To: <519743@nixpkgs.nixlore.dev>
-References: <519743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] complgen: 0.9.1 -> 0.10.0
+Date: Wed, 13 May 2026 10:24:56 +0000
+Message-ID: <519721.c4439902711@nixpkgs.nixlore.dev>
+In-Reply-To: <519721@nixpkgs.nixlore.dev>
+References: <519721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519743/commits/f1a7ff8af859991dc0a6257702ffa260de032aaf
-X-GitHub-Login: 1dragon-xyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519721#issuecomment-4439902711
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tomodorange/package.nix | 58 +++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/to/tomodorange/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/tomodorange/package.nix b/pkgs/by-name/to/tomodorange/package.nix
-new file mode 100644
-index 000000000000..29dc8ed4d9e4
---- /dev/null
-+++ b/pkgs/by-name/to/tomodorange/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  libcosmicAppHook,
-+  alsa-lib,
-+  dbus,
-+  expat,
-+  fontconfig,
-+  freetype,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tomodorange";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "1dragon-xyz";
-+    repo = "tomodorange";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-o90ltaF5J4dX918R6cX+cvCNXht32AVVwvVWUBt38jo=";
-+  };
-+
-+  cargoHash = "sha256-1sBjtQmD9eWzGBXKea6Wa1pccwtmKTy9WcygG1NdLBY=";
-+
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    libcosmicAppHook
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    dbus
-+    expat
-+    fontconfig
-+    freetype
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 io.github._1dragon_xyz.tomodorange.desktop -t $out/share/applications
-+    install -Dm644 assets/icon.png $out/share/icons/hicolor/256x256/apps/io.github._1dragon_xyz.tomodorange.png
-+    install -Dm644 io.github._1dragon_xyz.tomodorange.metainfo.xml -t $out/share/metainfo
-+  '';
-+
-+  meta = {
-+    description = "Native COSMIC™ Pomodoro timer for deep focus";
-+    homepage = "https://github.com/1dragon-xyz/tomodorange";
-+    changelog = "https://github.com/1dragon-xyz/tomodorange/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    maintainers = [ ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "tomodorange";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519721`
+Commit: [`08a58123df925c602122e19d25607ddf423fe2a2`](https://github.com/NixOS/nixpkgs/commit/08a58123df925c602122e19d25607ddf423fe2a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08a58123df925c602122e19d25607ddf423fe2a2..pull/519721/head))
+Merge: [`cf7eea5a1f5e48d5db0aab77beab8628a89c0939`](https://github.com/NixOS/nixpkgs/commit/cf7eea5a1f5e48d5db0aab77beab8628a89c0939)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/25790294779
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- complgen
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- complgen
+
+---
+
+Error logs: `x86_64-darwin`
+
+complgen
+<pre>prId(12442), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12441), ExprId(12443)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Optional(ExprId(12444), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12445), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12437), ExprId(12446)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12447), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Many1(ExprId(12449), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12451), ExprId(12452)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Optional(ExprId(12453), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12456), ExprId(12457)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12455), ExprId(12458)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12454), ExprId(12459)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12450), ExprId(12460)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Optional(ExprId(12462), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12463), ExprId(12464)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12465), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12467), ExprId(12468)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12466), ExprId(12469)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12461), ExprId(12470)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Many1(ExprId(12472), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12473), ExprId(12474)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12477), ExprId(12478)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12476), ExprId(12479)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Many1(ExprId(12481), HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Many1(ExprId(12483), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12482), ExprId(12484)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12480), ExprId(12485)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12475), ExprId(12486)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12487), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12471), ExprId(12488)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Sequence(vec![ExprId(12489), ExprId(12490)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12448), ExprId(12491)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12492), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12494), ExprId(12495)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12496), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12497), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Optional(ExprId(12499), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12500), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Alternative(vec![ExprId(12502), ExprId(12503)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12504), HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Optional(ExprId(12506), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12505), ExprId(12507)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Optional(ExprId(12508), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12509), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12501), ExprId(12510)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12511), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Many1(ExprId(12513), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12515), ExprId(12516)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Optional(ExprId(12517), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12520), ExprId(12521)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12519), ExprId(12522)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12518), ExprId(12523)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12514), ExprId(12524)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Optional(ExprId(12526), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12527), ExprId(12528)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12529), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12531), ExprId(12532)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12530), ExprId(12533)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12525), ExprId(12534)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Many1(ExprId(12536), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12537), ExprId(12538)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12541), ExprId(12542)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12540), ExprId(12543)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Many1(ExprId(12545), HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Many1(ExprId(12547), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12546), ExprId(12548)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12544), ExprId(12549)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12539), ExprId(12550)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12551), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12535), ExprId(12552)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Sequence(vec![ExprId(12553), ExprId(12554)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12512), ExprId(12555)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12556), HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;DIRECTORY&quot;), fallback: 0, span: None }, Optional(ExprId(12558), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Optional(ExprId(12560), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12561), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Alternative(vec![ExprId(12563), ExprId(12564)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12565), HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Optional(ExprId(12567), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12566), ExprId(12568)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Optional(ExprId(12569), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12570), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12562), ExprId(12571)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12572), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Many1(ExprId(12574), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12576), ExprId(12577)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Optional(ExprId(12578), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12581), ExprId(12582)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12580), ExprId(12583)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12579), ExprId(12584)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12575), ExprId(12585)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Optional(ExprId(12587), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12588), ExprId(12589)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12590), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12592), ExprId(12593)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12591), ExprId(12594)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12586), ExprId(12595)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Many1(ExprId(12597), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12598), ExprId(12599)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12602), ExprId(12603)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12601), ExprId(12604)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Many1(ExprId(12606), HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Many1(ExprId(12608), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12607), ExprId(12609)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12605), ExprId(12610)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12600), ExprId(12611)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12612), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12596), ExprId(12613)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Sequence(vec![ExprId(12614), ExprId(12615)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12573), ExprId(12616)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12617), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Optional(ExprId(12619), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12620), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Alternative(vec![ExprId(12622), ExprId(12623)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12624), HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Optional(ExprId(12626), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12625), ExprId(12627)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Optional(ExprId(12628), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12629), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12621), ExprId(12630)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12631), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Many1(ExprId(12633), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12635), ExprId(12636)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Optional(ExprId(12637), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12640), ExprId(12641)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12639), ExprId(12642)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12638), ExprId(12643)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12634), ExprId(12644)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Optional(ExprId(12646), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12647), ExprId(12648)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12649), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--quux&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12651), ExprId(12652)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12650), ExprId(12653)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12645), ExprId(12654)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Many1(ExprId(12656), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Sequence(vec![ExprId(12657), ExprId(12658)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;bar&quot;), descr: None, fallback: 0, span: None }, Terminal { term: ustr(&quot;--baz&quot;), descr: None, fallback: 0, span: None }, Alternative(vec![ExprId(12661), ExprId(12662)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12660), ExprId(12663)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Terminal { term: ustr(&quot;foo&quot;), descr: None, fallback: 0, span: None }, Many1(ExprId(12665), HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Many1(ExprId(12667), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Alternative(vec![ExprId(12666), ExprId(12668)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12664), ExprId(12669)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12659), ExprId(12670)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12671), HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12655), ExprId(12672)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), NontermRef { nonterm: ustr(&quot;FILE&quot;), fallback: 0, span: None }, Sequence(vec![ExprId(12673), ExprId(12674)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Sequence(vec![ExprId(12632), ExprId(12675)], HumanSpan { line: 0, column_start: 0, column_end: 0 }), Many1(ExprId(12676), HumanSpan { line: 0, column_start: 0, column_end: 0 })] }, [u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;--quux&quot;), u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;anything&quot;), u!(&quot;anything&quot;), u!(&quot;foo&quot;), u!(&quot;--baz&quot;), u!(&quot;anything&quot;), u!(&quot;anything&quot;), u!(&quot;anything&quot;), u!(&quot;anything&quot;), u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;--baz&quot;), u!(&quot;--baz&quot;), u!(&quot;anything&quot;), u!(&quot;--baz&quot;), u!(&quot;--baz&quot;), u!(&quot;--baz&quot;), u!(&quot;anything&quot;), u!(&quot;anything&quot;), u!(&quot;anything&quot;), u!(&quot;foo&quot;), u!(&quot;--baz&quot;), u!(&quot;foo&quot;), u!(&quot;anything&quot;), u!(&quot;anything&quot;), u!(&quot;foo&quot;), u!(&quot;--baz&quot;), u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;anything&quot;), u!(&quot;foo&quot;), u!(&quot;--baz&quot;), u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;foo&quot;), u!(&quot;anything&quot;)])
+	successes: 157
+	local rejects: 0
+	global rejects: 0
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    dfa::tests::minimized_dfa_equivalent_to_input_one
+
+test result: FAILED. 58 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `--lib`</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- complgen
