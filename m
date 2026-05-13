@@ -1,74 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python3Packages.torchcodec: 0.11.1 -> 0.14.0
-Date: Wed, 13 May 2026 21:23:53 +0000
-Message-ID: <519925.patch.a712faddf242@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python3Packages.torchvision: 0.26.0 -> 0.27.0
+Date: Wed, 13 May 2026 21:23:54 +0000
+Message-ID: <519925.patch.1237563a4a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <519925@nixpkgs.nixlore.dev>
 References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/a712faddf2422ca92cb7fe0429cf3e7b1505a6c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925/commits/1237563a4a5eb442a3d24ba9b1f83b074e7484fd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/meta-pytorch/torchcodec/compare/v0.11.1...v0.14.0
+Diff: https://github.com/pytorch/vision/compare/v0.26.0...v0.27.0
 
-Changelog:
-https://github.com/meta-pytorch/torchcodec/releases/tag/v0.14.0
-
-Co-authored-by: Luna Nova <git@lunnova.dev>
+Changelog: https://github.com/pytorch/vision/releases/tag/v0.27.0
 ---
- .../python-modules/torchcodec/default.nix      | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/torchvision/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
-index a6213d827649..07ad8ff72b81 100644
---- a/pkgs/development/python-modules/torchcodec/default.nix
-+++ b/pkgs/development/python-modules/torchcodec/default.nix
-@@ -26,14 +26,15 @@
- 
+diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
+index 945875ce3220..819647878540 100644
+--- a/pkgs/development/python-modules/torchvision/default.nix
++++ b/pkgs/development/python-modules/torchvision/default.nix
+@@ -28,14 +28,15 @@ let
+ in
  buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "torchcodec";
--  version = "0.11.1";
-+  version = "0.14.0";
+   pname = "torchvision";
+-  version = "0.26.0";
++  version = "0.27.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "meta-pytorch";
-     repo = "torchcodec";
+     owner = "pytorch";
+     repo = "vision";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-aYQp9vEVQJgF1n/KsfnDvLQf5nD0/gsG+RAgVlhk7t8=";
-+    hash = "sha256-eGof2Rk/dGYPlKVRSuJ+ZeeMh2u4K6/qXmROo187HTA=";
+-    hash = "sha256-FOdDGY3v8yWBhtNo9tZP79/xwrc7AoIY5Y1ZABzWe6g=";
++    hash = "sha256-HOTD45xY7Gye1GI1+AsF3KmMUTAp1QlzHOUeBHvzv0A=";
    };
  
-   postPatch = ''
-@@ -60,6 +61,9 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   ]
-   ++ lib.optionals cudaSupport [
-     cudaPackages.cuda_nvcc
-+  ]
-+  ++ lib.optionals rocmSupport [
-+    torch.rocmPackages.clr
-   ];
- 
-   buildInputs = [
-@@ -110,7 +114,15 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   ];
- 
-   disabledTests =
--    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    lib.optionals rocmSupport [
-+      # HSA runtime logs topology error in sandbox breaking test that asserts no output
-+      "test_python_logger"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+      # Fails in the sandbox:
-+      # Error in cpuinfo: failed to parse the list of possible processors in /sys/devices/system/cpu/possible
-+      "test_python_logger"
-+
-       # AssertionError: index 0
-       "test_get_frames_played_at"
- 
+   nativeBuildInputs = [
