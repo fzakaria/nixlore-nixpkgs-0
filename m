@@ -1,31 +1,19 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-secret-bridge: init at 0.1.0
-Date: Wed, 13 May 2026 23:05:19 +0000
-Message-ID: <519627.c4445865080@nixpkgs.nixlore.dev>
-In-Reply-To: <519627@nixpkgs.nixlore.dev>
-References: <519627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleitk: 2.5.4 -> 2.5.5
+Date: Wed, 13 May 2026 23:06:58 +0000
+Message-ID: <519905.r4285944619@nixpkgs.nixlore.dev>
+In-Reply-To: <519905@nixpkgs.nixlore.dev>
+References: <519905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519627#issuecomment-4445865080
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519905#pullrequestreview-4285944619
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[diff](https://github.com/SimpleITK/SimpleITK/compare/v2.5.4...v2.5.5)
 
-Command: `nixpkgs-review pr 519627 --package nixosTests.nix-secret-bridge --package nix-secret-bridge`
-Commit: `a58a1b62b002b1cca12cbded9386292fb08ac260`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.nix-secret-bridge
-
-  :white_check_mark: 1 package built:
-
-- nix-secret-bridge
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
