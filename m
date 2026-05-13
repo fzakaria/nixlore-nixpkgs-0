@@ -1,15 +1,24 @@
-From: "hesprs" <hesprs@users.noreply.github.com>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: use the bundled Electron in Obsidian binary instead of from nixpkgs
-Date: Wed, 13 May 2026 20:13:56 +0000
-Message-ID: <519466.closed.1778703236@nixpkgs.nixlore.dev>
-In-Reply-To: <519466@nixpkgs.nixlore.dev>
-References: <519466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: move icon to spec-compliant location
+Date: Wed, 13 May 2026 20:54:19 +0000
+Message-ID: <519549.rc3237389815@nixpkgs.nixlore.dev>
+In-Reply-To: <519549.rc3232072633@nixpkgs.nixlore.dev>
+References: <519549@nixpkgs.nixlore.dev> <519549.rc3232072633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519466
-X-GitHub-Login: hesprs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519549#discussion_r3237389815
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/sl/slack/linux.nix b/pkgs/by-name/sl/slack/linux.nix
+> @@ -151,6 +151,10 @@ stdenv.mkDerivation rec {
+>        --suffix PATH : ${lib.makeBinPath [ xdg-utils ]} \
+>        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true}}"
+>  
+> +    # Move the icon to a spec-compliant location
+> +    mkdir -p $out/share/icons/hicolor/512x512
+> +    mv $out/share/{pixmaps,icons/hicolor/512x512/apps}
+
+Sounds reasonable
