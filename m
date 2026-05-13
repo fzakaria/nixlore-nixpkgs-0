@@ -1,15 +1,15 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.11.133 -> 0.12.184
-Date: Wed, 13 May 2026 05:26:09 +0000
-Message-ID: <519585.c4437615725@nixpkgs.nixlore.dev>
-In-Reply-To: <519585@nixpkgs.nixlore.dev>
-References: <519585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] stdenv/problems: only run problem if it's not ignored
+Date: Wed, 13 May 2026 05:31:16 +0000
+Message-ID: <519600.c4437651450@nixpkgs.nixlore.dev>
+In-Reply-To: <519600@nixpkgs.nixlore.dev>
+References: <519600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519585#issuecomment-4437615725
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519600#issuecomment-4437651450
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Done. Also edited the PR description to clarify the reasoning and logic.
