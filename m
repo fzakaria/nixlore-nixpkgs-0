@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pkgs: 0.15.4 -> 0.16.0
-Date: Wed, 13 May 2026 19:31:05 +0000
-Message-ID: <518993.r4284750939@nixpkgs.nixlore.dev>
-In-Reply-To: <518993@nixpkgs.nixlore.dev>
-References: <518993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iocx: skip flaky scaling perf test
+Date: Wed, 13 May 2026 19:33:21 +0000
+Message-ID: <519035.merged.1778700801@nixpkgs.nixlore.dev>
+In-Reply-To: <519035@nixpkgs.nixlore.dev>
+References: <519035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518993#pullrequestreview-4284750939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519035
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f4da87dedb3006cd917258ad5e9bc070e5f8d8a0.
