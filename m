@@ -1,15 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-05-13
-Date: Wed, 13 May 2026 15:13:31 +0000
-Message-ID: <519790.c4442484350@nixpkgs.nixlore.dev>
-In-Reply-To: <519790@nixpkgs.nixlore.dev>
-References: <519790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chez: 10.4.0 -> 10.4.1
+Date: Wed, 13 May 2026 15:14:47 +0000
+Message-ID: <519732.c4442495132@nixpkgs.nixlore.dev>
+In-Reply-To: <519732@nixpkgs.nixlore.dev>
+References: <519732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519790#issuecomment-4442484350
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519732#issuecomment-4442495132
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alternative https://github.com/NixOS/nixpkgs/pull/519819 created for fixing some updater issues and update done there with versioning scheme changes
+@RossSmyth wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RossSmyth is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
