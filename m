@@ -1,66 +1,48 @@
-From: "Denis Loginov" <137337+dinvlad@users.noreply.github.com>
+From: "thomasjm" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kata-runtime: 3.16.0 -> 3.21.0
-Date: Wed, 13 May 2026 13:22:47 +0000
-Message-ID: <519794.patch.336f2c23b9af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kata-runtime: 3.21.0 -> 3.29.0
+Date: Wed, 13 May 2026 13:22:48 +0000
+Message-ID: <519794.patch.f4f49a114c54@nixpkgs.nixlore.dev>
 In-Reply-To: <519794@nixpkgs.nixlore.dev>
 References: <519794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519794/commits/336f2c23b9afb5abcaae12e17ab6ef7f6072ca4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519794/commits/f4f49a114c549fcd3b4495d203777c485df78df5
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f24be17daf60420693e3900c15420d06cdbe04d0)
+(cherry picked from commit 18c37ddbd4a096c1521d650bf539a7afe4f4b457)
 ---
- pkgs/by-name/ka/kata-runtime/kata-images.nix | 8 +++++---
+ pkgs/by-name/ka/kata-runtime/kata-images.nix | 4 ++--
  pkgs/by-name/ka/kata-runtime/package.nix     | 4 ++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ka/kata-runtime/kata-images.nix b/pkgs/by-name/ka/kata-runtime/kata-images.nix
-index e1b15266a99c..d4eb2f22817b 100644
+index d4eb2f22817b..8ed01e19354b 100644
 --- a/pkgs/by-name/ka/kata-runtime/kata-images.nix
 +++ b/pkgs/by-name/ka/kata-runtime/kata-images.nix
-@@ -4,6 +4,7 @@
-   lib,
-   stdenv,
-   version,
-+  zstd,
- }:
- 
- let
-@@ -16,16 +17,17 @@ let
+@@ -17,8 +17,8 @@ let
  
    imageHash =
      {
--      "x86_64-linux" = "sha256-7xDc5Rr3rP36zS3kpM2QEqOCtmka3EAnts4Z1h8MNWY=";
--      "aarch64-linux" = "sha256-8nLHTPetEfIrdtrpiT9Czcpf0NhL97TZ2DXyeBL04LA=";
-+      "x86_64-linux" = "sha256-roS2pGO00ORN+xxNU3/uqJG9RzhVqf8gCkt8EJJbY/g=";
-+      "aarch64-linux" = "sha256-AuK5a2Qtd176B91+vSsEFwuWICpe8wcGTbXoE7B8b20=";
+-      "x86_64-linux" = "sha256-roS2pGO00ORN+xxNU3/uqJG9RzhVqf8gCkt8EJJbY/g=";
+-      "aarch64-linux" = "sha256-AuK5a2Qtd176B91+vSsEFwuWICpe8wcGTbXoE7B8b20=";
++      "x86_64-linux" = "sha256-sHPFf5DKsLjCiCG6PSjCEFcEtzESOxsVD162Ui/nCRc=";
++      "aarch64-linux" = "sha256-43P2MIMfE6+kB4/Ehe0NHmZhcd0/5Tnzj9vml5NxNWk=";
      }
      ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
- in
- fetchzip {
-   name = "kata-images-${version}";
--  url = "https://github.com/kata-containers/kata-containers/releases/download/${version}/kata-static-${version}-${imageSuffix}.tar.xz";
-+  url = "https://github.com/kata-containers/kata-containers/releases/download/${version}/kata-static-${version}-${imageSuffix}.tar.zst";
-   hash = imageHash;
-+  nativeBuildInputs = [ zstd ];
- 
-   postFetch = ''
-     mv $out/kata/share/kata-containers kata-containers
 diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-index 57dbe5608066..b04e9d100868 100644
+index b04e9d100868..d80fa2e383a3 100644
 --- a/pkgs/by-name/ka/kata-runtime/package.nix
 +++ b/pkgs/by-name/ka/kata-runtime/package.nix
 @@ -11,7 +11,7 @@
  }:
  
  let
--  version = "3.16.0";
-+  version = "3.21.0";
+-  version = "3.21.0";
++  version = "3.29.0";
  
    kata-images = callPackage ./kata-images.nix { inherit version; };
  
@@ -68,8 +50,8 @@ index 57dbe5608066..b04e9d100868 100644
      owner = "kata-containers";
      repo = "kata-containers";
      rev = version;
--    hash = "sha256-+SppAF77NbXlSrBGvIm40AmNC12GrexbX7fAPBoDAcs=";
-+    hash = "sha256-gOPabvimKzP7U1/BRzjKPDKE0MHnhKI4j0WZPM6ZTSA=";
+-    hash = "sha256-gOPabvimKzP7U1/BRzjKPDKE0MHnhKI4j0WZPM6ZTSA=";
++    hash = "sha256-AjGqKJVrcfHLY0NosBWFOgKC3eiU9hsFXQsU+LM8XME=";
    };
  
    sourceRoot = "${src.name}/src/runtime";
