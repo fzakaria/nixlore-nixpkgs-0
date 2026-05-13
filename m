@@ -1,46 +1,44 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [Backport 25.11] macaulay2: init at 1.26.05
-Date: Wed, 13 May 2026 19:07:50 +0000
-Message-ID: <519886@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] _4ti2: patch in absolute patch to `which`
+Date: Wed, 13 May 2026 19:07:51 +0000
+Message-ID: <519886.patch.a9fcac44eae7@nixpkgs.nixlore.dev>
+In-Reply-To: <519886@nixpkgs.nixlore.dev>
+References: <519886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519886/commits/a9fcac44eae71e160c715ccc5d4221d3f9517c85
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This a backport of Macaulay2 and associated packages as merged in #514876 and #519868.  I know that release-26.05 is coming soon, but I'd really like to get this package up and ready to be used as soon as is reasonable.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 24a345abcda9c66af379d2a23362fad75c3b01df)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519886
-base-commit: d3cd4241d4343408d87e9edc3a81f9d6c5da1564
+ pkgs/by-name/_4/_4ti2/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/_4/_4ti2/package.nix b/pkgs/by-name/_4/_4ti2/package.nix
+index 50e952280963..e739171a9c55 100644
+--- a/pkgs/by-name/_4/_4ti2/package.nix
++++ b/pkgs/by-name/_4/_4ti2/package.nix
+@@ -5,6 +5,7 @@
+   autoreconfHook,
+   glpk,
+   gmp,
++  which,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,6 +19,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-gbYG55LfVhjJJFJu0L8AWIAnFDViHIW2N1qtS8xOFAc=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/{groebner/script.template.in,zsolve/{graver,hilbert}.template} \
++      --replace-fail 'SCRIPT=$(realpath $(which "$0"))' \
++                     'SCRIPT=$(realpath $(${lib.getExe which} "$0"))'
++  '';
++
+   nativeBuildInputs = [
+     autoreconfHook
+   ];
