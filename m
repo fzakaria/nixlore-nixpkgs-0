@@ -1,15 +1,16 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyzstd:_0.18.0_=E2=86=92_0.19.1?=
-Date: Thu, 07 May 2026 17:41:07 +0000
-Message-ID: <478390.c4399593537@nixpkgs.nixlore.dev>
-In-Reply-To: <478390@nixpkgs.nixlore.dev>
-References: <478390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyd: add pygobject3 and dbus-python to keyd-application-mapper script dependencies
+Date: Wed, 13 May 2026 21:16:43 +0000
+Message-ID: <478140.c4445274130@nixpkgs.nixlore.dev>
+In-Reply-To: <478140@nixpkgs.nixlore.dev>
+References: <478140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478390#issuecomment-4399593537
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478140#issuecomment-4445274130
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A little concerning that it was auto-updated in https://github.com/NixOS/nixpkgs/pull/482364 without any of the concerns raised here being addressed or any maintainer pings.
+@neko-kai if you're up for it, this will need a rebase soon as #477894 is in the merge queue, and #519904 may soon be as well.
+If not, I can make a duplicate/rebase it myself.
