@@ -1,72 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildMozillaMach: revert macOS sdk 26.4 update and minimize patches
-Date: Wed, 13 May 2026 08:32:07 +0000
-Message-ID: <519695.patch.6df107b9a39b@nixpkgs.nixlore.dev>
-In-Reply-To: <519695@nixpkgs.nixlore.dev>
-References: <519695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zeroclaw: 0.5.1 -> 0.7.5; update maintainer
+Date: Wed, 13 May 2026 08:33:22 +0000
+Message-ID: <519665.rc3232688380@nixpkgs.nixlore.dev>
+In-Reply-To: <519665.patch.5c7ff6878be0@nixpkgs.nixlore.dev>
+References: <519665@nixpkgs.nixlore.dev> <519665.patch.5c7ff6878be0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519695/commits/6df107b9a39bd8765a247fedefe72f2f17501ef8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519665#discussion_r3232688380
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The scope of these update patches should be minimized to prevent
-conflicts.
----
- .../build-mozilla-mach/default.nix            | 27 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix b/pkgs/by-name/ze/zeroclaw/zeroclaw-web/default.nix
+> @@ -10,7 +10,9 @@ buildNpmPackage (finalAttrs: {
+>  
+>    sourceRoot = "${finalAttrs.src.name}/web";
+>  
+> -  npmDepsHash = "sha256-4+raDJ7+w+RpdeZs2PJL10IWzfoT5B3EpOxsLUnlrRc=";
+> +  npmDepsHash = "sha256-DVL9kov8y1Eh3BM2Rpw+KbTDL6/AvT/epknM2X/Gf3E=";
+> +
+> +  patches = [ ./add-api-generated-stub.patch ];
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 5499f367e8db..ed1ee3fc08d6 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -327,14 +327,31 @@ buildStdenv.mkDerivation {
-       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
-       ./139-wayland-drag-animation.patch
-     ]
--    # Revert apple sdk bump to 26.1 and 26.2
-+    # Revert apple sdk bump to 26.1, 26.2 and 26.4
-+    ++
-+      lib.optionals (lib.versionAtLeast version "151" && lib.versionOlder apple-sdk_26.version "26.4")
-+        [
-+          (fetchpatch {
-+            url = "https://github.com/mozilla-firefox/firefox/commit/d06b47c9e398ceb04193f904e090f23a5a1f4906.patch";
-+            hash = "sha256-N458KSOOiotmji5VjgdbhueZ3yTVx47UtsWnmOe8XFQ=";
-+            revert = true;
-+            includes = [
-+              "build/moz.configure/toolchain.configure"
-+              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
-+            ];
-+          })
-+        ]
-     ++
-       lib.optionals (lib.versionAtLeast version "148" && lib.versionOlder apple-sdk_26.version "26.2")
-         [
-           (fetchpatch {
-             url = "https://github.com/mozilla-firefox/firefox/commit/73cbb9ff0fdbf8b13f38d078ce01ef6ec0794f9c.patch";
--            hash = "sha256-ghdddJxsaxXzLZpOOfwss+2S/UUcbLqKGzWWqKy9h/k=";
-+            hash = "sha256-3eBhCuiT61pbeCrvK13vg0OFV4gn/JTvsGXmLN4MBTQ=";
-             revert = true;
-+            includes = [
-+              "build/moz.configure/toolchain.configure"
-+              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
-+            ];
-           })
-         ]
-     ++
-@@ -342,8 +359,12 @@ buildStdenv.mkDerivation {
-         [
-           (fetchpatch {
-             url = "https://github.com/mozilla-firefox/firefox/commit/c1cd0d56e047a40afb2a59a56e1fd8043e448e05.patch";
--            hash = "sha256-bFHLy3b0jOcROqltIwHwSAqWYve8OZHbiPMOdhLUCLc=";
-+            hash = "sha256-NPaA5tYz3BUxB2ads5HZyYWJ+aS9pTzQp+AKFkfmdXA=";
-             revert = true;
-+            includes = [
-+              "build/moz.configure/toolchain.configure"
-+              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
-+            ];
-           })
-         ]
-     ++ extraPatches;
+Perhaps it would be nice to have a comment explaining why this patch is needed and whether it needs to be removed at the next bump.
