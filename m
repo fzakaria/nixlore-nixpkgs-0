@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depthcharge-tools: init at 0.6.4
-Date: Wed, 13 May 2026 18:42:39 +0000
-Message-ID: <518867.c4444207698@nixpkgs.nixlore.dev>
-In-Reply-To: <518867@nixpkgs.nixlore.dev>
-References: <518867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comigo: init at 1.2.30
+Date: Wed, 13 May 2026 18:42:40 +0000
+Message-ID: <518908.c4444207799@nixpkgs.nixlore.dev>
+In-Reply-To: <518908@nixpkgs.nixlore.dev>
+References: <518908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518867#issuecomment-4444207698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518908#issuecomment-4444207799
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
