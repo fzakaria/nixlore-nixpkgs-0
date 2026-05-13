@@ -1,29 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscan: 2.1.2 -> 2.1.3
-Date: Wed, 13 May 2026 15:15:07 +0000
-Message-ID: <519780.c4442497825@nixpkgs.nixlore.dev>
-In-Reply-To: <519780@nixpkgs.nixlore.dev>
-References: <519780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yacas: fix build with jsoncpp 1.9.7
+Date: Wed, 13 May 2026 15:15:31 +0000
+Message-ID: <519820.c4442501147@nixpkgs.nixlore.dev>
+In-Reply-To: <519820@nixpkgs.nixlore.dev>
+References: <519820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519780#issuecomment-4442497825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519820#issuecomment-4442501147
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Misaka13514 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Misaka13514 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Misaka13514 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 519820`
+Commit: [`6870f80bb0a75abca79fabe98aa76d0d9844b4a1`](https://github.com/NixOS/nixpkgs/commit/6870f80bb0a75abca79fabe98aa76d0d9844b4a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6870f80bb0a75abca79fabe98aa76d0d9844b4a1..pull/519820/head))
+Merge: [`ea344793bdc267fd8b32eb2a49023783a23fbe57`](https://github.com/NixOS/nixpkgs/commit/ea344793bdc267fd8b32eb2a49023783a23fbe57)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25808023720
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yacas
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yacas
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
