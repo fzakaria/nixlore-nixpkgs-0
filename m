@@ -1,27 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/bazarr: add settings option
-Date: Wed, 13 May 2026 21:24:46 +0000
-Message-ID: <519655.rc3237540009@nixpkgs.nixlore.dev>
-In-Reply-To: <519655.patch.a60a97b67477@nixpkgs.nixlore.dev>
-References: <519655@nixpkgs.nixlore.dev> <519655.patch.a60a97b67477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/reviewers: revoke stale review requests
+Date: Wed, 13 May 2026 21:25:48 +0000
+Message-ID: <519758.rc3237544500@nixpkgs.nixlore.dev>
+In-Reply-To: <519758.patch.2d34258228fc@nixpkgs.nixlore.dev>
+References: <519758@nixpkgs.nixlore.dev> <519758.patch.2d34258228fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#discussion_r3237540009
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519758#discussion_r3237544500
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
-> @@ -75,20 +128,18 @@ in
+> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+> @@ -149,37 +158,101 @@ async function handleReviewers({
 > [...]
->          home = cfg.dataDir;
->        };
->      };
+>    log('reviewers - teams_not_yet_reached', teams_not_yet_reached.join(', '))
 >  
-> -    users.groups = lib.mkIf (cfg.group == "bazarr") {
-> -      bazarr = { };
-> -    };
-> +    users.groups = lib.mkIf (cfg.group == "bazarr") { bazarr = { }; };
+> -  if (
+> -    users_not_yet_reached.length === 0 &&
+> -    teams_not_yet_reached.length === 0
+> -  ) {
+> +  // Bots identities whose review requests we may auto-revoke.
+> +  const revokable_requesters = ['github-actions[bot]', 'nixpkgs-ci[bot]']
 
-ditto
+Also `nixpkgs-branch-check[bot]`, `nixpkgs-commit-check[bot]`, and `nixpkgs-manual-edit-check[bot]`.
