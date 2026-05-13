@@ -1,106 +1,241 @@
 From: "epicrazzmatazz" <epicrazzmatazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/suricata: add nfqueue capture mode support
-Date: Wed, 13 May 2026 23:57:37 +0000
-Message-ID: <519957.patch.dfbb8ceeb151@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/tests/suricata: split test into several files
+Date: Wed, 13 May 2026 23:57:38 +0000
+Message-ID: <519957.patch.700067fd5800@nixpkgs.nixlore.dev>
 In-Reply-To: <519957@nixpkgs.nixlore.dev>
 References: <519957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957/commits/dfbb8ceeb151f4209d3f3fd5e9ed1a210694e18b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957/commits/700067fd5800c81be2ff05c23a4174242d3f70e5
 X-GitHub-Login: epicrazzmatazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suricata supports integration with iptables and nftables. Such an
-integration is useful for controlling which packets go to Suricata and
-distributing the firewall ruleset outside of iptables/nftables only. The
-current module does not expose options to enable this mode.
+In preparation for adding a new test for Suricata in NFQUEUE mode.
 ---
- .../services/networking/suricata/default.nix  | 45 +++++++++++++++++--
- 1 file changed, 41 insertions(+), 4 deletions(-)
+ nixos/tests/all-tests.nix          |  2 +-
+ nixos/tests/suricata.nix           | 79 ------------------------------
+ nixos/tests/suricata/af-packet.nix | 32 ++++++++++++
+ nixos/tests/suricata/common.nix    | 61 +++++++++++++++++++++++
+ nixos/tests/suricata/default.nix   |  5 ++
+ 5 files changed, 99 insertions(+), 80 deletions(-)
+ delete mode 100644 nixos/tests/suricata.nix
+ create mode 100644 nixos/tests/suricata/af-packet.nix
+ create mode 100644 nixos/tests/suricata/common.nix
+ create mode 100644 nixos/tests/suricata/default.nix
 
-diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
-index 2e17655fc1e8..89d8c4c0571a 100644
---- a/nixos/modules/services/networking/suricata/default.nix
-+++ b/nixos/modules/services/networking/suricata/default.nix
-@@ -149,6 +149,17 @@ in
-         List of rules that should be disabled.
-       '';
-     };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e49f415dc2a1..91d6dc128280 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1556,7 +1556,7 @@ in
+   sudo = runTest ./sudo.nix;
+   sudo-rs = runTest ./sudo-rs.nix;
+   sunshine = runTest ./sunshine.nix;
+-  suricata = runTest ./suricata.nix;
++  suricata = import ./suricata { inherit runTest; };
+   suwayomi-server = import ./suwayomi-server.nix {
+     inherit runTest;
+     inherit (pkgs) lib;
+diff --git a/nixos/tests/suricata.nix b/nixos/tests/suricata.nix
+deleted file mode 100644
+index c79d0799551b..000000000000
+--- a/nixos/tests/suricata.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-{ lib, pkgs, ... }:
+-{
+-  name = "suricata";
+-  meta.maintainers = with lib.maintainers; [ felbinger ];
+-
+-  nodes = {
+-    ids = {
+-      networking.interfaces.eth1 = {
+-        useDHCP = false;
+-        ipv4.addresses = [
+-          {
+-            address = "192.168.1.2";
+-            prefixLength = 24;
+-          }
+-        ];
+-      };
+-
+-      # disable suricata-update because this requires an Internet connection
+-      systemd.services.suricata-update.enable = false;
+-
+-      # install suricata package to make suricatasc program available
+-      environment.systemPackages = with pkgs; [ suricata ];
+-
+-      services.suricata = {
+-        enable = true;
+-        settings = {
+-          vars.address-groups.HOME_NET = "192.168.1.0/24";
+-          unix-command.enabled = true;
+-          outputs = [ { fast.enabled = true; } ];
+-          af-packet = [ { interface = "eth1"; } ];
+-          classification-file = "${pkgs.suricata}/etc/suricata/classification.config";
+-        };
+-      };
+-
+-      # create suricata.rules with the rule to detect the output of the id command
+-      systemd.tmpfiles.rules = [
+-        ''f /var/lib/suricata/rules/suricata.rules 644 suricata suricata 0 alert ip any any -> any any (msg:"GPL ATTACK_RESPONSE id check returned root"; content:"uid=0|28|root|29|"; classtype:bad-unknown; sid:2100498; rev:7; metadata:created_at 2010_09_23, updated_at 2019_07_26;)''
+-      ];
+-    };
+-    helper = {
+-      imports = [ ../modules/profiles/minimal.nix ];
+-
+-      networking.interfaces.eth1 = {
+-        useDHCP = false;
+-        ipv4.addresses = [
+-          {
+-            address = "192.168.1.1";
+-            prefixLength = 24;
+-          }
+-        ];
+-      };
+-
+-      services.nginx = {
+-        enable = true;
+-        virtualHosts."localhost".locations = {
+-          "/id/".return = "200 'uid=0(root) gid=0(root) groups=0(root)'";
+-        };
+-      };
+-      networking.firewall.allowedTCPPorts = [ 80 ];
+-    };
+-  };
+-
+-  testScript = ''
+-    start_all()
+-
+-    # check that configuration has been applied correctly with suricatasc
+-    with subtest("suricata configuration test"):
+-        ids.wait_for_unit("suricata.service")
+-        assert '1' in ids.succeed("suricatasc -c 'iface-list' | ${pkgs.jq}/bin/jq .message.count")
+-
+-    # test detection of events based on a static ruleset (output of id command)
+-    with subtest("suricata rule test"):
+-        helper.wait_for_unit("nginx.service")
+-        ids.wait_for_unit("suricata.service")
+-
+-        ids.succeed("curl http://192.168.1.1/id/")
+-        assert "id check returned root [**] [Classification: Potentially Bad Traffic]" in ids.succeed("tail -n 1 /var/log/suricata/fast.log"), "Suricata didn't detect the output of id comment"
+-  '';
+-}
+diff --git a/nixos/tests/suricata/af-packet.nix b/nixos/tests/suricata/af-packet.nix
+new file mode 100644
+index 000000000000..9eaea7d4cf67
+--- /dev/null
++++ b/nixos/tests/suricata/af-packet.nix
+@@ -0,0 +1,32 @@
++{ lib, pkgs, ... }:
++{
++  name = "afPacket";
++  meta.maintainers = with lib.maintainers; [ felbinger ];
 +
-+    netfilterQueues = mkOption {
-+      type = types.listOf types.ints.u16;
-+      default = [];
-+      example = literalExpression ''
-+        [ 67 68 69 ];
-+      '';
-+      description = ''
-+        The netfilter queue numbers to listen on. They should be consecutive. Use in conjunction with `settings.nfq`.
-+      '';
++  imports = [ ./common.nix ];
++
++  nodes = {
++    ids = {
++      services.suricata = {
++        settings.af-packet = [ { interface = "eth1"; } ];
++      };
 +    };
-   };
- 
-   config =
-@@ -167,19 +178,40 @@ in
-             ++ (optionals (cfg.settings.pcap != null) cfg.settings.pcap)
-           )
-         );
-+      netfilterQueuesSorted = builtins.sort (a: b: a < b) cfg.netfilterQueues;
-+      listIsSequential =
-+        l:
-+        if lists.length l < 2 then
-+          true
-+        else
-+          let
-+            first = lists.head l;
-+            # using tail recursively is slow
-+            second = lists.head (lists.tail l);
-+          in
-+          second == first + 1 && listIsSequential (lists.tail l);
-     in
-     mkIf cfg.enable {
-       assertions = [
-         {
--          assertion = (builtins.length captureInterfaces) > 0;
-+          assertion = lib.xor ((builtins.length captureInterfaces) > 0) ((builtins.length netfilterQueuesSorted) > 0);
-+          message = "services.suricata.netfilterQueues is mutually exclusive with other capture modes (e.g. af-packet).";
-+        }
-+        {
-+          assertion = (builtins.length captureInterfaces) > 0 || (builtins.length netfilterQueuesSorted) > 0;
-           message = ''
--            At least one capture interface must be configured:
-+            At least one layer 2 capture interface must be configured, or `services.suricata.netfilterQueues` must be nonempty.
-+            Layer 2 capture interfaces:
-             - `services.suricata.settings.af-packet`
-             - `services.suricata.settings.af-xdp`
-             - `services.suricata.settings.dpdk.interfaces`
-             - `services.suricata.settings.pcap`
-           '';
-         }
-+        {
-+          assertion = if builtins.length captureInterfaces == 0 then listIsSequential netfilterQueuesSorted else true;
-+          message = "`services.suricata.netfilterQueues` must be consecutive (e.g. [ 5 6 7 8 ]).";
-+        }
-       ];
- 
-       boot.kernelModules = mkIf (cfg.settings.af-packet != null) [ "af_packet" ];
-@@ -253,11 +285,16 @@ in
-           after = [ "suricata-update.service" ];
-           serviceConfig =
-             let
--              interfaceOptions = strings.concatMapStrings (interface: " -i ${interface}") captureInterfaces;
-+              interfaceOptions = strings.concatMapStrings (interface: "-i ${interface}") captureInterfaces;
-+              nfqueueOptions = lib.concatStringsSep " " (
-+                map (s: "-q " + builtins.toString s) cfg.netfilterQueues
-+              );
-             in
-             {
-               ExecStartPre = "!${pkg}/bin/suricata -c ${cfg.configFile} -T";
--              ExecStart = "!${pkg}/bin/suricata -c ${cfg.configFile}${interfaceOptions}";
-+              ExecStart = "!${pkg}/bin/suricata -c ${cfg.configFile} ${
-+                (if cfg.settings.nfq != null then nfqueueOptions else interfaceOptions)
-+              }";
-               Restart = "on-failure";
- 
-               User = cfg.settings.run-as.user;
++  };
++
++  testScript = ''
++    start_all()
++
++    # check that configuration has been applied correctly with suricatasc
++    with subtest("suricata configuration test"):
++        ids.wait_for_unit("suricata.service")
++        assert '1' in ids.succeed("suricatasc -c 'iface-list' | ${pkgs.jq}/bin/jq .message.count")
++
++    # test detection of events based on a static ruleset (output of id command)
++    with subtest("suricata rule test"):
++        helper.wait_for_unit("nginx.service")
++        ids.wait_for_unit("suricata.service")
++
++        ids.succeed("curl http://192.168.1.1/id/")
++        assert "id check returned root [**] [Classification: Potentially Bad Traffic]" in ids.succeed("tail -n 1 /var/log/suricata/fast.log"), "Suricata didn't detect the output of id comment"
++  '';
++}
+diff --git a/nixos/tests/suricata/common.nix b/nixos/tests/suricata/common.nix
+new file mode 100644
+index 000000000000..11dbd7704561
+--- /dev/null
++++ b/nixos/tests/suricata/common.nix
+@@ -0,0 +1,61 @@
++{ lib, pkgs, ... }:
++{
++  # shared configuration module for suricata tests. it not a NixOS test by itself.
++  meta.maintainers= with lib.maintainers; [ felbinger ];
++
++  nodes = {
++    ids = {
++      networking.interfaces.eth1 = {
++        useDHCP = false;
++        ipv4.addresses = [
++          {
++            address = "192.168.1.2";
++            prefixLength = 24;
++          }
++        ];
++      };
++
++      # disable suricata-update because this requires an Internet connection
++      systemd.services.suricata-update.enable = false;
++
++      # install suricata package to make suricatasc program available
++      environment.systemPackages = with pkgs; [ suricata ];
++
++      services.suricata = {
++        enable = true;
++        settings = {
++          vars.address-groups.HOME_NET = "192.168.1.0/24";
++          unix-command.enabled = true;
++          outputs = [ { fast.enabled = true; } ];
++          classification-file = "${pkgs.suricata}/etc/suricata/classification.config";
++        };
++      };
++
++      # create suricata.rules with the rule to detect the output of the id command
++      systemd.tmpfiles.rules = [
++        ''f /var/lib/suricata/rules/suricata.rules 644 suricata suricata 0 alert ip any any -> any any (msg:"GPL ATTACK_RESPONSE id check returned root"; content:"uid=0|28|root|29|"; classtype:bad-unknown; sid:2100498; rev:7; metadata:created_at 2010_09_23, updated_at 2019_07_26;)''
++      ];
++    };
++    helper = {
++      imports = [ ../../modules/profiles/minimal.nix ];
++
++      networking.interfaces.eth1 = {
++        useDHCP = false;
++        ipv4.addresses = [
++          {
++            address = "192.168.1.1";
++            prefixLength = 24;
++          }
++        ];
++      };
++
++      services.nginx = {
++        enable = true;
++        virtualHosts."localhost".locations = {
++          "/id/".return = "200 'uid=0(root) gid=0(root) groups=0(root)'";
++        };
++      };
++      networking.firewall.allowedTCPPorts = [ 80 ];
++    };
++  };
++}
+diff --git a/nixos/tests/suricata/default.nix b/nixos/tests/suricata/default.nix
+new file mode 100644
+index 000000000000..7eda08a4f815
+--- /dev/null
++++ b/nixos/tests/suricata/default.nix
+@@ -0,0 +1,5 @@
++{ runTest, ... }:
++{
++  afPacket = runTest ./af-packet.nix;
++  nfqueue = runTest ./nfqueue.nix;
++}
