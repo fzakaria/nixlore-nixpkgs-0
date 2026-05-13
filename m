@@ -1,19 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marktext: fix build
-Date: Wed, 13 May 2026 03:49:15 +0000
-Message-ID: <519620.r4278093153@nixpkgs.nixlore.dev>
-In-Reply-To: <519620@nixpkgs.nixlore.dev>
-References: <519620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] stdenv/problems: only run problem if it's not ignored
+Date: Wed, 13 May 2026 04:00:36 +0000
+Message-ID: <519600.r4278141625@nixpkgs.nixlore.dev>
+In-Reply-To: <519600@nixpkgs.nixlore.dev>
+References: <519600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519620#pullrequestreview-4278093153
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519600#pullrequestreview-4278141625
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixes https://hydra.nixos.org/build/328707844, ZHF #516381
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 3021 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
