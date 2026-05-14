@@ -1,80 +1,54 @@
-From: "Random-Scientist" <Random-Scientist@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: KeePassXC: No hardware key (yubikey) option on darwin
-Date: Thu, 14 May 2026 22:15:05 +0000
-Message-ID: <520227@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] redlib: add ryand56 as maintainer
+Date: Thu, 14 May 2026 22:15:06 +0000
+Message-ID: <520226.patch.75542d7d227b@nixpkgs.nixlore.dev>
+In-Reply-To: <520226@nixpkgs.nixlore.dev>
+References: <520226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520227
-X-GitHub-Login: Random-Scientist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520226/commits/75542d7d227baeafc549bec802425462f25904c7
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.05)
-
-### Describe the bug
-
-KeePassXC as installed by nixpkgs on darwin doesn't seem to have support for hardware keys enabled.
-
-### Steps to reproduce
-
-* Install KeePassXC from nixpkgs on darwin (in my case through home manager but i doubt a system installation is any different)
-* Observe lack of hardware key support.
-
-### Expected behaviour
-
-hardware key options to be present as documented by KeePassXC.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-This may be a duplicate of #241103 but i am confident enough that it isn't to open a separate issue (talking to a USB device seems a lot more doable without codesigning compared to talking to a proprietary apple authentication api)
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.4.0, macOS 26.4.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.34.7+1`
- - nixpkgs: `/nix/store/vp1i814m5cqfzh22bl76s1k9bc8iikkv-source`
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-@SigmaSquadron
-@ryand56
 ---
+ nixos/tests/redlib.nix             | 9 ++++-----
+ pkgs/by-name/re/redlib/package.nix | 1 +
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/520227
+diff --git a/nixos/tests/redlib.nix b/nixos/tests/redlib.nix
+index 3046f074e084..205b9c644b2f 100644
+--- a/nixos/tests/redlib.nix
++++ b/nixos/tests/redlib.nix
+@@ -1,14 +1,13 @@
+-{ lib, pkgs, ... }:
++{ pkgs, ... }:
+ let
+   certs = import redlib/snakeoil-certs.nix;
+   redditDomain = certs.domain;
+ in
+ {
+   name = "redlib";
+-  meta.maintainers = with lib.maintainers; [
+-    bpeetz
+-    Guanran928
+-  ];
++  meta = {
++    inherit (pkgs.redlib.meta) maintainers;
++  };
+ 
+   nodes.machine = {
+     # The test will hang if Redlib can't initialize its OAuth client, so we
+diff --git a/pkgs/by-name/re/redlib/package.nix b/pkgs/by-name/re/redlib/package.nix
+index 0de882b4a269..50fadabf6514 100644
+--- a/pkgs/by-name/re/redlib/package.nix
++++ b/pkgs/by-name/re/redlib/package.nix
+@@ -89,6 +89,7 @@ rustPlatform.buildRustPackage {
+     maintainers = with lib.maintainers; [
+       bpeetz
+       Guanran928
++      ryand56
+     ];
+   };
+ }
