@@ -1,17 +1,29 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wcslib: 8.6 -> 8.7
-Date: Thu, 14 May 2026 21:14:21 +0000
-Message-ID: <519417.r4293479807@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 21:33:03 +0000
+Message-ID: <519417.c4454911834@nixpkgs.nixlore.dev>
 In-Reply-To: <519417@nixpkgs.nixlore.dev>
 References: <519417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519417#pullrequestreview-4293479807
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519417#issuecomment-4454911834
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@returntoreality wants to merge this PR.
 
-Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: returntoreality is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
