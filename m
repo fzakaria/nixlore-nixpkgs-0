@@ -1,15 +1,17 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "x0ba" <x0ba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut: init at 3.68.0
-Date: Thu, 14 May 2026 01:56:21 +0000
-Message-ID: <519226.c4446726195@nixpkgs.nixlore.dev>
-In-Reply-To: <519226@nixpkgs.nixlore.dev>
-References: <519226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crimson, raleway, geist-font: use installFonts hook
+Date: Thu, 14 May 2026 02:00:39 +0000
+Message-ID: <519116.r4286725740@nixpkgs.nixlore.dev>
+In-Reply-To: <519116@nixpkgs.nixlore.dev>
+References: <519116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519226#issuecomment-4446726195
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519116#pullrequestreview-4286725740
+X-GitHub-Login: x0ba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee you seem to care about this package a lot, would you like to be on the maintainers list?
+Approved.
+
+Reviewed-by: x0ba <x0ba@users.noreply.github.com>
