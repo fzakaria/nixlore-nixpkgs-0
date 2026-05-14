@@ -1,19 +1,28 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "ztzg" <ztzg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otpclient: 4.2.0 -> 5.1.1; libcotp: 3.1.1 -> 4.1.0
-Date: Wed, 13 May 2026 19:29:30 +0000
-Message-ID: <514497.r4284742643@nixpkgs.nixlore.dev>
-In-Reply-To: <514497@nixpkgs.nixlore.dev>
-References: <514497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mergerfs: 2.41.1 -> 2.42.0
+Date: Thu, 14 May 2026 07:28:06 +0000
+Message-ID: <514409.c4448621902@nixpkgs.nixlore.dev>
+In-Reply-To: <514409@nixpkgs.nixlore.dev>
+References: <514409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514497#pullrequestreview-4284742643
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514409#issuecomment-4448621902
+X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @makefu,
 
-Works. LGTM. Tested with a few temporary OAUTH secrets.
+> it seems like the official source has overwritten the package (new hash)
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Indeed:
+``` nix
+:l <nixpkgs>
+
+src = fetchFromGitHub { owner = "trapexit"; repo = "mergerfs"; rev = "2.42.0"; sha256 = "sha256-yDICW/iEExvUuuPV6EAd7KRcsHntkrsv9042NnZP/MU="; }
+# error: hash mismatch in fixed-output derivation '/nix/store/r3lxz2cxsd67k348nbsz05r85kkgxknc-source.drv':
+#          specified: sha256-yDICW/iEExvUuuPV6EAd7KRcsHntkrsv9042NnZP/MU=
+#             got:    sha256-FTkJpZkrU9ALMnmeqh1w9r46x4Waq30lA8yAHg3Y54s=
+```
+I expect the `FTkJ...` one to be okay, but will check with @trapexit.
