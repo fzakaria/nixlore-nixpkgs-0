@@ -1,74 +1,47 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anonymousoverflow: init at 1.14.1
-Date: Thu, 14 May 2026 04:26:28 +0000
-Message-ID: <520004.patch.6beef34f4e76@nixpkgs.nixlore.dev>
-In-Reply-To: <520004@nixpkgs.nixlore.dev>
-References: <520004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gothub: init at 0-unstable-2026-10-14
+Date: Thu, 14 May 2026 04:27:14 +0000
+Message-ID: <520005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520004/commits/6beef34f4e76cb495e2bedb4680ba64be645c605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520005
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (gpt-6-luna)
----
- pkgs/by-name/an/anonymousoverflow/package.nix | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/an/anonymousoverflow/package.nix
 
-diff --git a/pkgs/by-name/an/anonymousoverflow/package.nix b/pkgs/by-name/an/anonymousoverflow/package.nix
-new file mode 100644
-index 000000000000..7319cf20081d
---- /dev/null
-+++ b/pkgs/by-name/an/anonymousoverflow/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  makeWrapper,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "anonymousoverflow";
-+  version = "1.14.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "httpjamesm";
-+    repo = "AnonymousOverflow";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QhxvIgFGFLfLg4Oh+FjfzNajBYTmabDw0GMdVFvUMsw=";
-+  };
-+
-+  vendorHash = "sha256-P3kUGFJhj/pTNeVTwtg4IqhoHBH9rROfkr+ZsrUtmdo=";
-+
-+  subPackages = [ "." ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  postInstall = ''
-+    install -d $out/share/anonymousoverflow
-+    cp -r templates public $out/share/anonymousoverflow/
-+
-+    wrapProgram $out/bin/anonymousoverflow \
-+      --chdir "$out/share/anonymousoverflow"
-+  '';
-+
-+  meta = {
-+    description = "Privacy-friendly alternative frontend for Stack Overflow";
-+    longDescription = ''
-+      AnonymousOverflow is a lightweight server-side rendered frontend for
-+      Stack Overflow threads that proxies requests through the instance.
-+    '';
-+    homepage = "https://github.com/httpjamesm/AnonymousOverflow";
-+    changelog = "https://github.com/httpjamesm/AnonymousOverflow/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+    mainProgram = "anonymousoverflow";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520005
+base-commit: 9d642f0bbd45854a59f12d5ad42ef51610a40526
