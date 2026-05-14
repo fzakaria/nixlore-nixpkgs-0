@@ -1,45 +1,39 @@
-From: "TorosFanny" <TorosFanny@users.noreply.github.com>
+From: "QS" <kaersagen@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_freecad:_fix_crash_on_GNOME/Wayland_when_opening/sa?= =?utf-8?q?ving_files_by_addi=E2=80=A6?=
-Date: Thu, 14 May 2026 07:48:34 +0000
-Message-ID: <520037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: fix crash on GNOME/Wayland when opening/saving files by adding GSettings schemas to XDG_DATA_DIRS
+Date: Thu, 14 May 2026 07:48:35 +0000
+Message-ID: <520037.patch.5b7ff1e07e61@nixpkgs.nixlore.dev>
+In-Reply-To: <520037@nixpkgs.nixlore.dev>
+References: <520037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520037/commits/5b7ff1e07e61cc7c85551db3ac06b7880fa028aa
 X-GitHub-Login: TorosFanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### **Summary**
-
-This PR fixes a critical issue where FreeCAD crashes or hangs on GNOME (specifically in Wayland sessions) whenever a file dialog is triggered (e.g., "Open", "Save", or "Save As"). 
-
-#### **Root Cause**
-
-The crash is caused by the absence of GSettings schemas in the application's environment. When FreeCAD (a Qt application) attempts to invoke the system's file portal or GTK-based dialogs, the underlying GLib/GTK libraries fail to find necessary configuration metadata (schemas), leading to a deadlock or segmentation fault. 
-
-#### **Changes**
-
-* Modified `qtWrapperArgs` in `pkgs/applications/science/geometry/freecad/package.nix`. 
-
-* Prefixed `XDG_DATA_DIRS` with the paths to `gsettings-desktop-schemas` and `gtk3`. 
-
-* Added `gsettings-desktop-schemas` and `gtk3` to the package dependencies to ensure schema availability. 
-
-#### **Technical Details**
-
-The following environment variable is now injected into the FreeCAD wrapper:
-
-```bash
---prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}"
-
-```
-
-#### **Verification**
-
-* **Environment**: NixOS 26.05/Unstable, GNOME 49.4 (Wayland).
-* **Result**: Successfully opened and saved files without any UI hangs or terminal errors. Font sizes and icon scales remain consistent with the default Qt behavior.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520037
-base-commit: 62b115397ad52504108116da8e005821e4632185
+ pkgs/by-name/fr/freecad/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+index 5e04316c6f8d..aad2856dacbe 100644
+--- a/pkgs/by-name/fr/freecad/package.nix
++++ b/pkgs/by-name/fr/freecad/package.nix
+@@ -30,6 +30,8 @@
+   nix-update-script,
+   gmsh,
+   which,
++  gtk3,
++  gsettings-desktop-schemas,
+ }:
+ let
+   pythonDeps = with python3Packages; [
+@@ -127,6 +129,7 @@ freecad-utils.makeCustomizable (
+         "--set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1"
+         "--prefix PATH : ${binPath}"
+         "--prefix PYTHONPATH : ${python3Packages.makePythonPath pythonDeps}"
++        "--prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}"
+       ];
+ 
+     postFixup = ''
