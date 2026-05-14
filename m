@@ -1,15 +1,15 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-lsp: init at 0.1.18
-Date: Fri, 08 May 2026 05:28:32 +0000
-Message-ID: <447175.c4403622235@nixpkgs.nixlore.dev>
-In-Reply-To: <447175@nixpkgs.nixlore.dev>
-References: <447175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uncompyle6: 3.9.2 -> 3.9.3
+Date: Thu, 14 May 2026 12:30:23 +0000
+Message-ID: <447237.c4450660083@nixpkgs.nixlore.dev>
+In-Reply-To: <447237@nixpkgs.nixlore.dev>
+References: <447237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447175#issuecomment-4403622235
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447237#issuecomment-4450660083
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest is now 0.3.0
+`master` is on 3.9.3 now.
