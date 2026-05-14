@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-zsh-plugin: 1.0.0-unstable-2026-03-03 -> 1.0.0-unstable-2026-05-06
-Date: Thu, 14 May 2026 08:33:19 +0000
-Message-ID: <520043.c4449045978@nixpkgs.nixlore.dev>
-In-Reply-To: <520043@nixpkgs.nixlore.dev>
-References: <520043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gits: init at 0.1.0
+Date: Thu, 14 May 2026 08:35:06 +0000
+Message-ID: <520033.r4288514085@nixpkgs.nixlore.dev>
+In-Reply-To: <520033@nixpkgs.nixlore.dev>
+References: <520033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520043#issuecomment-4449045978
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520033#pullrequestreview-4288514085
+X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01 wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hatch01 is a maintainer of all touched packages on the master branch.
+I don't wanna offend you, but the project seems quite immature, as you began developing the program two weeks ago, and I am not sure whether it will have enough users to have it in the nixpkgs repo. There is a cost to adding a package, specifically maintaining, which you seem to volunteer to handle, and CI, building and caching binaries.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Shouldn't this maybe rather be published in the [Nix User Repository (NUR)](https://github.com/nix-community/nur)?
+
+_Note that this comment is based on [pkgs/README.md#quick-start-to-adding-a-package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package)._
