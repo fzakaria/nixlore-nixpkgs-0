@@ -1,15 +1,44 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: increase maxSilent timeout
-Date: Thu, 14 May 2026 08:43:26 +0000
-Message-ID: <519323.merged.1778748206@nixpkgs.nixlore.dev>
-In-Reply-To: <519323@nixpkgs.nixlore.dev>
-References: <519323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: init at 3.68.0
+Date: Thu, 14 May 2026 10:06:34 +0000
+Message-ID: <519226.rc3240609583@nixpkgs.nixlore.dev>
+In-Reply-To: <519226.rc3238283501@nixpkgs.nixlore.dev>
+References: <519226@nixpkgs.nixlore.dev> <519226.rc3238283501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519323
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519226#discussion_r3240609583
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f02303e9e8e34d0d1a23dbcb2cf43a84322b10fa.
+> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+> @@ -0,0 +1,176 @@
+> [...]
+> +    done
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  __structuredAttrs = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+Packages who uses `fetchYarnBerryDeps` does not necessarily have `missing-hashes.json`. There are currently 8 packages with `missing-hashes.json` and uses `nix-update-script` in their `passthru.updateScript`.
+
+```console
+$ rg -l fetchYarnBerryDeps | wc -l
+50
+$ rg -l fetchYarnBerryDeps | xargs rg -l updateScript | wc -l
+23
+$ rg -l fetchYarnBerryDeps | xargs rg -l updateScript | xargs rg -l nix-update-script | wc -l
+12
+$ rg -l fetchYarnBerryDeps | xargs -I% find % -exec bash -c 'test -f "$(dirname {})/missing-hashes.json"' \; -print | wc -l
+35
+$ rg -l fetchYarnBerryDeps | xargs -I% find % -exec bash -c 'test -f "$(dirname {})/missing-hashes.json"' \; -print | xargs rg -l updateScript | wc -l
+18
+$ rg -l fetchYarnBerryDeps | xargs -I% find % -exec bash -c 'test -f "$(dirname {})/missing-hashes.json"' \; -print | xargs rg -l updateScript | xargs rg -l nix-update-script | wc -l
+8
+```
+
+Thank you for teaching me how to `rg`! It's a lot faster than `find` and `grep`.
