@@ -1,34 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extra-cmake-modules: mark as dropped
-Date: Thu, 14 May 2026 14:03:35 +0000
-Message-ID: <520098.c4451375052@nixpkgs.nixlore.dev>
-In-Reply-To: <520098@nixpkgs.nixlore.dev>
-References: <520098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: 4.4.2 -> 4.4.3
+Date: Thu, 14 May 2026 14:04:30 +0000
+Message-ID: <520104.c4451382472@nixpkgs.nixlore.dev>
+In-Reply-To: <520104@nixpkgs.nixlore.dev>
+References: <520104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520098#issuecomment-4451375052
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520104#issuecomment-4451382472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix build -vLf . extra-cmake-modules
-error:
-       … while evaluating a branch condition
-         at /home/scrumplex/Projects/nixpkgs/pkgs/top-level/aliases.nix:27:5:
-           26|     alias:
-           27|     if alias.recurseForDerivations or false then
-             |     ^
-           28|       lib.removeAttrs alias [ "recurseForDerivations" ]
+@erichelgeson wants to merge this PR.
 
-       … while calling the 'throw' builtin
-         at /home/scrumplex/Projects/nixpkgs/pkgs/top-level/aliases.nix:202:5:
-          201|     name:
-          202|     throw (
-             |     ^
-          203|       ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: erichelgeson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: erichelgeson is a maintainer of all touched packages on the master branch.
 
-       error: The libsForQt5.extra-cmake-modules package and the corresponding top-level extra-cmake-modules alias have been removed, as KDE Gear 5 and Plasma 5 have reached end of life.
-       Please explicitly use kdePackages.extra-cmake-modules for the latest Qt 6-based version.
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
