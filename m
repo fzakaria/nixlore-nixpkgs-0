@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerouting: 2.2.3 -> 2.2.4
-Date: Thu, 14 May 2026 18:31:09 +0000
-Message-ID: <520167.patch.b14790d418a8@nixpkgs.nixlore.dev>
-In-Reply-To: <520167@nixpkgs.nixlore.dev>
-References: <520167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quota-tracker: init at 0.1.35
+Date: Thu, 14 May 2026 18:32:31 +0000
+Message-ID: <520142.rc3243462441@nixpkgs.nixlore.dev>
+In-Reply-To: <520142.patch.1f624a4f1c39@nixpkgs.nixlore.dev>
+References: <520142@nixpkgs.nixlore.dev> <520142.patch.1f624a4f1c39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520167/commits/b14790d418a8832e55ec65b3e14064958c0ced2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520142#discussion_r3243462441
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freerouting/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -27611,6 +27611,11 @@
+>      githubId = 42005990;
+>      name = "Ali Mohammadzadeh";
+>    };
+> +  Thomas97460 = {
+> +    github = "Thomas97460";
+> +    githubId = 114427689;
+> +    name = "Thomas Collet";
+> +  };
 
-diff --git a/pkgs/by-name/fr/freerouting/package.nix b/pkgs/by-name/fr/freerouting/package.nix
-index 54ec58a700dd..b97c5dc1653f 100644
---- a/pkgs/by-name/fr/freerouting/package.nix
-+++ b/pkgs/by-name/fr/freerouting/package.nix
-@@ -32,13 +32,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerouting";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "freerouting";
-     repo = "freerouting";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e9aqMYvWp/xfY+g5viH4vyOfl/JhNxMIIUKTy/8aIXs=";
-+    hash = "sha256-stsU8QwXSrjVpEeMhgrbAKfjIzTDF32uVxluBTbF7ag=";
-   };
- 
-   gradleBuildTask = "dist";
+youll have to put this into a separate commit
