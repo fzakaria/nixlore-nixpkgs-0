@@ -1,41 +1,46 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _64gram: 1.2.1 -> 1.2.2
-Date: Thu, 14 May 2026 21:06:38 +0000
-Message-ID: <520208.patch.1f5efb34d711@nixpkgs.nixlore.dev>
-In-Reply-To: <520208@nixpkgs.nixlore.dev>
-References: <520208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mopidy-iris: build from source, turn off Google Analytics per default
+Date: Thu, 14 May 2026 21:10:42 +0000
+Message-ID: <520209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520208/commits/1f5efb34d7116e0e704a9ca9576a1688bea07fbe
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TDesktop-x64/tdesktop/compare/v1.2.1...v1.2.2
+## Things done
 
-Changelog: https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.2
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/_6/_64gram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index fbc065a082ea..0e3db0701cb7 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -10,13 +10,13 @@ telegram-desktop.override {
-   inherit withWebkit;
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
-     pname = "64gram-unwrapped";
--    version = "1.2.1";
-+    version = "1.2.2";
- 
-     src = fetchFromGitHub {
-       owner = "TDesktop-x64";
-       repo = "tdesktop";
-       tag = "v${version}";
--      hash = "sha256-C3DpwMF+0P2YKLG+USZMrBqRmfTSoF82YPMAgj33L+Y=";
-+      hash = "sha256-qT7GQCqIaEZmbtFeoWMChUX6J8uqs/+UZYi0YoBIYDY=";
-       fetchSubmodules = true;
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/520209
+base-commit: 1dd78788796b7ada8d1430694cc8198b6852b15d
