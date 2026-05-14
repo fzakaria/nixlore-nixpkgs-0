@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "RavingGrob" <RavingGrob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: fix cross compilation
-Date: Wed, 13 May 2026 22:00:31 +0000
-Message-ID: <518426.r4285676289@nixpkgs.nixlore.dev>
-In-Reply-To: <518426@nixpkgs.nixlore.dev>
-References: <518426@nixpkgs.nixlore.dev>
+Subject: Re: steam: firmware updater can not update steam controller (2026)
+Date: Thu, 14 May 2026 00:21:33 +0000
+Message-ID: <518150.c4446240820@nixpkgs.nixlore.dev>
+In-Reply-To: <518150@nixpkgs.nixlore.dev>
+References: <518150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518426#pullrequestreview-4285676289
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518150#issuecomment-4446240820
+X-GitHub-Login: RavingGrob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+For those who may be confused as to why programs.steam settings just don't seem to work; you can't have declared steam in environment.systemPackages as well... that overrides programs.steam settings.
