@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "baconpaul" <baconpaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: fix darwin build
-Date: Thu, 14 May 2026 20:49:23 +0000
-Message-ID: <519887.c4454614662@nixpkgs.nixlore.dev>
-In-Reply-To: <519887@nixpkgs.nixlore.dev>
-References: <519887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ob-xf: set strictDeps and __structuredAttrs
+Date: Thu, 14 May 2026 20:58:12 +0000
+Message-ID: <519933.c4454678670@nixpkgs.nixlore.dev>
+In-Reply-To: <519933@nixpkgs.nixlore.dev>
+References: <519933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519887#issuecomment-4454614662
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519933#issuecomment-4454678670
+X-GitHub-Login: baconpaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked the homebrew formula, and didn't spot anything there: https://github.com/Homebrew/homebrew-core/blob/ce6c9df7c516fd75215106df38991524b4aec702/Formula/n/notmuch.rb
+Juce includes curl if present but doesn’t if not. We tell it to not use it even if present 
 
-Maybe this is an issue with our Darwin stdenv?
+so your option to make it available but the synth will be unchanged if it’s not there or there
