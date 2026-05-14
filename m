@@ -1,96 +1,39 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] passepartout: 3.12.2
-Date: Thu, 14 May 2026 17:04:26 +0000
-Message-ID: <520151.patch.20f3df673ae4@nixpkgs.nixlore.dev>
-In-Reply-To: <520151@nixpkgs.nixlore.dev>
-References: <520151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macaulay2: add patch to remove bad test on aarch64
+Date: Thu, 14 May 2026 17:08:50 +0000
+Message-ID: <520114.c4452910921@nixpkgs.nixlore.dev>
+In-Reply-To: <520114@nixpkgs.nixlore.dev>
+References: <520114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520151/commits/20f3df673ae4d9215a52c56fdd8b50d1e6d6af68
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520114#issuecomment-4452910921
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (gpt-6-luna)
----
- pkgs/by-name/pa/passepartout/package.nix | 70 ++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/pa/passepartout/package.nix
+## `nixpkgs-review` result for [#520114](https://github.com/NixOS/nixpkgs/pull/520114)
 
-diff --git a/pkgs/by-name/pa/passepartout/package.nix b/pkgs/by-name/pa/passepartout/package.nix
-new file mode 100644
-index 000000000000..ecd9a8b9dbd8
---- /dev/null
-+++ b/pkgs/by-name/pa/passepartout/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  nix-update-script,
-+  _7zz,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "passepartout";
-+  version = "3.12.2";
-+
-+  src = fetchurl (
-+    {
-+      aarch64-darwin = {
-+        url = "https://github.com/partout-io/passepartout/releases/download/v${finalAttrs.version}/Passepartout.arm64.dmg";
-+        hash = "sha256-92F/GCl8fvrPIaaiTepdPeR2iQruYEslqJTavR9SNEU=";
-+      };
-+      x86_64-darwin = {
-+        url = "https://github.com/partout-io/passepartout/releases/download/v${finalAttrs.version}/Passepartout.x86_64.dmg";
-+        hash = "sha256-xHX2/EcvvI7AgZCDGI0xDJys3npLMyjDqXLLPeg8t/0=";
-+      };
-+    }
-+    .${stdenvNoCC.hostPlatform.system}
-+      or (throw "passepartout-${finalAttrs.version}: unsupported system ${stdenvNoCC.hostPlatform.system}")
-+  );
-+
-+  sourceRoot = ".";
-+
-+  # Fetching from source, as requires Swift 6 compiler
-+  # TODO: Switch to from-source build, targeting all platforms, when Swift 6 lands.
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ _7zz ];
-+
-+  # APFS format is unsupported by undmg.
-+  # Avoid extracting macOS extended attributes as files inside the app bundle.
-+  unpackCmd = "7zz x -snld -xr'!*:com.apple.*' $curSrc";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/Applications" "$out/bin"
-+    cp -R Passepartout.app "$out/Applications"
-+    ln -s "$out/Applications/Passepartout.app/Contents/MacOS/Passepartout" "$out/bin/passepartout"
-+
-+    runHook postInstall
-+  '';
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "VPN client for OpenVPN and WireGuard";
-+    longDescription = ''
-+      Passepartout is a VPN client for Apple platforms with support for
-+      OpenVPN, WireGuard, on-demand rules, custom DNS and proxy settings,
-+      custom routing, and provider presets.
-+    '';
-+    homepage = "https://passepartoutvpn.app/";
-+    changelog = "https://github.com/partout-io/passepartout/releases/tag/v${finalAttrs.version}";
-+    downloadPage = "https://github.com/partout-io/passepartout/releases";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "passepartout";
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+    platforms = lib.platforms.darwin;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520114 -p macaulay2.tests.core -p macaulay2.tests.all-packages`
+Commit: [`0628ac92c92b95ddaa7f57f8443e7fa2342a4f42`](https://github.com/NixOS/nixpkgs/commit/0628ac92c92b95ddaa7f57f8443e7fa2342a4f42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0628ac92c92b95ddaa7f57f8443e7fa2342a4f42..pull/520114/head))
+Merge: [`888dacfa1ec4a3aae8953964f58e5edf931583e0`](https://github.com/NixOS/nixpkgs/commit/888dacfa1ec4a3aae8953964f58e5edf931583e0)
+
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/25868688177
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- macaulay2.tests.all-packages
+- macaulay2.tests.core
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- macaulay2.tests.all-packages
+- macaulay2.tests.core
