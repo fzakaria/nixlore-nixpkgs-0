@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-generate-config: substitute bcachefs
-Date: Thu, 14 May 2026 00:01:48 +0000
-Message-ID: <510314.merged.1778716908@nixpkgs.nixlore.dev>
-In-Reply-To: <510314@nixpkgs.nixlore.dev>
-References: <510314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssimulacra2: fix build
+Date: Thu, 14 May 2026 11:20:52 +0000
+Message-ID: <510189.c4450213552@nixpkgs.nixlore.dev>
+In-Reply-To: <510189@nixpkgs.nixlore.dev>
+References: <510189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510314
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510189#issuecomment-4450213552
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2cbff54512c924408409cd4ce9924ff62bc4da61.
+@viraptor FYI, the pinned `libhwy-0.15.0` never built on Hydra: https://hydra.nixos.org/build/327619162
+
+OfBorg also shows the failure: https://github.com/NixOS/nixpkgs/runs/71454828170
