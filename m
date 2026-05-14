@@ -1,15 +1,27 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethack: 3.6.7 -> 5.0.0
-Date: Thu, 14 May 2026 14:17:40 +0000
-Message-ID: <516017.c4451489393@nixpkgs.nixlore.dev>
-In-Reply-To: <516017@nixpkgs.nixlore.dev>
-References: <516017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/network-interfaces: remove network-setup [v2]
+Date: Thu, 14 May 2026 14:24:49 +0000
+Message-ID: <515773.rc3242012879@nixpkgs.nixlore.dev>
+In-Reply-To: <515773.patch.ff3a0a4565cf@nixpkgs.nixlore.dev>
+References: <515773@nixpkgs.nixlore.dev> <515773.patch.ff3a0a4565cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516017#issuecomment-4451489393
-X-GitHub-Login: DaGenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515773#discussion_r3242012879
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I completed some basic testing on my branch above: I cross compiled the curses build from x86_64 to riscv64 and tested that the resulting binary would run on riscv64 hardware. I also compiled and ran the curses and QT builds on aarch64-darwin.
+> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+> @@ -888,9 +888,18 @@ let
+> [...]
+> -      KERNEL=="tun", TAG+="systemd"
+> -    '';
+> +    services.udev.extraRules = lib.concatStringsSep "\n" (
+> +      [ ''KERNEL=="tun", TAG+="systemd"'' ]
+> +      # This creates a udev rule to start each service with a WantedBy
+> +      # dependency on a device unit. It's needed because if the service
+> +      # unit is loaded in stage 2 but its device was already up by
+> +      # stage 1, systemd will not automatically start it.
+
+Well, this should have *replaced* those `wantedBy = [ ... deviceUnit ];` things, shouldn't it?
