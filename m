@@ -1,21 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf: catch OSError for compressed ELF parsing failures
-Date: Thu, 14 May 2026 10:32:40 +0000
-Message-ID: <519339.r4289231637@nixpkgs.nixlore.dev>
-In-Reply-To: <519339@nixpkgs.nixlore.dev>
-References: <519339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: init at 3.68.0
+Date: Thu, 14 May 2026 11:38:39 +0000
+Message-ID: <519226.rc3241056124@nixpkgs.nixlore.dev>
+In-Reply-To: <519226.rc3237416751@nixpkgs.nixlore.dev>
+References: <519226@nixpkgs.nixlore.dev> <519226.rc3237416751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519339#pullrequestreview-4289231637
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519226#discussion_r3241056124
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+> @@ -0,0 +1,176 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  yarn-berry_4,
+> +  nodejs_24,
+> +  electron_39,
 
-Changes LGTM
-
-I think I'd love to have some tests for this, but we can work on that in a follow-up PR
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+That makes sense.
