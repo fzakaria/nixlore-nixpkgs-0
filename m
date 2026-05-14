@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runpodctl: 2.2.0 -> 2.3.0
+Subject: Re: [PATCH 0/1] talhelper: 3.1.9 -> 3.1.10
 Date: Thu, 14 May 2026 19:34:28 +0000
-Message-ID: <519989.merged.1778787268@nixpkgs.nixlore.dev>
-In-Reply-To: <519989@nixpkgs.nixlore.dev>
-References: <519989@nixpkgs.nixlore.dev>
+Message-ID: <519991.merged.1778787268@nixpkgs.nixlore.dev>
+In-Reply-To: <519991@nixpkgs.nixlore.dev>
+References: <519991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519991
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b906791e3771998da81e3bfbead9072a0f93cdf.
+Merged into master as d5c537d4182bf128ef9478efcb8004e2675a4199.
