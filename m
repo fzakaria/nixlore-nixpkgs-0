@@ -1,29 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: 4.4.2 -> 4.4.3
-Date: Thu, 14 May 2026 14:04:30 +0000
-Message-ID: <520104.c4451382472@nixpkgs.nixlore.dev>
-In-Reply-To: <520104@nixpkgs.nixlore.dev>
-References: <520104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix `juce.projucerHook` and propagate common dependencies; init `plasma` at 1.2.1
+Date: Thu, 14 May 2026 14:04:50 +0000
+Message-ID: <520105.c4451385254@nixpkgs.nixlore.dev>
+In-Reply-To: <520105@nixpkgs.nixlore.dev>
+References: <520105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520104#issuecomment-4451382472
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520105#issuecomment-4451385254
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erichelgeson wants to merge this PR.
+## `nixpkgs-review` result for [#520105](https://github.com/NixOS/nixpkgs/pull/520105)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: erichelgeson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: erichelgeson is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 520105`
+Commit: [`29eab8eebf91ec1c8be226830dd41036fb113635`](https://github.com/NixOS/nixpkgs/commit/29eab8eebf91ec1c8be226830dd41036fb113635) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29eab8eebf91ec1c8be226830dd41036fb113635..pull/520105/head))
+Merge: [`f0b8bab62e45a190236068354418dbe434e32069`](https://github.com/NixOS/nixpkgs/commit/f0b8bab62e45a190236068354418dbe434e32069)
+
+Logs: https://github.com/bandithedoge/nixpkgs-review-gha/actions/runs/25863920063
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plasma
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plasma
