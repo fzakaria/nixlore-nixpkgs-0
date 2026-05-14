@@ -1,15 +1,22 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plezy: add opt-in workaround for aarch64-linux 16K page size bug
-Date: Thu, 14 May 2026 17:02:40 +0000
-Message-ID: <519986.c4452854860@nixpkgs.nixlore.dev>
-In-Reply-To: <519986@nixpkgs.nixlore.dev>
-References: <519986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unity-test: fix clang build
+Date: Thu, 14 May 2026 17:06:24 +0000
+Message-ID: <520032.r4291859093@nixpkgs.nixlore.dev>
+In-Reply-To: <520032@nixpkgs.nixlore.dev>
+References: <520032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519986#issuecomment-4452854860
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520032#pullrequestreview-4291859093
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait I forgot to turn on the option.
+Approved.
+
+Yeah squash unity linting failure is a thorn in my side. I've mainly been hoping upstream will do it for me 
+https://github.com/ThrowTheSwitch/Unity/issues/828
+
+But yeah looks good
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
