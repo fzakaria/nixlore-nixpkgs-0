@@ -1,88 +1,57 @@
 From: "bandithedoge" <bandithedoge@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] juce.projucerHook: add `--fix-missing-dependencies` and propagate common deps
-Date: Thu, 14 May 2026 13:51:16 +0000
-Message-ID: <520105.patch.cff23eea6f68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] plasma: init at 1.2.1
+Date: Thu, 14 May 2026 13:51:17 +0000
+Message-ID: <520105.patch.8fb5ecd1c09b@nixpkgs.nixlore.dev>
 In-Reply-To: <520105@nixpkgs.nixlore.dev>
 References: <520105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520105/commits/cff23eea6f68f2f5e0791e14c01fe74c87789e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520105/commits/8fb5ecd1c09b94b37b48a91193ed86a6554a4ef4
 X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/juce/projucer-hook.sh |  4 +--
- pkgs/by-name/ju/juce/projucerHook.nix | 37 +++++++++++++++++++++++++--
- 2 files changed, 37 insertions(+), 4 deletions(-)
+ pkgs/by-name/pl/plasma/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plasma/package.nix
 
-diff --git a/pkgs/by-name/ju/juce/projucer-hook.sh b/pkgs/by-name/ju/juce/projucer-hook.sh
-index 26db22a9d768..95c6aac96244 100644
---- a/pkgs/by-name/ju/juce/projucer-hook.sh
-+++ b/pkgs/by-name/ju/juce/projucer-hook.sh
-@@ -5,11 +5,11 @@ set -e
- projucerConfigurePhase() {
-   runHook preConfigure
- 
--  Projucer --set-global-search-path linux defaultJuceModulePath @src@/modules
-+  Projucer --set-global-search-path linux defaultJuceModulePath @juce@/modules
-   if [ -n "${jucerUserModules-}" ]; then
-     Projucer --set-global-search-path linux defaultUserModulePath "$jucerUserModules"
-   fi
--  Projucer --resave "${jucerFile:-$pname.jucer}"
-+  Projucer --resave "${jucerFile:-$pname.jucer}" --fix-missing-dependencies
- 
-   runHook postConfigure
- }
-diff --git a/pkgs/by-name/ju/juce/projucerHook.nix b/pkgs/by-name/ju/juce/projucerHook.nix
-index 380c2be39d05..3896d37d6052 100644
---- a/pkgs/by-name/ju/juce/projucerHook.nix
-+++ b/pkgs/by-name/ju/juce/projucerHook.nix
-@@ -1,11 +1,44 @@
- {
-   makeSetupHook,
-   lib,
--  callPackage,
+diff --git a/pkgs/by-name/pl/plasma/package.nix b/pkgs/by-name/pl/plasma/package.nix
+new file mode 100644
+index 000000000000..c5f06808c147
+--- /dev/null
++++ b/pkgs/by-name/pl/plasma/package.nix
+@@ -0,0 +1,32 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
 +  juce,
-+  writableTmpDirAsHomeHook,
-+  alsa-lib,
-+  curl,
-+  gtk3,
-+  libGL,
-+  libx11,
-+  libxcursor,
-+  libxext,
-+  libxinerama,
-+  libxrandr,
-+  pkg-config,
-+  webkitgtk_4_1,
- }:
- makeSetupHook {
-   name = "projucer-hook";
--  propagatedBuildInputs = [ (callPackage ./package.nix { }) ];
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "plasma";
++  version = "1.2.1";
++  __structuredAttrs = true;
 +
-+  propagatedBuildInputs = [
-+    juce
-+    writableTmpDirAsHomeHook
-+    pkg-config
-+  ];
++  src = fetchFromGitHub {
++    owner = "Dimethoxy";
++    repo = "Plasma";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-XfHYGZRgZ2fuVIasp4CSnwmO/MW254b6fgFAQmVug2Q=";
++  };
 +
-+  depsTargetTargetPropagated = [
-+    alsa-lib
-+    curl
-+    gtk3
-+    libGL
-+    libx11
-+    libxcursor
-+    libxext
-+    libxinerama
-+    libxrandr
-+    webkitgtk_4_1
-+  ];
++  strictDeps = true;
 +
-+  substitutions.juce = juce.src;
++  nativeBuildInputs = [ juce.projucerHook ];
 +
-   meta = {
-     platforms = lib.platforms.linux;
-     license = lib.licenses.mit;
++  jucerFile = "Plasma.jucer";
++
++  meta = {
++    description = "Asymmetrical Distortion Audio Plugin";
++    homepage = "https://github.com/Dimethoxy/Plasma";
++    license = lib.licenses.agpl3Plus;
++    inherit (juce.projucerHook.meta) platforms;
++    maintainers = [ lib.maintainers.bandithedoge ];
++  };
++})
