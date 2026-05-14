@@ -1,48 +1,46 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-unwrapped: include local-settings.json in extraPrefsFiles
-Date: Thu, 14 May 2026 22:12:34 +0000
-Message-ID: <520224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: include local-settings.json in extraPrefsFiles
+Date: Thu, 14 May 2026 22:12:35 +0000
+Message-ID: <520224.patch.07ca8e4bf658@nixpkgs.nixlore.dev>
+In-Reply-To: <520224@nixpkgs.nixlore.dev>
+References: <520224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520224/commits/07ca8e4bf6584365be5b797e34185635d5af6881
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not required right now but we might want it for the future.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520224
-base-commit: 171c11d2f86b4579fc4b4cd69590016bf23684a1
+ pkgs/by-name/li/librewolf-unwrapped/librewolf.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+index 86f8e1260ecd..6f03595f1842 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+@@ -1,4 +1,4 @@
+-{ callPackage }:
++{ callPackage, runCommand }:
+ let
+   src = callPackage ./src.nix { };
+ in
+@@ -55,7 +55,16 @@ rec {
+     done
+   '';
+ 
+-  extraPrefsFiles = [ "${source}/settings/librewolf.cfg" ];
++  localSettingsPrefs = runCommand "local-settings.js" { } ''
++    # Import of `librewolf.cfg` file is being done manually.
++    substitute ${source}/settings/defaults/pref/local-settings.js $out \
++      --replace-fail 'pref("general.config.filename", "librewolf.cfg");' ""
++  '';
++
++  extraPrefsFiles = [
++    "${source}/settings/librewolf.cfg"
++    localSettingsPrefs
++  ];
+ 
+   extraPoliciesFiles = [ "${source}/settings/distribution/policies.json" ];
+ 
