@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/tests/nginx-etag: fix aarch64-linux compat
-Date: Thu, 14 May 2026 00:08:26 +0000
-Message-ID: <519956.merged.1778717306@nixpkgs.nixlore.dev>
-In-Reply-To: <519956@nixpkgs.nixlore.dev>
-References: <519956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpm-cmake: 0.42.1 -> 0.42.3
+Date: Thu, 14 May 2026 00:08:33 +0000
+Message-ID: <519961.r4286246124@nixpkgs.nixlore.dev>
+In-Reply-To: <519961@nixpkgs.nixlore.dev>
+References: <519961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519956
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519961#pullrequestreview-4286246124
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 513a6842228d0021e168990a18d5852826ed0d98.
+Approved.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
