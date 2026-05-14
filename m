@@ -1,23 +1,65 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.96.5 -> 1.98.0
-Date: Thu, 14 May 2026 10:25:57 +0000
-Message-ID: <517099.c4449827805@nixpkgs.nixlore.dev>
-In-Reply-To: <517099@nixpkgs.nixlore.dev>
-References: <517099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nuclear: add upstream patch to fix py314 support
+Date: Thu, 14 May 2026 11:51:46 +0000
+Message-ID: <517519.c4450416988@nixpkgs.nixlore.dev>
+In-Reply-To: <517519@nixpkgs.nixlore.dev>
+References: <517519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517099#issuecomment-4449827805
-X-GitHub-Login: marienz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517519#issuecomment-4450416988
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://tailscale.com/changelog:
+## `nixpkgs-review` result for [#517519](https://github.com/NixOS/nixpkgs/pull/517519)
 
-> Note: 1.98.0 was a [release candidate](https://tailscale.com/docs/reference/tailscale-client-versions#release-candidate-track) intended for testing only.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> Note: 1.98.1 introduced a regression in the interaction between Tailscale and MagicDNS on Linux. The Linux release has been withdrawn pending a fix.
+Command: `nixpkgs-review pr 517519`
+Commit: [`d86a6da17289e3c771449f6ac8e3bf4b31b7e193`](https://github.com/NixOS/nixpkgs/commit/d86a6da17289e3c771449f6ac8e3bf4b31b7e193) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d86a6da17289e3c771449f6ac8e3bf4b31b7e193..pull/517519/head))
+Merge: [`dbc5ad38348c7926d7277c02dcb6073a6aa2c79e`](https://github.com/NixOS/nixpkgs/commit/dbc5ad38348c7926d7277c02dcb6073a6aa2c79e)
 
-...and what I assume is that MagicDNS regression (which I think is https://github.com/tailscale/tailscale/issues/19730 upstream) is making Tailscale mostly unusable on my system.
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/25858311910
 
-Maybe this should be reverted? Assuming I found the right upstream bug for it, they mention the MagicDNS regression can be triggered by link state changes, but I seem to be triggering it with link (IP) address changes: seems easy enough to trigger 26.05 probably shouldn't have this version of Tailscale in it.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.nuclear
+- python313Packages.nuclear.dist
+- python313Packages.wat
+- python313Packages.wat.dist
+- python314Packages.nuclear
+- python314Packages.nuclear.dist
+- python314Packages.wat
+- python314Packages.wat.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.nuclear
+- python313Packages.nuclear.dist
+- python313Packages.wat
+- python313Packages.wat.dist
+- python314Packages.nuclear
+- python314Packages.nuclear.dist
+- python314Packages.wat
+- python314Packages.wat.dist
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.nuclear
+- python313Packages.nuclear.dist
+- python313Packages.wat
+- python313Packages.wat.dist
+- python314Packages.nuclear
+- python314Packages.nuclear.dist
+- python314Packages.wat
+- python314Packages.wat.dist
