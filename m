@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthingtray: 2.0.10 -> 2.1.0
-Date: Thu, 14 May 2026 13:58:10 +0000
-Message-ID: <520107.patch.968da977527d@nixpkgs.nixlore.dev>
-In-Reply-To: <520107@nixpkgs.nixlore.dev>
-References: <520107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: 4.4.2 -> 4.4.3
+Date: Thu, 14 May 2026 13:59:25 +0000
+Message-ID: <520104.c4451340508@nixpkgs.nixlore.dev>
+In-Reply-To: <520104@nixpkgs.nixlore.dev>
+References: <520104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520107/commits/968da977527d4d94d645caa3cc5469146034b078
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520104#issuecomment-4451340508
+X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncthingtray/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-index 2d37c61d419e..f7d020a004e9 100644
---- a/pkgs/by-name/sy/syncthingtray/package.nix
-+++ b/pkgs/by-name/sy/syncthingtray/package.nix
-@@ -27,14 +27,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.0.10";
-+  version = "2.1.0";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-dzsDTb7r1kbVTiapXskE5xvfdzGT2u3utbHGbt/1X7I=";
-+    hash = "sha256-trmNK6lyKL6zNcL/FKELkLOJK9vVpFcS3uGMeMrlpPI=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520104`
+Commit: `b91a763229a4b223c1b20b74f62d277977efa42c`
+
+---
+### `x86_64-linux`
+
+:white_check_mark: 1 package built:
+
+- netatalk
