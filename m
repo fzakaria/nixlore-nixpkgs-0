@@ -1,19 +1,30 @@
-From: "notaclementine" <notaclementine@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plezy: add opt-in workaround for aarch64-linux 16K page size bug
-Date: Thu, 14 May 2026 14:49:10 +0000
-Message-ID: <519986.c4451769544@nixpkgs.nixlore.dev>
-In-Reply-To: <519986@nixpkgs.nixlore.dev>
-References: <519986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anonymousoverflow: init at 1.14.1
+Date: Thu, 14 May 2026 14:49:14 +0000
+Message-ID: <520004.rc3242171622@nixpkgs.nixlore.dev>
+In-Reply-To: <520004.patch.6beef34f4e76@nixpkgs.nixlore.dev>
+References: <520004@nixpkgs.nixlore.dev> <520004.patch.6beef34f4e76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519986#issuecomment-4451769544
-X-GitHub-Login: notaclementine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520004#discussion_r3242171622
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without flag
-https://github.com/user-attachments/assets/1f5a440a-efbd-4083-bfd6-1a0fc02aaa4d
+> diff --git a/pkgs/by-name/an/anonymousoverflow/package.nix b/pkgs/by-name/an/anonymousoverflow/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  subPackages = [ "." ];
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  env.CGO_ENABLED = 0;
+> +
+> +  postInstall = ''
+> +    install -d $out/share/${finalAttrs.pname}
 
-With flag
-https://github.com/user-attachments/assets/27ad36f3-1d5d-458a-8d2d-7d4e25015835
+```suggestion
+    install -d $out/share/anonymousoverflow
+```
+All `finalAttrs.pname` should be changed to their hardcoded
