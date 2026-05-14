@@ -1,21 +1,27 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "DArtagan" <DArtagan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpi-imager: 2.0.6 -> 2.0.8
-Date: Thu, 14 May 2026 17:31:09 +0000
-Message-ID: <517346.c4453118893@nixpkgs.nixlore.dev>
-In-Reply-To: <517346@nixpkgs.nixlore.dev>
-References: <517346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] worktrunk: 0.37.0 -> 0.50.0
+Date: Thu, 14 May 2026 22:02:05 +0000
+Message-ID: <517424.c4455089829@nixpkgs.nixlore.dev>
+In-Reply-To: <517424@nixpkgs.nixlore.dev>
+References: <517424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517346#issuecomment-4453118893
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517424#issuecomment-4455089829
+X-GitHub-Login: DArtagan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While attempting to get version 2.0.8 up and running, I added "libusb" and "CURL_LIBRARY_DIR" to the patch, and it got pretty big pretty fast. During debugging, i had to regenerate the patch multiple times and eventually got sick of it.
+## `nixpkgs-review` result
 
-All we are really doing, is replacing `include` with `findPackage`. Thats a perfect fit for `substituteInPlace` because it is completely context-insensitive:  we simply need to replace `include` with `findPackage`, regardless of what lines precede or follow it. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If we were to use a patch instead, it would fail every time the surrounding lines in `CMakeLists.txt` were modified, since patches are context-dependent. This is exactly what happened with the patch for version 2.0.6: it stopped working - not because the underlying logic had changed, but simply because the line numbers and context had shifted...
+Command: `nixpkgs-review pr 517424`
+Commit: 637d74ac22550632c77c0781632589c9c6713b36
 
-For context dependent changes like code edits, patches are perfect. But for simple search and replace edits, patches are a hell to maintain and break every time. That's what substitutions are perfect for in my opinion.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
