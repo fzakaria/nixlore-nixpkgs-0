@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.dkjson: 2.8-2 -> 2.10-1
-Date: Thu, 14 May 2026 11:53:43 +0000
-Message-ID: <519964.r4289666701@nixpkgs.nixlore.dev>
-In-Reply-To: <519964@nixpkgs.nixlore.dev>
-References: <519964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: drop modernize binary
+Date: Thu, 14 May 2026 11:57:31 +0000
+Message-ID: <520025.c4450448173@nixpkgs.nixlore.dev>
+In-Reply-To: <520025@nixpkgs.nixlore.dev>
+References: <520025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519964#pullrequestreview-4289666701
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520025#issuecomment-4450448173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+What is the source of this? I could not find something here or closely related or a change telling that https://github.com/golang/tools/tree/master/gopls/internal/analysis/modernize
