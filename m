@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dtop: 0.7.4 -> 0.7.6
-Date: Thu, 14 May 2026 05:16:29 +0000
-Message-ID: <520008.patch.3b4444dc0beb@nixpkgs.nixlore.dev>
-In-Reply-To: <520008@nixpkgs.nixlore.dev>
-References: <520008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] anytype: fix desktop entry wrapper
+Date: Thu, 14 May 2026 05:18:56 +0000
+Message-ID: <520009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520008/commits/3b4444dc0beb0f0b95006cbc7c3d1d2a1524e35d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520009
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dt/dtop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #514596.
 
-diff --git a/pkgs/by-name/dt/dtop/package.nix b/pkgs/by-name/dt/dtop/package.nix
-index bac5038f5d08..1cc6abf3a689 100644
---- a/pkgs/by-name/dt/dtop/package.nix
-+++ b/pkgs/by-name/dt/dtop/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dtop";
--  version = "0.7.4";
-+  version = "0.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "amir20";
-     repo = "dtop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xye3P8fi/Z1RJrkkZWZuA6/UXFDGsn7pV18hMkdHTOk=";
-+    hash = "sha256-v4LG0k9eMZiFYmIecHXwQqrTINaMAiqPYiXYEuQxx2A=";
-   };
- 
--  cargoHash = "sha256-c/xIQ3rDvR3VbTg0iPmFAN3pRXHWzlFG6wrcsc4rCyI=";
-+  cargoHash = "sha256-4F5eCt8AaVtGJRe7uBMHqdM3g1mLlWDXIpZCojRUjjc=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520009
+base-commit: 80523a86f2fb169868476088c828ca84c6f00e33
