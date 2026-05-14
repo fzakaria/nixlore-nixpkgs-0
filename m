@@ -1,85 +1,116 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.mcap-ros2-support: init at 0.6.0
-Date: Thu, 14 May 2026 20:29:27 +0000
-Message-ID: <520196.patch.2707f2dadc0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.rosbag-resurrector: init at 0.9.0
+Date: Thu, 14 May 2026 20:29:28 +0000
+Message-ID: <520196.patch.25166a329329@nixpkgs.nixlore.dev>
 In-Reply-To: <520196@nixpkgs.nixlore.dev>
 References: <520196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/2707f2dadc0c25f45da235e49fadfc4fa8a84962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520196/commits/25166a3293295819bafe47554b81799e1e34e07b
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mcap-ros2-support/default.nix             | 46 +++++++++++++++++++
+ .../rosbag-resurrector/default.nix            | 77 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/mcap-ros2-support/default.nix
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rosbag-resurrector/default.nix
 
-diff --git a/pkgs/development/python-modules/mcap-ros2-support/default.nix b/pkgs/development/python-modules/mcap-ros2-support/default.nix
+diff --git a/pkgs/development/python-modules/rosbag-resurrector/default.nix b/pkgs/development/python-modules/rosbag-resurrector/default.nix
 new file mode 100644
-index 000000000000..f55c78a29dc5
+index 000000000000..aa0c67f42491
 --- /dev/null
-+++ b/pkgs/development/python-modules/mcap-ros2-support/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/rosbag-resurrector/default.nix
+@@ -0,0 +1,77 @@
 +{
++  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  lib,
-+  mcap,
-+  pytestCheckHook,
++  # build-system
 +  setuptools,
-+  setuptools-scm,
++  # dependencies
++  duckdb,
++  h5py,
++  fastapi,
++  numpy,
++  mcap,
++  mcap-ros2-support,
++  pandas,
++  plotly,
++  polars,
++  pyarrow,
++  rich,
++  typer,
++  uvicorn,
++  # tests
++  httpx,
++  pillow,
++  psutil,
++  pytest-asyncio,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mcap-ros2-support";
-+  version = "0.6.0";
++  pname = "rosbag-resurrector";
++  version = "0.9.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "foxglove";
-+    repo = "mcap";
-+    tag = "releases/python/mcap-ros2-support/v${finalAttrs.version}";
-+    hash = "sha256-DzXce7PP/4qL/wY7Mn6JOsb28TAOcoLulSLnO8c+djw=";
-+    fetchLFS = true;
++    owner = "vikramnagashoka";
++    repo = "rosbag-resurrector";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r1GwP9ObqtOTkQ41h4+GbiNgTfepvKhGywRv8/wPgk4=";
 +  };
 +
-+  sourceRoot = "source/python/mcap-ros2-support";
++  build-system = [ setuptools ];
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
++  dependencies = [
++    duckdb
++    h5py
++    fastapi
++    numpy
++    mcap
++    mcap-ros2-support
++    pandas
++    plotly
++    polars
++    pyarrow
++    rich
++    typer
++    uvicorn
 +  ];
 +
-+  dependencies = [ mcap ];
++  nativeCheckInputs = [
++    httpx
++    pillow
++    psutil
++    pytest-asyncio
++    pytestCheckHook
++  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  doCheck = true;
-+  pythonImportsCheck = [ "mcap_ros2" ];
++  pythonImportsCheck = [ "resurrector" ];
 +
 +  meta = {
-+    changelog = "https://github.com/foxglove/mcap/releases/tag/${finalAttrs.src.tag}";
-+    description = "mcap-ros2-support Python library";
-+    homepage = "https://mcap.dev/";
-+    downloadPage = "https://github.com/foxglove/mcap/tree/main/python/mcap-ros2-support";
++    changelog = "https://github.com/vikramnagashoka/rosbag-resurrector/releases/tag/${finalAttrs.src.tag}";
++    description = "Pandas-like analysis for robotics bag files with health checks, sync, ML export, semantic search, and WebSocket bridge.";
++    homepage = "https://github.com/vikramnagashoka/rosbag-resurrector/";
++    downloadPage = "https://github.com/vikramnagashoka/rosbag-resurrector/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ guelakais ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d946edd1f66..dfb8020fb807 100644
+index dfb8020fb807..71fc92f9f0e6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10855,6 +10855,8 @@ self: super: with self; {
+@@ -18788,6 +18788,8 @@ self: super: with self; {
  
-   mcap = callPackage ../development/python-modules/mcap { };
+   ropper = callPackage ../development/python-modules/ropper { };
  
-+  mcap-ros2-support = callPackage ../development/python-modules/mcap-ros2-support { };
++  rosbag-resurrector = callPackage ../development/python-modules/rosbag-resurrector { };
 +
-   mccabe = callPackage ../development/python-modules/mccabe { };
+   rosbags = callPackage ../development/python-modules/rosbags { };
  
-   mcdreforged = callPackage ../development/python-modules/mcdreforged { };
+   rospkg = callPackage ../development/python-modules/rospkg { };
