@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anki: 25.09.3 -> 25.09.4
-Date: Thu, 14 May 2026 18:10:54 +0000
-Message-ID: <518430.merged.1778782254@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 18:12:17 +0000
+Message-ID: <518430.c4453434284@nixpkgs.nixlore.dev>
 In-Reply-To: <518430@nixpkgs.nixlore.dev>
 References: <518430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518430
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518430#issuecomment-4453434284
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a953913a46932593a676c7255e1ac8ed956162d.
+Successfully created backport PR for `release-25.11`:
+- #520163
