@@ -1,46 +1,56 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: include local-settings.json in extraPrefsFiles
-Date: Thu, 14 May 2026 22:12:35 +0000
-Message-ID: <520224.patch.07ca8e4bf658@nixpkgs.nixlore.dev>
-In-Reply-To: <520224@nixpkgs.nixlore.dev>
-References: <520224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.13 -> 0.11.14
+Date: Thu, 14 May 2026 22:12:49 +0000
+Message-ID: <520200.c4455150793@nixpkgs.nixlore.dev>
+In-Reply-To: <520200@nixpkgs.nixlore.dev>
+References: <520200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520224/commits/07ca8e4bf6584365be5b797e34185635d5af6881
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520200#issuecomment-4455150793
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-unwrapped/librewolf.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-index 86f8e1260ecd..6f03595f1842 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-@@ -1,4 +1,4 @@
--{ callPackage }:
-+{ callPackage, runCommand }:
- let
-   src = callPackage ./src.nix { };
- in
-@@ -55,7 +55,16 @@ rec {
-     done
-   '';
- 
--  extraPrefsFiles = [ "${source}/settings/librewolf.cfg" ];
-+  localSettingsPrefs = runCommand "local-settings.js" { } ''
-+    # Import of `librewolf.cfg` file is being done manually.
-+    substitute ${source}/settings/defaults/pref/local-settings.js $out \
-+      --replace-fail 'pref("general.config.filename", "librewolf.cfg");' ""
-+  '';
-+
-+  extraPrefsFiles = [
-+    "${source}/settings/librewolf.cfg"
-+    localSettingsPrefs
-+  ];
- 
-   extraPoliciesFiles = [ "${source}/settings/distribution/policies.json" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520200 --package uv --package uv.tests`
+Commit: `a2726029200f1162e91cb8c63669bb839f294661`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
