@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subjack: init at 3.0.0
-Date: Thu, 14 May 2026 01:03:44 +0000
-Message-ID: <517998.merged.1778720624@nixpkgs.nixlore.dev>
-In-Reply-To: <517998@nixpkgs.nixlore.dev>
-References: <517998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bleur: init at 0.0.7
+Date: Thu, 14 May 2026 01:16:30 +0000
+Message-ID: <518042.merged.1778721390@nixpkgs.nixlore.dev>
+In-Reply-To: <518042@nixpkgs.nixlore.dev>
+References: <518042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518042
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6b6998c8b7496f31fd2dc655dfa2ac882762795.
+Merged into master as bd159dd62ad9040a5b0830584aaa430daff907c8.
