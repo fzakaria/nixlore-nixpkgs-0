@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] runpodctl: 2.2.0 -> 2.3.0
+Subject: [PATCH 2/2] python3Packages.thermopro-ble: migrate to finalAttrs
 Date: Thu, 14 May 2026 23:19:03 +0000
-Message-ID: <520257.patch.9ccfca520b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <520257@nixpkgs.nixlore.dev>
-References: <520257@nixpkgs.nixlore.dev>
+Message-ID: <520259.patch.bcb2f7c039f6@nixpkgs.nixlore.dev>
+In-Reply-To: <520259@nixpkgs.nixlore.dev>
+References: <520259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/9ccfca520b9a439f3fb14f926d6f511c3844a5a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520259/commits/bcb2f7c039f642791cdafee40f34522b899c02b9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/runpodctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/thermopro-ble/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ru/runpodctl/package.nix b/pkgs/by-name/ru/runpodctl/package.nix
-index 3d673c3081ec..27403efa1afe 100644
---- a/pkgs/by-name/ru/runpodctl/package.nix
-+++ b/pkgs/by-name/ru/runpodctl/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/thermopro-ble/default.nix b/pkgs/development/python-modules/thermopro-ble/default.nix
+index 7ab4055688ca..08430d51d81f 100644
+--- a/pkgs/development/python-modules/thermopro-ble/default.nix
++++ b/pkgs/development/python-modules/thermopro-ble/default.nix
+@@ -11,7 +11,7 @@
+   sensor-state-data,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "runpodctl";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "thermopro-ble";
+   version = "1.1.4";
+   pyproject = true;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "runpod";
-     repo = "runpodctl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-kv77st3dihVbIXBTjhmBl04h5HneMPo9+zMwAgnldak=";
-+    hash = "sha256-Lqmo/AZyxTIJjCePIagZosWnQxRZXLC228TaQDSz8Pk=";
+     owner = "bluetooth-devices";
+     repo = "thermopro-ble";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-goTJwTMaWBm5gc0/LOkjpKeRTkLStHkKJYsbE5Wj/X4=";
    };
  
--  vendorHash = "sha256-8Cdj5ZXmfooEh+MlaROjxVsAW6rZfPW7HNy86qnvAJA=";
-+  vendorHash = "sha256-pbHVaNm/mcWQDBmPAYHBLS70VfDY4B3AvKhbNx25eOI=";
- 
-   postInstall = ''
-     rm $out/bin/docs # remove the docs binary
+@@ -42,8 +42,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for Thermopro BLE devices";
+     homepage = "https://github.com/bluetooth-devices/thermopro-ble";
+-    changelog = "https://github.com/Bluetooth-Devices/thermopro-ble/releases/tag/${src.tag}";
++    changelog = "https://github.com/Bluetooth-Devices/thermopro-ble/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
