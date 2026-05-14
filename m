@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raycast: 1.104.10 -> 1.104.17, raycast-beta: init at 0.60.0.0
-Date: Thu, 14 May 2026 18:16:51 +0000
-Message-ID: <520108.merged.1778782611@nixpkgs.nixlore.dev>
-In-Reply-To: <520108@nixpkgs.nixlore.dev>
-References: <520108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartcat: remove v prefix in meta.changelog
+Date: Thu, 14 May 2026 18:20:41 +0000
+Message-ID: <520130.merged.1778782841@nixpkgs.nixlore.dev>
+In-Reply-To: <520130@nixpkgs.nixlore.dev>
+References: <520130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520108
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520130
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6921ea29611482c70c529250384bdb973a5da26.
+Merged into master as 618720a37be57c27e9f42c5baaf8af42ce9e0c81.
