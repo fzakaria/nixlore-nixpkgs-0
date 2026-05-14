@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render-cli: 2.15.1 -> 2.16.0
-Date: Wed, 13 May 2026 23:10:27 +0000
-Message-ID: <514943.merged.1778713827@nixpkgs.nixlore.dev>
-In-Reply-To: <514943@nixpkgs.nixlore.dev>
-References: <514943@nixpkgs.nixlore.dev>
+Subject: Re: bruno / bruno-cli: unnecessary dev packages pulled
+Date: Thu, 14 May 2026 17:50:59 +0000
+Message-ID: <514862.c4453270604@nixpkgs.nixlore.dev>
+In-Reply-To: <514862@nixpkgs.nixlore.dev>
+References: <514862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514943
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514862#issuecomment-4453270604
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af65a27f9dde8c5654bb2c3b4e24d39adc1adc31.
+ping @gepbird @kashw2 @lucasew @mattpolzin @redyf @starsep @water-sucks
