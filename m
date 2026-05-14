@@ -1,15 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ob-xf: set strictDeps and __structuredAttrs
-Date: Thu, 14 May 2026 21:57:10 +0000
-Message-ID: <519933.c4455061626@nixpkgs.nixlore.dev>
-In-Reply-To: <519933@nixpkgs.nixlore.dev>
-References: <519933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.homematicip: 2.9.0 -> 2.11.0
+Date: Thu, 14 May 2026 21:59:44 +0000
+Message-ID: <519999.r4293733486@nixpkgs.nixlore.dev>
+In-Reply-To: <519999@nixpkgs.nixlore.dev>
+References: <519999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519933#issuecomment-4455061626
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519999#pullrequestreview-4293733486
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
