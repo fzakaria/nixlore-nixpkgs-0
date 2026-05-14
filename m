@@ -1,15 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_023/100]_home-assistant-custom-lovelace-modules.horizon-?= =?utf-8?q?card:_fix_entrypoint_(=E2=80=A6?=
+Subject: [PATCH 1/2] python3Packages.thermopro-ble: 1.1.3 -> 1.1.4
 Date: Thu, 14 May 2026 23:19:02 +0000
-Message-ID: <520257.patch.6b6162ccdf8a@nixpkgs.nixlore.dev>
-In-Reply-To: <520257@nixpkgs.nixlore.dev>
-References: <520257@nixpkgs.nixlore.dev>
+Message-ID: <520259.patch.fb2b25fe92ab@nixpkgs.nixlore.dev>
+In-Reply-To: <520259@nixpkgs.nixlore.dev>
+References: <520259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/6b6162ccdf8a5cb91e23ed5484c9331a79709544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520259/commits/fb2b25fe92abc7512897a8c6688d483c63c6e0e1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6b6162ccdf8a5cb91e23ed5484c9331a79709544 is a merge and has no patch of its own.]
+Diff: https://github.com/bluetooth-devices/thermopro-ble/compare/v1.1.3...v1.1.4
+
+Changelog: https://github.com/Bluetooth-Devices/thermopro-ble/releases/tag/v1.1.4
+---
+ pkgs/development/python-modules/thermopro-ble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/thermopro-ble/default.nix b/pkgs/development/python-modules/thermopro-ble/default.nix
+index 83c6b11858f1..7ab4055688ca 100644
+--- a/pkgs/development/python-modules/thermopro-ble/default.nix
++++ b/pkgs/development/python-modules/thermopro-ble/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "thermopro-ble";
+-  version = "1.1.3";
++  version = "1.1.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bluetooth-devices";
+     repo = "thermopro-ble";
+     tag = "v${version}";
+-    hash = "sha256-LyFA/O7nsmbg8KxT07Z0l+GEnTWF/IG0ykIN/8FK8Es=";
++    hash = "sha256-goTJwTMaWBm5gc0/LOkjpKeRTkLStHkKJYsbE5Wj/X4=";
+   };
+ 
+   build-system = [ poetry-core ];
