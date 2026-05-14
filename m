@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.1.7 -> 1.2.3
-Date: Thu, 14 May 2026 16:56:00 +0000
-Message-ID: <520068.merged.1778777760@nixpkgs.nixlore.dev>
-In-Reply-To: <520068@nixpkgs.nixlore.dev>
-References: <520068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jnoortheen.nix-ide: 0.5.5 -> 0.5.9
+Date: Thu, 14 May 2026 16:58:33 +0000
+Message-ID: <520097.r4291801920@nixpkgs.nixlore.dev>
+In-Reply-To: <520097@nixpkgs.nixlore.dev>
+References: <520097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520068
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520097#pullrequestreview-4291801920
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84af468d046116474c472353b6ef0831a20ee0e2.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
