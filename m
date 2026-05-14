@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.63.1 -> 1.0.0
-Date: Thu, 14 May 2026 19:02:21 +0000
-Message-ID: <519975.c4453841249@nixpkgs.nixlore.dev>
-In-Reply-To: <519975@nixpkgs.nixlore.dev>
-References: <519975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README: emphasize how to join the nixpkgs-maintainers team
+Date: Thu, 14 May 2026 19:02:22 +0000
+Message-ID: <519943.c4453841367@nixpkgs.nixlore.dev>
+In-Reply-To: <519943@nixpkgs.nixlore.dev>
+References: <519943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519975#issuecomment-4453841249
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519943#issuecomment-4453841367
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cybardev wants to merge this PR.
+hmmm, we may need a second point of contact, as matrix is not accessible to everyone. This became evident in https://github.com/NixOS/nixpkgs/pull/519896#issuecomment-4446112152.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: cybardev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cybardev is a maintainer of all touched packages on the staging-next branch.
-
-:x: Pull Request could not be merged (#305350)
+We could add an email address as a second point of contact, or maybe even revive https://github.com/NixOS/nixpkgs/issues/234293 which previously served this function.
