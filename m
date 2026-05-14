@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.13 -> 0.11.14
-Date: Thu, 14 May 2026 23:02:54 +0000
-Message-ID: <520182.c4455447094@nixpkgs.nixlore.dev>
-In-Reply-To: <520182@nixpkgs.nixlore.dev>
-References: <520182@nixpkgs.nixlore.dev>
+Subject: Update GSR packages meta platforms
+Date: Thu, 14 May 2026 23:03:09 +0000
+Message-ID: <520244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520182#issuecomment-4455447094
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520244
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(you were first but I saw the other one first, sorry)
+as mentioned in https://github.com/NixOS/nixpkgs/pull/519117
+we need to update `gpu-screen-recorder` package and its relevant packages `gpu-screen-recorder-ui`, `gpu-screen-recorder-notification` and `gpu-screen-recorder-gtk` meta platforms to `lib.platforms.linux` instead of `"x86_64-linux"`
+
+I'd be interested in taking this on.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/520244
