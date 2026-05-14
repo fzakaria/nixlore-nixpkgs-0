@@ -1,17 +1,19 @@
-From: "ulrich865" <ulrich865@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libxml2: libxml2: denial of service via uncontrolled recursion in xml catalog processing
-Date: Wed, 13 May 2026 20:19:35 +0000
-Message-ID: <481291.c4444897319@nixpkgs.nixlore.dev>
-In-Reply-To: <481291@nixpkgs.nixlore.dev>
-References: <481291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/immich: include DB port in Postgres DB_URL for unix socket
+Date: Thu, 14 May 2026 00:28:55 +0000
+Message-ID: <481056.r4286311648@nixpkgs.nixlore.dev>
+In-Reply-To: <481056@nixpkgs.nixlore.dev>
+References: <481056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481291#issuecomment-4444897319
-X-GitHub-Login: ulrich865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481056#pullrequestreview-4286311648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dose anyone know how to easily fix this in Archlinux?
-lynis said denial of service high risk, o.k., now what do i do?
-L. Ulrich
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
