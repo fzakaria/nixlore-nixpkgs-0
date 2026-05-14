@@ -1,29 +1,27 @@
-From: "benjajaja" <benjajaja@users.noreply.github.com>
+From: "dodomorandi" <dodomorandi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdfried: 0.15.0 -> 0.20.1
-Date: Thu, 14 May 2026 15:10:03 +0000
-Message-ID: <516756.rc3242302079@nixpkgs.nixlore.dev>
-In-Reply-To: <516756.rc3241345779@nixpkgs.nixlore.dev>
-References: <516756@nixpkgs.nixlore.dev> <516756.rc3241345779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix php-gd function detection in cross-compilation
+Date: Thu, 14 May 2026 16:05:23 +0000
+Message-ID: <516877.rc3242647490@nixpkgs.nixlore.dev>
+In-Reply-To: <516877.rc3242273717@nixpkgs.nixlore.dev>
+References: <516877@nixpkgs.nixlore.dev> <516877.rc3242273717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516756#discussion_r3242302079
-X-GitHub-Login: benjajaja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516877#discussion_r3242647490
+X-GitHub-Login: dodomorandi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/mdfried/package.nix b/pkgs/by-name/md/mdfried/package.nix
-> @@ -2,20 +2,39 @@
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -486,11 +491,54 @@ lib.makeScope pkgs.newScope (
 > [...]
-> +  chafa,
-> +  glib,
->  }:
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "mdfried";
-> -  version = "0.15.0";
-> +  version = "0.19.7";
+> +                  gdImageVariables = defaultGdImageVariables ++ (builtins.concatLists gdImageVariablesLists);
+> +                in
+> +                [
+> +                  "--enable-gd"
+> +                  "--with-external-gd=${gd.dev}"
+> +                  "--enable-gd-jis-conv"
+> +                ]
+> +                ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) gdImageVariables;
 
-Just released `0.20.1` which should work without the `--skip=`.
-
-I fixed the timeout bug, but then the snapshots failed due to chafa producing different output on macos. I just disabled the snapshot part on macos, but the remaining test logic stays in place.
+Oh, thank you for the suggestion. I did not know about that and I also saw this pattern elsewhere.
