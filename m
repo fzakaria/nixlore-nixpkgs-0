@@ -1,22 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: add meta.changelog
-Date: Thu, 14 May 2026 22:54:35 +0000
-Message-ID: <520112.rc3244762585@nixpkgs.nixlore.dev>
-In-Reply-To: <520112.rc3244533736@nixpkgs.nixlore.dev>
-References: <520112@nixpkgs.nixlore.dev> <520112.rc3244533736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-common-config: enable AER kernel feature flag
+Date: Thu, 14 May 2026 22:55:48 +0000
+Message-ID: <520235.r4294050654@nixpkgs.nixlore.dev>
+In-Reply-To: <520235@nixpkgs.nixlore.dev>
+References: <520235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520112#discussion_r3244762585
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520235#pullrequestreview-4294050654
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sk/skhd/package.nix b/pkgs/by-name/sk/skhd/package.nix
-> @@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
->    meta = {
->      description = "Simple hotkey daemon for macOS";
->      homepage = "https://github.com/koekeishiya/skhd";
-> +    changelog = "https://github.com/koekeishiya/skhd/releases/tag/v${finalAttrs.version}";
+Changes requested.
 
-yeah, that one was a dud... also doesn't get any real updates anymore so probably wouldn't benefit anything.
+The PR's base branch is set to `master`, but this PR causes 1899 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
