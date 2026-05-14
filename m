@@ -1,15 +1,15 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Exim_before_4.99.3,_in_certain_GnuTLS_configurations,_has_a?= =?utf-8?q?_remotely_=E2=80=A6?=
-Date: Thu, 14 May 2026 05:43:17 +0000
-Message-ID: <519711.c4447978890@nixpkgs.nixlore.dev>
-In-Reply-To: <519711@nixpkgs.nixlore.dev>
-References: <519711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] anytype: fix desktop entry wrapper
+Date: Thu, 14 May 2026 05:45:34 +0000
+Message-ID: <520009.merged.1778737534@nixpkgs.nixlore.dev>
+In-Reply-To: <520009@nixpkgs.nixlore.dev>
+References: <520009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519711#issuecomment-4447978890
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520009
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update is already prepared in https://github.com/NixOS/nixpkgs/pull/519615
+Merged into release-25.11 as d7a713c0b7e47c908258e71cba7a2d77cc8d71d5.
