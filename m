@@ -1,25 +1,112 @@
-From: "ztzg" <ztzg@users.noreply.github.com>
+From: "g-branden-robinson" <g-branden-robinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs: 2.41.1 -> 2.42.0
-Date: Thu, 14 May 2026 13:44:04 +0000
-Message-ID: <514409.c4451215526@nixpkgs.nixlore.dev>
-In-Reply-To: <514409@nixpkgs.nixlore.dev>
-References: <514409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groff: Add patch addressing performance regression
+Date: Thu, 14 May 2026 16:26:01 +0000
+Message-ID: <514498.c4452560661@nixpkgs.nixlore.dev>
+In-Reply-To: <514498@nixpkgs.nixlore.dev>
+References: <514498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514409#issuecomment-4451215526
-X-GitHub-Login: ztzg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514498#issuecomment-4452560661
+X-GitHub-Login: g-branden-robinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @trapexit,
+@rhelmot, 
 
-> What is that hash of?
+> Hi, sorry for the radio silence on my end - I am hosting family right now.
 
-The content hash. More specifically, the "recursive" (i.e., [non `--flat` ](https://nix.dev/manual/nix/2.34/command-ref/nix-hash#options)) hash of the checked-out Git tree (without `.git`), encoded with the [SRI](https://www.w3.org/TR/sri-2/) convention.
+No worries.  Providing hospitality to one's house guests feels to me more demanding than software engineering.  :)
+ 
+> I also took your advice to heart about pagination and so was waiting to see if there was a consensus about my edits to the man page generation before I decided whether the Savannah issue was concluded.
 
-> The releases are the releases. Not accidental taggings (which happened here.)
+Okay.  I'm leaving the ticket open because I'm starting to develop ideas about how to attack this problem without re-fuzzying the well-defined page concept that we just established for continuously rendered man pages in _groff_ 1.24. 
 
-Just guessing here: accessing releases might require GitHub API access, whereas tags are "naturally" fetched via the Git protocol.
+> I am sorry about giving you incomplete information on the Savannah issue - my experience with upstream maintainers in the past has been that maintainers strongly prefer not to deal with distributions and would much rather be handed an isolated testcase to wrangle. I certainly didn't expect a GNU maintainer to make an appearance in a Microsoft GitHub comment thread, which is at least partially why I didn't mention this issue :)
 
-As for the accidental tagging, it explains the mismatch—thank you for the confirmation!
+Some of us are full of surprises.  ;-)
+ 
+> One concern I have about the proposed patch to the man page is that it relies on some internals of an.tmac which I don't believe are actually stable - I saw that some identifiers were renamed between groff 1.24.1 and current HEAD I think?
+
+Oh yes.  If an identifier is not documented in the _groff_man_(7) man page, we consider it an internal interface that is not stable.  The *roff language has no symbol visibility rules, so its users have to rely on self-discipline and good documentation by macro package authors.
+
+> These could potentially be addressed by a man.local script, but I haven't had time to look into where that is situated and whether it would be able to solve the problem durably. Of course, the man.local would also not be able to be distributed outside of NixOS, so the nix-Darwin issue remains.
+
+I think it would be challenging to fix there.
+ 
+> I do think we are running into a pretty fundamental conflict between the intended use of groff (document typesetting) and the intended use of the nixos et al manual (large interactively searchable single page document) that is quite expected culminating in these latency issues.
+
+I agree that the conflict is fairly deep, but I wouldn't go so far as to say "fundamental".
+
+Let me offer a sketch of the idea I have so far.  Because it is still inchoate, I would _not_ count on it for the _groff_ 1.25 release planned for early July.  _groff_ 1.26 is planned for December, and that might be a more realistic delivery estimate.
+
+Here's an example of the problem I intended to solve (and succeeded at) with the "infinite page length" refactoring of continuous rendering mode.
+
+https://savannah.gnu.org/bugs/?63960
+
+You can see that the _ascii_(7) man page from the Linux man-pages project was rendering flat wrongly.
+
+That rendering error had to die.
+
+There's an old hack for solving that sort of problem: set the page length to some absurdly huge value, like `10000v`, and then at the end of the document, truncate the page length back down to what the vertical drawing position actually is with `.pl \n(nlu` (in old-school AT&T syntax).
+
+First, I observe that ten thousand vees is not enough for the _configuration.nix_(5) you sent me, which weighs in at 380,050 lines/vees!
+
+Second, I note that my refactored solution isn't significantly different.  Instead of using ten thousand vees, I use the maximum possible page length.
+
+That revision prepared _grotty_ to take much bigger bites of food than it was accustomed to (increased the size of the spoon?), but it was hard to observe problems until one actually fed it gargantuan inputs.  The folks at Arch Linux quickly sniffed out a poor heap memory allocation strategy that it had been using since 1990 or so.
+
+You brought another unforeseen consequence to my attention in [Savannah #63826](https://savannah.gnu.org/bugs/?68326).
+
+So, what to do about it?  Well, right now, my inchoate idea is this.
+
+The thing I don't want to break, and one of the reasons I planted my feet about the integrity of the page (if you will),  is "backward" (upward) drawing operations.  These are relatively uncommon, and in fact almost unheard of in explicitly user-directed formatting operations, but there is one application that uses them with great frequency: tables generated by tbl(1) that employ vertical rules.  That means any "boxed" table or any table with a column specifier of "|".  And we see these often enough in man pages that we can't ignore them.
+
+If it weren't for backward/upward drawing operations, _grotty_ wouldn't actually have to wait to fully populate a page's grid of character cells (using its own internal representation, not the terminal's, though the two must closely agree--we see a similar phenomenon in _curses_'s _curscr_ model of the terminal display) to write output.  Once it finished populating a line/row of terminal output, it could release it (write it to the standard output stream).
+
+To support fully arbitrary typesetting operations enabled by the *roff language, _grotty_ can't "release" any lines at all until the page is fully populated.  A document might wait until the very last character cell on the last row before deciding to move the drawing position back to (0, 0) and do something else.   [This is actually not a crazy thing to do, and something pretty close to it is commonplace in professional typography.](https://savannah.gnu.org/bugs/?62825)
+
+However, man pages, especially when document authors do as _mandoc_ maintainer Ingo Schwarze and I beg them and refrain from going hog wild with the exercise of *roff's entire feature set, are less demanding.
+
+A series of premises and conclusions therefore hold promise:
+
+* In several nines of all man pages, the _only_ thing that will _ever_ draw upward within the page is a _tbl_(1) table.
+
+* Tables are atomic input objects with respect to structural layout elements in man pages.  Once you've started a table, you can't employ just any old _man_(7) macro within its contents.  Doing so doesn't even make arguable sense with the highest-level structural elements: `TH`, `SH`, and `SS`.
+
+* That in turn means we can reliably expect an upward/backward drawing operation to **never cross** a `TH`, `SH`, or `SS` boundary.
+
+* That in turn means that, if _grotty_ had a way to "flush" its partially populated `lines` character-cell array, it could do so harmlessly upon seeing a `TH`, `SH`, or `SS` macro.
+
+* Think of what that means for _configuration.nix_(5).  Instead of waiting many interminable seconds for the first byte of output to appear, you could get multiple flushes on the first page alone, and _thousands_ before the document finished rendering.  (When I formatted the real-world specimen of this document you supplied, and I turned continuous rendering off, the final page number was 7,268.)
+
+I therefore think the solution looks something like this:
+
+1.  Add a `flush` device extension command to _grotty_.  When recognized, write out the partially populated `lines` data structure, and populate a pointer with the location up to which the flush took place.
+
+2.  Have _grotty_ check upward/backward motions to see if they reverse past the "most recent flush" pointer.  If one does, scream bloody murder (throw a diagnostic alerting the user to mangled rendering).  This is both to establish integrity of the rendered document--if no diagnostic, the document is normatively formatted--and to verify the assumption on which my solution depends.
+
+3.  Add an option to _grotty_ to support this aggressive flushing feature.  Likely it could be passed via _groff_ using `-P -Oflush` or similar.
+
+4.  Have the _man_ (and, if we're scrupulous, _mdoc_) macro package(s) issue this `flush` device extension command upon processing the `TH`, `SH`, and `SS` macro calls.  (For _mdoc_, after `Os`, `Sh`, and `Ss`.)
+
+5.  In the future, port this technique to _groff_'s HTML driver as well, since it also features "continuous rendering" (the HTML document model allows nothing else), and users can face similar frustrations with slow rendering.
+
+6.  In the future, port this technique to other full-service macro packages if and as we add "continuous rendering" support to them. https://savannah.gnu.org/bugs/?61453
+
+What do you think?
+
+**EDIT**: Hmm, point 4 of my plan is not going to survive contact with the enemy without revision to `scdoc`, or whatever is generating _configuration.nix_(5).
+
+```
+$ grep -Fc '.TH' /tmp/branden/configuration.nix.5 # this result won't be a surprise
+1
+$ grep -Fc '.SH' /tmp/branden/configuration.nix.5
+6
+$ grep -Fc '.SS' /tmp/branden/configuration.nix.5
+2
+```
+
+I suggest that this 9.8 megabyte man page requires more high-level structure than it offers at present.
+
+**EDIT 2**: I assume that the _configuration.nix_(5) man page is assembled from numerous constituent parts.  I suggest that a fruitful avenue of development might be for each of those parts to get a label, and then to use that label to populate `SS` subsectioning requests.  Having enough of these to trigger the above-discussed "flushes" often enough to render the "time-to-first-byte" imperceptible to humans would solve the problem complained of.
