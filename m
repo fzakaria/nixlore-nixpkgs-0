@@ -1,17 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-docs{,-frontend,-collaboration-server}: 5.0.0 -> 5.1.0
-Date: Thu, 14 May 2026 20:00:15 +0000
-Message-ID: <520141.rc3243939540@nixpkgs.nixlore.dev>
-In-Reply-To: <520141.patch.0db12f62d093@nixpkgs.nixlore.dev>
-References: <520141@nixpkgs.nixlore.dev> <520141.patch.0db12f62d093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgrok: 1.4.6 -> 1.5.0
+Date: Thu, 14 May 2026 20:00:58 +0000
+Message-ID: <520189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520141#discussion_r3243939540
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520189
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lasuite-docs/uv.patch b/pkgs/by-name/la/lasuite-docs/uv.patch
+Update to 1.5.0
 
-Upstreamable?
+Upstream changelog: https://github.com/pgrok/pgrok/compare/v1.4.6...v1.5.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520189
+base-commit: 85de22124fa9c4ce32c963c3261f113dbf9918d1
