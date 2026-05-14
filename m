@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile: set `meta.mainProgram`
-Date: Thu, 14 May 2026 21:01:36 +0000
-Message-ID: <519784.c4454704408@nixpkgs.nixlore.dev>
-In-Reply-To: <519784@nixpkgs.nixlore.dev>
-References: <519784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkuPackages.scheme-langserver: set `meta.mainProgram`
+Date: Thu, 14 May 2026 21:01:37 +0000
+Message-ID: <519788.c4454704501@nixpkgs.nixlore.dev>
+In-Reply-To: <519788@nixpkgs.nixlore.dev>
+References: <519788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519784#issuecomment-4454704408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519788#issuecomment-4454704501
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
