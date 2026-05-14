@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] compactc: add Compact - smart contract language for Midnight Network
-Date: Thu, 14 May 2026 00:50:34 +0000
-Message-ID: <519445.rc3238312921@nixpkgs.nixlore.dev>
-In-Reply-To: <519445.patch.220155f88827@nixpkgs.nixlore.dev>
-References: <519445@nixpkgs.nixlore.dev> <519445.patch.220155f88827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: use concatMap instead of mapping and filtering
+Date: Thu, 14 May 2026 01:14:49 +0000
+Message-ID: <519118.rc3238422141@nixpkgs.nixlore.dev>
+In-Reply-To: <519118.rc3223818118@nixpkgs.nixlore.dev>
+References: <519118@nixpkgs.nixlore.dev> <519118.rc3223818118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519445#discussion_r3238312921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519118#discussion_r3238422141
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/compact/package.nix b/pkgs/by-name/co/compact/package.nix
-> @@ -0,0 +1,99 @@
+> diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+> @@ -127,18 +128,17 @@ lib.makeOverridable (
 > [...]
-> +  nodejs,
-> +  typescript,
-> +}:
-> +let
-> +  nanopass = fetchFromGitHub {
-> +    owner = "nanopass";
-> +    repo = "nanopass-framework-scheme";
-> +    rev = "f3100cedaf9ed7fb89647a770d855997b32cf17e";
+>  
+>          extraPathsFrom = lib.optionalString finalAttrs.includeClosures (
+>            let
+>              pathsForClosure = lib.pipe finalAttrs.chosenOutputs [
+> -              (map (p: p.paths))
+> -              lib.flatten
+> +              (concatMap (p: p.paths))
+>                (lib.remove null)
 
-```suggestion
-    tag = "v1.9.3";
-```
+Done, and got rid of the `let` expr (with a comment to alleviate the readability loss).
