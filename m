@@ -1,63 +1,26 @@
-From: "wolfram444" <kamiltox2006@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tarmoqchi: init at 2.0.0
-Date: Thu, 14 May 2026 09:21:46 +0000
-Message-ID: <520053.patch.c45166b03576@nixpkgs.nixlore.dev>
-In-Reply-To: <520053@nixpkgs.nixlore.dev>
-References: <520053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva1,libva1-minimal: drop
+Date: Thu, 14 May 2026 09:24:12 +0000
+Message-ID: <519971.rc3240386470@nixpkgs.nixlore.dev>
+In-Reply-To: <519971.patch.140b6e526a37@nixpkgs.nixlore.dev>
+References: <519971@nixpkgs.nixlore.dev> <519971.patch.140b6e526a37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520053/commits/c45166b03576efca75f0858e4e93b50c391da19f
-X-GitHub-Login: wolfram444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519971#discussion_r3240386470
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tarmoqchi/package.nix | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ta/tarmoqchi/package.nix
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1150,6 +1150,8 @@ mapAliases {
+>    libtransmission_3 = throw "libtransmission_3 has been removed in favour of libtransmission_4. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Converted to throw 2025-10-26
+>    libubox-wolfssl = throw "'libubox-wolfssl' has been removed, use 'libubox' or 'libubox-mbedtls'"; # Added 2026-03-29
+>    libuinputplus = throw "'libuinputplus' has been removed, as it was unmaintained upstream since 2021, no longer builds, and is no longer used by anything"; # Added 2025-11-02
+> +  libva1 = throw "'libva1' has been removed, as it is no longer required. Please use libva."; # Added 2025-05-14
+> +  libva1-minimal = throw "'libva1-minimal' has been removed, as it is no longer required. Please use libva-minimal."; # Added 2025-05-14
 
-diff --git a/pkgs/by-name/ta/tarmoqchi/package.nix b/pkgs/by-name/ta/tarmoqchi/package.nix
-new file mode 100644
-index 000000000000..63fa65c3b07b
---- /dev/null
-+++ b/pkgs/by-name/ta/tarmoqchi/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchurl,
-+  ...
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "tarmoqchi";
-+  version = "2.0.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/floss-uz-community/tarmoqchi/archive/refs/tags/Tarmoqchi-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-II8MME5Lsp5aO3szwm/jF9M/ON95ZVLnt81KAS4p6nE=";
-+  };
-+  __structuredAttrs = true;
-+
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/tarmoqchi
-+  '';
-+  vendorHash = "sha256-0Qxw+MUYVgzgWB8vi3HBYtVXSq/btfh4ZfV/m1chNrA=";
-+  modRoot = "cli";
-+
-+  meta = {
-+    description = "HTTP & TCP tunnelling";
-+    platforms = with lib.platforms; linux ++ darwin;
-+    mainProgram = "tarmoqchi";
-+    homepage = "https://tarmoqchi.uz";
-+    license = with lib.licenses; [
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [
-+      orzklv
-+      wolfram444
-+    ];
-+  };
-+
-+})
+```suggestion
+  libva1 = throw "'libva1' has been removed, as it is no longer required. Please use libva."; # Added 2026-05-14
+  libva1-minimal = throw "'libva1-minimal' has been removed, as it is no longer required. Please use libva-minimal."; # Added 2026-05-14
+```
