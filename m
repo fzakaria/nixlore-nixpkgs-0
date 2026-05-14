@@ -1,28 +1,17 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.44.2 -> 0.44.3
-Date: Thu, 14 May 2026 18:45:38 +0000
-Message-ID: <520138.c4453707345@nixpkgs.nixlore.dev>
-In-Reply-To: <520138@nixpkgs.nixlore.dev>
-References: <520138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quota-tracker: init at 0.1.35
+Date: Thu, 14 May 2026 18:47:18 +0000
+Message-ID: <520142.r4292449519@nixpkgs.nixlore.dev>
+In-Reply-To: <520142@nixpkgs.nixlore.dev>
+References: <520142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520138#issuecomment-4453707345
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520142#pullrequestreview-4292449519
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 520138`
-Commit: `4801114e4d25dd75f3bea588b216e31087385f74`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zellij
-- zmate
+I'm pretty sure you can also do away with the let .. in and use finalAttrs + passthru maybe for the frontend derivation? makes it a lot more override friendly but im not entirely sure if thats idiomatic or a good idea lol
