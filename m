@@ -1,40 +1,52 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stdenv: linux: enable 3-stage bootstrap for final-stage GCC
-Date: Thu, 14 May 2026 00:41:08 +0000
-Message-ID: <519966.patch.5c049b6b6dc6@nixpkgs.nixlore.dev>
-In-Reply-To: <519966@nixpkgs.nixlore.dev>
-References: <519966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: distinguish stdenvNoCC name from stdenv
+Date: Thu, 14 May 2026 00:41:33 +0000
+Message-ID: <519967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519966/commits/5c049b6b6dc6a4a22d7f29778a8d91b7453b1996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519967
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stage 3 GCC is the compiler used to emit all final stdenv tooling
-(libgcc, libstdc++, the final cc-wrapper'd gcc itself). Without an
-internal 3-stage bootstrap it inherits libgcc/libstdc++ from xgcc,
-which is itself emitted by bootstrap-tools/minimal-bootstrap GCC.
+## Summary (Co-authored by claude-code)
 
-Flipping disableBootstrap=false here makes the final compiler
-self-emitted, so every binary in the final stdenv links a libgcc
-produced by the same GCC that compiled it. Costs ~3x the stage 3 GCC
-build time, but it's a one-time cost on the bootstrap critical path.
+The default `stdenvNoCC` is constructed via `stdenv.override { cc = null; hasCC = false; }` in `pkgs/top-level/stage.nix`. It inherited the parent stdenv's `name` attribute verbatim, so every bootstrap stage produced two derivations with identical names — one with a C compiler, one without.
+
+This PR appends `-no-cc` to the overridden stdenv's name, so each stage's stdenv/stdenvNoCC pair is uniquely identifiable in store paths and graph traces.
+
+## Why
+
+When debugging the bootstrap, listing `nix-store -q --requisites $(nix-instantiate -A stdenv)` produced output like:
+
+```
+bootstrap-stage4-stdenv-linux.drv  (cc-bearing)
+bootstrap-stage4-stdenv-linux.drv  (cc-less)   ← same name, different hash
+```
+
+Diagnosing which derivation in a closure-pollution report is the CC-bearing variant required inspecting the store-path hash by hand. With this change:
+
+```
+bootstrap-stage4-stdenv-linux.drv
+bootstrap-stage4-stdenv-linux-no-cc.drv
+```
+
+## Backward compatibility
+
+Searched all of `pkgs/` and `lib/` for `stdenv.name` and `stdenvNoCC.name` references. The only consumers compare against specific known names (`bootstrap-stage0-stdenv-darwin`, `stdenv-linux`); none assume stdenv and stdenvNoCC share a name. Safe.
+
+## Cost
+
+Mass rebuild. `stdenvNoCC`'s derivation hash changes, so every package built with `stdenvNoCC.mkDerivation` gets a new build input → rebuilt. The content of those derivations is unchanged; only their stdenv-input's name attribute differs. This is why the PR targets staging.
+
+## Test plan
+
+- [x] `pkgs.stdenv.name == "stdenv-linux"` (unchanged)
+- [x] `pkgs.stdenvNoCC.name == "stdenv-linux-no-cc"` (was "stdenv-linux")
+- [x] `nix-instantiate --eval --strict -A stdenv` succeeds
+- [x] `nix-build -A stdenv` end-to-end
+
 ---
- pkgs/stdenv/linux/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index d8c9470e5dfa..99f26df1c598 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -587,6 +587,8 @@ in
-               commonGccOverrides
-               // {
-                 inherit (prevStage) which;
-+                # Self-emit libgcc/libstdc++; otherwise the final stdenv links xgcc-emitted ones.
-+                disableBootstrap = false;
-               }
-             )).overrideAttrs
-               (a: {
+GitHub: https://github.com/NixOS/nixpkgs/pull/519967
+base-commit: 77de9ce475f6cfc04512a87fdf80f2d44da24580
