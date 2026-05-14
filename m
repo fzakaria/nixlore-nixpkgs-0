@@ -1,19 +1,17 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: add overridable global RUSTFLAGS
-Date: Tue, 28 Apr 2026 18:27:18 +0000
-Message-ID: <443299.r4191436935@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 01:15:40 +0000
+Message-ID: <443299.c4446487830@nixpkgs.nixlore.dev>
 In-Reply-To: <443299@nixpkgs.nixlore.dev>
 References: <443299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443299#pullrequestreview-4191436935
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443299#issuecomment-4446487830
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I like this change a lot!
-
-Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6907
