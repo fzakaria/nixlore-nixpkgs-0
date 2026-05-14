@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 25.09.3 -> 25.09.4
-Date: Thu, 14 May 2026 18:04:38 +0000
-Message-ID: <518430.c4453376035@nixpkgs.nixlore.dev>
-In-Reply-To: <518430@nixpkgs.nixlore.dev>
-References: <518430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop ewok
+Date: Thu, 14 May 2026 18:09:30 +0000
+Message-ID: <518176.c4453413696@nixpkgs.nixlore.dev>
+In-Reply-To: <518176@nixpkgs.nixlore.dev>
+References: <518176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518430#issuecomment-4453376035
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518176#issuecomment-4453413696
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 518430 --package nixosTests.anki-sync-server`
-Commit: `f7c91d08f14a9aa2ff610a8b67d9a6638c4b2785`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.anki-sync-server
+You can open a PR updating your account info. This should trigger invitation of your new account to the NixOS org, be sure to accept it otherwise you can't be requested for review on relevant PRs. If you don't get your invitation follow instructions in https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers.
