@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.12.0 -> 29.13.1
-Date: Thu, 14 May 2026 14:04:26 +0000
-Message-ID: <520031.c4451381965@nixpkgs.nixlore.dev>
-In-Reply-To: <520031@nixpkgs.nixlore.dev>
-References: <520031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librearp & librearp-lv2: 2.4 -> 2.5
+Date: Thu, 14 May 2026 14:04:40 +0000
+Message-ID: <519778.c4451383783@nixpkgs.nixlore.dev>
+In-Reply-To: <519778@nixpkgs.nixlore.dev>
+References: <519778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520031#issuecomment-4451381965
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519778#issuecomment-4451383783
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@olillin wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: olillin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: olillin is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Yeah, I wasn't sure, since both the upstream software and the changes to the nix code are so tightly related.
+But it won't hurt to make them into separate commits. 
+I'll update the PR, one moment...
