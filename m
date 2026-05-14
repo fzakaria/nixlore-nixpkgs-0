@@ -1,17 +1,48 @@
-From: "ngkhuy" <ngkhuy@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/Antigravity
-Date: Thu, 14 May 2026 01:28:59 +0000
-Message-ID: <519681.c4446566738@nixpkgs.nixlore.dev>
-In-Reply-To: <519681@nixpkgs.nixlore.dev>
-References: <519681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] {discord,openasar}: support custom distro updater endpoints
+Date: Thu, 14 May 2026 01:33:04 +0000
+Message-ID: <519974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519681#issuecomment-4446566738
-X-GitHub-Login: ngkhuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519974
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[info] [Manager] Failed to send message ConnectError: [unknown] unknown model key MODEL_PLACEHOLDER_M15: model not found (/nix/store/n1ispbfrpyvb0fkf6rb2ilahy074dyih-antigravity-1.11.14/lib/antigravity/resources/app/out/jetskiAgent/main.js:3057) 
+Closes: https://github.com/NixOS/nixpkgs/issues/519923
 
-This is the log when I try to use model gemini 3 flash in agent manager
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/519974
+base-commit: 90c171cce64b57c8b5676463fbb3c67418c4fddf
