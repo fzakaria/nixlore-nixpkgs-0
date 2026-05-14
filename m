@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TechnoLukas" <TechnoLukas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tageditor: 3.9.9 -> 3.9.10
-Date: Thu, 14 May 2026 12:50:29 +0000
-Message-ID: <520093.patch.37e5237f7dac@nixpkgs.nixlore.dev>
-In-Reply-To: <520093@nixpkgs.nixlore.dev>
-References: <520093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium-desktop: 0.102.2 -> 0.103.0
+Date: Thu, 14 May 2026 12:52:11 +0000
+Message-ID: <520094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520093/commits/37e5237f7dac0bbb17911b228e4b1f5838adbe7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520094
+X-GitHub-Login: TechnoLukas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tageditor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ta/tageditor/package.nix b/pkgs/by-name/ta/tageditor/package.nix
-index 69e4e2364e6a..7e59a5aa2209 100644
---- a/pkgs/by-name/ta/tageditor/package.nix
-+++ b/pkgs/by-name/ta/tageditor/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tageditor";
--  version = "3.9.9";
-+  version = "3.9.10";
- 
-   src = fetchFromGitHub {
-     owner = "martchus";
-     repo = "tageditor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xBb2VXDXScSUoMU2qTD2Q18WvjZZadWa7wtOXnQbLTU=";
-+    hash = "sha256-tjJFYVcl6g1vhH40bJOcRCPhge12L6rLQ1lUOBF8DPM=";
-   };
- 
-   nativeBuildInputs = [
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520094
+base-commit: 4f10ad517456da20588bd77f880f053d070bc150
