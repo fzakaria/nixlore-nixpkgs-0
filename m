@@ -1,57 +1,15 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] hyprland: 0.55.0 -> 0.55.1
-Date: Thu, 14 May 2026 23:19:43 +0000
-Message-ID: <520257.patch.8a62462a67c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] SDL2_mixer: 2.8.1 -> 2.8.2 (#519530)
+Date: Thu, 14 May 2026 23:19:44 +0000
+Message-ID: <520257.patch.d1ff9384edfe@nixpkgs.nixlore.dev>
 In-Reply-To: <520257@nixpkgs.nixlore.dev>
 References: <520257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/8a62462a67c9c30b311da868e0c66935a8a1ed09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/d1ff9384edfee8c352429007d0efa2f03aaf1d8a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
- pkgs/by-name/hy/hyprland/package.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
-index ae05968752e8..3caf9986dad1 100644
---- a/pkgs/by-name/hy/hyprland/info.json
-+++ b/pkgs/by-name/hy/hyprland/info.json
-@@ -1,7 +1,7 @@
- {
--  "branch": "main",
--  "commit_hash": "af923e30d1d24f1f4a4f5cb8308065173c1d9539",
--  "commit_message": "version: bump to 0.55.0",
--  "date": "2026-05-09",
--  "tag": "v0.55.0"
-+  "branch": "v0.55.1-b",
-+  "commit_hash": "a47147bc095e5b3be3eb8bd04f0ac242b968cd4d",
-+  "commit_message": "[gha] Nix: update inputs",
-+  "date": "2026-05-13",
-+  "tag": "v0.55.1"
- }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index c0bbc88bc709..829058ef1eab 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -83,14 +83,14 @@ let
- in
- customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
--  version = "0.55.0";
-+  version = "0.55.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprland";
-     fetchSubmodules = true;
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZfsIYDDOjeAU8MxMyUitBAZgCgYAm1T8rTGbe8ujC/I=";
-+    hash = "sha256-tjoO+3kzYCAJKJCzmh7R4Hzz7zBQKYoCrSSHMeKXxsA=";
-   };
- 
-   postPatch = ''
+[nixlore: commit d1ff9384edfee8c352429007d0efa2f03aaf1d8a is a merge and has no patch of its own.]
