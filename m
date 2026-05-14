@@ -1,16 +1,39 @@
-From: "an0t8" <an0t8@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Polonium removed but still supported by Plasma 6
-Date: Thu, 14 May 2026 16:50:49 +0000
-Message-ID: <520148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scip: 0.6.1 -> 0.7.1
+Date: Thu, 14 May 2026 16:51:48 +0000
+Message-ID: <520149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520148
-X-GitHub-Login: an0t8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520149
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit - [3a96d19](https://github.com/NixOS/nixpkgs/commit/3a96d19f78b9fe8d08f318c338e242451b0571a8) removed polonium citing that it was because Plasma 5 was end of life.  Polonium is still supoorted by Plasma 6, and is used in plasma-manager.  I think this was removed too soon.  Can this be reverted?
+Update to 0.7.1
+
+build fixes for Go workspace
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/520148
+GitHub: https://github.com/NixOS/nixpkgs/pull/520149
+base-commit: cfd61f84d3474d0d032e969d6d414d76e791ce80
