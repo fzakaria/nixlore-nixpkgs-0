@@ -1,25 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Modular services tracking
-Date: Thu, 14 May 2026 18:33:30 +0000
-Message-ID: <428084.c4453609921@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 19:47:55 +0000
+Message-ID: <428084.c4454186400@nixpkgs.nixlore.dev>
 In-Reply-To: <428084@nixpkgs.nixlore.dev>
 References: <428084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-4453609921
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-4454186400
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes we need to design things properly and can't just rush everything or else we'll end up pulling another Flake
+@Ma27 as much as i support modular services and am trying to support pushing them forward... i can't help but to at least somewhat agree with you
 
-This is kinda, [what I feared might happen](https://github.com/NixOS/nixpkgs/pull/430490#discussion_r2254621123).
+i think it is fine for _some_ modular services to make it into `NixOS/nixpkgs` as long as they aren't disruptive, as previously expressed... but i think i would be beyond careless to _start mass converting services_...
 
-And I must say, e.g. this `_class = ""` stuff in [nixos search](https://search.nixos.org/options?channel=25.11&query=services#show=option%253Aservices.SystemdJournal2Gelf.enable) that has no meaning except in the context of modular services gives me "it's 2020 and half-baked flakes are being added everywhere"-vibes.
+> And I must say, e.g. this `_class = ""` stuff in [nixos search](https://search.nixos.org/options?channel=25.11&query=services#show=option%253Aservices.SystemdJournal2Gelf.enable)
 
-Same for whatever `<imports = [ pkgs.ghostunnel.services.default ]>.ghostunnel.allowAll` is supposed to be which greets me whenever I open `configuration.nix(8)`.
+yeah, that is really strong evidence for your point - maybe it shouldn't be so prominent or confusing, or maybe it should be in a separate nixos search instance
 
-Now, it didn't took much time to find the first review asking for something to be a modular service instead (https://github.com/NixOS/nixpkgs/pull/509610#pullrequestreview-4158230819) and things being a modular service only (https://github.com/NixOS/nixpkgs/pull/508462).
 
-So to me it actually looks like history is repeating itself here.
+> Now, it didn't took much time to find the first review asking for something to be a modular service instead ([#509610 (review)](https://github.com/NixOS/nixpkgs/pull/509610#pullrequestreview-4158230819)) 
+
+i missed the "instead" here, it looked more like an "as well" to me... right? "as well" is fine in my opinion... "instead" is not at all!
+
+> and things being a modular service only ([#508462](https://github.com/NixOS/nixpkgs/pull/508462)).
+
+this is very concerning. if someone doesn't want to write a nixos module at all they should provide that out of tree in their own repo. i 100% agree with you here.
+
+---
+
+thanks for voicing your concerns @Ma27. what do other people think?
