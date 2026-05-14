@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jankyborders: 1.8.4 -> 1.9.0
-Date: Thu, 14 May 2026 23:02:01 +0000
-Message-ID: <520099.merged.1778799721@nixpkgs.nixlore.dev>
-In-Reply-To: <520099@nixpkgs.nixlore.dev>
-References: <520099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.13 -> 0.11.14
+Date: Thu, 14 May 2026 23:02:29 +0000
+Message-ID: <520182.c4455445030@nixpkgs.nixlore.dev>
+In-Reply-To: <520182@nixpkgs.nixlore.dev>
+References: <520182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520099
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520182#issuecomment-4455445030
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b39adcfb140e5ce3e87c4004a7c01102c9f0a882.
+Superseded by #520200.
