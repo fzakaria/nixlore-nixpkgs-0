@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/home-assistant: add themes support
-Date: Sat, 09 May 2026 22:35:54 +0000
-Message-ID: <441878.merged.1778366154@nixpkgs.nixlore.dev>
-In-Reply-To: <441878@nixpkgs.nixlore.dev>
-References: <441878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
+Date: Thu, 14 May 2026 11:46:54 +0000
+Message-ID: <441840.closed.1778759214@nixpkgs.nixlore.dev>
+In-Reply-To: <441840@nixpkgs.nixlore.dev>
+References: <441840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34f0a61f59f02352c110afb2e063cb83bf13fe9f.
+Closed without merging.
