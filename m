@@ -1,48 +1,59 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lrs: add darwin support
-Date: Thu, 14 May 2026 22:36:08 +0000
-Message-ID: <520232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lrs: add darwin support
+Date: Thu, 14 May 2026 22:36:09 +0000
+Message-ID: <520232.patch.990d1466b08b@nixpkgs.nixlore.dev>
+In-Reply-To: <520232@nixpkgs.nixlore.dev>
+References: <520232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520232/commits/990d1466b08be8179f264b25491ccafc024288b0
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split from #519802, as the Macaulay2 PR needs some extra care.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520232
-base-commit: 3054723ea2b127a3fa1f89fe0ecbbdc4e1082b01
+ pkgs/by-name/lr/lrs/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lr/lrs/package.nix b/pkgs/by-name/lr/lrs/package.nix
+index dc3efda1023d..e83b5df60712 100644
+--- a/pkgs/by-name/lr/lrs/package.nix
++++ b/pkgs/by-name/lr/lrs/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   gmp,
++  llvmPackages,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -19,7 +20,18 @@ stdenv.mkDerivation {
+     ./fix-signal-handler-type.patch
+   ];
+ 
+-  buildInputs = [ gmp ];
++  # https://github.com/macports/macports-ports/blob/master/math/lrslib/Portfile
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace Makefile \
++      --replace-fail "-shared -Wl,-soname=" "-dynamiclib -install_name $out/lib/"
++  '';
++
++  buildInputs = [
++    gmp
++  ]
++  ++ lib.optionals stdenv.cc.isClang [
++    llvmPackages.openmp
++  ];
+ 
+   makeFlags = [
+     "prefix=${placeholder "out"}"
+@@ -30,7 +42,7 @@ stdenv.mkDerivation {
+     description = "Implementation of the reverse search algorithm for vertex enumeration/convex hull problems";
+     license = lib.licenses.gpl2;
+     maintainers = [ lib.maintainers.raskin ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+     homepage = "http://cgm.cs.mcgill.ca/~avis/C/lrs.html";
+   };
+ }
