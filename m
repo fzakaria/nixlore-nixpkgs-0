@@ -1,15 +1,29 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.63.1 -> 1.0.0
-Date: Thu, 14 May 2026 17:28:32 +0000
-Message-ID: <519975.c4453093420@nixpkgs.nixlore.dev>
-In-Reply-To: <519975@nixpkgs.nixlore.dev>
-References: <519975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unity-test: fix clang build
+Date: Thu, 14 May 2026 17:32:36 +0000
+Message-ID: <520032.c4453131668@nixpkgs.nixlore.dev>
+In-Reply-To: <520032@nixpkgs.nixlore.dev>
+References: <520032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519975#issuecomment-4453093420
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520032#issuecomment-4453131668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Sry, I didn't remember that guideline but makes sense they wouldn't want big code diff files in nixpkgs.
+@RossSmyth wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RossSmyth is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
