@@ -1,17 +1,15 @@
-From: "flabbet" <flabbet@users.noreply.github.com>
+From: "shokerplz" <shokerplz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixieditor: 2.0.1.19 -> 2.1.1.4
-Date: Thu, 14 May 2026 08:23:37 +0000
-Message-ID: <516773.c4448986952@nixpkgs.nixlore.dev>
-In-Reply-To: <516773@nixpkgs.nixlore.dev>
-References: <516773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cloudflare-ddns: Security harden the service & Support API token files containing only the token
+Date: Thu, 14 May 2026 09:55:21 +0000
+Message-ID: <516642.c4449635759@nixpkgs.nixlore.dev>
+In-Reply-To: <516642@nixpkgs.nixlore.dev>
+References: <516642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516773#issuecomment-4448986952
-X-GitHub-Login: flabbet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516642#issuecomment-4449635759
+X-GitHub-Login: shokerplz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can guys check how how it is done in flathub version. Build requires offline access to sources, so nuget packages needs to be specified upfront https://github.com/flathub/net.pixieditor.PixiEditor
-
-`output-sources.json` contains all dependencies links
+Sorry it took me that long to get to this PR. I would prefer merging this first https://github.com/NixOS/nixpkgs/pull/505505 and then we can iterate. In general I like cleaning up the hacks that I added for envs, but let's wait for aforementioned PR to get merged and then iterate on that.
