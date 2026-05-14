@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] zfs_2_4: 2.4.1 -> 2.4.2; zfs_2_3: 2.3.6 -> 2.3.7; nixosTests.zfs: fix and test with systemd stage 1
-Date: Thu, 14 May 2026 16:52:46 +0000
-Message-ID: <520044.merged.1778777566@nixpkgs.nixlore.dev>
-In-Reply-To: <520044@nixpkgs.nixlore.dev>
-References: <520044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitea-actions-runner: 0.4.0 -> 1.0.3
+Date: Thu, 14 May 2026 16:56:17 +0000
+Message-ID: <519809.merged.1778777777@nixpkgs.nixlore.dev>
+In-Reply-To: <519809@nixpkgs.nixlore.dev>
+References: <519809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520044
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519809
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 62c23e53c5d404afa4f4d6632d6ce6a9ece1b94c.
+Merged into master as aab6c97e9c1eee38d3f6d45b7854b051507989f0.
