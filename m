@@ -1,79 +1,103 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gothub: init at 0-unstable-2026-10-14
-Date: Thu, 14 May 2026 04:27:15 +0000
-Message-ID: <520005.patch.b7fa0283865b@nixpkgs.nixlore.dev>
-In-Reply-To: <520005@nixpkgs.nixlore.dev>
-References: <520005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telemt: skip flaky tests
+Date: Thu, 14 May 2026 04:30:40 +0000
+Message-ID: <519998.c4447539450@nixpkgs.nixlore.dev>
+In-Reply-To: <519998@nixpkgs.nixlore.dev>
+References: <519998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520005/commits/b7fa0283865bb1cd7ff21933c04426709759ed37
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519998#issuecomment-4447539450
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (gpt-6-luna)
----
- pkgs/by-name/go/gothub/package.nix | 53 ++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/go/gothub/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gothub/package.nix b/pkgs/by-name/go/gothub/package.nix
-new file mode 100644
-index 000000000000..cbd3d0566313
---- /dev/null
-+++ b/pkgs/by-name/go/gothub/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromCodeberg,
-+  makeWrapper,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "gothub";
-+  version = "0-unstable-2026-10-14";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "gothub";
-+    repo = "gothub";
-+    rev = "1cd6bb46a45beac9dd8124aa82bd2e8d411d2962";
-+    hash = "sha256-7EKklEM9N1BUo8uYrGuzh0yelBebtkE6Lg8PGRFrmVQ=";
-+  };
-+
-+  vendorHash = "sha256-r1SvuSOu3isxdkh2oeIJDUyCXekDBSYKOqzdQz89Fxg=";
-+
-+  subPackages = [ "." ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X codeberg.org/gothub/gothub/utils.Branch=master"
-+  ];
-+
-+  postInstall = ''
-+    install -d $out/share/gothub
-+    cp -r views public $out/share/gothub/
-+
-+    wrapProgram $out/bin/gothub \
-+      --chdir "$out/share/gothub" \
-+      --set-default GOTHUB_SETUP_COMPLETE true
-+  '';
-+
-+  meta = {
-+    description = "Alternative privacy-friendly frontend for GitHub";
-+    longDescription = ''
-+      GotHub is a lightweight, JavaScript-free frontend for GitHub that keeps
-+      requests to GitHub server-side.
-+    '';
-+    homepage = "https://codeberg.org/gothub/gothub";
-+    changelog = "https://codeberg.org/gothub/gothub/compare/a54bf8c21760edad18f2b07d40090df75382eccb...${finalAttrs.src.rev}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+    mainProgram = "gothub";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519998`
+Commit: [`004f012b56985667a58c1c00722076ad51621a10`](https://github.com/NixOS/nixpkgs/commit/004f012b56985667a58c1c00722076ad51621a10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/004f012b56985667a58c1c00722076ad51621a10..pull/519998/head))
+Merge: [`8d4af4400ff3362860fb951224c6a79cacbf572d`](https://github.com/NixOS/nixpkgs/commit/8d4af4400ff3362860fb951224c6a79cacbf572d)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25840852325
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- telemt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- telemt
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- telemt
+
+---
+
+Error logs: `x86_64-darwin`
+
+telemt
+<pre>    proxy::masking::security_tests::adversarial_enabled_refused_and_reachable_collapse_to_same_bucket
+    proxy::masking::security_tests::backend_connect_refusal_completes_within_bounded_mask_budget
+    proxy::masking::security_tests::backend_connect_refusal_waits_mask_connect_budget_before_fallback
+    proxy::masking::security_tests::backend_reachable_fast_response_waits_mask_outcome_budget
+    proxy::masking::security_tests::backend_reachable_slow_response_not_padded_twice
+    proxy::masking::security_tests::backend_unavailable_falls_back_to_silent_consume
+    proxy::masking::security_tests::bad_client_probe_is_forwarded_verbatim_to_mask_backend
+    proxy::masking::security_tests::light_fuzz_mask_enabled_outcomes_preserve_coarse_budget
+    proxy::masking::security_tests::mask_enabled_idle_relay_is_closed_by_idle_timeout_before_global_relay_timeout
+    proxy::masking::security_tests::proxy_header_write_error_on_tcp_path_still_honors_coarse_outcome_budget
+    proxy::masking::security_tests::proxy_protocol_v1_header_is_sent_before_probe
+    proxy::masking::security_tests::proxy_protocol_v1_mixed_family_falls_back_to_unknown_header
+    proxy::masking::security_tests::proxy_protocol_v2_header_is_sent_before_probe
+    proxy::masking::security_tests::reachable_backend_one_response_then_silence_is_cut_by_idle_timeout
+    proxy::masking::security_tests::relay_to_mask_preserves_backend_response_after_client_half_close
+    proxy::masking::security_tests::tls_scanner_probe_keeps_http_like_fallback_surface
+
+test result: FAILED. 1421 passed; 220 failed; 68 ignored; 0 measured; 2 filtered out; finished in 228.16s
+
+error: test failed, to rerun pass `--bin telemt`</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- telemt
+
+---
+
+Error logs: `aarch64-darwin`
+
+telemt
+<pre>    proxy::masking::security_tests::adversarial_enabled_refused_and_reachable_collapse_to_same_bucket
+    proxy::masking::security_tests::backend_connect_refusal_completes_within_bounded_mask_budget
+    proxy::masking::security_tests::backend_connect_refusal_waits_mask_connect_budget_before_fallback
+    proxy::masking::security_tests::backend_reachable_fast_response_waits_mask_outcome_budget
+    proxy::masking::security_tests::backend_reachable_slow_response_not_padded_twice
+    proxy::masking::security_tests::backend_unavailable_falls_back_to_silent_consume
+    proxy::masking::security_tests::bad_client_probe_is_forwarded_verbatim_to_mask_backend
+    proxy::masking::security_tests::light_fuzz_mask_enabled_outcomes_preserve_coarse_budget
+    proxy::masking::security_tests::mask_enabled_idle_relay_is_closed_by_idle_timeout_before_global_relay_timeout
+    proxy::masking::security_tests::proxy_header_write_error_on_tcp_path_still_honors_coarse_outcome_budget
+    proxy::masking::security_tests::proxy_protocol_v1_header_is_sent_before_probe
+    proxy::masking::security_tests::proxy_protocol_v1_mixed_family_falls_back_to_unknown_header
+    proxy::masking::security_tests::proxy_protocol_v2_header_is_sent_before_probe
+    proxy::masking::security_tests::reachable_backend_one_response_then_silence_is_cut_by_idle_timeout
+    proxy::masking::security_tests::relay_to_mask_preserves_backend_response_after_client_half_close
+    proxy::masking::security_tests::tls_scanner_probe_keeps_http_like_fallback_surface
+
+test result: FAILED. 1423 passed; 218 failed; 68 ignored; 0 measured; 2 filtered out; finished in 223.44s
+
+error: test failed, to rerun pass `--bin telemt`</pre>
