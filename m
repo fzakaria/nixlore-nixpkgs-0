@@ -1,15 +1,15 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.36.0 -> 1.36.1
-Date: Thu, 14 May 2026 21:16:35 +0000
-Message-ID: <520155.c4454809685@nixpkgs.nixlore.dev>
-In-Reply-To: <520155@nixpkgs.nixlore.dev>
-References: <520155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: enhance 'kwalletcli' removal message with Qt6 info
+Date: Thu, 14 May 2026 21:16:47 +0000
+Message-ID: <520207.merged.1778793407@nixpkgs.nixlore.dev>
+In-Reply-To: <520207@nixpkgs.nixlore.dev>
+References: <520207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520155#issuecomment-4454809685
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520207
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1dd78788796b7ada8d1430694cc8198b6852b15d.
