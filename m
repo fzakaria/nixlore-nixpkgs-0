@@ -1,21 +1,15 @@
-From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gits: init at 0.1.0
-Date: Thu, 14 May 2026 08:37:31 +0000
-Message-ID: <520033.r4288529850@nixpkgs.nixlore.dev>
-In-Reply-To: <520033@nixpkgs.nixlore.dev>
-References: <520033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-zsh-plugin: 1.0.0-unstable-2026-03-03 -> 1.0.0-unstable-2026-05-06
+Date: Thu, 14 May 2026 08:38:31 +0000
+Message-ID: <520043.merged.1778747911@nixpkgs.nixlore.dev>
+In-Reply-To: <520043@nixpkgs.nixlore.dev>
+References: <520043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520033#pullrequestreview-4288529850
-X-GitHub-Login: ArtifyCZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520043
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I don't wanna offend you, but the project seems quite immature, as you began developing the program two weeks ago, and I am not sure whether it will have enough users to have it in the nixpkgs repo. There is a cost to adding a package, specifically maintaining, which you seem to volunteer to handle, and CI, building and caching binaries.
-
-Shouldn't this maybe rather be published in the [Nix User Repository (NUR)](https://github.com/nix-community/nur)?
-
-_Note that this comment is based on [pkgs/README.md#quick-start-to-adding-a-package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package)._
+Merged into master as 5547794a1ff64ac49e7ac59fa9a3f50dc976f1ac.
