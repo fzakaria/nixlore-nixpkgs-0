@@ -1,13 +1,13 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-authentication-service: fix cross compilation
-Date: Thu, 14 May 2026 22:03:32 +0000
-Message-ID: <518426.rc3244544577@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 22:05:02 +0000
+Message-ID: <518426.rc3244550101@nixpkgs.nixlore.dev>
 In-Reply-To: <518426.rc3244277381@nixpkgs.nixlore.dev>
 References: <518426@nixpkgs.nixlore.dev> <518426.rc3244277381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518426#discussion_r3244544577
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518426#discussion_r3244550101
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      export CC_${buildTargetUnderscore}=${lib.getExe' buildPackages.stdenv.cc "cc"}
 > +      export CXX_${buildTargetUnderscore}=${lib.getExe' buildPackages.stdenv.cc "c++"}
 
-I'm not sure if i correctly understood what you meant.
-I have added buildPackages.stdenv.cc to depsBuildBuild (otherwise the CC_FOR_BUILD and CXX_FOR_BUILD vars were not populated), and used these in the preBuild step.
-I also removed the host compiler variables as they don't seem to be needed anymore.
-let me know if you were thinking about something else!
+Thanks now the change is exactly what I have in mind, please test it still cross compiles.
