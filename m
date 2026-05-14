@@ -1,59 +1,51 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangojuice: 0.8.9 -> 0.9.0
-Date: Thu, 14 May 2026 19:00:50 +0000
-Message-ID: <520172.patch.9bb0ab2af46c@nixpkgs.nixlore.dev>
-In-Reply-To: <520172@nixpkgs.nixlore.dev>
-References: <520172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.oxc.oxc-vscode: init at 1.55.0
+Date: Thu, 14 May 2026 19:03:15 +0000
+Message-ID: <520171.c4453848263@nixpkgs.nixlore.dev>
+In-Reply-To: <520171@nixpkgs.nixlore.dev>
+References: <520171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520172/commits/9bb0ab2af46c0b5cc020e2d1627666f27b364d44
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520171#issuecomment-4453848263
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch | 6 +++---
- pkgs/by-name/ma/mangojuice/package.nix             | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch b/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
-index 8581d992b133..ecd18238c55e 100644
---- a/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
-+++ b/pkgs/by-name/ma/mangojuice/fix-vkbasalt-path.patch
-@@ -1,12 +1,12 @@
- diff --git a/src/mangojuice.vala b/src/mangojuice.vala
--index 8c2cbef..46e7f73 100644
-+index 46e7f73..8c2cbef 100644
- --- a/src/mangojuice.vala
- +++ b/src/mangojuice.vala
--@@ -2566,7 +2566,7 @@ public class MangoJuice : Adw.Application {
-+@@ -3013,7 +3013,7 @@ public class MangoJuice : Adw.Application {
-      }
-  
-      async bool check_vkbasalt_installed_async () {
---        string[] paths = { "/usr/lib/libvkbasalt.so", "/usr/lib/x86_64-linux-gnu/libvkbasalt.so", "/usr/local/lib/libvkbasalt.so", "/usr/lib64/vkbasalt/libvkbasalt.so" };
-+-        string[] paths = { "/usr/lib/libvkbasalt.so", "/usr/lib/x86_64-linux-gnu/libvkbasalt.so", "/usr/lib/x86_64-linux-gnu/vkbasalt/libvkbasalt.so", "/usr/local/lib/libvkbasalt.so", "/usr/lib64/vkbasalt/libvkbasalt.so" };
- +        string[] paths = { "@vkbasalt@" };
-          foreach (var path in paths) {
-              if (FileUtils.test (path, FileTest.EXISTS)) {
-diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
-index 2c664aa2506c..9425bac4418a 100644
---- a/pkgs/by-name/ma/mangojuice/package.nix
-+++ b/pkgs/by-name/ma/mangojuice/package.nix
-@@ -25,13 +25,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mangojuice";
--  version = "0.8.9";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "radiolamp";
-     repo = "mangojuice";
-     tag = finalAttrs.version;
--    hash = "sha256-jlSEPUo2Y84xyIRmUdsIBYzZo7a8wQFOnRbb7oOPeok=";
-+    hash = "sha256-TsdupoKVxqw295VrbgxgABAuAhJJGwx/ZsW4+vzGEG8=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520171`
+Commit: [`4eadca769746deabecb89ea4b15b59378a144fcc`](https://github.com/NixOS/nixpkgs/commit/4eadca769746deabecb89ea4b15b59378a144fcc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4eadca769746deabecb89ea4b15b59378a144fcc..pull/520171/head))
+Merge: [`0ca254e88aaa926be11ade001e2cbfb1bc434450`](https://github.com/NixOS/nixpkgs/commit/0ca254e88aaa926be11ade001e2cbfb1bc434450)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25879414931
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.oxc.oxc-vscode
