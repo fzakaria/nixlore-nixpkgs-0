@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unity-test: fix clang build
-Date: Thu, 14 May 2026 17:06:41 +0000
-Message-ID: <520032.c4452891764@nixpkgs.nixlore.dev>
-In-Reply-To: <520032@nixpkgs.nixlore.dev>
-References: <520032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i3lock: drop special treatment of u2f support
+Date: Thu, 14 May 2026 17:20:07 +0000
+Message-ID: <519589.c4453011147@nixpkgs.nixlore.dev>
+In-Reply-To: <519589@nixpkgs.nixlore.dev>
+References: <519589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520032#issuecomment-4452891764
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519589#issuecomment-4453011147
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+cc @malyn @dev-null-undefined
