@@ -1,17 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jnoortheen.nix-ide: 0.5.5 -> 0.5.9
-Date: Thu, 14 May 2026 16:58:33 +0000
-Message-ID: <520097.r4291801920@nixpkgs.nixlore.dev>
-In-Reply-To: <520097@nixpkgs.nixlore.dev>
-References: <520097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] phpPackages.composer: 2.9.7 -> 2.9.8, fix CVE-2026-45793
+Date: Thu, 14 May 2026 17:03:55 +0000
+Message-ID: <520146.r4291840059@nixpkgs.nixlore.dev>
+In-Reply-To: <520146@nixpkgs.nixlore.dev>
+References: <520146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520097#pullrequestreview-4291801920
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520146#pullrequestreview-4291840059
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
