@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: 1.30.0 -> 1.30.1, nginxMainline: 1.29.7 -> 1.31.0
-Date: Thu, 14 May 2026 01:27:08 +0000
-Message-ID: <519893.c4446557324@nixpkgs.nixlore.dev>
-In-Reply-To: <519893@nixpkgs.nixlore.dev>
-References: <519893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: linux: enable 3-stage internal bootstrap for final-stage GCC
+Date: Thu, 14 May 2026 01:27:33 +0000
+Message-ID: <519966.c4446559249@nixpkgs.nixlore.dev>
+In-Reply-To: <519966@nixpkgs.nixlore.dev>
+References: <519966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519893#issuecomment-4446557324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519966#issuecomment-4446559249
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works and tested on my infra
+I never answered to reviewers using ai, i completely understand that its at least disrespectful, only used it for code and commit/pr description cause engish is not my first language. I run claude without permissions dialogs so this comment was posted after i checked your linked pr without my approval, i quickly fixed it, sorry for this mistake. I added clear ai disclamers to my recent prs
