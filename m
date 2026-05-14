@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] oh-my-posh: 29.12.0 -> 29.13.1
-Date: Thu, 14 May 2026 23:19:20 +0000
-Message-ID: <520257.patch.131ea2690870@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] unity-test: fix clang build
+Date: Thu, 14 May 2026 23:19:21 +0000
+Message-ID: <520257.patch.06561906e087@nixpkgs.nixlore.dev>
 In-Reply-To: <520257@nixpkgs.nixlore.dev>
 References: <520257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/131ea269087074822611d0d82fc5442e7f385331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/06561906e08798f8635257b34be84a06ee09a4c2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oh/oh-my-posh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/un/unity-test/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/oh/oh-my-posh/package.nix b/pkgs/by-name/oh/oh-my-posh/package.nix
-index c5b2d2887a15..819fe8e7ae59 100644
---- a/pkgs/by-name/oh/oh-my-posh/package.nix
-+++ b/pkgs/by-name/oh/oh-my-posh/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "oh-my-posh";
--  version = "29.12.0";
-+  version = "29.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "jandedobbeleer";
-     repo = "oh-my-posh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gtv3h46+T3+hB4e2KJjS128RCNx/0wh/Qz52T+xxClI=";
-+    hash = "sha256-mH727EMcIkORPEvI2OJRaGw+PAI4PRuUvwlVUfL67B8=";
-   };
- 
--  vendorHash = "sha256-xDMSfuzREtn/Bm1rkRoUS3Ykec81WeA81VW6dp1wLb4=";
-+  vendorHash = "sha256-cVn5QCpYc5FIY8hNaQnJ+eL0ZtVf6u2dWnWmHYJoJRk=";
- 
-   sourceRoot = "${finalAttrs.src.name}/src";
- 
+diff --git a/pkgs/by-name/un/unity-test/package.nix b/pkgs/by-name/un/unity-test/package.nix
+index b8e800567c6c..b8b671441320 100644
+--- a/pkgs/by-name/un/unity-test/package.nix
++++ b/pkgs/by-name/un/unity-test/package.nix
+@@ -27,6 +27,7 @@ let
+     "-Wno-unsafe-buffer-usage"
+     "-Wno-reserved-identifier"
+     "-Wno-extra-semi-stmt"
++    "-Wno-implicit-void-ptr-cast"
+   ];
+ in
+ stdenv.mkDerivation (finalAttrs: {
