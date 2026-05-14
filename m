@@ -1,113 +1,24 @@
-From: "FlameFlag" <git@ps1.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: disable module updates with OpenASAR
-Date: Thu, 14 May 2026 11:32:27 +0000
-Message-ID: <520078.patch.5c764745c804@nixpkgs.nixlore.dev>
-In-Reply-To: <520078@nixpkgs.nixlore.dev>
-References: <520078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] perlPackages.YAMLSyck: 1.36 -> 1.45
+Date: Thu, 14 May 2026 11:42:32 +0000
+Message-ID: <520079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520078/commits/5c764745c804096299a1d531f6ecc995b74a5b6d
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520079
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When OpenASAR is enabled, Discord's module updater can try to fetch
-module versions as undefined and loop/fail during startup. Set
-SKIP_MODULE_UPDATE alongside SKIP_HOST_UPDATE for OpenASAR builds, and
-make the helper repair existing settings files
+Bot-based backport to `release-25.11`, triggered by a label in #519816.
 
-Also quote the Darwin module staging path so app bundle names containing
-spaces produce valid module symlinks
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../instant-messengers/discord/darwin.nix       | 17 ++++++++---------
- .../discord/disable-breaking-updates.py         | 17 ++++++++++++-----
- .../instant-messengers/discord/linux.nix        |  1 +
- 3 files changed, 21 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index b8ff915a0ff0..649dd753d9ff 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -65,14 +65,12 @@ let
-   stageModules = writeShellScript "discord-stage-modules" ''
-     store_modules="$1"
-     modules_dir="$HOME/Library/Application Support/${configDirName}/${version}/modules"
--    if [ ! -f "$modules_dir/installed.json" ]; then
--      mkdir -p "$modules_dir"
--      for m in ${lib.concatStringsSep " " (lib.attrNames moduleSrcs)}; do
--        ln -sfn "$store_modules/$m" "$modules_dir/$m"
--      done
--      echo '${builtins.toJSON (lib.mapAttrs (_: mod: { installedVersion = mod; }) moduleVersions)}' \
--        > "$modules_dir/installed.json"
--    fi
-+    mkdir -p "$modules_dir"
-+    for m in ${lib.concatStringsSep " " (lib.attrNames moduleSrcs)}; do
-+      ln -sfn "$store_modules/$m" "$modules_dir/$m"
-+    done
-+    echo '${builtins.toJSON (lib.mapAttrs (_: mod: { installedVersion = mod; }) moduleVersions)}' \
-+      > "$modules_dir/installed.json"
-   '';
- 
-   disableBreakingUpdates =
-@@ -80,6 +78,7 @@ let
-       {
-         pythonInterpreter = "${python3.interpreter}";
-         configDirName = lib.toLower binaryName;
-+        skipModuleUpdate = lib.boolToString withOpenASAR;
-         meta.mainProgram = "disable-breaking-updates.py";
-       }
-       ''
-@@ -141,7 +140,7 @@ stdenv.mkDerivation {
-     mkdir -p $out/bin
-     makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}" \
-       --run ${lib.getExe disableBreakingUpdates} \
--      --run "${stageModules} $out/Applications/${desktopName}.app/Contents/Resources/modules" \
-+      --run "${stageModules} \"$out/Applications/${desktopName}.app/Contents/Resources/modules\"" \
-       --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-     runHook postInstall
-diff --git a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
-index a7ffd8405ad6..aa441f1dcc4f 100644
---- a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
-+++ b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
-@@ -41,11 +41,16 @@ if os.path.exists(settings_path):
- else:
-     settings = {}
- 
--if settings.get("SKIP_HOST_UPDATE"):
--    print("[Nix] Disabling updates already done")
--else:
--    skip_host_update = {"SKIP_HOST_UPDATE": True}
--    settings.update(skip_host_update)
-+required_settings = {"SKIP_HOST_UPDATE": True}
-+if "@skipModuleUpdate@" == "true":
-+    required_settings["SKIP_MODULE_UPDATE"] = True
-+
-+missing_settings = {
-+    key: value for key, value in required_settings.items() if settings.get(key) != value
-+}
-+
-+if missing_settings:
-+    settings.update(missing_settings)
- 
-     os.makedirs(os.path.dirname(settings_path), exist_ok=True)
- 
-@@ -54,3 +59,5 @@ else:
- 
-     settings_path_temp.rename(settings_path)
-     print("[Nix] Disabled updates")
-+else:
-+    print("[Nix] Disabling updates already done")
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index 0e725bd3e103..51bdeadd412e 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -167,6 +167,7 @@ let
-       {
-         pythonInterpreter = "${python3.interpreter}";
-         configDirName = lib.toLower binaryName;
-+        skipModuleUpdate = lib.boolToString withOpenASAR;
-         meta.mainProgram = "disable-breaking-updates.py";
-       }
-       ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/520079
+base-commit: c1ccc8ca84e27fcc2cca4a17a4badabf3aa6cf30
