@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benedikt-weyer" <benedikt-weyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl_gamecontrollerdb: 0-unstable-2026-04-29 -> 0-unstable-2026-05-12
-Date: Thu, 14 May 2026 13:17:02 +0000
-Message-ID: <520101.patch.d4bb86d24ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <520101@nixpkgs.nixlore.dev>
-References: <520101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openwhispr: init at 1.10.3
+Date: Thu, 14 May 2026 13:20:15 +0000
+Message-ID: <520102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520101/commits/d4bb86d24ef26ac4aaa0b036a26a8ee8ff71c759
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520102
+X-GitHub-Login: benedikt-weyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/OpenWhispr/openwhispr
+https://openwhispr.com/
 
-diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-index 86e16c862db2..2a5af425585d 100644
---- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-+++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sdl_gamecontrollerdb";
--  version = "0-unstable-2026-04-29";
-+  version = "0-unstable-2026-05-12";
- 
-   src = fetchFromGitHub {
-     owner = "mdqinc";
-     repo = "SDL_GameControllerDB";
--    rev = "9e5f5e77d0370fe53325a1ba358d21c05f36f2bf";
--    hash = "sha256-Nd9yCj982cOUxdDfk3zAae2vZ8lkESLmSZHbe5Of6uA=";
-+    rev = "7988b5e84c31616200ee2ffd2347386c6b3165a8";
-+    hash = "sha256-Jwa+YJcEy+6Ye0ILttv5iAmJ9t0mIk8e5XXEuA1nFjE=";
-   };
- 
-   dontBuild = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520102
+base-commit: 8ec2b11e49e458096a9a84476547913d3c57e61d
