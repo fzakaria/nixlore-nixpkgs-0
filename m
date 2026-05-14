@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] kanidm_1_9: 1.9.3 -> 1.9.4; kanidm_1_10: 1.10.1 -> 1.10.2
-Date: Thu, 14 May 2026 08:56:14 +0000
-Message-ID: <520046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kanidm_1_9: 1.9.3 -> 1.9.4
+Date: Thu, 14 May 2026 08:56:15 +0000
+Message-ID: <520046.patch.e6b033a42138@nixpkgs.nixlore.dev>
+In-Reply-To: <520046@nixpkgs.nixlore.dev>
+References: <520046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520046/commits/e6b033a421389ad98400b8035ad1478d27fca775
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #520023.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.9.4
+(cherry picked from commit 3a965d0941ec786acfdea366148bddb0792ac2f7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520046
-base-commit: c1ccc8ca84e27fcc2cca4a17a4badabf3aa6cf30
+ pkgs/servers/kanidm/1_9.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/kanidm/1_9.nix b/pkgs/servers/kanidm/1_9.nix
+index 1e3c888071e3..12a749448345 100644
+--- a/pkgs/servers/kanidm/1_9.nix
++++ b/pkgs/servers/kanidm/1_9.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+-  version = "1.9.3";
+-  hash = "sha256-YI2nShQhsCd1vn7S4VeCELfcU0HsmZrFs60kllJJFAo=";
+-  cargoHash = "sha256-b6kBDA/CDJHbybfvbRRZ++q9H+SVRu0BmgkwzN2i/YU=";
++  version = "1.9.4";
++  hash = "sha256-sz4jbnaRU+mUCBwxODMGkKnk9DMAmD6cyPyCbYp6aOQ=";
++  cargoHash = "sha256-1U262qRtYzRTQZLNF027LlCASCvbxmuBvZJpDPnI/vU=";
+   eolDate = "2026-05-31";
+ }
