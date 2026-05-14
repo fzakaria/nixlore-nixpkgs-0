@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumpp: 11.0.1 -> 11.1.0
-Date: Thu, 14 May 2026 19:18:53 +0000
-Message-ID: <520091.merged.1778786333@nixpkgs.nixlore.dev>
-In-Reply-To: <520091@nixpkgs.nixlore.dev>
-References: <520091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagparser: 12.5.2 -> 12.5.3
+Date: Thu, 14 May 2026 19:19:11 +0000
+Message-ID: <520092.merged.1778786351@nixpkgs.nixlore.dev>
+In-Reply-To: <520092@nixpkgs.nixlore.dev>
+References: <520092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520092
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e15fc768cd62cbf2acb7eef55d9c8863550353b.
+Merged into master as 8998ea5047ce0d1c8cd67c659eeb6a8028605645.
