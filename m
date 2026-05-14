@@ -1,24 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.labgrid: fix test_help under python 3.14
-Date: Thu, 14 May 2026 10:01:02 +0000
-Message-ID: <518712.rc3240581616@nixpkgs.nixlore.dev>
-In-Reply-To: <518712.rc3240275333@nixpkgs.nixlore.dev>
-References: <518712@nixpkgs.nixlore.dev> <518712.rc3240275333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove Mesa dependencies
+Date: Thu, 14 May 2026 10:44:32 +0000
+Message-ID: <518611.merged.1778755472@nixpkgs.nixlore.dev>
+In-Reply-To: <518611@nixpkgs.nixlore.dev>
+References: <518611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518712#discussion_r3240581616
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518611
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
-> @@ -53,6 +54,11 @@ buildPythonPackage rec {
->        url = "https://github.com/Emantor/labgrid/commit/f0b672afe1e8976c257f0adff9bf6e7ee9760d6f.patch";
->        sha256 = "sha256-M7rg+W9SjWDdViWyWe3ERzbUowxzf09c4w1yG3jQGak=";
->      })
-> +    # Fix test_help under python 3.14 argparse colored output.
-> +    (fetchpatch2 {
-> +      url = "https://github.com/labgrid-project/labgrid/commit/417ace60b9dc043767afb312113a02bcb0807b17.patch";
-
-Ohh right, I forgot about the git header handling bugs in patchutils 0.3.3. Let me update that.
+Merged into master as c017a623f1f998e3694875dcce50cb77d464acfb.
