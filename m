@@ -1,43 +1,15 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_haskell.compiler.ghc{96,98,=E2=80=A6}:_drop_obsolet?= =?utf-8?q?e_workaround_on_darwin?=
-Date: Thu, 14 May 2026 20:09:29 +0000
-Message-ID: <520191.patch.9adad4824385@nixpkgs.nixlore.dev>
-In-Reply-To: <520191@nixpkgs.nixlore.dev>
-References: <520191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen-studio: 0.3.0 -> 0.4.0
+Date: Thu, 14 May 2026 20:11:42 +0000
+Message-ID: <520181.merged.1778789502@nixpkgs.nixlore.dev>
+In-Reply-To: <520181@nixpkgs.nixlore.dev>
+References: <520181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520191/commits/9adad4824385d94a8b78f20b8195017018a6b6ac
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520181
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hadrian bindist configure script checks for the environment
-variables we already set since https://gitlab.haskell.org/ghc/ghc/-/merge_requests/11649
-This change has been backported to 9.6.2 and 9.8.2, so all hadrian
-built GHCs we package are fixed.
----
- pkgs/development/compilers/ghc/common-hadrian.nix | 10 ----------
- 1 file changed, 10 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 46c9b843b8ce..109bc99e1022 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -855,16 +855,6 @@ stdenv.mkDerivation (
-     preInstall = ''
-       pushd _build/bindist/*
- 
--    ''
--    # the bindist configure script uses different env variables than the GHC configure script
--    # see https://github.com/NixOS/nixpkgs/issues/267250 krank:ignore-line
--    # https://gitlab.haskell.org/ghc/ghc/-/issues/24211  krank:ignore-line
--    + lib.optionalString (stdenv.targetPlatform.linker == "cctools") ''
--      export InstallNameToolCmd=$INSTALL_NAME_TOOL
--      export OtoolCmd=$OTOOL
--    ''
--    # Replicate configurePhase
--    + ''
-       $configureScript "''${configureFlags[@]}"
-     '';
- 
+Merged into master as 3a5caced5b29b38ba11ed3d9e2f99b2af9721cb1.
