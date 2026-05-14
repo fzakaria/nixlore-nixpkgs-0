@@ -1,27 +1,23 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icm: init at 0.10.49
-Date: Thu, 14 May 2026 10:58:49 +0000
-Message-ID: <519959.rc3240865254@nixpkgs.nixlore.dev>
-In-Reply-To: <519959.rc3240851246@nixpkgs.nixlore.dev>
-References: <519959@nixpkgs.nixlore.dev> <519959.rc3240851246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [staging-next] haskellPackages.ihp: pin to hasql 1.10
+Date: Thu, 14 May 2026 11:00:26 +0000
+Message-ID: <519795.rc3240872595@nixpkgs.nixlore.dev>
+In-Reply-To: <519795.rc3240842951@nixpkgs.nixlore.dev>
+References: <519795@nixpkgs.nixlore.dev> <519795.rc3240842951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519959#discussion_r3240865254
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519795#discussion_r3240872595
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icm/package.nix b/pkgs/by-name/ic/icm/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  pkg-config,
-> +  openssl,
-> +  nix-update-script,
-> +  onnxruntime,
-> +  versionCheckHook,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -134,8 +134,6 @@ self: super:
+>        + (oldAttrs.preCompileBuildDriver or "");
+>      }) super.llvm-hs;
+>  
+> -    sym = markBroken super.sym;
+> -
 
--> replace `version` by `finalAttrs.version`
+Yeah, I'm just not sure where that change was lost along the way.
