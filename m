@@ -1,19 +1,29 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport 25.11] macaulay2: init at 1.26.05
-Date: Thu, 14 May 2026 14:00:21 +0000
-Message-ID: <519886.c4451347910@nixpkgs.nixlore.dev>
-In-Reply-To: <519886@nixpkgs.nixlore.dev>
-References: <519886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.12.0 -> 29.13.1
+Date: Thu, 14 May 2026 14:04:26 +0000
+Message-ID: <520031.c4451381965@nixpkgs.nixlore.dev>
+In-Reply-To: <520031@nixpkgs.nixlore.dev>
+References: <520031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519886#issuecomment-4451347910
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520031#issuecomment-4451381965
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The test that is failing on `aarch64-linux` is a known issue: [Macaulay2/M2#1745](https://github.com/Macaulay2/M2/issues/1745)
+@olillin wants to merge this PR.
 
-@alejo7797 Is this worth a patch to remove this test on aarch64 systems?  I have one, but if it's not necessary, I don't want to make things more complicated than they are already.  If it is, I'll add it to `master` and then cherry pick it here.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: olillin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: olillin is a maintainer of all touched packages on the master branch.
 
-Edit: Actually, I think it is.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
