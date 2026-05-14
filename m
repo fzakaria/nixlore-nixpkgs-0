@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stellar-core: 19.14.0 -> 26.0.1; adopt package
-Date: Wed, 13 May 2026 23:55:33 +0000
-Message-ID: <517032.rc3238144452@nixpkgs.nixlore.dev>
-In-Reply-To: <517032.patch.37520ebf0084@nixpkgs.nixlore.dev>
-References: <517032@nixpkgs.nixlore.dev> <517032.patch.37520ebf0084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex-acp: co-build codex in passthru tests
+Date: Thu, 14 May 2026 00:51:16 +0000
+Message-ID: <516784.rc3238315779@nixpkgs.nixlore.dev>
+In-Reply-To: <516784.patch.3b2def178336@nixpkgs.nixlore.dev>
+References: <516784@nixpkgs.nixlore.dev> <516784.patch.3b2def178336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517032#discussion_r3238144452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516784#discussion_r3238315779
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stellar-core/package.nix b/pkgs/by-name/st/stellar-core/package.nix
-> @@ -3,54 +3,116 @@
+> diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
+> @@ -23,21 +24,23 @@ let
 > [...]
-> +    perl
->      pkg-config
->      ripgrep
-> +    rustc
-> +    rustPlatform.cargoSetupHook
->    ];
-> 
->    buildInputs = [
+>  
+> -  # fetchCargoVendor only keeps the individual git crate subtrees, so restore
+> -  # the workspace-root file that codex-core includes via ../../../../node-version.txt.
+> +  # fetchCargoVendor only keeps the individual git crate subtrees. Older Codex
+> +  # crates included this workspace-root file from codex-core.
+>    postPatch = ''
+> -    cp ${codexSrc}/codex-rs/node-version.txt "$cargoDepsCopy/source-git-0/node-version.txt"
+> +    if [ -e ${codexSrc}/codex-rs/node-version.txt ]; then
 
-I am not sure that bison and flex there work with strictDeps.
+I don't think we support older versions, do we? So we can drop the condition.
