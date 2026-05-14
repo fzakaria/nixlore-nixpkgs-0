@@ -1,49 +1,27 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.1.7 -> 1.2.3
-Date: Thu, 14 May 2026 13:38:12 +0000
-Message-ID: <520068.c4451168225@nixpkgs.nixlore.dev>
-In-Reply-To: <520068@nixpkgs.nixlore.dev>
-References: <520068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otel-tui: 0.7.2 -> 0.7.3
+Date: Thu, 14 May 2026 13:41:08 +0000
+Message-ID: <520085.c4451192486@nixpkgs.nixlore.dev>
+In-Reply-To: <520085@nixpkgs.nixlore.dev>
+References: <520085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520068#issuecomment-4451168225
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520085#issuecomment-4451192486
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#520068](https://github.com/NixOS/nixpkgs/pull/520068)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 520068`
-Commit: [`b267376cacbebbeb3a5013519cfa59662d8b3a4e`](https://github.com/NixOS/nixpkgs/commit/b267376cacbebbeb3a5013519cfa59662d8b3a4e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b267376cacbebbeb3a5013519cfa59662d8b3a4e..pull/520068/head))
-Merge: [`b09406d5f6140631980b4f7bb8021c67af06bd11`](https://github.com/NixOS/nixpkgs/commit/b09406d5f6140631980b4f7bb8021c67af06bd11)
-
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/25855172307
+Command: `nixpkgs-review pr 520085`
+Commit: `613439273eafcd38be05044322f8d41903d14dfa`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+- otel-tui
