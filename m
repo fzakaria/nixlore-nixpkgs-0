@@ -1,75 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.enturclient: migrate to finalAttrs
-Date: Thu, 14 May 2026 23:11:00 +0000
-Message-ID: <520248.patch.1f4872f8bfc0@nixpkgs.nixlore.dev>
-In-Reply-To: <520248@nixpkgs.nixlore.dev>
-References: <520248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.easyenergy: 3.0.0 -> 3.0.1
+Date: Thu, 14 May 2026 23:11:09 +0000
+Message-ID: <520249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520248/commits/1f4872f8bfc03a61526adcb659b796ae38bf5a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520249
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/enturclient/default.nix    | 23 ++++++++-----------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+Diff: https://github.com/klaasnicolaas/python-easyenergy/compare/v3.0.0...v3.0.1
 
-diff --git a/pkgs/development/python-modules/enturclient/default.nix b/pkgs/development/python-modules/enturclient/default.nix
-index dc477173d6ef..ad997121e576 100644
---- a/pkgs/development/python-modules/enturclient/default.nix
-+++ b/pkgs/development/python-modules/enturclient/default.nix
-@@ -8,7 +8,7 @@
-   unittestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "enturclient";
-   version = "0.3.0";
-   pyproject = true;
-@@ -16,10 +16,12 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "hfurubotten";
-     repo = "enturclient";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-83ui1BYqiRr+IwaJeXNppMnOTQCF9uJD5Kus93CDsUA=";
-   };
- 
-+  pythonRelaxDeps = [ "async_timeout" ];
-+
-   build-system = [ poetry-core ];
- 
-   dependencies = [
-@@ -27,24 +29,17 @@ buildPythonPackage rec {
-     async-timeout
-   ];
- 
--  pythonRelaxDeps = [
--    "async_timeout"
--  ];
--
-   pythonImportsCheck = [ "enturclient" ];
- 
--  nativeCheckInputs = [
--    unittestCheckHook
--  ];
-+  nativeCheckInputs = [ unittestCheckHook ];
- 
--  unittestFlagsArray = [
--    "tests/dto/"
--  ];
-+  unittestFlagsArray = [ "tests/dto/" ];
- 
-   meta = {
-     description = "Python library for interacting with the Entur.org API";
-     homepage = "https://github.com/hfurubotten/enturclient";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/hfurubotten/enturclient/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Changelog: https://github.com/klaasnicolaas/python-easyenergy/releases/tag/v3.0.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520249
+base-commit: 80d6af3a582dc3f71b36e7813dd861c5ae848637
