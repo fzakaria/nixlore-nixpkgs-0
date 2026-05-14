@@ -1,27 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/bazarr: add settings option
-Date: Thu, 14 May 2026 20:10:45 +0000
-Message-ID: <519655.rc3243994964@nixpkgs.nixlore.dev>
-In-Reply-To: <519655.rc3237540009@nixpkgs.nixlore.dev>
-References: <519655@nixpkgs.nixlore.dev> <519655.rc3237540009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: fix darwin build
+Date: Thu, 14 May 2026 20:29:40 +0000
+Message-ID: <519887.c4454484877@nixpkgs.nixlore.dev>
+In-Reply-To: <519887@nixpkgs.nixlore.dev>
+References: <519887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#discussion_r3243994964
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519887#issuecomment-4454484877
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
-> @@ -75,20 +128,18 @@ in
-> [...]
->          home = cfg.dataDir;
->        };
->      };
->  
-> -    users.groups = lib.mkIf (cfg.group == "bazarr") {
-> -      bazarr = { };
-> -    };
-> +    users.groups = lib.mkIf (cfg.group == "bazarr") { bazarr = { }; };
-
-Same as above.
+Thanks for taking another look, testing, verifying and merging, @flokli, much appreciated. Is it worthwhile to create an issue for further investigation on this? What do you think?
