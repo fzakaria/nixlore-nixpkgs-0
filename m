@@ -1,42 +1,39 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] stdenv: linux: drop dead enableGold=false override from stage1
-Date: Thu, 14 May 2026 00:40:38 +0000
-Message-ID: <519965.patch.0a27772068b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] stdenv: linux: drop dead dejagnu.doCheck=false override from stage2
+Date: Thu, 14 May 2026 00:40:39 +0000
+Message-ID: <519965.patch.053f02f232a7@nixpkgs.nixlore.dev>
 In-Reply-To: <519965@nixpkgs.nixlore.dev>
 References: <519965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519965/commits/0a27772068b2658b0dc7911375c1e42cc6bc301d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519965/commits/053f02f232a7ca7cb23ca75335a07808c2a95ff9
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The override at `super.binutils-unwrapped.override { enableGold = false; }`
-defined a stage1 `binutils-unwrapped` derivation that was never used:
-xgcc-stage and stage2 both build their own fresh `super.binutils-unwrapped`
-without inheriting from stage1, so the gold-disabled rebuild never appeared
-in the build graph (verified via `nix-store --query --requisites`).
+dejagnu is never demand-built in the bootstrap closure (verified via
+`nix-store --query --requisites | grep dejagnu` returning empty on
+master). The override existed but the resulting derivation was never
+referenced by anything stage2+ actually builds.
 
 Verified by drv-hash equality: stdenv.drvPath is unchanged
 (q2xn5647kadsgpz40xcmjssa0pmdmiwi-stdenv-linux.drv).
 ---
- pkgs/stdenv/linux/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/stdenv/linux/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index c95675239cbe..511248c81957 100644
+index 511248c81957..d0b55753569d 100644
 --- a/pkgs/stdenv/linux/default.nix
 +++ b/pkgs/stdenv/linux/default.nix
-@@ -283,11 +283,7 @@ in
-     stageFun prevStage {
-       name = "bootstrap-stage1";
+@@ -458,9 +458,6 @@ in
+           texinfo
+           which
+           ;
+-        dejagnu = super.dejagnu.overrideAttrs (a: {
+-          doCheck = false;
+-        });
  
--      # Rebuild binutils to use from stage2 onwards.
-       overrides = self: super: {
--        binutils-unwrapped = super.binutils-unwrapped.override {
--          enableGold = false;
--        };
-         inherit (prevStage)
-           ccWrapperStdenv
-           gcc-unwrapped
+         # Avoids infinite recursion, as this is in the build-time dependencies of libc.
+         libiconv = self.libcIconv prevStage.libc;
