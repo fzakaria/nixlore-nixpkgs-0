@@ -1,21 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringboard: 0.14.0-unstable-2026-01-19 -> 0.16.2
-Date: Thu, 14 May 2026 22:01:00 +0000
-Message-ID: <520197.c4455082764@nixpkgs.nixlore.dev>
-In-Reply-To: <520197@nixpkgs.nixlore.dev>
-References: <520197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: add meta.changelog
+Date: Thu, 14 May 2026 22:01:05 +0000
+Message-ID: <520112.rc3244533736@nixpkgs.nixlore.dev>
+In-Reply-To: <520112.r4293740871@nixpkgs.nixlore.dev>
+References: <520112@nixpkgs.nixlore.dev> <520112.r4293740871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520197#issuecomment-4455082764
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520112#discussion_r3244533736
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-I had tried to build this as well, but ran into issues with the rust version: https://github.com/SUPERCILEX/clipboard-history/issues/22#issuecomment-4370296994
+> diff --git a/pkgs/by-name/sk/skhd/package.nix b/pkgs/by-name/sk/skhd/package.nix
+> @@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      description = "Simple hotkey daemon for macOS";
+>      homepage = "https://github.com/koekeishiya/skhd";
+> +    changelog = "https://github.com/koekeishiya/skhd/releases/tag/v${finalAttrs.version}";
 
-Can you tell us a bit about how you worked around that?
-Are there any downsides to the workaround?
+This url does not seems to point to a relevant changelog, it does not provide information about the release changes:
 
-ping @SUPERCILEX, since you've been so helpful in our packaging journey in the past!
+https://github.com/user-attachments/assets/6b71ff14-d716-4855-ac85-9b07d5bebcbc
