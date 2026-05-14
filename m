@@ -1,19 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.buildNeovimPlugin: fix lua c modules
-Date: Thu, 14 May 2026 13:50:10 +0000
-Message-ID: <519733.rc3241789370@nixpkgs.nixlore.dev>
-In-Reply-To: <519733.patch.59633121bdc7@nixpkgs.nixlore.dev>
-References: <519733@nixpkgs.nixlore.dev> <519733.patch.59633121bdc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sillytavern: 1.17.0 -> 1.18.0
+Date: Thu, 14 May 2026 13:50:22 +0000
+Message-ID: <519934.c4451265765@nixpkgs.nixlore.dev>
+In-Reply-To: <519934@nixpkgs.nixlore.dev>
+References: <519934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519733#discussion_r3241789370
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519934#issuecomment-4451265765
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/build-neovim-plugin.nix b/pkgs/applications/editors/neovim/build-neovim-plugin.nix
-> @@ -32,6 +32,8 @@ let
->      extraConfig = ''
+> I stopped using SillyTavern a few days ago, and I'm very glad you're willing to take over. You can remove me from the maintainers afterwards.
 
-maybe use `luarocksConfig` instead of `extraConfig` to leverage a structured config. The comments wont appear anymore in the generated config but will remain in the nix code
+@wrvsrx I can do that, but also a heads up, you are also a maintainer for the relevant module. lmk if you want to be removed from that too, and I will entertain adopting that too if so.
