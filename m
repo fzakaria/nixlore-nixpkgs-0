@@ -1,29 +1,21 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: avoid references to original version
-Date: Thu, 14 May 2026 22:23:11 +0000
-Message-ID: <518279.r4293856412@nixpkgs.nixlore.dev>
-In-Reply-To: <518279@nixpkgs.nixlore.dev>
-References: <518279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 150.0.1-1 -> 150.0.2-1
+Date: Thu, 14 May 2026 22:26:45 +0000
+Message-ID: <518061.c4455229519@nixpkgs.nixlore.dev>
+In-Reply-To: <518061@nixpkgs.nixlore.dev>
+References: <518061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518279#pullrequestreview-4293856412
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518061#issuecomment-4455229519
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Edit: Seems like this file isn't even included in the non bin version
 
-I started refactoring this and most other sections of the chromium derivation a long time ago, that I have yet to finish and publish, and I agree this change overall.
+All options contained in it are already enabled by default / don't change anything so including it isn't really necessary. The other files are loaded manually with the Firefox wrapper. I've still drafted #520224 but it isn't really necessary right now.
 
-I just want to note that the savings of this change in practice are unlikely to be noticed by most `enableWideVine = true` users, since this is not cached on `cache.nixos.org` and you still need the "original version" to build the version with WideVine.
+https://github.com/NixOS/nixpkgs/blob/437cb6e193313275d27e624eee6202991d5b913a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix#L58-L60
 
-Meaning while this does reduce the resulting closure for those few users, most of them will still end up with both copies on their disk. But this is fine.
-
-This will, however, cause a merge conflict on `staging-next` because of #500743.
-
-I suggest we can either wait for #517946 to be merged into `master`, after which you will have to rebase your PR. Or you rebase your PR onto `staging-next` now and change the base branch of this PR to `staging-next`. Either one of these options is fine with me, and you will have to rebase either way.
-
-For the latter option see [CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging](https://github.com/NixOS/nixpkgs/blob/171c11d2f86b4579fc4b4cd69590016bf23684a1/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) and replace `staging` with `staging-next`.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/fd576633e401376f97353e70f62e323cb000a09b/pkgs/top-level/all-packages.nix#L9294-L9297
