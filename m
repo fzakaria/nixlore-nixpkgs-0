@@ -1,15 +1,15 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legcord: fix app wmclass
-Date: Thu, 14 May 2026 16:21:14 +0000
-Message-ID: <516171.closed.1778775674@nixpkgs.nixlore.dev>
-In-Reply-To: <516171@nixpkgs.nixlore.dev>
-References: <516171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novelwriter: 2.8.2 -> 26.1
+Date: Thu, 14 May 2026 16:45:37 +0000
+Message-ID: <516486.c4452714119@nixpkgs.nixlore.dev>
+In-Reply-To: <516486@nixpkgs.nixlore.dev>
+References: <516486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516171
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516486#issuecomment-4452714119
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
