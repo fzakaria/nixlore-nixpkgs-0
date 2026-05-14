@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resonarium: init at 0.0.11
-Date: Thu, 14 May 2026 21:26:16 +0000
-Message-ID: <520195.reopened.1778793976@nixpkgs.nixlore.dev>
-In-Reply-To: <520195@nixpkgs.nixlore.dev>
-References: <520195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocm: 1.0.14 -> 1.0.15
+Date: Thu, 14 May 2026 21:26:56 +0000
+Message-ID: <520211.c4454875023@nixpkgs.nixlore.dev>
+In-Reply-To: <520211@nixpkgs.nixlore.dev>
+References: <520211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520195
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520211#issuecomment-4454875023
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
