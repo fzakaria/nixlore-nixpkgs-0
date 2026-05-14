@@ -1,19 +1,15 @@
-From: "stealthybox" <stealthybox@users.noreply.github.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [25.11] fluxcd: 2.7.5 -> 2.8.6
-Date: Thu, 14 May 2026 04:21:37 +0000
-Message-ID: <515651.c4447480358@nixpkgs.nixlore.dev>
-In-Reply-To: <515651@nixpkgs.nixlore.dev>
-References: <515651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethack: 3.6.7 -> 5.0.0
+Date: Thu, 14 May 2026 04:41:37 +0000
+Message-ID: <516017.c4447591260@nixpkgs.nixlore.dev>
+In-Reply-To: <516017@nixpkgs.nixlore.dev>
+References: <516017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515651#issuecomment-4447480358
-X-GitHub-Login: stealthybox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516017#issuecomment-4447591260
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, the logical changes and aggregate commits are in matching order with master, and the changes match and are attributed to commits that actually cause the net change.
-People were not backporting every commit, so stacking them together creates no-op changes.
-This commit history looks quite clear and easy to follow to me.
-I have already put in the manual work of reconciling the diffs with the changes that need to be carried on the release branch.
-Is this not sufficient?
+One thing to note is that these changes break cross-compilation. I'm working on resolving that, at least for the curses build here: https://github.com/DaGenix/nixpkgs/tree/nethack-cross-compile. I'm relatively confident that these changes work for the curses build, but I'm still finishing up some testing.
