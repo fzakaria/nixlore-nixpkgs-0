@@ -1,49 +1,33 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 1.1.7 -> 1.2.3
-Date: Thu, 14 May 2026 10:29:27 +0000
-Message-ID: <520068.patch.b267376cacbe@nixpkgs.nixlore.dev>
-In-Reply-To: <520068@nixpkgs.nixlore.dev>
-References: <520068@nixpkgs.nixlore.dev>
+Subject: nixos/boot: support additional initrd files
+Date: Thu, 14 May 2026 10:34:09 +0000
+Message-ID: <520069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520068/commits/b267376cacbebbeb3a5013519cfa59662d8b3a4e
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520069
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Most bootloaders support more than one initrd file to be set in the bootloader entries.
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 4d020513e380..f7bbb4f571b6 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -97,7 +97,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "1.1.7";
-+  version = "1.2.3";
- 
-   outputs = [
-     "out"
-@@ -110,7 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S3LMLJhmLCA5FqjZFk+N2pCLGxDxIcwlSdKor/DQ5ps=";
-+    hash = "sha256-ACoHKgc7kazCSpWkCgbGxqt6mWgpFflkeCUbglELMXs=";
-   };
- 
-   postPatch = ''
-@@ -139,7 +139,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
- 
--  cargoHash = "sha256-pAoB4cvNsdx8oKq7J+YdFM3VaM+mwBQwUzFFxJGnGMw=";
-+  cargoHash = "sha256-VTNElK6+g2hPJUvI12qbWnCe3TJDWMfsgkCuTnygVTY=";
- 
-   __structuredAttrs = true;
- 
+See https://uapi-group.org/specifications/specs/boot_loader_specification/:
+
+> initrd specifies the initrd to use when executing the kernel (cpio image). The value is a path relative to the root > of the file system containing the boot entry snippet itself. This key may appear more than once, in which case > all specified images are used, in the order they are listed.
+
+> Example:
+
+> initrd /6a9857a393724b7a981ebb5b8495b9ea/3.8.0-2.fc19.x86_64/initrd
+> initrd /6a9857a393724b7a981ebb5b8495b9ea/3.8.0-2.fc19.x86_64/modules
+
+[GRUB](https://www.gnu.org/software/grub/manual/grub/html_node/initrd.html) also supports multiple of them.
+
+The Asahi Linux installer puts (device-specific) firmware in a `vendorfw/firmware.cpio` archive on the ESP. It is not known during Nix evaluation.
+
+If we would be able to configure it as an additional initrd line in the bootloader config, pointing to a relative path, the firmware would nicely show up as additional files in the initrd.
+
+The current code we have is only tailored towards appending to the initrd during activation (initrd secrets) or appending to the initrd during build time (CPU microcode etc.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/520069
