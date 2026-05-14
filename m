@@ -1,178 +1,138 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wasm-bindgen-cli_0_2_121: init at 0.2.121
-Date: Thu, 14 May 2026 15:37:59 +0000
-Message-ID: <519952.c4452190430@nixpkgs.nixlore.dev>
-In-Reply-To: <519952@nixpkgs.nixlore.dev>
-References: <519952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] zfs_2_4: 2.4.1 -> 2.4.2; zfs_2_3: 2.3.6 -> 2.3.7; nixosTests.zfs: fix and test with systemd stage 1
+Date: Thu, 14 May 2026 15:42:14 +0000
+Message-ID: <520044.c4452222015@nixpkgs.nixlore.dev>
+In-Reply-To: <520044@nixpkgs.nixlore.dev>
+References: <520044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519952#issuecomment-4452190430
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520044#issuecomment-4452222015
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 519952`
-Commit: [`4322b22aa2d753f638817fd4678a011f6fe187c5`](https://github.com/NixOS/nixpkgs/commit/4322b22aa2d753f638817fd4678a011f6fe187c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4322b22aa2d753f638817fd4678a011f6fe187c5..pull/519952/head))
-Merge: [`e0127cc73b4cd6e31423ec62669b5c81a588ebfc`](https://github.com/NixOS/nixpkgs/commit/e0127cc73b4cd6e31423ec62669b5c81a588ebfc)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25858966361
+Command: `nixpkgs-review pr 520044`
+Commit: `6699338179db98d5ddbacd42919726835c24dade`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 31 packages built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- dioxus-cli
-- ente-desktop
-- ente-web
-- fluffychat-web
-- fluffychat-web.pubcache
-- graphite
-- idmail
-- lldap
-- lldap-cli
-- pagefind
-- rauthy
-- stalwart-webadmin
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-- teleport_17
-- teleport_17.client
-- tpsecore
-- tuliprox
-- wasm-bindgen-cli_0_2_100
-- wasm-bindgen-cli_0_2_104
-- wasm-bindgen-cli_0_2_105
-- wasm-bindgen-cli_0_2_106
-- wasm-bindgen-cli_0_2_108
-- wasm-bindgen-cli_0_2_114
-- wasm-bindgen-cli_0_2_117
-- wasm-bindgen-cli_0_2_118
-- wasm-bindgen-cli_0_2_121
-- wasm-bindgen-cli_0_2_93
-- wasm-bindgen-cli_0_2_95
-- wasm-bindgen-cli_0_2_99
-- yaak
+- collectd
 
----
-### `aarch64-linux`
+  :white_check_mark: 108 packages built:
 
-  :white_check_mark: 31 packages built:
-
-- dioxus-cli
-- ente-desktop
-- ente-web
-- fluffychat-web
-- fluffychat-web.pubcache
-- graphite
-- idmail
-- lldap
-- lldap-cli
-- pagefind
-- rauthy
-- stalwart-webadmin
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-- teleport_17
-- teleport_17.client
-- tpsecore
-- tuliprox
-- wasm-bindgen-cli_0_2_100
-- wasm-bindgen-cli_0_2_104
-- wasm-bindgen-cli_0_2_105
-- wasm-bindgen-cli_0_2_106
-- wasm-bindgen-cli_0_2_108
-- wasm-bindgen-cli_0_2_114
-- wasm-bindgen-cli_0_2_117
-- wasm-bindgen-cli_0_2_118
-- wasm-bindgen-cli_0_2_121
-- wasm-bindgen-cli_0_2_93
-- wasm-bindgen-cli_0_2_95
-- wasm-bindgen-cli_0_2_99
-- yaak
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- idmail
-- stalwart-webadmin
-
-  :white_check_mark: 22 packages built:
-
-- dioxus-cli
-- ente-web
-- pagefind
-- rauthy
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-- teleport_17
-- teleport_17.client
-- tuliprox
-- wasm-bindgen-cli_0_2_100
-- wasm-bindgen-cli_0_2_104
-- wasm-bindgen-cli_0_2_105
-- wasm-bindgen-cli_0_2_106
-- wasm-bindgen-cli_0_2_108
-- wasm-bindgen-cli_0_2_114
-- wasm-bindgen-cli_0_2_117
-- wasm-bindgen-cli_0_2_118
-- wasm-bindgen-cli_0_2_121
-- wasm-bindgen-cli_0_2_93
-- wasm-bindgen-cli_0_2_95
-- wasm-bindgen-cli_0_2_99
-- yaak
-
----
-
-Error logs: `aarch64-darwin`
-
-idmail
-<pre>321 | ...                   class=(&quot;!bg-blue-500&quot;, move || (modal_waiting() || !errors.get().is_empty()))
-    |                                                      ^                                           ^
-    |
-help: remove these parentheses
-    |
-321 -                             class=(&quot;!bg-blue-500&quot;, move || (modal_waiting() || !errors.get().is_empty()))
-321 +                             class=(&quot;!bg-blue-500&quot;, move || modal_waiting() || !errors.get().is_empty() )
-    |
-
-warning: `idmail` (lib) generated 3 warnings (run `cargo fix --lib -p idmail` to apply 3 suggestions)
-    Finished `release` profile [optimized] target(s) in 16m 31s
-       Cargo finished cargo build --package=idmail --bin=idmail --no-default-features --features=ssr --release
-Error:
-   0: Failed to build idmail
-
-Location:
-   src/command/build.rs:25
-
-Backtrace omitted. Run with RUST_BACKTRACE=1 environment variable to display it.
-Run with RUST_BACKTRACE=full to include source snippets.</pre>
-
-stalwart-webadmin
-<pre>Finished npmConfigHook
-Executing cargoSetupPostPatchHook
-Validating consistency between /nix/build/nix-35023-217012190/source/Cargo.lock and /nix/build/nix-35023-217012190/webadmin-0.1.37-vendor/Cargo.lock
-Finished cargoSetupPostPatchHook
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-OpenSSL configuration error:
-8809390656:error:02001001:system library:fopen:Operation not permitted:../deps/openssl/openssl/crypto/bio/bss_file.c:69:fopen(&#x27;/System/Library/OpenSSL//openssl.cnf&#x27;,&#x27;rb&#x27;)
-8809390656:error:2006D002:BIO routines:BIO_new_file:system lib:../deps/openssl/openssl/crypto/bio/bss_file.c:78:
-8809390656:error:0E078002:configuration file routines:def_load:system lib:../deps/openssl/openssl/crypto/conf/conf_def.c:170:
-2026-05-14T13:31:37.166107Z ERROR ❌ error
-error from build pipeline
-
-Caused by:
-    hook call to sh returned a bad status
-2026-05-14T13:31:37.168616Z ERROR error from build pipeline</pre>
+- appvm
+- booster
+- calamares
+- calamares-nixos
+- calamares.debug
+- ceph (ceph-dev)
+- ceph-client (ceph-client.client, ceph-client.dev, ceph-client.doc, ceph-client.lib, ceph-client.man, ceph-dev.client, ceph.client)
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib, libceph.client, libceph.dev, libceph.doc, libceph.lib, libceph.man)
+- ceph.man (ceph-dev.man)
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- docker-machine-kvm2
+- easysnap
+- facter
+- fdroidserver
+- fdroidserver.dist
+- field-monitor
+- gnome-boxes
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- libguestfs (python313Packages.guestfs)
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-dbus.man
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- linuxKernel.packages.linux_5_10.zfs_2_3
+- linuxKernel.packages.linux_5_10.zfs_2_4 (linuxKernel.packages.linux_5_10.zfs_unstable)
+- linuxKernel.packages.linux_5_15.zfs_2_3
+- linuxKernel.packages.linux_5_15.zfs_2_4 (linuxKernel.packages.linux_5_15.zfs_unstable)
+- linuxKernel.packages.linux_6_1.zfs_2_3
+- linuxKernel.packages.linux_6_1.zfs_2_4 (linuxKernel.packages.linux_6_1.zfs_unstable)
+- linuxPackages.zfs_2_3 (linuxKernel.packages.linux_6_12.zfs_2_3)
+- linuxPackages.zfs_2_4 (linuxKernel.packages.linux_6_12.zfs_2_4, linuxPackages.zfs_unstable)
+- linuxKernel.packages.linux_hardened.zfs_2_3 (linuxKernel.packages.linux_6_12_hardened.zfs_2_3)
+- linuxKernel.packages.linux_hardened.zfs_2_4 (linuxKernel.packages.linux_6_12_hardened.zfs_2_4, linuxKernel.packages.linux_hardened.zfs_unstable)
+- linuxKernel.packages.linux_6_18.zfs_2_3
+- linuxKernel.packages.linux_6_18.zfs_2_4 (linuxKernel.packages.linux_6_18.zfs_unstable)
+- linuxKernel.packages.linux_6_6.zfs_2_3
+- linuxKernel.packages.linux_6_6.zfs_2_4 (linuxKernel.packages.linux_6_6.zfs_unstable)
+- linuxPackages_latest.zfs_2_3 (linuxKernel.packages.linux_7_0.zfs_2_3)
+- linuxPackages_latest.zfs_2_4 (linuxKernel.packages.linux_7_0.zfs_2_4, linuxPackages_latest.zfs_unstable)
+- linuxPackages_xanmod.zfs_2_3 (linuxKernel.packages.linux_xanmod.zfs_2_3)
+- linuxPackages_xanmod.zfs_2_4 (linuxKernel.packages.linux_xanmod.zfs_2_4, linuxPackages_xanmod.zfs_unstable)
+- linuxPackages_xanmod_latest.zfs_2_3 (linuxKernel.packages.linux_xanmod_latest.zfs_2_3, linuxPackages_xanmod_stable.zfs_2_3)
+- linuxPackages_xanmod_latest.zfs_2_4 (linuxKernel.packages.linux_xanmod_latest.zfs_2_4, linuxPackages_xanmod_latest.zfs_unstable, linuxPackages_xanmod_stable.zfs_2_4, linuxPackages_xanmod_stable.zfs_unstable)
+- linuxPackages_zen.zfs_2_3 (linuxKernel.packages.linux_zen.zfs_2_3)
+- linuxPackages_zen.zfs_2_4 (linuxKernel.packages.linux_zen.zfs_2_4, linuxPackages_zen.zfs_unstable)
+- mgmt
+- minikube
+- nagiosPlugins.check_zfs
+- ocamlPackages.ocaml_libvirt
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- perlPackages.SysVirt (perl540Packages.SysVirt)
+- perlPackages.SysVirt.devdoc (perl540Packages.SysVirt.devdoc)
+- podman-bootc
+- prometheus-libvirt-exporter
+- python312Packages.guestfs
+- python312Packages.guestfs.guestfsd
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- python312Packages.py-libzfs
+- python312Packages.py-libzfs.dist
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- rubyPackages.ruby-libvirt (rubyPackages_3_3.ruby-libvirt)
+- rubyPackages_3_4.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+- sanoid
+- tzpfms
+- vagrant
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- zfs (zfs_2_3)
+- zfs.dev (zfs_2_3.dev)
+- zfs_2_4 (zfs_unstable)
+- zfs_2_4.dev (zfs_unstable.dev)
+- zfstools
+- zpool-auto-expand-partitions
+- zxfer
