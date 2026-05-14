@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xmnlz" <lemmeq9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] anytype: fix desktop entry wrapper
-Date: Thu, 14 May 2026 05:18:56 +0000
-Message-ID: <520009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add xmnlz
+Date: Thu, 14 May 2026 05:18:57 +0000
+Message-ID: <520009.patch.b96631d9dca5@nixpkgs.nixlore.dev>
+In-Reply-To: <520009@nixpkgs.nixlore.dev>
+References: <520009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520009/commits/b96631d9dca512def1747b1f922af5b78ed82cbd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #514596.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fd66ed2aa99156eeb713ad94cc93d7e89befe0bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520009
-base-commit: 80523a86f2fb169868476088c828ca84c6f00e33
+ maintainers/maintainer-list.nix     | 6 ++++++
+ pkgs/by-name/an/anytype/package.nix | 1 +
+ 2 files changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e5c0746de42c..78d91f648117 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28761,6 +28761,12 @@
+     githubId = 5629059;
+     name = "Xavier Lambein";
+   };
++  xmnlz = {
++    name = "xmnlz";
++    github = "xmnlz";
++    githubId = 63904972;
++    email = "lemmeq9+nixos@gmail.com";
++  };
+   xnaveira = {
+     email = "xnaveira@gmail.com";
+     github = "xnaveira";
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index 08f946bbeedd..f38501ae555d 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -139,6 +139,7 @@ buildNpmPackage (finalAttrs: {
+       autrimpo
+       adda
+       kira-bruneau
++      xmnlz
+     ];
+     platforms = [
+       "x86_64-linux"
