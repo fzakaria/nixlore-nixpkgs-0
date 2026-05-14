@@ -1,17 +1,15 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] various: add iOS and iOS simulator cross-compilation
-Date: Thu, 14 May 2026 07:03:17 +0000
-Message-ID: <512100.c4448460847@nixpkgs.nixlore.dev>
-In-Reply-To: <512100@nixpkgs.nixlore.dev>
-References: <512100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: 3.16.4 -> 3.18.0
+Date: Thu, 14 May 2026 10:53:31 +0000
+Message-ID: <512437.merged.1778756011@nixpkgs.nixlore.dev>
+In-Reply-To: <512437@nixpkgs.nixlore.dev>
+References: <512437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100#issuecomment-4448460847
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512437
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also able to run those cross compiled bash, hello, and pcre2test binaries on my iPad:
-
-https://github.com/user-attachments/assets/a2662003-5913-44b5-8569-24d3503f97ea
+Merged into master as 6a39eca306598a3ed2ae06f2f9230233c416aa91.
