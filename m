@@ -1,43 +1,40 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gcc: expose disableBootstrap as overridable argument
-Date: Thu, 14 May 2026 00:41:07 +0000
-Message-ID: <519966.patch.4cff168db9b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stdenv: linux: enable 3-stage bootstrap for final-stage GCC
+Date: Thu, 14 May 2026 00:41:08 +0000
+Message-ID: <519966.patch.5c049b6b6dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <519966@nixpkgs.nixlore.dev>
 References: <519966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519966/commits/4cff168db9b0d8faae8f17c46c3c7c8dc6b84721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519966/commits/5c049b6b6dc6a4a22d7f29778a8d91b7453b1996
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Promotes the existing let-binding to a function argument with the same
-default expression, allowing call sites (e.g. stdenv's final-stage GCC)
-to opt into GCC's 3-stage internal bootstrap without forking the
-expression.
----
- pkgs/development/compilers/gcc/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+The stage 3 GCC is the compiler used to emit all final stdenv tooling
+(libgcc, libstdc++, the final cc-wrapper'd gcc itself). Without an
+internal 3-stage bootstrap it inherits libgcc/libstdc++ from xgcc,
+which is itself emitted by bootstrap-tools/minimal-bootstrap GCC.
 
-diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 615cd2b3b19a..0c22071cc3c7 100644
---- a/pkgs/development/compilers/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/default.nix
-@@ -14,6 +14,7 @@
-   langGo ? false,
-   reproducibleBuild ? true,
-   profiledCompiler ? false,
-+  disableBootstrap ? !stdenv.hostPlatform.isDarwin && !profiledCompiler,
-   langJit ? false,
-   langRust ? false,
-   cargo,
-@@ -96,8 +97,6 @@ let
-   #   "14.2.0" -> "14.2.0"
-   baseVersion = lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
- 
--  disableBootstrap = !stdenv.hostPlatform.isDarwin && !profiledCompiler;
--
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
-   targetConfig = if (!hostIsTarget) then targetPlatform.config else null;
- 
+Flipping disableBootstrap=false here makes the final compiler
+self-emitted, so every binary in the final stdenv links a libgcc
+produced by the same GCC that compiled it. Costs ~3x the stage 3 GCC
+build time, but it's a one-time cost on the bootstrap critical path.
+---
+ pkgs/stdenv/linux/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index d8c9470e5dfa..99f26df1c598 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -587,6 +587,8 @@ in
+               commonGccOverrides
+               // {
+                 inherit (prevStage) which;
++                # Self-emit libgcc/libstdc++; otherwise the final stdenv links xgcc-emitted ones.
++                disableBootstrap = false;
+               }
+             )).overrideAttrs
+               (a: {
