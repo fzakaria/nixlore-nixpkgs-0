@@ -1,17 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "realitymolder" <realitymolder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: fix withMimalloc
-Date: Thu, 14 May 2026 00:23:34 +0000
-Message-ID: <516347.r4286295095@nixpkgs.nixlore.dev>
-In-Reply-To: <516347@nixpkgs.nixlore.dev>
-References: <516347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anytype-cli: init at 0.3.1
+Date: Thu, 14 May 2026 01:33:45 +0000
+Message-ID: <516438.c4446596040@nixpkgs.nixlore.dev>
+In-Reply-To: <516438@nixpkgs.nixlore.dev>
+References: <516438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516347#pullrequestreview-4286295095
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516438#issuecomment-4446596040
+X-GitHub-Login: realitymolder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
+Small change: should be 0.3.0 not 3.0.0
