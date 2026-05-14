@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novelwriter: 2.8.2 -> 26.1
-Date: Thu, 14 May 2026 16:53:01 +0000
-Message-ID: <516486.c4452771527@nixpkgs.nixlore.dev>
-In-Reply-To: <516486@nixpkgs.nixlore.dev>
-References: <516486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] various: fix `meta.changelog` in orphaned packages, batch 2
+Date: Thu, 14 May 2026 16:56:56 +0000
+Message-ID: <516067.r4291790958@nixpkgs.nixlore.dev>
+In-Reply-To: <516067@nixpkgs.nixlore.dev>
+References: <516067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516486#issuecomment-4452771527
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516067#pullrequestreview-4291790958
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pluiedev wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: pluiedev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pluiedev is a maintainer of all touched packages on the master branch.
+Seems fine
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
