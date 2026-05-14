@@ -1,56 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.13 -> 0.11.14
-Date: Thu, 14 May 2026 22:57:19 +0000
-Message-ID: <520200.c4455418165@nixpkgs.nixlore.dev>
-In-Reply-To: <520200@nixpkgs.nixlore.dev>
-References: <520200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: security patches of 2026-05-14
+Date: Thu, 14 May 2026 22:57:45 +0000
+Message-ID: <520239.r4294063846@nixpkgs.nixlore.dev>
+In-Reply-To: <520239@nixpkgs.nixlore.dev>
+References: <520239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520200#issuecomment-4455418165
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520239#pullrequestreview-4294063846
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 520200 --package uv --package uv.tests`
-Commit: `5d9aa3e6fbc9142465cd5da8a6dda8c3354124bf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+The PR's base branch is set to `master`, but this PR causes 1136 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
