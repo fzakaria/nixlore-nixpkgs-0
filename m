@@ -1,42 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcloud-upload-image: 1.3.0 -> 1.4.0
-Date: Thu, 14 May 2026 22:06:42 +0000
-Message-ID: <520223.patch.fc60a293a732@nixpkgs.nixlore.dev>
-In-Reply-To: <520223@nixpkgs.nixlore.dev>
-References: <520223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerouting: 2.2.3 -> 2.2.4
+Date: Thu, 14 May 2026 22:07:22 +0000
+Message-ID: <520167.c4455120057@nixpkgs.nixlore.dev>
+In-Reply-To: <520167@nixpkgs.nixlore.dev>
+References: <520167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520223/commits/fc60a293a732b20b29ceaa59e37334c07007f2b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520167#issuecomment-4455120057
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcloud-upload-image/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hc/hcloud-upload-image/package.nix b/pkgs/by-name/hc/hcloud-upload-image/package.nix
-index e38f5648bbb2..85892457a77c 100644
---- a/pkgs/by-name/hc/hcloud-upload-image/package.nix
-+++ b/pkgs/by-name/hc/hcloud-upload-image/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "hcloud-upload-image";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "apricote";
-     repo = "hcloud-upload-image";
-     tag = "v${version}";
--    hash = "sha256-1u9tpzciYjB/EgBI81pg9w0kez7hHZON7+AHvfKW7k0=";
-+    hash = "sha256-3ToqN7Fu1YzmGMnv1ZNRutYGMZ0fAKSIvyJEes+S3+Q=";
-   };
- 
--  vendorHash = "sha256-IdOAUBPg0CEuHd2rdc7jOlw0XtnAhr3PVPJbnFs2+x4=";
-+  vendorHash = "sha256-IDtrD2P4lPl2q4Hu4fEQEjopE43CQ5xkFZQWOEvuR2U=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520167`
+Commit: [`b14790d418a8832e55ec65b3e14064958c0ced2b`](https://github.com/NixOS/nixpkgs/commit/b14790d418a8832e55ec65b3e14064958c0ced2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b14790d418a8832e55ec65b3e14064958c0ced2b..pull/520167/head))
+Merge: [`2fc24f32747cfcf49d09c281ceb96c1fd8d13c30`](https://github.com/NixOS/nixpkgs/commit/2fc24f32747cfcf49d09c281ceb96c1fd8d13c30)
+
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/25888135739
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-520167-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/gng75jrja0l89zib7z4cah5vgl9m4a9b-freerouting-2.2.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-520167-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/8psyi386ildwbjxwjbjhsm27sb1g1671-freerouting-2.2.4
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-520167-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/cpwgvaqgdd2g0knii52bm365xip574ca-freerouting-2.2.4
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-520167-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/59amkm4nx78n5vk193znm050y0mnlvzk-freerouting-2.2.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freerouting
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freerouting
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- freerouting
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- freerouting
