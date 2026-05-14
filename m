@@ -1,65 +1,34 @@
-From: "Thomas97460" <Thomas97460@users.noreply.github.com>
+From: "Thomas97460" <t.collet974@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] quota-tracker: init at 0.1.35
-Date: Thu, 14 May 2026 16:29:16 +0000
-Message-ID: <520142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Thomas97460
+Date: Thu, 14 May 2026 16:29:17 +0000
+Message-ID: <520142.patch.1f624a4f1c39@nixpkgs.nixlore.dev>
+In-Reply-To: <520142@nixpkgs.nixlore.dev>
+References: <520142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520142/commits/1f624a4f1c39b95c92bd53db413853a5dbe610bf
 X-GitHub-Login: Thomas97460
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-Add `quota-tracker` at `0.1.35`.
-
-`quota-tracker` is a local CLI/API daemon for tracking token usage and quota information for Claude, Copilot, Codex, and Gemini.
-
-Homepage: https://github.com/Thomas97460/quota-tracker
-
-This PR adds:
-- the `quota-tracker` package under `pkgs/by-name/qu/quota-tracker`
-- a NixOS module exposing `services.quota-tracker`
-- a NixOS VM test for the service
-- a new maintainer entry
-
-The package builds the React/Vite frontend with `buildNpmPackage`, bundles the generated frontend assets into the Python package, and installs the `quota-tracker` executable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-    - `nix-build -A nixosTests.quota-tracker`
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - `nix-build -A quota-tracker`
-  - `./result/bin/quota-tracker --version`
-  - `./result/bin/quota-tracker --help`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520142
-base-commit: 91b3d13e9646356150a654724306505c60216279
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a8d6c65ff966..c364cab92109 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27611,6 +27611,11 @@
+     githubId = 42005990;
+     name = "Ali Mohammadzadeh";
+   };
++  Thomas97460 = {
++    github = "Thomas97460";
++    githubId = 114427689;
++    name = "Thomas Collet";
++  };
+   thomasdesr = {
+     email = "git@hive.pw";
+     github = "thomasdesr";
