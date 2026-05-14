@@ -1,53 +1,52 @@
 From: "Elliot Speck (arcayr)" <git@arcayr.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] caido-cli: 0.55.3 -> 0.56.0
-Date: Thu, 14 May 2026 06:57:53 +0000
-Message-ID: <520022.patch.f6ecb282d67f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] caido-desktop: 0.55.3 -> 0.56.0
+Date: Thu, 14 May 2026 06:57:54 +0000
+Message-ID: <520022.patch.bb4a8d0d582d@nixpkgs.nixlore.dev>
 In-Reply-To: <520022@nixpkgs.nixlore.dev>
 References: <520022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520022/commits/f6ecb282d67f216e71ee68ece58ac2c272ec688f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520022/commits/bb4a8d0d582d1e0bbc26ddc27a9428efd2282e46
 X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/caido-cli/package.nix | 10 +++++-----
+ pkgs/by-name/ca/caido-desktop/package.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ca/caido-cli/package.nix b/pkgs/by-name/ca/caido-cli/package.nix
-index a113c3f354e1..6fba0e41ffc6 100644
---- a/pkgs/by-name/ca/caido-cli/package.nix
-+++ b/pkgs/by-name/ca/caido-cli/package.nix
-@@ -9,25 +9,25 @@
+diff --git a/pkgs/by-name/ca/caido-desktop/package.nix b/pkgs/by-name/ca/caido-desktop/package.nix
+index 0c26ee5beb60..decf95e9d218 100644
+--- a/pkgs/by-name/ca/caido-desktop/package.nix
++++ b/pkgs/by-name/ca/caido-desktop/package.nix
+@@ -9,24 +9,24 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "caido-cli";
+ let
+   pname = "caido-desktop";
 -  version = "0.55.3";
 +  version = "0.56.0";
  
-   src = fetchurl (
-     {
-       x86_64-linux = {
-         url = "https://caido.download/releases/v${finalAttrs.version}/caido-cli-v${finalAttrs.version}-linux-x86_64.tar.gz";
--        hash = "sha256-ys5gMO0jGy5d8ncwQo9ES0gn7Ddckf3496CAyGgKEus=";
-+        hash = "sha256-G8E/GtVYzTM5JIkNnQm3PxzfZya3hVJlzUxN3s4CEdM=";
-       };
-       aarch64-linux = {
-         url = "https://caido.download/releases/v${finalAttrs.version}/caido-cli-v${finalAttrs.version}-linux-aarch64.tar.gz";
--        hash = "sha256-JvWktRnNyzu98NeSOFJ6nhF60uQfSL6ys5BmTkYuwCQ=";
-+        hash = "sha256-X+jDesBDXOWSQBTPA1kCaGBRvoaDGCR0TkNWNqYtNok=";
-       };
-       x86_64-darwin = {
-         url = "https://caido.download/releases/v${finalAttrs.version}/caido-cli-v${finalAttrs.version}-mac-x86_64.zip";
--        hash = "sha256-bnFGa8GMDTdCjk9xJL9rGvZ1H6MMzzXrlWXGRlE5XPg=";
-+        hash = "sha256-6Rnybe9kH65C4PHg7j9Rwz2TMjH1XPGnI1mu0/g0up8=";
-       };
-       aarch64-darwin = {
-         url = "https://caido.download/releases/v${finalAttrs.version}/caido-cli-v${finalAttrs.version}-mac-aarch64.zip";
--        hash = "sha256-UVBQKkGsYJ84cthFkCXrHI85t8LJPy4z5sP5TobVNeA=";
-+        hash = "sha256-07huWaIC1wO7RxC2F8VhgqKvtXcrNxbWDKFhuZhv/E8=";
-       };
-     }
-     .${stdenv.hostPlatform.system}
+   sources = {
+     x86_64-linux = {
+       url = "https://caido.download/releases/v${version}/caido-desktop-v${version}-linux-x86_64.AppImage";
+-      hash = "sha256-pGRmFYE7uO5Ka94Kfjl9LR5PAwZ5dCxHqCqJKhtLPco=";
++      hash = "sha256-UA4MPEEnFiiR0ueYoE3H1Z5f7J56NYNahTbWyAImmfQ=";
+     };
+     aarch64-linux = {
+       url = "https://caido.download/releases/v${version}/caido-desktop-v${version}-linux-aarch64.AppImage";
+-      hash = "sha256-s99+HXf7Ada2wiPUZ/5M/p09JiadFn5GnKrzqo9yNPQ=";
++      hash = "sha256-HTegv6UlWe0gID5sGLlUTFc0z6giF7BCIwbCHb/rLjc=";
+     };
+     x86_64-darwin = {
+       url = "https://caido.download/releases/v${version}/caido-desktop-v${version}-mac-x86_64.dmg";
+-      hash = "sha256-V33bRaTwhxozBR/wV83bU89TZluenKpFc8GU0KaaO8w=";
++      hash = "sha256-ZnN8DK3OuzZ0rKE+1czFhn2rH8QHJvlgvjc9k3DrV/Q=";
+     };
+     aarch64-darwin = {
+       url = "https://caido.download/releases/v${version}/caido-desktop-v${version}-mac-aarch64.dmg";
+-      hash = "sha256-fEzPN84zoSvlIgUBYVmPta7SUmTDRQghoJMTZXW7eI4=";
++      hash = "sha256-XbcmecB4DKPp0WlqBBnc2TvorXEMsDSR5oW/VeUBcVs=";
+     };
+   };
+ 
