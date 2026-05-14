@@ -1,41 +1,59 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentofu: 1.11.7 -> 1.11.8
-Date: Thu, 14 May 2026 20:58:25 +0000
-Message-ID: <520205.patch.309a1ce6a8d8@nixpkgs.nixlore.dev>
-In-Reply-To: <520205@nixpkgs.nixlore.dev>
-References: <520205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.14 -> 3.0.15
+Date: Thu, 14 May 2026 21:01:42 +0000
+Message-ID: <520190.c4454705256@nixpkgs.nixlore.dev>
+In-Reply-To: <520190@nixpkgs.nixlore.dev>
+References: <520190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520205/commits/309a1ce6a8d828b52c511b91d336589f2fbdbc03
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520190#issuecomment-4454705256
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opentofu/opentofu/compare/v1.11.7...v1.11.8
+## `nixpkgs-review` result
 
-Changelog: https://github.com/opentofu/opentofu/blob/v1.11.8/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520190`
+Commit: [`f5b526ea58d77bd61cb048008cc116cd17e51df9`](https://github.com/NixOS/nixpkgs/commit/f5b526ea58d77bd61cb048008cc116cd17e51df9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5b526ea58d77bd61cb048008cc116cd17e51df9..pull/520190/head))
+Merge: [`bfecd79dcda8f944c60756e1d3cc05f0dc1cd103`](https://github.com/NixOS/nixpkgs/commit/bfecd79dcda8f944c60756e1d3cc05f0dc1cd103)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/25884494150
+
 ---
- pkgs/by-name/op/opentofu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
-index 95936fb49be1..4a25b64c5c6c 100644
---- a/pkgs/by-name/op/opentofu/package.nix
-+++ b/pkgs/by-name/op/opentofu/package.nix
-@@ -16,13 +16,13 @@
- let
-   package = buildGoModule rec {
-     pname = "opentofu";
--    version = "1.11.7";
-+    version = "1.11.8";
- 
-     src = fetchFromGitHub {
-       owner = "opentofu";
-       repo = "opentofu";
-       tag = "v${version}";
--      hash = "sha256-FMj4UnQPc/PhnNcFNPhKtfKJu6jER5eLoBOVXHTLkXQ=";
-+      hash = "sha256-0lsx+tLo/m7crkRLOtASwLpbjnpghFrsxuwNr2d+7y0=";
-     };
- 
-     vendorHash = "sha256-WO5OtKwluks5nuSHJ4NO1+EKhtCrJE9MuMGmu5fYKM4=";
+  :white_check_mark: 3 packages built:
+
+- libmodsecurity
+- libmodsecurity.dev
+- tengine
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libmodsecurity
+- libmodsecurity.dev
+- tengine
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- libmodsecurity
+- libmodsecurity.dev
+- tengine
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- libmodsecurity
+- libmodsecurity.dev
+- tengine
