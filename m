@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsdump: 3.2.0 -> 3.3.0
-Date: Thu, 14 May 2026 23:29:31 +0000
-Message-ID: <519602.c4455565613@nixpkgs.nixlore.dev>
-In-Reply-To: <519602@nixpkgs.nixlore.dev>
-References: <519602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geoarrow-rust: init at 0.6.1
+Date: Thu, 14 May 2026 23:32:21 +0000
+Message-ID: <519849.rc3244894484@nixpkgs.nixlore.dev>
+In-Reply-To: <519849.patch.9eabe4215e06@nixpkgs.nixlore.dev>
+References: <519849@nixpkgs.nixlore.dev> <519849.patch.9eabe4215e06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519602#issuecomment-4455565613
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519849#discussion_r3244894484
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lunik1 wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/geoarrow-rust/default.nix b/pkgs/development/python-modules/geoarrow-rust/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      nativeBuildInputs = with rustPlatform; [
+> +        cargoSetupHook
+> +        maturinBuildHook
+> +      ];
+> +
+> +      postPatch = ''
+> +        chmod -R +w ../..
+> +        substituteInPlace ../Cargo.toml --replace-fail 'version = "0.6.1"' 'version = "${version}"'
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: lunik1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lunik1 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+That's be nice to submit upstream.
