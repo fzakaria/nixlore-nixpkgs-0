@@ -1,19 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-common-config: enable AER kernel feature flag
-Date: Thu, 14 May 2026 22:55:48 +0000
-Message-ID: <520235.r4294050654@nixpkgs.nixlore.dev>
-In-Reply-To: <520235@nixpkgs.nixlore.dev>
-References: <520235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jankyborders: 1.8.4 -> 1.9.0
+Date: Thu, 14 May 2026 22:56:04 +0000
+Message-ID: <520099.c4455408270@nixpkgs.nixlore.dev>
+In-Reply-To: <520099@nixpkgs.nixlore.dev>
+References: <520099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520235#pullrequestreview-4294050654
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520099#issuecomment-4455408270
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR causes 1899 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520099`
+Commit: `6930b84a3af911d749226b111e48f75d5e487c4f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jankyborders
