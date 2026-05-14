@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unity-test: fix clang build
-Date: Thu, 14 May 2026 17:37:49 +0000
-Message-ID: <520032.merged.1778780269@nixpkgs.nixlore.dev>
-In-Reply-To: <520032@nixpkgs.nixlore.dev>
-References: <520032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.plasma-bigscreen: init at unstable-2026-05-11
+Date: Thu, 14 May 2026 17:46:11 +0000
+Message-ID: <519994.c4453235480@nixpkgs.nixlore.dev>
+In-Reply-To: <519994@nixpkgs.nixlore.dev>
+References: <519994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520032
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519994#issuecomment-4453235480
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e855160d98747e0156f28b46de9760ffd98f9a76.
+Superseded by https://github.com/NixOS/nixpkgs/pull/520160
