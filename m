@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] sdl_gamecontrollerdb: 0-unstable-2026-04-29 -> 0-unstable-2026-05-12
-Date: Thu, 14 May 2026 23:20:13 +0000
-Message-ID: <520257.patch.d4bb86d24ef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.highdicom: stabilize fetchpatch2 hash
+Date: Thu, 14 May 2026 23:20:14 +0000
+Message-ID: <520257.patch.da526453fc44@nixpkgs.nixlore.dev>
 In-Reply-To: <520257@nixpkgs.nixlore.dev>
 References: <520257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/d4bb86d24ef26ac4aaa0b036a26a8ee8ff71c759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/da526453fc44bf086abe5356759bdd111636e051
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/highdicom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-index 86e16c862db2..2a5af425585d 100644
---- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-+++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/highdicom/default.nix b/pkgs/development/python-modules/highdicom/default.nix
+index 08422adc1f49..94f89f5e3513 100644
+--- a/pkgs/development/python-modules/highdicom/default.nix
++++ b/pkgs/development/python-modules/highdicom/default.nix
+@@ -30,8 +30,8 @@ buildPythonPackage rec {
+   patches = [
+     # Fix time-of-day-dependent failure in series_time validation.
+     (fetchpatch2 {
+-      url = "https://github.com/ImagingDataCommons/highdicom/commit/e9e3f2514a74b0d4be736cff222c934ef66d67ff.patch";
+-      hash = "sha256-48dJAimxXYG0FQouquY5TLXi+3HarS8yx9HoLXiFymM=";
++      url = "https://github.com/ImagingDataCommons/highdicom/commit/e9e3f2514a74b0d4be736cff222c934ef66d67ff.patch?full_index=1";
++      hash = "sha256-1h9xmcezxuvHw54t4kLahDB62d0XHzEyrmHmPf6NW7M=";
+     })
+   ];
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sdl_gamecontrollerdb";
--  version = "0-unstable-2026-04-29";
-+  version = "0-unstable-2026-05-12";
- 
-   src = fetchFromGitHub {
-     owner = "mdqinc";
-     repo = "SDL_GameControllerDB";
--    rev = "9e5f5e77d0370fe53325a1ba358d21c05f36f2bf";
--    hash = "sha256-Nd9yCj982cOUxdDfk3zAae2vZ8lkESLmSZHbe5Of6uA=";
-+    rev = "7988b5e84c31616200ee2ffd2347386c6b3165a8";
-+    hash = "sha256-Jwa+YJcEy+6Ye0ILttv5iAmJ9t0mIk8e5XXEuA1nFjE=";
-   };
- 
-   dontBuild = true;
