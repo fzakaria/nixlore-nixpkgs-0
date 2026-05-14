@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytt: 0.54.0 -> 0.55.0
-Date: Thu, 14 May 2026 12:27:24 +0000
-Message-ID: <520087.patch.c88511f77917@nixpkgs.nixlore.dev>
-In-Reply-To: <520087@nixpkgs.nixlore.dev>
-References: <520087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.xdis: 6.1.8 -> 6.3.0
+Date: Thu, 14 May 2026 12:27:38 +0000
+Message-ID: <520088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520087/commits/c88511f77917ed39a00dfdb27849eb8d19f033f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520088
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/rocky/python-xdis/releases/tag/6.3.0
+Diff: https://github.com/rocky/python-xdis/compare/6.1.8...6.3.0
 
-diff --git a/pkgs/by-name/yt/ytt/package.nix b/pkgs/by-name/yt/ytt/package.nix
-index b40ee652d3a6..a8d3af3709d9 100644
---- a/pkgs/by-name/yt/ytt/package.nix
-+++ b/pkgs/by-name/yt/ytt/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "ytt";
--  version = "0.54.0";
-+  version = "0.55.0";
- 
-   src = fetchFromGitHub {
-     owner = "carvel-dev";
-     repo = "ytt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xyWkKQps4ImsLUECNhysSkVuVpgj9uMgE4tpmzvcBJc=";
-+    hash = "sha256-f0xzos0zlm/96DCDcXzTkefS5vCVUAgVqaSevpuQ6J8=";
-   };
- 
-   vendorHash = null;
+This fixes the build of `python313Packages.xdis`.
+
+Hydra: https://hydra.nixos.org/build/326877709
+ZHF: https://github.com/NixOS/nixpkgs/issues/516381
+
+Closes https://github.com/NixOS/nixpkgs/pull/507468
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux — `python3{13,14}Packages.{xdis,uncompyle6}`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520088
+base-commit: 5acfd691d8e5d7216624f0681ba1ea057051c2cc
