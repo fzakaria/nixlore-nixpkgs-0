@@ -1,30 +1,30 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbstack: 2.1.1-20026 -> 2.1.3-20115
-Date: Thu, 14 May 2026 00:31:25 +0000
-Message-ID: <518946.c4446286451@nixpkgs.nixlore.dev>
-In-Reply-To: <518946@nixpkgs.nixlore.dev>
-References: <518946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clippy-copy: init at 1.6.9
+Date: Thu, 14 May 2026 00:53:08 +0000
+Message-ID: <518816.rc3238324085@nixpkgs.nixlore.dev>
+In-Reply-To: <518816.patch.edd5f73d9cbf@nixpkgs.nixlore.dev>
+References: <518816@nixpkgs.nixlore.dev> <518816.patch.edd5f73d9cbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518946#issuecomment-4446286451
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518816#discussion_r3238324085
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cl/clippy-copy/package.nix b/pkgs/by-name/cl/clippy-copy/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-X=github.com/neilberkman/clippy/cmd/internal/common.Version=${finalAttrs.version}"
+> +    "-X=github.com/neilberkman/clippy/cmd/internal/common.Commit=${finalAttrs.src.tag}"
+> +    "-X=github.com/neilberkman/clippy/cmd/internal/common.Date=1970-01-01T00:00:00Z"
+> +  ];
+> +
+> +  doCheck = false; # Tests won't run in build environment
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 518946`
-Commit: [`d16c2ccd8e7a4f1d15886c37b130ec963d6055a2`](https://github.com/NixOS/nixpkgs/commit/d16c2ccd8e7a4f1d15886c37b130ec963d6055a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d16c2ccd8e7a4f1d15886c37b130ec963d6055a2..pull/518946/head))
-Merge: [`8ebb1c06d3af7e034830659d7ce29546f3f2b703`](https://github.com/NixOS/nixpkgs/commit/8ebb1c06d3af7e034830659d7ce29546f3f2b703)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25834303361
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- orbstack
+```suggestion
+  # Tests require access to the system clipboard
+  doCheck = false;
+```
