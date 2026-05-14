@@ -1,23 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: remove vendored Linux binaries on Darwin
-Date: Thu, 14 May 2026 00:51:41 +0000
-Message-ID: <515817.c4446372590@nixpkgs.nixlore.dev>
-In-Reply-To: <515817@nixpkgs.nixlore.dev>
-References: <515817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [25.11] fluxcd: 2.7.5 -> 2.8.6
+Date: Thu, 14 May 2026 04:21:37 +0000
+Message-ID: <515651.c4447480358@nixpkgs.nixlore.dev>
+In-Reply-To: <515651@nixpkgs.nixlore.dev>
+References: <515651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515817#issuecomment-4446372590
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515651#issuecomment-4447480358
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, seems like another PR already got merged for the update...
-
-> We're already on 0.73.0 in the latest master. I'm not sure what the problem is with koffi, can you elaborate and perhaps do that fix in a separate PR?
-
-The issue is that some npm dependencies vendor native binaries for platforms other than the current host
-
-On Darwin those Linux binaries are not usable, but they still end up in `$out`. During fixup, `audit-tmpdir` scans ELF files in the output and tries to inspect their RPATHs with `patchelf`. Since `patchelf` is not part of the Darwin stdenv, this produces `patchelf: command not found` noise during the build
-
-This just to avoid shipping irrelevant binaries and prevents the Darwin audit hook from trying to process them
+Hi, the logical changes and aggregate commits are in matching order with master, and the changes match and are attributed to commits that actually cause the net change.
+People were not backporting every commit, so stacking them together creates no-op changes.
+This commit history looks quite clear and easy to follow to me.
+I have already put in the manual work of reconciling the diffs with the changes that need to be carried on the release branch.
+Is this not sufficient?
