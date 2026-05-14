@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zeshi09" <zeshi09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-server: disable flaky test_execution_state
-Date: Thu, 14 May 2026 09:51:49 +0000
-Message-ID: <519856.merged.1778752309@nixpkgs.nixlore.dev>
-In-Reply-To: <519856@nixpkgs.nixlore.dev>
-References: <519856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caido: 0.55.3 -> 0.56.0
+Date: Thu, 14 May 2026 09:52:56 +0000
+Message-ID: <520022.r4289008806@nixpkgs.nixlore.dev>
+In-Reply-To: <520022@nixpkgs.nixlore.dev>
+References: <520022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519856
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520022#pullrequestreview-4289008806
+X-GitHub-Login: zeshi09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0537cf862b8ca8394a91e152f0a71850d7d75ff.
+Approved.
+
+Reviewed-by: zeshi09 <zeshi09@users.noreply.github.com>
