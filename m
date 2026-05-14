@@ -1,17 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.63.1 -> 1.0.0
-Date: Thu, 14 May 2026 10:46:52 +0000
-Message-ID: <519975.c4449974831@nixpkgs.nixlore.dev>
-In-Reply-To: <519975@nixpkgs.nixlore.dev>
-References: <519975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Vulkan SDK: 1.4.341 -> 1.4.350
+Date: Thu, 14 May 2026 10:49:17 +0000
+Message-ID: <519687.merged.1778755757@nixpkgs.nixlore.dev>
+In-Reply-To: <519687@nixpkgs.nixlore.dev>
+References: <519687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519975#issuecomment-4449974831
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519687
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair, I was just following these recommendations: https://github.com/NixOS/nixpkgs/tree/master/pkgs#fetching-patches
-
-I don't think it's an issue to vendor it, given how this is a small patch
+Merged into staging as a0bfe886984715dc92237ded94a210ef814d97a2.
