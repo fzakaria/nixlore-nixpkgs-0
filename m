@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.15.12 -> 0.15.13
-Date: Thu, 14 May 2026 19:17:01 +0000
-Message-ID: <520109.c4453963309@nixpkgs.nixlore.dev>
-In-Reply-To: <520109@nixpkgs.nixlore.dev>
-References: <520109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: allow configuration of bitness of loaded extest
+Date: Thu, 14 May 2026 19:17:14 +0000
+Message-ID: <520162.c4453965271@nixpkgs.nixlore.dev>
+In-Reply-To: <520162@nixpkgs.nixlore.dev>
+References: <520162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520109#issuecomment-4453963309
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520162#issuecomment-4453965271
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has there always been this many rebuilds?
+No, xwayland-satellite just spawns a normal xwayland process. I would guess that the real issue here is Niri not supporting the emulated input portal.
