@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.oref_alert: 6.18.1 -> 6.18.2
-Date: Thu, 14 May 2026 07:41:49 +0000
-Message-ID: <520036.patch.12a87ca1297a@nixpkgs.nixlore.dev>
-In-Reply-To: <520036@nixpkgs.nixlore.dev>
-References: <520036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caido: 0.55.3 -> 0.56.0
+Date: Thu, 14 May 2026 07:42:11 +0000
+Message-ID: <520022.c4448721822@nixpkgs.nixlore.dev>
+In-Reply-To: <520022@nixpkgs.nixlore.dev>
+References: <520022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520036/commits/12a87ca1297a880789dd5176180df075bcf3a395
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520022#issuecomment-4448721822
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/oref_alert/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#520022](https://github.com/NixOS/nixpkgs/pull/520022)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-index e5cdab23eaae..30aaf68b387a 100644
---- a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-@@ -15,13 +15,13 @@
- buildHomeAssistantComponent rec {
-   owner = "amitfin";
-   domain = "oref_alert";
--  version = "6.18.1";
-+  version = "6.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "amitfin";
-     repo = "oref_alert";
-     tag = "v${version}";
--    hash = "sha256-Ev+5BhLkqxluPf86tDgoK/YQD22mMmBWm/LHaUamxX8=";
-+    hash = "sha256-1z/0nvwQ0cyYWl+LDhCTZQhEzKU/RgSbHejqoZLDRSo=";
-   };
- 
-   # Do not publish cards, currently broken, attempting to write to nix store.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520022`
+Commit: [`bb4a8d0d582d1e0bbc26ddc27a9428efd2282e46`](https://github.com/NixOS/nixpkgs/commit/bb4a8d0d582d1e0bbc26ddc27a9428efd2282e46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb4a8d0d582d1e0bbc26ddc27a9428efd2282e46..pull/520022/head))
+Merge: [`bbaee3b709953090dfc7e6113480336e9550b245`](https://github.com/NixOS/nixpkgs/commit/bbaee3b709953090dfc7e6113480336e9550b245)
+
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/25847423843
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
