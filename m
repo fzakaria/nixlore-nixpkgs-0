@@ -1,10 +1,12 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbird: 0.70.4 -> 0.70.5
-Date: Thu, 14 May 2026 15:52:20 +0000
-Message-ID: <520135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird: 0.70.4 -> 0.70.5
+Date: Thu, 14 May 2026 15:52:21 +0000
+Message-ID: <520135.patch.96a8fdc303e0@nixpkgs.nixlore.dev>
+In-Reply-To: <520135@nixpkgs.nixlore.dev>
+References: <520135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520135/commits/96a8fdc303e089b386a20ff56e2c9b490bb82280
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/netbirdio/netbird/compare/v0.70.4...v0.70.5
 
 Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.70.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520135
-base-commit: 0221ad5a8aea697f06871d401f1a68de1de8e6fa
+ pkgs/by-name/ne/netbird/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index ecaa121b404a..e93a8d6f3b48 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -67,16 +67,16 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "netbird-${componentName}";
+-  version = "0.70.4";
++  version = "0.70.5";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = "netbird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tfScscRllUlV1V6D66rfT6JEsReDQfVGryVzNebm0vg=";
++    hash = "sha256-AsM+MEeBqxnwD1jE8ocI93tF3l/7s+s5nF073ZMAi/Y=";
+   };
+ 
+-  vendorHash = "sha256-IRV1GxdUKgan0GwmBg9acpl7plW01CtEO2FrKrlDdeE=";
++  vendorHash = "sha256-ebhjN6o/519ayxWTcscNinKuiL3LSPmE2VNgSitxj5g=";
+ 
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optional (componentName == "ui") pkg-config;
+ 
