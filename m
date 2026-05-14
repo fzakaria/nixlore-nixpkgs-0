@@ -1,49 +1,15 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] zed-editor: 1.1.7 -> 1.2.3
-Date: Thu, 14 May 2026 23:19:50 +0000
-Message-ID: <520257.patch.b267376cacbe@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_072/100]_envision{,-unwrapped}:_mark_as_broken,_remove_p?= =?utf-8?q?andapip1_and_add_cool=E2=80=A6?=
+Date: Thu, 14 May 2026 23:19:51 +0000
+Message-ID: <520257.patch.1b5dc801b1ab@nixpkgs.nixlore.dev>
 In-Reply-To: <520257@nixpkgs.nixlore.dev>
 References: <520257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/b267376cacbebbeb3a5013519cfa59662d8b3a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/1b5dc801b1abdbde06f34fc2749e5beb2fbac7db
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 4d020513e380..f7bbb4f571b6 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -97,7 +97,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "1.1.7";
-+  version = "1.2.3";
- 
-   outputs = [
-     "out"
-@@ -110,7 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S3LMLJhmLCA5FqjZFk+N2pCLGxDxIcwlSdKor/DQ5ps=";
-+    hash = "sha256-ACoHKgc7kazCSpWkCgbGxqt6mWgpFflkeCUbglELMXs=";
-   };
- 
-   postPatch = ''
-@@ -139,7 +139,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
- 
--  cargoHash = "sha256-pAoB4cvNsdx8oKq7J+YdFM3VaM+mwBQwUzFFxJGnGMw=";
-+  cargoHash = "sha256-VTNElK6+g2hPJUvI12qbWnCe3TJDWMfsgkCuTnygVTY=";
- 
-   __structuredAttrs = true;
- 
+[nixlore: commit 1b5dc801b1abdbde06f34fc2749e5beb2fbac7db is a merge and has no patch of its own.]
