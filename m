@@ -1,51 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.thermopro-ble: migrate to finalAttrs
-Date: Thu, 14 May 2026 23:19:03 +0000
-Message-ID: <520259.patch.bcb2f7c039f6@nixpkgs.nixlore.dev>
-In-Reply-To: <520259@nixpkgs.nixlore.dev>
-References: <520259@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] talhelper: 3.1.9 -> 3.1.10
+Date: Thu, 14 May 2026 23:19:04 +0000
+Message-ID: <520257.patch.eb8143a5be09@nixpkgs.nixlore.dev>
+In-Reply-To: <520257@nixpkgs.nixlore.dev>
+References: <520257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520259/commits/bcb2f7c039f642791cdafee40f34522b899c02b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520257/commits/eb8143a5be09353ba4ab4bd19a85c78e40931b92
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/thermopro-ble/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ta/talhelper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thermopro-ble/default.nix b/pkgs/development/python-modules/thermopro-ble/default.nix
-index 7ab4055688ca..08430d51d81f 100644
---- a/pkgs/development/python-modules/thermopro-ble/default.nix
-+++ b/pkgs/development/python-modules/thermopro-ble/default.nix
-@@ -11,7 +11,7 @@
-   sensor-state-data,
- }:
+diff --git a/pkgs/by-name/ta/talhelper/package.nix b/pkgs/by-name/ta/talhelper/package.nix
+index 5fb5442ffa44..10e9daa87bc1 100644
+--- a/pkgs/by-name/ta/talhelper/package.nix
++++ b/pkgs/by-name/ta/talhelper/package.nix
+@@ -9,16 +9,16 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "thermopro-ble";
-   version = "1.1.4";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ buildGoModule (finalAttrs: {
+   pname = "talhelper";
+-  version = "3.1.9";
++  version = "3.1.10";
+ 
    src = fetchFromGitHub {
-     owner = "bluetooth-devices";
-     repo = "thermopro-ble";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-goTJwTMaWBm5gc0/LOkjpKeRTkLStHkKJYsbE5Wj/X4=";
+     owner = "budimanjojo";
+     repo = "talhelper";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ocZjtinqZylLjUOovazcCkshg71jjmAIe5a4cKLZ9eo=";
++    hash = "sha256-TxmbT/qY0G5qtssvfyj10yuVuOsMJSF6qpN+TB/K1Qg=";
    };
  
-@@ -42,8 +42,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library for Thermopro BLE devices";
-     homepage = "https://github.com/bluetooth-devices/thermopro-ble";
--    changelog = "https://github.com/Bluetooth-Devices/thermopro-ble/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Bluetooth-Devices/thermopro-ble/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+-  vendorHash = "sha256-PzZxQsX4ynjYJUgEkWm2ceMt8mAFIioNVG9hLejq6ns=";
++  vendorHash = "sha256-f/kCaSJJ0d0vDTjVkQA/W9kDnrPNBxr5n6mdElK+Sts=";
+ 
+   ldflags = [
+     "-s"
