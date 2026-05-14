@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashmq: 1.26.1 -> 1.26.2
-Date: Thu, 14 May 2026 18:53:39 +0000
-Message-ID: <520027.r4292578504@nixpkgs.nixlore.dev>
-In-Reply-To: <520027@nixpkgs.nixlore.dev>
-References: <520027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: Remove IFD from key reading function
+Date: Thu, 14 May 2026 18:54:09 +0000
+Message-ID: <519950.merged.1778784849@nixpkgs.nixlore.dev>
+In-Reply-To: <519950@nixpkgs.nixlore.dev>
+References: <519950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520027#pullrequestreview-4292578504
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519950
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as b5b140900791b578364382396fe500dc1d39ae6d.
