@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runpodctl: 2.2.0 -> 2.3.0
-Date: Thu, 14 May 2026 03:00:39 +0000
-Message-ID: <519989.patch.9ccfca520b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <519989@nixpkgs.nixlore.dev>
-References: <519989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/reviewers: revoke stale review requests
+Date: Thu, 14 May 2026 03:05:28 +0000
+Message-ID: <519758.rc3238818618@nixpkgs.nixlore.dev>
+In-Reply-To: <519758.rc3237544500@nixpkgs.nixlore.dev>
+References: <519758@nixpkgs.nixlore.dev> <519758.rc3237544500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519989/commits/9ccfca520b9a439f3fb14f926d6f511c3844a5a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519758#discussion_r3238818618
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runpodctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
+> @@ -149,37 +158,101 @@ async function handleReviewers({
+> [...]
+>    log('reviewers - teams_not_yet_reached', teams_not_yet_reached.join(', '))
+>  
+> -  if (
+> -    users_not_yet_reached.length === 0 &&
+> -    teams_not_yet_reached.length === 0
+> -  ) {
+> +  // Bots identities whose review requests we may auto-revoke.
+> +  const revokable_requesters = ['github-actions[bot]', 'nixpkgs-ci[bot]']
 
-diff --git a/pkgs/by-name/ru/runpodctl/package.nix b/pkgs/by-name/ru/runpodctl/package.nix
-index 3d673c3081ec..27403efa1afe 100644
---- a/pkgs/by-name/ru/runpodctl/package.nix
-+++ b/pkgs/by-name/ru/runpodctl/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "runpodctl";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "runpod";
-     repo = "runpodctl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-kv77st3dihVbIXBTjhmBl04h5HneMPo9+zMwAgnldak=";
-+    hash = "sha256-Lqmo/AZyxTIJjCePIagZosWnQxRZXLC228TaQDSz8Pk=";
-   };
- 
--  vendorHash = "sha256-8Cdj5ZXmfooEh+MlaROjxVsAW6rZfPW7HNy86qnvAJA=";
-+  vendorHash = "sha256-pbHVaNm/mcWQDBmPAYHBLS70VfDY4B3AvKhbNx25eOI=";
- 
-   postInstall = ''
-     rm $out/bin/docs # remove the docs binary
+If I understand this correctly, those identities will, in theory, never be the actor who requests reviews from humans/others? (Also, `reviewers.js` is the only place where CI requests reviews.). Should I also include these in `revokable_requesters`?
