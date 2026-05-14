@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] python3Packages.azure-mgmt-containerservice: 41.0.0 -> 41.1.0
-Date: Thu, 14 May 2026 07:49:15 +0000
-Message-ID: <520038.patch.1576c77f8ce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] azure-cli: 2.85.0 -> 2.86.0
+Date: Thu, 14 May 2026 07:49:16 +0000
+Message-ID: <520038.patch.36f084b69c6c@nixpkgs.nixlore.dev>
 In-Reply-To: <520038@nixpkgs.nixlore.dev>
 References: <520038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520038/commits/1576c77f8ce652a5b09dd6df6867d628b0a61326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520038/commits/36f084b69c6c8543d040517f0298729678573084
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
+ pkgs/by-name/az/azure-cli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index c6e36e97f98a..c688420e3ce8 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+index 8ced980fbff2..01c2a4516808 100644
+--- a/pkgs/by-name/az/azure-cli/package.nix
++++ b/pkgs/by-name/az/azure-cli/package.nix
+@@ -26,14 +26,14 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "azure-mgmt-containerservice";
--  version = "41.0.0";
-+  version = "41.1.0";
-   pyproject = true;
+ let
+-  version = "2.85.0";
++  version = "2.86.0";
  
-   src = fetchPypi {
-     pname = "azure_mgmt_containerservice";
-     inherit version;
--    hash = "sha256-mDDQpCcwYJyXoTOpE+LK/70WPU0/8xWvw6dnKCIqP2E=";
-+    hash = "sha256-fssuY+hzZgEv2nwT02uv9qKqWZ/GeSUqKWB2M+0YbKg=";
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     tag = "azure-cli-${version}";
+-    hash = "sha256-fNch6QiiHffyHOHw30dlRoe5UFvGVIZkneULjNihGdU=";
++    hash = "sha256-3C39e9C3m9M0faGUgOEWo66fFGDytfGohgUYX55VN8g=";
    };
  
-   build-system = [ setuptools ];
+   # put packages that needs to be overridden in the py package scope
