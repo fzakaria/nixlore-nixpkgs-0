@@ -1,17 +1,51 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] furmark: 2.3.0.0 -> 2.10.2
-Date: Thu, 14 May 2026 10:45:02 +0000
-Message-ID: <518580.c4449959066@nixpkgs.nixlore.dev>
-In-Reply-To: <518580@nixpkgs.nixlore.dev>
-References: <518580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.labgrid: fix test_help under python 3.14
+Date: Thu, 14 May 2026 11:11:13 +0000
+Message-ID: <518712.c4450157275@nixpkgs.nixlore.dev>
+In-Reply-To: <518712@nixpkgs.nixlore.dev>
+References: <518712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518580#issuecomment-4449959066
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518712#issuecomment-4450157275
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me, thanks! idk though if they won't murder us for that `ln` workaround, but this package is already quite cursed, so should be fine I guess.
-Could you also update aarch64 to v2.10.1 and squash the formatting change?
-and I'm wondering if we should leave i686 as is or remove it if it's not getting updates anymore.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 518712`
+Commit: [`c4f447187c26071d8a5f35a5eeda213f2dff6347`](https://github.com/NixOS/nixpkgs/commit/c4f447187c26071d8a5f35a5eeda213f2dff6347) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4f447187c26071d8a5f35a5eeda213f2dff6347..pull/518712/head))
+Merge: [`c60e7cf22ae01f69c6bb46ceccff658fb44e20ad`](https://github.com/NixOS/nixpkgs/commit/c60e7cf22ae01f69c6bb46ceccff658fb44e20ad)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25856546743
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.labgrid
+- python313Packages.labgrid.dist
+- python314Packages.labgrid
+- python314Packages.labgrid.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.labgrid
+- python313Packages.labgrid.dist
+- python314Packages.labgrid
+- python314Packages.labgrid.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
