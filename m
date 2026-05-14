@@ -1,52 +1,62 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "Conor" <conorbhoyle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3packages.braintree: 4.41.0 -> 4.43.0
-Date: Thu, 14 May 2026 21:30:48 +0000
-Message-ID: <520215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.braintree: 4.41.0 -> 4.43.0
+Date: Thu, 14 May 2026 21:30:49 +0000
+Message-ID: <520215.patch.fab38f96a88a@nixpkgs.nixlore.dev>
+In-Reply-To: <520215@nixpkgs.nixlore.dev>
+References: <520215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520215/commits/fab38f96a88a01b591d63a4f0d2a3c244efa725b
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/516381
-
-Fixes a build failure on `python3packages.braintree` by disabling the failing integration tests, all 400+ unit tests still pass. Also bumps the version to 4.43.0 and does general housekeeping.
-
-Also worth noting for any reviewer who sees this PR and is concerned about just ignoring the failing integration tests, they never actually ran before. They wouldn't be able to work anyways and I'm not sure what changed in like February to make them suddenly run but yeah I checked the last successful Hydra job and it only ran unit tests so I basically just brought that behaviour back.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520215
-base-commit: 55532ed09e74a950eb4bf1390cdc5e9d4549f2fb
+ .../python-modules/braintree/default.nix          | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
+index 13b06a77544e..8f35bed97761 100644
+--- a/pkgs/development/python-modules/braintree/default.nix
++++ b/pkgs/development/python-modules/braintree/default.nix
+@@ -7,16 +7,18 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "braintree";
+-  version = "4.41.0";
++  version = "4.43.0";
+   pyproject = true;
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "braintree";
+     repo = "braintree_python";
+-    rev = version;
+-    hash = "sha256-5rTYRzlx/XueL6vF0/kM73bgN/QjvM55ZSLIWNI8YiQ=";
++    tag = finalAttrs.version;
++    hash = "sha256-4qLi6MplXaIT8+Us3Yb9fTph74XntagBNzyS//4K5Fk=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -27,9 +29,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "braintree" ];
+ 
++  # Most integration tests require a running Braintree gateway.
+   enabledTestPaths = [
+-    "tests/"
+-    "tests/fixtures"
+     "tests/unit"
+     "tests/integration/test_credentials_parser.py"
+   ];
+@@ -40,4 +41,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
