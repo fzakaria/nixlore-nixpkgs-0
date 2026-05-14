@@ -1,27 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] writeTextFile: use `installPhase` and `installCheckPhase`, customisable via `derivationArgs`
-Date: Tue, 12 May 2026 14:00:30 +0000
-Message-ID: <514080.rc3227002875@nixpkgs.nixlore.dev>
-In-Reply-To: <514080.patch.7afc6c4879b0@nixpkgs.nixlore.dev>
-References: <514080@nixpkgs.nixlore.dev> <514080.patch.7afc6c4879b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add soft-reboot.target and systemd-soft-reboot.service
+Date: Thu, 14 May 2026 01:11:14 +0000
+Message-ID: <514100.c4446465905@nixpkgs.nixlore.dev>
+In-Reply-To: <514100@nixpkgs.nixlore.dev>
+References: <514100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514080#discussion_r3227002875
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514100#issuecomment-4446465905
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -111,14 +111,36 @@ rec {
-> [...]
-> +                lib.warn
-> +              else
-> +                message: val: val;
-> +            pos = lib.unsafeGetAttrPos n finalAttrs;
-> +          in
-> +          lib.optionalString (finalAttrs ? ${n} && finalAttrs.${n} != "" && finalAttrs.${n} != null) (
-> +            handle ''
-> +              writeTextFile: ${name}: Deprecated ${n} found at ${pos.file}:${toString pos.line}
+> > The problem is: part of NixOS activation happens in the initrd; but soft-reboot skips the initrd.
+> 
+> oh. I always used soft-reboot if something goes wrong and I need to restart my machine but not fully repeat the boot process but I guess the usecase with having it reboot into a new generation doesnt work right now.
 
-You know, it might not be a bad idea to put this warning message in the build log - just like we had with `substituteInPlace --replace{,--{fail,warn}}` etc.
+same, I also don't really use it for generation switching
