@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.homematicip: 2.9.0 -> 2.11.0
-Date: Thu, 14 May 2026 22:04:39 +0000
-Message-ID: <519999.merged.1778796279@nixpkgs.nixlore.dev>
-In-Reply-To: <519999@nixpkgs.nixlore.dev>
-References: <519999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-execute-time:build from github source, fix build system
+Date: Thu, 14 May 2026 22:05:56 +0000
+Message-ID: <519888.rc3244553341@nixpkgs.nixlore.dev>
+In-Reply-To: <519888.patch.0a13d5f329e3@nixpkgs.nixlore.dev>
+References: <519888@nixpkgs.nixlore.dev> <519888.patch.0a13d5f329e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519888#discussion_r3244553341
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3692e332f74fcc82633426322ac5aa4c8829354c.
+> diff --git a/pkgs/development/python-modules/jupyterlab-execute-time/default.nix b/pkgs/development/python-modules/jupyterlab-execute-time/default.nix
+> @@ -11,26 +22,43 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  # jupyterlab is required to build from source but we use the pre-build package
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+> -      --replace-fail '"jupyterlab~=4.0.0"' ""
+> +      --replace-fail "jupyterlab~=4.0.0" "jupyterlab"
+> +    substituteInPlace pyproject.toml package.json \
+> +      --replace-fail 'jlpm' 'yarn'
+
+please document this
