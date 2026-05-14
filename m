@@ -1,42 +1,48 @@
-From: "ozwaldorf" <self@ossian.dev>
+From: "c6rg0" <c6rg0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutgen-studio: 0.3.0 -> 0.4.0
-Date: Thu, 14 May 2026 19:37:07 +0000
-Message-ID: <520181.patch.240b3ef980e0@nixpkgs.nixlore.dev>
-In-Reply-To: <520181@nixpkgs.nixlore.dev>
-References: <520181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.11.13 -> 0.11.14
+Date: Thu, 14 May 2026 19:40:27 +0000
+Message-ID: <520182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520181/commits/240b3ef980e068454bde43746dbc260ba9686ebc
-X-GitHub-Login: ozwaldorf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520182
+X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lutgen-studio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/astral-sh/uv/releases/tag/0.11.14
 
-diff --git a/pkgs/by-name/lu/lutgen-studio/package.nix b/pkgs/by-name/lu/lutgen-studio/package.nix
-index f8f2ae503ad9..e48becf4e4ab 100644
---- a/pkgs/by-name/lu/lutgen-studio/package.nix
-+++ b/pkgs/by-name/lu/lutgen-studio/package.nix
-@@ -19,16 +19,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lutgen-studio";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "ozwaldorf";
-     repo = "lutgen-rs";
-     tag = "lutgen-studio-v${finalAttrs.version}";
--    hash = "sha256-ENhaJTbaAv52YFNjce9Ln/LQvP/Nw2Tk5eMmr8mKwQ0=";
-+    hash = "sha256-8sayt1gLJPdhesUvSoykUYjIiGLRJH5avsRSrWLfIVE=";
-   };
- 
--  cargoHash = "sha256-PEso+fTH1DndRUPULYIDMAqnrfz8W9iVVxZ7W2N/I5U=";
-+  cargoHash = "sha256-CJXobmGOFEOiycrtgKjupVwTCYLMQcEI7RdLGpwmSyg=";
- 
-   cargoBuildFlags = [
-     "--bin"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520182
+base-commit: 6e8ee92bef60952cafa5043b5a13c1a496895671
