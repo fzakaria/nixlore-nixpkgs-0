@@ -1,29 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] subversionClient: fix Perl bindings with SWIG 4.4
-Date: Thu, 14 May 2026 00:42:55 +0000
-Message-ID: <517383.rc3238292252@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 00:43:20 +0000
+Message-ID: <517383.rc3238293283@nixpkgs.nixlore.dev>
 In-Reply-To: <517383.patch.18bc687d8784@nixpkgs.nixlore.dev>
 References: <517383@nixpkgs.nixlore.dev> <517383.patch.18bc687d8784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517383#discussion_r3238292252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517383#discussion_r3238293283
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-> @@ -98,10 +98,16 @@ let
-> [...]
-> +      # ones and result in compile errors. Also remove the generated Perl
-> +      # wrappers from the release tarball so they are rebuilt with the same
-> +      # SWIG runtime as libsvn_swig_perl.
->        postPatch = ''
->          rm subversion/bindings/swig/proxy/{perlrun.swg,pyrun.swg,python.swg,rubydef.swg,rubyhead.swg,rubytracking.swg,runtime.swg,swigrun.swg}
-> +
-> +        if test -n "$perlBindings"; then
-> +            rm -f subversion/bindings/swig/perl/native/{core.c,svn_*.c}
+> @@ -148,12 +154,7 @@ let
+>          fi
+>  
+>          if test -n "$perlBindings"; then
 
-```suggestion
-            rm subversion/bindings/swig/perl/native/{core.c,svn_*.c}
-```
+Shouldn't those also use lib.optionalString instead?
