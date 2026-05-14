@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] subversionClient: fix Perl bindings with SWIG 4.4
-Date: Thu, 14 May 2026 00:43:20 +0000
-Message-ID: <517383.rc3238293283@nixpkgs.nixlore.dev>
-In-Reply-To: <517383.patch.18bc687d8784@nixpkgs.nixlore.dev>
-References: <517383@nixpkgs.nixlore.dev> <517383.patch.18bc687d8784@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 04:01:19 +0000
+Message-ID: <517383.rc3238981497@nixpkgs.nixlore.dev>
+In-Reply-To: <517383.rc3238293283@nixpkgs.nixlore.dev>
+References: <517383@nixpkgs.nixlore.dev> <517383.rc3238293283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517383#discussion_r3238293283
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517383#discussion_r3238981497
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >          if test -n "$perlBindings"; then
 
-Shouldn't those also use lib.optionalString instead?
+yes, that makes sense. those lines were added +10 years ago so were using older patterns.
