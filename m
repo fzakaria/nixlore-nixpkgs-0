@@ -1,17 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: Fix biggest/smallest supported int comment
-Date: Thu, 14 May 2026 10:15:25 +0000
-Message-ID: <519853.r4289138084@nixpkgs.nixlore.dev>
-In-Reply-To: <519853@nixpkgs.nixlore.dev>
-References: <519853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [staging-next] haskellPackages.ihp: pin to hasql 1.10
+Date: Thu, 14 May 2026 10:16:54 +0000
+Message-ID: <519795.c4449766091@nixpkgs.nixlore.dev>
+In-Reply-To: <519795@nixpkgs.nixlore.dev>
+References: <519795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519853#pullrequestreview-4289138084
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519795#issuecomment-4449766091
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What are the plans with this? Is it meant to reach (the initial release of) NixOS 26.05?
 
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+Yes. This unbreaks a few packages that were marked as broken after #510883.
