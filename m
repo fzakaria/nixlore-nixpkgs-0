@@ -1,15 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 1.41.8 -> 2.2.3
-Date: Thu, 14 May 2026 15:30:43 +0000
-Message-ID: <512120.closed.1778772643@nixpkgs.nixlore.dev>
-In-Reply-To: <512120@nixpkgs.nixlore.dev>
-References: <512120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.36.0 -> 2.37.1
+Date: Thu, 14 May 2026 16:30:00 +0000
+Message-ID: <512094.merged.1778776200@nixpkgs.nixlore.dev>
+In-Reply-To: <512094@nixpkgs.nixlore.dev>
+References: <512094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512120
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512094
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8502fcc89bf1c96d1cc77a84518ea94c18267fb7.
