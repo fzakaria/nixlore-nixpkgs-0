@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] azure-cli-extensions.acrtransfer: 1.1.1b1 -> 2.0.0
-Date: Thu, 14 May 2026 07:49:28 +0000
-Message-ID: <520038.patch.56744081b6ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/24] azure-cli-extensions.monitor-pipeline-group: 1.0.0b2 -> 1.0.0
+Date: Thu, 14 May 2026 07:49:29 +0000
+Message-ID: <520038.patch.a5a923af33bf@nixpkgs.nixlore.dev>
 In-Reply-To: <520038@nixpkgs.nixlore.dev>
 References: <520038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520038/commits/56744081b6ec909d5b290272230169556eeca22f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520038/commits/a5a923af33bf4fe3ac0f05b05a6ebaa6e23fe391
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 4fb813af629a..15d32c909189 100644
+index 15d32c909189..55e74df0577f 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -22,9 +22,9 @@
+@@ -785,9 +785,9 @@
    },
-   "acrtransfer": {
-     "pname": "acrtransfer",
--    "version": "1.1.1b1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/acrtransfer-1.1.1b1-py3-none-any.whl",
--    "hash": "sha256-9rbBiFCxK0cInu5puF5y2kAYcQ7xFa/X3/va5n5i/J0=",
-+    "version": "2.0.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/acrtransfer-2.0.0-py3-none-any.whl",
-+    "hash": "sha256-nG+BxgBHoi4hCF/j4wLbpOlI2MIKB8JjdJoz2LRD+iE=",
-     "description": "Microsoft Azure Command-Line Tools Acrtransfer Extension"
+   "monitor-pipeline-group": {
+     "pname": "monitor-pipeline-group",
+-    "version": "1.0.0b2",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_pipeline_group-1.0.0b2-py3-none-any.whl",
+-    "hash": "sha256-skfHQJ7vGnKZtaDmAGmjPLtuxNfyHE44pxi1Usl9X9s=",
++    "version": "1.0.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_pipeline_group-1.0.0-py3-none-any.whl",
++    "hash": "sha256-oVPbg8B2TMiHSNKMakl45zkfJenXX5el0tEjirIi9/k=",
+     "description": "Microsoft Azure Command-Line Tools MonitorPipelineGroup Extension"
    },
-   "ad": {
+   "multicloud-connector": {
