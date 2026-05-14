@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] perlPackages.YAMLSyck: 1.36 -> 1.45
-Date: Thu, 14 May 2026 11:42:32 +0000
-Message-ID: <520079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.YAMLSyck: 1.36 -> 1.45
+Date: Thu, 14 May 2026 11:42:33 +0000
+Message-ID: <520079.patch.ffe0f095c053@nixpkgs.nixlore.dev>
+In-Reply-To: <520079@nixpkgs.nixlore.dev>
+References: <520079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520079/commits/ffe0f095c053e66b9b16e8f8961d2bcf4328d5f0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #519816.
+changelog: https://github.com/cpan-authors/YAML-Syck/blob/main/Changes
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+diff: https://github.com/cpan-authors/YAML-Syck/compare/1.36...1.45
+(cherry picked from commit f99bb4b96943e250c8004434bbf32fbc192ce2cb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520079
-base-commit: c1ccc8ca84e27fcc2cca4a17a4badabf3aa6cf30
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 26ff7530c6d3..32ecbb4d35ea 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -39190,10 +39190,10 @@ with self;
+ 
+   YAMLSyck = buildPerlPackage {
+     pname = "YAML-Syck";
+-    version = "1.36";
++    version = "1.45";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.36.tar.gz";
+-      hash = "sha256-Tc2dmzsM48ZaL/K5tMb/+LZJ/fJDv9fhiJVDvs25GlI=";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.45.tar.gz";
++      hash = "sha256-8t4a+08MVsNubVJgqgvSyPGOTYUAnc9YQiBOoqf7w98=";
+     };
+     meta = {
+       description = "Fast, lightweight YAML loader and dumper";
