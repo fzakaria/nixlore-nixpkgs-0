@@ -1,104 +1,48 @@
-From: "protogenposting" <protogenposting@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: valkey
-Date: Thu, 14 May 2026 23:31:59 +0000
-Message-ID: <520262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.checkdmarc: 5.13.4 -> 5.15.4
+Date: Thu, 14 May 2026 23:32:02 +0000
+Message-ID: <520263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520262
-X-GitHub-Login: protogenposting
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520263
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Changelog: https://github.com/domainaware/checkdmarc/blob/5.15.4/CHANGELOG.md
 
-- Stable (25.11)
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-1. build anything that requires valkey
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-The last build job was manually cancelled.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/328058370
-
-### Relevant log output
-
-```console
-error: Cannot build '/nix/store/d6ky94vjracanjjx69y5mwbahxzl8hz1-valkey-8.1.7.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/c13ya9r9q66dj9n624x4m1cljnwjfbgd-valkey-8.1.7
-       Last 25 log lines:
-       >     (procedure "start_server" line 2)
-       >     invoked from within
-       > "start_server {tags {"psync2 external:skip"}} {
-       > start_server {} {
-       > start_server {} {
-       >     # Config
-       >     set debug_msg 0                 ; # Enable additio..."
-       >     (file "tests/integration/psync2-reg.tcl" line 7)
-       >     invoked from within
-       > "source $path"
-       >     (procedure "execute_test_file" line 4)
-       >     invoked from within
-       > "execute_test_file $data"
-       >     (procedure "test_client_main" line 10)
-       >     invoked from within
-       > "test_client_main $::test_server_port "
-       > Killing still running Valkey server 41508
-       > Killing still running Valkey server 41523
-       > Killing still running Valkey server 41835
-       > Killing still running Valkey server 41850
-       > Killing still running Valkey server 41865
-       > Killing still running Valkey server 41880
-       > Killing still running Valkey server 41895
-       > Killing still running Valkey server 42977
-       > Killing still running Valkey server 42992
-       For full logs, run:
-         nix log /nix/store/d6ky94vjracanjjx69y5mwbahxzl8hz1-valkey-8.1.7.drv
-```
-
-### Additional context
-
-The issue is this is a bit inconsistent. The build failure happens with valkey on my main device but my laptop running nix is able to build it just fine. Both are using basically the same flake in 25.11.
-
-I noticed there was a fix for it 2 days ago that was merged. I don't think this is the same issue since the log seems to be different.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.85, NixOS, 25.11 (Xantusia), 25.11.20260505.0c88e1f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.5`
- - nixpkgs: `/nix/store/7w2x8yric1i39jc4prsj2s1xrabm71yx-source`
-
-### Notify maintainers
-
-No maintainers apparently
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/520262
+GitHub: https://github.com/NixOS/nixpkgs/pull/520263
+base-commit: d7664a814d676ff3b581f6b04cee7bf12d698a85
