@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.19.16 -> 3.19.17
-Date: Thu, 14 May 2026 04:43:48 +0000
-Message-ID: <520006.patch.845657b29d68@nixpkgs.nixlore.dev>
-In-Reply-To: <520006@nixpkgs.nixlore.dev>
-References: <520006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitterentropy-rngd: fix systemd mlock
+Date: Thu, 14 May 2026 04:52:37 +0000
+Message-ID: <519637.c4447658835@nixpkgs.nixlore.dev>
+In-Reply-To: <519637@nixpkgs.nixlore.dev>
+References: <519637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520006/commits/845657b29d680ab3b5d1fb977f0b3840b9ea7dcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519637#issuecomment-4447658835
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flexget/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
-index b664cf3a3688..6c528a9d0253 100644
---- a/pkgs/by-name/fl/flexget/package.nix
-+++ b/pkgs/by-name/fl/flexget/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "flexget";
--  version = "3.19.16";
-+  version = "3.19.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Flexget";
-     repo = "Flexget";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FZq3DhdrgHFUVC7OJ97ZwYuFE7LnI0tBdiFduKEkmC8=";
-+    hash = "sha256-0NSK7yUWw/fUmhNdP+/KVgyKTpsk131yxtP5yMQMc2c=";
-   };
- 
-   pythonRelaxDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519637`
+Commit: [`c1c1ce843b6a398272cd8f6ef83c35712aafc002`](https://github.com/NixOS/nixpkgs/commit/c1c1ce843b6a398272cd8f6ef83c35712aafc002) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1c1ce843b6a398272cd8f6ef83c35712aafc002..pull/519637/head))
+Merge: [`b57a6e762466819ecc63b753dac4876e74a68cc7`](https://github.com/NixOS/nixpkgs/commit/b57a6e762466819ecc63b753dac4876e74a68cc7)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25842335250
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jitterentropy-rngd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jitterentropy-rngd
