@@ -1,52 +1,38 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: distinguish stdenvNoCC name from stdenv
-Date: Thu, 14 May 2026 00:41:33 +0000
-Message-ID: <519967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: distinguish stdenvNoCC name from stdenv
+Date: Thu, 14 May 2026 00:41:34 +0000
+Message-ID: <519967.patch.cafb9bdee9ae@nixpkgs.nixlore.dev>
+In-Reply-To: <519967@nixpkgs.nixlore.dev>
+References: <519967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519967/commits/cafb9bdee9ae9e947ba23cfb38aba28f49c18dbc
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary (Co-authored by claude-code)
+The default stdenvNoCC is constructed via stdenv.override and inherited
+the parent stdenv's name verbatim. Every bootstrap stage thus produced
+two derivations with identical names (one with a C compiler, one
+without), which made bootstrap traces and per-stage drv counts
+ambiguous.
 
-The default `stdenvNoCC` is constructed via `stdenv.override { cc = null; hasCC = false; }` in `pkgs/top-level/stage.nix`. It inherited the parent stdenv's `name` attribute verbatim, so every bootstrap stage produced two derivations with identical names — one with a C compiler, one without.
-
-This PR appends `-no-cc` to the overridden stdenv's name, so each stage's stdenv/stdenvNoCC pair is uniquely identifiable in store paths and graph traces.
-
-## Why
-
-When debugging the bootstrap, listing `nix-store -q --requisites $(nix-instantiate -A stdenv)` produced output like:
-
-```
-bootstrap-stage4-stdenv-linux.drv  (cc-bearing)
-bootstrap-stage4-stdenv-linux.drv  (cc-less)   ← same name, different hash
-```
-
-Diagnosing which derivation in a closure-pollution report is the CC-bearing variant required inspecting the store-path hash by hand. With this change:
-
-```
-bootstrap-stage4-stdenv-linux.drv
-bootstrap-stage4-stdenv-linux-no-cc.drv
-```
-
-## Backward compatibility
-
-Searched all of `pkgs/` and `lib/` for `stdenv.name` and `stdenvNoCC.name` references. The only consumers compare against specific known names (`bootstrap-stage0-stdenv-darwin`, `stdenv-linux`); none assume stdenv and stdenvNoCC share a name. Safe.
-
-## Cost
-
-Mass rebuild. `stdenvNoCC`'s derivation hash changes, so every package built with `stdenvNoCC.mkDerivation` gets a new build input → rebuilt. The content of those derivations is unchanged; only their stdenv-input's name attribute differs. This is why the PR targets staging.
-
-## Test plan
-
-- [x] `pkgs.stdenv.name == "stdenv-linux"` (unchanged)
-- [x] `pkgs.stdenvNoCC.name == "stdenv-linux-no-cc"` (was "stdenv-linux")
-- [x] `nix-instantiate --eval --strict -A stdenv` succeeds
-- [x] `nix-build -A stdenv` end-to-end
-
+Appending '-no-cc' makes each stage's stdenv/stdenvNoCC pair uniquely
+identifiable in store paths and graph traces.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/519967
-base-commit: 77de9ce475f6cfc04512a87fdf80f2d44da24580
+ pkgs/top-level/stage.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 4b0abd0361c6..b63aed1ce8d6 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -55,6 +55,7 @@ in
+   # `stdenv` without a C compiler. Passing in this helps avoid infinite
+   # recursions, and may eventually replace passing in the full stdenv.
+   stdenvNoCC ? stdenv.override {
++    name = "${stdenv.name}-no-cc";
+     cc = null;
+     hasCC = false;
+     # Darwin doesn’t need an SDK in `stdenvNoCC`.  Dropping it shrinks the closure
