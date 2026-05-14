@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kdePackages.plasma-bigscreen: init at unstable-2026-05-11
-Date: Thu, 14 May 2026 17:55:31 +0000
-Message-ID: <519994.c4453304930@nixpkgs.nixlore.dev>
+Date: Thu, 14 May 2026 17:57:04 +0000
+Message-ID: <519994.c4453317000@nixpkgs.nixlore.dev>
 In-Reply-To: <519994@nixpkgs.nixlore.dev>
 References: <519994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519994#issuecomment-4453304930
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519994#issuecomment-4453317000
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohkay! Got it, then! Is remote also included?
+If you mean plasma-remotecontrollers, then no, at least not yet.
