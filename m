@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azahar: 2125.1.1 -> 2125.1.2
-Date: Fri, 15 May 2026 18:48:12 +0000
-Message-ID: <520590.patch.863748986318@nixpkgs.nixlore.dev>
-In-Reply-To: <520590@nixpkgs.nixlore.dev>
-References: <520590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.splines: init at 0.3.3
+Date: Fri, 15 May 2026 18:49:08 +0000
+Message-ID: <520588.c4462433777@nixpkgs.nixlore.dev>
+In-Reply-To: <520588@nixpkgs.nixlore.dev>
+References: <520588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520590/commits/86374898631894863f56c720db3e1059eddb8c1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520588#issuecomment-4462433777
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azahar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-index 2ecbc0851df4..a1ea6783dc58 100644
---- a/pkgs/by-name/az/azahar/package.nix
-+++ b/pkgs/by-name/az/azahar/package.nix
-@@ -61,7 +61,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "azahar";
--  version = "2125.1.1";
-+  version = "2125.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "azahar-emu";
-@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
-       echo "${finalAttrs.version}" > "$out/GIT-TAG"
-       git -C "$out" rev-parse HEAD > "$out/GIT-COMMIT"
-     '';
--    hash = "sha256-cSnD4H7rruhnSeVPQqvzLqvL5tM1o5WZ4oZunrlHZOM=";
-+    hash = "sha256-B3mReLoVqFCqUeunst95AX0veGlZJNyeBBdDIFbf4HI=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520588`
+Commit: `cf0c1419a2fb33d350379ae73d6f185626255c8d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.splines
+- python313Packages.splines.dist
+- python314Packages.splines
+- python314Packages.splines.dist
