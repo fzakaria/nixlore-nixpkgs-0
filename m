@@ -1,43 +1,15 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pynitrokey: 0.11.4 -> 0.12.2
-Date: Fri, 15 May 2026 08:11:22 +0000
-Message-ID: <520355.patch.b1382f9711f2@nixpkgs.nixlore.dev>
-In-Reply-To: <520355@nixpkgs.nixlore.dev>
-References: <520355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oslex: 0.1.3 -> 2.0.0
+Date: Fri, 15 May 2026 08:13:38 +0000
+Message-ID: <520337.c4458149705@nixpkgs.nixlore.dev>
+In-Reply-To: <520337@nixpkgs.nixlore.dev>
+References: <520337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520355/commits/b1382f9711f20ad4ee9b939b2f08f4ea74b489bc
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520337#issuecomment-4458149705
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.12.0
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.12.1
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.12.2
----
- pkgs/development/python-modules/pynitrokey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
-index 732fc9b0f928..f9af996cd911 100644
---- a/pkgs/development/python-modules/pynitrokey/default.nix
-+++ b/pkgs/development/python-modules/pynitrokey/default.nix
-@@ -25,7 +25,7 @@
- 
- let
-   pname = "pynitrokey";
--  version = "0.11.4";
-+  version = "0.12.2";
-   mainProgram = "nitropy";
- in
- 
-@@ -35,7 +35,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MSqWgYuuU7uuYasxTTLRbrrAWQAwE4qQlEZIHiYB/78=";
-+    hash = "sha256-fDLkYUVBdMFbHlnFSCUUlyJNP9OzRKOJM3ExFdzDEkU=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+@NixOS/nixpkgs-merge-bot merge
