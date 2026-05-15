@@ -1,48 +1,154 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "Santhosh Raju" <santhosh.raju@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] annot: init at 0.19.0
-Date: Fri, 15 May 2026 06:45:17 +0000
-Message-ID: <520338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] annot: init at 0.19.0
+Date: Fri, 15 May 2026 06:45:18 +0000
+Message-ID: <520338.patch.1a91a7b5ec60@nixpkgs.nixlore.dev>
+In-Reply-To: <520338@nixpkgs.nixlore.dev>
+References: <520338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338/commits/1a91a7b5ec605ff726d5b0064410dc3f41402624
 X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Import [annot](https://github.com/denolehov/annot) into nixpkgs.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520338
-base-commit: 62fcafec2b30e911295150a2242c767f83d698d8
+ pkgs/by-name/an/annot/package.nix | 129 ++++++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/an/annot/package.nix
+
+diff --git a/pkgs/by-name/an/annot/package.nix b/pkgs/by-name/an/annot/package.nix
+new file mode 100644
+index 000000000000..c18deeffdb8a
+--- /dev/null
++++ b/pkgs/by-name/an/annot/package.nix
+@@ -0,0 +1,129 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++
++  jq,
++  moreutils,
++  pnpm_10,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  nodejs,
++  cargo-tauri,
++  pkg-config,
++  wrapGAppsHook3,
++  makeBinaryWrapper,
++  git,
++  jujutsu,
++
++  libsoup_3,
++  openssl,
++  webkitgtk_4_1,
++
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "annot";
++  version = "0.19.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "denolehov";
++    repo = "annot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-T9CG5S0H90xYNP5QcbuINNEIEGLVCqR7HRX4XYNrgM4=";
++  };
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_10;
++    fetcherVersion = 3;
++    hash = "sha256-OHsq/So4YhonxSnT4fByZnlPnpYvjcf0UuHHgBGVIf8=";
++  };
++
++  postPatch = ''
++    jq '.bundle.createUpdaterArtifacts = false' src-tauri/tauri.conf.json | sponge src-tauri/tauri.conf.json
++  '';
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  cargoHash = "sha256-F38w6rLm4VQ72p5DE/d92+vzy9ovX6P03r4Y+hGh7yc=";
++
++  nativeBuildInputs = [
++    jq
++    moreutils
++    pnpmConfigHook
++    pnpm_10
++    nodejs
++    cargo-tauri.hook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    pkg-config
++    wrapGAppsHook3
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    makeBinaryWrapper
++  ];
++
++  nativeCheckInputs = [
++    git
++    jujutsu
++  ];
++
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      libsoup_3
++      openssl
++      webkitgtk_4_1
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      openssl
++    ];
++
++  # pnpmConfigHook runs with --ignore-scripts, so the postinstall that copies
++  # Excalidraw fonts from node_modules into static/ must be run manually.
++  preBuild = ''
++    node scripts/copy-excalidraw-fonts.js
++  '';
++
++  # Disable automatic wrapper to handle it manually per platform
++  dontWrapGApps = stdenv.hostPlatform.isLinux;
++
++  postFixup =
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      wrapGApp "$out/bin/annot"
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      makeWrapper "$out/Applications/annot.app/Contents/MacOS/annot" "$out/bin/annot"
++    '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Human-in-the-loop annotation tool for AI workflows";
++    longDescription = ''
++      annot is an annotation tool for human-in-the-loop AI workflows. AI
++      agents work fast, but vague feedback is a lossy channel. When an agent
++      drafts a plan, proposes a refactor, or generates code, annot provides a
++      moment of structured review: it opens a native window, you annotate
++      specific lines with located, typed comments, then it closes and returns
++      structured output to the agent.
++
++      annot can be used as a standalone CLI (open a file, annotate, get
++      output) or as an MCP server, allowing AI agents to block on human
++      review mid-workflow. It supports reviewing files, diffs, and
++      agent-generated content, with optional exit modes so the human can
++      signal approval, rejection, or custom next steps.
++    '';
++    homepage = "https://github.com/denolehov/annot";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "annot";
++    maintainers = with lib.maintainers; [ fraggerfox ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
