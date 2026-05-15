@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-pack: 0.14.0 -> 0.15.0
-Date: Fri, 15 May 2026 10:09:13 +0000
-Message-ID: <520384.patch.616f8b69d69e@nixpkgs.nixlore.dev>
-In-Reply-To: <520384@nixpkgs.nixlore.dev>
-References: <520384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.8.0 -> 0.9.0
+Date: Fri, 15 May 2026 10:11:22 +0000
+Message-ID: <520377.merged.1778839882@nixpkgs.nixlore.dev>
+In-Reply-To: <520377@nixpkgs.nixlore.dev>
+References: <520377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520384/commits/616f8b69d69e537a2736b0daa7ac80056b560f45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520377
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasm-pack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wasm-pack/package.nix b/pkgs/by-name/wa/wasm-pack/package.nix
-index 7c5aef4d7e72..625d08c0a16a 100644
---- a/pkgs/by-name/wa/wasm-pack/package.nix
-+++ b/pkgs/by-name/wa/wasm-pack/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasm-pack";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "wasm-bindgen";
-     repo = "wasm-pack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ik6AJUKuT3GCDTZbHWcplcB7cS0CIcZwFNa6SvGzsIQ=";
-+    hash = "sha256-+M59AC/dz8WwK9+854QZjSPuikTW+x6Nx2FKnr7qiXs=";
-   };
- 
--  cargoHash = "sha256-n9xuwlj8+3fDTHMS2XobqWFc6mNHQcmmvebRDc82oSo=";
-+  cargoHash = "sha256-u8LFx2D9LDa9W/ghRWZ9N/vOBr0bAkTdnZt9YaKrD30=";
- 
-   nativeBuildInputs = [
-     cmake
+Merged into master as adbd93ae7ee6de464f6c7ce499f58cee986c1bab.
