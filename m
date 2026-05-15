@@ -1,49 +1,15 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cross-Site Request Forgery (CSRF) in GitLab
-Date: Fri, 15 May 2026 14:05:11 +0000
-Message-ID: <520471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 51.1 -> 52.0
+Date: Fri, 15 May 2026 14:05:48 +0000
+Message-ID: <520434.c4460432838@nixpkgs.nixlore.dev>
+In-Reply-To: <520434@nixpkgs.nixlore.dev>
+References: <520434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520471
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520434#issuecomment-4460432838
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-4527](https://nvd.nist.gov/vuln/detail/CVE-2026-4527)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1573)
-
-## Description
-
-GitLab has remediated an issue in GitLab CE/EE affecting all versions from 11.10 before 18.9.7, 18.10 before 18.10.6, and 18.11 before 18.11.3 that could have allowed an unauthenticated user to create unauthorized Jira subscriptions for a targeted user's namespace via a specially crafted link due to missing CSRF protection.
-
-## References
-
-- https://gitlab.com/gitlab-org/gitlab/-/work_items/594339
-- https://about.gitlab.com/releases/2026/05/13/patch-release-gitlab-18-11-3-released/
-
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
-
-Affected packages
-- `gitlab` (18.11.2@nixos-25.11, 18.11.2@nixos-unstable)
-- `gitlab-ee` (18.11.2@nixos-25.11, 18.11.2@nixos-unstable)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/520471
+That's true.  Unless somebody wants to backport the vulnerability fix I suppose we ought to backport this update, especially since I don't think there have been any breaking changes in this interval, just a deprecation.  But whether we should routinely do it is another question.
