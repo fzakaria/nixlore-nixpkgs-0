@@ -1,17 +1,22 @@
-From: "any1here" <any1here@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 150.0.1-1 -> 150.0.2-1
-Date: Fri, 15 May 2026 16:32:49 +0000
-Message-ID: <518061.c4461524489@nixpkgs.nixlore.dev>
-In-Reply-To: <518061@nixpkgs.nixlore.dev>
-References: <518061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oauth2-proxy: add trustedProxyIP option and warning when it is not set in combination with reverseProxy
+Date: Fri, 15 May 2026 17:01:34 +0000
+Message-ID: <518211.rc3249727583@nixpkgs.nixlore.dev>
+In-Reply-To: <518211.patch.52fd7bf87ee8@nixpkgs.nixlore.dev>
+References: <518211@nixpkgs.nixlore.dev> <518211.patch.52fd7bf87ee8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518061#issuecomment-4461524489
-X-GitHub-Login: any1here
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518211#discussion_r3249727583
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> thanks for the info. does this mean we're any closer to just getting a native option to change the new tab page?
+> diff --git a/nixos/modules/services/security/oauth2-proxy.nix b/nixos/modules/services/security/oauth2-proxy.nix
+> @@ -618,6 +629,13 @@ in
+>        }
+>      ];
+>  
+> +    warnings = lib.mkIf (cfg.reverseProxy -> cfg.trustedProxyIP == [ ]) [
 
-I could try looking into adding it natively like I did for the autoconfig detection, but I can't make any promises if/when this happens.
+This is wrong, if `reverseProxy` is `false`, the warning always triggers.
