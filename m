@@ -1,23 +1,52 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove toschmidt
-Date: Fri, 15 May 2026 15:01:52 +0000
-Message-ID: <520518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove toschmidt
+Date: Fri, 15 May 2026 15:01:53 +0000
+Message-ID: <520518.patch.fc30fae3af15@nixpkgs.nixlore.dev>
+In-Reply-To: <520518@nixpkgs.nixlore.dev>
+References: <520518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520518/commits/fc30fae3af156930a9efd82c0dde6cff5b0afaa9
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Reasons
-
-- Last commented in [January 2021](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Atoschmidt)
-- Hasn't created any PRs / Issues since [July 2020](https://github.com/NixOS/nixpkgs/issues?q=author%3Atoschmidt)
-- About 37 [unanswered](https://github.com/NixOS/nixpkgs/issues?q=involves%3Atoschmidt%20-commenter%3Atoschmidt%20-author%3Atoschmidt%20-reviewed-by%3Atoschmidt) PRs / Issues
-
-See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520518
-base-commit: e9e9a640d9a61d77d52da7ac3e755a975a2ed0cf
+ maintainers/maintainer-list.nix        | 6 ------
+ pkgs/by-name/ma/mailspring/package.nix | 5 +----
+ 2 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 065c165477ee..2cb02af91132 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28091,12 +28091,6 @@
+     githubId = 50843046;
+     name = "tornax";
+   };
+-  toschmidt = {
+-    email = "tobias.schmidt@in.tum.de";
+-    github = "toschmidt";
+-    githubId = 27586264;
+-    name = "Tobias Schmidt";
+-  };
+   totalchaos = {
+     email = "basil.keeler@outlook.com";
+     github = "totalchaos05";
+diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
+index 368ce147f253..9367f14ef4cc 100644
+--- a/pkgs/by-name/ma/mailspring/package.nix
++++ b/pkgs/by-name/ma/mailspring/package.nix
+@@ -17,10 +17,7 @@ let
+       Mailspring's sync engine runs locally, but its source is not open.
+     '';
+     mainProgram = "mailspring";
+-    maintainers = with lib.maintainers; [
+-      toschmidt
+-      wrench-exile-legacy
+-    ];
++    maintainers = with lib.maintainers; [ wrench-exile-legacy ];
+     platforms = [
+       "x86_64-linux"
+       "aarch64-darwin"
