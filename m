@@ -1,15 +1,60 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] lldpd: fix oob heap read
-Date: Fri, 15 May 2026 10:03:21 +0000
-Message-ID: <520381.merged.1778839401@nixpkgs.nixlore.dev>
-In-Reply-To: <520381@nixpkgs.nixlore.dev>
-References: <520381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.8.0 -> 0.9.0
+Date: Fri, 15 May 2026 10:06:14 +0000
+Message-ID: <520377.c4458861122@nixpkgs.nixlore.dev>
+In-Reply-To: <520377@nixpkgs.nixlore.dev>
+References: <520377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520381
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520377#issuecomment-4458861122
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0d21edf5822a8a4ff99de80b7abd909cb4e78153.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520377`
+Commit: `a80949e40be3ccb2185f0098e4ec64ef00f5a268`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+- python314Packages.moyopy
+- python314Packages.moyopy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+- python314Packages.moyopy
+- python314Packages.moyopy.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+- python314Packages.moyopy
+- python314Packages.moyopy.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+- python314Packages.moyopy
+- python314Packages.moyopy.dist
