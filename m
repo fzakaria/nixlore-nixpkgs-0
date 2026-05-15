@@ -1,46 +1,41 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtwebengine: fix darwin build
-Date: Fri, 15 May 2026 13:42:59 +0000
-Message-ID: <520445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtwebengine: fix darwin build
+Date: Fri, 15 May 2026 13:43:00 +0000
+Message-ID: <520445.patch.b0f611f9308f@nixpkgs.nixlore.dev>
+In-Reply-To: <520445@nixpkgs.nixlore.dev>
+References: <520445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520445/commits/b0f611f9308fec7f61e27963b6e23f11c86f7231
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520445
-base-commit: fb8711686a1402cd50d332cf93dc16e02010c62c
+ .../libraries/qt-6/modules/qtwebengine/default.nix           | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+index 8facbea4362b..d1a9a0e10bca 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+@@ -158,6 +158,8 @@ qtModule {
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace cmake/QtToolchainHelpers.cmake \
+       --replace-fail "/usr/bin/xcrun" "${xcbuild}/bin/xcrun"
++    substituteInPlace cmake/QtToolchainHelpers.cmake \
++      --replace-fail 'clang_base_path="''${QWELibClang_BASE_PATH}"' 'clang_base_path="${stdenv.cc}"'
+   '';
+ 
+   cmakeFlags = [
+@@ -189,7 +191,8 @@ qtModule {
+     "-DQT_FEATURE_webengine_proprietary_codecs=ON"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0" # Per Qt 6’s deployment target (why doesn’t the hook work?)
++    "-DCMAKE_OSX_DEPLOYMENT_TARGET=12.0" # Per Qt 6’s deployment target (why doesn’t the hook work?)
++    "-DCMAKE_CXX_COMPILER=${lib.getExe' stdenv.cc "clang++"}"
+   ];
+ 
+   propagatedBuildInputs = [
