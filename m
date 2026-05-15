@@ -1,15 +1,15 @@
-From: "Sped0n" <Sped0n@users.noreply.github.com>
+From: "yacinehmito" <yacinehmito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: init at 0.16.0
-Date: Fri, 15 May 2026 10:02:10 +0000
-Message-ID: <517626.c4458837622@nixpkgs.nixlore.dev>
-In-Reply-To: <517626@nixpkgs.nixlore.dev>
-References: <517626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_26: 26.0.0 -> 26.1.0
+Date: Fri, 15 May 2026 10:19:49 +0000
+Message-ID: <517623.c4458943674@nixpkgs.nixlore.dev>
+In-Reply-To: <517623@nixpkgs.nixlore.dev>
+References: <517623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517626#issuecomment-4458837622
-X-GitHub-Login: Sped0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517623#issuecomment-4458943674
+X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry bun related stuff is not really my domain, but you can always ask for help in https://discourse.nixos.org/t/prs-ready-for-review
+@aduh95 Sorry, I am a bit unfamiliar with nowadays' nixpkgs branching conventions. Is there a particular reason why the node 26 updates are merged into `staging-next` and not `master`?
