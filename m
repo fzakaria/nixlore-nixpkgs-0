@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tev: 2.11.0 -> 2.12.0
+Subject: Re: [PATCH 0/1] apidog: 2.8.27 -> 2.8.28
 Date: Fri, 15 May 2026 19:48:25 +0000
-Message-ID: <520599.merged.1778874505@nixpkgs.nixlore.dev>
-In-Reply-To: <520599@nixpkgs.nixlore.dev>
-References: <520599@nixpkgs.nixlore.dev>
+Message-ID: <520600.merged.1778874505@nixpkgs.nixlore.dev>
+In-Reply-To: <520600@nixpkgs.nixlore.dev>
+References: <520600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520600
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d068c1707a24ad7b5f7b4c07a20c9ddc9197ce.
+Merged into master as 922269a67d95bae172460d20ebe79ce2b22040ec.
