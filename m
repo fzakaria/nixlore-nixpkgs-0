@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scip-go: 0.2.4 -> 0.2.5
-Date: Fri, 15 May 2026 20:17:08 +0000
-Message-ID: <520596.c4463222959@nixpkgs.nixlore.dev>
-In-Reply-To: <520596@nixpkgs.nixlore.dev>
-References: <520596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: 2.21.0 -> 2.22.0
+Date: Fri, 15 May 2026 20:17:18 +0000
+Message-ID: <520577.c4463224504@nixpkgs.nixlore.dev>
+In-Reply-To: <520577@nixpkgs.nixlore.dev>
+References: <520577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520596#issuecomment-4463222959
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520577#issuecomment-4463224504
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arikgrahl wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: arikgrahl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arikgrahl is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 520577`
+Commit: [`706292c1356ba5ac31af70bb2194c4c580799cec`](https://github.com/NixOS/nixpkgs/commit/706292c1356ba5ac31af70bb2194c4c580799cec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/706292c1356ba5ac31af70bb2194c4c580799cec..pull/520577/head))
+Merge: [`56eaa444076cad2c28b86be105bd084edc45d869`](https://github.com/NixOS/nixpkgs/commit/56eaa444076cad2c28b86be105bd084edc45d869)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25939004265
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-mcp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-mcp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- forgejo-mcp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- forgejo-mcp
