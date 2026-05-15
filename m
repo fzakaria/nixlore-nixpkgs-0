@@ -1,15 +1,17 @@
-From: "betaigeuze" <betaigeuze@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: journalctl datasources stop immediately when PrivateUsers=true hides the systemd-journal group
-Date: Fri, 15 May 2026 18:54:40 +0000
-Message-ID: <509038.c4462479749@nixpkgs.nixlore.dev>
-In-Reply-To: <509038@nixpkgs.nixlore.dev>
-References: <509038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monaspace: 1.301 -> 1.400
+Date: Fri, 15 May 2026 20:33:28 +0000
+Message-ID: <509025.r4301212037@nixpkgs.nixlore.dev>
+In-Reply-To: <509025@nixpkgs.nixlore.dev>
+References: <509025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509038#issuecomment-4462479749
-X-GitHub-Login: betaigeuze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509025#pullrequestreview-4301212037
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sent you an email
+Approved.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
