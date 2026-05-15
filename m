@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyprland: 3.4.0 -> 3.4.2
-Date: Fri, 15 May 2026 19:44:17 +0000
-Message-ID: <520613.patch.47dd26e701ea@nixpkgs.nixlore.dev>
-In-Reply-To: <520613@nixpkgs.nixlore.dev>
-References: <520613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] updatecli: 0.116.3 -> 0.117.0
+Date: Fri, 15 May 2026 19:46:37 +0000
+Message-ID: <520614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520613/commits/47dd26e701ea5ec0a7f65ba785c9fdd3acbde5b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520614
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyprland/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to 0.117.0
 
-diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
-index 7763cd280118..e7aa394e31c1 100644
---- a/pkgs/by-name/py/pyprland/package.nix
-+++ b/pkgs/by-name/py/pyprland/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pyprland";
--  version = "3.4.0";
-+  version = "3.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hyprland-community";
-     repo = "pyprland";
-     tag = finalAttrs.version;
--    hash = "sha256-e2BTHGmZrxRXC+Eu2TpNcEJB1txZDOi0gs/CsjZu9eY=";
-+    hash = "sha256-Bu2UumLJay3Fvd2aXhqWGbxApCVSdJKo51NLy1AC/+0=";
-   };
- 
-   build-system = [ python3Packages.hatchling ];
+Changelog: https://github.com/updatecli/updatecli/releases/tag/v0.117.0
+
+substitute required go version to available version in nix (1.26.3 -> 1.26.2)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520614
+base-commit: e0f4dd693715949fbdd85b3394d1957e9383d730
