@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.vsure: 2.6.8 -> 2.6.9
-Date: Fri, 15 May 2026 18:43:12 +0000
-Message-ID: <520368.merged.1778870592@nixpkgs.nixlore.dev>
-In-Reply-To: <520368@nixpkgs.nixlore.dev>
-References: <520368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putter: init at 0.1.0
+Date: Fri, 15 May 2026 18:46:04 +0000
+Message-ID: <520529.merged.1778870764@nixpkgs.nixlore.dev>
+In-Reply-To: <520529@nixpkgs.nixlore.dev>
+References: <520529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520368
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520529
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaa97a551bd00791cbda47375ad2bd6fc81ac867.
+Merged into master as 5973758a0bafd675c722901f2d3321ddb7b7cfd5.
