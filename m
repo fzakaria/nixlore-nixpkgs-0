@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moon: 2.3.2 -> 2.4.6
-Date: Fri, 15 May 2026 15:11:08 +0000
-Message-ID: <512794.r4299207146@nixpkgs.nixlore.dev>
-In-Reply-To: <512794@nixpkgs.nixlore.dev>
-References: <512794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add missing meta.homepage with source git repository
+Date: Fri, 15 May 2026 23:49:20 +0000
+Message-ID: <512901.c4464575823@nixpkgs.nixlore.dev>
+In-Reply-To: <512901@nixpkgs.nixlore.dev>
+References: <512901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512794#pullrequestreview-4299207146
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512901#issuecomment-4464575823
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looking at the release schedule I think this'll still make it into 26.05
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+@drawbu Can you look into the MC?
