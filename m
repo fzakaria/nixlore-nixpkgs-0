@@ -1,15 +1,20 @@
-From: "EndCredits" <EndCredits@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix build for blast on darwin
-Date: Fri, 15 May 2026 15:59:11 +0000
-Message-ID: <520365.c4461304155@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 16:00:22 +0000
+Message-ID: <520365.c4461312069@nixpkgs.nixlore.dev>
 In-Reply-To: <520365@nixpkgs.nixlore.dev>
 References: <520365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520365#issuecomment-4461304155
-X-GitHub-Login: EndCredits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520365#issuecomment-4461312069
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The basic functionality of these program suites has been tested and they all work properly on aarch64-darwin.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520365`
+Commit: `a6fbaa1536b302228f8e203b7150bea9886098b8`
