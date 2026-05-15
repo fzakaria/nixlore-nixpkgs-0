@@ -1,49 +1,30 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.2.3 -> 1.2.5
-Date: Fri, 15 May 2026 15:40:26 +0000
-Message-ID: <520422.c4461173987@nixpkgs.nixlore.dev>
-In-Reply-To: <520422@nixpkgs.nixlore.dev>
-References: <520422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.95 -> 3.1.97
+Date: Fri, 15 May 2026 15:40:40 +0000
+Message-ID: <520221.c4461175478@nixpkgs.nixlore.dev>
+In-Reply-To: <520221@nixpkgs.nixlore.dev>
+References: <520221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520422#issuecomment-4461173987
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520221#issuecomment-4461175478
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 520422`
-Commit: [`60951b1a11f0d83d7ebe07f9f055f2f4691228fc`](https://github.com/NixOS/nixpkgs/commit/60951b1a11f0d83d7ebe07f9f055f2f4691228fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60951b1a11f0d83d7ebe07f9f055f2f4691228fc..pull/520422/head))
-Merge: [`2d0b01a28e16ba87dc8a5be1b6fca4223d580527`](https://github.com/NixOS/nixpkgs/commit/2d0b01a28e16ba87dc8a5be1b6fca4223d580527)
-
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/25917606822
+Command: `nixpkgs-review pr 520221`
+Commit: `ca236da116ce8cc52ca7bf080f42a02973d48d83`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+- python314Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python.dist
