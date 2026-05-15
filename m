@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seadrive-fuse: 3.0.21 -> 3.0.22
-Date: Fri, 15 May 2026 05:30:49 +0000
-Message-ID: <520322.patch.b3b49615bde0@nixpkgs.nixlore.dev>
-In-Reply-To: <520322@nixpkgs.nixlore.dev>
-References: <520322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop: 0.102.2 -> 0.103.0
+Date: Fri, 15 May 2026 05:33:57 +0000
+Message-ID: <520094.c4457170832@nixpkgs.nixlore.dev>
+In-Reply-To: <520094@nixpkgs.nixlore.dev>
+References: <520094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520322/commits/b3b49615bde0e7cd2ab5b529cc7733949e1cdc1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520094#issuecomment-4457170832
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seadrive-fuse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/seadrive-fuse/package.nix b/pkgs/by-name/se/seadrive-fuse/package.nix
-index 7f101e69c4fe..bc6db4358974 100644
---- a/pkgs/by-name/se/seadrive-fuse/package.nix
-+++ b/pkgs/by-name/se/seadrive-fuse/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "seadrive-fuse";
--  version = "3.0.21";
-+  version = "3.0.22";
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seadrive-fuse";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-SAosWgcqxK99leKGYJ7F8zuraOiBz49/AJjTQ/PeEwQ=";
-+    hash = "sha256-2uw6MpB2whgcPcfplVUBR7XXJ1l/1Z6RMNOzieBPA74=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520094`
+Commit: [`09ea1779417ac54760ebe59572e63794932ee31d`](https://github.com/NixOS/nixpkgs/commit/09ea1779417ac54760ebe59572e63794932ee31d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/09ea1779417ac54760ebe59572e63794932ee31d..pull/520094/head))
+Merge: [`80515a9becb50a59086971352e9f3770b6994f6e`](https://github.com/NixOS/nixpkgs/commit/80515a9becb50a59086971352e9f3770b6994f6e)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/25902030837
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trilium-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trilium-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- trilium-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- trilium-desktop
