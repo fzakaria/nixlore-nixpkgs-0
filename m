@@ -1,15 +1,15 @@
-From: "arikgrahl" <arikgrahl@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scip-go: 0.2.4 -> 0.2.5
-Date: Fri, 15 May 2026 20:15:06 +0000
-Message-ID: <520596.c4463206802@nixpkgs.nixlore.dev>
-In-Reply-To: <520596@nixpkgs.nixlore.dev>
-References: <520596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-teleport: 0.7.6 -> 0.7.7
+Date: Fri, 15 May 2026 20:15:23 +0000
+Message-ID: <520559.merged.1778876123@nixpkgs.nixlore.dev>
+In-Reply-To: <520559@nixpkgs.nixlore.dev>
+References: <520559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520596#issuecomment-4463206802
-X-GitHub-Login: arikgrahl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520559
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 26131604a19e999d77b3bf32a087daf73f946b75.
