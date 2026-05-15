@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_haxe_4.3.6_=E2=86=92_4.3.7?=
-Date: Wed, 06 May 2026 20:01:51 +0000
-Message-ID: <457643.closed.1778097711@nixpkgs.nixlore.dev>
-In-Reply-To: <457643@nixpkgs.nixlore.dev>
-References: <457643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: restore disabled test
+Date: Fri, 15 May 2026 01:48:55 +0000
+Message-ID: <457813.closed.1778809735@nixpkgs.nixlore.dev>
+In-Reply-To: <457813@nixpkgs.nixlore.dev>
+References: <457813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457643
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457813
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
