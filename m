@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sitelen-seli-kiwen: 2.1 -> 2.2
-Date: Fri, 15 May 2026 06:27:24 +0000
-Message-ID: <520335.patch.439c1dc49048@nixpkgs.nixlore.dev>
-In-Reply-To: <520335@nixpkgs.nixlore.dev>
-References: <520335@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell.compiler.ghc{96,98,=E2=80=A6}:_drop_obs?= =?utf-8?q?olete_workaround_on_darwin?=
+Date: Fri, 15 May 2026 06:30:55 +0000
+Message-ID: <520191.rc3246327925@nixpkgs.nixlore.dev>
+In-Reply-To: <520191.patch.9adad4824385@nixpkgs.nixlore.dev>
+References: <520191@nixpkgs.nixlore.dev> <520191.patch.9adad4824385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520335/commits/439c1dc490489a698e6c53b9a9ac741db0951cd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520191#discussion_r3246327925
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sitelen-seli-kiwen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -854,10 +854,13 @@ stdenv.mkDerivation (
+> [...]
+> -    ''
+> +    # Fixed in 9.6.2, 9.8.2 and >= 9.10. Of our packaged GHCs, only 9.4.8 is affected.
+> +    +
+> +      lib.optionalString (lib.versionOlder version "9.6" && stdenv.targetPlatform.linker == "cctools")
+> +        ''
+> +          export InstallNameToolCmd=$INSTALL_NAME_TOOL
+> +          export OtoolCmd=$OTOOL
+> +        ''
 
-diff --git a/pkgs/by-name/si/sitelen-seli-kiwen/package.nix b/pkgs/by-name/si/sitelen-seli-kiwen/package.nix
-index c0bc58eb4677..89c944c9402c 100644
---- a/pkgs/by-name/si/sitelen-seli-kiwen/package.nix
-+++ b/pkgs/by-name/si/sitelen-seli-kiwen/package.nix
-@@ -7,12 +7,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sitelen-seli-kiwen";
--  version = "2.1";
-+  version = "2.2";
- 
-   src = fetchzip {
-     url = "https://github.com/kreativekorp/sitelen-seli-kiwen/releases/download/${finalAttrs.version}/sitelenselikiwen.zip";
-     stripRoot = false;
--    hash = "sha256-QWhAEaRYMgMfo7zXQQsXleX5AbczX3bXUSnhkHDv3N4=";
-+    hash = "sha256-2qxnHjUcfdJG6o/JI4YJP6YVr4/if/0AkMTvco4HWPc=";
-   };
- 
-   installPhase = ''
+Given that we don't build anything older than 9.6 with hadrian, this would be dead code, right?
