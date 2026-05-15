@@ -1,59 +1,50 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cloud-hypervisor: 51.1 -> 52.0
-Date: Fri, 15 May 2026 17:57:04 +0000
-Message-ID: <520571.patch.9ac7d5748a58@nixpkgs.nixlore.dev>
-In-Reply-To: <520571@nixpkgs.nixlore.dev>
-References: <520571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-team: 1.8.1 -> 2.0.0
+Date: Fri, 15 May 2026 17:57:12 +0000
+Message-ID: <520572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520571/commits/9ac7d5748a58153df284f989a8979fc8c1472c19
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520572
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-hypervisor/cloud-hypervisor/compare/v51.1...v52.0
+Update to 2.0.0
 
-Changelog: https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v52.0
-(cherry picked from commit 1ddfc6dc5ff6c78e18358045d002be489c7933fc)
+Upstream changes: https://github.com/hekmekk/git-team/compare/v1.8.1...v2.0.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/cl/cloud-hypervisor/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cl/cloud-hypervisor/package.nix b/pkgs/by-name/cl/cloud-hypervisor/package.nix
-index 2bfa59305526..a5e92192be6e 100644
---- a/pkgs/by-name/cl/cloud-hypervisor/package.nix
-+++ b/pkgs/by-name/cl/cloud-hypervisor/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cloud-hypervisor";
--  version = "51.1";
-+  version = "52.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloud-hypervisor";
-     repo = "cloud-hypervisor";
-     rev = "v${version}";
--    hash = "sha256-H+sfuatB/7cAMwJcT8SKbTyISUdNyp8eSvvyvkKrjho=";
-+    hash = "sha256-OGyvmedSaWPsyH6mdHhgXN7MvTnK1HzdfTKUhJRlq8I=";
-   };
- 
--  cargoHash = "sha256-E32SLJNQ9ssn7GwFpvpKot5nay+cr3rSZcKovjA5oJE=";
-+  cargoHash = "sha256-ZNj1H3Iq+IUSe0McHJjrwPOoR+YRB+rsSmZHMhXsHy0=";
- 
-   separateDebugInfo = true;
- 
-@@ -39,6 +39,12 @@ rustPlatform.buildRustPackage rec {
-     "net_util" # /dev/net/tun
-     "--exclude"
-     "vmm" # /dev/kvm
-+    "--"
-+    # io_uring syscalls are blocked by the Lix sandbox
-+    "--skip=io_uring"
-+    "--skip=qcow_async::unit_tests::"
-+    # fallocate(PUNCH_HOLE) reported size depends on the host filesystem
-+    "--skip=test_query_device_size_sparse_file_punch_hole"
-   ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/520572
+base-commit: 89f71dde2033e2a6818a0b4941c8dd1403c931c8
