@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headplane-agent: 0.6.2 -> 0.6.3
-Date: Fri, 15 May 2026 22:41:35 +0000
-Message-ID: <520607.merged.1778884895@nixpkgs.nixlore.dev>
-In-Reply-To: <520607@nixpkgs.nixlore.dev>
-References: <520607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] signal-desktop: 8.8.0 -> 8.9.1
+Date: Fri, 15 May 2026 22:42:24 +0000
+Message-ID: <520645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520645
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 036972509eb349a428a82d222f23046140fc740d.
+Bot-based backport to `release-25.11`, triggered by a label in #517800.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520645
+base-commit: 8c5f911a4d76adf53f694a420e65e40b0a830f4c
