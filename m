@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silice: 0-unstable-2025-10-02 -> 0-unstable-2026-05-11
-Date: Fri, 15 May 2026 22:45:21 +0000
-Message-ID: <520554.merged.1778885121@nixpkgs.nixlore.dev>
-In-Reply-To: <520554@nixpkgs.nixlore.dev>
-References: <520554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script: npm audit fix
+Date: Fri, 15 May 2026 22:56:32 +0000
+Message-ID: <520287.r4301857934@nixpkgs.nixlore.dev>
+In-Reply-To: <520287@nixpkgs.nixlore.dev>
+References: <520287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520554
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520287#pullrequestreview-4301857934
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d048278695f8383c656ecaed9cc846a4d9779a61.
+Approved.
+
+Bumps transitive deps without touching the version constraints in `package.json`. SGTM.
+
+Q: the github-script `package.json`'s dependencies are supposed to mirror the dependencies used by the github-script action.  
+Are the version constraints still up to date? If not, we can handle that separately.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
