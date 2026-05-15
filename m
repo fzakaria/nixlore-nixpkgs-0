@@ -1,80 +1,168 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.simple-pid: init at 2.0.1
-Date: Fri, 15 May 2026 12:13:16 +0000
-Message-ID: <520418.patch.b8cdfc2c9cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] buildHomeAssistantComponent: support finalAttrs
+Date: Fri, 15 May 2026 12:13:17 +0000
+Message-ID: <520418.patch.640b5e219c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <520418@nixpkgs.nixlore.dev>
 References: <520418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520418/commits/b8cdfc2c9cea839d8acca59d131d5cc698b58e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520418/commits/640b5e219c9d3d2f404540306b981f24ff6f432a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency for the simple-pid-controller home-assistant component.
 ---
- .../python-modules/simple-pid/default.nix     | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/simple-pid/default.nix
+ .../build-custom-component/default.nix        | 103 +++++++++---------
+ .../custom-components/README.md               |   4 +-
+ 2 files changed, 56 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simple-pid/default.nix b/pkgs/development/python-modules/simple-pid/default.nix
-new file mode 100644
-index 000000000000..25f1d011967d
---- /dev/null
-+++ b/pkgs/development/python-modules/simple-pid/default.nix
-@@ -0,0 +1,40 @@
-+{
+diff --git a/pkgs/servers/home-assistant/build-custom-component/default.nix b/pkgs/servers/home-assistant/build-custom-component/default.nix
+index 9e58ee95ee31..92b5c2e7d75b 100644
+--- a/pkgs/servers/home-assistant/build-custom-component/default.nix
++++ b/pkgs/servers/home-assistant/build-custom-component/default.nix
+@@ -1,15 +1,9 @@
+ {
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
+   home-assistant,
+   makeSetupHook,
+-}:
+-
+-{
+-  owner,
+-  domain,
+-  version,
+-  format ? "other",
+   ...
+-}@args:
 +}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "simple-pid";
-+  version = "2.0.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "m-lundberg";
-+    repo = "simple-pid";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DKi0ODnhoY/Pqzd6Zlvd1gMlFtzivigO0xThz35TBf8=";
-+  };
-+
-+  build-system = [
-+    setuptools
+ 
+ let
+   manifestRequirementsCheckHook = import ./manifest-requirements-check-hook.nix {
+@@ -17,52 +11,63 @@ let
+     inherit (home-assistant) python;
+   };
+ in
+-home-assistant.python.pkgs.buildPythonPackage (
+-  {
+-    pname = "${owner}/${domain}";
+-    inherit version format;
+ 
+-    installPhase = ''
+-      runHook preInstall
++lib.extendMkDerivation {
++  constructDrv = home-assistant.python.pkgs.buildPythonPackage;
++  excludeDrvArgNames = [
++    "meta"
++    "nativeBuildInputs"
++    "passthru"
 +  ];
++  extendDrvArgs =
++    finalAttrs:
++    {
++      owner,
++      domain,
++      version,
++      format ? "other",
++      ...
++    }@args:
++    {
++      pname = "${owner}/${domain}";
++      inherit version format;
+ 
+-      mkdir $out
+-      if [[ -f ./manifest.json ]]; then
+-        mkdir $out/custom_components
+-        cp -R "$(realpath .)" "$out/custom_components/${domain}"
+-      else
+-        cp -r ./custom_components/ $out/
+-      fi
++      installPhase = ''
++        runHook preInstall
+ 
+-      # optionally copy sentences, if they exist
+-      if [[ -d ./custom_sentences ]]; then
+-        cp -r ./custom_sentences/ $out/
+-      fi
++        mkdir $out
++        if [[ -f ./manifest.json ]]; then
++          mkdir $out/custom_components
++          cp -R "$(realpath .)" "$out/custom_components/${domain}"
++        else
++          cp -r ./custom_components/ $out/
++        fi
+ 
+-      runHook postInstall
+-    '';
++        # optionally copy sentences, if they exist
++        if [[ -d ./custom_sentences ]]; then
++          cp -r ./custom_sentences/ $out/
++        fi
+ 
+-    nativeBuildInputs =
+-      with home-assistant.python.pkgs;
+-      [
+-        manifestRequirementsCheckHook
+-        packaging
+-      ]
+-      ++ (args.nativeBuildInputs or [ ]);
++        runHook postInstall
++      '';
+ 
+-    passthru = {
+-      isHomeAssistantComponent = true;
+-    }
+-    // args.passthru or { };
++      nativeBuildInputs =
++        with home-assistant.python.pkgs;
++        [
++          manifestRequirementsCheckHook
++          packaging
++        ]
++        ++ (args.nativeBuildInputs or [ ]);
+ 
+-    meta = {
+-      inherit (home-assistant.meta) platforms;
+-    }
+-    // args.meta or { };
++      passthru = {
++        isHomeAssistantComponent = true;
++      }
++      // args.passthru or { };
+ 
+-  }
+-  // removeAttrs args [
+-    "meta"
+-    "nativeBuildInputs"
+-    "passthru"
+-  ]
+-)
++      meta = {
++        inherit (home-assistant.meta) platforms;
++      }
++      // args.meta or { };
 +
-+  pythonImportsCheck = [
-+    "simple_pid"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "A simple and easy to use PID controller in Python";
-+    homepage = "https://github.com/m-lundberg/simple-pid";
-+    changelog = "https://github.com/m-lundberg/simple-pid/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
++    };
++}
+diff --git a/pkgs/servers/home-assistant/custom-components/README.md b/pkgs/servers/home-assistant/custom-components/README.md
+index b80baf258c92..7000d17c477c 100644
+--- a/pkgs/servers/home-assistant/custom-components/README.md
++++ b/pkgs/servers/home-assistant/custom-components/README.md
+@@ -25,7 +25,7 @@ versions into the Python environment.
+   fetchFromGitHub,
+ }:
+ 
+-buildHomeAssistantComponent {
++buildHomeAssistantComponent (finalAttrs: {
+   # owner, domain, version
+ 
+   src = fetchFromGitHub {
+@@ -39,7 +39,7 @@ buildHomeAssistantComponent {
+   meta = {
+     # changelog, description, homepage, license, maintainers
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b0154130a67..c2e47e9f746d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17871,6 +17871,8 @@ self: super: with self; {
+ ```
  
-   simple-parsing = callPackage ../development/python-modules/simple-parsing { };
- 
-+  simple-pid = callPackage ../development/python-modules/simple-pid { };
-+
-   simple-rest-client = callPackage ../development/python-modules/simple-rest-client { };
- 
-   simple-rlp = callPackage ../development/python-modules/simple-rlp { };
+ ## Package attribute
