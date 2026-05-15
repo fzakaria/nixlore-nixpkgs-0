@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-data: 1.4.13 -> 1.4.14
-Date: Fri, 15 May 2026 16:47:57 +0000
-Message-ID: <520555.patch.4ea87055a16d@nixpkgs.nixlore.dev>
-In-Reply-To: <520555@nixpkgs.nixlore.dev>
-References: <520555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] macaulay2: add patch to remove bad test on aarch64
+Date: Fri, 15 May 2026 16:50:26 +0000
+Message-ID: <520550.merged.1778863826@nixpkgs.nixlore.dev>
+In-Reply-To: <520550@nixpkgs.nixlore.dev>
+References: <520550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520555/commits/4ea87055a16d1bff8ab76ab047aa7052f79a16ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520550
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/oelint-data/default.nix b/pkgs/development/python-modules/oelint-data/default.nix
-index 5d380282a67d..6066acef80cf 100644
---- a/pkgs/development/python-modules/oelint-data/default.nix
-+++ b/pkgs/development/python-modules/oelint-data/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-data";
--  version = "1.4.13";
-+  version = "1.4.14";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "priv-kweihmann";
-     repo = "oelint-data";
-     tag = finalAttrs.version;
--    hash = "sha256-wOpIgCyPIAWsnULbAQINzFkolns97SW/jMK8yXUOxdY=";
-+    hash = "sha256-0uW/4m7gacJWArGaTTNJQcWETD6BxObYbThqSurEmlg=";
-   };
- 
-   build-system = [
+Merged into release-25.11 as 01ac81d310b4e3aeb1208ca711f7e8c8e5658474.
