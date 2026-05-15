@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldpd: 1.0.21 -> 1.0.22
-Date: Fri, 15 May 2026 09:37:47 +0000
-Message-ID: <520283.c4458683913@nixpkgs.nixlore.dev>
-In-Reply-To: <520283@nixpkgs.nixlore.dev>
-References: <520283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octodns-providers.ddns: 0.3.0 -> 0.4.0
+Date: Fri, 15 May 2026 09:38:10 +0000
+Message-ID: <520364.c4458686161@nixpkgs.nixlore.dev>
+In-Reply-To: <520364@nixpkgs.nixlore.dev>
+References: <520364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520283#issuecomment-4458683913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520364#issuecomment-4458686161
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@skorpy2009 wants to merge this PR.
+@provokateurin wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,11 +23,11 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :x: skorpy2009 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: skorpy2009 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: provokateurin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: provokateurin is a maintainer of all touched packages on the master branch.
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - fpletz
+> - anthonyroussel
 
 :x: Pull Request could not be merged (#305350)
