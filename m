@@ -1,28 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.buildNeovimPlugin: fix lua c modules
-Date: Fri, 15 May 2026 00:18:52 +0000
-Message-ID: <519733.rc3245042513@nixpkgs.nixlore.dev>
-In-Reply-To: <519733.patch.59633121bdc7@nixpkgs.nixlore.dev>
-References: <519733@nixpkgs.nixlore.dev> <519733.patch.59633121bdc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/reviewers: revoke stale review requests
+Date: Fri, 15 May 2026 00:24:22 +0000
+Message-ID: <519758.c4455794795@nixpkgs.nixlore.dev>
+In-Reply-To: <519758@nixpkgs.nixlore.dev>
+References: <519758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519733#discussion_r3245042513
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519758#issuecomment-4455794795
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/build-neovim-plugin.nix b/pkgs/applications/editors/neovim/build-neovim-plugin.nix
-> @@ -28,11 +28,12 @@ let
-> [...]
->      __intentionallyOverridingVersion = true;
->      rockspecVersion = old.rockspecVersion;
-> -
-> -    extraConfig = ''
-> -      -- to create a flat hierarchy
-> -      lua_modules_path = "lua"
-> -    '';
-> +    luarocksConfig = {
-
-this erases existing  luarocksConfig. Maybe do `luarocksConfig = your changes // oa.luarocksConfig` instead.
-Is there a plugin that gets "fixed" with this PR ?
+Diff LGTM, will probably test this weekend.
