@@ -1,15 +1,15 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_26: 26.0.0 -> 26.1.0
-Date: Fri, 15 May 2026 10:19:49 +0000
-Message-ID: <517623.c4458943674@nixpkgs.nixlore.dev>
-In-Reply-To: <517623@nixpkgs.nixlore.dev>
-References: <517623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzpfms: init
+Date: Fri, 15 May 2026 10:20:26 +0000
+Message-ID: <517991.c4458947400@nixpkgs.nixlore.dev>
+In-Reply-To: <517991@nixpkgs.nixlore.dev>
+References: <517991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517623#issuecomment-4458943674
-X-GitHub-Login: yacinehmito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#issuecomment-4458947400
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 Sorry, I am a bit unfamiliar with nowadays' nixpkgs branching conventions. Is there a particular reason why the node 26 updates are merged into `staging-next` and not `master`?
+This is a systemd-only approach. It works in the test & I booted off this patch. It is no longer touching the ZFS module, but I’m not 100% sure I implemented it correctly.
