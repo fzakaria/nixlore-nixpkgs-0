@@ -1,24 +1,17 @@
-From: "tempergate" <tempergate@users.noreply.github.com>
+From: "Crocmagnon" <Crocmagnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] far2l: remove PCRE, m4 and debugpy dependencies
-Date: Mon, 11 May 2026 22:30:27 +0000
-Message-ID: <432441.c4425685272@nixpkgs.nixlore.dev>
-In-Reply-To: <432441@nixpkgs.nixlore.dev>
-References: <432441@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.pam.services: fprintd fingerprint authentication fails after suspend/resume due to stale PAM sessions in screen locker
+Date: Fri, 15 May 2026 21:36:43 +0000
+Message-ID: <432276.c4463821922@nixpkgs.nixlore.dev>
+In-Reply-To: <432276@nixpkgs.nixlore.dev>
+References: <432276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432441#issuecomment-4425685272
-X-GitHub-Login: tempergate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432276#issuecomment-4463821922
+X-GitHub-Login: Crocmagnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > too old and not actual Almost impossible to make any change in nixpkgs, so, I've provided a package in official project's repository, which works correctly https://github.com/elfmz/far2l/blob/master/packaging/NixOS/far2lOverlays.nix
->
-> I'm sorry the process does not work out for you. Do you mind I recreate a PR with the changes?
+I implemented the `powerManagement.powerDownCommands` workaround but I'm still having random occurrences where the fingerprint reader doesn't work after waking from sleep. Does that work 100% of the time for you?
 
-<s>opened MR again, with new features added
-PCRE is actually do not required
-https://github.com/NixOS/nixpkgs/pull/519180
-</s>
-
-impossible to make any contribution.
+I'm on a Framework 13 laptop on nixos stable 25.11.
