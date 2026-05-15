@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "claymorwan" <claymorwan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] morphe-cli: init at 1.9.0
-Date: Thu, 14 May 2026 15:06:44 +0000
-Message-ID: <486632.c4451926816@nixpkgs.nixlore.dev>
-In-Reply-To: <486632@nixpkgs.nixlore.dev>
-References: <486632@nixpkgs.nixlore.dev>
+Subject: Re: qmake: Searches for qmlcachegen in the wrong directory
+Date: Fri, 15 May 2026 14:05:30 +0000
+Message-ID: <486645.c4460429142@nixpkgs.nixlore.dev>
+In-Reply-To: <486645@nixpkgs.nixlore.dev>
+References: <486645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486632#issuecomment-4451926816
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486645#issuecomment-4460429142
+X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6909
+@Thra11 do u have a link to said flake with dev shell please ? I'd like to try it out
