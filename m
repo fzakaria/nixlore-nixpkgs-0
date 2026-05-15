@@ -1,15 +1,27 @@
-From: "EndCredits" <EndCredits@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix build for blast on darwin
-Date: Fri, 15 May 2026 15:56:35 +0000
-Message-ID: <520365.c4461283631@nixpkgs.nixlore.dev>
-In-Reply-To: <520365@nixpkgs.nixlore.dev>
-References: <520365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 51.1 -> 52.0
+Date: Fri, 15 May 2026 15:57:12 +0000
+Message-ID: <520434.rc3249396347@nixpkgs.nixlore.dev>
+In-Reply-To: <520434.rc3248687841@nixpkgs.nixlore.dev>
+References: <520434@nixpkgs.nixlore.dev> <520434.rc3248687841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520365#issuecomment-4461283631
-X-GitHub-Login: EndCredits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520434#discussion_r3249396347
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your review. Regarding the first issue, I believe simply removing the fix is ​​sufficient, as it doesn't affect builds or functionality and can be ignored. Regarding the second issue, adding this optional dependency would be better. Therefore, we did so in this new squashed commit. Apologies for the numerous force pushes, and thank you again for your patience.
+> diff --git a/pkgs/by-name/cl/cloud-hypervisor/package.nix b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+> @@ -40,6 +40,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    ];
+>  
+> +  checkFlags = [
+> +    # io_uring syscalls are blocked by the Nix sandbox
+> +    "--skip=io_uring"
+> +    "--skip=qcow_async::unit_tests::"
+> +    # fallocate(PUNCH_HOLE) reported size depends on the host filesystem
+> +    "--skip=test_query_device_size_sparse_file_punch_hole"
+
+Or this is different because my x86 builder is on zfs.
