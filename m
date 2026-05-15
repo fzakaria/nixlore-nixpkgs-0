@@ -1,31 +1,30 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.viser: 1.0.20 -> 1.0.27 + clean
-Date: Fri, 15 May 2026 16:19:10 +0000
-Message-ID: <514883.c4461436056@nixpkgs.nixlore.dev>
-In-Reply-To: <514883@nixpkgs.nixlore.dev>
-References: <514883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant-desktop: init at 0.3.6
+Date: Fri, 15 May 2026 21:17:24 +0000
+Message-ID: <514870.rc3251052616@nixpkgs.nixlore.dev>
+In-Reply-To: <514870@nixpkgs.nixlore.dev>
+References: <514870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514883#issuecomment-4461436056
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514870#discussion_r3251052616
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/mu/music-assistant-companion/package.nix b/pkgs/by-name/mu/music-assistant-companion/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  libappindicator-gtk3,
+> +  pulseaudio,
+> +  rubyPackages,
+> +  webkitgtk_4_1,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "music-assistant-companion";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 514883`
-Commit: `b782a6bcb8723f4b36ca260ed35b9291de895b6d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.viser
-- python313Packages.viser.dist
-- python314Packages.viser
-- python314Packages.viser.dist
+```suggestion
+  pname = "music-assistant-desktop";
+```
+They are not very consistent with the naming upstream. Usually they call it Music Assistant Desktop Companion and intuitively I would have called it music-assistant-desktop when I just wanted to package it, too.
