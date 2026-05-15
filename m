@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siyuan: add myul as maintainer
-Date: Fri, 15 May 2026 21:19:56 +0000
-Message-ID: <520307.merged.1778879996@nixpkgs.nixlore.dev>
-In-Reply-To: <520307@nixpkgs.nixlore.dev>
-References: <520307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.magic-wormhole-mailbox-server: 0.6.0 -> 0.7.0
+Date: Fri, 15 May 2026 21:20:10 +0000
+Message-ID: <520329.r4301474034@nixpkgs.nixlore.dev>
+In-Reply-To: <520329@nixpkgs.nixlore.dev>
+References: <520329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520329#pullrequestreview-4301474034
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 196f93cdb89cfb01881c38d505c53c5c61672316.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
