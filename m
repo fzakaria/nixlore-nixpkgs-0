@@ -1,51 +1,37 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photon-geocoder: init at 1.1.0
-Date: Fri, 15 May 2026 06:14:04 +0000
-Message-ID: <520015.c4457394723@nixpkgs.nixlore.dev>
-In-Reply-To: <520015@nixpkgs.nixlore.dev>
-References: <520015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils.buildNeovimPlugin: fix lua c modules
+Date: Fri, 15 May 2026 07:02:38 +0000
+Message-ID: <519733.rc3246460934@nixpkgs.nixlore.dev>
+In-Reply-To: <519733.rc3245042513@nixpkgs.nixlore.dev>
+References: <519733@nixpkgs.nixlore.dev> <519733.rc3245042513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520015#issuecomment-4457394723
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519733#discussion_r3246460934
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/neovim/build-neovim-plugin.nix b/pkgs/applications/editors/neovim/build-neovim-plugin.nix
+> @@ -28,11 +28,12 @@ let
+> [...]
+>      __intentionallyOverridingVersion = true;
+>      rockspecVersion = old.rockspecVersion;
+> -
+> -    extraConfig = ''
+> -      -- to create a flat hierarchy
+> -      lua_modules_path = "lua"
+> -    '';
+> +    luarocksConfig = {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Not a blocker, but: Since luarocks configs may have nested attributes, wouldn't it be better to use [`lib.recursiveUpdate`](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.attrsets.recursiveUpdate)?
+IIRC, `//` can drop nested attributes from the lhs.
+Not sure if it matters as long as the rhs doesn't update any attributes that themselves are attrsets.
 
-Command: `nixpkgs-review pr 520015`
-Commit: [`e420724910fcaa34cdbd5597d97222c117a1f367`](https://github.com/NixOS/nixpkgs/commit/e420724910fcaa34cdbd5597d97222c117a1f367) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e420724910fcaa34cdbd5597d97222c117a1f367..pull/520015/head))
-Merge: [`a933328e971c0f3c7b961a30246c41f7755e3e3b`](https://github.com/NixOS/nixpkgs/commit/a933328e971c0f3c7b961a30246c41f7755e3e3b)
+> Whereas before they would have needed to either set this themselves, or some kind of patch to extend the cpath themselves some other way.
 
-Logs: https://github.com/Gigahawk/nixpkgs-review-gha/actions/runs/25902743608
+We add luarocks packages' modules to the `LUA_CPATH`/`LUA_PATH` so Neovim can find them them when if they've not on the runtimepath.
+Does that get lost when converting them to Neovim plugins?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- photon-geocoder
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- photon-geocoder
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- photon-geocoder
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- photon-geocoder
+@teto asked if any existing neovim plugins are broken because of this. 
+We don't need to convert luarocks packages to Neovim plugins to be able to use them with Neovim, unless they have runtime scripts like `plugin/` or `ftplugin/`.
