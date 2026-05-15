@@ -1,19 +1,17 @@
-From: "Kharacternyk" <Kharacternyk@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.modal: 1.4.1 -> 1.4.2
-Date: Fri, 15 May 2026 19:59:46 +0000
-Message-ID: <519688.r4301020131@nixpkgs.nixlore.dev>
-In-Reply-To: <519688@nixpkgs.nixlore.dev>
-References: <519688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphicsmagick: 1.3.46 -> 1.3.47
+Date: Fri, 15 May 2026 20:36:54 +0000
+Message-ID: <519995.r4301232593@nixpkgs.nixlore.dev>
+In-Reply-To: <519995@nixpkgs.nixlore.dev>
+References: <519995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519688#pullrequestreview-4301020131
-X-GitHub-Login: Kharacternyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519995#pullrequestreview-4301232593
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested, LGTM
-
-Reviewed-by: Kharacternyk <Kharacternyk@users.noreply.github.com>
+Reviewed-by: Ambossmann <Ambossmann@users.noreply.github.com>
