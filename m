@@ -1,27 +1,19 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geoarrow-rust: init at 0.6.1
-Date: Fri, 15 May 2026 15:05:18 +0000
-Message-ID: <519849.rc3249090494@nixpkgs.nixlore.dev>
-In-Reply-To: <519849.rc3244894484@nixpkgs.nixlore.dev>
-References: <519849@nixpkgs.nixlore.dev> <519849.rc3244894484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.555.1 -> 2.555.2
+Date: Fri, 15 May 2026 15:11:41 +0000
+Message-ID: <519882.r4299211076@nixpkgs.nixlore.dev>
+In-Reply-To: <519882@nixpkgs.nixlore.dev>
+References: <519882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519849#discussion_r3249090494
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519882#pullrequestreview-4299211076
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geoarrow-rust/default.nix b/pkgs/development/python-modules/geoarrow-rust/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +      nativeBuildInputs = with rustPlatform; [
-> +        cargoSetupHook
-> +        maturinBuildHook
-> +      ];
-> +
-> +      postPatch = ''
-> +        chmod -R +w ../..
-> +        substituteInPlace ../Cargo.toml --replace-fail 'version = "0.6.1"' 'version = "${version}"'
+Approved.
 
-Updated
+Tests also look good on my side.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
