@@ -1,50 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] highlight: backport crash fix
-Date: Fri, 15 May 2026 09:27:34 +0000
-Message-ID: <520376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] highlight: backport crash fix
+Date: Fri, 15 May 2026 09:27:35 +0000
+Message-ID: <520376.patch.3b55193837d3@nixpkgs.nixlore.dev>
+In-Reply-To: <520376@nixpkgs.nixlore.dev>
+References: <520376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520376/commits/3b55193837d3a7c817fe873a65ea34f6057d04ee
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caused my public-inbox-httpd to crash when highlighting a shell script.
+Caused my public-inbox-httpd to crash when highlighting a shell
+script.
 
 Link: https://gitlab.com/saalen/highlight/-/work_items/261
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520376
-base-commit: 909bff75b458ae0b7d8497eb2383a5ff61dfb91a
+ pkgs/tools/text/highlight/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
+index 8ced4e84e293..58275bedc214 100644
+--- a/pkgs/tools/text/highlight/default.nix
++++ b/pkgs/tools/text/highlight/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch,
+   getopt,
+   lua,
+   boost,
+@@ -24,6 +25,14 @@ let
+       hash = "sha256-QYW6kj5cp+TVLXwj7kxbgj0kpN0n5qXYU3xZ5UW66vc=";
+     };
+ 
++    patches = [
++      (fetchpatch {
++        name = "shellscript-crash-fix.patch";
++        url = "https://gitlab.com/saalen/highlight/-/commit/2c0e95290fe7ca26185851f38ac205d81e4b7015.patch";
++        hash = "sha256-aan2s7wKzBO/QbK+Q+Zq1RiyFORJjEYDcscjCAxMJg8=";
++      })
++    ];
++
+     enableParallelBuilding = true;
+ 
+     nativeBuildInputs = [
