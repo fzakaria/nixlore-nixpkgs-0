@@ -1,40 +1,42 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: add option to filter log output for specific systemd units
-Date: Thu, 14 May 2026 22:41:15 +0000
-Message-ID: <509655.c4455304572@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 07:21:33 +0000
+Message-ID: <509655.c4457835929@nixpkgs.nixlore.dev>
 In-Reply-To: <509655@nixpkgs.nixlore.dev>
 References: <509655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509655#issuecomment-4455304572
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509655#issuecomment-4457835929
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ok. I understand that the log filtering mechanism that is introduced in this PR may not be of value for CI logs in nixpkgs. This is because someone may be updating libc which will cause e.g. the postgresql integration test to be executed and it may then fail. The maintainers of postgresql may then be looking at the test logs
+> my point is that I don't see the value of this feature for downstream use-cases.
 
-This isn't what I said. I didn't argue from the nixpkgs perspective at all, my point is that I don't see the value of this feature for downstream use-cases.
+Yes thats fair. There are use cases where log filtering is not desirable. This is why its an optional feature. Just because there exist use cases where you dont want to use it, it does not mean that we have to burden everyone with all log output all the time. For my use cases and inside of nixpkgs I do see a lot of value. Every user can decide on their own if its beneficial for them or not.
 
-This isn't about a test-case testing postgresql:when you have an integration-test for a piece of software, you test (by definition) that it correctly interacts with other software. One example I cited is postgresql as software connecting to a database is quite common.
+> When a downstream application updates its nixpkgs input and you get a major update of e.g. postgresql, you potentially need to adapt the configuration.
 
-The update isn't about the update of  core lib like glibc. When a downstream application updates its nixpkgs input and you get a major update of e.g. postgresql, you potentially need to adapt the configuration. As the person doing such maintenance tasks in a downstream application, I do want to see these kinds of issues as well.
+Yes. Currently, the error message for this would be buried somewhere deep in the log flood. With log filtering you have a chance to make this error more visible and the risk to swallow it completely.
 
-Or more broadly speaking, if my application negatively impacts another service (see the deadlock example above), then I also want to see logs. This is what I meant with integration tests are more than just the service you're testing.
+> As the person doing such maintenance tasks in a downstream application, I do want to see these kinds of issues as well.
 
-I hope that clears up my point a bit.
+Thats fair, then you can either
 
-> You suggested systemd event based filtering but as I understand it will have the same disadvantages that this approach has e.g. some early systemd parts may randomly fail and then you will never know about it because you start listening to the logs only later
+1. Disable the log filtering for the moment when you are bumping nixpkgs and re-enable it afterwards.
+2. Not use this feature at all.
 
-But if you're only testing the userspace, that's not a concern at all, no? I'd argue that this shouldn't be the default, but I think this can be valuable for a whole lot of services actually.
+I have been maintaining downstream tests like this for years and never ran into this problem. Devs dont make breaking changes to their applications configuration format lightly. Its a rare problem. Sometimes the maintainers of the nixos module will even cover for a smooth transition with some additional logic in the module and deprecation warnings. If you have a nixos test where changes to the configuration format often cause problems, then dont use log filtering from this PR or include the log output from the breaking executable(s) in your filtering.
 
-> So far you have argued against the approach in this PR but not against its motivation. So I assume that you agree that the current log flood of the test driver is a problem.
+> but I think this can be valuable for a whole lot of services actually.
 
-I mean, I agree that kernel logs are for tests of userspace services de-facto non-actionable. One can say the same for a bunch of low-level things including stage-1-logs (incidentally, I'd argue that the log messages in `journalctl -t systemd` are actually useful, I once worked in an environment where that part wasn't logged due to a misconfiguration and this made debugging a whole lot of problems extremely painful).
+I agree, as I said before, I would love to see support for systemd event based filtering. However, I think it serves a different use case than content based filtering, e.g. with event based filtering I can cut off the big kernel prolog at the start but may still receive a lot of undesired output in the middle of my test. Its a different thing for a different use case. If event based filtering works better for your use cases, I am happy to support a dedicated PR for it.
 
-So to summarize, I think I agree, but to a lesser extent. Possible approaches (non-exhaustive) to do the things I think make sense would be:
+> perhaps deny-listing services to log instead of allow-listing (to be clear, I'm brainstorming, I haven't thought this out deeply)
 
-* the sd_notify stuff we talked about
-* perhaps deny-listing services to log instead of allow-listing (to be clear, I'm brainstorming, I haven't thought this out deeply)
+I am happy to add blacklisting systemd services in addition to whitelisting. My initial implementation actually had that but then I removed it to make this PR more minimal. I dont see a reason to **only** support blacklisting however. I want to empower users of the test driver. I do not want to make any paternalistic decisions to limit their power. I do not know all use cases and therefore do not feel qualified to make these decisions. Let me know if having blacklisting would tip you more in favor of this PR @ma27 then I will add it.
 
-Now that I'm taking a step back, how do you think the situation is with the container backend? The log volume is drastically down there, no?
+> how do you think the situation is with the container backend?
+
+I have not looked at containers yet. The log flood may be less of a problem there. To keep the interface of the test driver uniform I would still support the same log filtering options for both backends. We could even check that the full filtered log output is bit identical on both backends (only for tests where the backend does not matter). This allows you to switch backends seamlessly even if you have further tooling that depends on the test output to e.g. parse it.
