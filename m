@@ -1,48 +1,92 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.alphaess: fix filename
-Date: Fri, 15 May 2026 13:20:47 +0000
-Message-ID: <520440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.alphaess: fix filename
+Date: Fri, 15 May 2026 13:20:48 +0000
+Message-ID: <520440.patch.d640449acc6e@nixpkgs.nixlore.dev>
+In-Reply-To: <520440@nixpkgs.nixlore.dev>
+References: <520440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520440/commits/d640449acc6e2f4f754022e2f7ad29bd3a70a27c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 We use auto-calling, so it's package.nix, not default.nix.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520440
-base-commit: b5a9d995fa056937f38c5858a5b2b33ad268058e
+ .../custom-components/alphaess/default.nix    | 29 -------------------
+ .../custom-components/alphaess/package.nix    | 29 +++++++++++++++++++
+ 2 files changed, 29 insertions(+), 29 deletions(-)
+ delete mode 100644 pkgs/servers/home-assistant/custom-components/alphaess/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-components/alphaess/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-components/alphaess/default.nix b/pkgs/servers/home-assistant/custom-components/alphaess/default.nix
+deleted file mode 100644
+index 0843db1e9e07..000000000000
+--- a/pkgs/servers/home-assistant/custom-components/alphaess/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  buildHomeAssistantComponent,
+-  fetchFromGitHub,
+-  lib,
+-  alphaessopenapi,
+-}:
+-buildHomeAssistantComponent rec {
+-  owner = "CharlesGillanders";
+-  domain = "alphaess";
+-  version = "0.7.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "CharlesGillanders";
+-    repo = "homeassistant-alphaESS";
+-    tag = "v${version}";
+-    hash = "sha256-xLZDmJMomk+C3l8+Of85vkbwrjQUnGlYL/UL31Kn5gc=";
+-  };
+-
+-  dependencies = [
+-    alphaessopenapi
+-  ];
+-
+-  meta = {
+-    description = "Monitor your energy generation, storage, and usage data using the official API from Alpha ESS";
+-    homepage = "https://github.com/CharlesGillanders/homeassistant-alphaESS";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ benediktbroich ];
+-  };
+-}
+diff --git a/pkgs/servers/home-assistant/custom-components/alphaess/package.nix b/pkgs/servers/home-assistant/custom-components/alphaess/package.nix
+new file mode 100644
+index 000000000000..0843db1e9e07
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/alphaess/package.nix
+@@ -0,0 +1,29 @@
++{
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  lib,
++  alphaessopenapi,
++}:
++buildHomeAssistantComponent rec {
++  owner = "CharlesGillanders";
++  domain = "alphaess";
++  version = "0.7.3";
++
++  src = fetchFromGitHub {
++    owner = "CharlesGillanders";
++    repo = "homeassistant-alphaESS";
++    tag = "v${version}";
++    hash = "sha256-xLZDmJMomk+C3l8+Of85vkbwrjQUnGlYL/UL31Kn5gc=";
++  };
++
++  dependencies = [
++    alphaessopenapi
++  ];
++
++  meta = {
++    description = "Monitor your energy generation, storage, and usage data using the official API from Alpha ESS";
++    homepage = "https://github.com/CharlesGillanders/homeassistant-alphaESS";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ benediktbroich ];
++  };
++}
