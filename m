@@ -1,72 +1,52 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringboard: 0.14.0-unstable-2026-01-19 -> 0.16.2
-Date: Fri, 15 May 2026 09:06:34 +0000
-Message-ID: <520197.c4458476118@nixpkgs.nixlore.dev>
-In-Reply-To: <520197@nixpkgs.nixlore.dev>
-References: <520197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mistral-vibe: 2.9.5 -> 2.9.6
+Date: Fri, 15 May 2026 09:08:51 +0000
+Message-ID: <520369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520197#issuecomment-4458476118
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520369
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built this, but when trying to run it, I got errors:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard-egui
 
-thread '<unnamed>' (514321) panicked at library/core/src/io/borrowed_buf.rs:277:9:
-assertion failed: n <= self.buf.init - self.buf.filled
-stack backtrace:
-note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
-Aborted                    (core dumped) ./results/ringboard-x86_64-linux/bin/ringboard-egui
+## Things done
 
-[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard-
-ringboard-egui*   ringboard-server* ringboard-tui*    ringboard-x11*
+Diff: https://github.com/mistralai/mistral-vibe/compare/v2.9.5...v2.9.6
+Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.9.6/CHANGELOG.md
 
-[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard-tui
+cc @shikanime @mana-byte
 
-thread '<unnamed>' (514636) panicked at library/core/src/io/borrowed_buf.rs:277:9:
-assertion failed: n <= self.buf.init - self.buf.filled
-stack backtrace:
-note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
-Aborted                    (core dumped) ./results/ringboard-x86_64-linux/bin/ringboard-tui
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard-x11
-Error: Config deserialization failed
-│
-╰─▶ TOML parse error at line 1, column 11
-      |
-    1 | version = "V1"
-      |           ^^^^
-    unknown variant `V1`, expected `1`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard
-The Ringboard (clipboard history) CLI
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Usage: ringboard <COMMAND>
-
-Commands:
-  get              Get an entry from the database
-  last             Get an entry from the database by position (rather than by ID in [get])
-  search           Searches the Ringboard database for entries matching a query
-  add              Add an entry to the database
-  favorite         Favorite an entry
-  unfavorite       Unfavorite an entry
-  move-to-front    Move an entry to the front, making it the most recent entry
-  swap             Swap the positions of two entries
-  remove           Delete an entry from the database
-  wipe             Wipe the entire database
-  import           Migrate from other clipboard managers to Ringboard
-  garbage-collect  Run garbage collection on the database
-  configure        Modify app settings
-  debug            Debugging tools for developers
-  help             Print this message or the help of the given subcommand(s)
-
-Options:
-  -h, --help     Print help (use `--help` for more detail)
-  -V, --version  Print version
-```
-Is that because I didn't stop the old ringboard yet and I didn't upgrade the config yet?
-If so, how would I go about doing those?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520369
+base-commit: 27d8e7dcead2c07b023751df167302fd9df5e4bf
