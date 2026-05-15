@@ -1,48 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 7.0.6 -> 7.0.7
-Date: Fri, 15 May 2026 11:09:06 +0000
-Message-ID: <520398.patch.5c68f5c07eab@nixpkgs.nixlore.dev>
-In-Reply-To: <520398@nixpkgs.nixlore.dev>
-References: <520398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudcompare: fix build
+Date: Fri, 15 May 2026 11:09:26 +0000
+Message-ID: <520391.c4459243257@nixpkgs.nixlore.dev>
+In-Reply-To: <520391@nixpkgs.nixlore.dev>
+References: <520391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520398/commits/5c68f5c07eabac8802428ae59544d7e5f5356544
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520391#issuecomment-4459243257
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8f87e5540be040a7eecd50f35d8922510fb0eb3)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index fbb01f03780e..6ba6117273f9 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -12,13 +12,13 @@ let
-   # override options if they need using lib.mkForce (that has 50 priority)
-   mkKernelOverride = lib.mkOverride 90;
- 
--  suffix = "zen1";
-+  suffix = "zen2";
- in
- 
- buildLinux (
-   args
-   // rec {
--    version = "7.0.6";
-+    version = "7.0.7";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "10kmw6nrcvgxmwz9mp6bjqs72ld2717zdvi7mgy4940q6rfz802f";
-+      sha256 = "0b27mh7rndbyjbqf4gfivacgda9srkjlh1hdflasl0vq4sdy3d68";
-     };
- 
-     # This is based on the following source:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520391`
+Commit: [`403b6dbc02bc6f8e8ef6f4a6c0ffa4a853f7f516`](https://github.com/NixOS/nixpkgs/commit/403b6dbc02bc6f8e8ef6f4a6c0ffa4a853f7f516) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/403b6dbc02bc6f8e8ef6f4a6c0ffa4a853f7f516..pull/520391/head))
+Merge: [`995911c757376e6301da338f4f22c7fcc407f1c8`](https://github.com/NixOS/nixpkgs/commit/995911c757376e6301da338f4f22c7fcc407f1c8)
+
+Logs: https://github.com/autra/nixpkgs-review-gha/actions/runs/25914069911
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudcompare
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudcompare
