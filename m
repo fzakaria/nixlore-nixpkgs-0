@@ -1,50 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A cross-site scripting (XSS) vulnerability in Alinto SOGo, version 5.12.7
-Date: Fri, 15 May 2026 14:49:05 +0000
-Message-ID: <520498@nixpkgs.nixlore.dev>
+Subject: Crypt::Argon2 versions from 0.017 before 0.031 for Perl perform a heap out-of-bounds read in argon2_verify on empty encoded input
+Date: Fri, 15 May 2026 14:49:07 +0000
+Message-ID: <520499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520499
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8496](https://nvd.nist.gov/vuln/detail/CVE-2026-8496)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1592)
-- affected package maintainers: cc @jceb
+- [CVE-2026-8463](https://nvd.nist.gov/vuln/detail/CVE-2026-8463)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1593)
 
 ## Description
 
-A cross-site scripting (XSS) vulnerability exists in Alinto SOGo, version  5.12.7. A maliciously crafted ICS calendar invitation files allows arbitrary JavaScript execution within the authenticated SOGo webmail session. The issue occurs because SVG content embedded in the description field of an ICS file, with an onrepeat event handler, is insufficiently sanitized before being rendered in the webmail interface. A remote attacker can execute JavaScript in the victim's browser when the malicious calendar invite is viewed.  Successful exploitation may allow mailbox access, email and contact theft, session hijacking, and other actions allowed by an authenticated user.
+Crypt::Argon2 versions from 0.017 before 0.031 for Perl perform a heap out-of-bounds read in argon2_verify on empty encoded input.
+
+The auto-detect form of argon2_verify passes encoded_len - 1 as the length argument to memchr without checking that encoded_len is non-zero. When the encoded string is empty, the size_t subtraction underflows to SIZE_MAX and memchr scans adjacent heap memory looking for a '$' separator byte.
+
+A caller that invokes argon2_verify against a stored hash that may legitimately be empty (for example a placeholder row or a NULL column materialised as an empty string) reads out-of-bounds heap memory, which can crash the process or leak the position of an adjacent '$' byte into subsequent parsing.
 
 ## References
 
-- https://github.com/Alinto/sogo/commit/67ce01ec2a1a7854d8e9f615dd65afb949043e86
-- https://github.com/Alinto/sogo/releases/tag/SOGo-5.12.8
-- https://www.sogo.nu/news/2026/sogo-v5128-released.html
+- https://github.com/Leont/crypt-argon2/commit/92eac03ce63d541e0ead7ea5a89b9b67ce0c0e64.patch (`patch`)
+- https://metacpan.org/release/LEONT/Crypt-Argon2-0.031/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/05/13/4
 
-**6.1 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): Low (L)
 
 Affected packages
-- `sogo` (5.12.4@nixos-25.11, 5.12.7@nixos-unstable)
+- `perlPackages.CryptArgon2` (Argon2-0.019@nixos-25.11, Argon2-0.019@nixos-unstable)
+- `perl5Packages.CryptArgon2` (Argon2-0.019@nixos-unstable)
+- `perl538Packages.CryptArgon2` (Argon2-0.019@nixos-25.11)
+- `perl540Packages.CryptArgon2` (Argon2-0.019@nixos-25.11)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/520498
+GitHub: https://github.com/NixOS/nixpkgs/issues/520499
