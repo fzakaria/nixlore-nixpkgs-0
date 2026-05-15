@@ -1,15 +1,27 @@
 From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sequoia-keystore-server: init at 0.2.0
-Date: Fri, 15 May 2026 00:10:38 +0000
-Message-ID: <519268.c4455733397@nixpkgs.nixlore.dev>
-In-Reply-To: <519268@nixpkgs.nixlore.dev>
-References: <519268@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 00:11:07 +0000
+Message-ID: <519268.rc3245016917@nixpkgs.nixlore.dev>
+In-Reply-To: <519268.patch.cbe5976194a2@nixpkgs.nixlore.dev>
+References: <519268@nixpkgs.nixlore.dev> <519268.patch.cbe5976194a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519268#issuecomment-4455733397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519268#discussion_r3245016917
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you give more context about the lack of merge? Having trouble following the discussion :( Really excited for this, however!
+> diff --git a/pkgs/by-name/se/sequoia-keystore-server/package.nix b/pkgs/by-name/se/sequoia-keystore-server/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitLab,
+> +  nettle,
+> +  pkg-config,
+> +  capnproto,
+> +}:
+> +rustPlatform.buildRustPackage (final: {
+
+should be finalAttrs
