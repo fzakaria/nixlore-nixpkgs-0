@@ -1,23 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva1,libva1-minimal: drop
-Date: Fri, 15 May 2026 14:35:38 +0000
-Message-ID: <519971.r4298944229@nixpkgs.nixlore.dev>
-In-Reply-To: <519971@nixpkgs.nixlore.dev>
-References: <519971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea: 2026.1.1 -> 2025.3
+Date: Fri, 15 May 2026 14:46:28 +0000
+Message-ID: <519829.c4460758233@nixpkgs.nixlore.dev>
+In-Reply-To: <519829@nixpkgs.nixlore.dev>
+References: <519829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519971#pullrequestreview-4298944229
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519829#issuecomment-4460758233
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Diff LGTM
-- Verified that trying to build any of `libva1{,-minimal}` throws as expected on `x86_64-linux`
-- Verified that `nix-env -qaP -f . --show-trace` still passes on `x86_64-linux`
-
-Yup, let's merge once the restriction has been lifted (5/24 according to the release schedule).
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+@theCapypara It doesn't look like there is an open issue yet for the updater version handling. Let me know if you want me to create that or or it already exists. Thanks!
