@@ -1,17 +1,15 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskellPackages: enable LiquidHaskell stack on ghc910/912/914
-Date: Fri, 15 May 2026 23:22:57 +0000
-Message-ID: <520243.c4464478608@nixpkgs.nixlore.dev>
-In-Reply-To: <520243@nixpkgs.nixlore.dev>
-References: <520243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump cachix/cachix-action from 1eb2ef646ac0255473d23a5907ad7b04ce94065c to 5f2d7c5294214f71b873db4b969586b980625e71
+Date: Fri, 15 May 2026 23:24:41 +0000
+Message-ID: <520405.merged.1778887481@nixpkgs.nixlore.dev>
+In-Reply-To: <520405@nixpkgs.nixlore.dev>
+References: <520405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520243#issuecomment-4464478608
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520405
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for being sloppy. Had another look today with fresh eyes and tried to perfect this as best as I can. I wonder if this is the right way to do it? Also removed the GHC 9.14 stuff for now, waiting for that hackage update.
-
-The point is that every GHC version needs a specifically pinned version of Liquid Haskell, as the developement of Liquid Haskell always happens against the latest version of the GHC. This means that older versions of GHC have to be pinned against the last version of LH that still worked for that specific GHC version.
+Merged into master as 21211019cf6ad67aebda21dc6fd73284f52db2e4.
