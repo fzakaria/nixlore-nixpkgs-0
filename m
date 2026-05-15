@@ -1,27 +1,17 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anytype-cli: init at 0.3.1
-Date: Fri, 15 May 2026 13:39:16 +0000
-Message-ID: <516438.rc3248548849@nixpkgs.nixlore.dev>
-In-Reply-To: <516438.patch.dbfd4dad535d@nixpkgs.nixlore.dev>
-References: <516438@nixpkgs.nixlore.dev> <516438.patch.dbfd4dad535d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: 1.3.2 -> 1.4.1
+Date: Fri, 15 May 2026 13:42:05 +0000
+Message-ID: <516152.c4460247270@nixpkgs.nixlore.dev>
+In-Reply-To: <516152@nixpkgs.nixlore.dev>
+References: <516152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516438#discussion_r3248548849
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516152#issuecomment-4460247270
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anytype-cli/package.nix b/pkgs/by-name/an/anytype-cli/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/anyproto/anytype-cli/core.Version=v${finalAttrs.version}"
-> +  ];
-> +
-> +  meta = with lib; {
+Upstream just published 1.4.1, should I update this PR or make a new one?
 
-`changelog` attr pointing to `https://github.com/anyproto/anytype-cli/releases/tag/${finalAttrs.src.version}` should be added.
+Update: I forced push this branch, now it will update ly to 1.4.1.
