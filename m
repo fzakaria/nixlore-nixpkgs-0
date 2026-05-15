@@ -1,28 +1,67 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] motus: init at 0.4.0
-Date: Fri, 15 May 2026 07:53:19 +0000
-Message-ID: <516408.r4296385435@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 10:47:22 +0000
+Message-ID: <516408.c4459111594@nixpkgs.nixlore.dev>
 In-Reply-To: <516408@nixpkgs.nixlore.dev>
 References: <516408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516408#pullrequestreview-4296385435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516408#issuecomment-4459111594
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Hello,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Thank you for your contribution.
+Command: `nixpkgs-review pr 516408`
+Commit: [`8673085b0311bbc2b7b37d53f89b170d883c4df9`](https://github.com/NixOS/nixpkgs/commit/8673085b0311bbc2b7b37d53f89b170d883c4df9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8673085b0311bbc2b7b37d53f89b170d883c4df9..pull/516408/head))
+Merge: [`68e6072bb95f753c2bd5793698e34a5172e7f7ee`](https://github.com/NixOS/nixpkgs/commit/68e6072bb95f753c2bd5793698e34a5172e7f7ee)
 
-One small remark:
-While there's no strict and formal rules when it comes to attribute order, it would be nice for next time to have them sorted in the most logical way. Reading them line by line should be like reading a story.
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25907082513
 
-This facilitates the work of reviewers and reduce the eye strain when reviewing multiple PRs in a row.
+---
+### `x86_64-linux`
 
-Thank you!
+  :fast_forward: 1 package marked as broken and skipped:
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- motus
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- motus
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- motus
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- motus
