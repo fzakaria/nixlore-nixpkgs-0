@@ -1,13 +1,13 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-utils: add unpackVsixSetupHook
-Date: Fri, 15 May 2026 08:15:01 +0000
-Message-ID: <464215.rc3246822005@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 09:45:58 +0000
+Message-ID: <464215.rc3247309665@nixpkgs.nixlore.dev>
 In-Reply-To: <464215.rc3233710732@nixpkgs.nixlore.dev>
 References: <464215@nixpkgs.nixlore.dev> <464215.rc3233710732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464215#discussion_r3246822005
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464215#discussion_r3247309665
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substitutions = {
 > +      unzip = "${unzip}/bin/unzip";
 
-How do I fix this? I've never cross-compiled vsix before.
+See #519759.
