@@ -1,63 +1,95 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github: Bump cachix/cachix-action from 1eb2ef646ac0255473d23a5907ad7b04ce94065c to 5f2d7c5294214f71b873db4b969586b980625e71
-Date: Fri, 15 May 2026 11:25:50 +0000
-Message-ID: <520405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github: Bump cachix/cachix-action
+Date: Fri, 15 May 2026 11:25:51 +0000
+Message-ID: <520405.patch.5d15d396db0c@nixpkgs.nixlore.dev>
+In-Reply-To: <520405@nixpkgs.nixlore.dev>
+References: <520405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520405/commits/5d15d396db0c0261f541764a5b9f459b57953691
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 1eb2ef646ac0255473d23a5907ad7b04ce94065c to 5f2d7c5294214f71b873db4b969586b980625e71.
-
-Changelog
-*Sourced from cachix/cachix-action's changelog <https://github.com/cachix/cachix-action/blob/master/RELEASE.md>.*
-<blockquote>
-<h1>Release</h1>
-
-- Create and push a new tag:
-<pre lang="console">`git tag v17
-git push origin v17
-`</pre>
-- Wait for CI to pass.
-- Create a release <https://github.com/cachix/cachix-action/releases/new> for the new tag.
-- Move the major version tag to the latest release:
-<pre lang="console">`git tag -fa v17
-git push origin v17 --force
-`</pre>
-
-</blockquote>
-
-Commits
-
-- `5f2d7c5` <https://github.com/cachix/cachix-action/commit/5f2d7c5294214f71b873db4b969586b980625e71> fix: await main functions
-- `4ee5453` <https://github.com/cachix/cachix-action/commit/4ee54539d70638c5ce6c547ec6765bea7af27c00> rebuilt dist
-- `9f82c7e` <https://github.com/cachix/cachix-action/commit/9f82c7e3322d9b4c3a65cb2cef2eea15c41ba3e6> fix: ensure that the post-build hook never fails
-- `a593539` <https://github.com/cachix/cachix-action/commit/a593539ec5b1ba1eb95f89a396efd45ca2cdaf5d> ci: add a workflow to auto-bump version in README
-- `8d6d4b9` <https://github.com/cachix/cachix-action/commit/8d6d4b9006df1043eb58997a65c1eb7ae12056fb> docs: add release and contributing docs
-- `6505427` <https://github.com/cachix/cachix-action/commit/6505427c13f0fc890ba714848703523a78ac3ce2> Merge pull request #213 <https://redirect.github.com/cachix/cachix-action/issues/213> from jleroux98/update-readme
-- `5941c26` <https://github.com/cachix/cachix-action/commit/5941c261999ff0868bced8a2261b624a5f839338> use regular tags
-- `80a630b` <https://github.com/cachix/cachix-action/commit/80a630b9fcc17e3d3afad8ff9a4f4c7b155f9957> update tags
-- See full diff in compare view <https://github.com/cachix/cachix-action/compare/1eb2ef646ac0255473d23a5907ad7b04ce94065c...5f2d7c5294214f71b873db4b969586b980625e71>
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/cachix/cachix-action/releases)
+- [Changelog](https://github.com/cachix/cachix-action/blob/master/RELEASE.md)
+- [Commits](https://github.com/cachix/cachix-action/compare/1eb2ef646ac0255473d23a5907ad7b04ce94065c...5f2d7c5294214f71b873db4b969586b980625e71)
 
 ---
+updated-dependencies:
+- dependency-name: cachix/cachix-action
+  dependency-version: 5f2d7c5294214f71b873db4b969586b980625e71
+  dependency-type: direct:production
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520405
-base-commit: 08214edb996782d349db0715217553645acbb993
+ .github/workflows/build.yml | 2 +-
+ .github/workflows/check.yml | 2 +-
+ .github/workflows/eval.yml  | 2 +-
+ .github/workflows/lint.yml  | 4 ++--
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 789b9189c187..ea1ddd46e243 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -67,7 +67,7 @@ jobs:
+           # Sandbox is disabled on MacOS by default.
+           extra_nix_config: sandbox = true
+ 
+-      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
++      - uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+         continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 50d9ad694984..e5b74abec18b 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -149,7 +149,7 @@ jobs:
+ 
+       - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
+ 
+-      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
++      - uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+         continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 7ea55dd013da..727d101e4bca 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -186,7 +186,7 @@ jobs:
+       - name: Install Nix
+         uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
+ 
+-      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
++      - uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+         continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 3ff31a66091d..2f06dbba1108 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -72,7 +72,7 @@ jobs:
+ 
+       - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
+ 
+-      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
++      - uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+         continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
+@@ -102,7 +102,7 @@ jobs:
+ 
+       - uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3 # v31.10.6
+ 
+-      - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
++      - uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+         continue-on-error: true
+         with:
+           # The nixpkgs-gha cache should not be trusted or used outside of Nixpkgs and its forks' CI.
