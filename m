@@ -1,19 +1,17 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edmarketconnector: add dependencies for plugins and add way of adding custom dependencies via an override
-Date: Fri, 15 May 2026 08:23:28 +0000
-Message-ID: <506770.r4296565915@nixpkgs.nixlore.dev>
-In-Reply-To: <506770@nixpkgs.nixlore.dev>
-References: <506770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: add stb_image_resize2 compatibility patch
+Date: Fri, 15 May 2026 13:08:08 +0000
+Message-ID: <506565.c4460014180@nixpkgs.nixlore.dev>
+In-Reply-To: <506565@nixpkgs.nixlore.dev>
+References: <506565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506770#pullrequestreview-4296565915
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506565#issuecomment-4460014180
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Rebased to fix the merge conflict (also the `hash` was wrong for some reason): 331fc30de36b1491c260e6bbab505307a9e6f364
 
-LGTM, sorry for the wait.
-
-Reviewed-by: jiriks74 <jiriks74@users.noreply.github.com>
+ZHF: #516381
