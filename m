@@ -1,69 +1,26 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3: splices do not compose correctly
-Date: Mon, 11 May 2026 21:39:51 +0000
-Message-ID: <476822.c4425404429@nixpkgs.nixlore.dev>
-In-Reply-To: <476822@nixpkgs.nixlore.dev>
-References: <476822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.alphaess: ini at 0.7.3
+Date: Fri, 15 May 2026 13:19:09 +0000
+Message-ID: <476619.rc3248433384@nixpkgs.nixlore.dev>
+In-Reply-To: <476619.patch.86c5c2375573@nixpkgs.nixlore.dev>
+References: <476619@nixpkgs.nixlore.dev> <476619.patch.86c5c2375573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476822#issuecomment-4425404429
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476619#discussion_r3248433384
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar suggests that the `python-overridden.pkgs.python` losing the overriding (originally in issue #518916) is also result from this issue.
+> diff --git a/pkgs/servers/home-assistant/custom-components/alphaess/default.nix b/pkgs/servers/home-assistant/custom-components/alphaess/default.nix
 
-The reproducers contain no splicing/cross-building configuration, and might inform the inspection of this issue.
+package.nix, not default.nix
 
-Here are two reproducers:
-
-The following Nix expression evaluates to the `python3Packages.requests` package:
-```nix
-(pkgs.python3.override (previousArgs: {
-  packageOverrides =
-    lib.composeExtensions
-      previousArgs.packaegOverrides or (_: _: { })
-      (final: previous: { foo = final.requests; });
-})).pkgs.foo
+```
+nix-repl> home-assistant-custom-components.alphaess
+{
+  default = «derivation /nix/store/ldl5psynmid9bw4xyj0jfc9b86mq2mwi-python3.14-CharlesGillanders-alphaess-0.7.3.drv»;
+}
 ```
 
-But the following complains `error: attribute 'foo' missing`:
-```nix
-(pkgs.python3.override (previousArgs: {
-  packageOverrides =
-    lib.composeExtensions
-      previousArgs.packaegOverrides or (_: _: { })
-      (final: previous: { foo = final.requests; });
-})).pkgs.python.pkgs.foo
-```
-
-The following repeated overriding evaluates to the `python3Packages.requests` package:
-```nix
-((pkgs.python3.override (previousArgs: {
-  packageOverrides =
-    lib.composeExtensions
-      previousArgs.packaegOverrides or (_: _: { })
-      (final: previous: { foo = final.requests; });
-})).override (previousArgs: {
-  packageOverrides =
-    lib.composeExtensions
-      previousArgs.packageOverrides or (_: _: { })
-      (final: previous: { bar = final.foo; });
-})).pkgs.bar
-```
-
-but the following complains `error: attribute 'foo' missing`:
-```nix
-((pkgs.python3.override (previousArgs: {
-  packageOverrides =
-    lib.composeExtensions
-      previousArgs.packaegOverrides or (_: _: { })
-      (final: previous: { foo = final.requests; });
-})).pkgs.python3.override (previousArgs: {
-  packageOverrides =
-    lib.composeExtensions
-      previousArgs.packageOverrides or (_: _: { })
-      (final: previous: { bar = final.foo; });
-})).pkgs.bar
-```
+@SuperSandro2000 please take a closer look, build the thing, etc.
