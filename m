@@ -1,95 +1,67 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pikepdf: 10.5.1 -> 10.6.0
-Date: Fri, 15 May 2026 18:16:00 +0000
-Message-ID: <520579.patch.bd16818ef0c7@nixpkgs.nixlore.dev>
-In-Reply-To: <520579@nixpkgs.nixlore.dev>
-References: <520579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hddfancontrol: 2.0.6 -> 2.1.1
+Date: Fri, 15 May 2026 18:20:37 +0000
+Message-ID: <520578.c4462196127@nixpkgs.nixlore.dev>
+In-Reply-To: <520578@nixpkgs.nixlore.dev>
+References: <520578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520579/commits/bd16818ef0c73f12f3743d65c995da9129e89566
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520578#issuecomment-4462196127
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.5.1...v10.6.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.6.0/docs/releasenotes/version10.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520578`
+Commit: [`005a384769b541f10a96b514ca30c0a61a7425b2`](https://github.com/NixOS/nixpkgs/commit/005a384769b541f10a96b514ca30c0a61a7425b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/005a384769b541f10a96b514ca30c0a61a7425b2..pull/520578/head))
+Merge: [`cdeb24acda1f4db876509e9cf334cc4d4b288543`](https://github.com/NixOS/nixpkgs/commit/cdeb24acda1f4db876509e9cf334cc4d4b288543)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25933874643
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-520578-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/v07digm05l1qgz77i0myv9lgi8gh4bss-hddfancontrol-2.1.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-520578-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/335y2rrjcsv6c8f0giq7kcxznln2pdp9-hddfancontrol-2.1.1
+```
 ---
- .../python-modules/pikepdf/default.nix        | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index cb7214e768fb..43e519ca3a96 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   attrs,
-   buildPythonPackage,
-+  cmake,
-   fetchFromGitHub,
-   hypothesis,
-   jbig2dec,
-@@ -9,23 +10,24 @@
-   lxml,
-   withMupdf ? false,
-   mupdf-headless,
-+  nanobind,
-+  ninja,
-   numpy,
-   packaging,
-   pillow,
-   psutil,
--  pybind11,
-   pytest-xdist,
-   pytestCheckHook,
-   python-dateutil,
-   python-xmp-toolkit,
-   qpdf,
--  setuptools,
-   replaceVars,
-+  scikit-build-core,
- }:
- 
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "10.5.1";
-+  version = "10.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -38,7 +40,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-x17cRef8rB5UQQws48G/IqeSp4B3CaLzIoUIQ8fJeUg=";
-+    hash = "sha256-COEAY9/H9KZ1Tyj89CFMBl9ydTro82qk1XYWbaI9AFY=";
-   };
- 
-   patches = [
-@@ -54,18 +56,17 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail "shims_enabled = not cflags_defined" "shims_enabled = False"
--  '';
--
-   buildInputs = [ qpdf ];
- 
-   build-system = [
--    pybind11
--    setuptools
-+    cmake
-+    nanobind
-+    ninja
-+    scikit-build-core
-   ];
- 
-+  dontUseCmakeConfigure = true;
-+
-   nativeCheckInputs = [
-     attrs
-     hypothesis
+  :white_check_mark: 1 package built:
+
+- hddfancontrol
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hddfancontrol
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
