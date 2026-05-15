@@ -1,28 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 2.26.2 -> 2.28.1
-Date: Fri, 15 May 2026 18:16:22 +0000
-Message-ID: <520540.c4462163923@nixpkgs.nixlore.dev>
-In-Reply-To: <520540@nixpkgs.nixlore.dev>
-References: <520540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchcodec: 0.11.1 -> 0.12.0
+Date: Fri, 15 May 2026 18:21:33 +0000
+Message-ID: <520314.c4462204371@nixpkgs.nixlore.dev>
+In-Reply-To: <520314@nixpkgs.nixlore.dev>
+References: <520314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520540#issuecomment-4462163923
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520314#issuecomment-4462204371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@caniko wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: caniko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 520540`
-Commit: `68782172c282b9830604fe5f91b9fd2832e89205`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- conan
-- conan.dist
+:x: Pull Request could not be merged (#305350)
