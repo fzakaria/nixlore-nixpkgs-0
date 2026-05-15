@@ -1,40 +1,23 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_nixtamal:_1.5.3_=E2=86=92_1.5.4?=
-Date: Fri, 15 May 2026 04:58:13 +0000
-Message-ID: <520317.patch.35681ecd827a@nixpkgs.nixlore.dev>
-In-Reply-To: <520317@nixpkgs.nixlore.dev>
-References: <520317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard: 0.14.0-unstable-2026-01-19 -> 0.16.2
+Date: Fri, 15 May 2026 05:09:39 +0000
+Message-ID: <520197.c4457062728@nixpkgs.nixlore.dev>
+In-Reply-To: <520197@nixpkgs.nixlore.dev>
+References: <520197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520317/commits/35681ecd827ab6996682d6da62b7e7a9620dd228
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520197#issuecomment-4457062728
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixtamal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I have stable patches here: https://github.com/SUPERCILEX/clipboard-history/commits/stable/
+> 
+> It looks like this PR tries to use the unstable version and just remove the rust unstable feature flags? I don't see how that will compile. I'd recommend either sticking with the tag and unstable rust or using my stable rust commit rev.
 
-diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
-index c44737b94bd0..e9f4193375a0 100644
---- a/pkgs/by-name/ni/nixtamal/package.nix
-+++ b/pkgs/by-name/ni/nixtamal/package.nix
-@@ -20,7 +20,7 @@
- 
- ocamlPackages.buildDunePackage (finalAttrs: {
-   pname = "nixtamal";
--  version = "1.5.3";
-+  version = "1.5.4";
-   release_year = 2026;
- 
-   minimalOCamlVersion = "5.3";
-@@ -29,7 +29,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-     url = "https://darcs.toastal.in.th/nixtamal/stable/";
-     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
-     rev = finalAttrs.version;
--    hash = "sha256-/0JRG8BAuNaT9KpotDxXlbdSYMTWiOgzIABT+MGPPU0=";
-+    hash = "sha256-ST90m0SF3dyGOV3Q43bJ9bGuznP0WIkQsIJXUNFNPOs=";
-   };
- 
-   nativeBuildInputs = [
+This was just working around compiler errors:
+It sets RUSTC_BOOTSTRAP to enable the nightly features flags.
+Then i add the feature flags to the files the compiler complains about.
+
+For me it does compile and i was able to start it,  but i might miss something. If you think this breaks your app i can close the PR.
