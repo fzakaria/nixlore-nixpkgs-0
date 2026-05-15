@@ -1,28 +1,28 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fleet server may terminate unexpectedly when handling certain gRPC requests
-Date: Fri, 15 May 2026 13:46:04 +0000
-Message-ID: <520452@nixpkgs.nixlore.dev>
+Subject: Fleet has a rate limiting bypass via untrusted client IP headers
+Date: Fri, 15 May 2026 13:46:11 +0000
+Message-ID: <520453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520453
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-26062](https://nvd.nist.gov/vuln/detail/CVE-2026-26062)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1561)
+- [CVE-2026-24000](https://nvd.nist.gov/vuln/detail/CVE-2026-24000)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1562)
 
 ## Description
 
-Fleet is open source device management software. Prior to version 4.81.0, Fleet contained a denial-of-service (DoS) issue in the gRPC Launcher `PublishLogs` endpoint. In affected versions, certain unexpected input values were not handled gracefully, which could cause the Fleet server process to terminate while processing an authenticated request from an enrolled Launcher host. An authenticated attacker with access to any enrolled Launcher node key could cause an immediate and complete denial of service by sending a single gRPC request to the `PublishLogs` endpoint. This vulnerability impacts availability only. There is no exposure of sensitive data, no authentication bypass, no privilege escalation, and no integrity impact. Version 4.81.0 contains a patch. If upgrading immediately is not possible, the following mitigations can reduce exposure.  Restrict network access to the Fleet gRPC endpoint where feasible (for example, limiting inbound access to known host IP ranges); deploy Fleet behind infrastructure that terminates or filters gRPC traffic if Launcher log ingestion is not required; and/or monitor for repeated Fleet process crashes or unexpected restarts indicating potential exploitation.
+Fleet is open source device management software. Prior to version 4.80.1, Fleet trusted client-supplied IP address headers when determining the source IP for incoming requests. This allowed authenticated and unauthenticated clients to spoof their apparent IP address and bypass per-IP rate limiting controls. Fleet determines a client’s public IP address using HTTP headers such as X-Forwarded-For, X-Real-IP, and/or True-Client-IP. These headers were trusted without validation. An attacker could supply arbitrary values in these headers, causing Fleet to treat each request as originating from a different IP address. This could allow an attacker to bypass per-IP rate limits and increase the effectiveness of brute-force or password-spraying attempts against authentication endpoints. This issue does not allow authentication bypass, privilege escalation, data exposure, or remote code execution on its own. Version 4.80.1 contains a patch. As a workaround, run Fleet behind a trusted reverse proxy or load balancer that overwrites client IP headers.
 
 ## References
 
-- [https://github.com/fleetdm/fleet/security/advisories/GHSA-x67p-9m2r-fxqv](https://github.com/fleetdm/fleet/security/advisories/GHSA-x67p-9m2r-fxqv) (`x_refsource_CONFIRM`)
-- [https://github.com/fleetdm/fleet/releases/tag/fleet-v4.81.0](https://github.com/fleetdm/fleet/releases/tag/fleet-v4.81.0) (`x_refsource_MISC`)
+- [https://github.com/fleetdm/fleet/security/advisories/GHSA-j8h8-75h3-jg53](https://github.com/fleetdm/fleet/security/advisories/GHSA-j8h8-75h3-jg53) (`x_refsource_CONFIRM`)
+- [https://github.com/fleetdm/fleet/releases/tag/fleet-v4.80.1](https://github.com/fleetdm/fleet/releases/tag/fleet-v4.80.1) (`x_refsource_MISC`)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -30,8 +30,8 @@ Fleet is open source device management software. Prior to version 4.81.0, Fleet 
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -41,8 +41,8 @@ Fleet is open source device management software. Prior to version 4.81.0, Fleet 
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -61,4 +61,4 @@ Affected packages
 - `fleet` (4.82.2@nixos-25.11, 4.82.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/520452
+GitHub: https://github.com/NixOS/nixpkgs/issues/520453
