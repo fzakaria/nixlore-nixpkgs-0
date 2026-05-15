@@ -1,27 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-keystore-server: init at 0.2.0
-Date: Fri, 15 May 2026 00:12:00 +0000
-Message-ID: <519268.rc3245020504@nixpkgs.nixlore.dev>
-In-Reply-To: <519268.patch.cbe5976194a2@nixpkgs.nixlore.dev>
-References: <519268@nixpkgs.nixlore.dev> <519268.patch.cbe5976194a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: use concatMap instead of mapping and filtering
+Date: Fri, 15 May 2026 03:42:47 +0000
+Message-ID: <519118.merged.1778816567@nixpkgs.nixlore.dev>
+In-Reply-To: <519118@nixpkgs.nixlore.dev>
+References: <519118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519268#discussion_r3245020504
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519118
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sequoia-keystore-server/package.nix b/pkgs/by-name/se/sequoia-keystore-server/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  postInstall = ''
-> +    install -Dt $out/lib/sequoia $out/bin/${final.meta.mainProgram}
-> +    rm -rf $out/bin
-> +  '';
-> +
-> +  __structuredAttrs = true;
-> +
-> +  meta = {
-
-missing description, changelog, and platforms.
+Merged into master as 807543d6d953f651c1748056c86bf6ba6384dddd.
