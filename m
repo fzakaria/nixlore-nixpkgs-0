@@ -1,21 +1,21 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difit: init at 3.1.10
-Date: Thu, 14 May 2026 17:08:40 +0000
-Message-ID: <481694.r4291878073@nixpkgs.nixlore.dev>
-In-Reply-To: <481694@nixpkgs.nixlore.dev>
-References: <481694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] callHackageWithOptions, hackage2nixWithOptions: init
+Date: Fri, 15 May 2026 14:16:15 +0000
+Message-ID: <481913.r4298794892@nixpkgs.nixlore.dev>
+In-Reply-To: <481913@nixpkgs.nixlore.dev>
+References: <481913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481694#pullrequestreview-4291878073
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481913#pullrequestreview-4298794892
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks good to me
+Can't see anything obviously wrong in the diff.
 
-nixpkgs-review: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25872805173
+Since `callHackage` and `callHackageDirect` are not documented, yet, I guess we can't require documenting these either...
 
-Reviewed-by: tbutter <tbutter@users.noreply.github.com>
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
