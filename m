@@ -1,17 +1,15 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telemt: skip flaky tests
-Date: Fri, 15 May 2026 16:38:11 +0000
-Message-ID: <519998.r4299770781@nixpkgs.nixlore.dev>
-In-Reply-To: <519998@nixpkgs.nixlore.dev>
-References: <519998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport 25.11] macaulay2: init at 1.26.05
+Date: Fri, 15 May 2026 16:38:18 +0000
+Message-ID: <519886.merged.1778863098@nixpkgs.nixlore.dev>
+In-Reply-To: <519886@nixpkgs.nixlore.dev>
+References: <519886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519998#pullrequestreview-4299770781
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519886
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r4v3n6101 <r4v3n6101@users.noreply.github.com>
+Merged into release-25.11 as c474b94cb8468a57e7701469647b1ac91db57324.
