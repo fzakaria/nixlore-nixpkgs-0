@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-runtime-inmem: 0.28.0 -> 0.28.1
-Date: Fri, 15 May 2026 18:25:15 +0000
-Message-ID: <520581.patch.606f0993af07@nixpkgs.nixlore.dev>
-In-Reply-To: <520581@nixpkgs.nixlore.dev>
-References: <520581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-05-06 -> 0-unstable-2026-05-15
+Date: Fri, 15 May 2026 18:26:30 +0000
+Message-ID: <520569.merged.1778869590@nixpkgs.nixlore.dev>
+In-Reply-To: <520569@nixpkgs.nixlore.dev>
+References: <520569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520581/commits/606f0993af07dadc2fefdd86d297fcdaa3e1425e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-runtime-inmem/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-index 40082663db52..97efcb9aeaf9 100644
---- a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-+++ b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langgraph-runtime-inmem";
--  version = "0.28.0";
-+  version = "0.28.1";
-   pyproject = true;
- 
-   # Not available in any repository
-   src = fetchPypi {
-     pname = "langgraph_runtime_inmem";
-     inherit (finalAttrs) version;
--    hash = "sha256-4CU2UItcFU8YokJAZjr3wjifQ8tPu6yZWicXtM/kDS8=";
-+    hash = "sha256-lFfLJVVN9psEruTfnaEXLNH6e8nLWQqegH8vnkXsjr0=";
-   };
- 
-   build-system = [ hatchling ];
+Merged into master as d233902339c02a9c334e7e593de68855ad26c4cb.
