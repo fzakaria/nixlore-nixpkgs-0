@@ -1,30 +1,31 @@
 From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pbkdf2-password-hash: init at 0-unstable-2024-03-21
-Date: Fri, 15 May 2026 18:32:37 +0000
-Message-ID: <519567.rc3250203680@nixpkgs.nixlore.dev>
-In-Reply-To: <519567.patch.ee20de5347aa@nixpkgs.nixlore.dev>
-References: <519567@nixpkgs.nixlore.dev> <519567.patch.ee20de5347aa@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 18:49:38 +0000
+Message-ID: <519567.r4300580953@nixpkgs.nixlore.dev>
+In-Reply-To: <519567@nixpkgs.nixlore.dev>
+References: <519567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519567#discussion_r3250203680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519567#pullrequestreview-4300580953
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pb/pbkdf2-password-hash/package.nix b/pkgs/by-name/pb/pbkdf2-password-hash/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  fetchgit,
-> +  lib,
-> +  rustPlatform,
-> +}:
-> +
-> +rustPlatform.buildRustPackage {
-> +  pname = "pbkdf2-password-hash";
-> +  version = "0.1.0";
+Approved.
 
-If this has no tags you wan to use this version format:
-`0-unstable-YYYY-MM-DD` (Date of commit)
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519567`
+Commit: `ee20de5347aa2569240a251272f7ab0210047e7b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pbkdf2-password-hash
+
+Reviewed-by: ninelore <ninelore@users.noreply.github.com>
