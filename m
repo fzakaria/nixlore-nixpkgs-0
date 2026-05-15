@@ -1,19 +1,15 @@
-From: "fndov" <fndov@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulse-visualizer: 1.2.2 -> 1.3.9
-Date: Fri, 15 May 2026 11:53:04 +0000
-Message-ID: <519573.r4297885465@nixpkgs.nixlore.dev>
-In-Reply-To: <519573@nixpkgs.nixlore.dev>
-References: <519573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.14.48 -> 1.14.49
+Date: Fri, 15 May 2026 12:08:47 +0000
+Message-ID: <519963.closed.1778846927@nixpkgs.nixlore.dev>
+In-Reply-To: <519963@nixpkgs.nixlore.dev>
+References: <519963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519573#pullrequestreview-4297885465
-X-GitHub-Login: fndov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519963
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice
-
-Reviewed-by: fndov <fndov@users.noreply.github.com>
+Closed without merging.
