@@ -1,67 +1,29 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hddfancontrol: 2.0.6 -> 2.1.1
-Date: Fri, 15 May 2026 18:20:37 +0000
-Message-ID: <520578.c4462196127@nixpkgs.nixlore.dev>
-In-Reply-To: <520578@nixpkgs.nixlore.dev>
-References: <520578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-05-06 -> 0-unstable-2026-05-15
+Date: Fri, 15 May 2026 18:21:45 +0000
+Message-ID: <520569.c4462206103@nixpkgs.nixlore.dev>
+In-Reply-To: <520569@nixpkgs.nixlore.dev>
+References: <520569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520578#issuecomment-4462196127
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520569#issuecomment-4462206103
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@iamanaws wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 520578`
-Commit: [`005a384769b541f10a96b514ca30c0a61a7425b2`](https://github.com/NixOS/nixpkgs/commit/005a384769b541f10a96b514ca30c0a61a7425b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/005a384769b541f10a96b514ca30c0a61a7425b2..pull/520578/head))
-Merge: [`cdeb24acda1f4db876509e9cf334cc4d4b288543`](https://github.com/NixOS/nixpkgs/commit/cdeb24acda1f4db876509e9cf334cc4d4b288543)
-
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25933874643
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-520578-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/v07digm05l1qgz77i0myv9lgi8gh4bss-hddfancontrol-2.1.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-520578-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/335y2rrjcsv6c8f0giq7kcxznln2pdp9-hddfancontrol-2.1.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hddfancontrol
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hddfancontrol
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
