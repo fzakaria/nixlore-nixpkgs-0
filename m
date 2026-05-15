@@ -1,48 +1,48 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan: Bazaar marketplace renders unescaped package author metadata, allowing XSS and Electron code execution
-Date: Fri, 15 May 2026 14:49:35 +0000
-Message-ID: <520511@nixpkgs.nixlore.dev>
+Subject: SiYuan: Broken access control in SiYuan publish-mode Readers can enumerate metadata
+Date: Fri, 15 May 2026 14:49:37 +0000
+Message-ID: <520512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520512
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44586](https://nvd.nist.gov/vuln/detail/CVE-2026-44586)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1605)
+- [CVE-2026-45148](https://nvd.nist.gov/vuln/detail/CVE-2026-45148)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1606)
 - affected package maintainers: cc @L-Trump, @TomaSajt
 
 ## Description
 
-SiYuan is an open-source personal knowledge management system. From 2.1.12 to before 3.7.0. SiYuan's Bazaar marketplace renders package author metadata from the public bazaar stage feed into HTML without escaping. In the desktop app this becomes stored XSS, and because SiYuan's Electron windows are created with nodeIntegration: true and contextIsolation: false, a successful payload can call Node.js APIs and execute code on the host. This vulnerability is fixed in 3.7.0.
+SiYuan is an open-source personal knowledge management system. Prior to 3.7.0, broken access control in the searchAsset, searchTag, searchWidget, and searchTemplate publish-mode Readers can enumerate metadata from documents that are invisible to the publish service. This vulnerability is fixed in 3.7.0.
 
 ## References
 
-- [https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x6wf-w2rg-2gw9](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-x6wf-w2rg-2gw9) (`x_refsource_CONFIRM`, `exploit`)
+- [https://github.com/siyuan-note/siyuan/security/advisories/GHSA-fmh9-gpqh-g53g](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-fmh9-gpqh-g53g) (`x_refsource_CONFIRM`)
 
-**8.3 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H
+**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
 Affected packages
 - `siyuan` (3.6.5@nixos-25.11, 3.6.5@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/520511
+GitHub: https://github.com/NixOS/nixpkgs/issues/520512
