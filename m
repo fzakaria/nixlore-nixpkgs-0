@@ -1,27 +1,15 @@
 From: "dbeecham" <dbeecham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pg_textsearch: 1.1.0 -> 1.2.0
-Date: Fri, 15 May 2026 19:37:01 +0000
-Message-ID: <519813.rc3250570371@nixpkgs.nixlore.dev>
-In-Reply-To: <519813.rc3237430719@nixpkgs.nixlore.dev>
-References: <519813@nixpkgs.nixlore.dev> <519813.rc3237430719@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 19:37:35 +0000
+Message-ID: <519813.c4462850637@nixpkgs.nixlore.dev>
+In-Reply-To: <519813@nixpkgs.nixlore.dev>
+References: <519813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519813#discussion_r3250570371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519813#issuecomment-4462850637
 X-GitHub-Login: dbeecham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_textsearch.nix b/pkgs/servers/sql/postgresql/ext/pg_textsearch.nix
-> @@ -8,36 +8,13 @@
-> [...]
-> -    '';
-> -    asserts = [
-> -      {
-> -        query = "SELECT count(*) FROM documents ORDER BY content <@> 'nix' LIMIT 10";
-> -        expected = "2";
-> -        description = "BM25 index can be queried successfully.";
-> -      }
-> -    ];
-
-I'll close this PR and create a new one for the updated tests.
+I will keep that in mind, thank you.
