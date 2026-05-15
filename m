@@ -1,35 +1,732 @@
 From: "Confused-Engineer" <dpierce33100@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add confused-engineer
-Date: Fri, 15 May 2026 00:57:17 +0000
-Message-ID: <520288.patch.31b24774cc89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apps2samsung: init at 2.8.2
+Date: Fri, 15 May 2026 00:57:18 +0000
+Message-ID: <520288.patch.5cc81dbdba79@nixpkgs.nixlore.dev>
 In-Reply-To: <520288@nixpkgs.nixlore.dev>
 References: <520288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520288/commits/31b24774cc896203fd346d4247987007a5e73fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520288/commits/5cc81dbdba79e7cc49449938acc812462548a087
 X-GitHub-Login: Confused-Engineer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Opus 5.5)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ap/apps2samsung/deps.json   | 542 +++++++++++++++++++++++
+ pkgs/by-name/ap/apps2samsung/package.nix | 155 +++++++
+ 2 files changed, 697 insertions(+)
+ create mode 100644 pkgs/by-name/ap/apps2samsung/deps.json
+ create mode 100644 pkgs/by-name/ap/apps2samsung/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 90c9fbf5d71d..d63e4772a431 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5782,6 +5782,12 @@
-     githubId = 11145016;
-     name = "J.C.";
-   };
-+  confused-engineer = {
-+    email = "dpierce33100@gmail.com";
-+    github = "Confused-Engineer";
-+    githubId = 101591048;
-+    name = "Confused-Engineer";
+diff --git a/pkgs/by-name/ap/apps2samsung/deps.json b/pkgs/by-name/ap/apps2samsung/deps.json
+new file mode 100644
+index 000000000000..40a0a5acaf47
+--- /dev/null
++++ b/pkgs/by-name/ap/apps2samsung/deps.json
+@@ -0,0 +1,542 @@
++[
++  {
++    "pname": "Acornima",
++    "version": "1.7.0",
++    "hash": "sha256-RMdNhr9GinGYY4C3h78y/Go47NwpM5b9EFawu5Tb9AQ="
++  },
++  {
++    "pname": "Avalonia",
++    "version": "11.3.22",
++    "hash": "sha256-bV80CsjuLWwWygp1wzNgvtA8K4GQQgNEXtoMSpbsjSc="
++  },
++  {
++    "pname": "Avalonia.Angle.Windows.Natives",
++    "version": "2.1.25547.20250602",
++    "hash": "sha256-LE/lENAHptmz6t3T/AoJwnhpda+xs7PqriNGzdcfg8M="
++  },
++  {
++    "pname": "Avalonia.BuildServices",
++    "version": "11.3.2",
++    "hash": "sha256-6wx06tjSKWQOlX2czdp6Wh0nuwVapx5qf/s8Qj5we40="
++  },
++  {
++    "pname": "Avalonia.Controls.ColorPicker",
++    "version": "11.3.12",
++    "hash": "sha256-zNpmfOTfw+gKZp8VPpfHe2hjqhrRmExf7lxqLf5OvDg="
++  },
++  {
++    "pname": "Avalonia.Controls.ColorPicker",
++    "version": "11.3.22",
++    "hash": "sha256-YNd6nxOCo+DkKXiZ179lyj3+UaxegsGljEOqmTjImHw="
++  },
++  {
++    "pname": "Avalonia.Controls.DataGrid",
++    "version": "11.3.13",
++    "hash": "sha256-uqpRip0O+DUk/zsytLdJhZz103har19xPqMq0hI/Ppg="
++  },
++  {
++    "pname": "Avalonia.Desktop",
++    "version": "11.3.22",
++    "hash": "sha256-exGUplIWkvYlQHInN1H+zbA0iqDL5klSJ2+2AtsOXV4="
++  },
++  {
++    "pname": "Avalonia.Diagnostics",
++    "version": "11.3.22",
++    "hash": "sha256-ItdTNiAbNHihGwbs3Njba3U9dcqoXrxMiZjyvURLMWI="
++  },
++  {
++    "pname": "Avalonia.Fonts.Inter",
++    "version": "11.3.22",
++    "hash": "sha256-vF8ooh0KJDUH/u9Ap2kxGoy0byiNvS2FOxsz37O1Sf0="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop",
++    "version": "11.3.22",
++    "hash": "sha256-GVTGsjJxJZysevISUqey0L4mA6junygbYf0ikPWDoSU="
++  },
++  {
++    "pname": "Avalonia.Native",
++    "version": "11.3.22",
++    "hash": "sha256-srhFjYlg7inKXfLjOsFzpbO3pJyesou7eFaJn0uZxYQ="
++  },
++  {
++    "pname": "Avalonia.Remote.Protocol",
++    "version": "11.3.22",
++    "hash": "sha256-UZHrMfKqWvisq3TzmoiC6Ly80m/uBSwFqZrpJzjULzw="
++  },
++  {
++    "pname": "Avalonia.Skia",
++    "version": "11.3.12",
++    "hash": "sha256-gRMjH7igRIm22zQV0WxtwFHe8AiMTcaPlR0sC5lJy+w="
++  },
++  {
++    "pname": "Avalonia.Skia",
++    "version": "11.3.22",
++    "hash": "sha256-xQcmzS7XSQiSvIwwyg8Q9gLTLyduO2kwZYs89Mrq9t4="
++  },
++  {
++    "pname": "Avalonia.Themes.Fluent",
++    "version": "11.3.22",
++    "hash": "sha256-bOYYnO8sFSoyqKFIrX8kAXUoyPHCvcK7CekM5wXFHWQ="
++  },
++  {
++    "pname": "Avalonia.Themes.Simple",
++    "version": "11.3.22",
++    "hash": "sha256-zlNolCy8YBIQSiJD1DWX39aSwHutqa7taDUURC/UDG0="
++  },
++  {
++    "pname": "Avalonia.Win32",
++    "version": "11.3.22",
++    "hash": "sha256-y29Pb/nAlh+IW+4AI1xnMrlJrj2Qe57cNZQYoaCLLT0="
++  },
++  {
++    "pname": "Avalonia.X11",
++    "version": "11.3.22",
++    "hash": "sha256-OURvkW5iYuTJpaQPGzJX+Mkj7e+s6fq5MEcJZTJGrjc="
++  },
++  {
++    "pname": "CommunityToolkit.Mvvm",
++    "version": "8.4.2",
++    "hash": "sha256-jLS1vo6V+fHsJs80HYT77oJE6IEC68fIgkLpYODjWAU="
++  },
++  {
++    "pname": "Fleck",
++    "version": "1.2.0",
++    "hash": "sha256-3G41nVomJ7HPcUXwYJIxgJ44Qh//8Pps6v1B3M+254E="
++  },
++  {
++    "pname": "FluentAvaloniaUI",
++    "version": "2.5.1",
++    "hash": "sha256-RE6keixFzExRjmq/8GzpnACbgGApm8LPHcf50WOso0M="
++  },
++  {
++    "pname": "HarfBuzzSharp",
++    "version": "8.3.1.1",
++    "hash": "sha256-614yv6bK9ynhdUnvW4wIkgpBe2sqTh28U9cDZzdhPc0="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Linux",
++    "version": "8.3.1.1",
++    "hash": "sha256-sBbez6fc9axVcsBbIHbpQh/MM5NHlMJgSu6FyuZzVyU="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.macOS",
++    "version": "8.3.1.1",
++    "hash": "sha256-hK20KbX2OpewIO5qG5gWw5Ih6GoLcIDgFOqCJIjXR/Q="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
++    "version": "8.3.1.1",
++    "hash": "sha256-mLKoLqI47ZHXqTMLwP1UCm7faDptUfQukNvdq6w/xxw="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Win32",
++    "version": "8.3.1.1",
++    "hash": "sha256-Um4iwLdz9XtaDSAsthNZdev6dMiy7OBoHOrorMrMYyo="
++  },
++  {
++    "pname": "Jint",
++    "version": "4.16.4",
++    "hash": "sha256-6SAnago5js1Yyy8snwsmM1TSnrckatVIoujVhyv1tNI="
++  },
++  {
++    "pname": "MicroCom.Runtime",
++    "version": "0.11.0",
++    "hash": "sha256-VdwpP5fsclvNqJuppaOvwEwv2ofnAI5ZSz2V+UEdLF0="
++  },
++  {
++    "pname": "Microsoft.AspNetCore",
++    "version": "2.3.13",
++    "hash": "sha256-Kk0IAmFGl28ic4l8U1F9STq0bmJhqy20mfbwEg496WY="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Authentication.Abstractions",
++    "version": "2.1.1",
++    "hash": "sha256-OciQXhPJCf4Ofg6HYyOwzrW91YLG+70hhwnX1UGXIPk="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Authentication.Core",
++    "version": "2.1.1",
++    "hash": "sha256-JCJZxKeIHdpR1NRiw4abnsgVk1ldwxo3PKrKmMFLvBc="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Connections.Abstractions",
++    "version": "2.3.11",
++    "hash": "sha256-/SngFtZyleh7KGeRLy+6/LOfamDEb0mn8PcEA4/Efzs="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Diagnostics",
++    "version": "2.3.12",
++    "hash": "sha256-YnBeZsxE4mriXSho/SwnKAmEnRNRg3Q3ddRTtlLdOSE="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Diagnostics.Abstractions",
++    "version": "2.3.11",
++    "hash": "sha256-NBHiII21mULWLKTc5qzpv1gp0PAJPtiAPDxZohcPG6I="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.HostFiltering",
++    "version": "2.3.12",
++    "hash": "sha256-TI+fnPivVaO25y8+ZyskSEWpZT6O2FEnji784H8/SJ4="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Hosting",
++    "version": "2.3.11",
++    "hash": "sha256-e01X9EeGP7RpR7H9v9IromUFUz3Eoirux68GnYKVoIk="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Hosting",
++    "version": "2.3.12",
++    "hash": "sha256-UCE5gJTa/InQnm6fBB/wEHG/REGcEWPJnDS8IseYNA8="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Hosting.Abstractions",
++    "version": "2.1.1",
++    "hash": "sha256-tZZ4Ka0H0TJb+m5ntO7YN7tlcrDz5hJhvX1sh5Vl1PI="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Hosting.Abstractions",
++    "version": "2.3.11",
++    "hash": "sha256-AP3zqzVH1rQde5Q+jkFf621d9MT/t0znsp+dw1as9Z8="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Hosting.Abstractions",
++    "version": "2.3.12",
++    "hash": "sha256-oEDI47fRY2rodZUaapPMNg1c+vksVbhzM82N06B/SD0="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Hosting.Server.Abstractions",
++    "version": "2.3.11",
++    "hash": "sha256-SQv8/BLFmrq04LSnSZNmLkW7c1mXEEnq7qsISk/d1CA="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Http",
++    "version": "2.1.1",
++    "hash": "sha256-Sgj8t/JyzDjESkqxcBXY6qJKuyl91JDSPLxZROPXaRE="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Http",
++    "version": "2.3.11",
++    "hash": "sha256-Wy+HphsrkH6r9ljPfQ+k1bgL/nsUKR5A9iCJ7DP33d4="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Http.Abstractions",
++    "version": "2.1.1",
++    "hash": "sha256-2s8Vb62COXBvJrJ2yQdjzt+G9lS3fGfzzuBLtyZ8Wgo="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Http.Abstractions",
++    "version": "2.3.10",
++    "hash": "sha256-TlgQug0JPR5vsFsxU0btpa4SbLSLLKZ2T8izyZpkZtM="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Http.Abstractions",
++    "version": "2.3.11",
++    "hash": "sha256-TZ29MQF9aJ+Iy3NSszVVDypEv7wXhWfLf5dp1uxxuCA="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Http.Extensions",
++    "version": "2.1.1",
++    "hash": "sha256-Oxn58yaH3uO1Q4bN9iwXwH4KZzC8fFF4ZnKJQB/6ywY="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Http.Extensions",
++    "version": "2.3.11",
++    "hash": "sha256-MIlX/WRqRdpJky0ya8lSxp2qR3Bp8152BroMCI8qMTg="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Http.Features",
++    "version": "2.3.10",
++    "hash": "sha256-XD/AU/0g+jriODowOVSPKGrjyQV1OlDrICmAq6xGJ9g="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.HttpOverrides",
++    "version": "2.1.1",
++    "hash": "sha256-WmcowtakCxnHH44tg1fEKXFkQI2zJfDwhYoJEFZOtD4="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Routing",
++    "version": "2.3.12",
++    "hash": "sha256-OSKpGvToBQnbd9BqW5hc1EwYfZkxzmXIgZJKeU4dv4Q="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Routing.Abstractions",
++    "version": "2.3.11",
++    "hash": "sha256-UrcAkWHhQf0V1doefknB8XS1kyefRzh/7Hf5VAw+Q4s="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Server.IISIntegration",
++    "version": "2.1.7",
++    "hash": "sha256-H3RS6jg40kSVCjMFbagNpSMg/boZ+clW7xijAPrnNO4="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Server.Kestrel",
++    "version": "2.3.12",
++    "hash": "sha256-J8sPXv+R9SP6hxSdeoL4MHo/5oREOEAhZ/55cbTUrIo="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Server.Kestrel.Core",
++    "version": "2.3.13",
++    "hash": "sha256-5P3eNqdOmQqTKVBhcFi3ZNBZuED3yAo59aTRBXmUbqw="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Server.Kestrel.Https",
++    "version": "2.3.11",
++    "hash": "sha256-kL/d6YETdqRQynnAH3G/ZDQM5iUtgXnEKGMQ5Lsatq4="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Server.Kestrel.Https",
++    "version": "2.3.12",
++    "hash": "sha256-gJfOPurMAYWvs9wRnsqpWyqlnQF2gqaPcQNg1nZCEVA="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions",
++    "version": "2.3.11",
++    "hash": "sha256-y18Ed6C2zrVWmKUTOHOBGEFcGB2YX7ciVHnavzlDzog="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions",
++    "version": "2.3.12",
++    "hash": "sha256-BhUuWcX0X0pkmoIOZI/51A4FfjVXDidQBxl4OJvq1Uk="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets",
++    "version": "2.3.12",
++    "hash": "sha256-YDcaUfyxh9gLLoULOUnuAme3Sl56sUmyy9GvMfOl1qI="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.WebUtilities",
++    "version": "2.3.10",
++    "hash": "sha256-XuHgYt83oinCBcCfY1FJa1PWj/t5kvg/YPse0DlYiUA="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.WebUtilities",
++    "version": "2.3.11",
++    "hash": "sha256-HAGuLuTRLkTTcP9oqRpqPYQmIzQTecUWHI/UTAJ2iMY="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.WebUtilities",
++    "version": "2.3.12",
++    "hash": "sha256-js0KyvQlV2ZeQxuLHU8dNj6N1szO3xP3RPo0tpGjPFo="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
++    "version": "8.0.0",
++    "hash": "sha256-9BPsASlxrV8ilmMCjdb3TiUcm5vFZxkBnAI/fNBSEyA="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-4eBpDkf7MJozTZnOwQvwcfgRKQGcNXe0K/kF+h5Rl8o="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "8.0.0",
++    "hash": "sha256-GanfInGzzoN2bKeNwON8/Hnamr6l7RTpYLA49CNXD9Q="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "8.0.2",
++    "hash": "sha256-aGB0VuoC34YadAEqrwoaXLc5qla55pswDV2xLSmR7SE="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.CommandLine",
++    "version": "8.0.0",
++    "hash": "sha256-fmPC/o8S+weTtQJWykpnGHm6AKVU21xYE/CaHYU7zgg="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.EnvironmentVariables",
++    "version": "8.0.0",
++    "hash": "sha256-+bjFZvqCsMf2FRM2olqx/fub+QwfM1kBhjGVOT5HC48="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.FileExtensions",
++    "version": "8.0.1",
++    "hash": "sha256-iRA8L7BX/fe5LHCVOhzBSk30GfshP7V2Qj2nxpEvStA="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Json",
++    "version": "8.0.1",
++    "hash": "sha256-J8EK/yhsfTpeSUY8F81ZTBV9APHiPUliN7d+n2OX9Ig="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.UserSecrets",
++    "version": "8.0.1",
++    "hash": "sha256-yGvWfwBhyFudcIv96pKWaQ1MIMOiv5LHSCn+9J7Doz0="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "8.0.1",
++    "hash": "sha256-O9g0jWS+jfGoT3yqKwZYJGL+jGSIeSbwmvomKDC3hTU="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-75KzEGWjbRELczJpCiJub+ltNUMMbz5A/1KQU+5dgP8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "8.0.2",
++    "hash": "sha256-UfLfEQAkXxDaVPC7foE/J3FVEXd31Pu6uQIhTic3JgY="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
++    "version": "8.0.1",
++    "hash": "sha256-d5DVXhA8qJFY9YbhZjsTqs5w5kDuxF5v+GD/WZR1QL0="
++  },
++  {
++    "pname": "Microsoft.Extensions.FileProviders.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-uQSXmt47X2HGoVniavjLICbPtD2ReQOYQMgy3l0xuMU="
++  },
++  {
++    "pname": "Microsoft.Extensions.FileProviders.Physical",
++    "version": "8.0.0",
++    "hash": "sha256-29y5ZRQ1ZgzVOxHktYxyiH40kVgm5un2yTGdvuSWnRc="
++  },
++  {
++    "pname": "Microsoft.Extensions.FileSystemGlobbing",
++    "version": "8.0.0",
++    "hash": "sha256-+Oz41JR5jdcJlCJOSpQIL5OMBNi+1Hl2d0JUHfES7sU="
++  },
++  {
++    "pname": "Microsoft.Extensions.Hosting.Abstractions",
++    "version": "8.0.1",
++    "hash": "sha256-/bIVL9uvBQhV/KQmjA1ZjR74sMfaAlBb15sVXsGDEVA="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "8.0.1",
++    "hash": "sha256-vkfVw4tQEg86Xg18v6QO0Qb4Ysz0Njx57d1XcNuj6IU="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "2.1.1",
++    "hash": "sha256-TzbYgz4EemrYKHMvB9HWDkFmq0BkTetKPUwBpYHk9+k="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "8.0.2",
++    "hash": "sha256-cHpe8X2BgYa5DzulZfq24rg8O2K5Lmq2OiLhoyAVgJc="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Configuration",
++    "version": "8.0.1",
++    "hash": "sha256-E2JbJG2EXlv2HUWLi17kIkAL6RC9rC2E18C3gAyOuaE="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Console",
++    "version": "8.0.1",
++    "hash": "sha256-2thhF1JbDNj3Bx2fcH7O26uHGNeMd9MYah6N60lIpIU="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Debug",
++    "version": "8.0.1",
++    "hash": "sha256-gKFqBg5lbjy5VBEcAuoQ/SsXAxvrYdBYOu9dV60eJKg="
++  },
++  {
++    "pname": "Microsoft.Extensions.ObjectPool",
++    "version": "8.0.11",
++    "hash": "sha256-xutYzUA86hOg0NfLcs/NPylKvNcNohucY1LpSEkkaps="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "2.1.1",
++    "hash": "sha256-dCPA56Wv9cLuz720PmVbk2oXda1t9ZSAlP8/clDU93E="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "8.0.0",
++    "hash": "sha256-n2m4JSegQKUTlOsKLZUUHHKMq926eJ0w9N9G+I3FoFw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "8.0.2",
++    "hash": "sha256-AjcldddddtN/9aH9pg7ClEZycWtFHLi9IPe1GGhNQys="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
++    "version": "8.0.0",
++    "hash": "sha256-A5Bbzw1kiNkgirk5x8kyxwg9lLTcSngojeD+ocpG1RI="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "8.0.0",
++    "hash": "sha256-FU8qj3DR8bDdc1c+WeGZx/PCZeqqndweZM9epcpXjSo="
++  },
++  {
++    "pname": "Microsoft.Net.Http.Headers",
++    "version": "2.3.10",
++    "hash": "sha256-4LG06n+vo2bFpg9dQ9NSLvVf7rQfiD+k0FEq5S6tDsE="
++  },
++  {
++    "pname": "Microsoft.Net.Http.Headers",
++    "version": "2.3.11",
++    "hash": "sha256-/6ttqU89/nmwSk6KmlbpoKsWqRyS9f0NhvxpnLF0s7E="
++  },
++  {
++    "pname": "Microsoft.Net.Http.Headers",
++    "version": "2.3.12",
++    "hash": "sha256-oXMVH/BY9JjpZ7Rr5wPc1911mJI3vqxe+W9ZYnuyffE="
++  },
++  {
++    "pname": "Newtonsoft.Json",
++    "version": "13.0.4",
++    "hash": "sha256-8JCB1FdAW681qXP6DFDWvycu1oPyVoxaYgpJ2pUvZSk="
++  },
++  {
++    "pname": "Portable.BouncyCastle",
++    "version": "1.9.0",
++    "hash": "sha256-GOXM4TdTTodWlGzEfbMForTfTQI/ObJGnFZMSD6X8E4="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "2.88.9",
++    "hash": "sha256-jZ/4nVXYJtrz9SBf6sYc/s0FxS7ReIYM4kMkrhZS+24="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Linux",
++    "version": "2.88.9",
++    "hash": "sha256-mQ/oBaqRR71WfS66mJCvcc3uKW7CNEHoPN2JilDbw/A="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "2.88.9",
++    "hash": "sha256-qvGuAmjXGjGKMzOPBvP9VWRVOICSGb7aNVejU0lLe/g="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.WebAssembly",
++    "version": "2.88.9",
++    "hash": "sha256-vgFL4Pdy3O1RKBp+T9N3W4nkH9yurZ0suo8u3gPmmhY="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "2.88.9",
++    "hash": "sha256-kP5XM5GgwHGfNJfe4T2yO5NIZtiF71Ddp0pd1vG5V/4="
++  },
++  {
++    "pname": "System.Security.Cryptography.Pkcs",
++    "version": "10.0.12",
++    "hash": "sha256-p8X7daytFESON+fislwXbz7Z/A4SPwMIt4N1TlbxNfs="
++  },
++  {
++    "pname": "System.Security.Cryptography.Xml",
++    "version": "10.0.10",
++    "hash": "sha256-z+XLy6anZHBh14RkiGyhcb2cwwyVO4XMRnz7ZuVrz+M="
++  },
++  {
++    "pname": "System.Security.Cryptography.Xml",
++    "version": "10.0.12",
++    "hash": "sha256-GPqiZ+m9K4WK0/lbEmkVv6FPBfcrTDyLDgdv+cfH8aY="
++  },
++  {
++    "pname": "TizenSdb.Core",
++    "version": "1.1.6",
++    "hash": "sha256-xfgIA1d0aBtVgcs40QoYdCbuuXROIP5S2QgeCYyEDWc="
++  },
++  {
++    "pname": "Tmds.DBus.Protocol",
++    "version": "0.21.3",
++    "hash": "sha256-HVEIHSeSe29ergHxsNvWYu3o7Ai8VZKo09yFn+miTnI="
++  }
++]
+diff --git a/pkgs/by-name/ap/apps2samsung/package.nix b/pkgs/by-name/ap/apps2samsung/package.nix
+new file mode 100644
+index 000000000000..506b09d885e1
+--- /dev/null
++++ b/pkgs/by-name/ap/apps2samsung/package.nix
+@@ -0,0 +1,155 @@
++{
++  lib,
++  buildDotnetModule,
++  fetchFromGitHub,
++  dotnetCorePackages,
++  copyDesktopItems,
++  makeDesktopItem,
++  nix-update-script,
++
++  esbuild,
++  freetype,
++  krb5,
++  libGL,
++  libxcursor,
++  libxext,
++  libxi,
++  libxrandr,
++  net-tools,
++  openssl,
++  xdg-utils,
++  zlib,
++}:
++
++buildDotnetModule (finalAttrs: {
++  pname = "apps2samsung";
++  version = "2.8.2";
++
++  src = fetchFromGitHub {
++    owner = "Apps2Samsung";
++    repo = "Apps2Samsung";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-H1cEWRIDUpMM4WvGseMgBUfMsWi2/BOgveeYW78b4sw=";
 +  };
-   confusedalex = {
-     email = "alex@confusedalex.dev";
-     github = "ConfusedAlex";
++
++  postPatch = ''
++    # Treat the read-only store like the package-manager owned /usr and /opt, so the
++    # built-in auto-updater stays disabled instead of trying to replace the store path.
++    substituteInPlace Jellyfin2Samsung-CrossOS/Services/UpdaterService.cs \
++      --replace-fail 'IsUnderDirectory(appDir, "/opt")' \
++                     'IsUnderDirectory(appDir, "/opt") || IsUnderDirectory(appDir, "/nix/store")'
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++
++  projectFile = "Jellyfin2Samsung-CrossOS/Apps2Samsung.csproj";
++  nugetDeps = ./deps.json;
++
++  dotnetFlags = [
++    "-p:PublishSingleFile=false"
++    "-p:SelfContained=false"
++  ];
++
++  executables = [ "Apps2Samsung" ];
++
++  # icu, fontconfig and libICE/libSM/libX11 are already provided through the
++  # dotnet runtime and the Avalonia/SkiaSharp NuGet overrides.
++  runtimeDeps = [
++    # .NET runtime: TLS and GSSAPI
++    krb5
++    openssl
++    zlib
++
++    # Skia / font rendering
++    freetype
++    libGL
++
++    # Avalonia X11 backend
++    libxcursor
++    libxext
++    libxi
++    libxrandr
++  ];
++
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      # `arp`, used to resolve the MAC vendor of discovered devices
++      net-tools
++      # `xdg-open`, used by the "open logs folder" and release-page buttons
++      xdg-utils
++    ])
++  ];
++
++  nativeBuildInputs = [ copyDesktopItems ];
++
++  postInstall = ''
++    # Replace the bundled prebuilt esbuild (linux-x64 only, shipped without the
++    # executable bit) with the one from nixpkgs. The app always looks it up under
++    # linux-x64, whatever the architecture.
++    rm -r $out/lib/apps2samsung/Assets/esbuild
++    mkdir -p $out/lib/apps2samsung/Assets/esbuild/linux-x64
++    ln -s ${lib.getExe esbuild} $out/lib/apps2samsung/Assets/esbuild/linux-x64/esbuild
++
++    install -Dm444 Jellyfin2Samsung-CrossOS/Assets/jelly2sams.png \
++      $out/share/icons/hicolor/256x256/apps/apps2samsung.png
++  '';
++
++  # The executable wrappers are only created during fixup.
++  postFixup = ''
++    ln -s $out/bin/Apps2Samsung $out/bin/apps2samsung
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "apps2samsung";
++      desktopName = "Apps2Samsung";
++      comment = "Install any app on Samsung TVs, projectors and smart monitors";
++      exec = "apps2samsung";
++      icon = "apps2samsung";
++      categories = [
++        "Utility"
++        "Network"
++      ];
++      keywords = [
++        "jellyfin"
++        "samsung"
++        "sideload"
++        "tizen"
++        "tv"
++      ];
++      startupNotify = true;
++      startupWMClass = "Apps2Samsung";
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Sideload Jellyfin and other apps onto Samsung Tizen TVs, projectors and smart monitors";
++    longDescription = ''
++      Apps2Samsung (formerly Jellyfin2Samsung) side-loads applications onto Samsung
++      devices running Tizen OS. It handles device detection, Samsung developer
++      certificate provisioning and installation, so Tizen Studio or manual
++      sideloading is not needed. Jellyfin, Moonlight, Moonfin, Litefin, the
++      community package catalog and custom `.wgt` files are supported.
++
++      The target device must have Developer Mode enabled.
++    '';
++    homepage = "https://github.com/Apps2Samsung/Apps2Samsung";
++    changelog = "https://github.com/Apps2Samsung/Apps2Samsung/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      confused-engineer
++      schembriaiden
++    ];
++    platforms = lib.platforms.linux;
++    mainProgram = "apps2samsung";
++  };
++})
