@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macaulay2: add patch to remove bad test on aarch64
-Date: Fri, 15 May 2026 14:04:55 +0000
-Message-ID: <520114.merged.1778853895@nixpkgs.nixlore.dev>
-In-Reply-To: <520114@nixpkgs.nixlore.dev>
-References: <520114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 51.1 -> 52.0
+Date: Fri, 15 May 2026 14:05:06 +0000
+Message-ID: <520434.rc3248713198@nixpkgs.nixlore.dev>
+In-Reply-To: <520434.rc3248644607@nixpkgs.nixlore.dev>
+References: <520434@nixpkgs.nixlore.dev> <520434.rc3248644607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520114
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520434#discussion_r3248713198
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5ae2ec3b61607e18a7ff56a939db1bdb80237b4.
+> diff --git a/pkgs/by-name/cl/cloud-hypervisor/package.nix b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+> @@ -40,6 +40,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "vmm" # /dev/kvm
+>    ];
+>  
+> +  checkFlags = [
+> +    # io_uring syscalls are blocked by the Nix sandbox
+> +    "--skip=io_uring"
+> +    "--skip=qcow_async::unit_tests::"
+
+Oh I think when I approved this, these changes were not part of the PR
