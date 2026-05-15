@@ -1,8 +1,8 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencode: 1.14.48 -> 1.15.0
-Date: Fri, 15 May 2026 13:09:38 +0000
-Message-ID: <520397.reopened.1778850578@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 13:09:44 +0000
+Message-ID: <520397.closed.1778850584@nixpkgs.nixlore.dev>
 In-Reply-To: <520397@nixpkgs.nixlore.dev>
 References: <520397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
