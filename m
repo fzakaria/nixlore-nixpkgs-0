@@ -1,27 +1,31 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "floatpanebot" <floatpanebot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corepack: 0.34.7 -> 0.35.0
-Date: Fri, 15 May 2026 19:05:44 +0000
-Message-ID: <520592.c4462596666@nixpkgs.nixlore.dev>
-In-Reply-To: <520592@nixpkgs.nixlore.dev>
-References: <520592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matcha: 0.37.0 -> 0.38.0
+Date: Fri, 15 May 2026 19:09:58 +0000
+Message-ID: <520595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520592#issuecomment-4462596666
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520595
+X-GitHub-Login: floatpanebot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Automated version bump for `matcha` email client.
 
-Command: `nixpkgs-review pr 520592`
-Commit: `e1305d12ac8b536f09ebfac3db67b32ab04ed98c`
+- Old: 0.37.0
+- New: 0.38.0
+- Upstream release: https://github.com/floatpane/matcha/releases/tag/v0.38.0
+
+## Things done
+
+- Built on `x86_64-linux` via GitHub Actions
+- Hashes regenerated from upstream tarball
+- No package metadata changes beyond version + hashes
+
+cc maintainer for review.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- corepack
+GitHub: https://github.com/NixOS/nixpkgs/pull/520595
+base-commit: bacb1386dc51e3c04af690c3a1ce91f204f63821
