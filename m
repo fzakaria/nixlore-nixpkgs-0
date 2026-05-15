@@ -1,16 +1,17 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix build for blast on darwin
-Date: Fri, 15 May 2026 16:01:00 +0000
-Message-ID: <520365.c4461316328@nixpkgs.nixlore.dev>
-In-Reply-To: <520365@nixpkgs.nixlore.dev>
-References: <520365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-init: 0.3.4 -> 0.3.6
+Date: Fri, 15 May 2026 16:01:25 +0000
+Message-ID: <520289.c4461319089@nixpkgs.nixlore.dev>
+In-Reply-To: <520289@nixpkgs.nixlore.dev>
+References: <520289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520365#issuecomment-4461316328
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520289#issuecomment-4461319089
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diffs look good to me
-i've just run `nixpkgs-review` on x86_64-linux and aarch64-darwin
+it seems to be caused by resolver v3 which respects rustc-version, the issue has been around for a while, but the error just never popped up in testing since rustc is present on my machine and github actions
+
+i will push an upstream fix that should remove the dependency on rustc in a bit
