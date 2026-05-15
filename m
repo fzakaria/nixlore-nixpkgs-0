@@ -1,30 +1,24 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_580: 580.159.03 -> 580.159.04
-Date: Fri, 15 May 2026 09:13:08 +0000
-Message-ID: <520219.c4458521671@nixpkgs.nixlore.dev>
-In-Reply-To: <520219@nixpkgs.nixlore.dev>
-References: <520219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] libpq: 18.2 -> 18.4
+Date: Fri, 15 May 2026 09:16:50 +0000
+Message-ID: <520371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520219#issuecomment-4458521671
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Persistenced 580.159.04 was packaged with the redist `nvidia-driver`, comparing the source code with the previous release shows no functional changes:
+Bot-based backport to `staging-25.11`, triggered by a label in #520349.
 
-```patch
-diff --git a/./result/version.mk b/nix/store/kw369d2pqapjkvgck6gvm455637km9ig-nvidia_driver-linux-x86_64-580.159.04-archive.tar.xz/src/nvidia-persistenced/version.mk
-index 40a7e940661b..c27ee246cdc6 100644
---- a/./result/version.mk
-+++ b/nix/store/kw369d2pqapjkvgck6gvm455637km9ig-nvidia_driver-linux-x86_64-580.159.04-archive.tar.xz/src/nvidia-persistenced/version.mk
-@@ -1,5 +1,5 @@
--NVIDIA_VERSION = 580.159.03
--NVIDIA_NVID_VERSION = 580.159.03
-+NVIDIA_VERSION = 580.159.04
-+NVIDIA_NVID_VERSION = 580.159.04
- NVIDIA_NVID_EXTRA = 
- 
- # This file.
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520371
+base-commit: 26e28b700e88a50ba88e8e5b014ea30cb329c6da
