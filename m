@@ -1,80 +1,77 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.opentelemetry-instrumentation-psycopg: init at 0.63b1
-Date: Fri, 15 May 2026 13:10:10 +0000
-Message-ID: <520436.patch.c85b1949aa3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.translate-toolkit: 3.19.5 -> 3.19.10
+Date: Fri, 15 May 2026 13:10:11 +0000
+Message-ID: <520436.patch.478109bb6c1e@nixpkgs.nixlore.dev>
 In-Reply-To: <520436@nixpkgs.nixlore.dev>
 References: <520436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520436/commits/c85b1949aa3c396aa8dc12b511bf60d7c90264b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520436/commits/478109bb6c1e956612d9a9f7c90010b1b075120d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-psycopg/default.nix
+Diff: https://github.com/translate/translate/compare/3.19.5...3.19.10
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-psycopg/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-psycopg/default.nix
-new file mode 100644
-index 000000000000..ebdb66e32a67
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-psycopg/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  buildPythonPackage,
-+  pytestCheckHook,
-+  hatchling,
-+  opentelemetry-api,
-+  opentelemetry-instrumentation,
-+  opentelemetry-instrumentation-dbapi,
-+  opentelemetry-test-utils,
-+  psycopg,
-+}:
-+
-+buildPythonPackage {
-+  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-psycopg";
-+  pyproject = true;
-+
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-psycopg";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    psycopg
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-instrumentation-dbapi
-+  ];
-+
-+  nativeCheckInputs = [
-+    opentelemetry-test-utils
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.psycopg" ];
-+
-+  meta = opentelemetry-instrumentation.meta // {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-psycopg";
-+    description = "OpenTelemetry Psycopg Instrumentation";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59128805b25d..2f43b2d7ce1b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11953,6 +11953,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/opentelemetry-instrumentation-logging
-       { };
+Changelog: https://docs.translatehouse.org/projects/translate-toolkit/en/latest/releases/3.19.10.html
+---
+ .../python-modules/translate-toolkit/default.nix   | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
+index 28e64d4cb293..e5f603b78ba6 100644
+--- a/pkgs/development/python-modules/translate-toolkit/default.nix
++++ b/pkgs/development/python-modules/translate-toolkit/default.nix
+@@ -29,18 +29,19 @@
+   addBinToPathHook,
+   pytest-xdist,
+   gettext,
++  syrupy,
+ }:
  
-+  opentelemetry-instrumentation-psycopg =
-+    callPackage ../development/python-modules/opentelemetry-instrumentation-psycopg
-+      { };
+ buildPythonPackage (finalAttrs: {
+   pname = "translate-toolkit";
+-  version = "3.19.5";
++  version = "3.19.10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "translate";
+     repo = "translate";
+     tag = finalAttrs.version;
+-    hash = "sha256-NJuhkJyXfGO2iwvcHUrfMZi55t1+89RN6jEIxHk8mcs=";
++    hash = "sha256-bDvj+zTD15bCr8xA+ovKWEMabC4xB9Jsdz66RYtdaBU=";
+   };
+ 
+   build-system = [ setuptools-scm ];
+@@ -50,6 +51,8 @@ buildPythonPackage (finalAttrs: {
+     unicode-segmentation-rs
+   ];
+ 
++  pythonRelaxDeps = [ "lxml" ];
 +
-   opentelemetry-instrumentation-psycopg2 =
-     callPackage ../development/python-modules/opentelemetry-instrumentation-psycopg2
-       { };
+   optional-dependencies = {
+     chardet = [ charset-normalizer ];
+     fluent = [ fluent-syntax ];
+@@ -69,6 +72,7 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+     addBinToPathHook
+     pytest-xdist
++    syrupy
+     gettext
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+@@ -78,12 +82,6 @@ buildPythonPackage (finalAttrs: {
+     "test_timezones"
+   ];
+ 
+-  disabledTestPaths = [
+-    # Require pytest-snapshot but there are no snapshots checked in
+-    "tests/translate/tools/test_pocount.py"
+-    "tests/translate/tools/test_junitmsgfmt.py"
+-  ];
+-
+   pythonImportsCheck = [ "translate" ];
+ 
+   __darwinAllowLocalNetworking = true;
