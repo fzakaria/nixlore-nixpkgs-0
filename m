@@ -1,15 +1,17 @@
-From: "IQubic" <IQubic@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modrith-app: JRE Error: Could not check Java version
-Date: Fri, 15 May 2026 21:20:19 +0000
-Message-ID: <518866.closed.1778880019@nixpkgs.nixlore.dev>
-In-Reply-To: <518866@nixpkgs.nixlore.dev>
-References: <518866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dusklight: init at 1.2.0
+Date: Fri, 15 May 2026 21:33:45 +0000
+Message-ID: <519024.r4301526632@nixpkgs.nixlore.dev>
+In-Reply-To: <519024@nixpkgs.nixlore.dev>
+References: <519024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518866
-X-GitHub-Login: IQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519024#pullrequestreview-4301526632
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Krutonium <Krutonium@users.noreply.github.com>
