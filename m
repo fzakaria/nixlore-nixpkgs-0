@@ -1,46 +1,100 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gam: 7.21.01 -> 7.43.04
-Date: Fri, 15 May 2026 16:09:58 +0000
-Message-ID: <520536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gam: 7.21.01 -> 7.43.04
+Date: Fri, 15 May 2026 16:09:59 +0000
+Message-ID: <520536.patch.d93635edd9ad@nixpkgs.nixlore.dev>
+In-Reply-To: <520536@nixpkgs.nixlore.dev>
+References: <520536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520536/commits/d93635edd9ad3ec2434a70c0bf7df860095b2a33
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520536
-base-commit: c67afa6adaf99e9b3af8f3432e6c084ffdfc252d
+ pkgs/by-name/ga/gam/package.nix | 47 ++++++++++++++++++---------------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/ga/gam/package.nix b/pkgs/by-name/ga/gam/package.nix
+index 2197a6ef3dda..f0cbf861b272 100644
+--- a/pkgs/by-name/ga/gam/package.nix
++++ b/pkgs/by-name/ga/gam/package.nix
+@@ -1,43 +1,48 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   python3,
+   yubikey-manager,
+-  gitUpdater,
++  nix-update-script,
+   cacert,
+ }:
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "gam";
+-  version = "7.21.01";
++  version = "7.43.04";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "GAM-team";
+     repo = "GAM";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Xj9GTNVuRddu3YQtXD/+yM/MNMxXUkfprtIFAm9SnA4=";
++    hash = "sha256-toAYDYkgBuhHaUbMnhSWPRDkhB5C/a0xQVMPTZj9xXM=";
+   };
+ 
+   build-system = [ python3.pkgs.hatchling ];
+ 
+-  dependencies = with python3.pkgs; [
+-    arrow
+-    chardet
+-    cryptography
+-    distro
+-    filelock
+-    google-api-python-client
+-    google-auth
+-    google-auth-httplib2
+-    google-auth-oauthlib
+-    httplib2
+-    lxml
+-    passlib
+-    pathvalidate
+-    python-dateutil
+-    yubikey-manager
+-  ];
++  dependencies =
++    with python3.pkgs;
++    [
++      arrow
++      chardet
++      cryptography
++      filelock
++      google-api-python-client
++      google-auth
++      google-auth-httplib2
++      google-auth-oauthlib
++      httplib2
++      lxml
++      passlib
++      pathvalidate
++      pysocks
++      yubikey-manager
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      distro
++    ];
+ 
+   # Use XDG-ish dirs for configuration. These would otherwise be in the gam
+   # package.
+@@ -58,7 +63,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "gam" ];
+ 
+-  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Command line management for Google Workspace";
