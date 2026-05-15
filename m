@@ -1,25 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: security patches of 2026-05-14
-Date: Fri, 15 May 2026 07:15:29 +0000
-Message-ID: <520239.rc3246520793@nixpkgs.nixlore.dev>
-In-Reply-To: <520239.patch.fd6286751aff@nixpkgs.nixlore.dev>
-References: <520239@nixpkgs.nixlore.dev> <520239.patch.fd6286751aff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgrid: fix build with pybind11 3.x
+Date: Fri, 15 May 2026 07:19:20 +0000
+Message-ID: <520342.c4457816041@nixpkgs.nixlore.dev>
+In-Reply-To: <520342@nixpkgs.nixlore.dev>
+References: <520342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520239#discussion_r3246520793
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520342#issuecomment-4457816041
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/15.nix b/pkgs/servers/sql/postgresql/15.nix
-> @@ -1,7 +1,7 @@
->  import ./generic.nix {
-> -  version = "15.17";
-> -  rev = "refs/tags/REL_15_17";
-> -  hash = "sha256-IxvCNJfTbbKT/2dFnNLk3fNUYDaRwHQeeAmvGc1w/OY=";
-> +  version = "15.18";
-> +  rev = "refs/tags/REL_15_18";
-> +  hash = "sha256-fjoboaUhrHFDqusmIXzSS5ZnIpSRHO9+qcqvkchl2dM=";
+## `nixpkgs-review` result
 
-You re-used the hash for v14 for v15 here, that's why the patch didn't apply. Will push the right hash immediately.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520342`
+Commit: [`e1467260b6d99fef006aa43b0ca69ebd6d80c601`](https://github.com/NixOS/nixpkgs/commit/e1467260b6d99fef006aa43b0ca69ebd6d80c601) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1467260b6d99fef006aa43b0ca69ebd6d80c601..pull/520342/head))
+Merge: [`0f07142ac8f2b2eb4e2089629d9ec2f73a7d5212`](https://github.com/NixOS/nixpkgs/commit/0f07142ac8f2b2eb4e2089629d9ec2f73a7d5212)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25904938846
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- simgrid
+- simgrid.python
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- simgrid
+- simgrid.python
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
