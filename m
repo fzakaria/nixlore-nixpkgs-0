@@ -1,15 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] hypr*: add meta.changelog
-Date: Fri, 15 May 2026 05:35:21 +0000
-Message-ID: <520184.merged.1778823321@nixpkgs.nixlore.dev>
-In-Reply-To: <520184@nixpkgs.nixlore.dev>
-References: <520184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgit: 1.3 -> 1.3.1
+Date: Fri, 15 May 2026 05:36:19 +0000
+Message-ID: <520268.r4295651622@nixpkgs.nixlore.dev>
+In-Reply-To: <520268@nixpkgs.nixlore.dev>
+References: <520268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520184
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520268#pullrequestreview-4295651622
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd950ec2fda73b76273d3812a1a5cf35c77b4b69.
+Approved.
+
+I prefer commits to be strictly on topic, but I'll allow this small off-topic refactoring.
+
+Thanks!
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
