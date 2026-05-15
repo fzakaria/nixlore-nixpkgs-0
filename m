@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport 25.11] macaulay2: init at 1.26.05
-Date: Fri, 15 May 2026 16:38:18 +0000
-Message-ID: <519886.merged.1778863098@nixpkgs.nixlore.dev>
-In-Reply-To: <519886@nixpkgs.nixlore.dev>
-References: <519886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile: set `meta.mainProgram`
+Date: Fri, 15 May 2026 17:06:48 +0000
+Message-ID: <519784.r4299927926@nixpkgs.nixlore.dev>
+In-Reply-To: <519784@nixpkgs.nixlore.dev>
+References: <519784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519886
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519784#pullrequestreview-4299927926
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c474b94cb8468a57e7701469647b1ac91db57324.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
