@@ -1,51 +1,84 @@
-From: "nothingneko" <nothingneko@users.noreply.github.com>
+From: "Jaiden Riordan" <me@jaiden.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] flatbuddy: init
-Date: Fri, 15 May 2026 19:27:58 +0000
-Message-ID: <520605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] flatbuddy: init at unstable-2026-05-14
+Date: Fri, 15 May 2026 19:27:59 +0000
+Message-ID: <520605.patch.69a87705c5de@nixpkgs.nixlore.dev>
+In-Reply-To: <520605@nixpkgs.nixlore.dev>
+References: <520605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520605/commits/69a87705c5decd4e889ebc0a4c500c8193d6e8dd
 X-GitHub-Login: nothingneko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add flatbuddy, a tool for more easily building Flatpaks, the tool is useful as the flatpak building process isn't exactly the easiest if you're just getting started
-https://github.com/tulilirockz/flatbuddy
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-this is my first time contributing to nixpkgs, and i'm relatively new to nix overall, so please let me know if anything is goofy or wrong
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520605
-base-commit: a1675c821a4eaf0d686886195214b357f9435aa5
+ pkgs/by-name/fl/flatbuddy/package.nix | 59 +++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flatbuddy/package.nix
+
+diff --git a/pkgs/by-name/fl/flatbuddy/package.nix b/pkgs/by-name/fl/flatbuddy/package.nix
+new file mode 100644
+index 000000000000..c5c03225aa3b
+--- /dev/null
++++ b/pkgs/by-name/fl/flatbuddy/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  makeWrapper,
++  yq-go,
++  jq,
++  flatpak,
++  flatpak-builder,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "flatbuddy";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "tulilirockz";
++    repo = "flatbuddy";
++    rev = "297d2c22574c200c987eef1b0ab33933fd1bfe8b";
++    hash = "sha256-bbmCUplmonDy7G5FrTmy7rFDiA1hUwkXOufqxDhKlKg=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 flatbuddy        $out/bin/flatbuddy
++    install -Dm755 flatbuddy-build   $out/bin/flatbuddy-build
++    install -Dm755 flatbuddy-exec    $out/bin/flatbuddy-exec
++    install -Dm755 flatbuddy-inspect $out/bin/flatbuddy-inspect
++    install -Dm755 flatbuddy-lint    $out/bin/flatbuddy-lint
++    install -Dm755 flatbuddy-track   $out/bin/flatbuddy-track
++    ln -s flatbuddy $out/bin/fb
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    for bin in flatbuddy flatbuddy-build flatbuddy-exec flatbuddy-inspect flatbuddy-lint flatbuddy-track; do
++      wrapProgram $out/bin/$bin \
++        --prefix PATH : ${lib.makeBinPath [ yq-go jq flatpak flatpak-builder ]}
++    done
++  '';
++
++  meta = {
++    description = "Flatpak development swiss army knife";
++    longDescription = ''Flatpak development swiss army knife: Build, develop, update and debug flatpak applications easier.'';
++    homepage = "https://github.com/tulilirockz/flatbuddy";
++    changelog = "https://github.com/tulilirockz/flatbuddy/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ nothingneko ];
++    mainProgram = "flatbuddy";
++    platforms = lib.platforms.linux;
++  };
++})
