@@ -1,46 +1,80 @@
-From: "katjakwast" <katjakwast@users.noreply.github.com>
+From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vibepanel: add package
-Date: Fri, 15 May 2026 13:45:27 +0000
-Message-ID: <520448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vibepanel: init
+Date: Fri, 15 May 2026 13:45:28 +0000
+Message-ID: <520448.patch.2a3c377202e0@nixpkgs.nixlore.dev>
+In-Reply-To: <520448@nixpkgs.nixlore.dev>
+References: <520448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520448/commits/2a3c377202e084817428a457835ddc5dcb74444e
 X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520448
-base-commit: e5ae2ec3b61607e18a7ff56a939db1bdb80237b4
+ pkgs/by-name/vi/vibepanel/package.nix | 55 +++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/vi/vibepanel/package.nix
+
+diff --git a/pkgs/by-name/vi/vibepanel/package.nix b/pkgs/by-name/vi/vibepanel/package.nix
+new file mode 100644
+index 000000000000..2b0c5afa9766
+--- /dev/null
++++ b/pkgs/by-name/vi/vibepanel/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  wrapGAppsHook4,
++  gtk4,
++  gtk4-layer-shell,
++  libpulseaudio,
++  udev,
++  dbus,
++  wayland,
++  ...
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "vibepanel";
++  version = "0.14.1";
++  rev = "v${finalAttrs.version}";
++  __structuredAttrs = true;
++  srcHash = "sha256-QsYSfNzaAtUTJGuGxikproRgMmmcKO4ZCkyrbruh4Z4=";
++  cargoHash = "sha256-PPwMNvhJCvjoMwCBu0aeONXBNlCecgYUnwm9PnjHI0c=";
++
++  src = fetchFromGitHub {
++    owner = "prankstr";
++    repo = finalAttrs.pname;
++    hash = finalAttrs.srcHash;
++    inherit (finalAttrs) rev;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    gtk4-layer-shell
++    libpulseaudio
++    udev
++    dbus
++    wayland
++  ];
++
++  meta = {
++    description = "A GTK4 panel for Wayland with integrated notifications, OSD, and quick settings";
++    homepage = "https://github.com/prankstr/vibepanel";
++    license = lib.licenses.mit;
++    mainProgram = "vibepanel";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      zaphyra
++    ];
++  };
++})
