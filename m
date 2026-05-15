@@ -1,26 +1,130 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdparanoia-iii: fix build on darwin, add maintainer `olduser101`
-Date: Fri, 15 May 2026 16:24:46 +0000
-Message-ID: <519402.rc3249550480@nixpkgs.nixlore.dev>
-In-Reply-To: <519402.patch.50e805c3dff2@nixpkgs.nixlore.dev>
-References: <519402@nixpkgs.nixlore.dev> <519402.patch.50e805c3dff2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiorpcx: fix tests on python 3.14
+Date: Fri, 15 May 2026 17:15:43 +0000
+Message-ID: <519282.c4461789041@nixpkgs.nixlore.dev>
+In-Reply-To: <519282@nixpkgs.nixlore.dev>
+References: <519282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519402#discussion_r3249550480
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519282#issuecomment-4461789041
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cd/cdparanoia-iii/package.nix b/pkgs/by-name/cd/cdparanoia-iii/package.nix
-> @@ -64,73 +64,47 @@ stdenv.mkDerivation (finalAttrs: {
->        })
->      ]
->      ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch
-> -    ++ [
-> +    ++ lib.optional stdenv.hostPlatform.isFreeBSD [
->        (fetchpatch {
->          url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_low__interface.h";
->          hash = "sha256-bXrcRFCbU7/7/N+J8VGKGSxIB1m8XwoAlc/KTnt9wN0=";
+## `nixpkgs-review` result for [#519282](https://github.com/NixOS/nixpkgs/pull/519282)
 
-Meanwhile, why doesn't the hash change?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 519282`
+Commit: [`8486ce0d34a4f19752837ae08ae2debfdb76bfd6`](https://github.com/NixOS/nixpkgs/commit/8486ce0d34a4f19752837ae08ae2debfdb76bfd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8486ce0d34a4f19752837ae08ae2debfdb76bfd6..pull/519282/head))
+Merge: [`62e29a565d8ddabccec82357fa2dad6384da0c9f`](https://github.com/NixOS/nixpkgs/commit/62e29a565d8ddabccec82357fa2dad6384da0c9f)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/25929460316
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- electrum-grs
+- electrum-grs.dist
+- electrum-ltc
+- electrum-ltc.dist
+
+  :white_check_mark: 13 packages built:
+
+- blockstream-electrs
+- charge-lnd
+- charge-lnd.dist
+- electrum
+- electrum.dist
+- python313Packages.aiorpcx
+- python313Packages.aiorpcx.dist
+- python313Packages.electrum-aionostr
+- python313Packages.electrum-aionostr.dist
+- python314Packages.aiorpcx
+- python314Packages.aiorpcx.dist
+- python314Packages.electrum-aionostr
+- python314Packages.electrum-aionostr.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- electrum-grs
+- electrum-grs.dist
+- electrum-ltc
+- electrum-ltc.dist
+
+  :white_check_mark: 12 packages built:
+
+- charge-lnd
+- charge-lnd.dist
+- electrum
+- electrum.dist
+- python313Packages.aiorpcx
+- python313Packages.aiorpcx.dist
+- python313Packages.electrum-aionostr
+- python313Packages.electrum-aionostr.dist
+- python314Packages.aiorpcx
+- python314Packages.aiorpcx.dist
+- python314Packages.electrum-aionostr
+- python314Packages.electrum-aionostr.dist
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- electrum-grs
+- electrum-grs.dist
+- electrum-ltc
+- electrum-ltc.dist
+
+  :x: 2 packages failed to build:
+
+- electrum
+- electrum.dist
+
+  :white_check_mark: 10 packages built:
+
+- charge-lnd
+- charge-lnd.dist
+- python313Packages.aiorpcx
+- python313Packages.aiorpcx.dist
+- python313Packages.electrum-aionostr
+- python313Packages.electrum-aionostr.dist
+- python314Packages.aiorpcx
+- python314Packages.aiorpcx.dist
+- python314Packages.electrum-aionostr
+- python314Packages.electrum-aionostr.dist
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- electrum-grs
+- electrum-grs.dist
+- electrum-ltc
+- electrum-ltc.dist
+
+  :x: 2 packages failed to build:
+
+- electrum
+- electrum.dist
+
+  :white_check_mark: 10 packages built:
+
+- charge-lnd
+- charge-lnd.dist
+- python313Packages.aiorpcx
+- python313Packages.aiorpcx.dist
+- python313Packages.electrum-aionostr
+- python313Packages.electrum-aionostr.dist
+- python314Packages.aiorpcx
+- python314Packages.aiorpcx.dist
+- python314Packages.electrum-aionostr
+- python314Packages.electrum-aionostr.dist
