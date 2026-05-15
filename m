@@ -1,48 +1,58 @@
-From: "EndCredits" <EndCredits@users.noreply.github.com>
+From: "EndCredits" <admin@endcredits.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix build for blast on darwin
-Date: Fri, 15 May 2026 08:50:32 +0000
-Message-ID: <520365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blast: Add optional OpenMP dependency for Darwin builds
+Date: Fri, 15 May 2026 08:50:33 +0000
+Message-ID: <520365.patch.a6fbaa1536b3@nixpkgs.nixlore.dev>
+In-Reply-To: <520365@nixpkgs.nixlore.dev>
+References: <520365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520365/commits/a6fbaa1536b302228f8e203b7150bea9886098b8
 X-GitHub-Login: EndCredits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I only have a mac based on Apple Silicon, I cannot test on darwin platforms of other architectures, but as they should be available for the same software behavior, they should be available. But for safety sake, this pull request will only be used to fix the aarch64-darwin build. We have implemented the link option to remove the libomp, and we have tried to fix the ANSI C Header detection. All binaries have been tested on my mac and pass.
+* Although macOS clang automatically detects -fopenmp,
+  the lack of libomp in the nix sandbox prevents it from passing
+  the linking test correctly.
 
-## Things done
+* Provide this lib on the Darwin platform build to fix build.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: EndCredits <admin@endcredits.cc>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520365
-base-commit: f47dd2653105edb7b9e0fd36e85faab701bd6f97
+ pkgs/by-name/bl/blast/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bl/blast/package.nix b/pkgs/by-name/bl/blast/package.nix
+index e838649f517e..7096ef83ed36 100644
+--- a/pkgs/by-name/bl/blast/package.nix
++++ b/pkgs/by-name/bl/blast/package.nix
+@@ -11,6 +11,7 @@
+   coreutils,
+   curl,
+   sqlite,
++  llvmPackages,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "blast";
+@@ -103,6 +104,9 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+     bzip2
+     sqlite
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    llvmPackages.openmp
+   ];
+ 
+   strictDeps = true;
+@@ -128,9 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://blast.ncbi.nlm.nih.gov/Blast.cgi";
+     license = lib.licenses.publicDomain;
+ 
+-    # Version 2.10.0 fails on Darwin
+-    # See https://github.com/NixOS/nixpkgs/pull/61430
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
+     maintainers = with lib.maintainers; [
+       luispedro
+       mulatta
