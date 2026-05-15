@@ -1,57 +1,25 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] perlPackages.YAMLSyck: 1.36 -> 1.45
-Date: Fri, 15 May 2026 15:06:53 +0000
-Message-ID: <520079.r4299175239@nixpkgs.nixlore.dev>
-In-Reply-To: <520079@nixpkgs.nixlore.dev>
-References: <520079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 51.1 -> 52.0
+Date: Fri, 15 May 2026 15:07:25 +0000
+Message-ID: <520434.rc3249103777@nixpkgs.nixlore.dev>
+In-Reply-To: <520434.rc3248644607@nixpkgs.nixlore.dev>
+References: <520434@nixpkgs.nixlore.dev> <520434.rc3248644607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520079#pullrequestreview-4299175239
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520434#discussion_r3249103777
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cl/cloud-hypervisor/package.nix b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+> @@ -40,6 +40,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "vmm" # /dev/kvm
+>    ];
+>  
+> +  checkFlags = [
+> +    # io_uring syscalls are blocked by the Nix sandbox
+> +    "--skip=io_uring"
+> +    "--skip=qcow_async::unit_tests::"
 
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 520079`
-Commit: `ffe0f095c053e66b9b16e8f8961d2bcf4328d5f0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 25 packages built:
-
-- perl538Packages.BeanstalkClient
-- perl538Packages.BeanstalkClient.devdoc
-- perl538Packages.CPAN
-- perl538Packages.CPAN.devdoc
-- perl538Packages.GraphicsColor
-- perl538Packages.GraphicsColor.devdoc
-- perl538Packages.MooseXStorage
-- perl538Packages.MooseXStorage.devdoc
-- perl538Packages.MooseXStorageFormatJSONpm
-- perl538Packages.MooseXStorageFormatJSONpm.devdoc
-- perl538Packages.YAMLSyck
-- perl538Packages.YAMLSyck.devdoc
-- perlPackages.BeanstalkClient (perl540Packages.BeanstalkClient)
-- perlPackages.BeanstalkClient.devdoc (perl540Packages.BeanstalkClient.devdoc)
-- perlPackages.CPAN (perl540Packages.CPAN)
-- perlPackages.CPAN.devdoc (perl540Packages.CPAN.devdoc)
-- perlPackages.GraphicsColor (perl540Packages.GraphicsColor)
-- perlPackages.GraphicsColor.devdoc (perl540Packages.GraphicsColor.devdoc)
-- perlPackages.MooseXStorage (perl540Packages.MooseXStorage)
-- perlPackages.MooseXStorage.devdoc (perl540Packages.MooseXStorage.devdoc)
-- perlPackages.MooseXStorageFormatJSONpm (perl540Packages.MooseXStorageFormatJSONpm)
-- perlPackages.MooseXStorageFormatJSONpm.devdoc (perl540Packages.MooseXStorageFormatJSONpm.devdoc)
-- perlPackages.YAMLSyck (perl540Packages.YAMLSyck)
-- perlPackages.YAMLSyck.devdoc (perl540Packages.YAMLSyck.devdoc)
-- shelldap
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Why not?  It still wouldn't be wrong to say it's blocked by the Nix sandbox.
