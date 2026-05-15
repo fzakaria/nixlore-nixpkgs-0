@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldpd: 1.0.20 -> 1.0.21
-Date: Fri, 15 May 2026 09:37:46 +0000
-Message-ID: <500052.c4458683863@nixpkgs.nixlore.dev>
-In-Reply-To: <500052@nixpkgs.nixlore.dev>
-References: <500052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: use `machinectl shell` and `systemd-run`
+Date: Fri, 15 May 2026 15:56:56 +0000
+Message-ID: <499574.c4461286434@nixpkgs.nixlore.dev>
+In-Reply-To: <499574@nixpkgs.nixlore.dev>
+References: <499574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500052#issuecomment-4458683863
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499574#issuecomment-4461286434
+X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+I have not yet found a way to make `systemd-run` work for the context of logging in as a user which is supported by `machinectl` with
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-500052-to-release-25.11 origin/release-25.11
-cd .worktree/backport-500052-to-release-25.11
-git switch --create backport-500052-to-release-25.11
-git cherry-pick -x 01574c1802efd3aca57eedce89a500eda812cd14
+```sh
+machinectl shell myuser@mycontainer
 ```
+
+the equivalent systemd-run command skips some of the expected user setup done during login, afaict no user activation scripts are ran and other setup that occurs during a proper login
+
+```sh
+systemd-run -q -S -M mycontainer --uid=myuser
+```
+
+`systemd-run` is useful for running scripts (that don't require the container users environment) and for a minimal shell, but is not useful if you want a more full user environment within the nspawn container.
+
+I might be missing something to trigger the same behaviour, but I've tried many flags and read the manual and can't seem to replicate the desired behaviour of `machinectl shell` with `systemd-run -M`.
