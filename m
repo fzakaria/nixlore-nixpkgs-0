@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmake: SIGILL on x86_64
-Date: Fri, 15 May 2026 22:04:10 +0000
-Message-ID: <520396.c4464108985@nixpkgs.nixlore.dev>
-In-Reply-To: <520396@nixpkgs.nixlore.dev>
-References: <520396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerouting: 2.2.3 -> 2.2.4
+Date: Fri, 15 May 2026 22:04:40 +0000
+Message-ID: <520167.c4464114597@nixpkgs.nixlore.dev>
+In-Reply-To: <520167@nixpkgs.nixlore.dev>
+References: <520167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520396#issuecomment-4464108985
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520167#issuecomment-4464114597
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a C/C++ compiler in your $PATH? I can reproduce the "unknown" identifications (but not the SIGILL) if I don't have one in my PATH, but when I add GCC it succeeds for me.
+@NixOS/nixpkgs-merge-bot merge
