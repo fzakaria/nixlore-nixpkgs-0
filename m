@@ -1,75 +1,34 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "lk251" <lk251@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crimson, raleway, geist-font: use installFonts hook
-Date: Fri, 15 May 2026 23:10:05 +0000
-Message-ID: <519116.r4301907481@nixpkgs.nixlore.dev>
-In-Reply-To: <519116@nixpkgs.nixlore.dev>
-References: <519116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] litellm: mark CVE-2026-40217 as known vulnerability
+Date: Fri, 15 May 2026 23:27:59 +0000
+Message-ID: <519432.c4464498814@nixpkgs.nixlore.dev>
+In-Reply-To: <519432@nixpkgs.nixlore.dev>
+References: <519432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519116#pullrequestreview-4301907481
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519432#issuecomment-4464498814
+X-GitHub-Login: lk251
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closing this after further checking: I now think this vulnerability marker is not correct for release-25.11.
 
-Please add the required
-```
-outputs = [
-  "out"
-  "webfont"
-];
-```
+Why I originally opened it:
 
-```patch
+* The NixOS security tracker / generated Nixpkgs issue explicitly listed litellm 1.75.5@nixos-25.11 as affected.
+* The NVD/MITRE wording for CVE-2026-40217 is broad, saying LiteLLM “through 2026-04-08”, which made it plausible that 1.75.5 was included.
 
-diff --git a/pkgs/by-name/cr/crimson/package.nix b/pkgs/by-name/cr/crimson/package.nix
-index 309616840089..4d4c4957ef88 100644
---- a/pkgs/by-name/cr/crimson/package.nix
-+++ b/pkgs/by-name/cr/crimson/package.nix
-@@ -16,6 +16,11 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-Wp9L77q93TRmrAr0P4iH9gm0tqFY0X/xSsuFcd19aAE=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-   nativeBuildInputs = [ installFonts ];
- 
-   postInstall = ''
-diff --git a/pkgs/by-name/ge/geist-font/package.nix b/pkgs/by-name/ge/geist-font/package.nix
-index 8cca96d7869a..9bcbdf051735 100644
---- a/pkgs/by-name/ge/geist-font/package.nix
-+++ b/pkgs/by-name/ge/geist-font/package.nix
-@@ -18,6 +18,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   sourceRoot = ".";
- 
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-   nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-diff --git a/pkgs/by-name/ra/raleway/package.nix b/pkgs/by-name/ra/raleway/package.nix
-index 4c1899a987f7..89b372783ba5 100644
---- a/pkgs/by-name/ra/raleway/package.nix
-+++ b/pkgs/by-name/ra/raleway/package.nix
-@@ -14,6 +14,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-itNHIMoRjiaqYAJoDNetkCquv47VAfel8MAzwsd//Ww=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-   nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-```
+After checking more specific sources and upstream code, I think that initial match was probably too broad:
+
+* GitHub Advisory / GHSA-wxxx-gvqv-xp7p lists affected versions as >= 1.81.8, < 1.83.10.
+* OSV and GitLab’s advisory database show the same introduced/fixed range.
+* release-25.11 has litellm 1.75.5, which is below the introduced version.
+* The described vulnerable surface is POST /guardrails/test_custom_code.
+* In upstream v1.75.5-stable, I do not find that endpoint.
+* I also do not find the later custom_code guardrail subsystem containing the compile/exec-based custom-code path; that appears in later 1.8x code.
+
+So my current read is that the NixOS tracker likely mapped the broad NVD wording onto 1.75.5, while the more precise ecosystem advisories and upstream code do not support marking 1.75.5 as affected for this CVE.
+
+Sorry for the noise, and thanks for the review/triage.
+@isfinne @krrish-berri-2 correct me if I'm wrong here, thanks!
