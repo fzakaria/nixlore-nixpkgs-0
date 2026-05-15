@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "skultix" <skultix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-sdk-for-cpp.storage-queues: 12.6.0 -> 12.7.0
-Date: Fri, 15 May 2026 05:19:14 +0000
-Message-ID: <520320.patch.85789ec366b5@nixpkgs.nixlore.dev>
-In-Reply-To: <520320@nixpkgs.nixlore.dev>
-References: <520320@nixpkgs.nixlore.dev>
+Subject: nixos/dconf: Allow locking dconf settings
+Date: Fri, 15 May 2026 05:20:55 +0000
+Message-ID: <520321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520320/commits/85789ec366b557bdd0ffab0e28c1f48883723de7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520321
+X-GitHub-Login: skultix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/azure-sdk-for-cpp/storage-queues.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/storage-queues.nix b/pkgs/development/libraries/azure-sdk-for-cpp/storage-queues.nix
-index d5be5a4e4e30..138976e2d175 100644
---- a/pkgs/development/libraries/azure-sdk-for-cpp/storage-queues.nix
-+++ b/pkgs/development/libraries/azure-sdk-for-cpp/storage-queues.nix
-@@ -9,7 +9,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "azure-sdk-for-cpp-storage-queues";
--  version = "12.6.0";
-+  version = "12.7.0";
-   outputs = [
-     "out"
-     "dev"
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Azure";
-     repo = "azure-sdk-for-cpp";
-     tag = "azure-storage-queues_${finalAttrs.version}";
--    hash = "sha256-cycBXSvc3G8TdLnI4Ht1lBd9ndPOjxWFQA54a24iUsY=";
-+    hash = "sha256-Bshe0qz/JZJ5ENkZ5Ei2geODDysMSRSzZHcgM8TniWY=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/sdk/storage/azure-storage-queues";
- 
+- Unstable (26.05)
+
+### Describe the proposed module
+
+Currently we can set the values of dconf settings via `dconf.settings."<setting>"`, but there isn't a great way to lock settings so they can't be changed. Having the ability to lock dconf settings would be useful for sysadmins as well as just ensuring things we want set to a specific value stay that value (in my case, mission center's `window-selected-page`) option.
+
+### Additional context
+
+dconf locks documentation:
+https://help.gnome.org/system-admin-guide/dconf-lockdown.html
+
+### Notify maintainers
+
+@bobby285271 @dasj19 @hedning @jtojnar
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/520321
