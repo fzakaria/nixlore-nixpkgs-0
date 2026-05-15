@@ -1,37 +1,50 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spamassassin: skip the problematic test
-Date: Fri, 15 May 2026 09:24:08 +0000
-Message-ID: <520375.patch.f2b3d3e63db6@nixpkgs.nixlore.dev>
-In-Reply-To: <520375@nixpkgs.nixlore.dev>
-References: <520375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] highlight: backport crash fix
+Date: Fri, 15 May 2026 09:27:34 +0000
+Message-ID: <520376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520375/commits/f2b3d3e63db63c0d9b3ea309aeb8f74874bd787f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520376
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/401737
+Caused my public-inbox-httpd to crash when highlighting a shell script.
 
-It's been known for many months and we still
-keep suffering from random "outages" because of this.
-Tests where failure leads to no practical action don't make sense to run.
+Link: https://gitlab.com/saalen/highlight/-/work_items/261
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sp/spamassassin/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/sp/spamassassin/package.nix b/pkgs/by-name/sp/spamassassin/package.nix
-index e4f44f650320..0a2031455183 100644
---- a/pkgs/by-name/sp/spamassassin/package.nix
-+++ b/pkgs/by-name/sp/spamassassin/package.nix
-@@ -97,6 +97,9 @@ perlPackages.buildPerlPackage rec {
-     mkdir -p $HOME
-     mkdir t/log  # pre-create to avoid race conditions
- 
-+    #401737: Sometimes we get: Failed tests:  2, 4-5, 7-9
-+    rm t/spamd_ssl.t
-+
-     # https://bz.apache.org/SpamAssassin/show_bug.cgi?id=8068
-     checkFlagsArray+=(TEST_FILES='$(shell find t -name *.t -not -name spamd_ssl_accept_fail.t)')
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/520376
+base-commit: 909bff75b458ae0b7d8497eb2383a5ff61dfb91a
