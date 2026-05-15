@@ -1,15 +1,22 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: use concatMap instead of mapping and filtering
-Date: Fri, 15 May 2026 03:42:47 +0000
-Message-ID: <519118.merged.1778816567@nixpkgs.nixlore.dev>
-In-Reply-To: <519118@nixpkgs.nixlore.dev>
-References: <519118@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin-desktop: video no longer plays
+Date: Fri, 15 May 2026 04:46:10 +0000
+Message-ID: <519073.c4456974092@nixpkgs.nixlore.dev>
+In-Reply-To: <519073@nixpkgs.nixlore.dev>
+References: <519073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519118
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519073#issuecomment-4456974092
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 807543d6d953f651c1748056c86bf6ba6384dddd.
+> The fix would be to just update to v3 no?
+
+When this issue was created I had a quick look into that.
+- the new repo does not have any versions/tags/releases yep, builds are a based on the `main` branch
+- new dependencies like CEF are now required (which was partially dropped in `nixpkgs` recently)
+- there seem to be still a lot of changes in the Makefiles, which will make maintaining patches somewhat more taxing
+
+nontheless: PRs are welcome
