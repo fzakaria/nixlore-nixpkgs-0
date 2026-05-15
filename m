@@ -1,41 +1,50 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcrd: 1.8.1 -> 2.1.5
-Date: Fri, 15 May 2026 18:02:50 +0000
-Message-ID: <520574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcrd: 1.8.1 -> 2.1.5
+Date: Fri, 15 May 2026 18:02:51 +0000
+Message-ID: <520574.patch.511070488891@nixpkgs.nixlore.dev>
+In-Reply-To: <520574@nixpkgs.nixlore.dev>
+References: <520574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520574/commits/511070488891ef689212aef4b4c62ffcd808e2e0
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 2.1.5
-
-Remove outdated patch
-
-Upstream changes: https://github.com/decred/dcrd/compare/release-v1.8.1...release-v2.1.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520574
-base-commit: 89f71dde2033e2a6818a0b4941c8dd1403c931c8
+ pkgs/by-name/dc/dcrd/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/dc/dcrd/package.nix b/pkgs/by-name/dc/dcrd/package.nix
+index 6830f63cc9e0..e69ffc91c3d1 100644
+--- a/pkgs/by-name/dc/dcrd/package.nix
++++ b/pkgs/by-name/dc/dcrd/package.nix
+@@ -7,24 +7,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dcrd";
+-  version = "1.8.1";
++  version = "2.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "decred";
+     repo = "dcrd";
+     tag = "release-v${finalAttrs.version}";
+-    hash = "sha256-nSocqwXgJhvfbdElddbb1gGxoygmtVtK6DbiSuMxYew=";
++    hash = "sha256-EzNohMu0jLhQJwI16xKupH/riLKvtC1edMw5l6Bxj/I=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "dcrd-appdata-env-variable.patch";
+-      url = "https://github.com/decred/dcrd/pull/3152/commits/216132d7d852f3f2e2a6bf7f739f47ed62ac9387.patch";
+-      hash = "sha256-R1GzP0qVP5XW1GnSJqFOpJVnwrVi/62tL1L2mc33+Dw=";
+-    })
+-  ];
+-
+-  vendorHash = "sha256-Napcfj1+KjQ21Jb/qpIzg2W/grzun2Pz5FV5yIBXoTo=";
++  vendorHash = "sha256-iUfTHzwjG+TyaHyhs4MGBCvfxah+Wv1+syFkiiaMLeU=";
+ 
+   subPackages = [
+     "."
