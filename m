@@ -1,50 +1,38 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] podofo_1_0: 1.0.3 -> 1.0.4, fix CVE-2026-44348
-Date: Fri, 15 May 2026 22:52:04 +0000
-Message-ID: <520646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podofo_1_0: 1.0.3 -> 1.0.4, fix CVE-2026-44348
+Date: Fri, 15 May 2026 22:52:05 +0000
+Message-ID: <520646.patch.851f500f1630@nixpkgs.nixlore.dev>
+In-Reply-To: <520646@nixpkgs.nixlore.dev>
+References: <520646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520646/commits/851f500f163044651b89c11f0e548e320ece1fb1
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-solves: #520488
-
-The changelog (https://github.com/podofo/podofo/blob/1.0.4/API-MIGRATION.md) suggests no breaking changes.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520646
-base-commit: 8c5f911a4d76adf53f694a420e65e40b0a830f4c
+ pkgs/by-name/po/podofo_1_0/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/podofo_1_0/package.nix b/pkgs/by-name/po/podofo_1_0/package.nix
+index 09c2c3fc4950..b46cf71f41f5 100644
+--- a/pkgs/by-name/po/podofo_1_0/package.nix
++++ b/pkgs/by-name/po/podofo_1_0/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "podofo";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "podofo";
+     repo = "podofo";
+     rev = finalAttrs.version;
+-    hash = "sha256-BJSQkcaE3oKq7ojJgfPyvOphw7pq+ilEIVIxaoIcdXw=";
++    hash = "sha256-u2XCM7DQe8YtSeUXGxUlI7/1/PwrllgOG9A+6G99h20=";
+   };
+ 
+   outputs = [
