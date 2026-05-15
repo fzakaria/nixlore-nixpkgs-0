@@ -1,50 +1,51 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.urllib3: 2.6.3 -> 2.7.0 / CVE-2026-44432
-Date: Fri, 15 May 2026 22:05:49 +0000
-Message-ID: <520639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.urllib3: 2.6.3 -> 2.7.0
+Date: Fri, 15 May 2026 22:05:50 +0000
+Message-ID: <520639.patch.b5b6128a5792@nixpkgs.nixlore.dev>
+In-Reply-To: <520639@nixpkgs.nixlore.dev>
+References: <520639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520639/commits/b5b6128a5792c44e3b8fe83af4232eab276fc7a3
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/urllib3/urllib3/blob/2.7.0/CHANGES.rst (cherry picked from commit b2707b9931ee01770ca698b07fc626ff48ca1187)
-
-[CVE-2026-44432](https://github.com/advisories/GHSA-mf9v-mfxr-j63j) / https://github.com/advisories/GHSA-mf9v-mfxr-j63j
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/urllib3/urllib3/blob/2.7.0/CHANGES.rst
+(cherry picked from commit b2707b9931ee01770ca698b07fc626ff48ca1187)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520639
-base-commit: 4bdb707ee9dc782af5003ad347bd03cf54454bfe
+ pkgs/development/python-modules/urllib3/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+index 047c47c2dcbe..537eb0e9c276 100644
+--- a/pkgs/development/python-modules/urllib3/default.nix
++++ b/pkgs/development/python-modules/urllib3/default.nix
+@@ -31,12 +31,12 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "urllib3";
+-    version = "2.6.3";
++    version = "2.7.0";
+     pyproject = true;
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      hash = "sha256-G2K2iElEpX2+MhUJq5T9TTswcHXgwurpkaxx7hWtOO0=";
++      hash = "sha256-Ix4Ow7Y86xRmfGe+YPLyxApRjLOLA69gq8gT2iZQX0w=";
+     };
+ 
+     build-system = [
+@@ -44,11 +44,6 @@ let
+       hatch-vcs
+     ];
+ 
+-    postPatch = ''
+-      substituteInPlace pyproject.toml \
+-        --replace-fail ', "setuptools-scm>=8,<10"' ""
+-    '';
+-
+     optional-dependencies = {
+       brotli = if isPyPy then [ brotlicffi ] else [ brotli ];
+       h2 = [ h2 ];
