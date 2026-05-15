@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Autoswitch virtualenv init
-Date: Sun, 26 Apr 2026 17:52:13 +0000
-Message-ID: <501136.r4177236558@nixpkgs.nixlore.dev>
-In-Reply-To: <501136@nixpkgs.nixlore.dev>
-References: <501136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pihole-ftl: fix setup script to add allow and block lists
+Date: Fri, 15 May 2026 19:34:16 +0000
+Message-ID: <501100.r4300879142@nixpkgs.nixlore.dev>
+In-Reply-To: <501100@nixpkgs.nixlore.dev>
+References: <501100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501136#pullrequestreview-4177236558
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501100#pullrequestreview-4300879142
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.changelog` missing
+Approved.
+
+Works
+
+Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
