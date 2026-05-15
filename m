@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.onnxslim: 0.1.92 -> 0.1.93
-Date: Fri, 15 May 2026 04:40:51 +0000
-Message-ID: <520315.patch.05cd483e6e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <520315@nixpkgs.nixlore.dev>
-References: <520315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openscreen: 1.3.0 -> 1.4.0
+Date: Fri, 15 May 2026 04:43:26 +0000
+Message-ID: <520316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520315/commits/05cd483e6e5dff75f736761503ede1778e8c5d80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520316
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/onnxslim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update openscreen from 1.3.0 to 1.4.0
 
-diff --git a/pkgs/development/python-modules/onnxslim/default.nix b/pkgs/development/python-modules/onnxslim/default.nix
-index a73c0f7c833e..279bd91cb8d5 100644
---- a/pkgs/development/python-modules/onnxslim/default.nix
-+++ b/pkgs/development/python-modules/onnxslim/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "onnxslim";
--  version = "0.1.92";
-+  version = "0.1.93";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "inisis";
-     repo = "OnnxSlim";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8X9SYxSDs6j6PaT364WVVPgEcxzyvEBnpE+1gVe0UIE=";
-+    hash = "sha256-RnUBOTRlxtyy2QaAFaAHA664CzLNoBUwfYkhPysYOJo=";
-   };
- 
-   build-system = [
+https://github.com/siddharthvaddem/openscreen/releases/tag/v1.4.0
+
+related tracking issue: https://github.com/NixOS/nixpkgs/issues/521305
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520316
+base-commit: 67fc381c7559d73e5e595441fa3b1bc21a6f195e
