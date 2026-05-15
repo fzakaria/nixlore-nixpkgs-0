@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sway-launcher-desktop: 1.7.0 -> .1.2.1
-Date: Fri, 15 May 2026 00:18:33 +0000
-Message-ID: <520275.patch.e0f6f5f7749d@nixpkgs.nixlore.dev>
-In-Reply-To: <520275@nixpkgs.nixlore.dev>
-References: <520275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macaulay2: add patch to remove bad test on aarch64
+Date: Fri, 15 May 2026 00:21:45 +0000
+Message-ID: <520114.c4455781731@nixpkgs.nixlore.dev>
+In-Reply-To: <520114@nixpkgs.nixlore.dev>
+References: <520114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520275/commits/e0f6f5f7749daaf69166a345429d2381749f2e76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520114#issuecomment-4455781731
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/sway-launcher-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sw/sway-launcher-desktop/package.nix b/pkgs/by-name/sw/sway-launcher-desktop/package.nix
-index f165c917335c..a3260f5642d2 100644
---- a/pkgs/by-name/sw/sway-launcher-desktop/package.nix
-+++ b/pkgs/by-name/sw/sway-launcher-desktop/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sway-launcher-desktop";
--  version = "1.7.0";
-+  version = ".1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "Biont";
-     repo = "sway-launcher-desktop";
-     rev = "v${version}";
--    hash = "sha256-lv1MLPJsJJjm6RLzZXWEz1JO/4EXTQ8wj225Di+98G4=";
-+    hash = "sha256-LG0LKTAmke/7GV5NHLWxv32f28HU88Yp20lNu8C2F10=";
-   };
- 
-   postPatch = ''
+Exactly, I'm testing if `eps = 1e-14` works and if the failure is OpenBLAS-related on the community builder. I'll get back to you tomorrow as it is late night here...
