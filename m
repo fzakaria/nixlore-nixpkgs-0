@@ -1,31 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brush-splat: 0.2.0 -> 0.3.0
-Date: Fri, 15 May 2026 19:48:18 +0000
-Message-ID: <520583.r4300953110@nixpkgs.nixlore.dev>
-In-Reply-To: <520583@nixpkgs.nixlore.dev>
-References: <520583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tev: 2.11.0 -> 2.12.0
+Date: Fri, 15 May 2026 19:48:25 +0000
+Message-ID: <520599.merged.1778874505@nixpkgs.nixlore.dev>
+In-Reply-To: <520599@nixpkgs.nixlore.dev>
+References: <520599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520583#pullrequestreview-4300953110
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 520583`
-Commit: `7b95f9d45427a77c5c60be5e032ed3a62329d60d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brush-splat
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Merged into master as 01d068c1707a24ad7b5f7b4c07a20c9ddc9197ce.
