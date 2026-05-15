@@ -1,35 +1,27 @@
-From: "Artur Taranchiev" <git@in.ewok.email>
+From: "wwmoraes" <wwmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update ewok info
-Date: Fri, 15 May 2026 16:24:53 +0000
-Message-ID: <520543.patch.e6ff5554037c@nixpkgs.nixlore.dev>
-In-Reply-To: <520543@nixpkgs.nixlore.dev>
-References: <520543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.r8127: init at 11.015.00
+Date: Fri, 15 May 2026 16:27:55 +0000
+Message-ID: <520140.rc3249569188@nixpkgs.nixlore.dev>
+In-Reply-To: <520140.rc3249282819@nixpkgs.nixlore.dev>
+References: <520140@nixpkgs.nixlore.dev> <520140.rc3249282819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520543/commits/e6ff5554037ccd2f5c35ea202316fac74ce57dbd
-X-GitHub-Login: ewok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520140#discussion_r3249569188
+X-GitHub-Login: wwmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/r8127/default.nix b/pkgs/os-specific/linux/r8127/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "r8127";
+> +  version = "11.015.00";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "openwrt";
+> +    repo = "rtl8127";
+> +    rev = "refs/tags/${version}";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 065c165477ee..250c0a34ec8f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8535,9 +8535,9 @@
-     email = "evysgarden@protonmail.com";
-   };
-   ewok = {
--    email = "ewok@ewok.ru";
--    github = "ewok-old";
--    githubId = 454695;
-+    email = "github@in.ewok.email";
-+    github = "ewok";
-+    githubId = 125148819;
-     name = "Artur Taranchiev";
-   };
-   ewuuwe = {
+Suggestion applied, thank you.
