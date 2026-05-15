@@ -1,21 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-pack: 0.14.0 -> 0.15.0
-Date: Fri, 15 May 2026 10:39:49 +0000
-Message-ID: <520384.r4297425284@nixpkgs.nixlore.dev>
-In-Reply-To: <520384@nixpkgs.nixlore.dev>
-References: <520384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] officecli: init at 1.0.92
+Date: Fri, 15 May 2026 10:43:42 +0000
+Message-ID: <520336.c4459091925@nixpkgs.nixlore.dev>
+In-Reply-To: <520336@nixpkgs.nixlore.dev>
+References: <520336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520384#pullrequestreview-4297425284
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520336#issuecomment-4459091925
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-diff: https://github.com/wasm-bindgen/wasm-pack/compare/v0.14.0...v0.15.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Changes LGTM. Built fine. Waiting for `nixpkgs-review-gha` to finish before merging.
+Command: `nixpkgs-review pr 520336`
+Commit: `624e5a428cb0cedbd7aeffa7cc6a327f834d2d46`
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- officecli
