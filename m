@@ -1,35 +1,60 @@
 From: "Andras Horvath" <andras.horvath@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add raas
-Date: Fri, 15 May 2026 11:45:29 +0000
-Message-ID: <520410.patch.ecf66af2c565@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] marathon: add package to nixpkgs.
+Date: Fri, 15 May 2026 11:45:30 +0000
+Message-ID: <520410.patch.4a4f5189e0a2@nixpkgs.nixlore.dev>
 In-Reply-To: <520410@nixpkgs.nixlore.dev>
 References: <520410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520410/commits/ecf66af2c565909ecb12bbb8e79b867d7f84dbba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520410/commits/4a4f5189e0a2cf5f998015b89bfa45ea067d24b1
 X-GitHub-Login: raas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Marathon is a workflow runner for long-running workflows.
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ma/marathon/package.nix | 34 ++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ma/marathon/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3a33fef8b98c..e7a16829302d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22651,6 +22651,12 @@
-     github = "Ra77a3l3-jar";
-     githubId = 175424218;
-   };
-+  raas = {
-+    email = "andras.horvath@gmail.com";
-+    github = "raas";
-+    githubId = 126327;
-+    name = "Andras Horvath";
+diff --git a/pkgs/by-name/ma/marathon/package.nix b/pkgs/by-name/ma/marathon/package.nix
+new file mode 100644
+index 000000000000..7e2752f5c304
+--- /dev/null
++++ b/pkgs/by-name/ma/marathon/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitLab,
++  installShellFiles,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "marathon";
++  version = "1.00";
++
++  src = fetchFromGitLab {
++    owner = "andras.horvath1";
++    repo = "marathon";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0z0LrsSQFwoJZlMfEGPZei/dhFwOitfNmc7QBlJ+tiM=";
 +  };
-   raboof = {
-     email = "arnout@bzzt.net";
-     matrix = "@raboof:matrix.org";
++
++  vendorHash = "sha256-U77l3cmqnseVotXw/qJIbL7ZR2UHkKFPddJ8Q6Q37iE=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installManPage marathon.1
++  '';
++
++  meta = {
++    description = "Personal task runner for long-running workflows";
++    homepage = "https://gitlab.com/andras.horvath1/marathon";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ raas ];
++    mainProgram = "marathon";
++  };
++})
