@@ -1,15 +1,15 @@
-From: "taha-yassine" <taha-yassine@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin-desktop: video no longer plays
-Date: Thu, 14 May 2026 23:34:21 +0000
-Message-ID: <519073.c4455585591@nixpkgs.nixlore.dev>
-In-Reply-To: <519073@nixpkgs.nixlore.dev>
-References: <519073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-keystore-server: init at 0.2.0
+Date: Fri, 15 May 2026 00:10:38 +0000
+Message-ID: <519268.c4455733397@nixpkgs.nixlore.dev>
+In-Reply-To: <519268@nixpkgs.nixlore.dev>
+References: <519268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519073#issuecomment-4455585591
-X-GitHub-Login: taha-yassine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519268#issuecomment-4455733397
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix would be to just update to v3 no?
+Could you give more context about the lack of merge? Having trouble following the discussion :( Really excited for this, however!
