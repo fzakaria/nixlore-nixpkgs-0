@@ -1,42 +1,51 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Gigahawk" <Gigahawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: don't restart niri.service on switch
-Date: Fri, 15 May 2026 06:12:50 +0000
-Message-ID: <519740.c4457387357@nixpkgs.nixlore.dev>
-In-Reply-To: <519740@nixpkgs.nixlore.dev>
-References: <519740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photon-geocoder: init at 1.1.0
+Date: Fri, 15 May 2026 06:14:04 +0000
+Message-ID: <520015.c4457394723@nixpkgs.nixlore.dev>
+In-Reply-To: <520015@nixpkgs.nixlore.dev>
+References: <520015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519740#issuecomment-4457387357
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520015#issuecomment-4457394723
+X-GitHub-Login: Gigahawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The two should be merged, which is what's happening on my system. The module is creating a drop-in that gets added to the service defined by the niri package: 
+## `nixpkgs-review` result
 
-```
-$ systemctl --user cat niri --no-pager
-# /etc/systemd/user/niri.service -> /nix/store/fysszlyyxx0rbs28asa52w5pidbvisyw-niri-26.04/share/systemd/user/niri.service
-[Unit]
-Description=A scrollable-tiling Wayland compositor
-BindsTo=graphical-session.target
-Before=graphical-session.target
-Wants=graphical-session-pre.target
-After=graphical-session-pre.target
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Wants=xdg-desktop-autostart.target
-Before=xdg-desktop-autostart.target
+Command: `nixpkgs-review pr 520015`
+Commit: [`e420724910fcaa34cdbd5597d97222c117a1f367`](https://github.com/NixOS/nixpkgs/commit/e420724910fcaa34cdbd5597d97222c117a1f367) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e420724910fcaa34cdbd5597d97222c117a1f367..pull/520015/head))
+Merge: [`a933328e971c0f3c7b961a30246c41f7755e3e3b`](https://github.com/NixOS/nixpkgs/commit/a933328e971c0f3c7b961a30246c41f7755e3e3b)
 
-[Service]
-Slice=session.slice
-Type=notify
-ExecStart=/nix/store/fysszlyyxx0rbs28asa52w5pidbvisyw-niri-26.04/bin/niri --session
+Logs: https://github.com/Gigahawk/nixpkgs-review-gha/actions/runs/25902743608
 
-# /nix/store/5myb9d2pfkbcamz73d33cx0j6nnyh5bq-user-units/niri.service.d/overrides.conf -> /nix/store/qbsrpaj7f8rypnd052k3hcqp3lpi60lk-unit-niri.service/niri.service
-[Unit]
+---
+### `x86_64-linux`
 
-[Service]
-Environment="LOCALE_ARCHIVE=/nix/store/rq8yk29ac4sarsr7gx4l0c6s3a6dkh39-glibc-locales-2.42-61/lib/locale/locale-archive"
-Environment="TZDIR=/nix/store/cxjmhdbpy3bk12jc6lwpmcvlas76a7zm-tzdata-2026a/share/zoneinfo"
-X-RestartIfChanged=false
-```
+  :white_check_mark: 1 package built:
+
+- photon-geocoder
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- photon-geocoder
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- photon-geocoder
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- photon-geocoder
