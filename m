@@ -1,27 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] furmark: 2.3.0.0 -> 2.10.2
-Date: Thu, 14 May 2026 20:26:14 +0000
-Message-ID: <518580.rc3244080731@nixpkgs.nixlore.dev>
-In-Reply-To: <518580.rc3244062729@nixpkgs.nixlore.dev>
-References: <518580@nixpkgs.nixlore.dev> <518580.rc3244062729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godns: 3.3.6 -> 3.4.1
+Date: Fri, 15 May 2026 01:46:51 +0000
+Message-ID: <518713.rc3245303672@nixpkgs.nixlore.dev>
+In-Reply-To: <518713.patch.4221c287b8a7@nixpkgs.nixlore.dev>
+References: <518713@nixpkgs.nixlore.dev> <518713.patch.4221c287b8a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518580#discussion_r3244080731
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518713#discussion_r3245303672
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/furmark/package.nix b/pkgs/by-name/fu/furmark/package.nix
-> @@ -18,38 +19,42 @@ let
+> diff --git a/pkgs/by-name/go/godns/package.nix b/pkgs/by-name/go/godns/package.nix
+> @@ -10,27 +11,45 @@
 > [...]
->      "i686-linux" = {
->        url = "https://gpumagick.com/downloads/files/2024/furmark2/FurMark_${versions.i686-linux}_linux32.zip";
->        hash = "sha256-yXd90FgL3WbTga5x0mXT40BonA2NQtqLzRVzn4s4lLc=";
->      };
->    };
 > +
-> +  is7z =
-> +    (stdenv.hostPlatform.system == "x86_64-linux") || (stdenv.hostPlatform.system == "aarch64-linux");
+>    npmDeps = fetchNpmDeps {
+> -    src = "${finalAttrs.src}/web";
+> -    hash = "sha256-OsYBmDawDUCt/+s5kyOPawMA9BWQwJhd7TQNc55rPlc=";
+> +    src = stdenv.mkDerivation {
+> +      name = "godns-web-src";
+> +      src = "${finalAttrs.src}/web";
+> +      packageLock = ./package-lock.json;
 
-Oh, wait, it is checking for `not i686`, never mind then
+I think this line is redundant because `installPhase` copies `${finalAttrs.packageLock}` instead of `$packageLock`.
