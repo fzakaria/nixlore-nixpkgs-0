@@ -1,19 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-workflows: 1.21.0 -> 1.22.0
-Date: Fri, 15 May 2026 15:35:46 +0000
-Message-ID: <520334.r4299394020@nixpkgs.nixlore.dev>
-In-Reply-To: <520334@nixpkgs.nixlore.dev>
-References: <520334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.r8127: init at 11.015.00
+Date: Fri, 15 May 2026 15:35:59 +0000
+Message-ID: <520140.rc3249284978@nixpkgs.nixlore.dev>
+In-Reply-To: <520140.patch.6365bfda8917@nixpkgs.nixlore.dev>
+References: <520140@nixpkgs.nixlore.dev> <520140.patch.6365bfda8917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520334#pullrequestreview-4299394020
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520140#discussion_r3249284978
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/r8127/default.nix b/pkgs/os-specific/linux/r8127/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  makeFlags = kernelModuleMakeFlags;
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  buildFlags = [ "modules" ];
+> +
+> +  installPhase = ''
 
-Change looks good to me.
+If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
+
+Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
+
+## Examples
+
+### Before
+
+```nix
+  installPhase = ''
+    your commands
+  '';
+```
+
+### After
+
+```nix
+  installPhase = ''
+    runHook preInstall
+
+    your commands
+
+    runHook postInstall
+  '';
+```
+
+Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
