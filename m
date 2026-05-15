@@ -1,29 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-job: 0.5.2 -> 0.6.0
+Subject: [PATCH 1/1] libpq: 18.2 -> 18.4
 Date: Fri, 15 May 2026 07:29:35 +0000
-Message-ID: <520305.c4457909137@nixpkgs.nixlore.dev>
-In-Reply-To: <520305@nixpkgs.nixlore.dev>
-References: <520305@nixpkgs.nixlore.dev>
+Message-ID: <520349.patch.c9b2117da59e@nixpkgs.nixlore.dev>
+In-Reply-To: <520349@nixpkgs.nixlore.dev>
+References: <520349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520305#issuecomment-4457909137
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520349/commits/c9b2117da59ee369e81235b4a19bb66125f51354
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Release Notes:
+https://www.postgresql.org/about/news/postgresql-184-1710-1614-1518-and-1423-released-3297/
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+Security: CVE-2026-6477
+---
+ pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+index 2170f5cb2782..5ea0c5113225 100644
+--- a/pkgs/servers/sql/postgresql/libpq.nix
++++ b/pkgs/servers/sql/postgresql/libpq.nix
+@@ -40,14 +40,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpq";
+-  version = "18.2";
++  version = "18.4";
+ 
+   src = fetchFromGitHub {
+     owner = "postgres";
+     repo = "postgres";
+     # rev, not tag, on purpose: see generic.nix.
+-    rev = "refs/tags/REL_18_2";
+-    hash = "sha256-cvBXxA7/kEwDGxFv/YoZCIh17jzUujrCtfKAmtSxKTw=";
++    rev = "refs/tags/REL_18_4";
++    hash = "sha256-Ac/Dqcj8vjcW3my5vsnKaMiQqTq/HPtUzckJ3SMyrfA=";
+   };
+ 
+   __structuredAttrs = true;
