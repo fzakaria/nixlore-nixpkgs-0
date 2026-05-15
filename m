@@ -1,46 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.248.0 -> 1.249.0
-Date: Fri, 15 May 2026 18:37:03 +0000
-Message-ID: <520586.patch.56ffecfa1067@nixpkgs.nixlore.dev>
-In-Reply-To: <520586@nixpkgs.nixlore.dev>
-References: <520586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelfmark: 1.2.3 -> 1.3.0
+Date: Fri, 15 May 2026 18:40:25 +0000
+Message-ID: <520573.c4462368149@nixpkgs.nixlore.dev>
+In-Reply-To: <520573@nixpkgs.nixlore.dev>
+References: <520573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520586/commits/56ffecfa10674021d9a3efe9f15477f3b7b4bb18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520573#issuecomment-4462368149
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wasm-tools/package.nix b/pkgs/by-name/wa/wasm-tools/package.nix
-index c292251f1bdd..e80e0a1026cf 100644
---- a/pkgs/by-name/wa/wasm-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-tools/package.nix
-@@ -6,20 +6,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasm-tools";
--  version = "1.248.0";
-+  version = "1.249.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-B0G+k5RI7j1J0G4l2lcpA6iTTNUmjQOOwi3zij0Ww+c=";
-+    hash = "sha256-8YIFzaJ10ll4ESVsQWf3hRPBNpgBGFvEdDbwbJ7PsI4=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
- 
--  cargoHash = "sha256-yMp8AWcWfxTXq4eIekuPhgOdMbuoscck+r0O01cC+AA=";
-+  cargoHash = "sha256-CuSLE6AwslD0SWQALAY3TTuDCKAbl6w6l5x6CwXaqcM=";
-   cargoBuildFlags = [
-     "--package"
-     "wasm-tools"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520573 --additional-package shelfmark.tests`
+Commit: [`dbcfe7fce188782fbc9e539cae005ae069d71c64`](https://github.com/NixOS/nixpkgs/commit/dbcfe7fce188782fbc9e539cae005ae069d71c64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbcfe7fce188782fbc9e539cae005ae069d71c64..pull/520573/head))
+Merge: [`1b30d76387c8f1181a46abc53cceeb22639a34c2`](https://github.com/NixOS/nixpkgs/commit/1b30d76387c8f1181a46abc53cceeb22639a34c2)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25934067425
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- shelfmark
+- shelfmark.tests.shelfmark
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- shelfmark.tests.shelfmark
+
+  :white_check_mark: 1 package built:
+
+- shelfmark
