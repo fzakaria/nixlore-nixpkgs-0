@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.2.5 -> 1.2.6
-Date: Fri, 15 May 2026 21:57:02 +0000
-Message-ID: <520621.merged.1778882222@nixpkgs.nixlore.dev>
-In-Reply-To: <520621@nixpkgs.nixlore.dev>
-References: <520621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.62.0 -> 2.63.0
+Date: Fri, 15 May 2026 21:57:20 +0000
+Message-ID: <520606.r4301627432@nixpkgs.nixlore.dev>
+In-Reply-To: <520606@nixpkgs.nixlore.dev>
+References: <520606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520621
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520606#pullrequestreview-4301627432
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cea29558006cf6201fa22fac66f8fe46f3088bf.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
