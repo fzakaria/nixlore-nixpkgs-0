@@ -1,52 +1,60 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove toschmidt
-Date: Fri, 15 May 2026 15:01:53 +0000
-Message-ID: <520518.patch.fc30fae3af15@nixpkgs.nixlore.dev>
-In-Reply-To: <520518@nixpkgs.nixlore.dev>
-References: <520518@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_claude-usage-tracker_3.0.3_=E2=86=92_3.1.1?=
+Date: Fri, 15 May 2026 15:04:17 +0000
+Message-ID: <520519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520518/commits/fc30fae3af156930a9efd82c0dde6cff5b0afaa9
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520519
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        | 6 ------
- pkgs/by-name/ma/mailspring/package.nix | 5 +----
- 2 files changed, 1 insertion(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 065c165477ee..2cb02af91132 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28091,12 +28091,6 @@
-     githubId = 50843046;
-     name = "tornax";
-   };
--  toschmidt = {
--    email = "tobias.schmidt@in.tum.de";
--    github = "toschmidt";
--    githubId = 27586264;
--    name = "Tobias Schmidt";
--  };
-   totalchaos = {
-     email = "basil.keeler@outlook.com";
-     github = "totalchaos05";
-diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
-index 368ce147f253..9367f14ef4cc 100644
---- a/pkgs/by-name/ma/mailspring/package.nix
-+++ b/pkgs/by-name/ma/mailspring/package.nix
-@@ -17,10 +17,7 @@ let
-       Mailspring's sync engine runs locally, but its source is not open.
-     '';
-     mainProgram = "mailspring";
--    maintainers = with lib.maintainers; [
--      toschmidt
--      wrench-exile-legacy
--    ];
-+    maintainers = with lib.maintainers; [ wrench-exile-legacy ];
-     platforms = [
-       "x86_64-linux"
-       "aarch64-darwin"
+- Unstable (26.05)
+
+### Package name
+
+claude
+
+### Upstream version
+
+3.1.1
+
+### Nixpkgs version
+
+3.0.3
+
+### Changelog
+
+https://github.com/hamed-elfayome/Claude-Usage-Tracker/releases/tag/v3.1.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Myzel394 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/520519
