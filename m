@@ -1,49 +1,48 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fleet has a Windows MDM management endpoint authentication bypass
-Date: Fri, 15 May 2026 13:46:02 +0000
-Message-ID: <520451@nixpkgs.nixlore.dev>
+Subject: Fleet server may terminate unexpectedly when handling certain gRPC requests
+Date: Fri, 15 May 2026 13:46:04 +0000
+Message-ID: <520452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520452
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-23998](https://nvd.nist.gov/vuln/detail/CVE-2026-23998)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1560)
-- affected package maintainers: cc @LeSuisse, @asauzeau
+- [CVE-2026-26062](https://nvd.nist.gov/vuln/detail/CVE-2026-26062)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1561)
 
 ## Description
 
-Fleet is open source device management software. Prior to version 4.81.0, a vulnerability in Fleet’s Windows MDM management endpoint could allow requests to be processed without proper client certificate validation. In certain circumstances, this could allow an attacker to impersonate an enrolled Windows device and retrieve sensitive configuration data. Fleet’s Windows MDM management endpoint relies on mutual TLS (mTLS) client certificates to authenticate enrolled devices. In affected versions, requests that did not present a client certificate could be incorrectly treated as trusted. As a result, an attacker with prior knowledge of a valid enrolled device identifier could potentially impersonate that device and receive configuration payloads intended for it. These payloads may contain sensitive information such as Wi-Fi or VPN configuration data, certificates, or other secrets delivered through MDM profiles. This issue does not allow enrollment of new devices, administrative access to Fleet, or compromise of the Fleet control plane. Impact is limited to the targeted Windows device. Version 4.81.0 contains a patch. If an immediate upgrade is not possible, affected Fleet users should temporarily disable Windows MDM.
+Fleet is open source device management software. Prior to version 4.81.0, Fleet contained a denial-of-service (DoS) issue in the gRPC Launcher `PublishLogs` endpoint. In affected versions, certain unexpected input values were not handled gracefully, which could cause the Fleet server process to terminate while processing an authenticated request from an enrolled Launcher host. An authenticated attacker with access to any enrolled Launcher node key could cause an immediate and complete denial of service by sending a single gRPC request to the `PublishLogs` endpoint. This vulnerability impacts availability only. There is no exposure of sensitive data, no authentication bypass, no privilege escalation, and no integrity impact. Version 4.81.0 contains a patch. If upgrading immediately is not possible, the following mitigations can reduce exposure.  Restrict network access to the Fleet gRPC endpoint where feasible (for example, limiting inbound access to known host IP ranges); deploy Fleet behind infrastructure that terminates or filters gRPC traffic if Launcher log ingestion is not required; and/or monitor for repeated Fleet process crashes or unexpected restarts indicating potential exploitation.
 
 ## References
 
-- [https://github.com/fleetdm/fleet/security/advisories/GHSA-2rc4-7jc6-qffh](https://github.com/fleetdm/fleet/security/advisories/GHSA-2rc4-7jc6-qffh) (`x_refsource_CONFIRM`)
+- [https://github.com/fleetdm/fleet/security/advisories/GHSA-x67p-9m2r-fxqv](https://github.com/fleetdm/fleet/security/advisories/GHSA-x67p-9m2r-fxqv) (`x_refsource_CONFIRM`)
 - [https://github.com/fleetdm/fleet/releases/tag/fleet-v4.81.0](https://github.com/fleetdm/fleet/releases/tag/fleet-v4.81.0) (`x_refsource_MISC`)
 
-**8.2 HIGH** | CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -62,4 +61,4 @@ Affected packages
 - `fleet` (4.82.2@nixos-25.11, 4.82.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/520451
+GitHub: https://github.com/NixOS/nixpkgs/issues/520452
