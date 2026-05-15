@@ -1,50 +1,54 @@
-From: "alemonmk" <alemonmk@users.noreply.github.com>
+From: "Lemon Lam" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [Backport release-25.11] warpgate: 0.18.0 -> 0.23.4
-Date: Fri, 15 May 2026 11:10:51 +0000
-Message-ID: <520399@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] warpgate: 0.18.0 -> 0.19.0
+Date: Fri, 15 May 2026 11:10:52 +0000
+Message-ID: <520399.patch.a916c01d87ff@nixpkgs.nixlore.dev>
+In-Reply-To: <520399@nixpkgs.nixlore.dev>
+References: <520399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520399/commits/a916c01d87ffa06b36c0382a975a8172369921b5
 X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #520120.
+Upstream fixed dependency issue, nodejs v22 still works fine, so removing the fix from npmFlags.
 
-cc @NyCodeGHG, thanks.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 51d26cc134a74881200e613d2df82affca637d20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520399
-base-commit: d45fad4ca1cd35689f41a0da75d0f7fe965ebca7
+ pkgs/by-name/wa/warpgate/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
+index c48ec8265167..581f563e04e6 100644
+--- a/pkgs/by-name/wa/warpgate/package.nix
++++ b/pkgs/by-name/wa/warpgate/package.nix
+@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage (
+ 
+       patches = [ ./web-ui-package-json.patch ];
+ 
+-      npmDepsHash = "sha256-jgsNF93DkEVgPGzdi192HKoSHPYhdrtog28jZvOLK6E=";
++      npmDepsHash = "sha256-bsVlE0uOJu3JRAn5Hjt2PUhpgJXbQBUKO+6nl0EZkyc=";
+ 
+       nativeBuildInputs = [ openapi-generator-cli ];
+ 
+@@ -35,16 +35,16 @@ rustPlatform.buildRustPackage (
+   in
+   {
+     pname = "warpgate";
+-    version = "0.18.0";
++    version = "0.19.0";
+ 
+     src = fetchFromGitHub {
+       owner = "warp-tech";
+       repo = "warpgate";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-GLY/VGEKB6gFNTbBlbhpmqQZ62pk2wd6JwWwy4Tz0FE=";
++      hash = "sha256-PBDAZDoCFwrO1/zfQwy1MOhDDx4xHHOSvKsIYk2ayM8=";
+     };
+ 
+-    cargoHash = "sha256-hwAtj8tTDsYgzuDobMg97wepKKIpohSVClyRiaDd+8w=";
++    cargoHash = "sha256-8m2NznKIME1UywQxmaQm+TJhhro095oU0WM7JxIyMxU=";
+ 
+     patches = [
+       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
