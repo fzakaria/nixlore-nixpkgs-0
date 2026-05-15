@@ -1,69 +1,28 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] motus: init at 0.4.0
-Date: Fri, 15 May 2026 07:51:11 +0000
-Message-ID: <516408.rc3246714661@nixpkgs.nixlore.dev>
-In-Reply-To: <516408.patch.8673085b0311@nixpkgs.nixlore.dev>
-References: <516408@nixpkgs.nixlore.dev> <516408.patch.8673085b0311@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 07:53:19 +0000
+Message-ID: <516408.r4296385435@nixpkgs.nixlore.dev>
+In-Reply-To: <516408@nixpkgs.nixlore.dev>
+References: <516408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516408#discussion_r3246714661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516408#pullrequestreview-4296385435
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/motus/package.nix b/pkgs/by-name/mo/motus/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    description = "Dead simple password generator";
-> +    homepage = "https://github.com/oleiade/motus";
-> +    changelog = "https://github.com/oleiade/motus/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.agpl3Only;
-> +    maintainers = with lib.maintainers; [ britter ];
-> +    mainProgram = "motus";
-> +  };
-> +})
+Approved.
 
-```suggestion
-rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "motus";
-  version = "0.4.0";
+Hello,
 
-  __structuredAttrs = true;
+Thank you for your contribution.
 
-  src = fetchFromGitHub {
-    owner = "oleiade";
-    repo = "motus";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-lMNXg6YYTxAycxOiVtBGrSHpccLwerIQcY25K/NkqMo=";
-  };
+One small remark:
+While there's no strict and formal rules when it comes to attribute order, it would be nice for next time to have them sorted in the most logical way. Reading them line by line should be like reading a story.
 
-  cargoHash = "sha256-6MKEHnB2MJVB4cNvz3JYlhuzxhzsA+Pq5OkpLNoAEyU=";
+This facilitates the work of reviewers and reduce the eye strain when reviewing multiple PRs in a row.
 
-  # The CLI crate version was not bumped to match the v0.4.0 release tag:
-  # https://github.com/oleiade/motus/issues/58
-  postPatch = ''
-    substituteInPlace crates/motus-cli/src/main.rs \
-      --replace-fail '#[command(version = "0.3.1")]' '#[command(version = "${finalAttrs.version}")]'
-  '';
+Thank you!
 
-  buildAndTestSubdir = "crates/motus-cli";
-  buildNoDefaultFeatures = !withClipboard;
-
-  buildInputs = lib.optionals (withClipboard && stdenv.hostPlatform.isLinux) [ libxcb ];
-
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
-
-  passthru.updateScript = nix-update-script { };
-
-  meta = {
-    description = "Dead simple password generator";
-    homepage = "https://github.com/oleiade/motus";
-    changelog = "https://github.com/oleiade/motus/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.agpl3Only;
-    maintainers = with lib.maintainers; [ britter ];
-    mainProgram = "motus";
-  };
-})
-```
+Reviewed-by: drupol <drupol@users.noreply.github.com>
