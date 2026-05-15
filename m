@@ -1,37 +1,42 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "Xeravus" <Xeravus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctune: 1.3.9 -> 1.3.10
-Date: Fri, 15 May 2026 01:54:54 +0000
-Message-ID: <520295.c4456208559@nixpkgs.nixlore.dev>
-In-Reply-To: <520295@nixpkgs.nixlore.dev>
-References: <520295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cf-xarray: 0.11.0 -> 0.11.1
+Date: Fri, 15 May 2026 01:57:21 +0000
+Message-ID: <520255.c4456220260@nixpkgs.nixlore.dev>
+In-Reply-To: <520255@nixpkgs.nixlore.dev>
+References: <520255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520295#issuecomment-4456208559
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520255#issuecomment-4456220260
+X-GitHub-Login: Xeravus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 520295`
-Commit: [`a633de4d6eb63d4898c1a36233d69b69728ec955`](https://github.com/NixOS/nixpkgs/commit/a633de4d6eb63d4898c1a36233d69b69728ec955) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a633de4d6eb63d4898c1a36233d69b69728ec955..pull/520295/head))
-Merge: [`31e86d7eb620a6322ff051252e5183241ad7a563`](https://github.com/NixOS/nixpkgs/commit/31e86d7eb620a6322ff051252e5183241ad7a563)
-
-Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/25895907297
+Command: `nixpkgs-review pr 520255`
+Commit: `f6c0b8761011d4e3487ca985b9996cece43cbd11`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 16 packages built:
 
-- ctune
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ctune
+- python313Packages.cf-xarray
+- python313Packages.cf-xarray.dist
+- python313Packages.qcodes
+- python313Packages.qcodes-contrib-drivers
+- python313Packages.qcodes-contrib-drivers.dist
+- python313Packages.qcodes.dist
+- python313Packages.xclim
+- python313Packages.xclim.dist
+- python314Packages.cf-xarray
+- python314Packages.cf-xarray.dist
+- python314Packages.qcodes
+- python314Packages.qcodes-contrib-drivers
+- python314Packages.qcodes-contrib-drivers.dist
+- python314Packages.qcodes.dist
+- python314Packages.xclim
+- python314Packages.xclim.dist
