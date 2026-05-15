@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovimUtils.buildNeovimPlugin: fix lua c modules
-Date: Fri, 15 May 2026 10:25:02 +0000
-Message-ID: <519733.rc3247516683@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 10:32:21 +0000
+Message-ID: <519733.rc3247552033@nixpkgs.nixlore.dev>
 In-Reply-To: <519733.rc3245042513@nixpkgs.nixlore.dev>
 References: <519733@nixpkgs.nixlore.dev> <519733.rc3245042513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519733#discussion_r3247516683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519733#discussion_r3247552033
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,11 @@ Content-Transfer-Encoding: 8bit
 > -    '';
 > +    luarocksConfig = {
 
-lib_modules_path and lua_modules_path only take strings. I don't need to recursively update, the only valid thing I could overwrite would be a string.
+> We add luarocks packages' modules to the LUA_CPATH/LUA_PATH so Neovim can find them them when if they've not on the runtimepath.
+> Does that get lost when converting them to Neovim plugins?
 
-If lib_modules_path and lua_modules_path could optionally be nested further, or I was overriding a set within luarocksConfig, then yes.
+we do a search of the packpath for propagatedBuildInputs and add them to lua path but I am not sure if we update cpath at that time or not, but it wasn't working unless I moved them. That stuff should at least continue working the same way it had though.
+
+Also, wasnt there a `_addToLuaPath` call somewhere in the wrapper? I can't seem to find it now?
+
+So, like, actually, we might not be doing that anymore at all? Regardless, even with that (my wrapper still has that) it wasnt working.
