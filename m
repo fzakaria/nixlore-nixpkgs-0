@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/immich: include DB port in Postgres DB_URL for unix socket
-Date: Thu, 14 May 2026 00:28:55 +0000
-Message-ID: <481056.r4286311648@nixpkgs.nixlore.dev>
-In-Reply-To: <481056@nixpkgs.nixlore.dev>
-References: <481056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usb-modeswitch: fix systemd service
+Date: Fri, 15 May 2026 17:49:54 +0000
+Message-ID: <481179.r4300169682@nixpkgs.nixlore.dev>
+In-Reply-To: <481179@nixpkgs.nixlore.dev>
+References: <481179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481056#pullrequestreview-4286311648
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481179#pullrequestreview-4300169682
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+working, thanks!
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: znaniye <znaniye@users.noreply.github.com>
