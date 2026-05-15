@@ -1,44 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpq: 18.2 -> 18.4
-Date: Fri, 15 May 2026 07:29:35 +0000
-Message-ID: <520349.patch.c9b2117da59e@nixpkgs.nixlore.dev>
-In-Reply-To: <520349@nixpkgs.nixlore.dev>
-References: <520349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: security patches of 2026-05-14
+Date: Fri, 15 May 2026 07:30:36 +0000
+Message-ID: <520239.c4457916214@nixpkgs.nixlore.dev>
+In-Reply-To: <520239@nixpkgs.nixlore.dev>
+References: <520239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520349/commits/c9b2117da59ee369e81235b4a19bb66125f51354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520239#issuecomment-4457916214
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://www.postgresql.org/about/news/postgresql-184-1710-1614-1518-and-1423-released-3297/
-
-Security: CVE-2026-6477
----
- pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-index 2170f5cb2782..5ea0c5113225 100644
---- a/pkgs/servers/sql/postgresql/libpq.nix
-+++ b/pkgs/servers/sql/postgresql/libpq.nix
-@@ -40,14 +40,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpq";
--  version = "18.2";
-+  version = "18.4";
- 
-   src = fetchFromGitHub {
-     owner = "postgres";
-     repo = "postgres";
-     # rev, not tag, on purpose: see generic.nix.
--    rev = "refs/tags/REL_18_2";
--    hash = "sha256-cvBXxA7/kEwDGxFv/YoZCIh17jzUujrCtfKAmtSxKTw=";
-+    rev = "refs/tags/REL_18_4";
-+    hash = "sha256-Ac/Dqcj8vjcW3my5vsnKaMiQqTq/HPtUzckJ3SMyrfA=";
-   };
- 
-   __structuredAttrs = true;
+I opened #520349 for the `libpq` part of this.
