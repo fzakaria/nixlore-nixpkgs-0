@@ -1,32 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geoarrow-rust: init at 0.6.1
-Date: Fri, 15 May 2026 08:35:03 +0000
-Message-ID: <519849.rc3246919905@nixpkgs.nixlore.dev>
-In-Reply-To: <519849.patch.9eabe4215e06@nixpkgs.nixlore.dev>
-References: <519849@nixpkgs.nixlore.dev> <519849.patch.9eabe4215e06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiri: 0.8.0 -> 0.8.1
+Date: Fri, 15 May 2026 09:10:22 +0000
+Message-ID: <520000.r4296889783@nixpkgs.nixlore.dev>
+In-Reply-To: <520000@nixpkgs.nixlore.dev>
+References: <520000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519849#discussion_r3246919905
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520000#pullrequestreview-4296889783
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geoarrow-rust/default.nix b/pkgs/development/python-modules/geoarrow-rust/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +      __structuredAttrs = true;
-> +
-> +      nativeBuildInputs = with rustPlatform; [
-> +        cargoSetupHook
-> +        maturinBuildHook
-> +      ];
-> +
-> +      postPatch = ''
+Approved.
 
-```suggestion
-      # Fix version mismatch between python and rust package
-      # https://github.com/geoarrow/geoarrow-rs/pull/1443
-      postPatch = ''
-```
-(or something like that)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520000`
+Commit: `5b82a03445b7aad96b791d5f8634538428c39313`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chiri
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
