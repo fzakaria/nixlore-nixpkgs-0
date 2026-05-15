@@ -1,15 +1,32 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shiru: init at 6.6.0
-Date: Sat, 09 May 2026 21:58:11 +0000
-Message-ID: <467929.merged.1778363891@nixpkgs.nixlore.dev>
-In-Reply-To: <467929@nixpkgs.nixlore.dev>
-References: <467929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicale: allow setting the user on service.radicale
+Date: Fri, 15 May 2026 17:45:26 +0000
+Message-ID: <468049.c4461969610@nixpkgs.nixlore.dev>
+In-Reply-To: <468049@nixpkgs.nixlore.dev>
+References: <468049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467929
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468049#issuecomment-4461969610
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7482cd1454eb629b379cc4d8e363d1d72f5b7594.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468049 --additional-package nixosTests.radicale`
+Commit: `070e821be46816bec0639e4f37983ca5ead713bd`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.radicale
