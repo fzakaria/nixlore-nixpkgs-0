@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] versatiles: 4.0.0 -> 4.1.0
-Date: Fri, 15 May 2026 03:27:18 +0000
-Message-ID: <520303.patch.56cf7052a691@nixpkgs.nixlore.dev>
-In-Reply-To: <520303@nixpkgs.nixlore.dev>
-References: <520303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wandb: 0.26.1 -> 0.27.0; python3Packages.cwsandbox: init at 0.23.0
+Date: Fri, 15 May 2026 03:30:06 +0000
+Message-ID: <520058.rc3245697540@nixpkgs.nixlore.dev>
+In-Reply-To: <520058.rc3244074529@nixpkgs.nixlore.dev>
+References: <520058@nixpkgs.nixlore.dev> <520058.rc3244074529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520303/commits/56cf7052a691dba1ca75279143417035d7c4e0dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520058#discussion_r3245697540
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/versatiles/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+> @@ -120,13 +121,15 @@ let
+> [...]
+>  
+>      # The original build script renames the library:
+>      # https://github.com/wandb/wandb/blob/v0.26.0/parquet-rust-wrapper/build.sh#L37-L68
+>      postInstall = ''
+>        mv $out/lib/libarrow_rs_wrapper${sharedLibrary} $out/lib/${libRustParquet}
+>      '';
+> +
+> +    __darwinAllowLocalNetworking = true;
 
-diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
-index cf41bac15e9f..34519c00bb94 100644
---- a/pkgs/by-name/ve/versatiles/package.nix
-+++ b/pkgs/by-name/ve/versatiles/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "versatiles";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "versatiles-org";
-     repo = "versatiles-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WqR0q9e19SoG4QBAPIa/sPSFCwpegbprQ6QCzzEUsVU=";
-+    hash = "sha256-U83jh74h1GKb6JKO62mDfDa8monknUqQ33oXlC6E6Q0=";
-   };
- 
--  cargoHash = "sha256-sj2mvty9GLKOJF3W6lNHrUnWaDEcAyB0vf5Pe5hlWsI=";
-+  cargoHash = "sha256-yD4oBrk8GaI9E7Lq1Z45yqFTpRnLgNXq6CyzzV7Z/0Q=";
- 
-   nativeBuildInputs = [
-     pkg-config
+ah gotcha, thanks. didn't realize this was common
