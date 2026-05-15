@@ -1,40 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octodns-providers.ddns: 0.3.0 -> 0.4.0
-Date: Fri, 15 May 2026 22:00:22 +0000
-Message-ID: <520637.patch.4174b4344f68@nixpkgs.nixlore.dev>
-In-Reply-To: <520637@nixpkgs.nixlore.dev>
-References: <520637@nixpkgs.nixlore.dev>
+Subject: alvr: should use the alvr patches of ffmpeg.
+Date: Fri, 15 May 2026 22:02:08 +0000
+Message-ID: <520638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520637/commits/4174b4344f6892c19d66e8cc68561c2a69b1604a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520638
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd4980ac52a12e44333cc096f135ea45e1aeb864)
----
- pkgs/by-name/oc/octodns/providers/ddns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/oc/octodns/providers/ddns/package.nix b/pkgs/by-name/oc/octodns/providers/ddns/package.nix
-index 73fedba61b34..581546812cf8 100644
---- a/pkgs/by-name/oc/octodns/providers/ddns/package.nix
-+++ b/pkgs/by-name/oc/octodns/providers/ddns/package.nix
-@@ -9,14 +9,14 @@
- }:
- buildPythonPackage rec {
-   pname = "octodns-ddns";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "octodns";
-     repo = "octodns-ddns";
-     tag = "v${version}";
--    hash = "sha256-aIXRlQeh8GpbqxvgTSngFGpQt01K61Z7sVdAgIs7bkM=";
-+    hash = "sha256-mHcm2MlQUVju3+3aQ3DVaMvg5WmDUi5+4zgAEQP3kiA=";
-   };
- 
-   build-system = [
+- Unstable (26.05)
+
+### Describe the bug
+
+https://github.com/alvr-org/ALVR/wiki/Building-From-Source
+
+### Steps to reproduce
+
+NaN
+
+### Expected behaviour
+
+Uses the patches: https://github.com/alvr-org/ALVR/tree/master/alvr/xtask/patches
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+I want to fix it and add this issue to keep up on problems for me relating to ALVR.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.7, NixOS, 26.05 (Yarara), 26.05.20260510.da5ad66`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/vp1i814m5cqfzh22bl76s1k9bc8iikkv-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/520638
