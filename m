@@ -1,23 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 2.7.2 -> 4.0.4
-Date: Thu, 14 May 2026 20:34:14 +0000
-Message-ID: <474813.c4454514630@nixpkgs.nixlore.dev>
-In-Reply-To: <474813@nixpkgs.nixlore.dev>
-References: <474813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadps4: 0.13.0 -> 0.15.0, shadps4-qtlauncher: init at 224
+Date: Fri, 15 May 2026 16:07:58 +0000
+Message-ID: <474696.rc3249461518@nixpkgs.nixlore.dev>
+In-Reply-To: <474696.r4299591472@nixpkgs.nixlore.dev>
+References: <474696@nixpkgs.nixlore.dev> <474696.r4299591472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474813#issuecomment-4454514630
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696#discussion_r3249461518
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hey all 👋 are there any plans to merge this?
+> diff --git a/pkgs/by-name/sh/shadps4-qt/package.nix b/pkgs/by-name/sh/shadps4-qt/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  fmt,
+> +  sdl3,
+> +  toml11,
+> +
+> +  shadps4,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "shadps4-qt";
 
-last time i looked into it, it would break ruby 3.3
-
-if you want latest bundler just use bundler from latest ruby 
-
-```
-lib.getExe' ruby_4_0 "bundler"
-```
+Can we rename it to `shadps4-qtlauncher` to match upstream repo name?
