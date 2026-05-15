@@ -1,22 +1,15 @@
 From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] telemt: skip flaky tests
-Date: Fri, 15 May 2026 16:28:16 +0000
-Message-ID: <519998.rc3249570897@nixpkgs.nixlore.dev>
-In-Reply-To: <519998.patch.5e60dab3d83e@nixpkgs.nixlore.dev>
-References: <519998@nixpkgs.nixlore.dev> <519998.patch.5e60dab3d83e@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 16:28:24 +0000
+Message-ID: <519998.r4299717757@nixpkgs.nixlore.dev>
+In-Reply-To: <519998@nixpkgs.nixlore.dev>
+References: <519998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519998#discussion_r3249570897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519998#pullrequestreview-4299717757
 X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/telemt/package.nix b/pkgs/by-name/te/telemt/package.nix
-> @@ -16,10 +16,18 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoHash = "sha256-x5/SLSlYeGx40oXj/I/5zvyTNgSBwKsA33OwVIq9LGw=";
->  
-> +  checkFlags = [
-
-We still need them for Linux, right?
+Changes requested.
