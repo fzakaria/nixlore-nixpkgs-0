@@ -1,56 +1,32 @@
-From: "wfdewith" <wfdewith@users.noreply.github.com>
+From: "Wim de With" <wf@dewith.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix various Prometheus exporter tests
-Date: Fri, 15 May 2026 11:12:15 +0000
-Message-ID: <520400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.prometheus-exporters.lnd: fix race condition in post start
+Date: Fri, 15 May 2026 11:12:16 +0000
+Message-ID: <520400.patch.89b91ea6e3e3@nixpkgs.nixlore.dev>
+In-Reply-To: <520400@nixpkgs.nixlore.dev>
+References: <520400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520400/commits/89b91ea6e3e3b85c8da6afedd4bfb11851b2b6ce
 X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `nixosTests.prometheus-exporters.varnish`: fix state dir in test
-
-This still depended on the old behavior for Varnish, as was fixed in 0640622eb1fb.
-
-### `nixosTests.prometheus-exporters.lnd`: fix race condition in post start
-
-The `lnd` service does not write the TLS certificates immediately, which causes the `curl` command in the post start script to fail.
-
-ZHF: #516381
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The lnd service does not write the TLS certificates immediately, which
+causes the curl command in the post start script to fail.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520400
-base-commit: 9d783a626c09476d44108c6ae3dffa649335f44e
+ nixos/tests/prometheus-exporters.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 952bc1da58e4..ed6bf66404a8 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -815,6 +815,7 @@ let
+           };
+           # initialize wallet, creates macaroon needed by exporter
+           systemd.services.lnd.postStart = ''
++            until [ -f /var/lib/lnd/tls.cert ]; do sleep 1; done
+             ${pkgs.curl}/bin/curl \
+               --retry 20 \
+               --retry-delay 1 \
