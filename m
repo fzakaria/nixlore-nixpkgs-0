@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringboard: 0.14.0-unstable-2026-01-19 -> 0.16.2
-Date: Fri, 15 May 2026 09:58:07 +0000
-Message-ID: <520197.c4458814011@nixpkgs.nixlore.dev>
-In-Reply-To: <520197@nixpkgs.nixlore.dev>
-References: <520197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-05-14
+Date: Fri, 15 May 2026 09:58:52 +0000
+Message-ID: <520380.merged.1778839132@nixpkgs.nixlore.dev>
+In-Reply-To: <520380@nixpkgs.nixlore.dev>
+References: <520380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520197#issuecomment-4458814011
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520380
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 Could you have a look at the changes in the test?
+Merged into release-25.11 as 7c28f7b4eed512ee8eabb08da341db4dff12ad6b.
