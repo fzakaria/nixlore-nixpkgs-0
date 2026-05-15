@@ -1,69 +1,188 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/{review,reviewed}: hand off review metadata via artifact
-Date: Fri, 15 May 2026 15:23:22 +0000
-Message-ID: <520522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/{review,reviewed}: hand off review metadata via artifact
+Date: Fri, 15 May 2026 15:23:23 +0000
+Message-ID: <520522.patch.0589ad0939bf@nixpkgs.nixlore.dev>
+In-Reply-To: <520522@nixpkgs.nixlore.dev>
+References: <520522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520522/commits/0589ad0939bf5e888a45304be25223de84104824
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
-The old re-discovery approach in review.yml has two stacked races:
-
-Race 1: `listPullRequestsAssociatedWithCommit` against our repo for a fork PR's head SHA is unreliable. It can return nothing, unrelated PRs, or the correct PR, depending on whether the commit has reached a branch in our repo (usually only post-merge).
-
-Race 2: `listReviews` on a just-submitted review may not include it yet due to listing lag.
-
-Both need to resolve within ~30s; losing either silently no-ops. That's why EYES on review-body merge commands never worked for fork PRs, and dismissed-CI-review minimization was hit-or-miss.
-
-## Example failures in production
-- [Merge bot on r-ryantm's PR](https://redirect.github.com/NixOS/nixpkgs/pull/519475#pullrequestreview-4274628508) (Notice how there is no EYES reaction from `nixpkgs-ci`)
-- [Another merge bot on r-ryantm PR](https://redirect.github.com/NixOS/nixpkgs/pull/515727#pullrequestreview-4214561544) (Same symptom)
-- [`github-actions[bot]`'s review failed to be minimized (1)](https://redirect.github.com/NixOS/nixpkgs/pull/516164#pullrequestreview-4216626701) (Notice how `@Scrumplex` dismissed the review but it did not get minimized)
-- [`github-actions[bot]`'s review failed to be minimized (2)](https://redirect.github.com/NixOS/nixpkgs/pull/516232#pullrequestreview-4216834788) (Again, dismissed by `@marcin-serwin` but no minimization happens)
-
-## The dance around this
-Instead of relying on GitHub's API, we ship the data that `review.yml` needs from `reviewed.yml` in the form of an artifact that `review.yml` can pick up (via workflow_run hand-off) and use. This gives us 100% correctness and decouples us from the unstable API.
-
-## Little note
-TBH this is only a consistency fix and isn't really important in terms of nixpkgs' functionality, but I find that it sometimes annoys me, so I'm here to propose a fix. This somehow took my entire day since the failure mode is so specific that I had to replicate the nixpkgs CI environment, but with that aside, this works in my CI testing repo. I am happy to fix if I missed anything, just tell me!
-
-Oh, and in terms of artifacts, I think it's pretty insignificant because the size is very small and I've set the retention to only 1 day.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520522
-base-commit: 1ae433e151aebe9bb24702830af80b6812333042
+ .github/workflows/review.yml   | 104 ++++++++++++++++++---------------
+ .github/workflows/reviewed.yml |  23 ++++++++
+ 2 files changed, 81 insertions(+), 46 deletions(-)
+
+diff --git a/.github/workflows/review.yml b/.github/workflows/review.yml
+index 63e2b840e622..f83fe77e0d6d 100644
+--- a/.github/workflows/review.yml
++++ b/.github/workflows/review.yml
+@@ -6,9 +6,11 @@ on:
+       - Reviewed
+     types: [completed]
+ 
+-# This is used as fallback without app only.
++# The pull-requests permission is used as fallback without app only.
+ # This happens when testing in forks without setting up that app.
++# The actions permission is always used.
+ permissions:
++  actions: read # downloading the review-info artifact
+   pull-requests: write # minimizing dismissed reviews and adding reactions
+ 
+ defaults:
+@@ -19,6 +21,7 @@ jobs:
+   process:
+     runs-on: ubuntu-slim
+     timeout-minutes: 2
++    if: github.event.workflow_run.conclusion == 'success'
+     steps:
+       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+         with:
+@@ -35,58 +38,67 @@ jobs:
+           private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+           permission-pull-requests: write
+ 
++      # Grab artifact generated by reviewed.yml for the logic below.
++      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
++        with:
++          name: review-info.json
++          run-id: ${{ github.event.workflow_run.id }}
++          github-token: ${{ github.token }}
++
+       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+         with:
+           github-token: ${{ steps.app-token.outputs.token || github.token }}
+           retries: 3
+           script: |
++            const fs = require('fs')
+             const { handleMergeComment } = require('./ci/github-script/merge.js')
+ 
+-            // PRs from forks don't have any PRs associated by default.
+-            // Thus, we request the PR number with an API call *to* the fork's repo.
+-            // Multiple pull requests can be open from the same head commit, either via
+-            // different base branches or head branches.
+-            const { head_repository, head_sha, repository } = context.payload.workflow_run
+-            await Promise.all(
+-              (await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
+-                owner: head_repository.owner.login,
+-                repo: head_repository.name,
+-                commit_sha: head_sha
+-              }))
+-              .filter(pull_request => pull_request.base.repo.id == repository.id)
+-              .map(async (pull_request) =>
+-                Promise.all(
+-                  (await github.paginate(github.rest.pulls.listReviews, {
+-                    owner: context.repo.owner,
+-                    repo: context.repo.repo,
+-                    pull_number: pull_request.number
+-                  })).map(review => {
+-                    // The `check` workflow creates review comments which reviewers
+-                    // are encouraged to manually dismiss if they're not relevant.
+-                    // When a CI-generated review is dismissed, this job automatically minimizes
+-                    // it, preventing it from cluttering the PR.
+-                    if (review.user?.login == 'github-actions[bot]' && review.state == 'DISMISSED')
+-                      return github.graphql(`
+-                        mutation($node_id:ID!) {
+-                          minimizeComment(input: {
+-                            classifier: RESOLVED,
+-                            subjectId: $node_id
+-                          })
+-                          { clientMutationId }
+-                        }`,
+-                        { node_id: review.node_id }
+-                      )
++            const { pr_number, review_id } = JSON.parse(
++              fs.readFileSync('review-info.json', 'utf-8'),
++            )
++
++            // This reduces the risk of untrusted artifacts affecting arbitrary reviews.
++            // Invalid `pull_number` and `review_id` combinations result in 404.
++            const { data: review } = await github.rest.pulls.getReview({
++              ...context.repo,
++              pull_number: pr_number,
++              review_id,
++            })
+ 
+-                    // The `bot` workflow reacts to comments with @NixOS/nixpkgs-merge-bot references, but might only
+-                    // pick up a comment after up to 10 minutes. To give the user instant feedback, this job adds
+-                    // a reaction to these comments.
+-                    return handleMergeComment({
+-                      github,
+-                      body: review.body,
+-                      node_id: review.node_id,
+-                      reaction: 'EYES',
++            // The `check` workflow creates review comments which reviewers
++            // are encouraged to manually dismiss if they're not relevant.
++            // When a CI-generated review is dismissed, this job automatically minimizes
++            // it, preventing it from cluttering the PR.
++            if (
++              review.state === 'DISMISSED' &&
++              review.user?.login === 'github-actions[bot]'
++            ) {
++              const { data: pr } = await github.rest.pulls.get({
++                ...context.repo,
++                pull_number: pr_number,
++              })
++              if (pr.head.sha === context.payload.workflow_run.head_sha) {
++                await github.graphql(
++                  `mutation($node_id: ID!) {
++                    minimizeComment(input: {
++                      classifier: RESOLVED,
++                      subjectId: $node_id
+                     })
+-                  })
++                    { clientMutationId }
++                  }`,
++                  { node_id: review.node_id },
+                 )
+-              )
+-            )
++              }
++            }
++
++            // The `bot` workflow reacts to comments with @NixOS/nixpkgs-merge-bot references, but might only
++            // pick up a comment after up to 10 minutes. To give the user instant feedback, this job adds
++            // a reaction to these comments.
++            if (review.state !== 'DISMISSED' && review.commit_id === context.payload.workflow_run.head_sha) {
++              await handleMergeComment({
++                github,
++                body: review.body,
++                node_id: review.node_id,
++                reaction: 'EYES',
++              })
++            }
+diff --git a/.github/workflows/reviewed.yml b/.github/workflows/reviewed.yml
+index bf6be077b189..1b3f709b1d8e 100644
+--- a/.github/workflows/reviewed.yml
++++ b/.github/workflows/reviewed.yml
+@@ -15,3 +15,26 @@ jobs:
+     runs-on: ubuntu-slim
+     steps:
+       - run: echo This is a no-op only used as a trigger for workflow_run.
++
++  # Hand off IDs to the workflow_run context. The consumer (review.yml) re-fetches the
++  # review server-side, so the artifact is not trusted as a source of truth.
++  upload:
++    name: Upload review identifiers
++    runs-on: ubuntu-slim
++    timeout-minutes: 2
++    steps:
++      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          script: |
++            const fs = require('fs')
++            fs.writeFileSync('review-info.json', JSON.stringify({
++              pr_number: context.payload.pull_request.number,
++              review_id: context.payload.review.id,
++            }))
++
++      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
++        with:
++          archive: false
++          path: review-info.json
++          retention-days: 1 # One-off usage; there's no reason to retain it for multiple days.
++          if-no-files-found: error
