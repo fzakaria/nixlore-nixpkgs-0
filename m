@@ -1,17 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] Zabbix: Multiple versions
-Date: Fri, 15 May 2026 12:04:23 +0000
-Message-ID: <517677.r4297948273@nixpkgs.nixlore.dev>
-In-Reply-To: <517677@nixpkgs.nixlore.dev>
-References: <517677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zabbix: Multiple versions
+Date: Fri, 15 May 2026 12:23:31 +0000
+Message-ID: <517598.merged.1778847811@nixpkgs.nixlore.dev>
+In-Reply-To: <517598@nixpkgs.nixlore.dev>
+References: <517598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517677#pullrequestreview-4297948273
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517598
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bartoostveen <bartoostveen@users.noreply.github.com>
+Merged into master as 1b6742c9ef268865549c148f30901f9a26403801.
