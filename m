@@ -1,19 +1,27 @@
-From: "dav-wolff" <dav-wolff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subfont: 7.2.1 -> 7.2.3
-Date: Fri, 15 May 2026 12:48:32 +0000
-Message-ID: <520277.r4298211882@nixpkgs.nixlore.dev>
-In-Reply-To: <520277@nixpkgs.nixlore.dev>
-References: <520277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrs: add darwin support
+Date: Fri, 15 May 2026 12:48:33 +0000
+Message-ID: <520232.c4459884382@nixpkgs.nixlore.dev>
+In-Reply-To: <520232@nixpkgs.nixlore.dev>
+References: <520232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520277#pullrequestreview-4298211882
-X-GitHub-Login: dav-wolff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520232#issuecomment-4459884382
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I manually tested the functionality and it's still working. (on x86_64-linux) 👍
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: dav-wolff <dav-wolff@users.noreply.github.com>
+Command: `nixpkgs-review pr 520232 --package lrs`
+Commit: `990d1466b08be8179f264b25491ccafc024288b0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lrs
