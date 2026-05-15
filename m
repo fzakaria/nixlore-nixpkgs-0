@@ -1,15 +1,27 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: 2026.1.1 -> 2025.3
-Date: Fri, 15 May 2026 14:46:28 +0000
-Message-ID: <519829.c4460758233@nixpkgs.nixlore.dev>
-In-Reply-To: <519829@nixpkgs.nixlore.dev>
-References: <519829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geoarrow-rust: init at 0.6.1
+Date: Fri, 15 May 2026 15:05:01 +0000
+Message-ID: <519849.rc3249088866@nixpkgs.nixlore.dev>
+In-Reply-To: <519849.rc3246919905@nixpkgs.nixlore.dev>
+References: <519849@nixpkgs.nixlore.dev> <519849.rc3246919905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519829#issuecomment-4460758233
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519849#discussion_r3249088866
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theCapypara It doesn't look like there is an open issue yet for the updater version handling. Let me know if you want me to create that or or it already exists. Thanks!
+> diff --git a/pkgs/development/python-modules/geoarrow-rust/default.nix b/pkgs/development/python-modules/geoarrow-rust/default.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      __structuredAttrs = true;
+> +
+> +      nativeBuildInputs = with rustPlatform; [
+> +        cargoSetupHook
+> +        maturinBuildHook
+> +      ];
+> +
+> +      postPatch = ''
+
+Thanks I have added it.
