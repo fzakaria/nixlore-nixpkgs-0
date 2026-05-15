@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brutus: 1.3.0 -> 1.4.0
-Date: Fri, 15 May 2026 06:59:47 +0000
-Message-ID: <520345.patch.accf9233beb9@nixpkgs.nixlore.dev>
-In-Reply-To: <520345@nixpkgs.nixlore.dev>
-References: <520345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqsh: fix build with gcc 15
+Date: Fri, 15 May 2026 07:01:06 +0000
+Message-ID: <520340.c4457695857@nixpkgs.nixlore.dev>
+In-Reply-To: <520340@nixpkgs.nixlore.dev>
+References: <520340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520345/commits/accf9233beb91f89cd0eeafeb3dbadef3b2657b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520340#issuecomment-4457695857
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brutus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/br/brutus/package.nix b/pkgs/by-name/br/brutus/package.nix
-index b94532fb4c6a..6ff86fd4bc0a 100644
---- a/pkgs/by-name/br/brutus/package.nix
-+++ b/pkgs/by-name/br/brutus/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "brutus";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "brutus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mLp9jnwg7z1KjYpjtnHHIClYelFacyWDvqftXb8toj0=";
-+    hash = "sha256-1UuxEYhMNyzBTqRzObwsq4Kb4hQG/yU/V8AxA3jrqAw=";
-   };
- 
--  vendorHash = "sha256-1hP4gitbpm3wFhLu7OJ3gQMVkZKZJEZAKvhfejSOYMI=";
-+  vendorHash = "sha256-vG4Ld0OTxVk/qnEiACgNXTGq4kt1yjaLIneZ2KbEGpg=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520340`
+Commit: [`8c1dca712fe9cf1bf59d83eba6a329e8a12d80f4`](https://github.com/NixOS/nixpkgs/commit/8c1dca712fe9cf1bf59d83eba6a329e8a12d80f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c1dca712fe9cf1bf59d83eba6a329e8a12d80f4..pull/520340/head))
+Merge: [`08a556a0b4a69fa0ddcacc37ed95b49927f632ad`](https://github.com/NixOS/nixpkgs/commit/08a556a0b4a69fa0ddcacc37ed95b49927f632ad)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25904753051
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sqsh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sqsh
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sqsh
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sqsh
