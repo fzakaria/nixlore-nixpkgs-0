@@ -1,24 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "1randomguy" <1randomguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: use correct equicord path
-Date: Wed, 13 May 2026 09:45:29 +0000
-Message-ID: <446456.c4439587037@nixpkgs.nixlore.dev>
-In-Reply-To: <446456@nixpkgs.nixlore.dev>
-References: <446456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
+Date: Fri, 15 May 2026 09:05:22 +0000
+Message-ID: <446307.c4458467426@nixpkgs.nixlore.dev>
+In-Reply-To: <446307@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446456#issuecomment-4439587037
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-4458467426
+X-GitHub-Login: 1randomguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Hey, first of all thanks for all the work on this module!
+I could get it to work with the following config: [https://github.com/1randomguy/nixconfig/blob/c42af0f1d76f6539d3a9ec41bf1b05593699c2ce/modules/nixos/homelab/services/crowdsec.nix](https://github.com/1randomguy/nixconfig/blob/c42af0f1d76f6539d3a9ec41bf1b05593699c2ce/modules/nixos/homelab/services/crowdsec.nix)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-446456-to-release-25.11 origin/release-25.11
-cd .worktree/backport-446456-to-release-25.11
-git switch --create backport-446456-to-release-25.11
-git cherry-pick -x 0a62476e1f62efc4a54e0f386e11fcd8f0e26105
-```
+Firstly I noticed that when using the newest package from nixpkgs, the module tries to access notification dummy during the setup, but it is not there?
+I first tried to use the package from your PR, but that was incompatible with the newer policies/rules, so I then ended up with a hack to make it think that the notification dummy executable exists.
+
+Also it wouldn't auto register at the online api and save the credentials unless I added:
+`settings.config.api.server.online_client.credentials_path =
+          "/var/lib/crowdsec/data/online_api_credentials.yaml";`
