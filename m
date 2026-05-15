@@ -1,29 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruqola: 2.7.1 -> 2.7.2
-Date: Fri, 15 May 2026 14:41:35 +0000
-Message-ID: <520292.c4460720011@nixpkgs.nixlore.dev>
-In-Reply-To: <520292@nixpkgs.nixlore.dev>
-References: <520292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.23 -> 0.0.24
+Date: Fri, 15 May 2026 14:42:08 +0000
+Message-ID: <520447.c4460723884@nixpkgs.nixlore.dev>
+In-Reply-To: <520447@nixpkgs.nixlore.dev>
+References: <520447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520292#issuecomment-4460720011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520447#issuecomment-4460723884
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lykos153 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Lykos153 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Lykos153 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 520447`
+Commit: [`9221721cea5b89ba40476f7e5c4be6dd5891d5e0`](https://github.com/NixOS/nixpkgs/commit/9221721cea5b89ba40476f7e5c4be6dd5891d5e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9221721cea5b89ba40476f7e5c4be6dd5891d5e0..pull/520447/head))
+Merge: [`4a63797f9ea74d82a1d419c2289f2998270dd80c`](https://github.com/NixOS/nixpkgs/commit/4a63797f9ea74d82a1d419c2289f2998270dd80c)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25923286012
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- t3code
