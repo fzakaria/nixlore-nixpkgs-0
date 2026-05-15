@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.enturclient: 0.2.4 -> 0.3.0
-Date: Fri, 15 May 2026 20:25:52 +0000
-Message-ID: <520248.merged.1778876752@nixpkgs.nixlore.dev>
-In-Reply-To: <520248@nixpkgs.nixlore.dev>
-References: <520248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x265: 4.1 -> 4.2
+Date: Fri, 15 May 2026 20:26:29 +0000
+Message-ID: <520247.merged.1778876789@nixpkgs.nixlore.dev>
+In-Reply-To: <520247@nixpkgs.nixlore.dev>
+References: <520247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520248
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520247
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dac233b214e7cc0d6312b24e6037ce0138d54ad.
+Merged into staging as 32d627d3ec4e2bd9e10b25b7efb23007c8e00223.
