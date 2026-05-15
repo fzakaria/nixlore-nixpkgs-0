@@ -1,53 +1,57 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt6.webengine: fix build on aarch64-darwin
-Date: Fri, 15 May 2026 06:12:06 +0000
-Message-ID: <520332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt6.webengine: fix build on aarch64-darwin
+Date: Fri, 15 May 2026 06:12:07 +0000
+Message-ID: <520332.patch.a530df690069@nixpkgs.nixlore.dev>
+In-Reply-To: <520332@nixpkgs.nixlore.dev>
+References: <520332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520332/commits/a530df69006936677f5d98844b88c72a440e9a7f
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for [aarch64-darwin](https://cache.nixos.org/log/y6zf5l26hmvzfmfs04dncnb11l26vw57-qtwebengine-6.11.0.drv)
-
-- **qt6.webengine: fix build on aarch64-darwin**
-- **qt6.webengine: remove unused fetchpatch**
-
-#ZurichZHF Hackathon 26.05
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520332
-base-commit: cb3e9a1118b87aae593ce3c17c7918e1ce10efa2
+ pkgs/development/libraries/qt-6/default.nix               | 1 +
+ .../libraries/qt-6/modules/qtwebengine/default.nix        | 8 ++++++++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 69381ff13e23..ade702df6fd7 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -117,6 +117,7 @@ let
+       qtwayland = callPackage ./modules/qtwayland.nix { };
+       qtwebchannel = callPackage ./modules/qtwebchannel.nix { };
+       qtwebengine = callPackage ./modules/qtwebengine {
++        inherit darwin;
+         inherit (darwin) bootstrap_cmds;
+       };
+       qtwebsockets = callPackage ./modules/qtwebsockets.nix { };
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+index 8facbea4362b..13719d194ad9 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
+@@ -70,6 +70,7 @@
+   # darwin
+   bootstrap_cmds,
+   cctools,
++  darwin,
+   xcbuild,
+ }:
+ 
+@@ -158,6 +159,13 @@ qtModule {
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace cmake/QtToolchainHelpers.cmake \
+       --replace-fail "/usr/bin/xcrun" "${xcbuild}/bin/xcrun"
++
++    # Standalone clang (not Xcode) does not automatically search the SDK's
++    # libc++ headers. Add them explicitly so headers like <atomic> are found.
++    substituteInPlace src/3rdparty/chromium/build/config/mac/BUILD.gn \
++      --replace-fail \
++        'cflags = common_flags' \
++        'cflags = common_flags + [ "-isystem", "${lib.getDev stdenv.cc.libcxx}/include/c++/v1", "-isystem", "${lib.getDev darwin.libresolv}/include" ]'
+   '';
+ 
+   cmakeFlags = [
