@@ -1,29 +1,22 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geoarrow-rust: init at 0.6.1
-Date: Fri, 15 May 2026 01:01:28 +0000
-Message-ID: <519849.rc3245163211@nixpkgs.nixlore.dev>
-In-Reply-To: <519849.rc3244894484@nixpkgs.nixlore.dev>
-References: <519849@nixpkgs.nixlore.dev> <519849.rc3244894484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/bazarr: add settings option
+Date: Fri, 15 May 2026 01:02:11 +0000
+Message-ID: <519655.c4455961270@nixpkgs.nixlore.dev>
+In-Reply-To: <519655@nixpkgs.nixlore.dev>
+References: <519655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519849#discussion_r3245163211
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#issuecomment-4455961270
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geoarrow-rust/default.nix b/pkgs/development/python-modules/geoarrow-rust/default.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +      nativeBuildInputs = with rustPlatform; [
-> +        cargoSetupHook
-> +        maturinBuildHook
-> +      ];
-> +
-> +      postPatch = ''
-> +        chmod -R +w ../..
-> +        substituteInPlace ../Cargo.toml --replace-fail 'version = "0.6.1"' 'version = "${version}"'
+Quick update:
 
-Thanks @GaetanLepage !
+1. `INCLUDE_FOR_DYNACONF` has an upstream bug where it only merges top level keys in the config and doesn't deep merge. I didn't notice when running the first few tests, but, for example, `services.bazarr.settings.general.auto_update = false` clobbers the whole `general` dict on every restart.
+2. Re-tracing through dynaconf's source, it looks like you can avoid the case bug from the first implementation by just making all env-vars lower case like `DYNACONF_general__auto_update`.
 
-I have submitted a [PR](https://github.com/geoarrow/geoarrow-rs/pull/1443#issue-4450403457)
+So I think reverting is the right call along with the using lowercase everywhere. I can still add some custom logic to handle `_secret` markers, `LoadCredentials`, etc.
+
+Sorry for the churn. I will run through a load more tests before force-pushing again.
