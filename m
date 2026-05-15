@@ -1,12 +1,12 @@
 From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ly: 1.3.2 -> 1.4.1
-Date: Fri, 15 May 2026 15:07:44 +0000
-Message-ID: <516152.c4460934663@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 15:17:00 +0000
+Message-ID: <516152.c4461010917@nixpkgs.nixlore.dev>
 In-Reply-To: <516152@nixpkgs.nixlore.dev>
 References: <516152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516152#issuecomment-4460934663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516152#issuecomment-4461010917
 X-GitHub-Login: zacharyarnaise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,14 +25,14 @@ Logs: https://github.com/zacharyarnaise/nixpkgs-review-gha/actions/runs/25923142
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - ly
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - ly
 
