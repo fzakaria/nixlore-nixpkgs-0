@@ -1,50 +1,35 @@
-From: "raas" <raas@users.noreply.github.com>
+From: "Andras Horvath" <andras.horvath@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add marathon package
-Date: Fri, 15 May 2026 13:44:08 +0000
-Message-ID: <520446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add raas
+Date: Fri, 15 May 2026 13:44:09 +0000
+Message-ID: <520446.patch.ecf66af2c565@nixpkgs.nixlore.dev>
+In-Reply-To: <520446@nixpkgs.nixlore.dev>
+References: <520446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520446/commits/ecf66af2c565909ecb12bbb8e79b867d7f84dbba
 X-GitHub-Login: raas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add "marathon" as a package at version 1.00, and myself (original author) as maintainer.
-
-Marathon is a workflow runner for long-running automation workflows, cf https://gitlab.com/andras.horvath1/marathon .
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520446
-base-commit: b04116797c1d53f8a748eb23b5285c03575919f6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3a33fef8b98c..e7a16829302d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22651,6 +22651,12 @@
+     github = "Ra77a3l3-jar";
+     githubId = 175424218;
+   };
++  raas = {
++    email = "andras.horvath@gmail.com";
++    github = "raas";
++    githubId = 126327;
++    name = "Andras Horvath";
++  };
+   raboof = {
+     email = "arnout@bzzt.net";
+     matrix = "@raboof:matrix.org";
