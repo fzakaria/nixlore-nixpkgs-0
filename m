@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tev: 2.11.0 -> 2.12.0
-Date: Fri, 15 May 2026 19:43:13 +0000
-Message-ID: <520599.c4462887858@nixpkgs.nixlore.dev>
-In-Reply-To: <520599@nixpkgs.nixlore.dev>
-References: <520599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apidog: 2.8.27 -> 2.8.28
+Date: Fri, 15 May 2026 19:43:14 +0000
+Message-ID: <520600.c4462887963@nixpkgs.nixlore.dev>
+In-Reply-To: <520600@nixpkgs.nixlore.dev>
+References: <520600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520599#issuecomment-4462887858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520600#issuecomment-4462887963
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tom94 wants to merge this PR.
+@DomagojAlaber wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Tom94 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Tom94 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: DomagojAlaber is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DomagojAlaber is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
