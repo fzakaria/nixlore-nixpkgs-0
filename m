@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mihem" <mihem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.tuya_local: 2026.5.0 -> 2026.5.2
-Date: Fri, 15 May 2026 19:31:32 +0000
-Message-ID: <520608.patch.ff4a4e94d243@nixpkgs.nixlore.dev>
-In-Reply-To: <520608@nixpkgs.nixlore.dev>
-References: <520608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: 1.119.0 -> 1.121.0
+Date: Fri, 15 May 2026 19:31:43 +0000
+Message-ID: <520603.c4462808655@nixpkgs.nixlore.dev>
+In-Reply-To: <520603@nixpkgs.nixlore.dev>
+References: <520603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520608/commits/ff4a4e94d24312ac12b42714a9c4003fb674a081
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520603#issuecomment-4462808655
+X-GitHub-Login: mihem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/tuya_local/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-index 4a86f2522f22..3daec3d3d3e7 100644
---- a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "make-all";
-   domain = "tuya_local";
--  version = "2026.5.0";
-+  version = "2026.5.2";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "tuya-local";
-     tag = version;
--    hash = "sha256-WhS8qSiHSQYK+83xCk4C9hud6R0/PNSN9XPeW4uB1fc=";
-+    hash = "sha256-UyuoPTqwnbXXCPzKA3BiT1aUoUKhIQrOq9Bq2L22faQ=";
-   };
- 
-   dependencies = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520603`
+Commit: [`b872a3d0a92e62126e9344185ce61509ea9f814a`](https://github.com/NixOS/nixpkgs/commit/b872a3d0a92e62126e9344185ce61509ea9f814a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b872a3d0a92e62126e9344185ce61509ea9f814a..pull/520603/head))
+Merge: [`c4c65483415bafc6df9eef87c358967c536d920b`](https://github.com/NixOS/nixpkgs/commit/c4c65483415bafc6df9eef87c358967c536d920b)
+
+Logs: https://github.com/mihem/nixpkgs-review-gha/actions/runs/25937114117
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
