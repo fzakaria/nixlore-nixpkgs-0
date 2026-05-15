@@ -1,42 +1,51 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.social-auth-core: 4.8.5 -> 4.9.1
-Date: Fri, 15 May 2026 13:10:12 +0000
-Message-ID: <520436.patch.fb9c3e09b462@nixpkgs.nixlore.dev>
-In-Reply-To: <520436@nixpkgs.nixlore.dev>
-References: <520436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megabasterd: 8.23 -> 8.46
+Date: Fri, 15 May 2026 13:10:13 +0000
+Message-ID: <520116.c4460027224@nixpkgs.nixlore.dev>
+In-Reply-To: <520116@nixpkgs.nixlore.dev>
+References: <520116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520436/commits/fb9c3e09b4627fdb373cb07088d74e2680a0f2c9
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520116#issuecomment-4460027224
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-social-auth/social-core/compare/4.8.5...4.9.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/python-social-auth/social-core/blob/4.9.1/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520116`
+Commit: [`9236d55af691f3b4419d7366b9b83ed416860ad3`](https://github.com/NixOS/nixpkgs/commit/9236d55af691f3b4419d7366b9b83ed416860ad3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9236d55af691f3b4419d7366b9b83ed416860ad3..pull/520116/head))
+Merge: [`574e24298a6057e9f545b879dab5c5324bb4cd60`](https://github.com/NixOS/nixpkgs/commit/574e24298a6057e9f545b879dab5c5324bb4cd60)
+
+Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/25919275500
+
 ---
- pkgs/development/python-modules/social-auth-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
-index edc2f91a3db4..a4b893b5e62c 100644
---- a/pkgs/development/python-modules/social-auth-core/default.nix
-+++ b/pkgs/development/python-modules/social-auth-core/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "social-auth-core";
--  version = "4.8.5";
-+  version = "4.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-social-auth";
-     repo = "social-core";
-     tag = version;
--    hash = "sha256-hYqfahjeNRpfpnNdDRTF9VPaoUh5R+nMDM3frvRI5Nw=";
-+    hash = "sha256-HIRqueDoT5MiK5wYto1/MhZOJVBGUdsHma/klOyVHtM=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- megabasterd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- megabasterd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- megabasterd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- megabasterd
