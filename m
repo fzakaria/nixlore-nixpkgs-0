@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: don't restart niri.service on switch
-Date: Fri, 15 May 2026 11:15:22 +0000
-Message-ID: <519740.c4459277063@nixpkgs.nixlore.dev>
-In-Reply-To: <519740@nixpkgs.nixlore.dev>
-References: <519740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] COSMIC stable 1.0.13
+Date: Fri, 15 May 2026 11:19:20 +0000
+Message-ID: <519611.merged.1778843960@nixpkgs.nixlore.dev>
+In-Reply-To: <519611@nixpkgs.nixlore.dev>
+References: <519611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519740#issuecomment-4459277063
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519611
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using the niri package from nixpkgs or are you using some overlay to provide the package?
+Merged into master as 00365769486657be3e3ddf63ecd7206c1c2f6031.
