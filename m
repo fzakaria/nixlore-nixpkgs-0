@@ -1,76 +1,50 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-team: 1.8.1 -> 2.0.0
-Date: Fri, 15 May 2026 18:15:49 +0000
-Message-ID: <520572.c4462160570@nixpkgs.nixlore.dev>
-In-Reply-To: <520572@nixpkgs.nixlore.dev>
-References: <520572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pikepdf: 10.5.1 -> 10.6.0
+Date: Fri, 15 May 2026 18:15:59 +0000
+Message-ID: <520579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520572#issuecomment-4462160570
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520579
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/pikepdf/pikepdf/compare/v10.5.1...v10.6.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/pikepdf/pikepdf/blob/v10.6.0/docs/releasenotes/version10.md
 
-Command: `nixpkgs-review pr 520572`
-Commit: [`88ee5a972b3c6a1ca8f87c0940d5116197a4e5b0`](https://github.com/NixOS/nixpkgs/commit/88ee5a972b3c6a1ca8f87c0940d5116197a4e5b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/88ee5a972b3c6a1ca8f87c0940d5116197a4e5b0..pull/520572/head))
-Merge: [`4afd389f0afadbffde6e7b340d21678c0fc29de2`](https://github.com/NixOS/nixpkgs/commit/4afd389f0afadbffde6e7b340d21678c0fc29de2)
+## Things done
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25933682095
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-520572-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/x4ifyaza6d0j965qkc850xgh1f11nad4-git-team-2.0.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-520572-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/ypdgvcv7mxvjshbvc3m8fq05j9rnm44a-git-team-2.0.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-520572-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/gki2lvgmzyghv1dm3yi7w0xq5yrd1p98-git-team-2.0.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-team
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-team
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- git-team
+GitHub: https://github.com/NixOS/nixpkgs/pull/520579
+base-commit: 6bf885be0093ec4359a8cfcb6c4c93edebea087e
