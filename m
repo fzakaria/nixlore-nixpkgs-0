@@ -1,32 +1,29 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarch-wrapper: set pname and version
-Date: Fri, 15 May 2026 10:33:56 +0000
-Message-ID: <520388.patch.ddcc30fdfe51@nixpkgs.nixlore.dev>
-In-Reply-To: <520388@nixpkgs.nixlore.dev>
-References: <520388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerouting: 2.2.3 -> 2.2.4
+Date: Fri, 15 May 2026 10:35:03 +0000
+Message-ID: <520167.c4459037794@nixpkgs.nixlore.dev>
+In-Reply-To: <520167@nixpkgs.nixlore.dev>
+References: <520167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520388/commits/ddcc30fdfe5142fd1594c87f68222b9a32866422
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520167#issuecomment-4459037794
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retroarch-bare/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+@srounce wants to merge this PR.
 
-diff --git a/pkgs/by-name/re/retroarch-bare/wrapper.nix b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-index 8e19952f9e42..09337349dac7 100644
---- a/pkgs/by-name/re/retroarch-bare/wrapper.nix
-+++ b/pkgs/by-name/re/retroarch-bare/wrapper.nix
-@@ -31,7 +31,8 @@ let
-   );
- in
- symlinkJoin {
--  name = "retroarch-with-cores-${lib.getVersion retroarch-bare}";
-+  pname = "retroarch-with-cores";
-+  version = lib.getVersion retroarch-bare;
- 
-   paths = [ retroarch-bare ] ++ cores;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: srounce is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: srounce is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
