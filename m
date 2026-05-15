@@ -1,53 +1,48 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "lassulus" <git@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tinc: chown the network state directory itself
-Date: Fri, 15 May 2026 15:56:03 +0000
-Message-ID: <520533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tinc: chown the network state directory itself
+Date: Fri, 15 May 2026 15:56:04 +0000
+Message-ID: <520533.patch.2ed1be538e3b@nixpkgs.nixlore.dev>
+In-Reply-To: <520533@nixpkgs.nixlore.dev>
+References: <520533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520533/commits/2ed1be538e3b18b8c924cbe0b1900ba104b4a66f
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## What this fixes
+The preStart chowned `hosts/` and `invitations/` to `tinc-<network>`
+but left `/etc/tinc/<network>/` itself owned by root (or a stale UID
+after a `tinc-<network>` UID reassignment). Fine while tinc 1.0 only
+read config there, but tinc 1.1+ and tincr write a per-peer address
+bootstrap cache into the network directory, so the daemon needs to
+write it. When it can't, the save fails (tincr logs "Permission
+denied", tinc 1.1pre18 swallows it), the cache stays empty and
+reconnects fall back to DNS instead of the last-known IP.
 
-The current preStart chowns \`/etc/tinc/<network>/hosts\` and \`/etc/tinc/<network>/invitations\` to \`tinc-<network>\`, but leaves \`/etc/tinc/<network>/\` itself owned by whoever happened to create it (often root, or on long-lived systems a stale numeric UID from before a user rename).
+Chown the network directory alongside hosts/ and invitations/. Use a
+single `install -d` so existing directories with a stale owner get
+fixed too, which plain `mkdir -p` would skip.
 
-This was fine while tinc 1.0 / pre-1.1 only *read* its configuration from there. But tinc 1.1+ (and the Rust rewrite [tincr](https://github.com/Mic92/tincr)) writes a per-peer address bootstrap cache into a subdirectory:
-
-- tinc 1.1pre18 writes \`/etc/tinc/<network>/<peer>\` files with a \`Last address = ...\` line, used by \`AutoConnect = yes\` as a hint when retrying outgoing connections to peers it has no live meta-connection to.
-- tincr writes \`/etc/tinc/<network>/addrcache/<peer>\` files for the same purpose.
-
-In both cases the daemon (running as \`tinc-<network>\`) needs write access to the network directory itself to create the cache file / subdirectory. When the parent dir is owned by another UID, the save fails. Visible failure mode:
-
-- tincr logs at debug level: \`address cache save failed: Permission denied (os error 13)\`
-- tinc 1.1pre18 silently swallows the error.
-
-In both cases the bootstrap cache stays empty, so on subsequent retries the daemon falls back to DNS / configured \`Address\` entries instead of the last-known IP. Hosts that rely on the cache to reconnect after their static address has rotated (e.g. behind dynamic DNS) take longer to recover, and on a node like mine that talks to ~30 peers it produced a steady stream of \"Could not set up a meta connection to <peer>\" log noise.
-
-## The fix
-
-Two-line addition to the existing preStart: \`mkdir -p\` and \`chown\` the network directory itself before the existing \`hosts/\` and \`invitations/\` blocks. Same pattern as those, just one level up.
-
-\`\`\`nix
-mkdir -p /etc/tinc/\${network}
-chown tinc-\${network} /etc/tinc/\${network}
-\`\`\`
-
-## Things done
-
-- [x] Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] (NixOS only) Tested via NixOS test: \`nixos/tests/tinc\` exercises the happy path and is unaffected.
-- [x] (NixOS only) Verified the fix on a host where the network dir was owned by a stale UID — the daemon now successfully writes its bootstrap cache and the \`Permission denied\` debug-log noise is gone.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-PR created by Opus 4.7
-
+Assisted-by: Claude Code (claude-opus-4-7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520533
-base-commit: a3a744eacd0daa46e28f61e511ddf6b40c087b68
+ nixos/modules/services/networking/tinc.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+index e082214b5eca..22398f2ff5b0 100644
+--- a/nixos/modules/services/networking/tinc.nix
++++ b/nixos/modules/services/networking/tinc.nix
+@@ -421,10 +421,7 @@ in
+               ExecStart = "${data.package}/bin/tincd -D -U tinc-${network} -n ${network} ${optionalString (data.chroot) "-R"} --pidfile /run/tinc.${network}.pid -d ${toString data.debugLevel}";
+             };
+             preStart = ''
+-              mkdir -p /etc/tinc/${network}/hosts
+-              chown tinc-${network} /etc/tinc/${network}/hosts
+-              mkdir -p /etc/tinc/${network}/invitations
+-              chown tinc-${network} /etc/tinc/${network}/invitations
++              install -d -o tinc-${network} /etc/tinc/${network} /etc/tinc/${network}/hosts /etc/tinc/${network}/invitations
+ 
+               # Determine how we should generate our keys
+               if type tinc >/dev/null 2>&1; then
