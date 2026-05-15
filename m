@@ -1,26 +1,37 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photon-geocoder: init at 1.1.0
-Date: Fri, 15 May 2026 05:54:52 +0000
-Message-ID: <520015.rc3246178389@nixpkgs.nixlore.dev>
-In-Reply-To: <520015.patch.e420724910fc@nixpkgs.nixlore.dev>
-References: <520015@nixpkgs.nixlore.dev> <520015.patch.e420724910fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils.buildNeovimPlugin: fix lua c modules
+Date: Fri, 15 May 2026 06:05:05 +0000
+Message-ID: <519733.rc3246217287@nixpkgs.nixlore.dev>
+In-Reply-To: <519733.rc3245042513@nixpkgs.nixlore.dev>
+References: <519733@nixpkgs.nixlore.dev> <519733.rc3245042513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520015#discussion_r3246178389
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519733#discussion_r3246217287
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photon-geocoder/package.nix b/pkgs/by-name/ph/photon-geocoder/package.nix
-> @@ -0,0 +1,73 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  gradle,
-> +  makeWrapper,
-> +  jre,
-> +  javaOpts ? "-Xms16g -Xmx16g",
+> diff --git a/pkgs/applications/editors/neovim/build-neovim-plugin.nix b/pkgs/applications/editors/neovim/build-neovim-plugin.nix
+> @@ -28,11 +28,12 @@ let
+> [...]
+>      __intentionallyOverridingVersion = true;
+>      rockspecVersion = old.rockspecVersion;
+> -
+> -    extraConfig = ''
+> -      -- to create a flat hierarchy
+> -      lua_modules_path = "lua"
+> -    '';
+> +    luarocksConfig = {
 
-So I've been testing importing the planet.jsonl.zst dumps from https://download1.graphhopper.com/public/ , so far it seems like at least 16G is required for somewhat smooth operation, although I still ran into an OOM error on one of my machines that was also doing a kernel compile at the same time. I think when the server is actually running the RAM requirements may be even higher, is there a convenient way to set this at runtime?
+oh whoops thanks. I must not have been paying attention when I updated it from extraConfig
+
+And yes.
+
+There are a bunch of things which were not added to this set due to this problem, which can now be converted with no issues with buildNeovimPlugin, or by adding them to the list of vimPlugins that come from luajitPackages
+
+So, nothing that needs to change, just more stuff works well.
+
+---
+
+Basically, any lua package that offers something to put on the LUA_CPATH should now work with `buildNeovimPlugin { luaAttr }` directly with no extra overrides needed after this PR. Whereas before they would have needed to either set this themselves, or some kind of patch to extend the cpath themselves some other way.
