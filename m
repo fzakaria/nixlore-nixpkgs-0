@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-job: 0.5.2 -> 0.6.0
-Date: Fri, 15 May 2026 17:34:07 +0000
-Message-ID: <520305.c4461898014@nixpkgs.nixlore.dev>
-In-Reply-To: <520305@nixpkgs.nixlore.dev>
-References: <520305@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: valkey
+Date: Fri, 15 May 2026 17:43:47 +0000
+Message-ID: <520262.c4461959423@nixpkgs.nixlore.dev>
+In-Reply-To: <520262@nixpkgs.nixlore.dev>
+References: <520262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520305#issuecomment-4461898014
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520262#issuecomment-4461959423
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #520565
+It's in `nixos-25.11` now so it should be fixed. Try updating again.
