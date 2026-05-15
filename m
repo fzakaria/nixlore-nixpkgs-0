@@ -1,15 +1,15 @@
-From: "igor-ramazanov" <igor-ramazanov@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headplane-agent: 0.6.2 -> 0.6.3
-Date: Fri, 15 May 2026 22:33:58 +0000
-Message-ID: <520607.c4464266375@nixpkgs.nixlore.dev>
-In-Reply-To: <520607@nixpkgs.nixlore.dev>
-References: <520607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_net: 2.2.0 -> 2.4.0
+Date: Fri, 15 May 2026 22:35:07 +0000
+Message-ID: <520640.merged.1778884507@nixpkgs.nixlore.dev>
+In-Reply-To: <520640@nixpkgs.nixlore.dev>
+References: <520640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520607#issuecomment-4464266375
-X-GitHub-Login: igor-ramazanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520640
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1415e037d2fb69971754a688d937f7393555fc97.
