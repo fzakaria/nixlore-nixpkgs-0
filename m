@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Xeravus" <Xeravus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betterdiscordctl: 2.0.1 -> 2.1.0
-Date: Fri, 15 May 2026 00:31:19 +0000
-Message-ID: <520280.patch.a374a512eb57@nixpkgs.nixlore.dev>
-In-Reply-To: <520280@nixpkgs.nixlore.dev>
-References: <520280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605131 -> 0.1.202605141
+Date: Fri, 15 May 2026 00:32:12 +0000
+Message-ID: <520220.c4455823083@nixpkgs.nixlore.dev>
+In-Reply-To: <520220@nixpkgs.nixlore.dev>
+References: <520220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520280/commits/a374a512eb5743bd684d182bd8eede3914fb8e95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520220#issuecomment-4455823083
+X-GitHub-Login: Xeravus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/betterdiscordctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/be/betterdiscordctl/package.nix b/pkgs/by-name/be/betterdiscordctl/package.nix
-index 9c9f9d7a545f..8b996f6ec793 100644
---- a/pkgs/by-name/be/betterdiscordctl/package.nix
-+++ b/pkgs/by-name/be/betterdiscordctl/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "betterdiscordctl";
--  version = "2.0.1";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "bb010g";
-     repo = "betterdiscordctl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bAHO+2urgbL2LXiP0UZpvszX73PYtKbTOeLDyFwOYlw=";
-+    hash = "sha256-SA2z1dqtc/whGe75Zbn9St7ekYnEr2xDuWowRMICYu0=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520220`
+Commit: `5172763eb0ddd9505be973c2ebb22fe2d09cc2f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
