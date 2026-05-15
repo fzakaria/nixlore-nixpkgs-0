@@ -1,20 +1,30 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geoarrow-rust: init at 0.6.1
-Date: Fri, 15 May 2026 18:30:41 +0000
-Message-ID: <519849.c4462293882@nixpkgs.nixlore.dev>
-In-Reply-To: <519849@nixpkgs.nixlore.dev>
-References: <519849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pbkdf2-password-hash: init at 0-unstable-2024-03-21
+Date: Fri, 15 May 2026 18:32:37 +0000
+Message-ID: <519567.rc3250203680@nixpkgs.nixlore.dev>
+In-Reply-To: <519567.patch.ee20de5347aa@nixpkgs.nixlore.dev>
+References: <519567@nixpkgs.nixlore.dev> <519567.patch.ee20de5347aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519849#issuecomment-4462293882
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519567#discussion_r3250203680
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Few consideration based on [comments](https://github.com/geoarrow/geoarrow-rs/pull/1443#issuecomment-4462153295):
+> diff --git a/pkgs/by-name/pb/pbkdf2-password-hash/package.nix b/pkgs/by-name/pb/pbkdf2-password-hash/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  fetchgit,
+> +  lib,
+> +  rustPlatform,
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
+> +  pname = "pbkdf2-password-hash";
+> +  version = "0.1.0";
 
-- Name this as `unstable-version` based of `rust-v0.8.0` as we are building the python bindings directly from rust release and there is no official python tag/release (pypi) for that version.  
-- The maintainer suggests we use `py-v0.6.1`  which is already 7 months old and I don't see the point, as the internal dependencies have been updated for both rust and python packages since then, it seems logical to me that there should have been a python package release. 
+If this has no tags you wan to use this version format:
+`0-unstable-YYYY-MM-DD` (Date of commit)
 
-Any suggestion ? @GaetanLepage @kirillrdy
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
