@@ -1,15 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins: set __structuredAttrs = true;
-Date: Fri, 15 May 2026 15:45:27 +0000
-Message-ID: <519929.merged.1778859927@nixpkgs.nixlore.dev>
-In-Reply-To: <519929@nixpkgs.nixlore.dev>
-References: <519929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.90.121 -> 1.90.122
+Date: Fri, 15 May 2026 15:47:08 +0000
+Message-ID: <519898.r4299458256@nixpkgs.nixlore.dev>
+In-Reply-To: <519898@nixpkgs.nixlore.dev>
+References: <519898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519929
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519898#pullrequestreview-4299458256
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51150cfca55b9abf97927bc643d67c554df4f6e6.
+Approved.
+
+Browsed a few pages, looks fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519898`
+Commit: `7cea44b86b8f3c46701cc1da2875e343010e4e41`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
