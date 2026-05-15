@@ -1,56 +1,66 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Crypt::Argon2 versions from 0.017 before 0.031 for Perl perform a heap out-of-bounds read in argon2_verify on empty encoded input
-Date: Fri, 15 May 2026 14:49:07 +0000
-Message-ID: <520499@nixpkgs.nixlore.dev>
+Subject: urllib3: Decompression-bomb safeguards bypassed in parts of the streaming API
+Date: Fri, 15 May 2026 14:49:08 +0000
+Message-ID: <520500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520500
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8463](https://nvd.nist.gov/vuln/detail/CVE-2026-8463)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1593)
+- [CVE-2026-44432](https://nvd.nist.gov/vuln/detail/CVE-2026-44432)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1594)
+- affected package maintainers: cc @fabaff
 
 ## Description
 
-Crypt::Argon2 versions from 0.017 before 0.031 for Perl perform a heap out-of-bounds read in argon2_verify on empty encoded input.
-
-The auto-detect form of argon2_verify passes encoded_len - 1 as the length argument to memchr without checking that encoded_len is non-zero. When the encoded string is empty, the size_t subtraction underflows to SIZE_MAX and memchr scans adjacent heap memory looking for a '$' separator byte.
-
-A caller that invokes argon2_verify against a stored hash that may legitimately be empty (for example a placeholder row or a NULL column materialised as an empty string) reads out-of-bounds heap memory, which can crash the process or leak the position of an adjacent '$' byte into subsequent parsing.
+urllib3 is an HTTP client library for Python. From 2.6.0 to before 2.7.0, urllib3 could decompress the whole response instead of the requested portion (1) during the second HTTPResponse.read(amt=N) call when the response was decompressed using the official Brotli library or (2) when HTTPResponse.drain_conn() was called after the response had been read and decompressed partially (compression algorithm did not matter here). These issues could cause urllib3 to fully decode a small amount of highly compressed data in a single operation. This could result in excessive resource consumption (high CPU usage and massive memory allocation for the decompressed data) on the client side. This vulnerability is fixed in 2.7.0.
 
 ## References
 
-- https://github.com/Leont/crypt-argon2/commit/92eac03ce63d541e0ead7ea5a89b9b67ce0c0e64.patch (`patch`)
-- https://metacpan.org/release/LEONT/Crypt-Argon2-0.031/changes (`release-notes`)
-- http://www.openwall.com/lists/oss-security/2026/05/13/4
+- [https://github.com/urllib3/urllib3/security/advisories/GHSA-mf9v-mfxr-j63j](https://github.com/urllib3/urllib3/security/advisories/GHSA-mf9v-mfxr-j63j) (`x_refsource_CONFIRM`)
 
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
-- CVSS version (CVSS): 3.1
+**8.9 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): High (H)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
 Affected packages
-- `perlPackages.CryptArgon2` (Argon2-0.019@nixos-25.11, Argon2-0.019@nixos-unstable)
-- `perl5Packages.CryptArgon2` (Argon2-0.019@nixos-unstable)
-- `perl538Packages.CryptArgon2` (Argon2-0.019@nixos-25.11)
-- `perl540Packages.CryptArgon2` (Argon2-0.019@nixos-25.11)
+- `python312Packages.urllib3` (urllib3-2.5.0@nixos-25.11)
+- `python313Packages.urllib3` (urllib3-2.5.0@nixos-25.11, urllib3-2.6.3@nixos-unstable)
+- `python314Packages.urllib3` (urllib3-2.6.3@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/520499
+GitHub: https://github.com/NixOS/nixpkgs/issues/520500
