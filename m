@@ -1,26 +1,24 @@
-From: "OldUser101" <OldUser101@users.noreply.github.com>
+From: "codifryed" <codifryed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdparanoia-iii: fix build on darwin, add maintainer `olduser101`
-Date: Fri, 15 May 2026 17:34:51 +0000
-Message-ID: <519402.rc3249882828@nixpkgs.nixlore.dev>
-In-Reply-To: <519402.rc3249550480@nixpkgs.nixlore.dev>
-References: <519402@nixpkgs.nixlore.dev> <519402.rc3249550480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: 4.1.0 -> 4.3.0
+Date: Fri, 15 May 2026 19:00:38 +0000
+Message-ID: <519131.rc3250373589@nixpkgs.nixlore.dev>
+In-Reply-To: <519131.rc3221673083@nixpkgs.nixlore.dev>
+References: <519131@nixpkgs.nixlore.dev> <519131.rc3221673083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519402#discussion_r3249882828
-X-GitHub-Login: OldUser101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519131#discussion_r3250373589
+X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cd/cdparanoia-iii/package.nix b/pkgs/by-name/cd/cdparanoia-iii/package.nix
-> @@ -64,73 +64,47 @@ stdenv.mkDerivation (finalAttrs: {
->        })
->      ]
->      ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch
-> -    ++ [
-> +    ++ lib.optional stdenv.hostPlatform.isFreeBSD [
->        (fetchpatch {
->          url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_low__interface.h";
->          hash = "sha256-bXrcRFCbU7/7/N+J8VGKGSxIB1m8XwoAlc/KTnt9wN0=";
+> diff --git a/pkgs/applications/system/coolercontrol/coolercontrold.nix b/pkgs/applications/system/coolercontrol/coolercontrold.nix
+> @@ -42,10 +42,6 @@ rustPlatform.buildRustPackage {
+>      # Hardcode a shell
+>      substituteInPlace daemon/src/repositories/utils.rs \
+>        --replace-fail 'Command::new("sh")' 'Command::new("${runtimeShell}")'
+> -
+> -    # This is supposed to be a "nix-compatible file path", but there is nothing that actually does the substitution
 
-Ah, missed those. I've just updated them.
+Thanks @OPNA2608, 👍🏼 
+you see how much of a nix noob I still am. 😄
