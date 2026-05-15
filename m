@@ -1,63 +1,72 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.vsure: modernize
-Date: Fri, 15 May 2026 09:04:58 +0000
-Message-ID: <520368.patch.c4c504d7f300@nixpkgs.nixlore.dev>
-In-Reply-To: <520368@nixpkgs.nixlore.dev>
-References: <520368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard: 0.14.0-unstable-2026-01-19 -> 0.16.2
+Date: Fri, 15 May 2026 09:06:34 +0000
+Message-ID: <520197.c4458476118@nixpkgs.nixlore.dev>
+In-Reply-To: <520197@nixpkgs.nixlore.dev>
+References: <520197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520368/commits/c4c504d7f3001cf64316093919a331c7eb14140c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520197#issuecomment-4458476118
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vsure/default.nix            | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+I built this, but when trying to run it, I got errors:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard-egui
 
-diff --git a/pkgs/development/python-modules/vsure/default.nix b/pkgs/development/python-modules/vsure/default.nix
-index 896ef9cd59e6..65c2463df0e9 100644
---- a/pkgs/development/python-modules/vsure/default.nix
-+++ b/pkgs/development/python-modules/vsure/default.nix
-@@ -4,19 +4,22 @@
-   fetchPypi,
-   click,
-   requests,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "vsure";
-   version = "2.6.9";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-BdUQB7usj1UwMS4AewUtaWWTl1otamCviX2MF/+x9ic=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     click
-     requests
-   ];
-@@ -28,10 +31,10 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Python library for working with verisure devices";
--    mainProgram = "vsure";
-     homepage = "https://github.com/persandstrom/python-verisure";
-     changelog = "https://github.com/persandstrom/python-verisure#version-history";
--    license = with lib.licenses; [ mit ];
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "vsure";
-   };
--}
-+})
+thread '<unnamed>' (514321) panicked at library/core/src/io/borrowed_buf.rs:277:9:
+assertion failed: n <= self.buf.init - self.buf.filled
+stack backtrace:
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+Aborted                    (core dumped) ./results/ringboard-x86_64-linux/bin/ringboard-egui
+
+[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard-
+ringboard-egui*   ringboard-server* ringboard-tui*    ringboard-x11*
+
+[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard-tui
+
+thread '<unnamed>' (514636) panicked at library/core/src/io/borrowed_buf.rs:277:9:
+assertion failed: n <= self.buf.init - self.buf.filled
+stack backtrace:
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+Aborted                    (core dumped) ./results/ringboard-x86_64-linux/bin/ringboard-tui
+
+[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard-x11
+Error: Config deserialization failed
+│
+╰─▶ TOML parse error at line 1, column 11
+      |
+    1 | version = "V1"
+      |           ^^^^
+    unknown variant `V1`, expected `1`
+
+[nix-shell:~/.cache/nixpkgs-review/pr-520197]$ ./results/ringboard-x86_64-linux/bin/ringboard
+The Ringboard (clipboard history) CLI
+
+Usage: ringboard <COMMAND>
+
+Commands:
+  get              Get an entry from the database
+  last             Get an entry from the database by position (rather than by ID in [get])
+  search           Searches the Ringboard database for entries matching a query
+  add              Add an entry to the database
+  favorite         Favorite an entry
+  unfavorite       Unfavorite an entry
+  move-to-front    Move an entry to the front, making it the most recent entry
+  swap             Swap the positions of two entries
+  remove           Delete an entry from the database
+  wipe             Wipe the entire database
+  import           Migrate from other clipboard managers to Ringboard
+  garbage-collect  Run garbage collection on the database
+  configure        Modify app settings
+  debug            Debugging tools for developers
+  help             Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help (use `--help` for more detail)
+  -V, --version  Print version
+```
+Is that because I didn't stop the old ringboard yet and I didn't upgrade the config yet?
+If so, how would I go about doing those?
