@@ -1,80 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.fastmcp: 3.2.3 -> 3.2.4
-Date: Fri, 15 May 2026 23:04:16 +0000
-Message-ID: <510339.c4464397295@nixpkgs.nixlore.dev>
-In-Reply-To: <510339@nixpkgs.nixlore.dev>
-References: <510339@nixpkgs.nixlore.dev>
+Date: Fri, 15 May 2026 23:04:53 +0000
+Message-ID: <510339.rc3251425059@nixpkgs.nixlore.dev>
+In-Reply-To: <510339.patch.7228a0c5f8a9@nixpkgs.nixlore.dev>
+References: <510339@nixpkgs.nixlore.dev> <510339.patch.7228a0c5f8a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510339#issuecomment-4464397295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510339#discussion_r3251425059
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+> @@ -118,8 +119,40 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +      --replace-fail \
+> +        'import inspect''\nimport json' \
+> +        'import inspect''\nimport json''\nimport os' \
+> +      --replace-fail \
+> +        'StdioMCPServer(command="python", args=[str(script_path)])' \
+> +        'StdioMCPServer(command="python", args=[str(script_path)], env={"PYTHONPATH": os.environ.get("PYTHONPATH", "")})'
+> +  '';
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 510339`
-Commit: `b17ec9fd8c53b37c7413ecae77a0aab979e6cf38`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 9 packages built:
-
-- fastmcp (python313Packages.fastmcp)
-- fastmcp.dist (python313Packages.fastmcp.dist)
-- ha-mcp
-- ha-mcp.dist
-- mcp-nixos
-- mcp-nixos.dist
-- nixpkgs-manual
-- oterm
-- oterm.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 9 packages built:
-
-- fastmcp (python313Packages.fastmcp)
-- fastmcp.dist (python313Packages.fastmcp.dist)
-- ha-mcp
-- ha-mcp.dist
-- mcp-nixos
-- mcp-nixos.dist
-- nixpkgs-manual
-- oterm
-- oterm.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- fastmcp (python313Packages.fastmcp)
-- fastmcp.dist (python313Packages.fastmcp.dist)
-- ha-mcp
-- ha-mcp.dist
-- mcp-nixos
-- mcp-nixos.dist
-- nixpkgs-manual
-- oterm
-- oterm.dist
+This is very unsatisfying. WDYT @NickCao ?
