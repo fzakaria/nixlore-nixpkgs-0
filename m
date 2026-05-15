@@ -1,59 +1,35 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] acl2: make use of compound licenses
-Date: Fri, 15 May 2026 11:50:43 +0000
-Message-ID: <520411.patch.1abbdf4b916a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] lib.licenses: drop llgpl21
+Date: Fri, 15 May 2026 11:50:44 +0000
+Message-ID: <520411.patch.8a29e58f768b@nixpkgs.nixlore.dev>
 In-Reply-To: <520411@nixpkgs.nixlore.dev>
 References: <520411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520411/commits/1abbdf4b916a1cc6e3f8bd3d2cb684502a94c41e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520411/commits/8a29e58f768babd9e0bf72a9c5df841edcc581b9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is just a combination of lgpl21 and llgpl licenses
 ---
- pkgs/by-name/ac/acl2/package.nix | 30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ lib/licenses/licenses.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/ac/acl2/package.nix b/pkgs/by-name/ac/acl2/package.nix
-index f5d78743636e..34daaaf573ed 100644
---- a/pkgs/by-name/ac/acl2/package.nix
-+++ b/pkgs/by-name/ac/acl2/package.nix
-@@ -192,20 +192,22 @@ stdenv.mkDerivation (finalAttrs: {
-     downloadPage = "https://github.com/acl2-devel/acl2-devel/releases";
-     license =
-       with lib.licenses;
--      [
--        # ACL2 itself is bsd3
--        bsd3
--      ]
--      ++ lib.optionals certifyBooks [
--        # The community books are mostly bsd3 or mit but with a few
--        # other things thrown in.
--        mit
--        gpl2
--        llgpl21
--        cc0
--        publicDomain
--        unfreeRedistributable
--      ];
-+      AND (
-+        [
-+          # ACL2 itself is bsd3
-+          bsd3
-+        ]
-+        ++ lib.optionals certifyBooks [
-+          # The community books are mostly bsd3 or mit but with a few
-+          # other things thrown in.
-+          mit
-+          gpl2
-+          (WITH lgpl21Only llgplPreamble)
-+          cc0
-+          publicDomain
-+          unfreeRedistributable
-+        ]
-+      );
-     maintainers = with lib.maintainers; [
-       kini
-       raskin
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index 634d10708ff9..d9d3672957c7 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -1012,11 +1012,6 @@ lib.mapAttrs mkLicense (
+       fullName = "Licence Libre du Québec – Permissive version 1.1";
+     };
+ 
+-    llgpl21 = {
+-      fullName = "Lisp LGPL; GNU Lesser General Public License version 2.1 with Franz Inc. preamble for clarification of LGPL terms in context of Lisp";
+-      url = "https://opensource.franz.com/preamble.html";
+-    };
+-
+     llgplPreamble = {
+       spdxId = "LLGPL";
+       fullName = "LLGPL Preamble";
