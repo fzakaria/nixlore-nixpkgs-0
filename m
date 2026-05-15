@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "myul" <52401682+mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastprogress: 1.1.5 -> 1.1.6
+Subject: [PATCH 1/2] maintainers: add myul
 Date: Fri, 15 May 2026 03:58:15 +0000
-Message-ID: <520306.patch.19dc690630da@nixpkgs.nixlore.dev>
-In-Reply-To: <520306@nixpkgs.nixlore.dev>
-References: <520306@nixpkgs.nixlore.dev>
+Message-ID: <520307.patch.042e9a893b01@nixpkgs.nixlore.dev>
+In-Reply-To: <520307@nixpkgs.nixlore.dev>
+References: <520307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520306/commits/19dc690630dab89923fc44db49c0964eab2acdf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520307/commits/042e9a893b01ca1476db6c4d9ceae7a5de4327ed
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastprogress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/fastprogress/default.nix b/pkgs/development/python-modules/fastprogress/default.nix
-index 25d21494eb0a..8b55e3f99e7d 100644
---- a/pkgs/development/python-modules/fastprogress/default.nix
-+++ b/pkgs/development/python-modules/fastprogress/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastprogress";
--  version = "1.1.5";
-+  version = "1.1.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastai";
-     repo = "fastprogress";
-     tag = finalAttrs.version;
--    hash = "sha256-n4FwOgxYn2JWlF8VwtO7m7mOXg1l27lT/3Rd+GeDlvw=";
-+    hash = "sha256-KQ8CYS+SSTve905k695w3TjCFBdWxGR3PqDsYTV8b4k=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3a33fef8b98c..7a0c6c4622c3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18934,6 +18934,11 @@
+     githubId = 13910387;
+     keys = [ { fingerprint = "086E EF20 D54E D348 E5BA  6263 16E9 43E6 596F FB4E"; } ];
    };
- 
-   build-system = [ setuptools ];
++  myul = {
++    github = "myul";
++    githubId = 27887735;
++    name = "myul";
++  };
+   myypo = {
+     email = "nikirsmcgl@gmail.com";
+     github = "myypo";
