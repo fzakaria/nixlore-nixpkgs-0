@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tideways-daemon: 1.17.0 -> 1.17.2
-Date: Fri, 15 May 2026 13:05:38 +0000
-Message-ID: <520432.r4298318637@nixpkgs.nixlore.dev>
-In-Reply-To: <520432@nixpkgs.nixlore.dev>
-References: <520432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_7_0: Patch 'ptrace dumpable' vulnerability
+Date: Fri, 15 May 2026 13:07:03 +0000
+Message-ID: <520424.c4460007115@nixpkgs.nixlore.dev>
+In-Reply-To: <520424@nixpkgs.nixlore.dev>
+References: <520424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520432#pullrequestreview-4298318637
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520424#issuecomment-4460007115
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+@K900 7.0.7 is latest, and not yet contain this patch
