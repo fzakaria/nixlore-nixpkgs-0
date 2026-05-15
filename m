@@ -1,19 +1,29 @@
-From: "Random-Scientist" <Random-Scientist@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePassXC: No hardware key (yubikey) option on darwin
-Date: Fri, 15 May 2026 01:09:33 +0000
-Message-ID: <520227.c4455996771@nixpkgs.nixlore.dev>
-In-Reply-To: <520227@nixpkgs.nixlore.dev>
-References: <520227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.20.15 -> 0.21.0
+Date: Fri, 15 May 2026 01:12:10 +0000
+Message-ID: <520187.c4456007207@nixpkgs.nixlore.dev>
+In-Reply-To: <520187@nixpkgs.nixlore.dev>
+References: <520187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520227#issuecomment-4455996771
-X-GitHub-Login: Random-Scientist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520187#issuecomment-4456007207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after further investigation it seems the issue is that PCSC uses uint32_t for `RETVAL` (according to [a KeePass comment](https://github.com/keepassxreboot/keepassxc/blob/7c7ca4575e7fe6c3412d3fffcd1d5ad580211a17/src/keys/drivers/YubiKeyInterfacePCSC.cpp#L34-L37)) on Darwin but a #defined constant `SCARD_E_FILE_NOT_FOUND` is still a `LONG` literal, and it's getting directly returned from a closure that is meant to return `RETVAL`.
-I'm not yet sure if:
-* the nixpkgs packaging of `pcsclite` is misconfigured on darwin
-* our cmake patches don't  or break configuration of `pcsclite` on darwin
-* this is a keepass bug and a fix should be submitted to upstream (unlikely, since the project builds fine in their environment.)
+@whispersofthedawn wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: whispersofthedawn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: whispersofthedawn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
