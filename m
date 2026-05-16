@@ -1,15 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminneo: 5.2.1 -> 5.3.0
-Date: Sat, 16 May 2026 08:23:39 +0000
-Message-ID: <520660.c4466305814@nixpkgs.nixlore.dev>
-In-Reply-To: <520660@nixpkgs.nixlore.dev>
-References: <520660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] openimageio: 3.1.9.0 -> 3.1.10.0
+Date: Sat, 16 May 2026 08:25:27 +0000
+Message-ID: <520729.merged.1778919927@nixpkgs.nixlore.dev>
+In-Reply-To: <520729@nixpkgs.nixlore.dev>
+References: <520729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520660#issuecomment-4466305814
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen this PR, but cannot test atm. Will do next week.
+Merged into release-25.11 as 7dd8e38f91b71415e87600c186891e89bfa67063.
