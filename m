@@ -1,30 +1,39 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: mark broken on darwin
-Date: Sat, 16 May 2026 15:40:31 +0000
-Message-ID: <520984.patch.04f7cec7bcd6@nixpkgs.nixlore.dev>
-In-Reply-To: <520984@nixpkgs.nixlore.dev>
-References: <520984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] berglas: 2.0.12 -> 2.0.13
+Date: Sat, 16 May 2026 15:43:42 +0000
+Message-ID: <520985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520984/commits/04f7cec7bcd66c652fc128eb5e39f5c780d9615a
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520985
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clipcat/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Update to 2.0.13
 
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index 7fe59a45b88c..f09fcae4b4f5 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -55,6 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       xrelkd
-       bot-wxt1221
-     ];
-+    broken = stdenv.hostPlatform.isDarwin;
-     mainProgram = "clipcatd";
-   };
- })
+Upstream just updates go to 1.26.3 which we patch back to 1.26 (the available version in nix) - so the update is basically a no-op, but enables future automatic updates.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520985
+base-commit: 612b5c80d334443d2dedea9de9c8fe2236b415a6
