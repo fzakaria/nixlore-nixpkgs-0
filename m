@@ -1,27 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell.compiler.ghc{96,98,=E2=80=A6}:_drop_obs?= =?utf-8?q?olete_workaround_on_darwin?=
-Date: Sat, 16 May 2026 10:09:00 +0000
-Message-ID: <520191.rc3252652288@nixpkgs.nixlore.dev>
-In-Reply-To: <520191.rc3246327925@nixpkgs.nixlore.dev>
-References: <520191@nixpkgs.nixlore.dev> <520191.rc3246327925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/{review,reviewed}: hand off review metadata via artifact
+Date: Sat, 16 May 2026 10:10:09 +0000
+Message-ID: <520522.c4466546601@nixpkgs.nixlore.dev>
+In-Reply-To: <520522@nixpkgs.nixlore.dev>
+References: <520522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520191#discussion_r3252652288
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520522#issuecomment-4466546601
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -854,10 +854,13 @@ stdenv.mkDerivation (
-> [...]
-> -    ''
-> +    # Fixed in 9.6.2, 9.8.2 and >= 9.10. Of our packaged GHCs, only 9.4.8 is affected.
-> +    +
-> +      lib.optionalString (lib.versionOlder version "9.6" && stdenv.targetPlatform.linker == "cctools")
-> +        ''
-> +          export InstallNameToolCmd=$INSTALL_NAME_TOOL
-> +          export OtoolCmd=$OTOOL
-> +        ''
+Addressed @MattSturgeon's security concern. This new guard uses authoritative GitHub API fetches on the privileged workflow and only uses the untrusted artifact as an identifier. This should no longer allow an attacker to minimize/add reactions on arbitrary reviews.
 
-True, done.
+Edge case (IMO acceptable): an attacker could in theory forge the untrusted payload as an artifact to make the bot act on any PR's review comment. But this would only allow the attack to reach the same state that the workflow would achieve anyway (minimize if the condition passes, add-reaction if the condition passes). I have tried to find a way to gate this, but with the current model of separation and the limitation of GitHub's `context.payload.workflow_run.*`, I found that it's not feasible.
+
+Next time I will be more careful when dealing with untrusted code/artifacts. Thanks for the review!
