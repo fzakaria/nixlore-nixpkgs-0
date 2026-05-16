@@ -1,41 +1,79 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.junit2html: 30.1.3 -> 31.1.3
-Date: Sat, 16 May 2026 02:20:17 +0000
-Message-ID: <520694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.junit2html: 30.1.3 -> 31.1.3
+Date: Sat, 16 May 2026 02:20:18 +0000
+Message-ID: <520694.patch.b8b3c3ad1830@nixpkgs.nixlore.dev>
+In-Reply-To: <520694@nixpkgs.nixlore.dev>
+References: <520694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520694/commits/b8b3c3ad1830269ed12df341961e293d81ef38ec
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Upstream stopped publishing source distributions on PyPI starting with
+31.0.1; switch to fetchFromGitLab using the upstream version tags.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] 25.11 Release Notes are up to date, including [release section maintenance](https://nixos.org/manual/nixos/unstable/release-notes#sec-release-notes-maintenance)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+The tagged GitLab source ships the test suite, so enable it via
+pytestCheckHook.
 
-## Summary
-
-Upstream stopped publishing source distributions on PyPI starting with 31.0.1; switch to \`fetchFromGitLab\` using the upstream version tags.
-
-## Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+Assisted-by: Claude Code (claude-opus-4-8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520694
-base-commit: dd355af63ef92c1509bd0b1ade433aadf1951a7f
+ .../python-modules/junit2html/default.nix     | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/junit2html/default.nix b/pkgs/development/python-modules/junit2html/default.nix
+index d4f179db3256..d5074293dfb6 100644
+--- a/pkgs/development/python-modules/junit2html/default.nix
++++ b/pkgs/development/python-modules/junit2html/default.nix
+@@ -1,35 +1,38 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitLab,
+   jinja2,
+   setuptools,
++  pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "junit2html";
+-  version = "30.1.3";
++  version = "31.1.3";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-1q6KpKdrZvp8XvxGCkoorlZDDgvGg/imTX8+NEOBbWs=";
++  src = fetchFromGitLab {
++    owner = "inorton";
++    repo = "junit2html";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TF+ifAFPn3PQwYQFruP++bWo6/6J8LEmDJYXDYSwcq0=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [ jinja2 ];
++  dependencies = [ jinja2 ];
+ 
+-  # Tests are not shipped with PyPi and source is not tagged
+-  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "junit2htmlreport" ];
+ 
+   meta = {
+     description = "Generate HTML reports from Junit results";
+     homepage = "https://gitlab.com/inorton/junit2html";
++    changelog = "https://gitlab.com/inorton/junit2html/-/releases/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ otavio ];
+     mainProgram = "junit2html";
+   };
+-}
++})
