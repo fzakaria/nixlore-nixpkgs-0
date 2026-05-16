@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "claymorwan" <claymorwan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] morphe-cli: init at 1.9.0
-Date: Sat, 16 May 2026 01:25:04 +0000
-Message-ID: <486632.rc3251754588@nixpkgs.nixlore.dev>
-In-Reply-To: <486632.patch.74b4365a2d17@nixpkgs.nixlore.dev>
-References: <486632@nixpkgs.nixlore.dev> <486632.patch.74b4365a2d17@nixpkgs.nixlore.dev>
+Subject: Re: qmake: Searches for qmlcachegen in the wrong directory
+Date: Sat, 16 May 2026 03:37:02 +0000
+Message-ID: <486645.c4465418266@nixpkgs.nixlore.dev>
+In-Reply-To: <486645@nixpkgs.nixlore.dev>
+References: <486645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486632#discussion_r3251754588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486645#issuecomment-4465418266
+X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/morphe-cli/package.nix b/pkgs/by-name/mo/morphe-cli/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$prefix/bin" "$out/share/doc/${finalAttr.pname}"
-> +
-> +    makeWrapper ${jre}/bin/java $out/bin/morphe-cli \
-> +      --add-flags "-jar $src" \
-
-Please copy the the jar to $out/share/morphe-cli or similar instead of using src directly.
+thanks a lot, I think I've also found a way to make it work in devenv using the same let in block and env u mentioned, I didn't finish to compile but I didn't hit any error where I usually do so I think it'll work, I'll prolly try to fully compile with both the devenv and flake later today
