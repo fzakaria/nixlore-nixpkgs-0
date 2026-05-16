@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] turbo-unwrapped: 2.9.6 -> 2.9.14
-Date: Sat, 16 May 2026 23:18:41 +0000
-Message-ID: <520944.c4468505210@nixpkgs.nixlore.dev>
-In-Reply-To: <520944@nixpkgs.nixlore.dev>
-References: <520944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acgtk: fix build on darwin and add update-script
+Date: Sat, 16 May 2026 23:20:34 +0000
+Message-ID: <520924.merged.1778973634@nixpkgs.nixlore.dev>
+In-Reply-To: <520924@nixpkgs.nixlore.dev>
+References: <520924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520944#issuecomment-4468505210
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520924
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!
+Merged into master as 35140da9e80e5284b943b0c7ca826e6a4d5397fa.
