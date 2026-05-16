@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtamagnan" <jtamagnan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: 4.13.10 -> 4.14.2
-Date: Sat, 16 May 2026 21:30:29 +0000
-Message-ID: <521090.merged.1778967029@nixpkgs.nixlore.dev>
-In-Reply-To: <521090@nixpkgs.nixlore.dev>
-References: <521090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] render-cli: 2.16.0 -> 2.17.0
+Date: Sat, 16 May 2026 21:30:44 +0000
+Message-ID: <521101.c4468212497@nixpkgs.nixlore.dev>
+In-Reply-To: <521101@nixpkgs.nixlore.dev>
+References: <521101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521090
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521101#issuecomment-4468212497
+X-GitHub-Login: jtamagnan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1749143e0d8a89172bf05a8b19195f5311f43781.
+@NixOS/nixpkgs-merge-bot merge
