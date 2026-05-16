@@ -1,53 +1,30 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrony: mark darwin as broken
-Date: Sat, 16 May 2026 19:56:32 +0000
-Message-ID: <521075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chrony: mark darwin as broken
+Date: Sat, 16 May 2026 19:56:33 +0000
+Message-ID: <521075.patch.2b19d9fe2931@nixpkgs.nixlore.dev>
+In-Reply-To: <521075@nixpkgs.nixlore.dev>
+References: <521075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521075/commits/2b19d9fe293115414878053e4ee8aeab054fb158
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The chrony darwin build has been failing for almost a year now (2025-06-12):
-
-[x86_64-darwin](https://hydra.nixos.org/job/nixpkgs/unstable/chrony.x86_64-darwin): https://hydra.nixos.org/build/326963421
-[aarch64-darwin](https://hydra.nixos.org/job/nixpkgs/unstable/chrony.aarch64-darwin): https://hydra.nixos.org/build/326963417
-
-ZHF: #516381
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521075
-base-commit: 7928fb7fb86d73fd58e021225b40784dbb247b14
+ pkgs/by-name/ch/chrony/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ch/chrony/package.nix b/pkgs/by-name/ch/chrony/package.nix
+index 15905539e62c..9a8cda9e9610 100644
+--- a/pkgs/by-name/ch/chrony/package.nix
++++ b/pkgs/by-name/ch/chrony/package.nix
+@@ -77,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+         darwin
+         illumos
+       ];
++    broken = stdenv.isDarwin;
+     maintainers = with lib.maintainers; [
+       thoughtpolice
+       vifino
