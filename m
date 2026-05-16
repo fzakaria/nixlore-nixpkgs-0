@@ -1,15 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelane: 3.0.2 -> 3.1.0.dev1
-Date: Sat, 16 May 2026 17:15:52 +0000
-Message-ID: <516359.closed.1778951752@nixpkgs.nixlore.dev>
-In-Reply-To: <516359@nixpkgs.nixlore.dev>
-References: <516359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.NetPatricia: 1.22 -> 1.24
+Date: Sat, 16 May 2026 18:20:42 +0000
+Message-ID: <516255.merged.1778955642@nixpkgs.nixlore.dev>
+In-Reply-To: <516255@nixpkgs.nixlore.dev>
+References: <516255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516359
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516255
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 10c3d77d4859a72dae42bcb1950e50444a2d31e0.
