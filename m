@@ -1,31 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pg_duckdb: init at 1.1.1
-Date: Sat, 16 May 2026 07:20:28 +0000
-Message-ID: <520706.rc3252434584@nixpkgs.nixlore.dev>
-In-Reply-To: <520706.patch.56614748bef9@nixpkgs.nixlore.dev>
-References: <520706@nixpkgs.nixlore.dev> <520706.patch.56614748bef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazymake: init at 0.4.1
+Date: Sat, 16 May 2026 07:21:07 +0000
+Message-ID: <520735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520706#discussion_r3252434584
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520735
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix b/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +  meta = {
-> +    description = "DuckDB-powered Postgres extension for high-performance analytics";
-> +    homepage = "https://github.com/duckdb/pg_duckdb";
-> +    changelog = "https://github.com/duckdb/pg_duckdb/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ skonotopov ];
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-> +    broken = lib.versionOlder postgresql.version "14" && lib.versionAtLeast postgresql.version "19";
+There already is a PR #479887 for [lazymake](https://github.com/rshelekhov/lazymake). But it seems to have gotten stale. This PR adds the package, assigns a maintainer (@kpbaks), and uses the latest release.
 
-None of these versions are in Nixpkgs, so let's remove that.
+Closes #479887
 
+## Things done
 
-```suggestion
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520735
+base-commit: 0ec9b6333326a76bf79f08eb2ce42baae770c5a9
