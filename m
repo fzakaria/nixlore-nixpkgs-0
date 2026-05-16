@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ragingpastry" <ragingpastry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: 0.61.0 -> 0.61.1
-Date: Sat, 16 May 2026 14:01:34 +0000
-Message-ID: <515178.merged.1778940094@nixpkgs.nixlore.dev>
-In-Reply-To: <515178@nixpkgs.nixlore.dev>
-References: <515178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: 0.75.0 -> 0.76.0
+Date: Sat, 16 May 2026 16:10:10 +0000
+Message-ID: <515319.r4303887989@nixpkgs.nixlore.dev>
+In-Reply-To: <515319@nixpkgs.nixlore.dev>
+References: <515319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515178
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515319#pullrequestreview-4303887989
+X-GitHub-Login: ragingpastry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 400b4fdbaca19840d7fab483d156762648a04b73.
+Approved.
+
+Reviewed-by: ragingpastry <ragingpastry@users.noreply.github.com>
