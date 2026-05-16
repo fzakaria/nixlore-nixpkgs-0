@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: 0.30.7 -> 0.30.8 using Qt6
-Date: Sat, 16 May 2026 00:56:27 +0000
-Message-ID: <506841.merged.1778892987@nixpkgs.nixlore.dev>
-In-Reply-To: <506841@nixpkgs.nixlore.dev>
-References: <506841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: add stb_image_resize2 compatibility patch
+Date: Sat, 16 May 2026 07:54:56 +0000
+Message-ID: <506565.merged.1778918096@nixpkgs.nixlore.dev>
+In-Reply-To: <506565@nixpkgs.nixlore.dev>
+References: <506565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506841
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506565
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06988bc706e492f720aae556a5c3ac1a0897bc8f.
+Merged into master as 2a06ee57d59c96db3483ea5c6c5357f725b9adb5.
