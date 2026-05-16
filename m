@@ -1,42 +1,15 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] akkoma-admin-fe: use cctools libtool on darwin to fix node-sass build
-Date: Sat, 16 May 2026 16:40:42 +0000
-Message-ID: <521010.patch.6e7e69cc2551@nixpkgs.nixlore.dev>
-In-Reply-To: <521010@nixpkgs.nixlore.dev>
-References: <521010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanban: 0.3.5 -> 0.6.0
+Date: Sat, 16 May 2026 16:41:12 +0000
+Message-ID: <520804.merged.1778949672@nixpkgs.nixlore.dev>
+In-Reply-To: <520804@nixpkgs.nixlore.dev>
+References: <520804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521010/commits/6e7e69cc2551a3d0de311e4a90f8660caa020bd1
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ak/akkoma-admin-fe/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ak/akkoma-admin-fe/package.nix b/pkgs/by-name/ak/akkoma-admin-fe/package.nix
-index c5f04681b40d..33660009e70b 100644
---- a/pkgs/by-name/ak/akkoma-admin-fe/package.nix
-+++ b/pkgs/by-name/ak/akkoma-admin-fe/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitea,
-+  cctools,
-   yarn-berry_3,
-   nodejs,
-   python311,
-@@ -42,7 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
-     python311
-     libsass
-   ]
--  ++ lib.optional stdenv.hostPlatform.isDarwin xcbuild;
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    xcbuild
-+    cctools.libtool
-+  ];
- 
-   buildPhase = ''
-     runHook preBuild
+Merged into master as 30f0d7fe84128f8778f3900a6e3477c695adc47d.
