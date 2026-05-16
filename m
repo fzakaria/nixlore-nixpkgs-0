@@ -1,192 +1,122 @@
-From: "Morgan Jones" <me@numin.it>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mattermost, mattermostLatest: 11.6.1 -> 11.7.0
-Date: Sat, 16 May 2026 05:13:41 +0000
-Message-ID: <520723.patch.6920499ae067@nixpkgs.nixlore.dev>
-In-Reply-To: <520723@nixpkgs.nixlore.dev>
-References: <520723@nixpkgs.nixlore.dev>
+Subject: intel-npu-driver: npu-umd-test's dlopen() fails to find libze_intel_npu.so
+Date: Sat, 16 May 2026 05:17:37 +0000
+Message-ID: <520724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520723/commits/6920499ae06743f6434eed54cb08cfc2b3d92fcb
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520724
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost/package.nix       | 53 ++++++++++++++------
- pkgs/by-name/ma/mattermostLatest/package.nix | 22 +++++++-
- 2 files changed, 59 insertions(+), 16 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 51e25ec144dc..f7cbb3295385 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -12,6 +12,7 @@
-   jq,
-   nixosTests,
- 
-+  latestVersionInfo ? null,
-   versionInfo ? {
-     # ESR releases only. Note: if NixOS would release with an ESR that goes out
-     # of support during the lifetime of the NixOS release, it is acceptable
-@@ -23,11 +24,11 @@
-     # the version regex here as well.
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
--    regex = "^v(11\\.[67]\\.[0-9]+)$";
--    version = "11.6.1";
--    srcHash = "sha256-0TUh5qKi64jt3YhgCTceoizOGzqyt70Rh8VH+bSfS5o=";
--    vendorHash = "sha256-bWl1rdVRTOJzS2HKKsSRhzVcH1sPgEAlRLjrc+/o0lo=";
--    npmDepsHash = "sha256-30xwoizNh6fAWS0YdEheXtcO6I9MjoFdCekvLnnoBMc=";
-+    regex = "^v(11\\.7\\.[0-9]+)$";
-+    version = "11.7.0";
-+    srcHash = "sha256-oH9bLN2BPvRSWl5m3VNHBNMBXfdmkwaE9tzL7pcD1mg=";
-+    vendorHash = "sha256-PmwwiXNaDarc1H7z1G4zstgs7tvmZ/d7V5eGqMh1VX4=";
-+    npmDepsHash = "sha256-C3vfWW2hMOMnrPn1538kT+ma09T9VswrmADV/KPkrPc=";
-   },
-   ...
- }:
-@@ -87,16 +88,27 @@ let
-         };
-     in
-     finalPassthru.withoutTests;
-+
-+  versionInfo' =
-+    if
-+      latestVersionInfo != null && lib.versionAtLeast latestVersionInfo.version versionInfo.version
-+    then
-+      # Prefer the latest if we're building mattermostLatest
-+      latestVersionInfo
-+    else
-+      # Prefer the one we have
-+      assert versionInfo != null;
-+      versionInfo;
- in
- buildMattermost rec {
-   pname = "mattermost";
--  inherit (versionInfo) version;
-+  inherit (versionInfo') version;
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost";
-     tag = "v${version}";
--    hash = versionInfo.srcHash;
-+    hash = versionInfo'.srcHash;
-     postFetch = ''
-       cd $out/webapp
- 
-@@ -107,13 +119,13 @@ buildMattermost rec {
-       ' < package-lock.json > package-lock.fixed.json
- 
-       # Run the lockfile overlay, if present.
--      ${lib.optionalString (versionInfo.lockfileOverlay or null != null) ''
-+      ${lib.optionalString (versionInfo'.lockfileOverlay or null != null) ''
-         ${lib.getExe jq} ${lib.escapeShellArg ''
-           # Unlock a dependency and let npm-lockfile-fix relock it.
-           def unlock(root; dependency; path):
-             root | .packages[path] |= del(.resolved, .integrity)
-                  | .packages[path].version = root.packages.channels.dependencies[dependency];
--          ${versionInfo.lockfileOverlay}
-+          ${versionInfo'.lockfileOverlay}
-         ''} < package-lock.fixed.json > package-lock.overlaid.json
-         mv package-lock.overlaid.json package-lock.fixed.json
-       ''}
-@@ -130,20 +142,24 @@ buildMattermost rec {
-   # https://github.com/mattermost/mattermost/issues/26221#issuecomment-1945351597
-   overrideModAttrs = _: {
-     buildPhase = ''
-+      runHook preBuild
-+
-       make setup-go-work
-       go work vendor -e -v
-+
-+      runHook postBuild
-     '';
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
-     sourceRoot = "${src.name}/webapp";
--    hash = versionInfo.npmDepsHash;
-+    hash = versionInfo'.npmDepsHash;
-     makeCacheWritable = true;
-     forceGitDeps = true;
-   };
- 
--  inherit (versionInfo) vendorHash;
-+  inherit (versionInfo') vendorHash;
- 
-   modRoot = "./server";
-   preBuild = ''
-@@ -188,9 +204,14 @@ buildMattermost rec {
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
-+    runHook preInstallCheck
-+
-     for subPackage in $subPackages; do
-+      echo "Checking version for: $subPackage" >&2
-       "$out/bin/$(basename -- "$subPackage")" version | grep "$version"
-     done
-+
-+    runHook postInstallCheck
-   '';
- 
-   passthru = {
-@@ -198,11 +219,11 @@ buildMattermost rec {
-       extraArgs = [
-         "--use-github-releases"
-         "--version-regex"
--        versionInfo.regex
-+        versionInfo'.regex
-       ]
--      ++ lib.optionals (versionInfo.autoUpdate or null != null) [
-+      ++ lib.optionals (versionInfo'.autoUpdate or null != null) [
-         "--override-filename"
--        versionInfo.autoUpdate
-+        versionInfo'.autoUpdate
-       ];
-     };
-     tests.mattermost = nixosTests.mattermost;
-@@ -235,7 +256,9 @@ buildMattermost rec {
-         runHook preBuild
- 
-         for ws in platform/{types,client,components,shared} channels; do
--          npm run build --workspace="$ws"
-+          if [ -d "$ws" ]; then
-+            npm run build --workspace="$ws"
-+          fi
-         done
- 
-         runHook postBuild
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index c601200a51c2..45685a9cfc8a 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -3,4 +3,24 @@
-   ...
- }@args:
- 
--mattermost.override args
-+mattermost.override (
-+  {
-+    latestVersionInfo = {
-+      # Latest, non-RC releases only.
-+      # If the latest is an ESR (Extended Support Release),
-+      # duplicate it here to facilitate the update script.
-+      # Note that the Mattermost package will prefer whichever is later of this one
-+      # or itself, in case the update script is lagging on one set of hashes.
-+      # See https://docs.mattermost.com/about/mattermost-server-releases.html
-+      # and make sure the version regex is up to date here.
-+      # Ensure you also check ../mattermost/package.nix for ESR releases.
-+      regex = "^v(11\\.[0-9]+\\.[0-9]+)$";
-+      version = "11.7.0";
-+      srcHash = "sha256-oH9bLN2BPvRSWl5m3VNHBNMBXfdmkwaE9tzL7pcD1mg=";
-+      vendorHash = "sha256-PmwwiXNaDarc1H7z1G4zstgs7tvmZ/d7V5eGqMh1VX4=";
-+      npmDepsHash = "sha256-C3vfWW2hMOMnrPn1538kT+ma09T9VswrmADV/KPkrPc=";
-+      autoUpdate = ./package.nix;
-+    };
-+  }
-+  // args
-+)
+- Unstable (26.05)
+
+### Describe the bug
+
+The `intel-npu-driver.validation` derivation includes the `npu-umd-test` binary, used to test the driver.
+After installation, I get the following error:
+
+```
+$ npu-umd-test 
+Test version npu-linux-driver-dev-1.28.0.dev-0 on NixOS 26.05 (Yarara) (7.0.3)
+[==========] Running 220 tests from 39 test suites.
+[----------] Global test environment set-up.
+/build/source/validation/umd-test/testenv.hpp:92: Failure
+Expected equality of these values:
+  zeInitDrivers(&drvCount, nullptr, &initDriverDesc)
+    Which is: ZE_RESULT_ERROR_UNINITIALIZED (0x78000001)
+  ZE_RESULT_SUCCESS
+    Which is: ZE_RESULT_SUCCESS (0x0)
+```
+
+This is due to a `dlopen()` failure; fixing this for a single run:
+
+```
+$ LD_LIBRARY_PATH=/nix/store/hv4gsja9pxc5rafy5466nqhixkkyjb52-intel-npu-driver-1.28.0/lib npu-umd-test 
+Test version npu-linux-driver-dev-1.28.0.dev-0 on NixOS 26.05 (Yarara) (7.0.3)
+[==========] Running 220 tests from 39 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from Umd
+[ RUN      ] Umd.ZeDevTypeStr
+[       OK ] Umd.ZeDevTypeStr (0 ms)
+[ RUN      ] Umd.File
+[       OK ] Umd.File (0 ms)
+...
+```
+
+### Steps to reproduce
+
+On a supported platform, install the npu driver (`hardware.cpu.intel.npu.enable = true;`).
+Then try to run `nix shell nixpkgs#intel-npu-driver.validation -c npu-umd-test`.
+
+### Expected behaviour
+
+The "${intel-npu-driver.out}/lib}" path should be added to the binary's search path, so that the npu test can run without needing to set `LD_LIBRARY_PATH`.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+# snippet from an strace
+
+openat(AT_FDCWD, "/etc/ld.so.conf", O_RDONLY) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/lib/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/lib/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/lib/x86_64-linux-gnu/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/x86_64-linux-gnu/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/lib/i386-linux-gnu/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/i386-linux-gnu/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/lib/aarch64-linux-gnu/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/aarch64-linux-gnu/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/lib64/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib64/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/lib64/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/var/lib/flatpak/runtime/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/snap/core/current/lib/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/snap/core/current/usr/lib/libze_intel_npu.so.1", 0x7ffdd1cbb430, 0) = -1 ENOENT (No such file or directory)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.3, NixOS, 26.05 (Yarara), 26.05.20260510.da5ad66`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/vp1i814m5cqfzh22bl76s1k9bc8iikkv-source`
+
+### Notify maintainers
+
+@pseudocc 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/520724
