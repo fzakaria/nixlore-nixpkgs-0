@@ -1,36 +1,67 @@
-From: "Linus Vettiger" <linus4123@gmail.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] degate: Fix darwin build
-Date: Sat, 16 May 2026 15:54:55 +0000
-Message-ID: <520993.patch.cfb8a6d6690f@nixpkgs.nixlore.dev>
-In-Reply-To: <520993@nixpkgs.nixlore.dev>
-References: <520993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nav: 1.5.0 -> 1.5.2
+Date: Sat, 16 May 2026 15:56:17 +0000
+Message-ID: <520991.c4467337224@nixpkgs.nixlore.dev>
+In-Reply-To: <520991@nixpkgs.nixlore.dev>
+References: <520991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520993/commits/cfb8a6d6690f8cd3eeb7b7b62fba4972cad74d3c
-X-GitHub-Login: Linschlager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520991#issuecomment-4467337224
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/degate/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/science/electronics/degate/default.nix b/pkgs/applications/science/electronics/degate/default.nix
-index 1d5c5d5b32c0..7f9e56ee9f68 100644
---- a/pkgs/applications/science/electronics/degate/default.nix
-+++ b/pkgs/applications/science/electronics/degate/default.nix
-@@ -34,6 +34,13 @@ stdenv.mkDerivation rec {
-       includes = [ "tests/catch2/catch.hpp" ];
-       hash = "sha256-SbSA813QI8RRVy1lvAOGMGAC2KUQKjwYR2imqX40pvU=";
-     })
-+
-+    (fetchpatch {
-+      name = "memorymap-macos.patch";
-+      url = "https://github.com/DegateCommunity/Degate/commit/04685b088f485b3b73c55b7bfb989d2f0c88e4ca.patch";
-+      includes = [ "src/Core/Utils/MemoryMap.h" ];
-+      hash = "sha256-5UfVLc4OoMBaDa0qwOCRpd+dOtdDh4kxHNVfTA50lPg=";
-+    })
-   ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520991`
+Commit: [`1b8d3b18a1bccb73a92e7d8f3f4ba9fa7dee83e6`](https://github.com/NixOS/nixpkgs/commit/1b8d3b18a1bccb73a92e7d8f3f4ba9fa7dee83e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b8d3b18a1bccb73a92e7d8f3f4ba9fa7dee83e6..pull/520991/head))
+Merge: [`db746bd70e9cacc5ef5de293cb06b1b7e00c069e`](https://github.com/NixOS/nixpkgs/commit/db746bd70e9cacc5ef5de293cb06b1b7e00c069e)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25966217119
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-520991-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/ai7mhzblvr2znrwi56rnfb6my57f6fr6-nav-1.5.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-520991-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/krwh0xfd77nh2dwnnn1a9w4i35nc6xva-nav-1.5.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nav
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nav
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
