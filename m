@@ -1,27 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pg_duckdb: init at 1.1.1
-Date: Sat, 16 May 2026 07:24:09 +0000
-Message-ID: <520706.rc3252439471@nixpkgs.nixlore.dev>
-In-Reply-To: <520706.patch.56614748bef9@nixpkgs.nixlore.dev>
-References: <520706@nixpkgs.nixlore.dev> <520706.patch.56614748bef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zztgo: init at 0-unstable-2020-05-29
+Date: Sat, 16 May 2026 07:25:11 +0000
+Message-ID: <520737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520706#discussion_r3252439471
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520737
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix b/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +
-> +    cat > /tmp/duckdb-httpfs.cmake <<EOF
-> +    duckdb_extension_load(httpfs
-> +      SOURCE_DIR ${finalAttrs.httpfsSrc}
-> +      EXTENSION_VERSION v${finalAttrs.duckdbVersion}
-> +    )
-> +    EOF
-> +  '';
+Part of https://github.com/NixOS/nixpkgs/issues/380688
 
-How about moving the `postPatch` further up, closer to where `httpfsSrc` is defined? They belong together - and also postPatch belongs close to the main source. This way the "See 2nd comment for postPatch hook." above isn't that much of a jump across the file.
+Adds a package for [benhoyt/zztgo](https://github.com/benhoyt/zztgo).
+
+The package uses buildGoModule and installs required runtime assets (TOWN.ZZT and zzt.terminal) into $out/share/zztgo.
+
+The executable is wrapped with makeWrapper so the game can locate its runtime assets correctly.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520737
+base-commit: b692cc2339836b8c5b5cc2b9d6799a298d7e0f75
