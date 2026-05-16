@@ -1,50 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/22] home-assistant-custom-components.browser-mod: 2.12.0 -> 2.13.2
-Date: Sat, 16 May 2026 01:52:56 +0000
-Message-ID: <520687.patch.451b5dd8a9f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/22] home-assistant-custom-components.dreo: 1.8.4 -> 1.8.8
+Date: Sat, 16 May 2026 01:52:57 +0000
+Message-ID: <520687.patch.4d927e58d6aa@nixpkgs.nixlore.dev>
 In-Reply-To: <520687@nixpkgs.nixlore.dev>
 References: <520687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/451b5dd8a9f98654a109e7f7c117af1a9b0c6768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/4d927e58d6aa037c286b49cee5b0847c2ba1c65d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/thomasloven/hass-browser_mod/compare/v2.12.0...v2.13.2
+Diff: https://github.com/JeffSteinbok/hass-dreo/compare/v1.8.4...v1.8.8
 
-Changelog: https://github.com/thomasloven/hass-browser_mod/blob/v2.13.2/CHANGELOG.md
+Changelog: https://github.com/JeffSteinbok/hass-dreo/releases/tag/v1.8.8
 ---
- .../custom-components/browser-mod/package.nix               | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../servers/home-assistant/custom-components/dreo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-index ab0379ff29a4..0b6ee61243eb 100644
---- a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/dreo/package.nix b/pkgs/servers/home-assistant/custom-components/dreo/package.nix
+index fea18ded82c5..4196f923bf01 100644
+--- a/pkgs/servers/home-assistant/custom-components/dreo/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/dreo/package.nix
+@@ -12,13 +12,13 @@
  buildHomeAssistantComponent rec {
-   owner = "thomasloven";
-   domain = "browser_mod";
--  version = "2.12.0";
-+  version = "2.13.2";
+   owner = "JeffSteinbok";
+   domain = "dreo";
+-  version = "1.8.4";
++  version = "1.8.8";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = "hass-browser_mod";
+     repo = "hass-dreo";
      tag = "v${version}";
--    hash = "sha256-z2Q6s3Dg536/PxViUUbR3NMl30y31i0xKFWGMn+vqEg=";
-+    hash = "sha256-A0FxgLwm8MWFulFLL6qQmWd4DndMxg6zwqLfc/5WCbU=";
+-    hash = "sha256-jfYWkqoSAuDDTqnUypbR/KOrF0kWQpjC2gDyle57bjk=";
++    hash = "sha256-ryatIbmaZThytYib5aMt1Kicvuk+WurxDlcP8OK+BXA=";
    };
  
-   nativeBuildInputs = [
-@@ -27,7 +27,7 @@ buildHomeAssistantComponent rec {
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-a17iqEw+aierisbYs+blFY3R0Tsm6zQ4A5i+Q6fExWg=";
-+    hash = "sha256-eSyHX36QeNDPUnvq13bUsO1utn4oZO3Przeoa75MoVk=";
-   };
- 
-   npmBuildScript = "build";
+   dependencies = [ websockets ];
