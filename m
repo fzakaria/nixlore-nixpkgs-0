@@ -1,88 +1,116 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: drop sjmackenzie
+Subject: [PATCH 1/1] pcb2gcode: 3.0.2 -> 3.0.4
 Date: Sat, 16 May 2026 12:46:56 +0000
-Message-ID: <520897.patch.dfb5b27e2a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <520897@nixpkgs.nixlore.dev>
-References: <520897@nixpkgs.nixlore.dev>
+Message-ID: <520898.patch.76a286052e7b@nixpkgs.nixlore.dev>
+In-Reply-To: <520898@nixpkgs.nixlore.dev>
+References: <520898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520897/commits/dfb5b27e2a4c990b24e421dc87fcd16fc57da611
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520898/commits/76a286052e7bf87206b9a4872b30b40fbd33f6c3
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- maintainers/maintainer-list.nix         | 6 ------
- pkgs/by-name/es/es/package.nix          | 1 -
- pkgs/by-name/ha/hackrf/package.nix      | 2 +-
- pkgs/by-name/nd/ndn-cxx/package.nix     | 1 -
- pkgs/by-name/ze/zerotierone/package.nix | 1 -
- 5 files changed, 1 insertion(+), 10 deletions(-)
+ pkgs/by-name/pc/pcb2gcode/boost-1.89.patch | 20 +++++++++++++++
+ pkgs/by-name/pc/pcb2gcode/package.nix      | 29 +++++++++++++---------
+ 2 files changed, 37 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/by-name/pc/pcb2gcode/boost-1.89.patch
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cb8b35d2f483..d7ef2097fe70 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25601,12 +25601,6 @@
-     githubId = 216167;
-     name = "Steve Jones";
+diff --git a/pkgs/by-name/pc/pcb2gcode/boost-1.89.patch b/pkgs/by-name/pc/pcb2gcode/boost-1.89.patch
+new file mode 100644
+index 000000000000..42e070046374
+--- /dev/null
++++ b/pkgs/by-name/pc/pcb2gcode/boost-1.89.patch
+@@ -0,0 +1,20 @@
++--- a/src/units.hpp
+++++ b/src/units.hpp
++@@ -370,7 +370,7 @@
++ }
++ 
++ namespace BoardSide {
++-enum BoardSide {
+++enum BoardSide : int {
++   AUTO,
++   FRONT,
++   BACK
++@@ -433,7 +433,7 @@
++ } // namespace Software
++ 
++ namespace MillFeedDirection {
++-enum MillFeedDirection {
+++enum MillFeedDirection : int {
++   ANY,
++   CLIMB,
++   CONVENTIONAL
+diff --git a/pkgs/by-name/pc/pcb2gcode/package.nix b/pkgs/by-name/pc/pcb2gcode/package.nix
+index 717c8a5543c1..2fb79f1b4be9 100644
+--- a/pkgs/by-name/pc/pcb2gcode/package.nix
++++ b/pkgs/by-name/pc/pcb2gcode/package.nix
+@@ -2,48 +2,53 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  autoreconfHook,
++  cmake,
+   pkg-config,
+   boost,
+   glibmm,
+   gtkmm2,
+   gerbv,
++  geos,
+   librsvg,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pcb2gcode";
+-  version = "3.0.2";
++  version = "3.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "pcb2gcode";
+     repo = "pcb2gcode";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-Vjv80QPrJyEYqHFbXR2n68csAWfCMMmi4NEZYe8/DcY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tuVEtynzC9VBBm5tNNkdSr8Rrj3Oy5QOI6jNTmsIXbs=";
    };
--  sjmackenzie = {
--    email = "setori88@gmail.com";
--    github = "sjmackenzie";
--    githubId = 158321;
--    name = "Stewart Mackenzie";
--  };
-   skaphi = {
-     name = "Oskar Philipsson";
-     email = "oskar.philipsson@gmail.com";
-diff --git a/pkgs/by-name/es/es/package.nix b/pkgs/by-name/es/es/package.nix
-index d9a04958c8a7..97e18adc3467 100644
---- a/pkgs/by-name/es/es/package.nix
-+++ b/pkgs/by-name/es/es/package.nix
-@@ -51,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://wryun.github.io/es-shell/";
-     license = lib.licenses.publicDomain;
-     maintainers = with lib.maintainers; [
--      sjmackenzie
-       ttuegel
-     ];
-     platforms = lib.platforms.all;
-diff --git a/pkgs/by-name/ha/hackrf/package.nix b/pkgs/by-name/ha/hackrf/package.nix
-index bb254df0d31e..12949a9f526c 100644
---- a/pkgs/by-name/ha/hackrf/package.nix
-+++ b/pkgs/by-name/ha/hackrf/package.nix
-@@ -45,6 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://greatscottgadgets.com/hackrf/";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ sjmackenzie ];
-+    maintainers = [ ];
-   };
- })
-diff --git a/pkgs/by-name/nd/ndn-cxx/package.nix b/pkgs/by-name/nd/ndn-cxx/package.nix
-index 8ff76d9dfc61..eda2c1fdc6cb 100644
---- a/pkgs/by-name/nd/ndn-cxx/package.nix
-+++ b/pkgs/by-name/nd/ndn-cxx/package.nix
-@@ -79,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl3;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [
--      sjmackenzie
-       bertof
-     ];
-   };
-diff --git a/pkgs/by-name/ze/zerotierone/package.nix b/pkgs/by-name/ze/zerotierone/package.nix
-index d87f196690b3..965cebe76058 100644
---- a/pkgs/by-name/ze/zerotierone/package.nix
-+++ b/pkgs/by-name/ze/zerotierone/package.nix
-@@ -144,7 +144,6 @@ stdenv.mkDerivation {
-     homepage = "https://www.zerotier.com";
-     license = if enableUnfree then lib.licenses.unfree else lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [
--      sjmackenzie
-       zimbatm
-       obadz
-       danielfullmer
+ 
+-  configureFlags = [
+-    (lib.withFeatureAs true "boost" boost.dev)
++  patches = [
++    ./boost-1.89.patch
+   ];
+ 
+   nativeBuildInputs = [
+-    autoreconfHook
++    cmake
+     pkg-config
+   ];
+ 
++  cmakeFlags = [
++    (lib.cmakeBool "PCB2GCODE_COMPILE_WARNING_AS_ERROR" false)
++  ];
++
++  preConfigure = lib.optionalString stdenv.isDarwin ''
++    export CXXFLAGS="$CXXFLAGS -fpermissive -Wno-error=c++20-extensions -Wno-error=invalid-constexpr"
++  '';
++
+   buildInputs = [
+     boost
+     glibmm
+     gtkmm2
+     gerbv
++    geos
+     librsvg
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace ./Makefile.am \
+-    --replace '`git describe --dirty --always --tags`' '${finalAttrs.version}'
+-  '';
+-
+   meta = {
+     description = "Command-line tool for isolation, routing and drilling of PCBs";
+     longDescription = ''
