@@ -1,23 +1,25 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop sjmackenzie
+Subject: [PATCH 0/1] pcb2gcode: 3.0.2 -> 3.0.4
 Date: Sat, 16 May 2026 12:46:55 +0000
-Message-ID: <520897@nixpkgs.nixlore.dev>
+Message-ID: <520898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520897
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520898
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Asjmackenzie) since 2021 despite 36 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2022-01-01+user-review-requested%3Asjmackenzie). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
+Update to 3.0.4
 
-@sjmackenzie if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
+Changelog: https://github.com/pcb2gcode/pcb2gcode/compare/v3.0.2...v3.0.4
+
+Add geos dependency, fix build.
 
 ## Things done
 
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -25,8 +27,8 @@ No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Asjmac
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -34,17 +36,6 @@ No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Asjmac
   - [ ] Module update: when the change is significant.
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520897
-base-commit: 0bcb7b87583fc0c52cc1b8e1d924b056900aef0c
+GitHub: https://github.com/NixOS/nixpkgs/pull/520898
+base-commit: 029e43f590c62ae67005c9215fa29a85e4835fc9
