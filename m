@@ -1,33 +1,18 @@
-From: "Antoine Cotten" <hello@acotten.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarch-bare: move icon to spec-compliant location
-Date: Sat, 16 May 2026 11:15:31 +0000
-Message-ID: <520864.patch.13eddbcee63a@nixpkgs.nixlore.dev>
-In-Reply-To: <520864@nixpkgs.nixlore.dev>
-References: <520864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moxnotify: 0.1.0 -> 0.1.0-unstable-2026-05-09
+Date: Sat, 16 May 2026 11:15:34 +0000
+Message-ID: <520860.c4466680981@nixpkgs.nixlore.dev>
+In-Reply-To: <520860@nixpkgs.nixlore.dev>
+References: <520860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520864/commits/13eddbcee63a6d83d7282f58e0d8314bf81b9785
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520860#issuecomment-4466680981
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retroarch-bare/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+I had to make some changes to the package result, the most major cause being binary names being different.
+I don't really know how to use this program, and there is no matching binary with its name, so I had to take a guess at which one could be considered the "main" one.
 
-diff --git a/pkgs/by-name/re/retroarch-bare/package.nix b/pkgs/by-name/re/retroarch-bare/package.nix
-index bc6c5cc4adc3..c0d8d7442a8c 100644
---- a/pkgs/by-name/re/retroarch-bare/package.nix
-+++ b/pkgs/by-name/re/retroarch-bare/package.nix
-@@ -138,6 +138,10 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString enableNvidiaCgToolkit ''
-       wrapProgram $out/bin/retroarch-cg2glsl \
-         --prefix PATH ':' ${lib.makeBinPath [ nvidia_cg_toolkit ]}
-+    ''
-+    + ''
-+      mkdir -p $out/share/icons/hicolor/scalable
-+      mv $out/share/{pixmaps,icons/hicolor/scalable/apps}
-     '';
- 
-   preFixup = lib.optionalString (!enableNvidiaCgToolkit) ''
+I would really appreciate if someone who uses this package could tell me if I chose wrong.
