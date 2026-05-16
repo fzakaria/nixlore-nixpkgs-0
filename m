@@ -1,19 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 12.1.8 -> 12.1.9
-Date: Sat, 16 May 2026 13:34:09 +0000
-Message-ID: <520194.r4303696630@nixpkgs.nixlore.dev>
-In-Reply-To: <520194@nixpkgs.nixlore.dev>
-References: <520194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: disable module updates with OpenASAR
+Date: Sat, 16 May 2026 13:45:35 +0000
+Message-ID: <520078.c4467032857@nixpkgs.nixlore.dev>
+In-Reply-To: <520078@nixpkgs.nixlore.dev>
+References: <520078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520194#pullrequestreview-4303696630
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520078#issuecomment-4467032857
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested successfully with JDK 21.
-
-Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
+That PR is still a draft and I haven't decided on it yet. I'll have to revisit it once I have more time on my hands. If anyone wants to take this on, feel free; otherwise, I'll tackle it at my own pace
