@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frankenphp: 1.12.2 -> 1.12.3
-Date: Sat, 16 May 2026 01:25:32 +0000
-Message-ID: <520681.patch.80bbce7cd1e2@nixpkgs.nixlore.dev>
-In-Reply-To: <520681@nixpkgs.nixlore.dev>
-References: <520681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lastversion: 3.6.10 -> 3.6.12
+Date: Sat, 16 May 2026 01:26:25 +0000
+Message-ID: <520669.c4464982905@nixpkgs.nixlore.dev>
+In-Reply-To: <520669@nixpkgs.nixlore.dev>
+References: <520669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520681/commits/80bbce7cd1e213f1d841de39e856f0526ed85a2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520669#issuecomment-4464982905
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frankenphp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index 154ff1b5ebb7..edce4f9563d5 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -30,13 +30,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "frankenphp";
--  version = "1.12.2";
-+  version = "1.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "php";
-     repo = "frankenphp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wXBqUxGUvgfX2XmygBMZ6UEDxy8pyjcl+yob9egU8qw=";
-+    hash = "sha256-TYpbHwlFZ9S4uqdhZoU0YqhOrLHrKaMVlJLEi+heEgE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/caddy";
-@@ -44,7 +44,7 @@ buildGoModule (finalAttrs: {
-   # frankenphp requires C code that would be removed with `go mod tidy`
-   # https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-nfDKg1erdErCVankdoqr1u5c2+lkgXU2tEgF3PDyTmU=";
-+  vendorHash = "sha256-xmaMQIhImi9E7H/zA8DqrGG4oK5KIQWUTn+c1eas0Ho=";
- 
-   buildInputs = [
-     phpUnwrapped
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520669`
+Commit: `8e290531778770728871cee45c96e445dfc1fdf8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- lastversion (python313Packages.lastversion)
+- lastversion.dist (python313Packages.lastversion.dist)
+- python314Packages.lastversion
+- python314Packages.lastversion.dist
