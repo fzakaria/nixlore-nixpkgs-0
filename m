@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.4.14 -> 2.4.15
-Date: Sat, 16 May 2026 10:06:08 +0000
-Message-ID: <520745.merged.1778925968@nixpkgs.nixlore.dev>
-In-Reply-To: <520745@nixpkgs.nixlore.dev>
-References: <520745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2026.2 -> 1.2026.3
+Date: Sat, 16 May 2026 10:07:41 +0000
+Message-ID: <520783.merged.1778926061@nixpkgs.nixlore.dev>
+In-Reply-To: <520783@nixpkgs.nixlore.dev>
+References: <520783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520745
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520783
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08c127e1689f7dfa6251893bf63370377aa79d89.
+Merged into master as 53b3ad9376d4a18e71e88534f31ee5ed6d9e7e8d.
