@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] botan3: 3.11.1 -> 3.12.0; haskellPackages.botan-low: 0.1.0.0 -> 0.2.0.1; haskellPackages.botan-bindings: 0.2.0.0 -> 0.3.0.0
-Date: Fri, 15 May 2026 20:21:24 +0000
-Message-ID: <518140.rc3250789298@nixpkgs.nixlore.dev>
-In-Reply-To: <518140.rc3244834534@nixpkgs.nixlore.dev>
-References: <518140@nixpkgs.nixlore.dev> <518140.rc3244834534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kafka-delta-ingest: 0-unstable-2024-11-05 -> 0-unstable-2025-05-05; fix build
+Date: Sat, 16 May 2026 00:12:50 +0000
+Message-ID: <518375.merged.1778890370@nixpkgs.nixlore.dev>
+In-Reply-To: <518375@nixpkgs.nixlore.dev>
+References: <518375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518140#discussion_r3250789298
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518375
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3351,6 +3351,22 @@ with haskellLib;
-> [...]
->    stripe-wreq = doJailbreak super.stripe-wreq;
-> +
-> +  # 2026-05-10: Remove again, when hackage bump is recent enough
-> +  botan-low = warnAfterVersion "0.2.0.1" (
-> +    overrideCabal {
-> +      version = "0.2.0.1";
-> +      sha256 = "sha256-yC+GJDNO58TIc197Mgn/vqpt4fY3YghLhJfmGkQjsxk=";
-> +    } super.botan-low
-
-Yes, right, that should be perfect :)
+Merged into master as 2c77fdb046582c33f66c2b50ef88ec4621331af9.
