@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2026.2 -> 1.2026.3
-Date: Sat, 16 May 2026 09:34:47 +0000
-Message-ID: <520783.patch.ce311512f5f8@nixpkgs.nixlore.dev>
-In-Reply-To: <520783@nixpkgs.nixlore.dev>
-References: <520783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gitlab: 18.11.2 -> 18.11.3
+Date: Sat, 16 May 2026 09:38:16 +0000
+Message-ID: <520784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520783/commits/ce311512f5f89cfb7b57fea37f18fb5723699226
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520784
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plantuml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #520062.
 
-diff --git a/pkgs/by-name/pl/plantuml/package.nix b/pkgs/by-name/pl/plantuml/package.nix
-index e2612cb367c7..b1e83cfe04fa 100644
---- a/pkgs/by-name/pl/plantuml/package.nix
-+++ b/pkgs/by-name/pl/plantuml/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plantuml";
--  version = "1.2026.2";
-+  version = "1.2026.3";
- 
-   src = fetchurl {
-     url = "https://github.com/plantuml/plantuml/releases/download/v${finalAttrs.version}/plantuml-pdf-${finalAttrs.version}.jar";
--    hash = "sha256-jbQjZrcUh9PTeizylcqb3Q7A4kKZH9ZcaEReymc3lo8=";
-+    hash = "sha256-ElMmvC2H8NRYwcEY5oIqo7fsiKAJBZDNqRFXOv2o5IE=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520784
+base-commit: 84db6b858852df4e97eb8a56d155b4e81791f39f
