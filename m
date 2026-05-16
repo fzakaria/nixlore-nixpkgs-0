@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.controller-topology-project: 1.0.8 -> 1.0.11
-Date: Sat, 16 May 2026 12:48:42 +0000
-Message-ID: <520352.merged.1778935722@nixpkgs.nixlore.dev>
-In-Reply-To: <520352@nixpkgs.nixlore.dev>
-References: <520352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype: add which to runtime PATH
+Date: Sat, 16 May 2026 12:58:02 +0000
+Message-ID: <520520.r4303662250@nixpkgs.nixlore.dev>
+In-Reply-To: <520520@nixpkgs.nixlore.dev>
+References: <520520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520352
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520520#pullrequestreview-4303662250
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bd6aac7ead5d279bbbaabe5bc907bdc0f7e9944.
+Approved.
+
+thanks
+
+Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
