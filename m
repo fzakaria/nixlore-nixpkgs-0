@@ -1,28 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: radare2 6.1.5 Use-After-Free via gdbr_pids_list()
-Date: Sat, 16 May 2026 10:59:39 +0000
-Message-ID: <520853@nixpkgs.nixlore.dev>
+Subject: radare2 6.1.5 Use-After-Free via gdbr_threads_list()
+Date: Sat, 16 May 2026 10:59:43 +0000
+Message-ID: <520854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520854
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8696](https://nvd.nist.gov/vuln/detail/CVE-2026-8696)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1656)
+- [CVE-2026-8695](https://nvd.nist.gov/vuln/detail/CVE-2026-8695)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1657)
 - affected package maintainers: cc @7c6f434c, @makefu, @azahi, @Mic92, @arkivm
 
 ## Description
 
-radare2 6.1.5 contains a use-after-free vulnerability in the gdbr_pids_list() function within the GDB client core that allows remote attackers to cause a denial of service or potentially execute arbitrary code by sending malformed thread information responses. Attackers can trigger the vulnerability by causing qsThreadInfo to fail after qfThreadInfo successfully allocates RDebugPid structures, resulting in double-free memory corruption when the error path attempts to clean up the list.
+radare2 6.1.5 contains a use-after-free vulnerability in the gdbr_threads_list() function that allows remote attackers to trigger memory corruption by sending a valid qfThreadInfo response followed by a malformed qsThreadInfo response. Attackers can exploit this vulnerability through GDB remote debugging to cause a denial of service or potentially achieve code execution by manipulating thread list processing.
 
 ## References
 
-- https://github.com/radareorg/radare2/issues/25836 (`issue-tracking`)
+- https://github.com/radareorg/radare2/issues/25835 (`issue-tracking`, `exploit`)
 - https://github.com/radareorg/radare2/commit/c213ad6894a1eb9086ac8bf5fae35757e9e1683c (`patch`)
-- https://www.vulncheck.com/advisories/radare2-use-after-free-via-gdbr-pids-list (`third-party-advisory`)
+- https://www.vulncheck.com/advisories/radare2-use-after-free-via-gdbr-threads-list (`third-party-advisory`)
+- https://github.com/radareorg/radare2/issues/25836 (`issue-tracking`)
 
 **8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -63,4 +64,4 @@ Affected packages
 - `radare2` (6.1.2@nixos-25.11, 6.1.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/520853
+GitHub: https://github.com/NixOS/nixpkgs/issues/520854
