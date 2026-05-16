@@ -1,15 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dblab: fix build error, adopt package
-Date: Sat, 16 May 2026 06:40:06 +0000
-Message-ID: <520716.merged.1778913606@nixpkgs.nixlore.dev>
-In-Reply-To: <520716@nixpkgs.nixlore.dev>
-References: <520716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openimageio: 3.1.9.0 -> 3.1.10.0
+Date: Sat, 16 May 2026 06:41:38 +0000
+Message-ID: <520729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520716
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcf9c1e61f797b49619fe73bc2880d612e7292bc.
+Bot-based backport to `release-25.11`, triggered by a label in #488552.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520729
+base-commit: 1bfdea3fa0d6d144018c4f9341958ea797057f47
