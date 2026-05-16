@@ -1,51 +1,65 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] corsair: use finalAttrs
-Date: Sat, 16 May 2026 02:00:50 +0000
-Message-ID: <520690.patch.0ab2c18587e3@nixpkgs.nixlore.dev>
-In-Reply-To: <520690@nixpkgs.nixlore.dev>
-References: <520690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] shellhub-agent: 0.21.5 -> 0.24.2
+Date: Sat, 16 May 2026 02:05:33 +0000
+Message-ID: <520691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520690/commits/0ab2c18587e315d5758ae06f11203717429f9049
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520691
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/corsair-scan/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Backport of #516966 to `release-25.11`.
 
-diff --git a/pkgs/development/python-modules/corsair-scan/default.nix b/pkgs/development/python-modules/corsair-scan/default.nix
-index a3b9c9676e18..a4dafe2321a0 100644
---- a/pkgs/development/python-modules/corsair-scan/default.nix
-+++ b/pkgs/development/python-modules/corsair-scan/default.nix
-@@ -12,7 +12,7 @@
-   validators,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "corsair-scan";
-   version = "0.2.0";
-   pyproject = true;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Santandersecurityresearch";
-     repo = "corsair_scan";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-s94ZiTL7tBrhUaeB/O3Eh8o8zqtfdt0z8LKep1bZWiY=";
-   };
- 
-@@ -56,8 +56,8 @@ buildPythonPackage rec {
-     description = "Python module to check for Cross-Origin Resource Sharing (CORS) misconfigurations";
-     mainProgram = "corsair";
-     homepage = "https://github.com/Santandersecurityresearch/corsair_scan";
--    changelog = "https://github.com/Santandersecurityresearch/corsair_scan/releases/tag/v${version}";
-+    changelog = "https://github.com/Santandersecurityresearch/corsair_scan/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Brings `shellhub-agent` on `release-25.11` from 0.21.5 to 0.24.2, which
+includes the upstream fixes for two cross-tenant IDOR vulnerabilities
+in the ShellHub API.
+
+## Security
+
+Fixes #520491 — CVE-2026-44424 (CVSS 6.5 MEDIUM)
+  Cross-tenant IDOR in `GET /api/devices/:uid` allows any authenticated
+  user (JWT or API Key) to read device metadata from any namespace.
+  Upstream advisory: GHSA-j72x-xfwg-783f.
+
+Fixes #520493 — CVE-2026-44426 (CVSS 6.5 MEDIUM)
+  Cross-tenant IDOR in `GET /api/namespaces/:tenant` via API Key
+  bypasses the membership check and exposes member lists, settings,
+  and device counts of any tenant.
+  Upstream advisory: GHSA-vwx9-7qcf-gg7f.
+
+Both are fixed upstream in 0.24.2.
+
+## Backport contents
+
+Squashed backport of the following commits from `master`:
+
+- e1e9f3332fc4 shellhub-agent: 0.21.5 -> 0.22.0
+- fe3ce400f027 shellhub-agent: 0.22.0 -> 0.24.0
+- 8ec2fb028177 shellhub-agent: 0.24.0 -> 0.24.1
+- 7d7f5df897e8 shellhub-agent: 0.24.1 -> 0.21.7 (upstream revert)
+- fda800727186 shellhub-agent: 0.21.7 -> 0.24.2
+
+The `buildGoModule rec` → `buildGoModule (finalAttrs: …)` migration
+that landed on `master` outside the backport scope was intentionally
+left out. Net diff vs. `release-25.11` is 3 lines (version, src hash,
+vendorHash).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Package tests at `passthru.tests` (`tests.version` via `testers.testVersion` passed in checkPhase).
+- [x] Tested basic functionality: `agent --version` reports `v0.24.2`.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
+cc @NixOS/security
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520691
+base-commit: 1b1dba8f8f45535b0dd09303bdd2eefd51c59c76
