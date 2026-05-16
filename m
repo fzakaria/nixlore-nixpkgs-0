@@ -1,52 +1,31 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/vsftpd: enable vsftpd pam service
-Date: Sat, 16 May 2026 14:02:46 +0000
-Message-ID: <520930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/vsftpd: enable vsftpd pam service to fix/workaround 5aa9012 regression
+Date: Sat, 16 May 2026 14:02:47 +0000
+Message-ID: <520930.patch.4fc18e625503@nixpkgs.nixlore.dev>
+In-Reply-To: <520930@nixpkgs.nixlore.dev>
+References: <520930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520930/commits/4fc18e625503348d321e2ae4819f8205ae6e8e69
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **nixos/tests/vsftpd: enable vsftpd pam service to fix/workaround 5aa9012 regression**
-
-nixos/tests/vsftpd: enable vsftpd pam service to fix/workaround 5aa9012 regression
-
-#ZurichZHF
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520930
-base-commit: 400b4fdbaca19840d7fab483d156762648a04b73
+ nixos/tests/vsftpd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/tests/vsftpd.nix b/nixos/tests/vsftpd.nix
+index f3bd182a3748..543510f26281 100644
+--- a/nixos/tests/vsftpd.nix
++++ b/nixos/tests/vsftpd.nix
+@@ -4,6 +4,8 @@
+ 
+   nodes = {
+     server = {
++      security.pam.services.vsftpd.enable = true;
++
+       services.vsftpd = {
+         enable = true;
+         userlistDeny = false;
