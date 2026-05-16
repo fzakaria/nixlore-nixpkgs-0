@@ -1,61 +1,48 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lasuite-docs: mark as linux only
-Date: Sat, 16 May 2026 10:57:56 +0000
-Message-ID: <520840.patch.a7e40a174b12@nixpkgs.nixlore.dev>
-In-Reply-To: <520840@nixpkgs.nixlore.dev>
-References: <520840@nixpkgs.nixlore.dev>
+Subject: Open WebUI: Read-Only Users Can Modify Collaborative Documents via Socket.IO
+Date: Sat, 16 May 2026 10:58:59 +0000
+Message-ID: <520841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520840/commits/a7e40a174b121b1fbba6e47a064d9ea9400e7876
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520841
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/328963970
+- [CVE-2026-44564](https://nvd.nist.gov/vuln/detail/CVE-2026-44564)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1644)
+- affected package maintainers: cc @codgician, @shivaraj-bh
 
-Breaks the build and to my knowledge none of the maintainers / users
-will have the bandwidth to debug Darwin issues, so making this state
-explicit.
+## Description
+
+Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Prior to 0.9.0, the ydoc:document:update Socket.IO event handler checks whether the sender is a member of the document's Socket.IO room (line 678) but does not verify that the sender has write permission. Users with read-only access join the document room via ydoc:document:join, which only requires read permission (line 520). Once in the room, the user can emit ydoc:document:update events that modify the in-memory Yjs document state and are broadcast to all other collaborators in real time. This vulnerability is fixed in 0.9.0.
+
+## References
+
+- [https://github.com/open-webui/open-webui/security/advisories/GHSA-vrfh-rj4q-rmhr](https://github.com/open-webui/open-webui/security/advisories/GHSA-vrfh-rj4q-rmhr) (`x_refsource_CONFIRM`)
+
+**5.4 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): Low (L)
+
+Affected packages
+- `open-webui` (0.8.12@nixos-25.11, 0.9.4@nixos-unstable)
+
 ---
- pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix | 2 +-
- pkgs/by-name/la/lasuite-docs-frontend/package.nix             | 2 +-
- pkgs/by-name/la/lasuite-docs/package.nix                      | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-index 2cfc05c5b251..5e16542be6a8 100644
---- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-@@ -64,6 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
-       soyouzpanda
-       ma27
-     ];
--    platforms = lib.platforms.all;
-+    platforms = lib.platforms.linux;
-   };
- })
-diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-index f4559db67265..8ad50e89bbe5 100644
---- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-@@ -55,6 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
-       soyouzpanda
-       ma27
-     ];
--    platforms = lib.platforms.all;
-+    platforms = lib.platforms.linux;
-   };
- })
-diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-index 024b16dd7fb0..39f940778262 100644
---- a/pkgs/by-name/la/lasuite-docs/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs/package.nix
-@@ -181,6 +181,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       ma27
-     ];
-     mainProgram = "docs";
--    platforms = lib.platforms.all;
-+    platforms = lib.platforms.linux;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/issues/520841
