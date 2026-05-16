@@ -1,15 +1,15 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SOGo before 5.12.7, when PostgreSQL is used, allows SQL injection.
-Date: Sat, 16 May 2026 09:51:18 +0000
-Message-ID: <520458.closed.1778925078@nixpkgs.nixlore.dev>
-In-Reply-To: <520458@nixpkgs.nixlore.dev>
-References: <520458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbird: 0.70.5 -> 0.71.1
+Date: Sat, 16 May 2026 09:51:23 +0000
+Message-ID: <520212.c4466510579@nixpkgs.nixlore.dev>
+In-Reply-To: <520212@nixpkgs.nixlore.dev>
+References: <520212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520458
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520212#issuecomment-4466510579
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+OK, 0.71.1 does not seem to meaningfully regress over 0.70.5 at least.
