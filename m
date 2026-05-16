@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Versioned `tclPackages`
-Date: Fri, 15 May 2026 14:26:10 +0000
-Message-ID: <507589.closed.1778855170@nixpkgs.nixlore.dev>
-In-Reply-To: <507589@nixpkgs.nixlore.dev>
-References: <507589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: fix pyodide update, update pyodide to 0.29.3
+Date: Sat, 16 May 2026 07:26:13 +0000
+Message-ID: <507787.r4303300939@nixpkgs.nixlore.dev>
+In-Reply-To: <507787@nixpkgs.nixlore.dev>
+References: <507787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507589
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507787#pullrequestreview-4303300939
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: codgician <codgician@users.noreply.github.com>
