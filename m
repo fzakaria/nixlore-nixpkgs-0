@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: 0.70.5 -> 0.71.1
-Date: Sat, 16 May 2026 10:01:00 +0000
-Message-ID: <520212.merged.1778925660@nixpkgs.nixlore.dev>
-In-Reply-To: <520212@nixpkgs.nixlore.dev>
-References: <520212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell.compiler.ghc{96,98,=E2=80=A6}:_drop_obs?= =?utf-8?q?olete_workaround_on_darwin?=
+Date: Sat, 16 May 2026 10:09:00 +0000
+Message-ID: <520191.rc3252652288@nixpkgs.nixlore.dev>
+In-Reply-To: <520191.rc3246327925@nixpkgs.nixlore.dev>
+References: <520191@nixpkgs.nixlore.dev> <520191.rc3246327925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520212
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520191#discussion_r3252652288
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46e60b5f8c09cdc609a74e2ee6e9e5975266781b.
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -854,10 +854,13 @@ stdenv.mkDerivation (
+> [...]
+> -    ''
+> +    # Fixed in 9.6.2, 9.8.2 and >= 9.10. Of our packaged GHCs, only 9.4.8 is affected.
+> +    +
+> +      lib.optionalString (lib.versionOlder version "9.6" && stdenv.targetPlatform.linker == "cctools")
+> +        ''
+> +          export InstallNameToolCmd=$INSTALL_NAME_TOOL
+> +          export OtoolCmd=$OTOOL
+> +        ''
+
+True, done.
