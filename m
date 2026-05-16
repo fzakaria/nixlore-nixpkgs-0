@@ -1,43 +1,48 @@
-From: "gefla" <gefla@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-fido2prf: fix darwin build by patching hardcoded Homebrew paths
-Date: Sat, 16 May 2026 16:56:51 +0000
-Message-ID: <520963.r4303976261@nixpkgs.nixlore.dev>
-In-Reply-To: <520963@nixpkgs.nixlore.dev>
-References: <520963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] armTrustedFirmwareTools: include dtc and gcc in nativeBuildInputs to fix darwin build
+Date: Sat, 16 May 2026 16:57:24 +0000
+Message-ID: <521015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520963#pullrequestreview-4303976261
-X-GitHub-Login: gefla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521015
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+#ZHFZurich
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 520963`
-Commit: `91aac5dc9169fa98ee934984de14c64bd2d0f59f`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- age-plugin-fido2prf
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-520963]$ ls results/age-plugin-fido2prf-aarch64-darwin/bin/age-plugin-fido2prf --version
-ls (GNU coreutils) 9.10
-Packaged by https://nixos.org
-Copyright (C) 2026 Free Software Foundation, Inc.
-License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
-This is free software: you are free to change and redistribute it.
-There is NO WARRANTY, to the extent permitted by law.
-
-Written by Richard M. Stallman and David MacKenzie.
-```
-Running with `--help` also works and produces reasonably looking output.
-
-Reviewed-by: gefla <gefla@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/521015
+base-commit: 7eac31cc902e76c3caa7558eb2a798bde8706156
