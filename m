@@ -1,48 +1,62 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "Devin Droddy" <90054389+justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nvidia: option for open kernel modules is no longer nullable
-Date: Sat, 16 May 2026 20:24:19 +0000
-Message-ID: <521084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nvidia: option for open kernel modules is no longer nullable
+Date: Sat, 16 May 2026 20:24:20 +0000
+Message-ID: <521084.patch.cbc0f24b59e6@nixpkgs.nixlore.dev>
+In-Reply-To: <521084@nixpkgs.nixlore.dev>
+References: <521084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521084/commits/cbc0f24b59e6489091b8b3ab7a072f064bc6e314
 X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 you would get an eval error if it was set to null anyway
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521084
-base-commit: 2ad84de57adfa30ba9c4b640308ab9746ef6ffde
+ nixos/modules/hardware/video/nvidia.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index dc3d6cb134f7..71cd75b31318 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -360,12 +360,8 @@ in
+ 
+       open = lib.mkOption {
+         example = true;
+-        description = "Whether to enable the open source NVIDIA kernel module.";
+-        type = lib.types.nullOr lib.types.bool;
+-        default = if lib.versionOlder nvidia_x11.version "560" then false else null;
+-        defaultText = lib.literalExpression ''
+-          if lib.versionOlder config.hardware.nvidia.package.version "560" then false else null
+-        '';
++        description = "Whether to enable the open source NVIDIA kernel module. Must be set.";
++        type = lib.types.bool;
+       };
+ 
+       gsp.enable =
+@@ -413,13 +409,6 @@ in
+               assertion = !(nvidiaEnabled && cfg.datacenter.enable);
+               message = "You cannot configure both X11 and Data Center drivers at the same time.";
+             }
+-            {
+-              assertion = cfg.open != null || cfg.datacenter.enable;
+-              message = ''
+-                You must configure `hardware.nvidia.open` on NVIDIA driver versions >= 560.
+-                It is suggested to use the open source kernel modules on Turing or later GPUs (RTX series, GTX 16xx), and the closed source modules otherwise.
+-              '';
+-            }
+             {
+               assertion = !cfg.open || (nvidia_x11.open != null);
+               message = ''
+@@ -428,6 +417,9 @@ in
+               '';
+             }
+           ];
++          warnings = lib.optional (cfg.open && (lib.versionOlder nvidia_x11.version "560")) [
++            "Open kernel modules older than version 560 lack many features and are not recommended for use."
++          ];
+           boot = {
+             blacklistedKernelModules = [
+               "nouveau"
