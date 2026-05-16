@@ -1,40 +1,47 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stanza: 1.11.1 -> 1.12.0
-Date: Sat, 16 May 2026 10:40:00 +0000
-Message-ID: <520800.c4466606512@nixpkgs.nixlore.dev>
-In-Reply-To: <520800@nixpkgs.nixlore.dev>
-References: <520800@nixpkgs.nixlore.dev>
+Subject: gitsign --verify panics on empty-certificate PKCS7 and exits 0, bypassing exit-code callers
+Date: Sat, 16 May 2026 10:40:12 +0000
+Message-ID: <520805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520800#issuecomment-4466606512
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520805
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [CVE-2026-44310](https://nvd.nist.gov/vuln/detail/CVE-2026-44310)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1612)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Description
 
-Command: `nixpkgs-review pr 520800`
-Commit: `0d2152baee68c61376c55f8e92ec65480b49bdb6`
+Gitsign is a keyless Sigstore to signing tool for Git commits with your a GitHub / OIDC identity. From 0.4.0 to before 0.15.0, CertVerifier.Verify() in pkg/git/verifier.go unconditionally dereferences certs[0] after sd.GetCertificates() without checking the slice length. A CMS/PKCS7 signed message with an empty certificate set is a structurally valid DER payload; GetCertificates() returns an empty slice with no error, causing an immediate index-out-of-range panic. On the gitsign --verify code path (the GPG-compatible mode invoked by git verify-commit), the panic is silently recovered by internal/io/streams.go's Wrap() function, which returns nil instead of an error. main.go then exits with code 0, causing exit-code-only verification callers to interpret the failed verification as success. This vulnerability is fixed in 0.15.0.
+
+## References
+
+- [https://github.com/sigstore/gitsign/security/advisories/GHSA-7c37-gx6w-8vc5](https://github.com/sigstore/gitsign/security/advisories/GHSA-7c37-gx6w-8vc5) (`x_refsource_CONFIRM`, `exploit`)
+
+**5.4 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): Low (L)
+
+Affected packages
+- `gitsign` (0.13.0@nixos-25.11, 0.16.0@nixos-unstable)
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- libretranslate (python313Packages.libretranslate)
-- libretranslate.dist (python313Packages.libretranslate.dist)
-- python313Packages.argos-translate-files
-- python313Packages.argos-translate-files.dist
-- python313Packages.argostranslate
-- python313Packages.argostranslate.dist
-- python313Packages.cltk
-- python313Packages.cltk.dist
-- python313Packages.stanza
-- python313Packages.stanza.dist
-- python313Packages.translatehtml
-- python313Packages.translatehtml.dist
-- python314Packages.stanza
-- python314Packages.stanza.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/520805
