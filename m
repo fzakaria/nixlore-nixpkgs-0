@@ -1,21 +1,29 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] furmark: 2.3.0.0 -> 2.10.2
-Date: Sat, 16 May 2026 09:10:28 +0000
-Message-ID: <518580.r4303426441@nixpkgs.nixlore.dev>
-In-Reply-To: <518580@nixpkgs.nixlore.dev>
-References: <518580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-05-01 -> 0-unstable-2026-05-08
+Date: Sat, 16 May 2026 09:45:17 +0000
+Message-ID: <518570.c4466497689@nixpkgs.nixlore.dev>
+In-Reply-To: <518570@nixpkgs.nixlore.dev>
+References: <518570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518580#pullrequestreview-4303426441
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518570#issuecomment-4466497689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@mBornand wants to merge this PR.
 
-```
-error: build of '/nix/store/05zc1bg6gfycb9k98m316n4ghfazcras-FurMark_2.10.1_arm64.7z.drv'…
-          specified: sha256-2pmT9symXGt2XH7qqKv4ckVZYoJ//mNmpAT+YuS/Yn8=
-             got:    sha256-XQuK6UgZOjwqpENkHVYsoiG9zyZAbNjR+65hj9dvAY8=
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mBornand is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
