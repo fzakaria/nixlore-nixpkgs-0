@@ -1,15 +1,39 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant: mark broken on darwin
-Date: Sat, 16 May 2026 15:36:16 +0000
-Message-ID: <520948.merged.1778945776@nixpkgs.nixlore.dev>
-In-Reply-To: <520948@nixpkgs.nixlore.dev>
-References: <520948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] storj-uplink: 1.142.7 -> 1.153.2
+Date: Sat, 16 May 2026 15:37:03 +0000
+Message-ID: <520982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520948
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520982
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 612b5c80d334443d2dedea9de9c8fe2236b415a6.
+Update to 1.153.2
+
+Set correct version and skip the move tests that fail in the sandbox.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520982
+base-commit: 6e31e34fa839ba27c1ad5366bfea78ced8d75db7
