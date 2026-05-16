@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ragnarwm: add removed module
-Date: Sat, 16 May 2026 19:31:44 +0000
-Message-ID: <520913.merged.1778959904@nixpkgs.nixlore.dev>
-In-Reply-To: <520913@nixpkgs.nixlore.dev>
-References: <520913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netlistsvg: regenerate lockfile
+Date: Sat, 16 May 2026 19:33:33 +0000
+Message-ID: <520666.merged.1778960013@nixpkgs.nixlore.dev>
+In-Reply-To: <520666@nixpkgs.nixlore.dev>
+References: <520666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520913
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520666
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 336de5e3171d3c30346e89c13e917e0d7ab98081.
+Merged into master as 5932bf89ae7eb5d1692229fb28df7c5ec46d153a.
