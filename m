@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coder: 2.28.6 -> 2.33.9
-Date: Thu, 07 May 2026 08:27:43 +0000
-Message-ID: <483203.c4395454390@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2026 02:15:26 +0000
+Message-ID: <483203.c4465142207@nixpkgs.nixlore.dev>
 In-Reply-To: <483203@nixpkgs.nixlore.dev>
 References: <483203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483203#issuecomment-4395454390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483203#issuecomment-4465142207
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for coder is: https://coder.com
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/coder/coder/releases/tag/v2.31.11)
+- [Release on GitHub](https://github.com/coder/coder/releases/tag/v2.32.2)
 
-- [Compare changes on GitHub](https://github.com/coder/coder/compare/v2.28.6...v2.31.11)
+- [Compare changes on GitHub](https://github.com/coder/coder/compare/v2.28.6...v2.32.2)
 
 ###### Impact
 
@@ -34,11 +34,9 @@ meta.homepage for coder is: https://coder.com
 ---
 
 - built on NixOS
-
-> [!CAUTION]
-> A test defined in `passthru.tests` did not pass.
-- found 2.31.11 with grep in /nix/store/6p6h6crzk02s72qs2jb5hq6zmcjnypdf-coder-2.31.11
-- found 2.31.11 in filename of file in /nix/store/6p6h6crzk02s72qs2jb5hq6zmcjnypdf-coder-2.31.11
+- The tests defined in `passthru.tests`, if any, passed
+- found 2.32.2 with grep in /nix/store/fhynqk5kzpj6j3jaylwjd1rblmqpzlnj-coder-2.32.2
+- found 2.32.2 in filename of file in /nix/store/fhynqk5kzpj6j3jaylwjd1rblmqpzlnj-coder-2.32.2
 
 ---
 
@@ -57,7 +55,7 @@ coder
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/6p6h6crzk02s72qs2jb5hq6zmcjnypdf-coder-2.31.11 \
+nix-store -r /nix/store/fhynqk5kzpj6j3jaylwjd1rblmqpzlnj-coder-2.32.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -69,16 +67,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A coder https://github.com/r-ryantm/nixpkgs/archive/585c517fd07a013cbf9123033abcc343e3229c8d.tar.gz
+nix-build -A coder https://github.com/r-ryantm/nixpkgs/archive/9f5382aab7e17517cf945eb41d1ea379fdd1693e.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/585c517fd07a013cbf9123033abcc343e3229c8d#coder
+nix build github:r-ryantm/nixpkgs/9f5382aab7e17517cf945eb41d1ea379fdd1693e#coder
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/6p6h6crzk02s72qs2jb5hq6zmcjnypdf-coder-2.31.11
-ls -la /nix/store/6p6h6crzk02s72qs2jb5hq6zmcjnypdf-coder-2.31.11/bin
+ls -la /nix/store/fhynqk5kzpj6j3jaylwjd1rblmqpzlnj-coder-2.32.2
+ls -la /nix/store/fhynqk5kzpj6j3jaylwjd1rblmqpzlnj-coder-2.32.2/bin
 ```
 ---
 
@@ -96,7 +94,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `585c517fd07a013cbf9123033abcc343e3229c8d`
+Commit: `9f5382aab7e17517cf945eb41d1ea379fdd1693e`
 
 ---
 ### `x86_64-linux`
