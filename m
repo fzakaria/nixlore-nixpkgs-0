@@ -1,13 +1,13 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] paperless-ngx-beta: init at 3.0.0-beta.rc1
-Date: Sat, 16 May 2026 14:52:51 +0000
-Message-ID: <517478.closed.1778943171@nixpkgs.nixlore.dev>
-In-Reply-To: <517478@nixpkgs.nixlore.dev>
-References: <517478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi-unwrapped: 26.1.22 -> 26.5.6
+Date: Sat, 16 May 2026 16:28:44 +0000
+Message-ID: <517299.closed.1778948924@nixpkgs.nixlore.dev>
+In-Reply-To: <517299@nixpkgs.nixlore.dev>
+References: <517299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517478
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517299
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
