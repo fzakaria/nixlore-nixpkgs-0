@@ -1,39 +1,39 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hstr: 3.1 -> 3.2
-Date: Sat, 16 May 2026 17:05:59 +0000
-Message-ID: <521020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hstr: 3.1 -> 3.2
+Date: Sat, 16 May 2026 17:06:00 +0000
+Message-ID: <521020.patch.96e83603fc52@nixpkgs.nixlore.dev>
+In-Reply-To: <521020@nixpkgs.nixlore.dev>
+References: <521020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521020/commits/96e83603fc5221e78e319bba9cce6f001a510844
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update to 3.2
-
-changelog: https://github.com/dvorka-oss/hstr/releases/tag/v3.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521020
-base-commit: 7eac31cc902e76c3caa7558eb2a798bde8706156
+ pkgs/by-name/hs/hstr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/hs/hstr/package.nix b/pkgs/by-name/hs/hstr/package.nix
+index 4975d106f258..354a90f0afdb 100644
+--- a/pkgs/by-name/hs/hstr/package.nix
++++ b/pkgs/by-name/hs/hstr/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hstr";
+-  version = "3.1";
++  version = "3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dvorka";
+     repo = "hstr";
+-    rev = finalAttrs.version;
+-    hash = "sha256-OuLy1aiEwUJDGy3+UXYF1Vx1nNXic46WIZEM1xrIPfA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-c+YUpry96OGJ7nmBw180W2r0z4EBd2Cl3SyOQrNxP+o=";
+   };
+ 
+   nativeBuildInputs = [
