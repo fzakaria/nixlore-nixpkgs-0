@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] shellhub-agent: 0.21.5 -> 0.24.2
-Date: Sat, 16 May 2026 07:47:49 +0000
-Message-ID: <520691.r4303343729@nixpkgs.nixlore.dev>
-In-Reply-To: <520691@nixpkgs.nixlore.dev>
-References: <520691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pg_duckdb: init at 1.1.1
+Date: Sat, 16 May 2026 07:48:11 +0000
+Message-ID: <520706.rc3252476978@nixpkgs.nixlore.dev>
+In-Reply-To: <520706.patch.56614748bef9@nixpkgs.nixlore.dev>
+References: <520706@nixpkgs.nixlore.dev> <520706.patch.56614748bef9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520691#pullrequestreview-4303343729
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520706#discussion_r3252476978
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to backport that version bump you must backport all intermediate version bumps with `cherry-pick -x` and not create a new accumulated commit.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix b/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +        'true'
+> +
+> +    cat > /tmp/duckdb-httpfs.cmake <<EOF
+> +    duckdb_extension_load(httpfs
+> +      SOURCE_DIR ${finalAttrs.httpfsSrc}
+> +      EXTENSION_VERSION v${finalAttrs.duckdbVersion}
+> +    )
+> +    EOF
 
-To me, it looks like we'd want to go with https://github.com/shellhub-io/shellhub/releases/tag/v0.21.7 instead here, because they seem to be patching the 0.21.x tree.
+The darwin build is not happy to put this into `/tmp`. How about writing an actual nix store path with `writeText` or something and then using that?
