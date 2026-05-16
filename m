@@ -1,15 +1,19 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] shellhub-agent: 0.21.5 -> 0.24.2
-Date: Sat, 16 May 2026 15:27:17 +0000
-Message-ID: <520691.c4467266399@nixpkgs.nixlore.dev>
-In-Reply-To: <520691@nixpkgs.nixlore.dev>
-References: <520691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libei: 1.5.0 -> 1.6.0
+Date: Sat, 16 May 2026 15:27:33 +0000
+Message-ID: <520617.r4303827345@nixpkgs.nixlore.dev>
+In-Reply-To: <520617@nixpkgs.nixlore.dev>
+References: <520617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520691#issuecomment-4467266399
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520617#pullrequestreview-4303827345
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will do the update to include the cherry-pick changes. That said, I don't want to go to 0.24.2 because this is the latest version and is compatible with the other server versions, so no reason to use the older.
+Approved.
+
+Nothing extraordinary in diff https://gitlab.freedesktop.org/libinput/libei/-/compare/1.5.0...1.6.0?from_project_id=6869
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
