@@ -1,41 +1,32 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aacgain: add an updateScript
-Date: Sat, 16 May 2026 12:55:23 +0000
-Message-ID: <520904.patch.1dc4b42d393d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aacgain: use getopts provided by the system
+Date: Sat, 16 May 2026 12:55:24 +0000
+Message-ID: <520904.patch.e8dc622bd69a@nixpkgs.nixlore.dev>
 In-Reply-To: <520904@nixpkgs.nixlore.dev>
 References: <520904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520904/commits/1dc4b42d393df82e87e122bbc5d9a6ea40e12477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520904/commits/e8dc622bd69a04889df49ca31886dda4253c32c0
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the vendored getopts version is really old and fails builds on darwin.
 ---
- pkgs/by-name/aa/aacgain/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/aa/aacgain/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/aa/aacgain/package.nix b/pkgs/by-name/aa/aacgain/package.nix
-index 103ff1bd5d5d..453d3a0e9c84 100644
+index 453d3a0e9c84..8ecde4be226e 100644
 --- a/pkgs/by-name/aa/aacgain/package.nix
 +++ b/pkgs/by-name/aa/aacgain/package.nix
-@@ -6,6 +6,7 @@
-   autoconf,
-   automake,
-   libtool,
-+  nix-update-script,
- }:
+@@ -28,7 +28,7 @@ stdenv.mkDerivation {
+     libtool
+   ];
  
- stdenv.mkDerivation {
-@@ -29,6 +30,10 @@ stdenv.mkDerivation {
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=narrowing";
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=narrowing -DHAVE_GETOPT_H=1";
  
-   env.NIX_CFLAGS_COMPILE = "-Wno-error=narrowing";
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-   meta = {
-     description = "ReplayGain for AAC files";
-     homepage = "https://github.com/dgilman/aacgain";
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--version=branch" ];
