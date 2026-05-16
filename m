@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbase: init at 0.1
-Date: Sat, 16 May 2026 14:35:38 +0000
-Message-ID: <492824.closed.1778942138@nixpkgs.nixlore.dev>
-In-Reply-To: <492824@nixpkgs.nixlore.dev>
-References: <492824@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: perl540Packages.libapreq2
+Date: Sat, 16 May 2026 18:37:20 +0000
+Message-ID: <492914.closed.1778956640@nixpkgs.nixlore.dev>
+In-Reply-To: <492914@nixpkgs.nixlore.dev>
+References: <492914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492824
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492914
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
