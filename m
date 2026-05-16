@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-04-23 -> 0-unstable-2026-05-12
-Date: Sat, 16 May 2026 13:14:17 +0000
-Message-ID: <516279.merged.1778937257@nixpkgs.nixlore.dev>
-In-Reply-To: <516279@nixpkgs.nixlore.dev>
-References: <516279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven_4: init at 4.0.0-rc5
+Date: Sat, 16 May 2026 16:40:03 +0000
+Message-ID: <516100.c4467465555@nixpkgs.nixlore.dev>
+In-Reply-To: <516100@nixpkgs.nixlore.dev>
+References: <516100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516279
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516100#issuecomment-4467465555
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15cb19b55f3a7297a49013a4babc12b2f0ae224d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516100`
+Commit: `04201da237c4ab1702786c14ae9c79e719040472`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- maven_4
