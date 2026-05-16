@@ -1,12 +1,12 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsjtx: 3.0.0 -> 3.0.1
-Date: Sat, 16 May 2026 05:43:29 +0000
-Message-ID: <518997.c4465877570@nixpkgs.nixlore.dev>
-In-Reply-To: <518997@nixpkgs.nixlore.dev>
-References: <518997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 6.4.3 -> 6.4.4
+Date: Sat, 16 May 2026 05:44:28 +0000
+Message-ID: <518841.c4465881062@nixpkgs.nixlore.dev>
+In-Reply-To: <518841@nixpkgs.nixlore.dev>
+References: <518841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518997#issuecomment-4465877570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518841#issuecomment-4465881062
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 518997`
-Commit: `8cf611de27e6c5f8722cc144e60a4a6f5a4f1ce1`
+Command: `nixpkgs-review pr 518841`
+Commit: `f2700ad23705f351d308cfc458bb2f77931750df`
 
 ---
 ### `x86_64-linux`
 
+  :x: 2 packages failed to build:
+
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
   :white_check_mark: 3 packages built:
 
-- openwebrx
-- openwebrx.dist
-- wsjtx
+- x11docker
+- xpra
+- xpra.dist
+
+nvenc broken but was before.
