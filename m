@@ -1,51 +1,49 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] game-devices-udev-rules: 0.25 -> 1.0
-Date: Sat, 16 May 2026 17:49:09 +0000
-Message-ID: <521037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] game-devices-udev-rules: 0.25 -> 1.0
+Date: Sat, 16 May 2026 17:49:10 +0000
+Message-ID: <521037.patch.33e69315007d@nixpkgs.nixlore.dev>
+In-Reply-To: <521037@nixpkgs.nixlore.dev>
+References: <521037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521037/commits/33e69315007d5f9fa833ad3f7cbc9e51860ddde6
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Bumped to latest version
-
-Changelog: https://codeberg.org/fabiscafe/game-devices-udev/releases/tag/1.0
-Diff: https://codeberg.org/fabiscafe/game-devices-udev/compare/0.25...1.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521037
-base-commit: a438d111155bdcbc4315a7e5ac85233eed13fc59
+ pkgs/by-name/ga/game-devices-udev-rules/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ga/game-devices-udev-rules/package.nix b/pkgs/by-name/ga/game-devices-udev-rules/package.nix
+index dc8dd8e0ac96..12d0a898d999 100644
+--- a/pkgs/by-name/ga/game-devices-udev-rules/package.nix
++++ b/pkgs/by-name/ga/game-devices-udev-rules/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "game-devices-udev-rules";
+-  version = "0.25";
++  version = "1.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "fabiscafe";
+     repo = "game-devices-udev";
+     tag = finalAttrs.version;
+-    hash = "sha256-CLQFdPr489OKZRj1v8EZypM1KOXgAOAOF0VQpeud4uo=";
++    hash = "sha256-J4LfRifTqBM+B/dryLHERaVa1UUWEbfjEUj+exCFVsU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
+ 
+   postInstall = ''
+-    install -Dm444 -t "$out/lib/udev/rules.d" *.rules
+-    substituteInPlace $out/lib/udev/rules.d/71-powera-controllers.rules \
++    install -Dm444 -t "$out/lib/udev/rules.d" src/*.rules
++    substituteInPlace $out/lib/udev/rules.d/powera-gdu.rules \
+       --replace-fail "/bin/sh" "${bash}/bin/bash"
+   '';
+ 
