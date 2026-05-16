@@ -1,15 +1,37 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] libmodsecurity: 3.0.14 -> 3.0.15
-Date: Sat, 16 May 2026 12:41:42 +0000
-Message-ID: <520873.merged.1778935302@nixpkgs.nixlore.dev>
-In-Reply-To: <520873@nixpkgs.nixlore.dev>
-References: <520873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reprepro: 5.4.7 -> 5.4.8
+Date: Sat, 16 May 2026 12:43:19 +0000
+Message-ID: <520894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520873
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520894
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 848abde4141a2f63d1a7ebbb69ebf836d60b1bd1.
+Update to 5.4.8
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520894
+base-commit: 0acc4b806b7ac3eaad43985148bd6375140cc1f8
