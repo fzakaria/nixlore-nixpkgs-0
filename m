@@ -1,15 +1,15 @@
-From: "Retropex" <Retropex@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin-knots-bip110: init at 29.3.knots20260210+bip110-v0.3
-Date: Fri, 15 May 2026 10:40:51 +0000
-Message-ID: <491785.c4459071962@nixpkgs.nixlore.dev>
-In-Reply-To: <491785@nixpkgs.nixlore.dev>
-References: <491785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openproject: init at 17.9.1
+Date: Sat, 16 May 2026 09:23:16 +0000
+Message-ID: <491672.c4466447806@nixpkgs.nixlore.dev>
+In-Reply-To: <491672@nixpkgs.nixlore.dev>
+References: <491672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491785#issuecomment-4459071962
-X-GitHub-Login: Retropex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491672#issuecomment-4466447806
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emmanuelrosa the PR for Knots is already here if you are interested: https://github.com/NixOS/nixpkgs/pull/519753
+never mind got it running and working :) still some things to polish
