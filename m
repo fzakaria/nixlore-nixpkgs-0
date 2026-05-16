@@ -1,79 +1,52 @@
-From: "Nana Abeka Otoo" <82911284+naotoo1@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.prosemble: 2.4.0 -> 2.5.0
-Date: Sat, 16 May 2026 12:53:21 +0000
-Message-ID: <520903.patch.b53642e94670@nixpkgs.nixlore.dev>
-In-Reply-To: <520903@nixpkgs.nixlore.dev>
-References: <520903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aacgain: fix build on darwin and add update script
+Date: Sat, 16 May 2026 12:55:22 +0000
+Message-ID: <520904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520903/commits/b53642e94670dac93ed71a71a4d11818028f777c
-X-GitHub-Login: naotoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520904
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/naotoo1/prosemble/releases/tag/v2.5.0
----
- .../python-modules/prosemble/default.nix      | 22 ++++++-------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+This PR fixes the build issues on darwin and adds a nix-update script tracking the master branch.
 
-diff --git a/pkgs/development/python-modules/prosemble/default.nix b/pkgs/development/python-modules/prosemble/default.nix
-index d17f3502516c..96a8515aa1a5 100644
---- a/pkgs/development/python-modules/prosemble/default.nix
-+++ b/pkgs/development/python-modules/prosemble/default.nix
-@@ -9,7 +9,6 @@
-   numpy,
-   scikit-learn,
-   matplotlib,
--  # Optional (JAX)
-   jax,
-   jaxlib,
-   chex,
-@@ -20,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "prosemble";
--  version = "2.4.0";
-+  version = "2.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "naotoo1";
-     repo = "prosemble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mZ5I4OWatAbE0/fVUefT47NsRnBgonvPUF5oyeV2Dfg=";
-+    hash = "sha256-Y/poU2k89Qkw3G1CyGpX1D+O8MeBrs8Afp2J/3ym9y8=";
-   };
- 
-   build-system = [
-@@ -39,6 +38,10 @@ buildPythonPackage (finalAttrs: {
-     numpy
-     scikit-learn
-     matplotlib
-+    jax
-+    jaxlib
-+    chex
-+    optax
-   ];
- 
-   optional-dependencies = {
-@@ -50,18 +53,7 @@ buildPythonPackage (finalAttrs: {
-     ];
-   };
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--    jax
--    jaxlib
--    chex
--    optax
--  ];
--
--  disabledTestPaths = [
--    # Requires geomstats which is not packaged
--    "tests/test_riemannian_neural_gas.py"
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [
-     "prosemble"
+Force using getopt from the provided library instead of the shiped one. The shipped one is an old version that broke builds on darwin.
+
+#ZHFZurich
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520904
+base-commit: 400b4fdbaca19840d7fab483d156762648a04b73
