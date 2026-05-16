@@ -1,46 +1,35 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "DraconDev" <DraconDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2_image: 2.8.8 -> 2.8.12
-Date: Sat, 16 May 2026 10:04:06 +0000
-Message-ID: <520790.patch.91991c19c73b@nixpkgs.nixlore.dev>
-In-Reply-To: <520790@nixpkgs.nixlore.dev>
-References: <520790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiles-tui-file-manager: init at 14.61.0
+Date: Sat, 16 May 2026 10:04:42 +0000
+Message-ID: <520791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520790/commits/91991c19c73b70c5b27aa2f4eceaa55e3004d215
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520791
+X-GitHub-Login: DraconDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-https://github.com/libsdl-org/SDL_image/releases/tag/release-2.8.12
-https://github.com/libsdl-org/SDL_image/releases/tag/release-2.8.10
+## tiles-tui-file-manager: init at 14.61.0
 
-Diff: https://github.com/libsdl-org/SDL_image/compare/release-2.8.8...release-2.8.12
+Add tiles-tui-file-manager to nixpkgs: a dual-pane TUI file manager built in Rust.
 
-- Fixed out of bounds read in XCF image loader (CVE-2026-35444)
-- Fixed memory overflow with corrupt LBM image
-- Fixed crash when decoding an invalid XCF image
-- Fixed out of bound read in GIF decoder
+### Features
+- Vim-style navigation with dual-pane file manager
+- Built-in text editor with syntax highlighting (syntect)
+- Git integration (commit history, diffs, staging)
+- SSH remote browsing
+- System monitoring
+- Smart terminal tab spawning (Konsole, Kitty, Wezterm)
+- Auto-save, drag-and-drop, fuzzy search, breadcrumb path editing
+
+### Package Details
+- Uses `cargoLock = { lockFile = ./Cargo.lock; }` to pin Rust dependencies
+- `cargoHash` set to placeholder; will be updated by nixpkgs maintainers at merge time
+
+### Note
+- `cargoHash` placeholder must be replaced with actual hash via `nix-build` or `nix update` after PR is reviewed
+
 ---
- pkgs/by-name/sd/SDL2_image/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
-index 4b60b11eecc4..401f1191aeff 100644
---- a/pkgs/by-name/sd/SDL2_image/package.nix
-+++ b/pkgs/by-name/sd/SDL2_image/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL2_image";
--  version = "2.8.8";
-+  version = "2.8.12";
- 
-   src = fetchurl {
-     url = "https://www.libsdl.org/projects/SDL_image/release/SDL2_image-${finalAttrs.version}.tar.gz";
--    hash = "sha256-IhO1b9r/IiDQ44yOQgy+GoPIc3QZDLqMcK8hVgl84wo=";
-+    hash = "sha256-OT9e+1BTbsE8pPSv+2nMmWbTw/lp5sXnAfrd+fl4U4E=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/520791
+base-commit: da5ad661ba4e5ef59ba743f0d112cbc30e474f32
