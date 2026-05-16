@@ -1,12 +1,12 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Server-Side Request Forgery (SSRF) in GitLab
+Subject: Re: Authorization Bypass Through User-Controlled Key in GitLab
 Date: Sat, 16 May 2026 09:37:40 +0000
-Message-ID: <520456.closed.1778924260@nixpkgs.nixlore.dev>
-In-Reply-To: <520456@nixpkgs.nixlore.dev>
-References: <520456@nixpkgs.nixlore.dev>
+Message-ID: <520464.closed.1778924260@nixpkgs.nixlore.dev>
+In-Reply-To: <520464@nixpkgs.nixlore.dev>
+References: <520464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520464
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
