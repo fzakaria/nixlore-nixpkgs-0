@@ -1,35 +1,48 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Crypt::DSA versions before 1.20 for Perl generate seeds using rand
-Date: Sat, 16 May 2026 10:59:12 +0000
-Message-ID: <520847@nixpkgs.nixlore.dev>
+Subject: Open WebUI: Unauthenticated RAG Configuration Disclosure
+Date: Sat, 16 May 2026 10:59:14 +0000
+Message-ID: <520848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520848
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8700](https://nvd.nist.gov/vuln/detail/CVE-2026-8700)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1650)
-- affected package maintainers: cc @stigtsp
+- [CVE-2026-45397](https://nvd.nist.gov/vuln/detail/CVE-2026-45397)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1651)
+- affected package maintainers: cc @codgician, @shivaraj-bh
 
 ## Description
 
-Crypt::DSA versions before 1.20 for Perl generate seeds using rand.
-
-Seeds were generated using Perl's built-in rand function, which is predictable and unsuitable for security usage.
+Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Prior to 0.9.5, GET /api/v1/retrieval/ returns live RAG pipeline configuration to any unauthenticated HTTP client. No Authorization header, cookie, or API key is required. Every adjacent endpoint on the same router (/embedding, /config) is correctly guarded by get_admin_user making this a targeted omission. This vulnerability is fixed in 0.9.5.
 
 ## References
 
-- https://metacpan.org/release/TIMLEGGE/Crypt-DSA-1.20/changes (`release-notes`)
-- https://metacpan.org/release/TIMLEGGE/Crypt-DSA-1.20/diff/TIMLEGGE/Crypt-DSA-1.19#lib/Crypt/DSA/KeyChain.pm
+- [https://github.com/open-webui/open-webui/security/advisories/GHSA-65pg-qhhw-mxwg](https://github.com/open-webui/open-webui/security/advisories/GHSA-65pg-qhhw-mxwg) (`x_refsource_CONFIRM`)
+
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
 Affected packages
-- `perlPackages.CryptDSA` (1.17@nixos-25.11, 1.17@nixos-unstable)
-- `perl5Packages.CryptDSA` (1.17@nixos-unstable)
-- `perl538Packages.CryptDSA` (1.17@nixos-25.11)
-- `perl540Packages.CryptDSA` (1.17@nixos-25.11)
+- `open-webui` (0.8.12@nixos-25.11, 0.9.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/520847
+GitHub: https://github.com/NixOS/nixpkgs/issues/520848
