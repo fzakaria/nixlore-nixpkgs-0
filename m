@@ -1,45 +1,19 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma-admin-fe: use cctools libtool on darwin to fix node-sass build
-Date: Sat, 16 May 2026 17:10:23 +0000
-Message-ID: <521010.c4467557876@nixpkgs.nixlore.dev>
-In-Reply-To: <521010@nixpkgs.nixlore.dev>
-References: <521010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiles-tui-file-manager: init at 14.61.0
+Date: Sat, 16 May 2026 17:13:04 +0000
+Message-ID: <520803.rc3253181615@nixpkgs.nixlore.dev>
+In-Reply-To: <520803.patch.fe76a2c5e9d1@nixpkgs.nixlore.dev>
+References: <520803@nixpkgs.nixlore.dev> <520803.patch.fe76a2c5e9d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521010#issuecomment-4467557876
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520803#discussion_r3253181615
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.github/workflows/cla.yml b/.github/workflows/cla.yml
+> @@ -0,0 +1,43 @@
+> +name: "CLA Assistant"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 521010`
-Commit: [`6e7e69cc2551a3d0de311e4a90f8660caa020bd1`](https://github.com/NixOS/nixpkgs/commit/6e7e69cc2551a3d0de311e4a90f8660caa020bd1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e7e69cc2551a3d0de311e4a90f8660caa020bd1..pull/521010/head))
-Merge: [`65f5d9133ade22a48d22b11640f1c9686c56e7c2`](https://github.com/NixOS/nixpkgs/commit/65f5d9133ade22a48d22b11640f1c9686c56e7c2)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/25967746588
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- akkoma-admin-fe
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- akkoma-admin-fe
+We are MIT-licensed, have no CLA, and are not interested in changing that. We support packaging software that has other licenses (even non-free software), but all code in nixpkgs must be MIT-licensed.
