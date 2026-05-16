@@ -1,31 +1,29 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab: 18.11.2 -> 18.11.3
-Date: Sat, 16 May 2026 13:13:37 +0000
-Message-ID: <520784.c4466950565@nixpkgs.nixlore.dev>
-In-Reply-To: <520784@nixpkgs.nixlore.dev>
-References: <520784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.49 -> 0.4.50
+Date: Sat, 16 May 2026 13:13:40 +0000
+Message-ID: <520893.c4466950703@nixpkgs.nixlore.dev>
+In-Reply-To: <520893@nixpkgs.nixlore.dev>
+References: <520893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520784#issuecomment-4466950565
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520893#issuecomment-4466950703
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jpds wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 520784`
-Commit: `71c635e7347fac07f46d48b149d17974dd7c6e80`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-pages
-- gitlab-workhorse
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
