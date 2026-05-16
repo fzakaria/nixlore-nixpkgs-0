@@ -1,50 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] home-assistant: 2026.5.1 -> 2026.5.2
-Date: Sat, 16 May 2026 01:52:45 +0000
-Message-ID: <520687@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/22] python3Packages.aioesphomeapi: 44.23.0 -> 45.0.2
+Date: Sat, 16 May 2026 01:52:46 +0000
+Message-ID: <520687.patch.bb16cb2b03a5@nixpkgs.nixlore.dev>
+In-Reply-To: <520687@nixpkgs.nixlore.dev>
+References: <520687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/bb16cb2b03a50418806990c8b2633b00df72c568
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2026.5.1...2026.5.2
+Diff: https://github.com/esphome/aioesphomeapi/compare/v44.23.0...v45.0.2
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.5.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/esphome/aioesphomeapi/releases/tag/v45.0.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520687
-base-commit: 7839baa1becae3e2c6b06fd0ee95dff0f50e5d58
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index 68331992f98a..4206059e92cc 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aioesphomeapi";
+-  version = "44.23.0";
++  version = "45.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "esphome";
+     repo = "aioesphomeapi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mKk4NO44mVTV5Fe8oDhQYcNp8V1OLsPt4xk+kztXwrM=";
++    hash = "sha256-ajucVk5yF0akOIfBX28sjOndpmHQumJBUp5jnq//B+M=";
+   };
+ 
+   postPatch = ''
