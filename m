@@ -1,17 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] shadps4: 0.13.0 -> 0.15.0, shadps4-qtlauncher: init at 224
-Date: Fri, 15 May 2026 16:11:34 +0000
-Message-ID: <474696.r4299591472@nixpkgs.nixlore.dev>
-In-Reply-To: <474696@nixpkgs.nixlore.dev>
-References: <474696@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2026 00:19:14 +0000
+Message-ID: <474696.rc3251621967@nixpkgs.nixlore.dev>
+In-Reply-To: <474696.rc3249461518@nixpkgs.nixlore.dev>
+References: <474696@nixpkgs.nixlore.dev> <474696.rc3249461518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696#pullrequestreview-4299591472
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696#discussion_r3251621967
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/sh/shadps4-qt/package.nix b/pkgs/by-name/sh/shadps4-qt/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  fmt,
+> +  sdl3,
+> +  toml11,
+> +
+> +  shadps4,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "shadps4-qt";
 
-Sorry for so many rounds of review. It looks good to me otherwise so I hope this one is the last one.
+Done
