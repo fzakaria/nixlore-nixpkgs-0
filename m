@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: 25.08.111 -> 26.01.0.150
-Date: Sat, 16 May 2026 15:34:09 +0000
-Message-ID: <509451.closed.1778945649@nixpkgs.nixlore.dev>
-In-Reply-To: <509451@nixpkgs.nixlore.dev>
-References: <509451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remarkable-mouse: unstable-2024-02-23 -> 7.2.0
+Date: Sat, 16 May 2026 15:46:49 +0000
+Message-ID: <509437.c4467315427@nixpkgs.nixlore.dev>
+In-Reply-To: <509437@nixpkgs.nixlore.dev>
+References: <509437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509451
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509437#issuecomment-4467315427
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> This would close #518002. @NickCao why is this drafted?
+
+rev and hash is not updated.
