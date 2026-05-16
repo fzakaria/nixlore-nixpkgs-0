@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README: document deprecation-before-removal guidelines
-Date: Sat, 16 May 2026 19:24:17 +0000
-Message-ID: <520061.rc3253341477@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2026 19:24:37 +0000
+Message-ID: <520061.rc3253341917@nixpkgs.nixlore.dev>
 In-Reply-To: <520061.patch.7183ddefa5d1@nixpkgs.nixlore.dev>
 References: <520061@nixpkgs.nixlore.dev> <520061.patch.7183ddefa5d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520061#discussion_r3253341477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520061#discussion_r3253341917
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/README.md b/pkgs/README.md
 > @@ -676,9 +676,50 @@ If you do need to create this sort of patch file, one way to do so is with git:
 > [...]
-> +```
+> -Before removing a package, one should try to find a new maintainer or fix smaller issues first.
+> +If your package is widely used (by other packages, NixOS modules, or end-user configs), give people more warnings before you remove it.
 > +
-> +**When no replacement exists**, consider adding a `lib.warn` to the package expression for one release before removing it, so users get a heads-up while their system still builds.
+> +### Deprecation before removal
 > +
-> +**When immediate removal is necessary** (e.g., security vulnerability, package already fails to build), go directly to a `throw`.
+> +Evaluation-time warnings are the only channel that reliably reaches every user.
 > +
-> +For bigger removals (an entire package set, a widely-used library, a language ecosystem), the **warning phase** matters even more.
-> +Post in the [Breaking changes thread on Discourse](https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574) *before* you merge the removal.
+> +You should include removals/deprecations into the release notes.
 
-There’s already a delay between changes getting merged and reaching the channels. I don’t think notifying people before they can actually adjust their configurations is a good idea in most cases.
+I believe that we should actually put far less into the release notes. Anything that the computer can tell you by simply evaluating your configuration is better left out of the release notes unless it’s extremely high‐impact: a programmatic error message is more targeted than a release note could ever be, and the current release notes are so bogged down by things most users will never care about that it discourages reading them for the things that we *can’t* notify people about programmatically. Putting every package drop in them would be a regression.
