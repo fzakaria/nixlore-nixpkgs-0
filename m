@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] teleport: Use pnpm fetcherVersion 3; teleport_17: 17.7.20 -> 17.7.23; teleport_18: 18.7.2 -> 18.7.6
-Date: Sat, 16 May 2026 12:31:14 +0000
-Message-ID: <516062.merged.1778934674@nixpkgs.nixlore.dev>
-In-Reply-To: <516062@nixpkgs.nixlore.dev>
-References: <516062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-04-23 -> 0-unstable-2026-05-12
+Date: Sat, 16 May 2026 13:14:17 +0000
+Message-ID: <516279.merged.1778937257@nixpkgs.nixlore.dev>
+In-Reply-To: <516279@nixpkgs.nixlore.dev>
+References: <516279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516062
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516279
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0187593f56c6a0d564cd37ac00dc1f4c5b07f154.
+Merged into master as 15cb19b55f3a7297a49013a4babc12b2f0ae224d.
