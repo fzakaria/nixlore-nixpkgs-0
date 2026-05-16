@@ -1,44 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanban: 0.3.5 -> 0.6.0
-Date: Sat, 16 May 2026 10:39:29 +0000
-Message-ID: <520804.patch.9d1f1a95442c@nixpkgs.nixlore.dev>
-In-Reply-To: <520804@nixpkgs.nixlore.dev>
-References: <520804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stanza: 1.11.1 -> 1.12.0
+Date: Sat, 16 May 2026 10:40:00 +0000
+Message-ID: <520800.c4466606512@nixpkgs.nixlore.dev>
+In-Reply-To: <520800@nixpkgs.nixlore.dev>
+References: <520800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520804/commits/9d1f1a95442c5274119abf1dbb1c74353b3dfc2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520800#issuecomment-4466606512
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kanban/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kanban/package.nix b/pkgs/by-name/ka/kanban/package.nix
-index f435fcbdfb7c..e1f27b49d744 100644
---- a/pkgs/by-name/ka/kanban/package.nix
-+++ b/pkgs/by-name/ka/kanban/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kanban";
--  version = "0.3.5";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "fulsomenko";
-     repo = "kanban";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MIj1wSCKYg7bLj9sPGU/5peZX0i3J5crUzjcuJeF6O8=";
-+    hash = "sha256-6L+f4+A9mRZch7/D1koCMHrkciusKcoZhYJICEDU4b8=";
-   };
- 
-   env.GIT_COMMIT_HASH = finalAttrs.src.rev;
- 
--  cargoHash = "sha256-vCBHnYUpyyZcatAVaBVslng9EBrRkk5BzePcPZ07vtc=";
-+  cargoHash = "sha256-NMFZW+LC5YYqbXCmgbmUyAx8O+M7o1TKigOC978k0/o=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520800`
+Commit: `0d2152baee68c61376c55f8e92ec65480b49bdb6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python314Packages.stanza
+- python314Packages.stanza.dist
