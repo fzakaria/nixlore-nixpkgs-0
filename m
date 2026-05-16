@@ -1,48 +1,65 @@
-From: "mnixry" <mnixry@users.noreply.github.com>
+From: "Mix" <32300164+mnixry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.systems.equals: fix euqality on re-elaborated platform
-Date: Sat, 16 May 2026 18:18:45 +0000
-Message-ID: <521043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.systems.equals: fix euqality on re-elaborated platform
+Date: Sat, 16 May 2026 18:18:46 +0000
+Message-ID: <521043.patch.cadca751c473@nixpkgs.nixlore.dev>
+In-Reply-To: <521043@nixpkgs.nixlore.dev>
+References: <521043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521043/commits/cadca751c4739536db36adccbeaf7fc7fa9775a2
 X-GitHub-Login: mnixry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix a regression introduced by https://github.com/NixOS/nixpkgs/pull/513844#issuecomment-4466805301 where `lib.systems.equals` can return the wrong result after re-elaborating an already elaborated platform that was modified with `//`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521043
-base-commit: 71169b1079120201c93526b7a8e7608bc89360d6
+ lib/systems/default.nix |  5 +++--
+ lib/tests/systems.nix   | 16 ++++++++++++++++
+ 2 files changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index f2be7c2c5094..a5db767730a9 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -85,11 +85,12 @@ let
+     let
+       allArgs = systemToAttrs systemOrArgs;
+ 
+-      # Those two will always be derived from "config", if given, so they should NOT
+-      # be overridden further down with "// args".
++      # These attributes are derived from other inputs, so they should NOT be
++      # overridden further down with "// args".
+       args = removeAttrs allArgs [
+         "parsed"
+         "system"
++        "_withoutFunctions"
+       ];
+ 
+       # TODO: deprecate args.rustc in favour of args.rust after 23.05 is EOL.
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index 2cc8f7aa607e..3feef87d97c0 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -266,6 +266,22 @@ lib.runTests (
+         }).parsed.cpu.arch;
+       expected = "i686";
+     };
++    test_equals_reelaborate_overridden_platform = {
++      expr =
++        let
++          base = lib.systems.elaborate "x86_64-linux";
++        in
++        lib.systems.equals base (
++          lib.systems.elaborate (
++            base
++            // {
++              useLLVM = true;
++              linker = "lld";
++            }
++          )
++        );
++      expected = false;
++    };
+   }
+   // {
+     # equals.functionNames must list exactly the function-valued attrs of an
