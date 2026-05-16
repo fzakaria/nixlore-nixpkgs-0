@@ -1,19 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: logseq: slow to start
-Date: Sat, 16 May 2026 11:02:18 +0000
-Message-ID: <520647.c4466649708@nixpkgs.nixlore.dev>
-In-Reply-To: <520647@nixpkgs.nixlore.dev>
-References: <520647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: avoid cpuinfo in build
+Date: Sat, 16 May 2026 11:03:06 +0000
+Message-ID: <520713.c4466651574@nixpkgs.nixlore.dev>
+In-Reply-To: <520713@nixpkgs.nixlore.dev>
+References: <520713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520647#issuecomment-4466649708
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520713#issuecomment-4466651574
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this not the same issue as https://github.com/NixOS/nixpkgs/issues/506354?
-I fixed it in https://github.com/NixOS/nixpkgs/pull/515504
-I did not backport it to stable because I didn't realize that stable also increased the default electron version.
-
-I will try to backport it.
+aarch64 should be unaffected, docs say only x86 does the probing.
+I don't quite understand how this is ZHF though: Afaiui this is "just" a purity issue, not an actual build failure.
+I am also somewhat sceptical about how good of an idea it is to disable e.g. AVX2 support. Avx2 is somewhat common, i wouldn't be entirely surprised if some user actually runs that code path.
