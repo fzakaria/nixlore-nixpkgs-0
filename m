@@ -1,41 +1,88 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcb2gcode: 3.0.2 -> 3.0.4
-Date: Sat, 16 May 2026 12:46:55 +0000
-Message-ID: <520898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop sjmackenzie
+Date: Sat, 16 May 2026 12:46:56 +0000
+Message-ID: <520897.patch.dfb5b27e2a4c@nixpkgs.nixlore.dev>
+In-Reply-To: <520897@nixpkgs.nixlore.dev>
+References: <520897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520898
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520897/commits/dfb5b27e2a4c990b24e421dc87fcd16fc57da611
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 3.0.4
-
-Changelog: https://github.com/pcb2gcode/pcb2gcode/compare/v3.0.2...v3.0.4
-
-Add geos dependency, fix build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520898
-base-commit: 029e43f590c62ae67005c9215fa29a85e4835fc9
+ maintainers/maintainer-list.nix         | 6 ------
+ pkgs/by-name/es/es/package.nix          | 1 -
+ pkgs/by-name/ha/hackrf/package.nix      | 2 +-
+ pkgs/by-name/nd/ndn-cxx/package.nix     | 1 -
+ pkgs/by-name/ze/zerotierone/package.nix | 1 -
+ 5 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cb8b35d2f483..d7ef2097fe70 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25601,12 +25601,6 @@
+     githubId = 216167;
+     name = "Steve Jones";
+   };
+-  sjmackenzie = {
+-    email = "setori88@gmail.com";
+-    github = "sjmackenzie";
+-    githubId = 158321;
+-    name = "Stewart Mackenzie";
+-  };
+   skaphi = {
+     name = "Oskar Philipsson";
+     email = "oskar.philipsson@gmail.com";
+diff --git a/pkgs/by-name/es/es/package.nix b/pkgs/by-name/es/es/package.nix
+index d9a04958c8a7..97e18adc3467 100644
+--- a/pkgs/by-name/es/es/package.nix
++++ b/pkgs/by-name/es/es/package.nix
+@@ -51,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "http://wryun.github.io/es-shell/";
+     license = lib.licenses.publicDomain;
+     maintainers = with lib.maintainers; [
+-      sjmackenzie
+       ttuegel
+     ];
+     platforms = lib.platforms.all;
+diff --git a/pkgs/by-name/ha/hackrf/package.nix b/pkgs/by-name/ha/hackrf/package.nix
+index bb254df0d31e..12949a9f526c 100644
+--- a/pkgs/by-name/ha/hackrf/package.nix
++++ b/pkgs/by-name/ha/hackrf/package.nix
+@@ -45,6 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://greatscottgadgets.com/hackrf/";
+     license = lib.licenses.gpl2;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ sjmackenzie ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/nd/ndn-cxx/package.nix b/pkgs/by-name/nd/ndn-cxx/package.nix
+index 8ff76d9dfc61..eda2c1fdc6cb 100644
+--- a/pkgs/by-name/nd/ndn-cxx/package.nix
++++ b/pkgs/by-name/nd/ndn-cxx/package.nix
+@@ -79,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.lgpl3;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [
+-      sjmackenzie
+       bertof
+     ];
+   };
+diff --git a/pkgs/by-name/ze/zerotierone/package.nix b/pkgs/by-name/ze/zerotierone/package.nix
+index d87f196690b3..965cebe76058 100644
+--- a/pkgs/by-name/ze/zerotierone/package.nix
++++ b/pkgs/by-name/ze/zerotierone/package.nix
+@@ -144,7 +144,6 @@ stdenv.mkDerivation {
+     homepage = "https://www.zerotier.com";
+     license = if enableUnfree then lib.licenses.unfree else lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [
+-      sjmackenzie
+       zimbatm
+       obadz
+       danielfullmer
