@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamin: 0.95.0 -> 0.98.9-unstable-2015-01-14
-Date: Sat, 16 May 2026 20:19:57 +0000
-Message-ID: <507959.merged.1778962797@nixpkgs.nixlore.dev>
-In-Reply-To: <507959@nixpkgs.nixlore.dev>
-References: <507959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Sat, 16 May 2026 21:33:45 +0000
+Message-ID: <507754.rc3253559025@nixpkgs.nixlore.dev>
+In-Reply-To: <507754.patch.10d9c5372a0a@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev> <507754.patch.10d9c5372a0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507959
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#discussion_r3253559025
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e88df105966bc16d4caedf6faccaffd602d8f1e.
+> diff --git a/pkgs/by-name/ha/handy/package.nix b/pkgs/by-name/ha/handy/package.nix
+> @@ -0,0 +1,275 @@
+> [...]
+> +
+> +    # Normally GST plugins will live in their own folder. This conjoins them into one as the application expects.
+> +    GST_PLUGIN_SYSTEM_PATH_1_0 = lib.optionalString stdenv.hostPlatform.isLinux (
+> +      lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gstPlugins
+> +    );
+> +  }
+> +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+> +    SWIFTC = "${swift}/bin/swiftc"; # Explicit so the Handy build system can avoid xcrun
+
+Nit:
+
+```suggestion
+    SWIFTC = lib.getExe switft; # Explicit so the Handy build system can avoid xcrun
+```
