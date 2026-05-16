@@ -1,17 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Random-Scientist" <Random-Scientist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blazingjj: init at 0.8.0
-Date: Sat, 16 May 2026 08:30:31 +0000
-Message-ID: <520367.r4303388988@nixpkgs.nixlore.dev>
-In-Reply-To: <520367@nixpkgs.nixlore.dev>
-References: <520367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: fix pcsc for darwin
+Date: Sat, 16 May 2026 08:41:02 +0000
+Message-ID: <520328.rc3252535089@nixpkgs.nixlore.dev>
+In-Reply-To: <520328@nixpkgs.nixlore.dev>
+References: <520328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520367#pullrequestreview-4303388988
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520328#discussion_r3252535089
+X-GitHub-Login: Random-Scientist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ke/keepassxc/darwin-fix-pcsc.patch b/pkgs/by-name/ke/keepassxc/darwin-fix-pcsc.patch
+> @@ -0,0 +1,22 @@
+> [...]
+> +index 88e4ea62..e26dc43f 100644
+> +--- a/src/keys/drivers/YubiKeyInterfacePCSC.cpp
+> ++++ b/src/keys/drivers/YubiKeyInterfacePCSC.cpp
+> +@@ -31,15 +31,8 @@
+> + #define MAX_READERNAME 128
+> + #endif
+> + 
+> +-// PCSC framework on OSX uses unsigned int
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+~~I don't think this fixes the root issue because pcsclite 2.4.1 defines LONG to be uint32_t on `__APPLE__`, which should match the type used in the xcode packaged source, see https://salsa.debian.org/rousseau/PCSC/-/blob/2.4.1/src/PCSC/wintypes.h?ref_type=tags~~
+edit: this is not true
