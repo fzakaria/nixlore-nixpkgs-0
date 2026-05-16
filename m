@@ -1,47 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: 0-unstable-2026-05-07 -> 0-unstable-2026-05-16
-Date: Sat, 16 May 2026 14:49:54 +0000
-Message-ID: <520958.patch.3233d7768f20@nixpkgs.nixlore.dev>
-In-Reply-To: <520958@nixpkgs.nixlore.dev>
-References: <520958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.draccus: fix build with python 3.14
+Date: Sat, 16 May 2026 14:49:58 +0000
+Message-ID: <520954.c4467177970@nixpkgs.nixlore.dev>
+In-Reply-To: <520954@nixpkgs.nixlore.dev>
+References: <520954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520958/commits/3233d7768f20fbba43c8dea4ef816fda331be6e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520954#issuecomment-4467177970
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/models-dev/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index 027f6224f1af..7055d330d80f 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -8,12 +8,12 @@
- }:
- let
-   pname = "models-dev";
--  version = "0-unstable-2026-05-07";
-+  version = "0-unstable-2026-05-16";
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "models.dev";
--    rev = "2e5b87a9c20c198dba4e3c8eba3ccfa959499790";
--    hash = "sha256-dZLzWgur3zccc92/iaeckcCMCFYOqBz49p1b5gzMaDY=";
-+    rev = "ac81822c89b385cf2ac54bdc24724da4e6961910";
-+    hash = "sha256-XOXiVUkgKnHpXvLCsSG+PabPbJH83aPqFEgD3NmLiNk=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -57,7 +57,7 @@ let
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-eXgzhb/yhgw0B1WDrpaEmH5Tyya+/rye6kJVKdiV56w=";
-+    outputHash = "sha256-kn5Ung5DGDYMf5MHnZ+jsqXCg+MYahfkbiixcD9kh4Y=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520954`
+Commit: [`192d2a58ade753fa69280c1ebaa6b42dde0c6b1b`](https://github.com/NixOS/nixpkgs/commit/192d2a58ade753fa69280c1ebaa6b42dde0c6b1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/192d2a58ade753fa69280c1ebaa6b42dde0c6b1b..pull/520954/head))
+Merge: [`239f483dc30644f303fb7af8fb582b864a622856`](https://github.com/NixOS/nixpkgs/commit/239f483dc30644f303fb7af8fb582b864a622856)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25964686374
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.draccus
+- python313Packages.draccus.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python314Packages.draccus
+- python314Packages.draccus.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.draccus
+- python313Packages.draccus.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python314Packages.draccus
+- python314Packages.draccus.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.draccus
+- python313Packages.draccus.dist
+- python314Packages.draccus
+- python314Packages.draccus.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.draccus
+- python313Packages.draccus.dist
+- python314Packages.draccus
+- python314Packages.draccus.dist
