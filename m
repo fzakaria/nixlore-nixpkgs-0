@@ -1,19 +1,19 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clashtui: 0.2.3 -> 0.3.1
-Date: Sat, 16 May 2026 09:59:33 +0000
-Message-ID: <520788.patch.d9ee5f2fa929@nixpkgs.nixlore.dev>
-In-Reply-To: <520788@nixpkgs.nixlore.dev>
-References: <520788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2026.2 -> 1.2026.3
+Date: Sat, 16 May 2026 10:02:29 +0000
+Message-ID: <520783.r4303513698@nixpkgs.nixlore.dev>
+In-Reply-To: <520783@nixpkgs.nixlore.dev>
+References: <520783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520788/commits/d9ee5f2fa92974abf492ac33d1a4bd720641ee2f
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520783#pullrequestreview-4303513698
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
----
-[nixlore: this commit changes 6354 files, too many to show as a patch.]
+Builds and runs (GUI opens).
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d9ee5f2fa92974abf492ac33d1a4bd720641ee2f.patch
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
