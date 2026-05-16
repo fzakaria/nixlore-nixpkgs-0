@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llama-cpp: upstream and nixpkgs repo inconsistencies
-Date: Sat, 16 May 2026 20:50:12 +0000
-Message-ID: <518404.c4468078345@nixpkgs.nixlore.dev>
-In-Reply-To: <518404@nixpkgs.nixlore.dev>
-References: <518404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdesktopenv: fix build by disabling fortify
+Date: Sat, 16 May 2026 20:50:46 +0000
+Message-ID: <518472.merged.1778964646@nixpkgs.nixlore.dev>
+In-Reply-To: <518472@nixpkgs.nixlore.dev>
+References: <518472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518404#issuecomment-4468078345
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518472
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One way is to define upstream flake by customizing nixpkgs' package as done for neovim's flake https://github.com/nix-community/neovim-nightly-overlay. The repo is a bit complex but it's just a glorified (`neovim-unwrapped.overrideAttrs ...`).
-
-Most of the maintainers of llama-cpp dont seem to use the nix flake looking at the issues I had using it. Maybe a better way for everyone is to remove the upstream flake and move it to a dedicated repo like we did for neovim's flake. This way you dont get limited by maintainers bandwidth that dont care about nix but rather their core software  (as they should).
+Merged into master as 8b1eb4f277bccf52f3e7a03445a63ddc4bcc792e.
