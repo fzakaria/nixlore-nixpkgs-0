@@ -1,36 +1,62 @@
 From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Zocker1999NET
-Date: Sat, 16 May 2026 15:14:40 +0000
-Message-ID: <520969.patch.43167f62027a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.ms-python.vscode-python-envs: init at 1.33.2026051501
+Date: Sat, 16 May 2026 15:14:41 +0000
+Message-ID: <520969.patch.c8ebf9be0ea6@nixpkgs.nixlore.dev>
 In-Reply-To: <520969@nixpkgs.nixlore.dev>
 References: <520969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520969/commits/43167f62027a536489ce77501cdc82d237b56eb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520969/commits/c8ebf9be0ea6cc8e57b80bcf81ffa03163e823fd
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../ms-python.vscode-python-envs/default.nix  | 23 +++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3d538c95a02a..7ce3eff94530 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30873,6 +30873,13 @@
-     githubId = 873857;
-     name = "Zack Newman";
-   };
-+  Zocker1999NET = {
-+    github = "Zocker1999NET";
-+    githubId = 1645646;
-+    name = "Felix Stupp";
-+    email = "felix.stupp@banananet.work";
-+    keys = [ { fingerprint = "73D0 9948 B239 2D68 8A45  DC83 93E1 BD26 F6B0 2FB7"; } ];
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 41226b4113df..4b46bb924bff 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3239,6 +3239,8 @@ let
+ 
+       ms-python.vscode-pylance = callPackage ./ms-python.vscode-pylance { };
+ 
++      ms-python.vscode-python-envs = callPackage ./ms-python.vscode-python-envs { };
++
+       ms-toolsai.datawrangler = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "datawrangler";
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix
+new file mode 100644
+index 000000000000..a0b49680da49
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  vscode-utils,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "vscode-python-envs";
++    publisher = "ms-python";
++    version = "1.33.2026051501";
++    hash = "sha256-V5anlwzLt0V08HsO6TCBIUPD3VPhyohg7YnSc/1++GE=";
 +  };
-   zodman = {
-     github = "zodman";
-     githubId = 44167;
++
++  meta = {
++    description = "Provides a unified python environment experience";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-python-envs";
++    homepage = "https://github.com/microsoft/vscode-python-environments";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      Zocker1999NET
++    ];
++  };
++}
