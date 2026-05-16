@@ -1,46 +1,347 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] electron_42: init at 42.1.0, electron_{39,40,41}: updates
-Date: Sat, 16 May 2026 17:49:48 +0000
-Message-ID: <517263.c4467664688@nixpkgs.nixlore.dev>
-In-Reply-To: <517263@nixpkgs.nixlore.dev>
-References: <517263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ament-cmake: init at 2.9.0, python3Packages.ament-index-python: init at 1.14.0, ament-lint: init at 0.21.0
+Date: Sat, 16 May 2026 18:00:54 +0000
+Message-ID: <517456.c4467691008@nixpkgs.nixlore.dev>
+In-Reply-To: <517456@nixpkgs.nixlore.dev>
+References: <517456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517263#issuecomment-4467664688
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517456#issuecomment-4467691008
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`electron_42` and `electron_39` built fine, but somehow `electron_41` and `electron_40` show this error:
-```
-❯ nix build -f . electron_40
-error: builder for '/nix/store/nf4wadj951x4qqznp9v235kddm2xj3af-offline.drv' failed with exit code 1;
-       last 22 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/71pygcv65w9nxam1f23sz3plgngyivap-source
-       > source root is source
-       > Running phase: patchPhase
-       > applying patch /nix/store/rpbn1wq5541y8v4lpfrzpv2v0q2waiik-yarn-4.14-support.patch
-       > patching file .yarnrc.yml
-       > patching file yarn.lock
-       > Hunk #1 succeeded at 2 with fuzz 1.
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > CacheKey { version: 10, compression: Some(0) }
-       >
-       > Error fetching berry dependencies:
-       >
-       > The missingHashes passed to fetchYarnBerryDeps was either missing or outdated
-       > and did not match the provided yarn.lock file.  Refer to the manual for more
-       > information:
-       >
-       > https://nixos.org/manual/nixpkgs/unstable/#javascript-yarnBerry-missing-hashes
-       >
-       For full logs, run:
-               nix log /nix/store/nf4wadj951x4qqznp9v235kddm2xj3af-offline.drv
-error: 1 dependencies of derivation '/nix/store/hy1fbf34ml1vvarn74q2f31qw6zjjd8p-electron-unwrapped-40.10.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/lxqxqshlp0lam3l5ny8q1cb0j0ah5rwy-electron-40.10.0.drv' failed to build
-```
+## `nixpkgs-review` result for [#517456](https://github.com/NixOS/nixpkgs/pull/517456)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517456`
+Commit: [`88970d8b9ad281e2ba220e0e3a27856d61bf543a`](https://github.com/NixOS/nixpkgs/commit/88970d8b9ad281e2ba220e0e3a27856d61bf543a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/88970d8b9ad281e2ba220e0e3a27856d61bf543a..pull/517456/head))
+Merge: [`630ed0b579c5d41a17ea224e32ebb9d673b53c6b`](https://github.com/NixOS/nixpkgs/commit/630ed0b579c5d41a17ea224e32ebb9d673b53c6b)
+
+Logs: https://github.com/nim65s/nixpkgs-review-gha/actions/runs/25968860266
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 102 packages built:
+
+- ament-cmake
+- ament-cmake-auto
+- ament-cmake-clang-format
+- ament-cmake-clang-tidy
+- ament-cmake-copyright
+- ament-cmake-core
+- ament-cmake-cppcheck
+- ament-cmake-cpplint
+- ament-cmake-export-definitions
+- ament-cmake-export-dependencies
+- ament-cmake-export-include-directories
+- ament-cmake-export-libraries
+- ament-cmake-export-link-flags
+- ament-cmake-export-targets
+- ament-cmake-flake8
+- ament-cmake-gen-version-h
+- ament-cmake-gmock
+- ament-cmake-google-benchmark
+- ament-cmake-gtest
+- ament-cmake-include-directories
+- ament-cmake-libraries
+- ament-cmake-lint-cmake
+- ament-cmake-mypy
+- ament-cmake-pclint
+- ament-cmake-pep257
+- ament-cmake-pycodestyle
+- ament-cmake-pyflakes
+- ament-cmake-pytest
+- ament-cmake-python
+- ament-cmake-python-test
+- ament-cmake-target-dependencies
+- ament-cmake-test
+- ament-cmake-uncrustify
+- ament-cmake-vendor-package
+- ament-cmake-version
+- ament-cmake-xmllint
+- ament-lint-auto
+- ament-lint-common
+- python313Packages.ament-clang-format
+- python313Packages.ament-clang-format.dist
+- python313Packages.ament-clang-tidy
+- python313Packages.ament-clang-tidy.dist
+- python313Packages.ament-copyright
+- python313Packages.ament-copyright.dist
+- python313Packages.ament-cppcheck
+- python313Packages.ament-cppcheck.dist
+- python313Packages.ament-cpplint
+- python313Packages.ament-cpplint.dist
+- python313Packages.ament-flake8
+- python313Packages.ament-flake8.dist
+- python313Packages.ament-index-python
+- python313Packages.ament-index-python.dist
+- python313Packages.ament-lint
+- python313Packages.ament-lint-cmake
+- python313Packages.ament-lint-cmake.dist
+- python313Packages.ament-lint.dist
+- python313Packages.ament-mypy
+- python313Packages.ament-mypy.dist
+- python313Packages.ament-pclint
+- python313Packages.ament-pclint.dist
+- python313Packages.ament-pep257
+- python313Packages.ament-pep257.dist
+- python313Packages.ament-pycodestyle
+- python313Packages.ament-pycodestyle.dist
+- python313Packages.ament-pyflakes
+- python313Packages.ament-pyflakes.dist
+- python313Packages.ament-uncrustify
+- python313Packages.ament-uncrustify.dist
+- python313Packages.ament-xmllint
+- python313Packages.ament-xmllint.dist
+- python314Packages.ament-clang-format
+- python314Packages.ament-clang-format.dist
+- python314Packages.ament-clang-tidy
+- python314Packages.ament-clang-tidy.dist
+- python314Packages.ament-copyright
+- python314Packages.ament-copyright.dist
+- python314Packages.ament-cppcheck
+- python314Packages.ament-cppcheck.dist
+- python314Packages.ament-cpplint
+- python314Packages.ament-cpplint.dist
+- python314Packages.ament-flake8
+- python314Packages.ament-flake8.dist
+- python314Packages.ament-index-python
+- python314Packages.ament-index-python.dist
+- python314Packages.ament-lint
+- python314Packages.ament-lint-cmake
+- python314Packages.ament-lint-cmake.dist
+- python314Packages.ament-lint.dist
+- python314Packages.ament-mypy
+- python314Packages.ament-mypy.dist
+- python314Packages.ament-pclint
+- python314Packages.ament-pclint.dist
+- python314Packages.ament-pep257
+- python314Packages.ament-pep257.dist
+- python314Packages.ament-pycodestyle
+- python314Packages.ament-pycodestyle.dist
+- python314Packages.ament-pyflakes
+- python314Packages.ament-pyflakes.dist
+- python314Packages.ament-uncrustify
+- python314Packages.ament-uncrustify.dist
+- python314Packages.ament-xmllint
+- python314Packages.ament-xmllint.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 102 packages built:
+
+- ament-cmake
+- ament-cmake-auto
+- ament-cmake-clang-format
+- ament-cmake-clang-tidy
+- ament-cmake-copyright
+- ament-cmake-core
+- ament-cmake-cppcheck
+- ament-cmake-cpplint
+- ament-cmake-export-definitions
+- ament-cmake-export-dependencies
+- ament-cmake-export-include-directories
+- ament-cmake-export-libraries
+- ament-cmake-export-link-flags
+- ament-cmake-export-targets
+- ament-cmake-flake8
+- ament-cmake-gen-version-h
+- ament-cmake-gmock
+- ament-cmake-google-benchmark
+- ament-cmake-gtest
+- ament-cmake-include-directories
+- ament-cmake-libraries
+- ament-cmake-lint-cmake
+- ament-cmake-mypy
+- ament-cmake-pclint
+- ament-cmake-pep257
+- ament-cmake-pycodestyle
+- ament-cmake-pyflakes
+- ament-cmake-pytest
+- ament-cmake-python
+- ament-cmake-python-test
+- ament-cmake-target-dependencies
+- ament-cmake-test
+- ament-cmake-uncrustify
+- ament-cmake-vendor-package
+- ament-cmake-version
+- ament-cmake-xmllint
+- ament-lint-auto
+- ament-lint-common
+- python313Packages.ament-clang-format
+- python313Packages.ament-clang-format.dist
+- python313Packages.ament-clang-tidy
+- python313Packages.ament-clang-tidy.dist
+- python313Packages.ament-copyright
+- python313Packages.ament-copyright.dist
+- python313Packages.ament-cppcheck
+- python313Packages.ament-cppcheck.dist
+- python313Packages.ament-cpplint
+- python313Packages.ament-cpplint.dist
+- python313Packages.ament-flake8
+- python313Packages.ament-flake8.dist
+- python313Packages.ament-index-python
+- python313Packages.ament-index-python.dist
+- python313Packages.ament-lint
+- python313Packages.ament-lint-cmake
+- python313Packages.ament-lint-cmake.dist
+- python313Packages.ament-lint.dist
+- python313Packages.ament-mypy
+- python313Packages.ament-mypy.dist
+- python313Packages.ament-pclint
+- python313Packages.ament-pclint.dist
+- python313Packages.ament-pep257
+- python313Packages.ament-pep257.dist
+- python313Packages.ament-pycodestyle
+- python313Packages.ament-pycodestyle.dist
+- python313Packages.ament-pyflakes
+- python313Packages.ament-pyflakes.dist
+- python313Packages.ament-uncrustify
+- python313Packages.ament-uncrustify.dist
+- python313Packages.ament-xmllint
+- python313Packages.ament-xmllint.dist
+- python314Packages.ament-clang-format
+- python314Packages.ament-clang-format.dist
+- python314Packages.ament-clang-tidy
+- python314Packages.ament-clang-tidy.dist
+- python314Packages.ament-copyright
+- python314Packages.ament-copyright.dist
+- python314Packages.ament-cppcheck
+- python314Packages.ament-cppcheck.dist
+- python314Packages.ament-cpplint
+- python314Packages.ament-cpplint.dist
+- python314Packages.ament-flake8
+- python314Packages.ament-flake8.dist
+- python314Packages.ament-index-python
+- python314Packages.ament-index-python.dist
+- python314Packages.ament-lint
+- python314Packages.ament-lint-cmake
+- python314Packages.ament-lint-cmake.dist
+- python314Packages.ament-lint.dist
+- python314Packages.ament-mypy
+- python314Packages.ament-mypy.dist
+- python314Packages.ament-pclint
+- python314Packages.ament-pclint.dist
+- python314Packages.ament-pep257
+- python314Packages.ament-pep257.dist
+- python314Packages.ament-pycodestyle
+- python314Packages.ament-pycodestyle.dist
+- python314Packages.ament-pyflakes
+- python314Packages.ament-pyflakes.dist
+- python314Packages.ament-uncrustify
+- python314Packages.ament-uncrustify.dist
+- python314Packages.ament-xmllint
+- python314Packages.ament-xmllint.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 102 packages built:
+
+- ament-cmake
+- ament-cmake-auto
+- ament-cmake-clang-format
+- ament-cmake-clang-tidy
+- ament-cmake-copyright
+- ament-cmake-core
+- ament-cmake-cppcheck
+- ament-cmake-cpplint
+- ament-cmake-export-definitions
+- ament-cmake-export-dependencies
+- ament-cmake-export-include-directories
+- ament-cmake-export-libraries
+- ament-cmake-export-link-flags
+- ament-cmake-export-targets
+- ament-cmake-flake8
+- ament-cmake-gen-version-h
+- ament-cmake-gmock
+- ament-cmake-google-benchmark
+- ament-cmake-gtest
+- ament-cmake-include-directories
+- ament-cmake-libraries
+- ament-cmake-lint-cmake
+- ament-cmake-mypy
+- ament-cmake-pclint
+- ament-cmake-pep257
+- ament-cmake-pycodestyle
+- ament-cmake-pyflakes
+- ament-cmake-pytest
+- ament-cmake-python
+- ament-cmake-python-test
+- ament-cmake-target-dependencies
+- ament-cmake-test
+- ament-cmake-uncrustify
+- ament-cmake-vendor-package
+- ament-cmake-version
+- ament-cmake-xmllint
+- ament-lint-auto
+- ament-lint-common
+- python313Packages.ament-clang-format
+- python313Packages.ament-clang-format.dist
+- python313Packages.ament-clang-tidy
+- python313Packages.ament-clang-tidy.dist
+- python313Packages.ament-copyright
+- python313Packages.ament-copyright.dist
+- python313Packages.ament-cppcheck
+- python313Packages.ament-cppcheck.dist
+- python313Packages.ament-cpplint
+- python313Packages.ament-cpplint.dist
+- python313Packages.ament-flake8
+- python313Packages.ament-flake8.dist
+- python313Packages.ament-index-python
+- python313Packages.ament-index-python.dist
+- python313Packages.ament-lint
+- python313Packages.ament-lint-cmake
+- python313Packages.ament-lint-cmake.dist
+- python313Packages.ament-lint.dist
+- python313Packages.ament-mypy
+- python313Packages.ament-mypy.dist
+- python313Packages.ament-pclint
+- python313Packages.ament-pclint.dist
+- python313Packages.ament-pep257
+- python313Packages.ament-pep257.dist
+- python313Packages.ament-pycodestyle
+- python313Packages.ament-pycodestyle.dist
+- python313Packages.ament-pyflakes
+- python313Packages.ament-pyflakes.dist
+- python313Packages.ament-uncrustify
+- python313Packages.ament-uncrustify.dist
+- python313Packages.ament-xmllint
+- python313Packages.ament-xmllint.dist
+- python314Packages.ament-clang-format
+- python314Packages.ament-clang-format.dist
+- python314Packages.ament-clang-tidy
+- python314Packages.ament-clang-tidy.dist
+- python314Packages.ament-copyright
+- python314Packages.ament-copyright.dist
+- python314Packages.ament-cppcheck
+- python314Packages.ament-cppcheck.dist
+- python314Packages.ament-cpplint
+- python314Packages.ament-cpplint.dist
+- python314Packages.ament-flake8
+- python314Packages.ament-flake8.dist
+- python314Packages.ament-index-python
+- python314Packages.ament-index-python.dist
+- python314Packages.ament-lint
+- python314Packages.ament-lint-cmake
+- python314Packages.ament-lint-cmake.dist
+- python314Packages.ament-lint.dist
+- python314Packages.ament-mypy
+- python314Packages.ament-mypy.dist
+- python314Packages.ament-pclint
+- python314Packages.ament-pclint.dist
+- python314Packages.ament-pep257
+- python314Packages.ament-pep257.dist
+- python314Packages.ament-pycodestyle
+- python314Packages.ament-pycodestyle.dist
+- python314Packages.ament-pyflakes
+- python314Packages.ament-pyflakes.dist
+- python314Packages.ament-uncrustify
+- python314Packages.ament-uncrustify.dist
+- python314Packages.ament-xmllint
+- python314Packages.ament-xmllint.dist
