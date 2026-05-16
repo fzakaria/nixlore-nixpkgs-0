@@ -1,15 +1,27 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastmcp: 3.2.3 -> 3.2.4
-Date: Fri, 15 May 2026 23:47:54 +0000
-Message-ID: <510339.c4464569729@nixpkgs.nixlore.dev>
-In-Reply-To: <510339@nixpkgs.nixlore.dev>
-References: <510339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.123 -> 0.125
+Date: Sat, 16 May 2026 16:23:42 +0000
+Message-ID: <510421.c4467422502@nixpkgs.nixlore.dev>
+In-Reply-To: <510421@nixpkgs.nixlore.dev>
+References: <510421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510339#issuecomment-4464569729
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510421#issuecomment-4467422502
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage PTAL again when you can :bow: I think I have a much more acceptable solution in place now: we enable tons more tests, the patch complexity goes down significantly, and the diff is net negative :rocket:
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510421`
+Commit: `5c54bae19c39b8e3aa12bab54ecef53d68d4d629`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- got
