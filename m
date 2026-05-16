@@ -1,32 +1,29 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-review: enable __structuredAttrs
-Date: Sat, 16 May 2026 08:19:04 +0000
-Message-ID: <520753.patch.8fb2ea52416e@nixpkgs.nixlore.dev>
-In-Reply-To: <520753@nixpkgs.nixlore.dev>
-References: <520753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] openimageio: 3.1.9.0 -> 3.1.10.0
+Date: Sat, 16 May 2026 08:20:35 +0000
+Message-ID: <520729.c4466299440@nixpkgs.nixlore.dev>
+In-Reply-To: <520729@nixpkgs.nixlore.dev>
+References: <520729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520753/commits/8fb2ea52416e4aa1fbe828e4f3cf100d51f0569d
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520729#issuecomment-4466299440
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ni/nixpkgs-review/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@yzx9 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ni/nixpkgs-review/package.nix b/pkgs/by-name/ni/nixpkgs-review/package.nix
-index f0aa8faf6ce9..ff037e9b7549 100644
---- a/pkgs/by-name/ni/nixpkgs-review/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-review/package.nix
-@@ -26,6 +26,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   version = "3.8.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nixpkgs-review";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzx9 is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
