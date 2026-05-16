@@ -1,17 +1,17 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_fnm_1.38.1_=E2=86=92_1.39.0?=
-Date: Sat, 16 May 2026 06:53:00 +0000
-Message-ID: <519727.c4466079898@nixpkgs.nixlore.dev>
-In-Reply-To: <519727@nixpkgs.nixlore.dev>
-References: <519727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icm: init at 0.10.49
+Date: Sat, 16 May 2026 07:40:24 +0000
+Message-ID: <519959.c4466207792@nixpkgs.nixlore.dev>
+In-Reply-To: <519959@nixpkgs.nixlore.dev>
+References: <519959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519727#issuecomment-4466079898
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519959#issuecomment-4466207792
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's a bump PR from ryantm bot
+I don't see the point of initialising a package to immediatly put it as broken. Especially when we are during ZHF.
 
-Clearly I do not read the screen in front of my face, how did I miss that...
+Why not just remove the broken platforms and just add them later when it will work?
