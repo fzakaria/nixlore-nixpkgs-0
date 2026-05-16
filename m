@@ -1,38 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpls: 0.21.1 -> 0.21.3
-Date: Sat, 16 May 2026 15:51:59 +0000
-Message-ID: <520992.patch.df6866327ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <520992@nixpkgs.nixlore.dev>
-References: <520992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] berglas: 2.0.12 -> 2.0.13
+Date: Sat, 16 May 2026 15:54:09 +0000
+Message-ID: <520985.c4467331943@nixpkgs.nixlore.dev>
+In-Reply-To: <520985@nixpkgs.nixlore.dev>
+References: <520985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520992/commits/df6866327ff24bb9415484e2291b1df8f1a75a4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520985#issuecomment-4467331943
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mpls/package.nix b/pkgs/by-name/mp/mpls/package.nix
-index 26a57c5df185..92fe72f905f7 100644
---- a/pkgs/by-name/mp/mpls/package.nix
-+++ b/pkgs/by-name/mp/mpls/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "mpls";
--  version = "0.21.1";
-+  version = "0.21.3";
- 
-   src = fetchFromGitHub {
-     owner = "mhersson";
-     repo = "mpls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MMFwWHgdSkUgwx+XxBCIL4dElY1HIM5h2XNFTZBKNkQ=";
-+    hash = "sha256-DG3op0bKCePp0LLM5faVlnPGiq2bghB+0EItr3yrjqQ=";
-   };
- 
-   vendorHash = "sha256-fE6GFfrDS3k9BmsL2+UbefG/EQngI/WGRZA3U10VBP4=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520985`
+Commit: [`cf13718daf1ec721bdca19e28784cdb6f231b1dd`](https://github.com/NixOS/nixpkgs/commit/cf13718daf1ec721bdca19e28784cdb6f231b1dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf13718daf1ec721bdca19e28784cdb6f231b1dd..pull/520985/head))
+Merge: [`d63a50d21c1b5c1ec23c8d09642b4d845f3fc265`](https://github.com/NixOS/nixpkgs/commit/d63a50d21c1b5c1ec23c8d09642b4d845f3fc265)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25966055346
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-520985-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/rln563v3h5d3sgh6dvsqdcb4qdn3sw1n-berglas-2.0.13
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-520985-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/d0ainp7pw1q402r4wf66wadj8vjcyr2z-berglas-2.0.13
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-520985-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/hck5kznmpq0p4ha8gci7bxrvvmwh3ddf-berglas-2.0.13
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-520985-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/qij6j14wywmczgssbgm9z5kf0671c560-berglas-2.0.13
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- berglas
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- berglas
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- berglas
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- berglas
