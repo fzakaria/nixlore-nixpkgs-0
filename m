@@ -1,17 +1,50 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
-Date: Sat, 16 May 2026 17:17:52 +0000
-Message-ID: <506700.c4467574982@nixpkgs.nixlore.dev>
-In-Reply-To: <506700@nixpkgs.nixlore.dev>
-References: <506700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-client: init at 26.7.0
+Date: Sat, 16 May 2026 23:39:58 +0000
+Message-ID: <506686.c4468543902@nixpkgs.nixlore.dev>
+In-Reply-To: <506686@nixpkgs.nixlore.dev>
+References: <506686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#issuecomment-4467574982
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506686#issuecomment-4468543902
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee I have rebased again, is it getting any better?
+## `nixpkgs-review` result
 
-@veprbl will this make it into 26.05? Luckily the branch off has been postponed by one week. I must warn you I'll be stuck on 26.05 for some time, probably the rest of the year, so I am quite keen on seeing this (and the other texlive.combine / texliveUnstable preparations) merged.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506686`
+Commit: `6b48848ceac23d816b77ee9894dcd9de62acb295`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- actual-client
+- actual-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- actual-client
+- actual-server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- actual-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- actual-server
