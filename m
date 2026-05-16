@@ -1,27 +1,17 @@
-From: "Linschlager" <Linschlager@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] degate: Fix darwin build
-Date: Sat, 16 May 2026 15:59:41 +0000
-Message-ID: <520993.c4467346143@nixpkgs.nixlore.dev>
-In-Reply-To: <520993@nixpkgs.nixlore.dev>
-References: <520993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.librt: {0.9.0 -> 0.11.0, modernize, adopt}
+Date: Sat, 16 May 2026 16:01:57 +0000
+Message-ID: <520994.r4303872524@nixpkgs.nixlore.dev>
+In-Reply-To: <520994@nixpkgs.nixlore.dev>
+References: <520994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520993#issuecomment-4467346143
-X-GitHub-Login: Linschlager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520994#pullrequestreview-4303872524
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 520993`
-Commit: `cfb8a6d6690f8cd3eeb7b7b62fba4972cad74d3c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- degate
+The PR's base branch is set to `master`, but this PR causes 42299 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
