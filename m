@@ -1,15 +1,26 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetPatricia: 1.22 -> 1.24
-Date: Sat, 16 May 2026 18:20:42 +0000
-Message-ID: <516255.merged.1778955642@nixpkgs.nixlore.dev>
-In-Reply-To: <516255@nixpkgs.nixlore.dev>
-References: <516255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esh: 0.1.1 -> 0.3.2
+Date: Sat, 16 May 2026 20:08:26 +0000
+Message-ID: <516334.rc3253392804@nixpkgs.nixlore.dev>
+In-Reply-To: <516334.patch.c93d5e8a49d1@nixpkgs.nixlore.dev>
+References: <516334@nixpkgs.nixlore.dev> <516334.patch.c93d5e8a49d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516255
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516334#discussion_r3253392804
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10c3d77d4859a72dae42bcb1950e50444a2d31e0.
+> diff --git a/pkgs/by-name/es/esh/package.nix b/pkgs/by-name/es/esh/package.nix
+> @@ -34,13 +34,26 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    postPatch = ''
+> -    patchShebangs .
+> +    patchShebangs esh
+> +    patchShebangs tests/*.t
+> +    patchShebangs tests/run-tests
+> +    patchShebangs tests/diff-test
+
+Is there a reason on why to keep this? This doesn't seem to be required and should already be done by `stdenv`. Removing it produces a one to one identical source.
