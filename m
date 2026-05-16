@@ -1,36 +1,24 @@
-From: "Alexis Praga" <alexis@praga.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hap-py: fix python3 compatibility
-Date: Sat, 16 May 2026 21:18:08 +0000
-Message-ID: <521099.patch.17d6f0757eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <521099@nixpkgs.nixlore.dev>
-References: <521099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] blazingjj: init at 0.8.0
+Date: Sat, 16 May 2026 21:18:58 +0000
+Message-ID: <521100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521099/commits/17d6f0757eb6211f17ec5b442dde43443310d4a8
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pipes is no longer supported in python3 and require
-a change of imports.
----
- pkgs/by-name/ha/hap-py/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #520367.
 
-diff --git a/pkgs/by-name/ha/hap-py/package.nix b/pkgs/by-name/ha/hap-py/package.nix
-index cba65d18d0ef..01bbb72a7572 100644
---- a/pkgs/by-name/ha/hap-py/package.nix
-+++ b/pkgs/by-name/ha/hap-py/package.nix
-@@ -67,6 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Insert missing include for uint64_t
-     sed -i '/#include <vector>/a #include <cstdint>' src/c++/include/helpers/Roc.hh
-+
-+    # pipes module was removed in Python 3.13; shlex.quote is the replacement
-+    find src/python -name "*.py" -exec sed -i \
-+      -e 's/import pipes/import shlex/' \
-+      -e 's/pipes\.quote/shlex.quote/g' {} \;
-   '';
- 
-   patches = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521100
+base-commit: ff5e747c5f45865599ba7387244212420558e83c
