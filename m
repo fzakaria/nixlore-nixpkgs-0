@@ -1,15 +1,21 @@
-From: "lk251" <lk251@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] litellm: mark CVE-2026-40217 as known vulnerability
-Date: Fri, 15 May 2026 23:27:59 +0000
-Message-ID: <519432.closed.1778887679@nixpkgs.nixlore.dev>
-In-Reply-To: <519432@nixpkgs.nixlore.dev>
-References: <519432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resholve: fix finalAttrs compatibility
+Date: Sat, 16 May 2026 00:31:14 +0000
+Message-ID: <519440.rc3251650998@nixpkgs.nixlore.dev>
+In-Reply-To: <519440.rc3246110166@nixpkgs.nixlore.dev>
+References: <519440@nixpkgs.nixlore.dev> <519440.rc3246110166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519432
-X-GitHub-Login: lk251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519440#discussion_r3251650998
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/misc/resholve/test.nix b/pkgs/development/misc/resholve/test.nix
+> @@ -112,7 +112,10 @@ rec {
+>      };
+>  
+>      is_it_okay_with_arbitrary_envs = "shonuff";
+
+I'll delete this statement on next push. It isn't load-bearing anyways.
