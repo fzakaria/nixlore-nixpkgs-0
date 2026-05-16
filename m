@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hurrycurry-{server,client}: init at 3.0.1
-Date: Sat, 16 May 2026 14:22:23 +0000
-Message-ID: <469843.c4467114369@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2026 14:24:19 +0000
+Message-ID: <469843.c4467118423@nixpkgs.nixlore.dev>
 In-Reply-To: <469843@nixpkgs.nixlore.dev>
 References: <469843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469843#issuecomment-4467114369
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469843#issuecomment-4467118423
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Hey! I'm going to pick this up and check these errors, you're still interested in maintaining this?
+Yeah, please proceed
