@@ -1,149 +1,77 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-cherry-pick -> ghcherry: 1.5.0 -> 1.6.0
-Date: Sat, 16 May 2026 23:21:22 +0000
-Message-ID: <521118.patch.b99f2ea02b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <521118@nixpkgs.nixlore.dev>
-References: <521118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib.license: add CFITSIO license, cfitsio: change license and homepage
+Date: Sat, 16 May 2026 23:23:09 +0000
+Message-ID: <521119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521118/commits/b99f2ea02b9a76eaa3ea921965dfcf1de82dbf82
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521119
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-cherry-pick/package.nix | 51 ---------------------
- pkgs/by-name/gh/ghcherry/package.nix       | 52 ++++++++++++++++++++++
- pkgs/top-level/aliases.nix                 |  1 +
- 3 files changed, 53 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/by-name/gh/gh-cherry-pick/package.nix
- create mode 100644 pkgs/by-name/gh/ghcherry/package.nix
+I noticed that spdx.org offers a better/the perfect match for the cfitsio license:
+https://spdx.org/licenses/CFITSIO.html
 
-diff --git a/pkgs/by-name/gh/gh-cherry-pick/package.nix b/pkgs/by-name/gh/gh-cherry-pick/package.nix
-deleted file mode 100644
-index 328f82354b60..000000000000
---- a/pkgs/by-name/gh/gh-cherry-pick/package.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchFromGitHub,
--}:
--python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "gh-cherry-pick";
--  version = "1.5.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "PerchunPak";
--    repo = "gh-cherry-pick";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-a2vhQ9upJYc+t4Juq+eukNc7dzq6MafNxDUULPZs9sQ=";
--  };
--
--  build-system = with python3Packages; [
--    hatchling
--    uv-dynamic-versioning
--  ];
--
--  dependencies = with python3Packages; [
--    cyclopts
--    httpx
--  ];
--
--  # upstream has strict dependency pins, but it doesn't break with slightly
--  # newer/older versions
--  #   (c) upstream maintainer
--  pythonRelaxDeps = true;
--
--  nativeCheckInputs = with python3Packages; [
--    faker
--    pytest-asyncio
--    pytest-cov-stub
--    pytest-httpx
--    pytest-mock
--    pytestCheckHook
--  ];
--
--  pythonImportsCheck = [ "gh_cherry_pick" ];
--
--  meta = {
--    description = "Cherry-pick commits across GitHub repositories using only the GitHub API";
--    homepage = "https://github.com/PerchunPak/gh-cherry-pick";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.PerchunPak ];
--    mainProgram = "gh-cherry-pick";
--  };
--})
-diff --git a/pkgs/by-name/gh/ghcherry/package.nix b/pkgs/by-name/gh/ghcherry/package.nix
-new file mode 100644
-index 000000000000..ff15b24f600d
---- /dev/null
-+++ b/pkgs/by-name/gh/ghcherry/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "ghcherry";
-+  version = "1.6.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "PerchunPak";
-+    repo = "ghcherry";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yUsYf0v5IZh4yxkG+nu8cG4L/WcJTFDefc//l4v36sY=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    hatchling
-+    uv-dynamic-versioning
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    cyclopts
-+    httpx
-+  ];
-+
-+  # upstream has strict dependency pins, but it doesn't break with slightly
-+  # newer/older versions
-+  #   (c) upstream maintainer
-+  pythonRelaxDeps = true;
-+
-+  nativeCheckInputs = with python3Packages; [
-+    faker
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytest-httpx
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "ghcherry" ];
-+
-+  meta = {
-+    description = "Cherry-pick commits across GitHub repositories using only the GitHub API";
-+    homepage = "https://github.com/PerchunPak/ghcherry";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.PerchunPak ];
-+    mainProgram = "ghcherry";
-+  };
-+})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 51bb2987a152..b9f45c211998 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -838,6 +838,7 @@ mapAliases {
-   gfortran12 = throw "gfortran12 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2025-08-08
-   gg = throw "'gg' has been renamed to/replaced by 'go-graft'"; # Converted to throw 2025-10-27
-   ggobi = throw "'ggobi' has been removed from Nixpkgs, as it is unmaintained and broken"; # Added 2025-05-18
-+  gh-cherry-pick = warnAlias "'gh-cherry-pick' has been renamed to 'ghcherry'" ghcherry; # Added 2026-05-17
-   gh-copilot = throw "'gh-copilot' has been removed since it has been deprecated and archived upstream. Consider using 'github-copilot-cli' instead"; # Added 2026-01-20
-   gImageReader = gimagereader; # Added 2026-02-08
-   gImageReader-qt = gimagereader-qt; # Added 2026-02-08
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521119`
+Commit: `d46b4db410531543db0dcaa2fe67e89bedebdedf`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 8 packages built:
+
+- extra-container
+- lixPackageSets.git.nix-init
+- lixPackageSets.latest.nix-init
+- lixPackageSets.lix_2_94.nix-init
+- nix-init
+- nixos-container
+- nixpkgs-manual
+- tests.lib-tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521119
+base-commit: d841de5546bf6c8a6ed4068a30d59a29570a9dc4
