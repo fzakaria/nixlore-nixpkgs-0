@@ -1,16 +1,15 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
-Date: Sat, 16 May 2026 02:30:13 +0000
-Message-ID: <512256.c4465185733@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2026 09:12:37 +0000
+Message-ID: <512256.c4466427567@nixpkgs.nixlore.dev>
 In-Reply-To: <512256@nixpkgs.nixlore.dev>
 References: <512256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#issuecomment-4465185733
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#issuecomment-4466427567
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Call me crazy but GitHub is claiming there is an outstanding requested change that as far as I can tell doesn't exist???
-UX of the century.
+We'll need to have a look if the test can be dropped. I would prefer to keep the tests if possible. Only can be dropped if the case is no longer needed. Is that the case here?
