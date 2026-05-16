@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] comma: modernize
-Date: Sat, 16 May 2026 07:42:22 +0000
-Message-ID: <520741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] comma: modernize
+Date: Sat, 16 May 2026 07:42:23 +0000
+Message-ID: <520741.patch.4442964c0c68@nixpkgs.nixlore.dev>
+In-Reply-To: <520741@nixpkgs.nixlore.dev>
+References: <520741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520741/commits/4442964c0c68587710256dd77a1c81197510bf57
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 Tag, structuredAttrs, versionCheckHook
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520741
-base-commit: 4406890d63f32c0ca26b5afe0228650d70457b75
+ pkgs/by-name/co/comma/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/co/comma/package.nix b/pkgs/by-name/co/comma/package.nix
+index 819e9f9df38d..af71638565e1 100644
+--- a/pkgs/by-name/co/comma/package.nix
++++ b/pkgs/by-name/co/comma/package.nix
+@@ -1,6 +1,5 @@
+ {
+   stdenv,
+-  comma,
+   fetchFromGitHub,
+   installShellFiles,
+   fzy,
+@@ -8,7 +7,7 @@
+   nix-index-unwrapped,
+   nix,
+   rustPlatform,
+-  testers,
++  versionCheckHook,
+   buildPackages,
+ }:
+ 
+@@ -16,10 +15,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "comma";
+   version = "2.4.1";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "comma";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-XZB0zx4wyNzy0LggAmh2gT2aEWAqVI9NljRoOkeK0c8=";
+   };
+ 
+@@ -56,9 +57,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installManPage comma.1
+   '';
+ 
+-  passthru.tests = {
+-    version = testers.testVersion { package = comma; };
+-  };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+   meta = {
+     homepage = "https://github.com/nix-community/comma";
