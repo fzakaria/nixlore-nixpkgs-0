@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl2-compat: 2.32.66 -> 2.32.68
-Date: Sat, 16 May 2026 10:16:38 +0000
-Message-ID: <520794.c4466559429@nixpkgs.nixlore.dev>
-In-Reply-To: <520794@nixpkgs.nixlore.dev>
-References: <520794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-track: set __structuredAttrs, fix versionCheckHook
+Date: Sat, 16 May 2026 10:17:16 +0000
+Message-ID: <520754.merged.1778926636@nixpkgs.nixlore.dev>
+In-Reply-To: <520754@nixpkgs.nixlore.dev>
+References: <520754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520794#issuecomment-4466559429
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520754
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How tf did i not see these in staging... I hate github
+Merged into master as c5178868ef3c6bd48e102f8209caa06fd3d1db9e.
