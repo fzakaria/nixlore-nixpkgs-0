@@ -1,43 +1,51 @@
-From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wasmi: 1.0.8 -> 1.0.9
-Date: Sat, 16 May 2026 05:03:51 +0000
-Message-ID: <520722.patch.32bbc76f10b9@nixpkgs.nixlore.dev>
-In-Reply-To: <520722@nixpkgs.nixlore.dev>
-References: <520722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bws: 1.0.0 -> 2.0.0, adopt package
+Date: Sat, 16 May 2026 05:04:59 +0000
+Message-ID: <520709.c4465718549@nixpkgs.nixlore.dev>
+In-Reply-To: <520709@nixpkgs.nixlore.dev>
+References: <520709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520722/commits/32bbc76f10b954c0eba46bdc34ff4741efcb381e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520709#issuecomment-4465718549
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wasmi/package.nix b/pkgs/by-name/wa/wasmi/package.nix
-index 2178019998bf..cc74de7dcc75 100644
---- a/pkgs/by-name/wa/wasmi/package.nix
-+++ b/pkgs/by-name/wa/wasmi/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasmi";
--  version = "1.0.8";
-+  version = "1.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "wasmi-labs";
-     repo = "wasmi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+hzvJ0Jq2tFxbCBSSjnUHgZDRb7q0+OGEzMtjZU20Fg=";
-+    hash = "sha256-eFQ0dBOFE/vpRXfAYYZNncAVKMlaGf8jHvBT/a5UQRo=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-8RVKZYMB5ieAnwHpjFloEmswUT8BbSRaSmduaoOa+io=";
-+  cargoHash = "sha256-Vo5MGp3I/8sMDchNQORzlXS8z9Bp6cILnK4aYot9/FE=";
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520709`
+Commit: [`de33fe025df5b6236e5fc42e9ef6464a055e7a16`](https://github.com/NixOS/nixpkgs/commit/de33fe025df5b6236e5fc42e9ef6464a055e7a16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de33fe025df5b6236e5fc42e9ef6464a055e7a16..pull/520709/head))
+Merge: [`e86b607f53f4098d2b624a986b016f3558ff8bbb`](https://github.com/NixOS/nixpkgs/commit/e86b607f53f4098d2b624a986b016f3558ff8bbb)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25953118587
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bws
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bws
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bws
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bws
