@@ -1,15 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: logseq: slow to start
-Date: Sat, 16 May 2026 22:09:05 +0000
-Message-ID: <520647.closed.1778969345@nixpkgs.nixlore.dev>
-In-Reply-To: <520647@nixpkgs.nixlore.dev>
-References: <520647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrupdate: fix test failures on aarch64-linux
+Date: Sat, 16 May 2026 22:25:32 +0000
+Message-ID: <520872.merged.1778970332@nixpkgs.nixlore.dev>
+In-Reply-To: <520872@nixpkgs.nixlore.dev>
+References: <520872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520647
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520872
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bb7e5d8ac99f4b9d2527f2355e614d6bb0f3288d.
