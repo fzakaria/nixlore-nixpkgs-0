@@ -1,15 +1,44 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: allow configuration of bitness of loaded extest
-Date: Sat, 16 May 2026 16:30:43 +0000
-Message-ID: <520162.c4467443599@nixpkgs.nixlore.dev>
-In-Reply-To: <520162@nixpkgs.nixlore.dev>
-References: <520162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode: 1.14.48 -> 1.15.3
+Date: Sat, 16 May 2026 16:36:36 +0000
+Message-ID: <520459.c4467457905@nixpkgs.nixlore.dev>
+In-Reply-To: <520459@nixpkgs.nixlore.dev>
+References: <520459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520162#issuecomment-4467443599
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520459#issuecomment-4467457905
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, if you think that maintaining the extest option is too much of a burden, I will happily add myself as a module maintainer.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520459`
+Commit: `d00e95bd5b5c4d6d72c12c4908bf608ef8fa7e25`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
