@@ -1,36 +1,66 @@
 From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Br1ght0ne (back)
-Date: Sat, 16 May 2026 17:34:54 +0000
-Message-ID: <521034.patch.05191e38ffaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] thaw: init at 1.2.0
+Date: Sat, 16 May 2026 17:34:55 +0000
+Message-ID: <521034.patch.5ba744c21173@nixpkgs.nixlore.dev>
 In-Reply-To: <521034@nixpkgs.nixlore.dev>
 References: <521034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521034/commits/05191e38ffaaad72aac572d402d0c9b4c8463d11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521034/commits/5ba744c21173a0374711cebf369e94b0f830024e
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/th/thaw/package.nix | 41 ++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/th/thaw/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 13178c26a549..5e77665d379f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3946,6 +3946,13 @@
-     githubId = 140968250;
-     keys = [ { fingerprint = "8321 ED3A 8DB9 99A5 1F3B  F80F F268 2914 EA42 DE26"; } ];
-   };
-+  Br1ght0ne = {
-+    name = "Oleksii Filonenko";
-+    email = "nixpkgs@brightone.cloud";
-+    matrix = "@br1ght0ne:matrix.org";
-+    github = "Br1ght0ne";
-+    githubId = 12615679;
+diff --git a/pkgs/by-name/th/thaw/package.nix b/pkgs/by-name/th/thaw/package.nix
+new file mode 100644
+index 000000000000..75b88e6409fd
+--- /dev/null
++++ b/pkgs/by-name/th/thaw/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenvNoCC,
++  unzip,
++  fetchurl,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "thaw";
++  version = "1.2.0";
++
++  src = fetchurl {
++    url = "https://github.com/stonerl/Thaw/releases/download/${finalAttrs.version}/Thaw_${finalAttrs.version}.zip";
++    hash = "sha256-1n9NMe+foFeEmphUC4EM+kLgvGYBnTYFq9CORcaaoG8=";
 +  };
-   br337 = {
-     email = "brian.porumb@proton.me";
-     github = "br337";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ unzip ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out/Applications"
++    cp -r Thaw.app "$out/Applications"
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Menu bar manager for macOS 26";
++    homepage = "https://github.com/stonerl/Thaw";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ Br1ght0ne ];
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
