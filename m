@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdns-cli: unstable-2021-02-19 -> 0.0.5-unstable-2026-02-23
-Date: Sat, 16 May 2026 18:13:48 +0000
-Message-ID: <512892.merged.1778955228@nixpkgs.nixlore.dev>
-In-Reply-To: <512892@nixpkgs.nixlore.dev>
-References: <512892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] veroroute: Use qt6 instead of qt5 + VM test
+Date: Sat, 16 May 2026 18:20:42 +0000
+Message-ID: <512620.merged.1778955642@nixpkgs.nixlore.dev>
+In-Reply-To: <512620@nixpkgs.nixlore.dev>
+References: <512620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512892
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512620
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26052e7a5a738cf310ebe49ee0b6ebbc66b6b2b7.
+Merged into master as a3a9d90b5a2f1b4de3802b31466225326f108c57.
