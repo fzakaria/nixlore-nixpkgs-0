@@ -1,57 +1,35 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dask-ml: fix build with pytest 9 and sklearn 1.8
-Date: Sat, 16 May 2026 15:20:31 +0000
-Message-ID: <520966.c4467248556@nixpkgs.nixlore.dev>
-In-Reply-To: <520966@nixpkgs.nixlore.dev>
-References: <520966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acgtk: fix build on darwin and add update-script
+Date: Sat, 16 May 2026 15:20:37 +0000
+Message-ID: <520924.r4303819577@nixpkgs.nixlore.dev>
+In-Reply-To: <520924@nixpkgs.nixlore.dev>
+References: <520924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520966#issuecomment-4467248556
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520924#pullrequestreview-4303819577
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- 👍 Overall change looks good to me.
+- 🤨 The 3 commits (04c0f1f9f23cf64549d29035339f249ca10bbe8e, 3f0b123b16a36df1370fdc7f9d038aacdb5f3b39 and c4187a3b0d47f58d25772b0beb7f902d851d3b27) should be squashed (and the resulting one optionally split into 2 commit: one fixing the Darwin build and one adding the update script).
+- ✔️ still builds on `x86_64-linux`:
 
-Command: `nixpkgs-review pr 520966`
-Commit: [`7a4e6352ba3ae001a3b18dd752466ecbd2a65953`](https://github.com/NixOS/nixpkgs/commit/7a4e6352ba3ae001a3b18dd752466ecbd2a65953) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a4e6352ba3ae001a3b18dd752466ecbd2a65953..pull/520966/head))
-Merge: [`40e8e27ad1c4a6b2933b4585e125783fc2f033a9`](https://github.com/NixOS/nixpkgs/commit/40e8e27ad1c4a6b2933b4585e125783fc2f033a9)
+  ## `nixpkgs-review` result
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25965381530
+  Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
----
-### `x86_64-linux`
+  Command: `nixpkgs-review pr 520924`
+  Commit: `c4187a3b0d47f58d25772b0beb7f902d851d3b27`
 
-  :white_check_mark: 4 packages built:
+  ---
+  ### `x86_64-linux`
 
-- python313Packages.dask-ml
-- python313Packages.dask-ml.dist
-- python314Packages.dask-ml
-- python314Packages.dask-ml.dist
+    :white_check_mark: 1 package built:
 
----
-### `aarch64-linux`
+- acgtk
 
-  :white_check_mark: 4 packages built:
-
-- python313Packages.dask-ml
-- python313Packages.dask-ml.dist
-- python314Packages.dask-ml
-- python314Packages.dask-ml.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.dask-ml
-- python313Packages.dask-ml.dist
-- python314Packages.dask-ml
-- python314Packages.dask-ml.dist
+- `acg --version` and `acgc --version` work as expected
