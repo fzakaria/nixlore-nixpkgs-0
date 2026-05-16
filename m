@@ -1,20 +1,29 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pigpio: fix build with modern GCC
-Date: Sat, 16 May 2026 15:09:18 +0000
-Message-ID: <520960.c4467222314@nixpkgs.nixlore.dev>
-In-Reply-To: <520960@nixpkgs.nixlore.dev>
-References: <520960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edhm-ui: 3.0.64 -> 3.0.67
+Date: Sat, 16 May 2026 15:09:56 +0000
+Message-ID: <520935.c4467223799@nixpkgs.nixlore.dev>
+In-Reply-To: <520935@nixpkgs.nixlore.dev>
+References: <520935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520960#issuecomment-4467222314
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520935#issuecomment-4467223799
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I hope that's the correct way to go about fixing this build for now.
-Patching the individual signatures didn't seem like a fruitful endeavor; but perhaps
-I will prepare an upstream PR if I run out of material this ZurichZHF.
+@GraysonTinker wants to merge this PR.
 
-If so, I'd still think it's not the best idea to drag the diff around as a patch instead of
-just adding a simple build flag for now; or are there upsides to the patch file I'm missing?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: GraysonTinker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: GraysonTinker is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
