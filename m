@@ -1,34 +1,35 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: document deprecation-before-removal guidelines
-Date: Sat, 16 May 2026 21:54:03 +0000
-Message-ID: <520061.rc3253609466@nixpkgs.nixlore.dev>
-In-Reply-To: <520061.rc3253340607@nixpkgs.nixlore.dev>
-References: <520061@nixpkgs.nixlore.dev> <520061.rc3253340607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.34.0 -> 5.34.1
+Date: Sat, 16 May 2026 21:55:34 +0000
+Message-ID: <520133.c4468312469@nixpkgs.nixlore.dev>
+In-Reply-To: <520133@nixpkgs.nixlore.dev>
+References: <520133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520061#discussion_r3253609466
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520133#issuecomment-4468312469
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -676,9 +676,50 @@ If you do need to create this sort of patch file, one way to do so is with git:
-> [...]
-> +  jbidwatcher = warnAlias "'jbidwatcher' has been renamed to 'jbidwatcher2'" jbidwatcher2; # Added 2026-05-01
-> +
-> +  # 26.11 (or later): convert to throw
-> +  jbidwatcher = throw "'jbidwatcher' has been removed. Use 'jbidwatcher2' instead."; # Converted to throw 2026-11-01
-> +}
-> +```
-> +
-> +**When no replacement exists**, consider adding a `lib.warn` to the package expression for one release before removing it, so users get a heads-up while their system still builds.
+## `nixpkgs-review` result
 
-Probably needs `meta.problems` first agreed. Should we still document the intent?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-What if we want to remove a whole package set? like `agdaPackages`  Would we just turn it into a `throw` from one day to another? what is the expected path today? 
+Command: `nixpkgs-review pr 520133`
+Commit: `9df8f1bf4539cf606f855a3041de96d57a5cb185`
 
-I want to do two things:
+---
+### `x86_64-linux`
 
-- document status quo
-- guidance for maintainers to prevent downstream frustration (when avoidable)
+  :white_check_mark: 9 packages built:
+
+- cpp-utilities
+- kdePackages.qtforkawesome (qt6Packages.qtforkawesome)
+- kdePackages.qtutilities (qt6Packages.qtutilities)
+- libsForQt5.qtforkawesome
+- libsForQt5.qtutilities
+- syncthingtray
+- syncthingtray-minimal
+- tageditor
+- tagparser
