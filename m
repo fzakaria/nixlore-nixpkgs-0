@@ -1,70 +1,83 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "rachyandco" <rachyandco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] es: 0.9.2 -> 0.10.0
-Date: Sat, 16 May 2026 14:16:14 +0000
-Message-ID: <520937.patch.2f18d656098d@nixpkgs.nixlore.dev>
-In-Reply-To: <520937@nixpkgs.nixlore.dev>
-References: <520937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Nym vpn app init
+Date: Sat, 16 May 2026 14:16:22 +0000
+Message-ID: <520938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520937/commits/2f18d656098df5c825718448c78d91ea5aec5418
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938
+X-GitHub-Login: rachyandco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF #516381
-Failing Hydra build: https://hydra.nixos.org/build/326790858#tabs-summary
+Initial packaging of `nym-vpn-app`, the Tauri-based desktop GUI client
+for the NymVPN mixnet. Communicates with the `nym-vpnd` daemon over
+gRPC; the daemon will be packaged in a subsequent PR.
 
-ChangeLog: https://github.com/wryun/es-shell/releases/tag/v0.10.0
+Source: https://github.com/nymtech/nym-vpn-client/tree/nym-vpn-app-v1.29.4
+
+## Notes for reviewers
+
+- This PR also contains a `maintainers: add rachyandco` commit
+  (cherry-picked from the closed #519908 at @GraysonTinker's
+  request — same pattern used in #519916 for nym-wg-go).
+- The whole `nym-vpn-client` monorepo is used as the source tree
+  because `nym-vpn-app/src-tauri/Cargo.toml` has path dependencies
+  on three crates inside `nym-vpn-core/`. `cargoRoot` points at
+  `nym-vpn-app/src-tauri` to keep cargo workspace resolution correct.
+- Upstream sets `bundle.active = false`, so we don't use Tauri's
+  bundler. The binary is built with plain `cargo build` (via
+  `buildRustPackage`) and the desktop entry + icons are installed
+  manually in `postInstall`.
+- `wrapGAppsHook3` is used with `WEBKIT_DISABLE_DMABUF_RENDERER=1`
+  to work around the blank-window-on-Wayland issue with recent
+  webkitgtk on nvidia.
+- The frontend is built via `npm run build` in `preBuild`. The
+  resulting `dist/` is consumed by Tauri's build process which
+  inlines it into the binary.
+- `cargoLock.outputHashes` covers two git-sourced crates
+  (`nym-crypto` and `nym-pemstore`) both pointing at the same
+  `nymtech/nym` commit.
+
+Built and smoke-tested on x86_64-linux:
+- `nym-vpn-app --help` prints expected CLI usage
+- `nym-vpn-app --build-info` reports correct version + Tauri version
+- desktop entry installs cleanly with three icon sizes (32, 128, 256)
+
+Disclosure: I work for Nym Technologies; this packaging is offered as
+a community contribution.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/es/es/package.nix | 26 +++++++-------------------
- 1 file changed, 7 insertions(+), 19 deletions(-)
-
-diff --git a/pkgs/by-name/es/es/package.nix b/pkgs/by-name/es/es/package.nix
-index d9a04958c8a7..74ade7b61e80 100644
---- a/pkgs/by-name/es/es/package.nix
-+++ b/pkgs/by-name/es/es/package.nix
-@@ -5,36 +5,24 @@
-   fetchurl,
-   readline,
-   bison,
-+  autoreconfHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
- 
-   pname = "es";
--  version = "0.9.2";
-+  version = "0.10.0";
- 
-   src = fetchurl {
-     url = "https://github.com/wryun/es-shell/releases/download/v${finalAttrs.version}/es-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-ySZIK0IITpA+uHHuHrDO/Ana5vGt64QI3Z6TMDXE9d0=";
-+    sha256 = "sha256-VR7Al0gi7Agee5+O55N0xidmym3NscaFqY79w+bbxLk=";
-   };
- 
--  # The distribution tarball does not have a single top-level directory.
--  preUnpack = ''
--    mkdir $name
--    cd $name
--    sourceRoot=.
--  '';
--
--  patches = [
--    (fetchpatch {
--      # https://github.com/wryun/es-shell/pull/101
--      name = "new-compiler-issues.patch";
--      url = "https://github.com/wryun/es-shell/commit/1eafb5fc4be735e59c9a091cc30adbca8f86fd96.patch";
--      hash = "sha256-0CV1seEiH6PsUnq0akPLiRMy+kIb9qnAK7Ta4I47i60=";
--    })
--  ];
--
-   strictDeps = true;
--  nativeBuildInputs = [ bison ];
-+  nativeBuildInputs = [
-+    bison
-+    autoreconfHook
-+  ];
-   buildInputs = [ readline ];
- 
-   configureFlags = [ "--with-readline" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/520938
+base-commit: b3a0792dc5b3a306358af98f93f74f35157c038b
