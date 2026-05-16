@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrupdate: fix test failures on aarch64-linux
-Date: Sat, 16 May 2026 22:25:32 +0000
-Message-ID: <520872.merged.1778970332@nixpkgs.nixlore.dev>
-In-Reply-To: <520872@nixpkgs.nixlore.dev>
-References: <520872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ronin: fix build
+Date: Sat, 16 May 2026 22:31:03 +0000
+Message-ID: <520925.r4304447712@nixpkgs.nixlore.dev>
+In-Reply-To: <520925@nixpkgs.nixlore.dev>
+References: <520925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520872
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520925#pullrequestreview-4304447712
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb7e5d8ac99f4b9d2527f2355e614d6bb0f3288d.
+Approved.
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
