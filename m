@@ -1,22 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: Fix broken build
-Date: Sat, 16 May 2026 12:15:18 +0000
-Message-ID: <520878.r4303625937@nixpkgs.nixlore.dev>
-In-Reply-To: <520878@nixpkgs.nixlore.dev>
-References: <520878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhexen2: fix build
+Date: Sat, 16 May 2026 12:18:23 +0000
+Message-ID: <520871.c4466826146@nixpkgs.nixlore.dev>
+In-Reply-To: <520871@nixpkgs.nixlore.dev>
+References: <520871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520878#pullrequestreview-4303625937
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520871#issuecomment-4466826146
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 21 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 0ec9b6333326a76bf79f08eb2ce42baae770c5a9 54d0c4a15330c5e2b5b5a2c4e566c2a1f48f140c
-  git push --force-with-lease
-  ```
+@Atemu Sorry; I thought it likely better to avoid having multiple open PRs sitting around for the same issue.
+
+If you think this is the better short-term fix we can do right now, I'll happily defer to your judgement :)
