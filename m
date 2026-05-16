@@ -1,15 +1,52 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-04-28 -> 0-unstable-2026-05-16
-Date: Sat, 16 May 2026 09:58:15 +0000
-Message-ID: <517729.merged.1778925495@nixpkgs.nixlore.dev>
-In-Reply-To: <517729@nixpkgs.nixlore.dev>
-References: <517729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] Zabbix: Multiple versions
+Date: Sat, 16 May 2026 11:03:02 +0000
+Message-ID: <517677.r4303563942@nixpkgs.nixlore.dev>
+In-Reply-To: <517677@nixpkgs.nixlore.dev>
+References: <517677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517729
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517677#pullrequestreview-4303563942
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eb0fcd3272149d1941c3dedd2ea905ba4e3e24f.
+Looking fine. We could probably have handled the `knownVulnerabilities` tag in `pkgs/servers/monitoring/zabbix/versions.nix` to avoid the duplication but it works anyway.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517677`
+Commit: `4238c8ce3ad344990db3ffe0ea2ef6393e6b45c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- zabbix.agent (zabbix60.agent)
+- zabbix.agent2 (zabbix60.agent2)
+- zabbix.proxy-mysql (zabbix60.proxy-mysql)
+- zabbix.proxy-pgsql (zabbix60.proxy-pgsql)
+- zabbix.proxy-sqlite (zabbix60.proxy-sqlite)
+- zabbix.server (zabbix.server-pgsql, zabbix60.server, zabbix60.server-pgsql)
+- zabbix.server-mysql (zabbix60.server-mysql)
+- zabbix.web (zabbix60.web)
+- zabbix70.agent
+- zabbix70.agent2
+- zabbix70.proxy-mysql
+- zabbix70.proxy-pgsql
+- zabbix70.proxy-sqlite
+- zabbix70.server (zabbix70.server-pgsql)
+- zabbix70.server-mysql
+- zabbix70.web
+- zabbix74.agent
+- zabbix74.agent2
+- zabbix74.proxy-mysql
+- zabbix74.proxy-pgsql
+- zabbix74.proxy-sqlite
+- zabbix74.server (zabbix74.server-pgsql)
+- zabbix74.server-mysql
+- zabbix74.web
