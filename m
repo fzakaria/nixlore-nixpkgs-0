@@ -1,17 +1,15 @@
-From: "pascalj" <pascalj@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fmt_10: remove version
-Date: Sat, 16 May 2026 15:31:36 +0000
-Message-ID: <510648.c4467276111@nixpkgs.nixlore.dev>
-In-Reply-To: <510648@nixpkgs.nixlore.dev>
-References: <510648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exhaustive: fix build with go 1.25
+Date: Sat, 16 May 2026 18:07:13 +0000
+Message-ID: <510782.merged.1778954833@nixpkgs.nixlore.dev>
+In-Reply-To: <510782@nixpkgs.nixlore.dev>
+References: <510782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510648#issuecomment-4467276111
-X-GitHub-Login: pascalj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510782
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No particular rush, but I don't think it's that high a cost. Together with #510690, it would only need three patched packages to have one version of libfmt (the rest are all just updates).
-
-Migrating these packages now hopefully makes future transitions easier. There are currently four libfmt versions in nixpkgs, with very few dependent packages on the older versions. I think there's some value in having just one version across all packages, but I don't have particularly strong feelings about that.
+Merged into master as 3c5481784ad87946de118ab8bcae611a3bbdb608.
