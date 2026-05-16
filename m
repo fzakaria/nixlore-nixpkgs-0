@@ -1,17 +1,22 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: enable __structuredAttrs
-Date: Sat, 16 May 2026 09:17:20 +0000
-Message-ID: <520778.r4303431785@nixpkgs.nixlore.dev>
-In-Reply-To: <520778@nixpkgs.nixlore.dev>
-References: <520778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmscon: 9.3.5 -> 10.0.0, nixos/kmscon: RFC42 treatment
+Date: Sat, 16 May 2026 09:18:22 +0000
+Message-ID: <520693.rc3252572270@nixpkgs.nixlore.dev>
+In-Reply-To: <520693.patch.9b9e0a021a03@nixpkgs.nixlore.dev>
+References: <520693@nixpkgs.nixlore.dev> <520693.patch.9b9e0a021a03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520778#pullrequestreview-4303431785
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520693#discussion_r3252572270
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 80374 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+> @@ -162,6 +163,51 @@ in
+>  
+>      systemd.suppressedSystemUnits = [ "getty@.service" ];
+>  
+> +    security.pam.services.kmscon = {
+
+Use absolute paths for `modulePath`, see https://github.com/NixOS/nixpkgs/commit/e778520f714aac4f2fee751a6f8ab83f1d777c38
