@@ -1,50 +1,36 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.ms-python.vscode-python-envs: init at 1.33.2026051501
-Date: Sat, 16 May 2026 15:14:39 +0000
-Message-ID: <520969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Zocker1999NET
+Date: Sat, 16 May 2026 15:14:40 +0000
+Message-ID: <520969.patch.43167f62027a@nixpkgs.nixlore.dev>
+In-Reply-To: <520969@nixpkgs.nixlore.dev>
+References: <520969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520969/commits/43167f62027a536489ce77501cdc82d237b56eb9
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix #520917.
-
-While I have experience with packaging in Nix, I have no real experience with developing VS Code extensions. Still I want to try to maintain this extension.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520969
-base-commit: 00370fc980849ff1fa35bcc2028965255c5c476d
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3d538c95a02a..7ce3eff94530 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30873,6 +30873,13 @@
+     githubId = 873857;
+     name = "Zack Newman";
+   };
++  Zocker1999NET = {
++    github = "Zocker1999NET";
++    githubId = 1645646;
++    name = "Felix Stupp";
++    email = "felix.stupp@banananet.work";
++    keys = [ { fingerprint = "73D0 9948 B239 2D68 8A45  DC83 93E1 BD26 F6B0 2FB7"; } ];
++  };
+   zodman = {
+     github = "zodman";
+     githubId = 44167;
