@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] python3Packages.imgw-pib: 2.1.1 -> 2.1.2
-Date: Sat, 16 May 2026 01:52:49 +0000
-Message-ID: <520687.patch.2fa2117dec35@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] python3Packages.serialx: 1.7.2 -> 1.7.3
+Date: Sat, 16 May 2026 01:52:50 +0000
+Message-ID: <520687.patch.e4b123d805c0@nixpkgs.nixlore.dev>
 In-Reply-To: <520687@nixpkgs.nixlore.dev>
 References: <520687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/2fa2117dec3538f3df3cab6a38b720af2653715f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/e4b123d805c0c5753ac044aad1a6815dca138d70
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/imgw-pib/compare/2.1.1...2.1.2
+Diff: https://github.com/puddly/serialx/compare/v1.7.2...v1.7.3
 
-Changelog: https://github.com/bieniu/imgw-pib/releases/tag/2.1.2
+Changelog: https://github.com/puddly/serialx/releases/tag/v1.7.3
 ---
- pkgs/development/python-modules/imgw-pib/default.nix | 4 ++--
+ pkgs/development/python-modules/serialx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imgw-pib/default.nix b/pkgs/development/python-modules/imgw-pib/default.nix
-index 4605c6a4143b..13d6036a8adb 100644
---- a/pkgs/development/python-modules/imgw-pib/default.nix
-+++ b/pkgs/development/python-modules/imgw-pib/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/serialx/default.nix b/pkgs/development/python-modules/serialx/default.nix
+index 077891120c37..907bb0c27796 100644
+--- a/pkgs/development/python-modules/serialx/default.nix
++++ b/pkgs/development/python-modules/serialx/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "imgw-pib";
--  version = "2.1.1";
-+  version = "2.1.2";
+   pname = "serialx";
+-  version = "1.7.2";
++  version = "1.7.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = "imgw-pib";
-     tag = finalAttrs.version;
--    hash = "sha256-R1WhKOboItkKamO+hyyJyTl0veDCHDc4N70UE7IuFqI=";
-+    hash = "sha256-xCT/umB84iAyj7w9rY8KgOcE6nkuburIljhTU1aiYMk=";
+     owner = "puddly";
+     repo = "serialx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A8LdFpxnnluAlwVvNly4IfvCS8eZMDil6OmI4b9kGOA=";
++    hash = "sha256-KZeKH0sy5GZESwbwWOr/j51UtQjwm98E1Phu0D+Ailo=";
    };
  
-   build-system = [ setuptools ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
