@@ -1,67 +1,46 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.draccus: fix build with python 3.14
-Date: Sat, 16 May 2026 14:49:58 +0000
-Message-ID: <520954.c4467177970@nixpkgs.nixlore.dev>
-In-Reply-To: <520954@nixpkgs.nixlore.dev>
-References: <520954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-rs: 0.10.0 -> 0.10.3
+Date: Sat, 16 May 2026 14:50:38 +0000
+Message-ID: <520959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520954#issuecomment-4467177970
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520959
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 520954`
-Commit: [`192d2a58ade753fa69280c1ebaa6b42dde0c6b1b`](https://github.com/NixOS/nixpkgs/commit/192d2a58ade753fa69280c1ebaa6b42dde0c6b1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/192d2a58ade753fa69280c1ebaa6b42dde0c6b1b..pull/520954/head))
-Merge: [`239f483dc30644f303fb7af8fb582b864a622856`](https://github.com/NixOS/nixpkgs/commit/239f483dc30644f303fb7af8fb582b864a622856)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25964686374
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.draccus
-- python313Packages.draccus.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python314Packages.draccus
-- python314Packages.draccus.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.draccus
-- python313Packages.draccus.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python314Packages.draccus
-- python314Packages.draccus.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.draccus
-- python313Packages.draccus.dist
-- python314Packages.draccus
-- python314Packages.draccus.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.draccus
-- python313Packages.draccus.dist
-- python314Packages.draccus
-- python314Packages.draccus.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/520959
+base-commit: 0a94140b818fb7ad285830d9eab177514c1d24dc
