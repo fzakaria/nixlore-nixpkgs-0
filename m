@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-utils: add unpackVsixSetupHook
-Date: Fri, 15 May 2026 09:45:58 +0000
-Message-ID: <464215.rc3247309665@nixpkgs.nixlore.dev>
-In-Reply-To: <464215.rc3233710732@nixpkgs.nixlore.dev>
-References: <464215@nixpkgs.nixlore.dev> <464215.rc3233710732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/merge: disallow committers from using merge bot
+Date: Sat, 16 May 2026 00:30:15 +0000
+Message-ID: <464170.c4464737868@nixpkgs.nixlore.dev>
+In-Reply-To: <464170@nixpkgs.nixlore.dev>
+References: <464170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464215#discussion_r3247309665
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464170#issuecomment-4464737868
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-> @@ -6,10 +6,18 @@
-> [...]
->    jq,
->    vscode-extension-update-script,
->  }:
->  let
-> +  unpackVsixSetupHook = makeSetupHook {
-> +    name = "unpack-vsix-setup-hook";
-> +    substitutions = {
-> +      unzip = "${unzip}/bin/unzip";
-
-See #519759.
+I've lost interest in this.
