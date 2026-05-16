@@ -1,88 +1,53 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: m32edit
-Date: Sat, 16 May 2026 16:20:03 +0000
-Message-ID: <521002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] google-amber: 0-unstable-2025-02-03 -> 0-unstable-2026-04-29
+Date: Sat, 16 May 2026 16:21:06 +0000
+Message-ID: <521003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521002
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521003
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/google/amber/compare/3f078e41d86ca1a5881560f00e26198f59bb8ac0...fc02f9bad7ddaf5ca685ad01c3a0668d19910fbf
 
-- Unstable (26.05)
+This fixes the build of `google-amber`.
 
-### Steps to reproduce
+Hydra: https://hydra.nixos.org/build/326797920
+ZHF: https://github.com/NixOS/nixpkgs/issues/516381
 
-build m32edit
+## Things done
 
-### Can Hydra reproduce this build failure?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Hydra doesn’t try to build the package.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-trying https://cdn.mediavalet.com/aunsw/musictribe/Yd1JkAyxqUeqIxoRM0lWWw/uwBe453FiEKSpqZzdjvYpQ/Original/M32-Edit_LINUX_4.4.1.tar.gz
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 500
-Warning: Problem : HTTP error. Will retry in 1 second. 3 retries left.
-  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 500
-Warning: Problem : HTTP error. Will retry in 2 seconds. 2 retries left.
-  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 500
-Warning: Problem : HTTP error. Will retry in 4 seconds. 1 retry left.
-  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 500
-error: cannot download M32-Edit_LINUX_4.4.1.tar.gz from any mirror
-error: builder for '/nix/store/ajp7f2ha10nb9f6qqd710xm8zyzk8pv8-M32-Edit_LINUX_4.4.1.tar.gz.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/axr6dvxgiqm9gp14x234hn2rni4rq574-m32-edit-4.4.1.drv' failed to build
-@@@ [FAIL] @@@
-```
-
-### Additional context
-
-the upstream source url is gone, homepage url aswell, so idk how to find the software
-other repos on repology also don't have any more uptodate urls https://repology.org/project/m32-edit/information
-
-url for `x32edit` is also dead, but hydra had this cached before it went out
-
-### System metadata
-
-irrelevant
-
-### Notify maintainers
-
-@magnetophon 
-
-recent package updates also done by by @noblepayne @ck3d 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/521002
+GitHub: https://github.com/NixOS/nixpkgs/pull/521003
+base-commit: cb3e9a1118b87aae593ce3c17c7918e1ce10efa2
