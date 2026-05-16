@@ -1,13 +1,13 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.13.0 -> 3.13.1
-Date: Sat, 16 May 2026 16:29:20 +0000
-Message-ID: <521000.c4467439826@nixpkgs.nixlore.dev>
-In-Reply-To: <521000@nixpkgs.nixlore.dev>
-References: <521000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-ledger: fix tests on darwin
+Date: Sat, 16 May 2026 16:30:01 +0000
+Message-ID: <520999.c4467441635@nixpkgs.nixlore.dev>
+In-Reply-To: <520999@nixpkgs.nixlore.dev>
+References: <520999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521000#issuecomment-4467439826
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520999#issuecomment-4467441635
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,48 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 521000`
-Commit: [`f1e0cc710dd9ac4654f81708b842588aa3c40414`](https://github.com/NixOS/nixpkgs/commit/f1e0cc710dd9ac4654f81708b842588aa3c40414) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1e0cc710dd9ac4654f81708b842588aa3c40414..pull/521000/head))
-Merge: [`0b176a9624da7b3f2b0bb6df01cc8dacf7a20704`](https://github.com/NixOS/nixpkgs/commit/0b176a9624da7b3f2b0bb6df01cc8dacf7a20704)
+Command: `nixpkgs-review pr 520999`
+Commit: [`72631b97e109f1d028eb6aaf5f1256c5303539da`](https://github.com/NixOS/nixpkgs/commit/72631b97e109f1d028eb6aaf5f1256c5303539da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72631b97e109f1d028eb6aaf5f1256c5303539da..pull/520999/head))
+Merge: [`683fad7aad077cffc60c4db6eb32459d84906243`](https://github.com/NixOS/nixpkgs/commit/683fad7aad077cffc60c4db6eb32459d84906243)
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25966871823
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/25966777117
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- github-to-sops
-- github-to-sops.dist
-- kubernetes-helmPlugins.helm-secrets
-- sops
+- age-plugin-ledger
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- github-to-sops
-- github-to-sops.dist
-- kubernetes-helmPlugins.helm-secrets
-- sops
+- age-plugin-ledger
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- github-to-sops
-- github-to-sops.dist
-- kubernetes-helmPlugins.helm-secrets
-- sops
+- age-plugin-ledger
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- github-to-sops
-- github-to-sops.dist
-- kubernetes-helmPlugins.helm-secrets
-- sops
+- age-plugin-ledger
