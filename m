@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qradiolink: move icon to spec-compliant location
-Date: Sat, 16 May 2026 10:11:11 +0000
-Message-ID: <520253.merged.1778926271@nixpkgs.nixlore.dev>
-In-Reply-To: <520253@nixpkgs.nixlore.dev>
-References: <520253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.15.20260322 -> 10.1.20260513
+Date: Sat, 16 May 2026 10:13:19 +0000
+Message-ID: <520202.merged.1778926399@nixpkgs.nixlore.dev>
+In-Reply-To: <520202@nixpkgs.nixlore.dev>
+References: <520202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520253
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520202
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c98b831d879516cdc0113a8456fa6581e60775f4.
+Merged into haskell-updates as b0f9043b9f2592945605c8014ef2128394aee77f.
