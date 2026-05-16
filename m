@@ -1,16 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.viser: 1.0.20 -> 1.0.27 + clean
-Date: Fri, 15 May 2026 23:56:57 +0000
-Message-ID: <514883.c4464604467@nixpkgs.nixlore.dev>
-In-Reply-To: <514883@nixpkgs.nixlore.dev>
-References: <514883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant-desktop: init at 0.3.6
+Date: Sat, 16 May 2026 02:47:21 +0000
+Message-ID: <514870.r4302516169@nixpkgs.nixlore.dev>
+In-Reply-To: <514870@nixpkgs.nixlore.dev>
+References: <514870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514883#issuecomment-4464604467
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514870#pullrequestreview-4302516169
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I agree, thanks :)
-not tonight for me though 😅
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
