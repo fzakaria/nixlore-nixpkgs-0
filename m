@@ -1,27 +1,27 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] paperless-ngx: refactor for easier overriding
-Date: Sat, 16 May 2026 14:13:31 +0000
-Message-ID: <517473.rc3252917565@nixpkgs.nixlore.dev>
-In-Reply-To: <517473.rc3251843339@nixpkgs.nixlore.dev>
-References: <517473@nixpkgs.nixlore.dev> <517473.rc3251843339@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2026 14:13:33 +0000
+Message-ID: <517473.rc3252917616@nixpkgs.nixlore.dev>
+In-Reply-To: <517473.rc3251840500@nixpkgs.nixlore.dev>
+References: <517473@nixpkgs.nixlore.dev> <517473.rc3251840500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517473#discussion_r3252917565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517473#discussion_r3252917616
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -284,9 +280,14 @@ python.pkgs.buildPythonApplication (
->  
->      doCheck = !stdenv.hostPlatform.isDarwin;
->  
-> +    # top-level attr to allow overriding with overrideAttrs
-> +    frontend = callPackage ./frontend.nix {
+> diff --git a/pkgs/by-name/pa/paperless-ngx/frontend.nix b/pkgs/by-name/pa/paperless-ngx/frontend.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +
+> +  src = src + "/src-ui";
+> +
+> +  pnpmDeps = fetchPnpmDeps {
+> +    inherit pnpm;
+> +    inherit (finalAttrs) pname version src;
+> +    fetcherVersion = 3;
+> +    hash = "sha256-HO+IDNB3NXWgvV0cvZ5zx46JuXv6Tgroz+YfVump5MA=";
 
-> With overrideAttrs you should be able to override passthru, too, right?
-
-Oh yeah you're right, I didn't even consider that xD
-
-Changed it to that, should now no longer cause a rebuild
+Main reason was that nix-update was misdetecting which hash to replace when they were in the same file. Splitting it fixed that, so the update bot should work now
