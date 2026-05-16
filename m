@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.106.0 -> 0.108.0
-Date: Sat, 16 May 2026 20:03:54 +0000
-Message-ID: <520671.merged.1778961834@nixpkgs.nixlore.dev>
-In-Reply-To: <520671@nixpkgs.nixlore.dev>
-References: <520671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.librt: {0.9.0 -> 0.11.0, modernize, adopt}
+Date: Sat, 16 May 2026 20:04:28 +0000
+Message-ID: <520994.c4467966628@nixpkgs.nixlore.dev>
+In-Reply-To: <520994@nixpkgs.nixlore.dev>
+References: <520994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520671
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520994#issuecomment-4467966628
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2aacf99e8884fc4c2f5cb47626acc8536a395896.
+Already done in 6c973764a8803b86baf5c2b0a2ec6a25ea06ceff.
