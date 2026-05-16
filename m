@@ -1,15 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: rename NAHO developer identity to Noah Biewesch and add email
-Date: Sat, 16 May 2026 00:42:44 +0000
-Message-ID: <519557.merged.1778892164@nixpkgs.nixlore.dev>
-In-Reply-To: <519557@nixpkgs.nixlore.dev>
-References: <519557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: fix build on Darwin
+Date: Sat, 16 May 2026 01:14:01 +0000
+Message-ID: <519643.r4302343758@nixpkgs.nixlore.dev>
+In-Reply-To: <519643@nixpkgs.nixlore.dev>
+References: <519643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519557
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519643#pullrequestreview-4302343758
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0520666b00fd03079f8204f1589d7cff23a03c7.
+Approved.
+
+LGTM
+
+Reviewed-by: jfly <jfly@users.noreply.github.com>
