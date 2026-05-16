@@ -1,48 +1,42 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armTrustedFirmwareTools: include dtc and gcc in nativeBuildInputs to fix darwin build
-Date: Sat, 16 May 2026 16:57:24 +0000
-Message-ID: <521015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armTrustedFirmwareTools: include dtc and gcc in nativeBuildInputs to fix darwin build
+Date: Sat, 16 May 2026 16:57:25 +0000
+Message-ID: <521015.patch.538fb9d3df98@nixpkgs.nixlore.dev>
+In-Reply-To: <521015@nixpkgs.nixlore.dev>
+References: <521015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521015/commits/538fb9d3df98c4514e3562cda5b49e0b9c83623e
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#ZHFZurich
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521015
-base-commit: 7eac31cc902e76c3caa7558eb2a798bde8706156
+ pkgs/misc/arm-trusted-firmware/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+index 0ad2f8c3acb7..29b946e54a1c 100644
+--- a/pkgs/misc/arm-trusted-firmware/default.nix
++++ b/pkgs/misc/arm-trusted-firmware/default.nix
+@@ -2,6 +2,8 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  dtc,
++  gcc,
+   openssl,
+   pkgsCross,
+   buildPackages,
+@@ -61,6 +63,10 @@ let
+         nativeBuildInputs = [
+           pkgsCross.arm-embedded.stdenv.cc # For Cortex-M0 firmware in RK3399
+           openssl # For fiptool
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          dtc
++          gcc
+         ];
+ 
+         # Make the new toolchain guessing (from 2.14+) happy
