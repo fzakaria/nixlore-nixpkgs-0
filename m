@@ -1,27 +1,15 @@
-From: "DashieTM" <DashieTM@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhvoice: 1.16.5 -> 1.18.4
-Date: Sat, 16 May 2026 12:41:37 +0000
-Message-ID: <520886.c4466877761@nixpkgs.nixlore.dev>
-In-Reply-To: <520886@nixpkgs.nixlore.dev>
-References: <520886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] libmodsecurity: 3.0.14 -> 3.0.15
+Date: Sat, 16 May 2026 12:41:42 +0000
+Message-ID: <520873.merged.1778935302@nixpkgs.nixlore.dev>
+In-Reply-To: <520873@nixpkgs.nixlore.dev>
+References: <520873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520886#issuecomment-4466877761
-X-GitHub-Login: DashieTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520873
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 520886`
-Commit: `7e5e58786138547f1c7b6d925cba7d2db0adbfdd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rhvoice
+Merged into release-25.11 as 848abde4141a2f63d1a7ebbb69ebf836d60b1bd1.
