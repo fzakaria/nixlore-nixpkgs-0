@@ -1,18 +1,46 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "FovirDev" <FovirDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: remove IFD
+Subject: [PATCH 0/1] linuxKernel.kernels.linux_zen: 7.0.7-zen2 -> 7.0.8-zen1
 Date: Sat, 16 May 2026 17:27:24 +0000
-Message-ID: <521022.c4467609634@nixpkgs.nixlore.dev>
-In-Reply-To: <521022@nixpkgs.nixlore.dev>
-References: <521022@nixpkgs.nixlore.dev>
+Message-ID: <521032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521022#issuecomment-4467609634
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521032
+X-GitHub-Login: FovirDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In principle i agree with removing IFD. I've been meaning to do this myself for a while.
-~~However, i disagree with the approach. I would *prefer* generating a config json via `jq` to merge explicit config done in NixOS config with implicit config pulled from package default.~~ **Sorry i am blind, my bad!!!** This can happen either in its own (uncached) trivial derivation, or even at runtime in ExecStartPre.
+## Things done
 
-Currently the merging is done by importing the json into nix, overriding things in nix, and reexporting. Doing the config merging outside nix would avoid IFD while also not posing the issues of drift.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521032
+base-commit: a632243f6ebf52261b360a0c8256195e20d8f22a
