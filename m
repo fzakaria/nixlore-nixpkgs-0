@@ -1,15 +1,27 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.6.4 -> 0.8.0
-Date: Sat, 16 May 2026 09:27:12 +0000
-Message-ID: <520651.merged.1778923632@nixpkgs.nixlore.dev>
-In-Reply-To: <520651@nixpkgs.nixlore.dev>
-References: <520651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chess-tui: 2.5.1 -> 2.7.0
+Date: Sat, 16 May 2026 09:31:53 +0000
+Message-ID: <520781.c4466467670@nixpkgs.nixlore.dev>
+In-Reply-To: <520781@nixpkgs.nixlore.dev>
+References: <520781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520651
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520781#issuecomment-4466467670
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6cbba98584ffef1afcc198972a19347da7ce467.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520781`
+Commit: `7a267684883fa452c03ed63f7a529ee0edac6986`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chess-tui
