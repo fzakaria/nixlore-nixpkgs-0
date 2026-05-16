@@ -1,66 +1,40 @@
-From: "kyehn" <228304369+kyehn@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.paddlex: 3.4.3 -> 3.5.2
-Date: Sat, 16 May 2026 09:08:43 +0000
-Message-ID: <520776.patch.f6b921396ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.paddleocr: 3.4.1 -> 3.5.0
+Date: Sat, 16 May 2026 09:08:44 +0000
+Message-ID: <520776.patch.7322f26f79b4@nixpkgs.nixlore.dev>
 In-Reply-To: <520776@nixpkgs.nixlore.dev>
 References: <520776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520776/commits/f6b921396ce8e014641fcb9ff73b28ce10f601e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520776/commits/7322f26f79b415ba5dbd308ce4f3a6c40fbee8d7
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.5.0
 ---
- pkgs/development/python-modules/paddlex/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/paddleocr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paddlex/default.nix b/pkgs/development/python-modules/paddlex/default.nix
-index bd1ab59eeb2c..d4b6ad23d11b 100644
---- a/pkgs/development/python-modules/paddlex/default.nix
-+++ b/pkgs/development/python-modules/paddlex/default.nix
-@@ -25,16 +25,16 @@
-   nix-update-script,
- }:
+diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
+index f923f7ea9e51..931e79dc1411 100644
+--- a/pkgs/development/python-modules/paddleocr/default.nix
++++ b/pkgs/development/python-modules/paddleocr/default.nix
+@@ -32,14 +32,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "paddlex";
--  version = "3.4.3";
-+  version = "3.5.2";
+ buildPythonPackage rec {
+   pname = "paddleocr";
+-  version = "3.4.1";
++  version = "3.5.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "PaddlePaddle";
-     repo = "PaddleX";
--    tag = "v${version}";
--    hash = "sha256-XQrRo4B/xn7uBbQv7YjfKaK4DLiTciGnXjb+dL1hkw4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Q6JVv+7HC/HtEK/LgKhld29tMrk0KY+h9c5VGDfHyvE=";
+     repo = "PaddleOCR";
+     tag = "v${version}";
+-    hash = "sha256-9iodDGi2orALGga+Rozn4tgd9VyOx6Arm9y2v/ZfQmM=";
++    hash = "sha256-bcunbaocltKGeIeLG8447y6wMFXL08XF7pEhHgoqmrY=";
    };
  
-   build-system = [
-@@ -44,6 +44,7 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "pyyaml"
-+    "numpy"
-   ];
- 
-   dependencies = [
-@@ -73,7 +74,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/PaddlePaddle/PaddleX";
-     license = lib.licenses.asl20;
-     description = "All-in-One Development Tool based on PaddlePaddle";
--    changelog = "https://github.com/PaddlePaddle/PaddleX/releases/tag/${src.tag}";
-+    changelog = "https://github.com/PaddlePaddle/PaddleX/releases/tag/${finalAttrs.src.tag}";
-     maintainers = [ ];
-     platforms = [
-       "x86_64-linux"
-@@ -82,4 +83,4 @@ buildPythonPackage rec {
-       "aarch64-darwin"
-     ];
-   };
--}
-+})
+   patches = [
