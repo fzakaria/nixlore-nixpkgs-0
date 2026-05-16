@@ -1,17 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/{review,reviewed}: hand off review metadata via artifact
-Date: Sat, 16 May 2026 00:17:59 +0000
-Message-ID: <520522.r4302114546@nixpkgs.nixlore.dev>
-In-Reply-To: <520522@nixpkgs.nixlore.dev>
-References: <520522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.90.121 -> 1.90.122
+Date: Sat, 16 May 2026 00:23:24 +0000
+Message-ID: <520535.r4302185108@nixpkgs.nixlore.dev>
+In-Reply-To: <520535@nixpkgs.nixlore.dev>
+References: <520535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520522#pullrequestreview-4302114546
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520535#pullrequestreview-4302185108
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't reviewed this properly\* but the concept SGTM, other than a slight concern over a potential security/trust issue.
+Approved.
 
-\*I skimmed through on my phone, and the diff was too noisy to really appreciate on a small screen.
+LGTM. Built and tested from this commit on unstable.
+
+Reviewed-by: buckley310 <buckley310@users.noreply.github.com>
