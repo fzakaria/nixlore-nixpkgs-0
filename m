@@ -1,19 +1,37 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microfetch: 0.4.13 -> 1.1.0
-Date: Sat, 16 May 2026 22:45:45 +0000
-Message-ID: <520689.r4304461926@nixpkgs.nixlore.dev>
-In-Reply-To: <520689@nixpkgs.nixlore.dev>
-References: <520689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmeters: unstable-2025-12-15 -> 1.4.1
+Date: Sat, 16 May 2026 22:48:19 +0000
+Message-ID: <521029.c4468450853@nixpkgs.nixlore.dev>
+In-Reply-To: <521029@nixpkgs.nixlore.dev>
+References: <521029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520689#pullrequestreview-4304461926
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521029#issuecomment-4468450853
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I'll take a look into the check phase later. Though since it works in the repository & the flake, I would suspect something on Nixpkgs' end. Anyway there are no meaningful tests, so `doCheck = false` is *fine* and probably *better* to gain a few seconds. LGTM
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Command: `nixpkgs-review pr 521029`
+Commit: [`ce7679c1e66994b17ea8bdd8f9a8b9d1c847595b`](https://github.com/NixOS/nixpkgs/commit/ce7679c1e66994b17ea8bdd8f9a8b9d1c847595b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce7679c1e66994b17ea8bdd8f9a8b9d1c847595b..pull/521029/head))
+Merge: [`b91d1fa4f5ef0d52d54d07e61e17164a35741fb1`](https://github.com/NixOS/nixpkgs/commit/b91d1fa4f5ef0d52d54d07e61e17164a35741fb1)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/25974739991
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openmeters
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openmeters
