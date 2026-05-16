@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kinkou" <kinkou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boringssl: 0.20260413.0 -> 0.20260508.0
-Date: Sat, 16 May 2026 13:48:04 +0000
-Message-ID: <520927.patch.281a8f1c75b0@nixpkgs.nixlore.dev>
-In-Reply-To: <520927@nixpkgs.nixlore.dev>
-References: <520927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pg_duckdb: init at 1.1.1
+Date: Sat, 16 May 2026 13:48:54 +0000
+Message-ID: <520706.rc3252886380@nixpkgs.nixlore.dev>
+In-Reply-To: <520706.rc3252427793@nixpkgs.nixlore.dev>
+References: <520706@nixpkgs.nixlore.dev> <520706.rc3252427793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520927/commits/281a8f1c75b0e4a383b01f37f87208d26765da97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520706#discussion_r3252886380
+X-GitHub-Login: kinkou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boringssl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix b/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +}:
+> +
+> +postgresqlBuildExtension (finalAttrs: {
+> +  pname = "pg_duckdb";
+> +  version = "1.1.1";
+> +  duckdbVersion = "1.4.3";
+> +
+> +  # pg_duckdb's build script requires submodules and .git folder
 
-diff --git a/pkgs/by-name/bo/boringssl/package.nix b/pkgs/by-name/bo/boringssl/package.nix
-index 8c6504e6ab07..c5647b4e37d4 100644
---- a/pkgs/by-name/bo/boringssl/package.nix
-+++ b/pkgs/by-name/bo/boringssl/package.nix
-@@ -13,12 +13,12 @@
- # reference: https://boringssl.googlesource.com/boringssl/+/refs/tags/0.20250818.0/BUILDING.md
- stdenv.mkDerivation (finalAttrs: {
-   pname = "boringssl";
--  version = "0.20260413.0";
-+  version = "0.20260508.0";
- 
-   src = fetchgit {
-     url = "https://boringssl.googlesource.com/boringssl";
-     tag = finalAttrs.version;
--    hash = "sha256-JFKQleui4nNmEsx4k5L7xhvEFh3Ne3MEPnHDSRqEwPc=";
-+    hash = "sha256-7fW0OmOj+Hduq5YCc5xpcfICpC8qAc/05/UMgZ70jhM=";
-   };
- 
-   patches = [
+Good catch. `.git` is actually not needed, this comment is a leftover. I will remove it.
+
+`pg_duckdb` and `duckdb` build scripts are actively using git commands to set versions, and I was working on circumventing that.
