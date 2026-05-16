@@ -1,17 +1,16 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.55.1 -> 0.57.1
-Date: Sat, 16 May 2026 02:14:26 +0000
-Message-ID: <520240.r4302472134@nixpkgs.nixlore.dev>
-In-Reply-To: <520240@nixpkgs.nixlore.dev>
-References: <520240@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_musescore_4.6.5_=E2=86=92_4.7.0?=
+Date: Sat, 16 May 2026 03:16:48 +0000
+Message-ID: <520298.c4465362132@nixpkgs.nixlore.dev>
+In-Reply-To: <520298@nixpkgs.nixlore.dev>
+References: <520298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520240#pullrequestreview-4302472134
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520298#issuecomment-4465362132
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Oh boy, some smart individual thought it was a super idea to bake downloading a dependency from the internet via git into their build pipeline.
+Thankfully they exposed a var to opt into properly using native deps instead. Shouldn't be too unreasonably difficult to update.
