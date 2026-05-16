@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: fix download URL extraction in update.sh
-Date: Wed, 13 May 2026 21:16:59 +0000
-Message-ID: <513184.merged.1778707019@nixpkgs.nixlore.dev>
-In-Reply-To: <513184@nixpkgs.nixlore.dev>
-References: <513184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tartan: use llvmPackages_20
+Date: Sat, 16 May 2026 18:12:39 +0000
+Message-ID: <513177.merged.1778955159@nixpkgs.nixlore.dev>
+In-Reply-To: <513177@nixpkgs.nixlore.dev>
+References: <513177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513177
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 374d122fd51a7c93dc4e26d08cb4bf795ed20dd3.
+Merged into master as 6524792e65fe5f0edefab9563699c1f22f5b7ced.
