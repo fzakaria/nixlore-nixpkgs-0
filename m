@@ -1,109 +1,51 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index-unwrapped: enable structuredAttrs
-Date: Sat, 16 May 2026 09:24:49 +0000
-Message-ID: <520755.c4466451712@nixpkgs.nixlore.dev>
-In-Reply-To: <520755@nixpkgs.nixlore.dev>
-References: <520755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chess-tui: 2.5.1 -> 2.7.0
+Date: Sat, 16 May 2026 09:26:01 +0000
+Message-ID: <520781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520755#issuecomment-4466451712
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520781
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/thomas-mauran/chess-tui/releases/tag/2.7.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+closes #520721
+supersedes #518156
 
-Command: `nixpkgs-review pr 520755`
-Commit: [`ad9c58bd1b1879a03e9ed896912725d0a1d293de`](https://github.com/NixOS/nixpkgs/commit/ad9c58bd1b1879a03e9ed896912725d0a1d293de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad9c58bd1b1879a03e9ed896912725d0a1d293de..pull/520755/head))
-Merge: [`6241f4b4bda1d7675c0532d6a15711d178ba6173`](https://github.com/NixOS/nixpkgs/commit/6241f4b4bda1d7675c0532d6a15711d178ba6173)
+## Things done
 
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/25957444462
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-520755-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/m6nw4ng0hvbvf3k7q8jfvywm8i63dc1n-comma-2.3.3 \
-  /nix/store/0ly16r0b3sk9jjj6qq3p82zpy4z509nz-nix-index-0.1.10 \
-  /nix/store/n31hfb724nciqclplmbnd23c39ha8pj6-nix-index-0.1.10
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-520755-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/wbldiajhkg89siks0777d1lflipdpl90-comma-2.3.3 \
-  /nix/store/nj2867dylcnw1hvny4ka2ypzj23nvm2a-nix-index-0.1.10 \
-  /nix/store/08cyxm4l56wfvgv505rw77895viysgip-nix-index-0.1.10
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-520755-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/7r13rkyv7mzgn0mv97plh1xylzzwik7f-comma-2.3.3 \
-  /nix/store/13v8ri66cmamaaswnky0hklb62ywwfqy-nix-index-0.1.10 \
-  /nix/store/b9jg09r614s374v2r839h2kw8ax6jh92-nix-index-0.1.10
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-520755-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/dzkwmzrv5lba3ww622sk93hi1qn0n9y8-comma-2.3.3 \
-  /nix/store/w1ffid27gfidv732b6lz73y77q1s4pkj-nix-index-0.1.10 \
-  /nix/store/xjn2qjfqzphqph2qz18iqb2g6jz96pqs-nix-index-0.1.10
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- comma
-- nix-index
-- nix-index-unwrapped
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- comma
-- nix-index
-- nix-index-unwrapped
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- comma
-- nix-index
-- nix-index-unwrapped
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- comma
-- nix-index
-- nix-index-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/520781
+base-commit: 54d0c4a15330c5e2b5b5a2c4e566c2a1f48f140c
