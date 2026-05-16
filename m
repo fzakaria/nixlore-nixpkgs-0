@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.9.1 -> 8.11.2
-Date: Sat, 16 May 2026 02:35:17 +0000
-Message-ID: <506486.closed.1778898917@nixpkgs.nixlore.dev>
-In-Reply-To: <506486@nixpkgs.nixlore.dev>
-References: <506486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zam-plugins: 4.4 -> 4.5
+Date: Sat, 16 May 2026 15:18:12 +0000
+Message-ID: <506193.c4467243219@nixpkgs.nixlore.dev>
+In-Reply-To: <506193@nixpkgs.nixlore.dev>
+References: <506193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506486
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506193#issuecomment-4467243219
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+done in https://github.com/NixOS/nixpkgs/pull/519785
