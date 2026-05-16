@@ -1,29 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Blui42" <Blui42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.1.22 -> 0.1.23
-Date: Sat, 16 May 2026 17:52:51 +0000
-Message-ID: <521036.c4467671550@nixpkgs.nixlore.dev>
-In-Reply-To: <521036@nixpkgs.nixlore.dev>
-References: <521036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opensnitch: remove IFD
+Date: Sat, 16 May 2026 17:53:06 +0000
+Message-ID: <521022.c4467672252@nixpkgs.nixlore.dev>
+In-Reply-To: <521022@nixpkgs.nixlore.dev>
+References: <521022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521036#issuecomment-4467671550
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521022#issuecomment-4467672252
+X-GitHub-Login: Blui42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+> I would *prefer* generating a config json via `jq` to merge explicit config done in NixOS config with implicit config pulled from package default.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+I don't understand how that's different from what I'm doing? (Line +134)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The reason I needed to remove so many predefined options is because otherwise the config ends up containing things like 
+
+```
+Firewall = throw "option ...Firewall was accessed but not defined ...";
+```
+which then cannot be converted to json by `(pkgs.formats.json { }).generate`.
