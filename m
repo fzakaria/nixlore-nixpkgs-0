@@ -1,31 +1,50 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "Linschlager" <Linschlager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.32 -> 7.0.34
-Date: Sat, 16 May 2026 17:18:07 +0000
-Message-ID: <520977.c4467575521@nixpkgs.nixlore.dev>
-In-Reply-To: <520977@nixpkgs.nixlore.dev>
-References: <520977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dexed: Fix darwin build
+Date: Sat, 16 May 2026 17:18:11 +0000
+Message-ID: <521027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520977#issuecomment-4467575521
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521027
+X-GitHub-Login: Linschlager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Opened a PR upstream to bump minimum macOS versions which resolves the build issues: https://github.com/asb2m10/dexed/pull/523
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+#ZurichZHF
 
-Command: `nixpkgs-review pr 520977 --additional-package nixosTests.mongodb`
-Commit: `054666879ee08787e67beb9dbbafb82ca950b495`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.mongodb
-
-  :white_check_mark: 1 package built:
-
-- mongodb (mongodb-7_0)
+GitHub: https://github.com/NixOS/nixpkgs/pull/521027
+base-commit: d24b8f40e1b22fbb612caae9d647bff9f341b22e
