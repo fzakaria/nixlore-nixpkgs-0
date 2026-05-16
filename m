@@ -1,46 +1,49 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fmd-server: fix darwin
-Date: Sat, 16 May 2026 10:12:17 +0000
-Message-ID: <520793.patch.17c5d16ed086@nixpkgs.nixlore.dev>
-In-Reply-To: <520793@nixpkgs.nixlore.dev>
-References: <520793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdl2-compat: 2.32.66 -> 2.32.68
+Date: Sat, 16 May 2026 10:12:38 +0000
+Message-ID: <520794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520793/commits/17c5d16ed086c54ec1d7ee58373a67ab5d762633
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520794
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by not copying ui files to `/build` (since it doesn't exist on that
-platform), and instead copying them relative to `web`, before the build.
----
- pkgs/by-name/fm/fmd-server/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://github.com/libsdl-org/sdl2-compat/releases/tag/release-2.32.68
+Diff: https://github.com/libsdl-org/sdl2-compat/compare/release-2.32.66...release-2.32.68
 
-diff --git a/pkgs/by-name/fm/fmd-server/package.nix b/pkgs/by-name/fm/fmd-server/package.nix
-index e5fad6c9ac32..5ed9b08dc0ab 100644
---- a/pkgs/by-name/fm/fmd-server/package.nix
-+++ b/pkgs/by-name/fm/fmd-server/package.nix
-@@ -35,6 +35,10 @@ buildGoModule (
- 
-     vendorHash = "sha256-cFIg9mOSQbrYHW4kg4aTeTaF+gy1jNpAlg8qepb81Jc=";
- 
-+    preBuild = ''
-+      cp -r ${ui}/${ui.distRoot} web/
-+    '';
-+
-     nativeInstallCheckInputs = [ versionCheckHook ];
-     versionCheckProgramArg = "version";
- 
-@@ -74,10 +78,6 @@ buildGoModule (
-       '';
-     };
- 
--    postUnpack = ''
--      cp -r ${ui}/${ui.distRoot} /build/source/web/
--    '';
--
-     meta = {
-       description = "Server to communicate with the FindMyDevice app and save the latest (encrypted) location";
-       homepage = "https://fmd-foss.org/";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520794
+base-commit: 96c4cc3ed05c9341b9befa4605e19d423ad347e3
