@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipit: drop
-Date: Sat, 16 May 2026 20:22:48 +0000
-Message-ID: <520970.c4468006833@nixpkgs.nixlore.dev>
-In-Reply-To: <520970@nixpkgs.nixlore.dev>
-References: <520970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cometx: Add missing runtime dependencies
+Date: Sat, 16 May 2026 20:33:44 +0000
+Message-ID: <520976.c4468032261@nixpkgs.nixlore.dev>
+In-Reply-To: <520976@nixpkgs.nixlore.dev>
+References: <520976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520970#issuecomment-4468006833
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520976#issuecomment-4468032261
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTR there is an earlier PR #500012
+Why was the PR closed? 🤔
