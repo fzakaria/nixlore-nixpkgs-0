@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] es: 0.9.2 -> 0.10.0
-Date: Sat, 16 May 2026 15:53:48 +0000
-Message-ID: <509134.merged.1778946828@nixpkgs.nixlore.dev>
-In-Reply-To: <509134@nixpkgs.nixlore.dev>
-References: <509134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remarkable-mouse: unstable-2024-02-23 -> 7.2.0
+Date: Sat, 16 May 2026 20:22:57 +0000
+Message-ID: <509437.c4468007139@nixpkgs.nixlore.dev>
+In-Reply-To: <509437@nixpkgs.nixlore.dev>
+References: <509437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509134
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509437#issuecomment-4468007139
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb3e9a1118b87aae593ce3c17c7918e1ce10efa2.
+> #518002.
+
+lol, never seen the bot do that before. PR'd in https://github.com/NixOS/nixpkgs/pull/521083
