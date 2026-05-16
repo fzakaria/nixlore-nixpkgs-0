@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] openimageio: 3.1.7.0 -> 3.1.9.0
-Date: Sat, 16 May 2026 05:21:48 +0000
-Message-ID: <520726.c4465799018@nixpkgs.nixlore.dev>
-In-Reply-To: <520726@nixpkgs.nixlore.dev>
-References: <520726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mattermost, mattermostLatest: 11.6.1 -> 11.7.0
+Date: Sat, 16 May 2026 05:22:24 +0000
+Message-ID: <520723.c4465801693@nixpkgs.nixlore.dev>
+In-Reply-To: <520723@nixpkgs.nixlore.dev>
+References: <520723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520726#issuecomment-4465799018
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520723#issuecomment-4465801693
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Signed these commits using SSH signing keys I'm phasing in over GPG ones, because setup and forwarding is much easier.
