@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kinkou" <kinkou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyenv: 2.6.29 -> 2.6.31
-Date: Sat, 16 May 2026 16:24:19 +0000
-Message-ID: <521004.patch.1f8308fd729e@nixpkgs.nixlore.dev>
-In-Reply-To: <521004@nixpkgs.nixlore.dev>
-References: <521004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pg_duckdb: init at 1.1.1
+Date: Sat, 16 May 2026 16:25:44 +0000
+Message-ID: <520706.rc3253109064@nixpkgs.nixlore.dev>
+In-Reply-To: <520706.rc3252423683@nixpkgs.nixlore.dev>
+References: <520706@nixpkgs.nixlore.dev> <520706.rc3252423683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521004/commits/1f8308fd729e86e612a45f002274751bb2bfe52d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520706#discussion_r3253109064
+X-GitHub-Login: kinkou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyenv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix b/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +  version = "1.1.1";
+> +  duckdbVersion = "1.4.3";
+> +
+> +  # pg_duckdb's build script requires submodules and .git folder
+> +  src = fetchFromGitHub {
+> +    owner = "duckdb";
+> +    repo = "pg_duckdb";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/by-name/py/pyenv/package.nix b/pkgs/by-name/py/pyenv/package.nix
-index 34d8a37c009a..9b192b2c87a2 100644
---- a/pkgs/by-name/py/pyenv/package.nix
-+++ b/pkgs/by-name/py/pyenv/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pyenv";
--  version = "2.6.29";
-+  version = "2.6.31";
- 
-   src = fetchFromGitHub {
-     owner = "pyenv";
-     repo = "pyenv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RS/aqQWXqM2ByK4PZY8qN2I7KSsbzsGkkyqtnRUWfmE=";
-+    hash = "sha256-WFQDjfSyu1DfFiLwqxH6wu6bYsxD5H66qWLCo+Xfmvo=";
-   };
- 
-   nativeBuildInputs = [
+Thank you for spotting this, applied.
