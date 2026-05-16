@@ -1,56 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/22] python3Packages.aioharmony: 0.5.3 -> 1.0.3
-Date: Sat, 16 May 2026 01:52:47 +0000
-Message-ID: <520687.patch.d90fa1da7075@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/22] python314Packages.axis: 70 -> 71
+Date: Sat, 16 May 2026 01:52:48 +0000
+Message-ID: <520687.patch.1339e88cec18@nixpkgs.nixlore.dev>
 In-Reply-To: <520687@nixpkgs.nixlore.dev>
 References: <520687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/d90fa1da7075d2ff72422f0edb16eac74734af61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/1339e88cec18e45f4f35245f03fc79c2c6a15e62
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Harmony-Libs/aioharmony/compare/v0.5.3...v1.0.3
----
- pkgs/development/python-modules/aioharmony/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Diff: https://github.com/Kane610/axis/compare/v70...v71
 
-diff --git a/pkgs/development/python-modules/aioharmony/default.nix b/pkgs/development/python-modules/aioharmony/default.nix
-index 099581a01cf1..be5857afbb37 100644
---- a/pkgs/development/python-modules/aioharmony/default.nix
-+++ b/pkgs/development/python-modules/aioharmony/default.nix
-@@ -4,6 +4,7 @@
-   async-timeout,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-   setuptools,
-@@ -12,14 +13,14 @@
+Changelog: https://github.com/Kane610/axis/releases/tag/v71
+---
+ pkgs/development/python-modules/axis/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/axis/default.nix b/pkgs/development/python-modules/axis/default.nix
+index a10cad6d8569..70f028ae9ab2 100644
+--- a/pkgs/development/python-modules/axis/default.nix
++++ b/pkgs/development/python-modules/axis/default.nix
+@@ -15,7 +15,7 @@
  
- buildPythonPackage rec {
-   pname = "aioharmony";
--  version = "0.5.3";
-+  version = "1.0.3";
+ buildPythonPackage (finalAttrs: {
+   pname = "axis";
+-  version = "70";
++  version = "71";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Harmony-Libs";
-     repo = "aioharmony";
-     tag = "v${version}";
--    hash = "sha256-H5zVY7LvTP8/CQtUGtXCXxOfG8GFQgdp7BY8jl9X+Gc=";
-+    hash = "sha256-163L2ilmfMRL6qsD4RgWEX3kdKK6rnvjw9c78vKBtuE=";
+   disabled = pythonOlder "3.14";
+@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "Kane610";
+     repo = "axis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LfWnqYtmQLh1ZhSnLrx40ZfilhUoi9qbd0TgWpehlAg=";
++    hash = "sha256-2CMfKpXd2u2cNTyCc4xxHcjYhR9oBRiccT7dcfY4DcA=";
    };
  
-   build-system = [ setuptools ];
-@@ -31,6 +32,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
-   ];
+   postPatch = ''
+@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Python library for communicating with devices from Axis Communications";
+     homepage = "https://github.com/Kane610/axis";
+-    changelog = "https://github.com/Kane610/axis/releases/tag/v${finalAttrs.src.tag}";
++    changelog = "https://github.com/Kane610/axis/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "axis";
