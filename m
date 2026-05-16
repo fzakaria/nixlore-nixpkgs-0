@@ -1,56 +1,41 @@
-From: "rachyandco" <rachyandco@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Nym vpn app init
+Subject: [PATCH 0/2] speedify: drop
 Date: Sat, 16 May 2026 14:16:22 +0000
-Message-ID: <520938@nixpkgs.nixlore.dev>
+Message-ID: <520939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938
-X-GitHub-Login: rachyandco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520939
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial packaging of `nym-vpn-app`, the Tauri-based desktop GUI client
-for the NymVPN mixnet. Communicates with the `nym-vpnd` daemon over
-gRPC; the daemon will be packaged in a subsequent PR.
+The package was introduced in #415937 and then once bumped back in #445390.
 
-Source: https://github.com/nymtech/nym-vpn-client/tree/nym-vpn-app-v1.29.4
+Source: https://github.com/NixOS/nixpkgs/commits/master/pkgs/by-name/sp/speedify/package.nix
 
-## Notes for reviewers
+The current version in nixpkgs 15.8.2-12611 is a few versions behind the current one: https://speedify.com/tag/new/
 
-- This PR also contains a `maintainers: add rachyandco` commit
-  (cherry-picked from the closed #519908 at @GraysonTinker's
-  request — same pattern used in #519916 for nym-wg-go).
-- The whole `nym-vpn-client` monorepo is used as the source tree
-  because `nym-vpn-app/src-tauri/Cargo.toml` has path dependencies
-  on three crates inside `nym-vpn-core/`. `cargoRoot` points at
-  `nym-vpn-app/src-tauri` to keep cargo workspace resolution correct.
-- Upstream sets `bundle.active = false`, so we don't use Tauri's
-  bundler. The binary is built with plain `cargo build` (via
-  `buildRustPackage`) and the desktop entry + icons are installed
-  manually in `postInstall`.
-- `wrapGAppsHook3` is used with `WEBKIT_DISABLE_DMABUF_RENDERER=1`
-  to work around the blank-window-on-Wayland issue with recent
-  webkitgtk on nvidia.
-- The frontend is built via `npm run build` in `preBuild`. The
-  resulting `dist/` is consumed by Tauri's build process which
-  inlines it into the binary.
-- `cargoLock.outputHashes` covers two git-sourced crates
-  (`nym-crypto` and `nym-pemstore`) both pointing at the same
-  `nymtech/nym` commit.
-
-Built and smoke-tested on x86_64-linux:
-- `nym-vpn-app --help` prints expected CLI usage
-- `nym-vpn-app --build-info` reports correct version + Tauri version
-- desktop entry installs cleanly with three icon sizes (32, 128, 256)
-
-Disclosure: I work for Nym Technologies; this packaging is offered as
-a community contribution.
+When trying to build you run into the following issue:
+```
+setting interpreter of /nix/store/6yn9yfczil4hn46jha5hj6p08pl46s7y-speedify-15.8.2-12611/share/speedify/speedify_cli
+searching for dependencies of /nix/store/6yn9yfczil4hn46jha5hj6p08pl46s7y-speedify-15.8.2-12611/share/speedify/speedify_cli
+    libgcc_s.so.1 -> not found!
+setting interpreter of /nix/store/6yn9yfczil4hn46jha5hj6p08pl46s7y-speedify-15.8.2-12611/share/speedify/speedify
+searching for dependencies of /nix/store/6yn9yfczil4hn46jha5hj6p08pl46s7y-speedify-15.8.2-12611/share/speedify/speedify
+    libgcc_s.so.1 -> not found!
+auto-patchelf: 2 dependencies could not be satisfied
+error: auto-patchelf could not satisfy dependency libgcc_s.so.1 wanted by /nix/store/6yn9yfczil4hn46jha5hj6p08pl46s7y-speedify-15.8.2-12611/share/speedify/speedify_cli
+error: auto-patchelf could not satisfy dependency libgcc_s.so.1 wanted by /nix/store/6yn9yfczil4hn46jha5hj6p08pl46s7y-speedify-15.8.2-12611/share/speedify/speedify
+auto-patchelf failed to find all the required dependencies.
+Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
+```
+#516381
 
 ## Things done
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -59,7 +44,7 @@ a community contribution.
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -79,5 +64,5 @@ a community contribution.
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520938
+GitHub: https://github.com/NixOS/nixpkgs/pull/520939
 base-commit: b3a0792dc5b3a306358af98f93f74f35157c038b
