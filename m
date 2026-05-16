@@ -1,64 +1,42 @@
 From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bws: cleanup
-Date: Sat, 16 May 2026 03:22:20 +0000
-Message-ID: <520709.patch.bca089e3b36d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bws: 1.0.0 -> 2.0.0
+Date: Sat, 16 May 2026 03:22:21 +0000
+Message-ID: <520709.patch.de33fe025df5@nixpkgs.nixlore.dev>
 In-Reply-To: <520709@nixpkgs.nixlore.dev>
 References: <520709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520709/commits/bca089e3b36d9ea89e0a41f9f86d7b0e79bf6a6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520709/commits/de33fe025df5b6236e5fc42e9ef6464a055e7a16
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bw/bws/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/by-name/bw/bws/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bw/bws/package.nix b/pkgs/by-name/bw/bws/package.nix
-index 496caad3f474..8a228b165879 100644
+index 8a228b165879..2e329eeffb43 100644
 --- a/pkgs/by-name/bw/bws/package.nix
 +++ b/pkgs/by-name/bw/bws/package.nix
-@@ -11,14 +11,14 @@
-   perl,
- }:
+@@ -13,16 +13,16 @@
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "bws";
-   version = "1.0.0";
+-  version = "1.0.0";
++  version = "2.0.0";
  
    src = fetchFromGitHub {
      owner = "bitwarden";
      repo = "sdk";
--    rev = "bws-v${version}";
-+    tag = "bws-v${finalAttrs.version}";
-     hash = "sha256-acS4yKppvIBiwBMoa5Ero4G9mUf8OLG/TbrZOolAwuc=";
+     tag = "bws-v${finalAttrs.version}";
+-    hash = "sha256-acS4yKppvIBiwBMoa5Ero4G9mUf8OLG/TbrZOolAwuc=";
++    hash = "sha256-NjnLoa4UjPzTejjEwc5LIrHqeqncXoMICJM2eUesoIM=";
    };
  
-@@ -55,18 +55,17 @@ rustPlatform.buildRustPackage rec {
-   ];
+-  cargoHash = "sha256-SJn00C7vkNoghdVPUszep40RSL8fD+/ELUeuf9GBD7c=";
++  cargoHash = "sha256-lfnCUWf9MM1Yynxza7Fz1qxNyDbPNMOcbVHkvZx32bk=";
  
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd bws \
--      --bash <($out/bin/bws completions bash) \
--      --fish <($out/bin/bws completions fish) \
--      --zsh <($out/bin/bws completions zsh)
-+    for shell in bash fish zsh; do
-+      installShellCompletion --cmd bws --"$shell" <($out/bin/bws completions "$shell")
-+    done
-   '';
- 
-   meta = {
--    changelog = "https://github.com/bitwarden/sdk/blob/${src.rev}/crates/bws/CHANGELOG.md";
-     description = "Bitwarden Secrets Manager CLI";
-     homepage = "https://bitwarden.com/help/secrets-manager-cli/";
-+    changelog = "https://github.com/bitwarden/sdk-sm/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.unfree; # BITWARDEN SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT
--    mainProgram = "bws";
-     maintainers = with lib.maintainers; [ iamanaws ];
-+    mainProgram = "bws";
-   };
--}
-+})
+   nativeBuildInputs = [
+     installShellFiles
