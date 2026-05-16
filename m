@@ -1,52 +1,48 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eza: modernize
-Date: Sat, 16 May 2026 08:03:53 +0000
-Message-ID: <520746.patch.9c0002a65632@nixpkgs.nixlore.dev>
-In-Reply-To: <520746@nixpkgs.nixlore.dev>
-References: <520746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: modernize
+Date: Sat, 16 May 2026 08:08:51 +0000
+Message-ID: <520747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520746/commits/9c0002a6563256317002ea8cda5692d3ca4489a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520747
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add versionCheckHook, structuredAttrs
+structuredAttrs, versionCheckHook, tag
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ez/eza/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index 19293a765010..2bbc21ac8708 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -8,6 +8,7 @@
-   pkg-config,
-   zlib,
-   installShellFiles,
-+  versionCheckHook,
-   # once eza upstream gets support for setting up a compatibility symlink for exa, we should change
-   # the handling here from postInstall to passing the required argument to the builder.
-   exaAlias ? true,
-@@ -17,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "eza";
-   version = "0.23.4";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "eza-community";
-     repo = "eza";
-@@ -57,6 +60,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ln -s eza $out/bin/exa
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Modern, maintained replacement for ls";
-     longDescription = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/520747
+base-commit: 2a06ee57d59c96db3483ea5c6c5357f725b9adb5
