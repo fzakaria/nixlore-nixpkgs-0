@@ -1,34 +1,34 @@
 From: "Neil Shah" <neilhemang@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add nhshah15
-Date: Sat, 16 May 2026 22:57:00 +0000
-Message-ID: <521115.patch.17a9f69b0c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] devin-cli: add nhshah15 as maintainer
+Date: Sat, 16 May 2026 22:57:01 +0000
+Message-ID: <521115.patch.8c23a814c0e7@nixpkgs.nixlore.dev>
 In-Reply-To: <521115@nixpkgs.nixlore.dev>
 References: <521115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521115/commits/17a9f69b0c4408735bf257a22291ffb5bcc38ef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521115/commits/8c23a814c0e76cd2c8bcfbae4e70cfd0bf4349bd
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/de/devin-cli/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4ba831d44d31..ffa59f7a43ac 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19514,6 +19514,11 @@
-     githubId = 10180857;
-     name = "Anmol Sethi";
+diff --git a/pkgs/by-name/de/devin-cli/package.nix b/pkgs/by-name/de/devin-cli/package.nix
+index e7981aa381a4..22fd3f640376 100644
+--- a/pkgs/by-name/de/devin-cli/package.nix
++++ b/pkgs/by-name/de/devin-cli/package.nix
+@@ -84,7 +84,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://devin.ai/";
+     license = lib.licenses.unfree;
+     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+-    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    maintainers = with lib.maintainers; [
++      ethancedwards8
++      nhshah15
++    ];
+     mainProgram = "devin";
    };
-+  nhshah15 = {
-+    github = "nhshah15";
-+    githubId = 31825306;
-+    name = "Neil Shah";
-+  };
-   ni5arga = {
-     email = "hello@ni5arga.com";
-     github = "ni5arga";
+ })
