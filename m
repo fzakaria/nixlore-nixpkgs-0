@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kinkou" <kinkou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanban: 0.3.5 -> 0.6.0
-Date: Sat, 16 May 2026 16:36:21 +0000
-Message-ID: <520804.c4467457344@nixpkgs.nixlore.dev>
-In-Reply-To: <520804@nixpkgs.nixlore.dev>
-References: <520804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pg_duckdb: init at 1.1.1
+Date: Sat, 16 May 2026 16:37:01 +0000
+Message-ID: <520706.rc3253127579@nixpkgs.nixlore.dev>
+In-Reply-To: <520706.rc3252439471@nixpkgs.nixlore.dev>
+References: <520706@nixpkgs.nixlore.dev> <520706.rc3252439471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520804#issuecomment-4467457344
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520706#discussion_r3253127579
+X-GitHub-Login: kinkou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fulsomenko wants to merge this PR.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix b/pkgs/servers/sql/postgresql/ext/pg_duckdb.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +
+> +    cat > /tmp/duckdb-httpfs.cmake <<EOF
+> +    duckdb_extension_load(httpfs
+> +      SOURCE_DIR ${finalAttrs.httpfsSrc}
+> +      EXTENSION_VERSION v${finalAttrs.duckdbVersion}
+> +    )
+> +    EOF
+> +  '';
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: fulsomenko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: fulsomenko is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Good point. Replaced with `writeText` and moved closer to where it is applied.
