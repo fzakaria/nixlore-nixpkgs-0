@@ -1,24 +1,40 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 1.14.48 -> 1.15.3
-Date: Sat, 16 May 2026 06:57:52 +0000
-Message-ID: <520459.rc3252399828@nixpkgs.nixlore.dev>
-In-Reply-To: <520459.patch.d00e95bd5b5c@nixpkgs.nixlore.dev>
-References: <520459@nixpkgs.nixlore.dev> <520459.patch.d00e95bd5b5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.15.20260322 -> 10.1.20260513
+Date: Sat, 16 May 2026 07:27:11 +0000
+Message-ID: <520202.c4466177635@nixpkgs.nixlore.dev>
+In-Reply-To: <520202@nixpkgs.nixlore.dev>
+References: <520202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520459#discussion_r3252399828
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520202#issuecomment-4466177635
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -98,7 +116,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->        --config=electron-builder.config.ts \
->        --config.electronDist="$HOME/.electron-dist" \
->        --config.electronVersion=${electron.version} \
-> -      --config.asarUnpack='**/*.node'
-> +      --config.asarUnpack='**/*.node' \
-> +      ${lib.optionalString stdenvNoCC.hostPlatform.isDarwin "--config.mac.identity=null"}
+## `nixpkgs-review` result
 
-You can just add `--config.mac.identity=null` without `lib.optionalString stdenvNoCC.hostPlatform.isDarwin`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520202`
+Commit: `fcd62a690f61ee25f372e0f46134c11e6d30499d`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- haskell.compiler.ghcHEAD
+- haskell.compiler.ghcHEAD.doc
+- haskell.compiler.native-bignum.ghcHEAD
+- haskell.compiler.native-bignum.ghcHEAD.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- haskell.compiler.ghcHEAD
+- haskell.compiler.ghcHEAD.doc
+- haskell.compiler.native-bignum.ghcHEAD
+- haskell.compiler.native-bignum.ghcHEAD.doc
