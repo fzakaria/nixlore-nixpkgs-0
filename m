@@ -1,67 +1,90 @@
-From: "hydroakri" <hydroakri@users.noreply.github.com>
+From: "hydroakri" <24475059+hydroakri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] display-managers: use absolute PAM module paths
-Date: Sat, 16 May 2026 02:21:29 +0000
-Message-ID: <520695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/plasma-login-manager: use absolute PAM module paths
+Date: Sat, 16 May 2026 02:21:30 +0000
+Message-ID: <520695.patch.cffbe413593f@nixpkgs.nixlore.dev>
+In-Reply-To: <520695@nixpkgs.nixlore.dev>
+References: <520695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520695/commits/cffbe413593f1d442b8ab7d86b7624d34ab9f563
 X-GitHub-Login: hydroakri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+The AppArmor PAM abstraction in pam.nix asserts that all modulePath
+values be absolute paths. Relative paths like "pam_nologin.so" cause
+a build failure with AppArmor enabled:
 
-Fix build failure when AppArmor is enabled alongside display managers
-that use relative PAM module paths.
+  error: non-absolute PAM modulePath "pam_nologin.so" is unsupported by apparmor
 
-The AppArmor PAM abstraction in `pam.nix` validates that all `modulePath`
-values in `security.pam.services` are absolute paths. Both
-`plasma-login-manager` and `ly` used bare filenames (e.g. `"pam_nologin.so"`)
-for their PAM rules, causing:
-
-```
-error: non-absolute PAM modulePath "pam_nologin.so" is unsupported by apparmor
-```
-
-This changes all non-include PAM module paths to absolute store paths
-using `${config.security.pam.package}/lib/security/pam_*.so` in both
-modules.
-
-Paths using `include`/`substack` control (`"login"`, `"plasmalogin"`,
-`"ly"`) are left unchanged — they are filtered out by the assertion
-in `pam.nix`.
-
-## Changes
-
-### `plasma-login-manager.nix` (7 rules)
-
-| Service | Rule | Module |
-|---|---|---|
-| `plasmalogin-autologin` | `auth.nologin` | `pam_nologin.so` |
-| `plasmalogin-autologin` | `auth.permit` | `pam_permit.so` |
-| `plasmalogin-greeter` | `auth.env` | `pam_env.so` |
-| `plasmalogin-greeter` | `auth.permit` | `pam_permit.so` |
-| `plasmalogin-greeter` | `account.permit` | `pam_permit.so` |
-| `plasmalogin-greeter` | `password.deny` | `pam_deny.so` |
-| `plasmalogin-greeter` | `session.unix` | `pam_unix.so` |
-
-### `ly.nix` (3 rules)
-
-| Service | Rule | Module |
-|---|---|---|
-| `ly-autologin` | `auth.nologin` | `pam_nologin.so` |
-| `ly-autologin` | `auth.ly-normal-user` | `pam_succeed_if.so` |
-| `ly-autologin` | `auth.permit` | `pam_permit.so` |
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Built a full NixOS closure with AppArmor + plasma-login-manager
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+GDM, SDDM, and LightDM already use absolute paths for all non-include
+PAM rules. Fix plasma-login-manager to follow the same convention.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520695
-base-commit: f3cea5c883a83c8731e10c6ef1c1fb301ad2a5b6
+ .../display-managers/plasma-login-manager.nix      | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/display-managers/plasma-login-manager.nix b/nixos/modules/services/display-managers/plasma-login-manager.nix
+index 4c98f75b8973..65a16671bda0 100644
+--- a/nixos/modules/services/display-managers/plasma-login-manager.nix
++++ b/nixos/modules/services/display-managers/plasma-login-manager.nix
+@@ -125,12 +125,12 @@ in
+             {
+               name = "nologin";
+               control = "requisite";
+-              modulePath = "pam_nologin.so";
++              modulePath = "${config.security.pam.package}/lib/security/pam_nologin.so";
+             }
+             {
+               name = "permit";
+               control = "required";
+-              modulePath = "pam_permit.so";
++              modulePath = "${config.security.pam.package}/lib/security/pam_permit.so";
+             }
+           ];
+ 
+@@ -166,7 +166,7 @@ in
+               # Load environment from /etc/environment and ~/.pam_environment
+               name = "env";
+               control = "required";
+-              modulePath = "pam_env.so";
++              modulePath = "${config.security.pam.package}/lib/security/pam_env.so";
+               settings.conffile = "/etc/pam/environment";
+               settings.readenv = 0;
+             }
+@@ -174,7 +174,7 @@ in
+               # Always let the greeter start without authentication
+               name = "permit";
+               control = "required";
+-              modulePath = "pam_permit.so";
++              modulePath = "${config.security.pam.package}/lib/security/pam_permit.so";
+             }
+           ];
+ 
+@@ -183,7 +183,7 @@ in
+               # No action required for account management
+               name = "permit";
+               control = "required";
+-              modulePath = "pam_permit.so";
++              modulePath = "${config.security.pam.package}/lib/security/pam_permit.so";
+             }
+           ];
+ 
+@@ -192,7 +192,7 @@ in
+               # Can't change password
+               name = "deny";
+               control = "required";
+-              modulePath = "pam_deny.so";
++              modulePath = "${config.security.pam.package}/lib/security/pam_deny.so";
+             }
+           ];
+ 
+@@ -201,7 +201,7 @@ in
+               # Setup session
+               name = "unix";
+               control = "required";
+-              modulePath = "pam_unix.so";
++              modulePath = "${config.security.pam.package}/lib/security/pam_unix.so";
+             }
+             {
+               name = "systemd";
