@@ -1,85 +1,42 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9ana?= <leana.jiang+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ly: validate generated configuration
-Date: Sat, 16 May 2026 19:25:51 +0000
-Message-ID: <521064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ly: validate configuration
+Date: Sat, 16 May 2026 19:25:52 +0000
+Message-ID: <521064.patch.0c1545606d66@nixpkgs.nixlore.dev>
+In-Reply-To: <521064@nixpkgs.nixlore.dev>
+References: <521064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521064/commits/0c1545606d66ffc97e898fc20c405e5ba1a5e0f6
 X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validate user's configuration with ly, depends on #570102.
-
-Test the validation
-- Save the following to test.nix
-- Run `nix-build test.nix -A test.config.system.build.vm`
-- Observe the config validation error.
-```nix
-let
-  pkgs = import ./. { };
-  evalConfig = import ./nixos/lib/eval-config.nix;
-in
-{
-  test = evalConfig {
-    inherit pkgs;
-    modules = [
-      {
-        imports = [ ./nixos/tests/common/user-account.nix ];
-        services.displayManager.ly = {
-          enable = true;
-          settings = {
-            # NOTE: ly fails weirdly with a typo here
-            # https://codeberg.org/fairyglade/ly/issues/969
-            # default_input = "password";
-            default_input = "psasword";
-          };
-        };
-      }
-
-      # some modules
-      {
-        services.displayManager.ly.x11Support = true;
-        services.xserver.enable = true;
-        services.displayManager.defaultSession = "none+icewm";
-        services.xserver.windowManager.icewm.enable = true;
-      }
-    ];
-  };
-}
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521064
-base-commit: 9b01e90e05c4af894c1043d98bff2188be9a225f
+ nixos/modules/services/display-managers/ly.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+index c2cecc1d239c..f3ff9d84fe25 100644
+--- a/nixos/modules/services/display-managers/ly.nix
++++ b/nixos/modules/services/display-managers/ly.nix
+@@ -58,8 +58,17 @@ let
+ 
+   finalConfig = defaultConfig // cfg.settings;
+ 
+-  cfgFile = iniFmt.generate "config.ini" { globalSection = finalConfig; };
+-
++  cfgFile =
++    let
++      origCfgFile = iniFmt.generate "unvalidated-config.ini" { globalSection = finalConfig; };
++    in
++    pkgs.runCommandLocal "config.ini" { } ''
++      cat ${origCfgFile} > $out
++      if ! ${lib.getExe ly} --validate-config $out; then
++        echo "Your generated configuration for ly the display manager is invalid."
++        exit 1
++      fi
++    '';
+ in
+ {
+   options = {
