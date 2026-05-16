@@ -1,33 +1,21 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541: 1.4.20 -> 1.5.8
-Date: Thu, 14 May 2026 23:15:30 +0000
-Message-ID: <486432.r4294133254@nixpkgs.nixlore.dev>
-In-Reply-To: <486432@nixpkgs.nixlore.dev>
-References: <486432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
+Date: Sat, 16 May 2026 08:43:39 +0000
+Message-ID: <486412.c4466366352@nixpkgs.nixlore.dev>
+In-Reply-To: <486412@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486432#pullrequestreview-4294133254
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-4466366352
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-open62541pp is still failing because upstream has not yet ported to open62541 1.5.x. I would suggest to merge anyway, to get 1.5.x into the next nixpkgs 26.05. Otherwise, we'd get stuck on an old version.
+> Not sure if that helps, but when I ran the AppImage version using the river window manager (no DE), I manually added the webkitgtk_4_1 lib for SpotiFLAC to work:
+> 
+> ```
+> LD_LIBRARY_PATH=/nix/store/mah3qz9bsr5d0ach1xmkbfbnd2dsrkvp-webkitgtk-2.52.1+abi=4.1/lib/ appimage-run SpotiFLAC-amd64.AppImage
+> ```
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `5ebe08a531762a2f9c19465d8c2fc4f5bc9795fc`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- open62541pp
-
-  :white_check_mark: 1 package built:
-
-- open62541
+The issue should already be fixed with the latest commit, let me know if I'm wrong.
