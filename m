@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sxiv: migrate to by-name, modernize
-Date: Sat, 16 May 2026 08:59:20 +0000
-Message-ID: <520770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sxiv: migrate to by-name, modernize
+Date: Sat, 16 May 2026 08:59:21 +0000
+Message-ID: <520770.patch.686eab80918a@nixpkgs.nixlore.dev>
+In-Reply-To: <520770@nixpkgs.nixlore.dev>
+References: <520770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520770/commits/686eab80918a78ca69081d7823e472d820b2f2e1
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,136 @@ Content-Transfer-Encoding: 8bit
 
 tag, hash, strictDeps, structuredAttrs
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520770
-base-commit: b8e1193e09d0ebbfa7704331700428e698ae5d00
+ pkgs/applications/graphics/sxiv/default.nix | 47 -------------------
+ pkgs/by-name/sx/sxiv/package.nix            | 50 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 --
+ 3 files changed, 50 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/sxiv/default.nix
+ create mode 100644 pkgs/by-name/sx/sxiv/package.nix
+
+diff --git a/pkgs/applications/graphics/sxiv/default.nix b/pkgs/applications/graphics/sxiv/default.nix
+deleted file mode 100644
+index 20b813d59904..000000000000
+--- a/pkgs/applications/graphics/sxiv/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  libxft,
+-  imlib2,
+-  giflib,
+-  libexif,
+-  conf ? null,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "sxiv";
+-  version = "26";
+-
+-  src = fetchFromGitHub {
+-    owner = "muennich";
+-    repo = "sxiv";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "0xaawlfdy7b277m38mgg4423kd7p1ffn0dq4hciqs6ivbb3q9c4f";
+-  };
+-
+-  configFile = lib.optionalString (conf != null) (builtins.toFile "config.def.h" conf);
+-  preBuild = lib.optionalString (conf != null) "cp ${finalAttrs.configFile} config.def.h";
+-
+-  buildInputs = [
+-    libxft
+-    imlib2
+-    giflib
+-    libexif
+-  ];
+-
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+-
+-  postInstall = ''
+-    install -Dt $out/share/applications sxiv.desktop
+-  '';
+-
+-  meta = {
+-    description = "Simple X Image Viewer";
+-    homepage = "https://github.com/muennich/sxiv";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ h7x4 ];
+-    mainProgram = "sxiv";
+-  };
+-})
+diff --git a/pkgs/by-name/sx/sxiv/package.nix b/pkgs/by-name/sx/sxiv/package.nix
+new file mode 100644
+index 000000000000..38ee448bdfa7
+--- /dev/null
++++ b/pkgs/by-name/sx/sxiv/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  libxft,
++  imlib2Full,
++  giflib,
++  libexif,
++  conf ? null,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sxiv";
++  version = "26";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "muennich";
++    repo = "sxiv";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jrCEx1o7Go0jgwQ3YJ0L97Q5BCHvVTTqOWId3xzlSnU=";
++  };
++
++  configFile = lib.optionalString (conf != null) (builtins.toFile "config.def.h" conf);
++  preBuild = lib.optionalString (conf != null) "cp ${finalAttrs.configFile} config.def.h";
++
++  buildInputs = [
++    libxft
++    imlib2Full
++    giflib
++    libexif
++  ];
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  postInstall = ''
++    install -Dt $out/share/applications sxiv.desktop
++  '';
++
++  meta = {
++    description = "Simple X Image Viewer";
++    homepage = "https://github.com/muennich/sxiv";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ h7x4 ];
++    mainProgram = "sxiv";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ff153d3cf05..c4ecea237155 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10089,10 +10089,6 @@ with pkgs;
+     })
+   );
+ 
+-  sxiv = callPackage ../applications/graphics/sxiv {
+-    imlib2 = imlib2Full;
+-  };
+-
+   dropbox = callPackage ../applications/networking/dropbox { };
+ 
+   dropbox-cli = callPackage ../applications/networking/dropbox/cli.nix { };
