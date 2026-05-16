@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitterentropy-rngd: fix systemd mlock
-Date: Sat, 16 May 2026 02:46:55 +0000
-Message-ID: <519637.c4465223198@nixpkgs.nixlore.dev>
-In-Reply-To: <519637@nixpkgs.nixlore.dev>
-References: <519637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sillytavern: 1.17.0 -> 1.18.0
+Date: Sat, 16 May 2026 03:20:00 +0000
+Message-ID: <519934.c4465381913@nixpkgs.nixlore.dev>
+In-Reply-To: <519934@nixpkgs.nixlore.dev>
+References: <519934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519637#issuecomment-4465223198
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519934#issuecomment-4465381913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@Notarin wants to merge this PR.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6913
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Notarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: Notarin is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - wrvsrx
+
+:x: Pull Request could not be merged (#305350)
