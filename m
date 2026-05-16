@@ -1,42 +1,37 @@
-From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hwatch: 0.3.19 -> 0.4.2
-Date: Sat, 16 May 2026 02:24:52 +0000
-Message-ID: <520697.patch.c350a4185d2b@nixpkgs.nixlore.dev>
-In-Reply-To: <520697@nixpkgs.nixlore.dev>
-References: <520697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oelint-adv: 8.2.2 -> 9.7.1
+Date: Sat, 16 May 2026 02:25:41 +0000
+Message-ID: <520698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520697/commits/c350a4185d2b62774fdc3122886b6d42e5c8de43
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520698
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hw/hwatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/hw/hwatch/package.nix b/pkgs/by-name/hw/hwatch/package.nix
-index 99a44fe7b7a9..6366b58731fc 100644
---- a/pkgs/by-name/hw/hwatch/package.nix
-+++ b/pkgs/by-name/hw/hwatch/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hwatch";
--  version = "0.3.19";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "blacknon";
-     repo = "hwatch";
-     tag = finalAttrs.version;
--    hash = "sha256-lMsBzMDMgpHxcQFtfZ4K7r2WRUaVR8Ry/kPvwfzPObI=";
-+    hash = "sha256-ic83D46CGDWRqcNJt/KcMEsnKj6rO/LsTNm247YK/Qs=";
-   };
- 
--  cargoHash = "sha256-UnaZZEmX5XoTVFLEFj5JkJXJkjoUBwzJokfffJTPP4M=";
-+  cargoHash = "sha256-xJZpZPhjU81cb00O/FE0QGOsRKY9BG4oGMk2jNy2skw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [x] \`nix-build -A python3Packages.oelint-parser\` (177 tests pass)
+  - [x] \`nix-build -A oelint-adv\` (4021 tests pass)
+- [x] 25.11 Release Notes are up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+## Summary
+
+- Bumps \`python3Packages.oelint-parser\` to 8.11.2 (needed by oelint-adv 9.7.1 which requires \`oelint-parser ~= 8.11\`). Supersedes #506486.
+- Bumps \`oelint-adv\` to 9.7.1. Upstream replaced \`setup.cfg\` with \`pyproject.toml\`, so the \`postPatch\` substitution target is updated accordingly.
+
+Changelog: https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.7.1
+
+## Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520698
+base-commit: 625868b0c419fbcfd8b6d4f351f709a6ccd7ef64
