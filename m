@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: 5.34.0 -> 5.34.1
-Date: Sat, 16 May 2026 21:56:08 +0000
-Message-ID: <520133.c4468314317@nixpkgs.nixlore.dev>
-In-Reply-To: <520133@nixpkgs.nixlore.dev>
-References: <520133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.r8127: init at 11.015.00
+Date: Sat, 16 May 2026 21:58:44 +0000
+Message-ID: <520140.r4304404012@nixpkgs.nixlore.dev>
+In-Reply-To: <520140@nixpkgs.nixlore.dev>
+References: <520140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520133#issuecomment-4468314317
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520140#pullrequestreview-4304404012
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Is there any plan to submit this upstream?
+Or will this be yet anothert downstream module we'll end up with?
