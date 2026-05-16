@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-embeddings-openai-like: init at 0.3.1
-Date: Sat, 16 May 2026 02:23:09 +0000
-Message-ID: <517460.merged.1778898189@nixpkgs.nixlore.dev>
-In-Reply-To: <517460@nixpkgs.nixlore.dev>
-References: <517460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyfaidx: 0.9.0.3 -> 0.9.0.4; python3Packages.cnvkit: 0.9.12 -> 0.9.13
+Date: Sat, 16 May 2026 02:39:37 +0000
+Message-ID: <517438.merged.1778899177@nixpkgs.nixlore.dev>
+In-Reply-To: <517438@nixpkgs.nixlore.dev>
+References: <517438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517460
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517438
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fc14e52174d97b502bc1a992ddbac067497c4d5.
+Merged into master as e15af515d51b74719549dccd523171af42b20c9b.
