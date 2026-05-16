@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwsafe: 1.23.0 -> 1.25.0
-Date: Sat, 16 May 2026 05:32:36 +0000
-Message-ID: <520727.patch.be14c7595d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <520727@nixpkgs.nixlore.dev>
-References: <520727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasmi: 1.0.8 -> 1.0.9, adopt package
+Date: Sat, 16 May 2026 05:32:59 +0000
+Message-ID: <520722.c4465838389@nixpkgs.nixlore.dev>
+In-Reply-To: <520722@nixpkgs.nixlore.dev>
+References: <520722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520727/commits/be14c7595d7a47589caa0bbfcb5fb7b5d703e87e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520722#issuecomment-4465838389
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pw/pwsafe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pw/pwsafe/package.nix b/pkgs/by-name/pw/pwsafe/package.nix
-index 1550d70dc40f..5c1898dc097e 100644
---- a/pkgs/by-name/pw/pwsafe/package.nix
-+++ b/pkgs/by-name/pw/pwsafe/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pwsafe";
--  version = "1.23.0"; # do NOT update to 3.x Windows releases
-+  version = "1.25.0"; # do NOT update to 3.x Windows releases
- 
-   src = fetchFromGitHub {
-     owner = "pwsafe";
-     repo = "pwsafe";
-     rev = finalAttrs.version;
--    hash = "sha256-54cwQZi93p32JxxLc2Mql2XbJPvwqA2Rfne5G+5i6eU=";
-+    hash = "sha256-ebwrGgZIzWux5lvYeRiBRutZtMqXwDpolsNNoE4jHrk=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520722`
+Commit: [`32bbc76f10b954c0eba46bdc34ff4741efcb381e`](https://github.com/NixOS/nixpkgs/commit/32bbc76f10b954c0eba46bdc34ff4741efcb381e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32bbc76f10b954c0eba46bdc34ff4741efcb381e..pull/520722/head))
+Merge: [`2a1a61bb68c1990cadef0eb5070f2d950a82f301`](https://github.com/NixOS/nixpkgs/commit/2a1a61bb68c1990cadef0eb5070f2d950a82f301)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25953414130
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasmi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasmi
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wasmi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wasmi
