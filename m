@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kode-mono: 1.206 -> 1.207, use installFonts
-Date: Fri, 15 May 2026 23:33:17 +0000
-Message-ID: <517559.merged.1778887997@nixpkgs.nixlore.dev>
-In-Reply-To: <517559@nixpkgs.nixlore.dev>
-References: <517559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gplates: 2.5 -> 2.5.0-dev3 (fixing build); migrate to by-name
+Date: Sat, 16 May 2026 02:45:40 +0000
+Message-ID: <517941.merged.1778899540@nixpkgs.nixlore.dev>
+In-Reply-To: <517941@nixpkgs.nixlore.dev>
+References: <517941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517559
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517941
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d6a9e34d0e4201d1b439bf1fea1a1061882b794.
+Merged into master as b0b6c7485560e6d8048c2b3ec6917132a0bf7baf.
