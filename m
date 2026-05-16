@@ -1,49 +1,56 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speedify: 15.8.2-12611 -> 16.7.0-12929
-Date: Sat, 16 May 2026 15:44:12 +0000
-Message-ID: <520986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speedify: 15.8.2-12611 -> 16.7.0-12929
+Date: Sat, 16 May 2026 15:44:13 +0000
+Message-ID: <520986.patch.0f345cc540b1@nixpkgs.nixlore.dev>
+In-Reply-To: <520986@nixpkgs.nixlore.dev>
+References: <520986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520986/commits/0f345cc540b1c800cd616970a0ce4ec1f3d2122f
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #520939
-Left some extra instructions on how to find the newest .deb version as I struggled with it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520986
-base-commit: 612b5c80d334443d2dedea9de9c8fe2236b415a6
+ pkgs/by-name/sp/speedify/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/sp/speedify/package.nix b/pkgs/by-name/sp/speedify/package.nix
+index 9d83ca8c86fd..592d86ada965 100644
+--- a/pkgs/by-name/sp/speedify/package.nix
++++ b/pkgs/by-name/sp/speedify/package.nix
+@@ -3,17 +3,18 @@
+   stdenv,
+   dpkg,
+   fetchurl,
+-  procps,
+-  net-tools,
++  libgcc,
++  libnetfilter_conntrack,
+   autoPatchelfHook,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "speedify";
+-  version = "15.8.2-12611";
++  # Find latest version within https://apt.connectify.me/dists/speedify/main/binary-amd64/Packages.gz
++  version = "16.7.0-12928";
+ 
+   src = fetchurl {
+     url = "https://apt.connectify.me/pool/main/s/speedify/speedify_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-61GQZkXBe3EQpOUODpL60SCHJO0FGqvpL9xFn+q+kPs=";
++    hash = "sha256-A77LYBGLAgoRFV64/ZmpTL76NQx6xHq0a7leDYi9Izg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -22,8 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    procps
+-    net-tools
++    libgcc
++    libnetfilter_conntrack
+   ];
+ 
+   installPhase = ''
