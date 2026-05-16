@@ -1,24 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 1.14.48 -> 1.15.3
-Date: Sat, 16 May 2026 15:29:38 +0000
-Message-ID: <520459.rc3253014516@nixpkgs.nixlore.dev>
-In-Reply-To: <520459.rc3252399828@nixpkgs.nixlore.dev>
-References: <520459@nixpkgs.nixlore.dev> <520459.rc3252399828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop: 0.102.2 -> 0.103.0
+Date: Sat, 16 May 2026 15:30:36 +0000
+Message-ID: <520094.c4467273789@nixpkgs.nixlore.dev>
+In-Reply-To: <520094@nixpkgs.nixlore.dev>
+References: <520094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520459#discussion_r3253014516
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520094#issuecomment-4467273789
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -98,7 +116,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->        --config=electron-builder.config.ts \
->        --config.electronDist="$HOME/.electron-dist" \
->        --config.electronVersion=${electron.version} \
-> -      --config.asarUnpack='**/*.node'
-> +      --config.asarUnpack='**/*.node' \
-> +      ${lib.optionalString stdenvNoCC.hostPlatform.isDarwin "--config.mac.identity=null"}
-
-But that's not required for other systems. I'd rather only add what is necessary. Without having unnecessary flags. Default behavior is guaranteed.
+It would be good to update the server package at the same time. The update script should have updated it as well.
