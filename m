@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.prowlpy: 1.1.5 -> 2.0.0
-Date: Sat, 16 May 2026 05:30:33 +0000
-Message-ID: <518879.c4465832288@nixpkgs.nixlore.dev>
-In-Reply-To: <518879@nixpkgs.nixlore.dev>
-References: <518879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: 3.0.0 -> 3.0.1
+Date: Sat, 16 May 2026 05:43:29 +0000
+Message-ID: <518997.c4465877570@nixpkgs.nixlore.dev>
+In-Reply-To: <518997@nixpkgs.nixlore.dev>
+References: <518997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518879#issuecomment-4465832288
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518997#issuecomment-4465877570
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 518879`
-Commit: `2a4bd74d94cb1dc763adb3d47b63fee7b08a5eb1`
+Command: `nixpkgs-review pr 518997`
+Commit: `8cf611de27e6c5f8722cc144e60a4a6f5a4f1ce1`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.prowlpy
-- python313Packages.pyreqwest
-- python314Packages.prowlpy
-- python314Packages.pyreqwest
-- tests.home-assistant-components.prowl
+- openwebrx
+- openwebrx.dist
+- wsjtx
