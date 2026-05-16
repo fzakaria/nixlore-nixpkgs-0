@@ -1,43 +1,51 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ausaxs: 1.2.0 -> 1.2.3
-Date: Sat, 16 May 2026 10:03:17 +0000
-Message-ID: <520769.c4466532968@nixpkgs.nixlore.dev>
-In-Reply-To: <520769@nixpkgs.nixlore.dev>
-References: <520769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdl3-mixer: 3.2.0 -> 3.2.2
+Date: Sat, 16 May 2026 10:03:38 +0000
+Message-ID: <520789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520769#issuecomment-4466532968
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520789
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/libsdl-org/SDL_mixer/releases/tag/release-3.2.2
+Diff: https://github.com/libsdl-org/SDL_mixer/compare/release-3.2.0...release-3.2.2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Contains bugfixes for BE systems, which i can't test.
 
-Command: `nixpkgs-review pr 520769`
-Commit: `bed7140de825d1765cf52912201f163b2533fca3`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ausaxs
-- sasview
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ausaxs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ausaxs
-- sasview
+GitHub: https://github.com/NixOS/nixpkgs/pull/520789
+base-commit: deaf02d3d250018ccc0587cc7124a3d12836448a
