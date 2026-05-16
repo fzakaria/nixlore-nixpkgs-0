@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh: modernize
-Date: Sat, 16 May 2026 08:11:28 +0000
-Message-ID: <520748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh: modernize
+Date: Sat, 16 May 2026 08:11:29 +0000
+Message-ID: <520748.patch.1c29db7cdbb7@nixpkgs.nixlore.dev>
+In-Reply-To: <520748@nixpkgs.nixlore.dev>
+References: <520748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520748/commits/1c29db7cdbb792b04785ed25d034e3a2c2093c3e
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 installBin, structuredAttrs, and versionCheckHook
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520748
-base-commit: 2a06ee57d59c96db3483ea5c6c5357f725b9adb5
+ pkgs/by-name/gh/gh/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
+index dfb17f621cfc..040823be21be 100644
+--- a/pkgs/by-name/gh/gh/package.nix
++++ b/pkgs/by-name/gh/gh/package.nix
+@@ -4,7 +4,7 @@
+   buildGoModule,
+   installShellFiles,
+   stdenv,
+-  testers,
++  versionCheckHook,
+   makeWrapper,
+ }:
+ 
+@@ -12,6 +12,8 @@ buildGoModule (finalAttrs: {
+   pname = "gh";
+   version = "2.92.0";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+@@ -36,7 +38,7 @@ buildGoModule (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm755 bin/gh -t $out/bin
++    installBin bin/gh
+     wrapProgram $out/bin/gh \
+       --set-default GH_TELEMETRY false
+   ''
+@@ -55,9 +57,8 @@ buildGoModule (finalAttrs: {
+   # most tests require network access
+   doCheck = false;
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = finalAttrs.finalPackage;
+-  };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "GitHub CLI tool";
