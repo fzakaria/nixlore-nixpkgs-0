@@ -1,50 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] home-assistant-custom-components.auth_oidc: 1.0.2 -> 1.1.0
-Date: Sat, 16 May 2026 01:52:55 +0000
-Message-ID: <520687.patch.676bef4ab50a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] home-assistant-custom-components.browser-mod: 2.12.0 -> 2.13.2
+Date: Sat, 16 May 2026 01:52:56 +0000
+Message-ID: <520687.patch.451b5dd8a9f9@nixpkgs.nixlore.dev>
 In-Reply-To: <520687@nixpkgs.nixlore.dev>
 References: <520687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/676bef4ab50a18b80d91194bee4190ed4444ff05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520687/commits/451b5dd8a9f98654a109e7f7c117af1a9b0c6768
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/christiaangoossens/hass-oidc-auth/compare/v1.0.2...v1.1.0
+Diff: https://github.com/thomasloven/hass-browser_mod/compare/v2.12.0...v2.13.2
 
-Changelog: https://github.com/christiaangoossens/hass-oidc-auth/releases/tag/v1.1.0
+Changelog: https://github.com/thomasloven/hass-browser_mod/blob/v2.13.2/CHANGELOG.md
 ---
- .../home-assistant/custom-components/auth_oidc/package.nix  | 6 +++---
+ .../custom-components/browser-mod/package.nix               | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
-index 196286b30579..e45457d9c237 100644
---- a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
+index ab0379ff29a4..0b6ee61243eb 100644
+--- a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
+@@ -10,13 +10,13 @@
  buildHomeAssistantComponent rec {
-   owner = "christaangoossens";
-   domain = "auth_oidc";
--  version = "1.0.2";
-+  version = "1.1.0";
+   owner = "thomasloven";
+   domain = "browser_mod";
+-  version = "2.12.0";
++  version = "2.13.2";
  
    src = fetchFromGitHub {
-     owner = "christiaangoossens";
-     repo = "hass-oidc-auth";
+     inherit owner;
+     repo = "hass-browser_mod";
      tag = "v${version}";
--    hash = "sha256-ZYJD0PVh2E07cdY1a7uxSxdooAMz78HwJpwr4uWofZM=";
-+    hash = "sha256-hA4Nic5AerghZZVEFSFRpBwX+2vl/0HhTeFgwkd3QPE=";
-   };
- 
-   postPatch = ''
-@@ -37,7 +37,7 @@ buildHomeAssistantComponent rec {
-   env.npmDeps = fetchNpmDeps {
-     name = "${domain}-npm-deps";
-     inherit src;
--    hash = "sha256-R5i4o2VnaXwgX72r6cBJULxSKadkU22vriMMWoMc5As=";
-+    hash = "sha256-CmJ8AdD+AcqxwXK3lINJ0+8/feJM7dl9Q4cx7vftnMk=";
+-    hash = "sha256-z2Q6s3Dg536/PxViUUbR3NMl30y31i0xKFWGMn+vqEg=";
++    hash = "sha256-A0FxgLwm8MWFulFLL6qQmWd4DndMxg6zwqLfc/5WCbU=";
    };
  
    nativeBuildInputs = [
+@@ -27,7 +27,7 @@ buildHomeAssistantComponent rec {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-a17iqEw+aierisbYs+blFY3R0Tsm6zQ4A5i+Q6fExWg=";
++    hash = "sha256-eSyHX36QeNDPUnvq13bUsO1utn4oZO3Przeoa75MoVk=";
+   };
+ 
+   npmBuildScript = "build";
