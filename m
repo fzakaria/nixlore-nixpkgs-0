@@ -1,27 +1,51 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: document deprecation-before-removal guidelines
-Date: Sat, 16 May 2026 21:01:27 +0000
-Message-ID: <520061.rc3253478722@nixpkgs.nixlore.dev>
-In-Reply-To: <520061.rc3253343050@nixpkgs.nixlore.dev>
-References: <520061@nixpkgs.nixlore.dev> <520061.rc3253343050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blazingjj: init at 0.8.0
+Date: Sat, 16 May 2026 21:05:13 +0000
+Message-ID: <520367.c4468120443@nixpkgs.nixlore.dev>
+In-Reply-To: <520367@nixpkgs.nixlore.dev>
+References: <520367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520061#discussion_r3253478722
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520367#issuecomment-4468120443
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -676,9 +676,50 @@ If you do need to create this sort of patch file, one way to do so is with git:
-> [...]
-> +We don't know how good everyone is at finding github PRs and issues. To show users we care about them.
-> +Tell them what happened and what to do about it:
-> +
-> +```nix
-> +# "[What happened]. [Optional migration instruction]"
-> +# ->
-> +throw
-> +  "'pkgs.foolers.foo' has been removed. Use 'foo' from the top-level package set instead (pkgs.foo)." # Added 2026-03-29
+## `nixpkgs-review` result
 
-Yeah nixfmt greets. I had this as a single line but ci failed
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520367`
+Commit: [`3dcfb6acc6c71ee530cc0b68ff81f105604d1605`](https://github.com/NixOS/nixpkgs/commit/3dcfb6acc6c71ee530cc0b68ff81f105604d1605) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3dcfb6acc6c71ee530cc0b68ff81f105604d1605..pull/520367/head))
+Merge: [`bad3f6eea62554d6dbf965b2e74308cdc7d7d2fe`](https://github.com/NixOS/nixpkgs/commit/bad3f6eea62554d6dbf965b2e74308cdc7d7d2fe)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25972686364
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blazingjj
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blazingjj
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- blazingjj
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- blazingjj
