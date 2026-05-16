@@ -1,43 +1,40 @@
-From: "Linus Vettiger" <linus4123@gmail.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] loganalyzer: Fix output binary on darwin
-Date: Sat, 16 May 2026 14:22:34 +0000
-Message-ID: <520943.patch.969c15793d67@nixpkgs.nixlore.dev>
-In-Reply-To: <520943@nixpkgs.nixlore.dev>
-References: <520943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dockerTools.buildLayeredImage:_fix_configureFla?= =?utf-8?q?gs_syntax_in_nixosTests_example_=C2=ABlayered_image_with_files_?= =?utf-8?q?owned_by_a_user_other_than_root=C2=BB?=
+Date: Sat, 16 May 2026 14:23:58 +0000
+Message-ID: <520933.c4467117680@nixpkgs.nixlore.dev>
+In-Reply-To: <520933@nixpkgs.nixlore.dev>
+References: <520933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520943/commits/969c15793d6737be7c24b2ca6ec3447e7c1bd358
-X-GitHub-Login: Linschlager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520933#issuecomment-4467117680
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/loganalyzer/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/loganalyzer/default.nix b/pkgs/development/tools/loganalyzer/default.nix
-index 818dd1052520..34c6021f02fd 100644
---- a/pkgs/development/tools/loganalyzer/default.nix
-+++ b/pkgs/development/tools/loganalyzer/default.nix
-@@ -41,9 +41,17 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [ "INSTALL_ROOT=$(out)" ];
- 
--  postInstall = ''
--    ln -s $out/bin/LogAnalyzer $out/bin/loganalyzer
--  '';
-+  postInstall =
-+    let
-+      outBin =
-+        if stdenv.hostPlatform.isDarwin then
-+          "LogAnalyzer.app/Contents/MacOS/LogAnalyzer"
-+        else
-+          "LogAnalyzer";
-+    in
-+    ''
-+      ln -s $out/bin/${outBin} $out/bin/loganalyzer
-+    '';
- 
-   meta = {
-     description = "Tool that helps you to analyze your log files by reducing the content with patterns you define";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 520933`
+Commit: [`cc6290d072ab5bda904f8af8ff2e1bb9ff8a50d8`](https://github.com/NixOS/nixpkgs/commit/cc6290d072ab5bda904f8af8ff2e1bb9ff8a50d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc6290d072ab5bda904f8af8ff2e1bb9ff8a50d8..pull/520933/head))
+Merge: [`0551aeeb24e9396e64f095a767931fba591f3345`](https://github.com/NixOS/nixpkgs/commit/0551aeeb24e9396e64f095a767931fba591f3345)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/25964232081
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
