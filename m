@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-manual-edit-check" <nixpkgs-manual-edit-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-benedict: 0.36.0 -> 0.37.0
-Date: Sat, 16 May 2026 12:33:28 +0000
-Message-ID: <520752.merged.1778934808@nixpkgs.nixlore.dev>
-In-Reply-To: <520752@nixpkgs.nixlore.dev>
-References: <520752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop ttuegel
+Date: Sat, 16 May 2026 12:33:29 +0000
+Message-ID: <520887.r4303640973@nixpkgs.nixlore.dev>
+In-Reply-To: <520887@nixpkgs.nixlore.dev>
+References: <520887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520752
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520887#pullrequestreview-4303640973
+X-GitHub-Login: nixpkgs-manual-edit-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c073aeda6c9c6b6755962caee22260062413342c.
+maintainers/github-teams.json is supposed to accurately reflect the state of the teams in GitHub.
+Therefore, it should not be edited manually.
+All changes to teams listed in maintainers/github-teams.json should be performed in GitHub by a team maintainer.
+Team maintainers are listed in the github-teams.json file and in GitHub's UI.
+If there is no team maintainer available, an org owner can make the needed change, please contact one by following the instructions at https://github.com/NixOS/org/blob/main/doc/github-org-owners.md#how-to-contact-the-team.
+Thank you!
