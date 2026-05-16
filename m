@@ -1,30 +1,46 @@
-From: "DashieTM" <fabio.lenherr@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] siege: use gnu17 for build
-Date: Sat, 16 May 2026 15:23:09 +0000
-Message-ID: <520974.patch.3fb76936d9b0@nixpkgs.nixlore.dev>
-In-Reply-To: <520974@nixpkgs.nixlore.dev>
-References: <520974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sentry-sdk: disable failing tests on darwin
+Date: Sat, 16 May 2026 15:23:51 +0000
+Message-ID: <520975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520974/commits/3fb76936d9b033eaf8c451d113984dfa29ed4dc3
-X-GitHub-Login: DashieTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520975
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/siege/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Things done
 
-diff --git a/pkgs/by-name/si/siege/package.nix b/pkgs/by-name/si/siege/package.nix
-index d7bc095f546e..647c4dcd3594 100644
---- a/pkgs/by-name/si/siege/package.nix
-+++ b/pkgs/by-name/si/siege/package.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env =
-     lib.optionalAttrs stdenv.hostPlatform.isLinux {
-       NIX_LDFLAGS = toString [ "-lgcc_s" ];
-+      NIX_CFLAGS_COMPILE = "-std=gnu17";
-     }
-     // lib.optionalAttrs stdenv.cc.isClang {
-       # Borrowed solution from homebrew: https://github.com/Homebrew/homebrew-core/blob/1c7c95183c0984a84b1680422afab6578c300a27/Formula/s/siege.rb#L31
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520975
+base-commit: 3f50e4bb0bc0169a3a743847d85c29410e6002f2
