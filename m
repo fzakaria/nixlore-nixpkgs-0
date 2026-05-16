@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] norgolith: 0.3.2 -> 0.4.0
-Date: Sat, 16 May 2026 02:28:00 +0000
-Message-ID: <520700.patch.b297ceff0b38@nixpkgs.nixlore.dev>
-In-Reply-To: <520700@nixpkgs.nixlore.dev>
-References: <520700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renode-dts2repl: unstable-2026-05-05 -> unstable-2026-05-13
+Date: Sat, 16 May 2026 02:28:23 +0000
+Message-ID: <520701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520700/commits/b297ceff0b3869f685237c49c17f549ffb395482
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520701
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/norgolith/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/no/norgolith/package.nix b/pkgs/by-name/no/norgolith/package.nix
-index a2932969ba99..02ad65d988fc 100644
---- a/pkgs/by-name/no/norgolith/package.nix
-+++ b/pkgs/by-name/no/norgolith/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "norgolith";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "NTBBloodbath";
-     repo = "norgolith";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9Ezp2aK+O4TcINcnUdptejlrczIqr65nNWPmB+APrAI=";
-+    hash = "sha256-K3Gg/8LKmxrHLzVUx4IF3nTxwl2PU7CrV5oZ8BwHo1U=";
-   };
- 
--  cargoHash = "sha256-NwbiS83OUq/YodBea9ShZtSTyBtWy3wWyOLwoHb16V8=";
-+  cargoHash = "sha256-O3Sd0A9XhhtBUqwCDV2TVYAe9Q8Ir0j5YHX220AgTjc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality (\`dts2repl --help\`)
+- [x] 25.11 Release Notes are up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+## Summary
+
+Bumps the pinned commit to current default-branch HEAD (5563a217).
+
+## Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/520701
+base-commit: 625868b0c419fbcfd8b6d4f351f709a6ccd7ef64
