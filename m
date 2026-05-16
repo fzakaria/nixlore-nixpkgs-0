@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests/cosmic: move core logic into a dedicated script
-Date: Sat, 16 May 2026 07:57:50 +0000
-Message-ID: <519448.c4466246717@nixpkgs.nixlore.dev>
-In-Reply-To: <519448@nixpkgs.nixlore.dev>
-References: <519448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: migrate toPythonApplication entires to by-name
+Date: Sat, 16 May 2026 09:07:39 +0000
+Message-ID: <519258.c4466417523@nixpkgs.nixlore.dev>
+In-Reply-To: <519258@nixpkgs.nixlore.dev>
+References: <519258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#issuecomment-4466246717
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519258#issuecomment-4466417523
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, the tests now fail on aarch64-linux. Digging into it.
+Once reviewed I will squash them all into a single commit.
