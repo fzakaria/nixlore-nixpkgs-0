@@ -1,93 +1,70 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reprepro: 5.4.7 -> 5.4.8
+Subject: [PATCH 1/1] es: 0.9.2 -> 0.10.0
 Date: Sat, 16 May 2026 14:16:14 +0000
-Message-ID: <520894.c4467101024@nixpkgs.nixlore.dev>
-In-Reply-To: <520894@nixpkgs.nixlore.dev>
-References: <520894@nixpkgs.nixlore.dev>
+Message-ID: <520937.patch.2f18d656098d@nixpkgs.nixlore.dev>
+In-Reply-To: <520937@nixpkgs.nixlore.dev>
+References: <520937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520894#issuecomment-4467101024
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520937/commits/2f18d656098df5c825718448c78d91ea5aec5418
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ZHF #516381
+Failing Hydra build: https://hydra.nixos.org/build/326790858#tabs-summary
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 520894`
-Commit: [`bf58d07bd98610d49e2d4271295847e36ade31b0`](https://github.com/NixOS/nixpkgs/commit/bf58d07bd98610d49e2d4271295847e36ade31b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf58d07bd98610d49e2d4271295847e36ade31b0..pull/520894/head))
-Merge: [`8c65f446da92403eca206c8158e2cb8a8b41ce29`](https://github.com/NixOS/nixpkgs/commit/8c65f446da92403eca206c8158e2cb8a8b41ce29)
-
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25964007553
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-520894-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/0s5fi5nn52095smm3l6af3g4n7x3ckbr-reprepro-5.4.8
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-520894-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/lf53ryajy48djzwdlkdig91dhq9z86pb-reprepro-5.4.8
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-520894-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/w3c5i46c8fahwpgr4clm1cs0rpzrvfyd-reprepro-5.4.8
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-520894-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/g0ix1fdmiz1vakbj3lif535hzcb5pf6l-reprepro-5.4.8
-```
+ChangeLog: https://github.com/wryun/es-shell/releases/tag/v0.10.0
 ---
-### `x86_64-linux`
+ pkgs/by-name/es/es/package.nix | 26 +++++++-------------------
+ 1 file changed, 7 insertions(+), 19 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- reprepro
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- reprepro
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- reprepro
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- reprepro
+diff --git a/pkgs/by-name/es/es/package.nix b/pkgs/by-name/es/es/package.nix
+index d9a04958c8a7..74ade7b61e80 100644
+--- a/pkgs/by-name/es/es/package.nix
++++ b/pkgs/by-name/es/es/package.nix
+@@ -5,36 +5,24 @@
+   fetchurl,
+   readline,
+   bison,
++  autoreconfHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+ 
+   pname = "es";
+-  version = "0.9.2";
++  version = "0.10.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/wryun/es-shell/releases/download/v${finalAttrs.version}/es-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-ySZIK0IITpA+uHHuHrDO/Ana5vGt64QI3Z6TMDXE9d0=";
++    sha256 = "sha256-VR7Al0gi7Agee5+O55N0xidmym3NscaFqY79w+bbxLk=";
+   };
+ 
+-  # The distribution tarball does not have a single top-level directory.
+-  preUnpack = ''
+-    mkdir $name
+-    cd $name
+-    sourceRoot=.
+-  '';
+-
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/wryun/es-shell/pull/101
+-      name = "new-compiler-issues.patch";
+-      url = "https://github.com/wryun/es-shell/commit/1eafb5fc4be735e59c9a091cc30adbca8f86fd96.patch";
+-      hash = "sha256-0CV1seEiH6PsUnq0akPLiRMy+kIb9qnAK7Ta4I47i60=";
+-    })
+-  ];
+-
+   strictDeps = true;
+-  nativeBuildInputs = [ bison ];
++  nativeBuildInputs = [
++    bison
++    autoreconfHook
++  ];
+   buildInputs = [ readline ];
+ 
+   configureFlags = [ "--with-readline" ];
