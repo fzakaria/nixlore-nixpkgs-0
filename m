@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/virtualisation: remove hard-coded virtio-gpu-pci device from aarch machines
-Date: Sat, 16 May 2026 21:20:27 +0000
-Message-ID: <517012.c4468168393@nixpkgs.nixlore.dev>
-In-Reply-To: <517012@nixpkgs.nixlore.dev>
-References: <517012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] intel-oneapi-toolkit: init at 2026.0.0.198, replace intel-oneapi.{base,hpc}
+Date: Sat, 16 May 2026 21:50:44 +0000
+Message-ID: <516662.c4468293775@nixpkgs.nixlore.dev>
+In-Reply-To: <516662@nixpkgs.nixlore.dev>
+References: <516662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517012#issuecomment-4468168393
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516662#issuecomment-4468293775
+X-GitHub-Login: KyleSanderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, so the problem is that virtio-gpu-pci doesn't work on aarch64 whatsoever? 🤔
+> Intel twoAPI just doesn't have the same ring, it seems Intel is doing some spring cleaning with their packaging ^^
+> 
+> I wonder if it might make sense to have the update script try and see if all the deps are still required somehow? E.g. by building without deps and scanning the patchelf outputs Then again, that might be overkill (especially since that'd mean the update bot has to run Intel's extra slow installer)
 
-It partially works - it opens a sort of working display that might even be able to display graphics, but if you want to use opengl backend instead, you have to replace that `-device` argument with `virtio-gpu-gl-pci`. Hard-coding one or the other seems arbitrary to me, hence the removal. See also the commit message of the 2nd commit.
+Just noticed this hasn't landed. is there anything I can do to help?
