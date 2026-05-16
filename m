@@ -1,27 +1,15 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] paperless-ngx: refactor for easier overriding
-Date: Sat, 16 May 2026 14:39:32 +0000
-Message-ID: <517473.rc3252947456@nixpkgs.nixlore.dev>
-In-Reply-To: <517473.rc3251836656@nixpkgs.nixlore.dev>
-References: <517473@nixpkgs.nixlore.dev> <517473.rc3251836656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] paperless-ngx-beta: init at 3.0.0-beta.rc1
+Date: Sat, 16 May 2026 14:52:51 +0000
+Message-ID: <517478.c4467184203@nixpkgs.nixlore.dev>
+In-Reply-To: <517478@nixpkgs.nixlore.dev>
+References: <517478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517473#discussion_r3252947456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517478#issuecomment-4467184203
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -61,317 +52,328 @@ let
-> [...]
-> -      pango
-> -    ]
-> -    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> -      giflib
-> +in
-> +python.pkgs.buildPythonApplication (
-> +  finalAttrs:
-> +  let
-
-Before it was using rec, so at least this should reduce eval times I think?
+Makes sense, thanks for the context; I'll close this then. Gonna leave the branch around for reference on the eventual 3.0 stable update
