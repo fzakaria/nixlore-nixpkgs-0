@@ -1,17 +1,15 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.split-tabs: 0-unstable-2026-05-13 -> 0-unstable-2026-05-13
-Date: Sat, 16 May 2026 03:17:52 +0000
-Message-ID: <520551.r4302556150@nixpkgs.nixlore.dev>
-In-Reply-To: <520551@nixpkgs.nixlore.dev>
-References: <520551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_musescore_4.6.5_=E2=86=92_4.7.0?=
+Date: Sat, 16 May 2026 03:22:35 +0000
+Message-ID: <520298.c4465388174@nixpkgs.nixlore.dev>
+In-Reply-To: <520298@nixpkgs.nixlore.dev>
+References: <520298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520551#pullrequestreview-4302556150
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520298#issuecomment-4465388174
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+Worked that out, builds going. If it finishes building then I will go ahead and open the PR.
