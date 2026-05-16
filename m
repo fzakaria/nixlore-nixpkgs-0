@@ -1,50 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] music-assistant: mark broken on darwin
-Date: Sat, 16 May 2026 14:30:48 +0000
-Message-ID: <520948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] music-assistant: mark broken on darwin
+Date: Sat, 16 May 2026 14:30:49 +0000
+Message-ID: <520948.patch.9c8507f55e93@nixpkgs.nixlore.dev>
+In-Reply-To: <520948@nixpkgs.nixlore.dev>
+References: <520948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520948/commits/9c8507f55e93d2bf7dcd572a65b5b797a5705a26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Test issues and we maintainers don't fucking care.
-
-ZHF: #516381
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520948
-base-commit: b3a0792dc5b3a306358af98f93f74f35157c038b
+ pkgs/by-name/mu/music-assistant/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index b83e5b43f137..23610a242dd2 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   python3,
+   fetchFromGitHub,
+   ffmpeg_7-headless,
+@@ -214,6 +215,7 @@ python.pkgs.buildPythonApplication rec {
+   };
+ 
+   meta = {
++    broken = stdenv.hostPlatform.isDarwin;
+     changelog = "https://github.com/music-assistant/server/releases/tag/${version}";
+     description = "Music Assistant is a music library manager for various music sources which can easily stream to a wide range of supported players";
+     longDescription = ''
