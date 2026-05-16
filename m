@@ -1,8 +1,8 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mvnd: use finalAttrs
-Date: Sat, 16 May 2026 15:34:41 +0000
-Message-ID: <520353.closed.1778945681@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2026 15:34:44 +0000
+Message-ID: <520353.reopened.1778945684@nixpkgs.nixlore.dev>
 In-Reply-To: <520353@nixpkgs.nixlore.dev>
 References: <520353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
