@@ -1,46 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailwindcss_4: 4.2.4 -> 4.3.0
-Date: Sat, 16 May 2026 20:29:18 +0000
-Message-ID: <521085.patch.892ae1ccc99b@nixpkgs.nixlore.dev>
-In-Reply-To: <521085@nixpkgs.nixlore.dev>
-References: <521085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2026.1.1.4 -> 2026.1.1.5
+Date: Sat, 16 May 2026 20:29:35 +0000
+Message-ID: <521078.c4468022660@nixpkgs.nixlore.dev>
+In-Reply-To: <521078@nixpkgs.nixlore.dev>
+References: <521078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521085/commits/892ae1ccc99bc7209482c9adb2daa82398711342
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521078#issuecomment-4468022660
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailwindcss_4/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tailwindcss_4/package.nix b/pkgs/by-name/ta/tailwindcss_4/package.nix
-index 765b3ab7dae0..1023938f1168 100644
---- a/pkgs/by-name/ta/tailwindcss_4/package.nix
-+++ b/pkgs/by-name/ta/tailwindcss_4/package.nix
-@@ -7,7 +7,7 @@
-   makeWrapper,
- }:
- let
--  version = "4.2.4";
-+  version = "4.3.0";
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "tailwindcss has not been packaged for ${system} yet.";
- 
-@@ -22,10 +22,10 @@ let
- 
-   hash =
-     {
--      aarch64-darwin = "sha256-ky9wRSBSg/Syb5pMPwJ5WFJr9bzIV3p+LxgALh61FF4=";
--      aarch64-linux = "sha256-MPpa2NJuj1qut+UA2mAVVDxbu/t9fXdbg/vD+5zV73w=";
--      x86_64-darwin = "sha256-T8u/TmgORiNlpB/qr0QU+Swl9bzAp3KaYkMsBegXNzM=";
--      x86_64-linux = "sha256-yr7vBJzeq2Gl+mtl6iij6OU7ioXliIOUeGjHMPxIvew=";
-+      aarch64-darwin = "sha256-VrS7xi29xGFKeJMNnGmGQjouxj5OZAFEpZpdlckUMi4=";
-+      aarch64-linux = "sha256-j0jctyvjs1HBBWPFMptGOLqFFoINw7OhYJYloWbofL0=";
-+      x86_64-darwin = "sha256-K6JS93CBcJHm0NEqhODdUxvMKarRv9nZdqOv8aBxtno=";
-+      x86_64-linux = "sha256-c/DlRZBU5c+qirbzuUDz++DxPMf9g7wk58ZVAzwgNAA=";
-     }
-     .${system} or throwSystem;
- in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521078`
+Commit: `bc57f7f5f7b96687d83640ab8050bc8fcb506994`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- androidStudioPackages.canary
+- androidStudioPackages.dev
