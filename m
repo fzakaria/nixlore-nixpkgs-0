@@ -1,30 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "g-branden-robinson" <g-branden-robinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shortcircuit-XT: init at unstable-2026-05-15
-Date: Fri, 15 May 2026 21:22:26 +0000
-Message-ID: <480866.c4463749775@nixpkgs.nixlore.dev>
-In-Reply-To: <480866@nixpkgs.nixlore.dev>
-References: <480866@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: groff (musl)
+Date: Sat, 16 May 2026 19:22:39 +0000
+Message-ID: <480776.c4467874782@nixpkgs.nixlore.dev>
+In-Reply-To: <480776@nixpkgs.nixlore.dev>
+References: <480776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480866#issuecomment-4463749775
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480776#issuecomment-4467874782
+X-GitHub-Login: g-branden-robinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Commenting so as to subscribe myself to the issue.  Also, I'm the _groff_ maintainer for GNU, so if there's some way I can be of help, please let me know.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+We may have already fixed this upstream and given the age of the commit, the fix would be in _groff_ 1.24.0 (28 February 2026) and the 1.24.1 release 2 weeks later.
+```
+commit e49b934b77a76443005f92a737dae7370b50e5f7
+Author: G. Branden Robinson <g.branden.robinson@gmail.com>
+Date:   Tue Jan 23 19:39:03 2024 -0600
 
-Command: `nixpkgs-review pr 480866`
-Commit: [`6987b35fca11fa25a537abbafe9681a9358b483c`](https://github.com/NixOS/nixpkgs/commit/6987b35fca11fa25a537abbafe9681a9358b483c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6987b35fca11fa25a537abbafe9681a9358b483c..pull/480866/head))
-Merge: [`8d29cdfea2f871567dea217ebfeb71394e6f26ae`](https://github.com/NixOS/nixpkgs/commit/8d29cdfea2f871567dea217ebfeb71394e6f26ae)
-
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/25941350115
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shortcircuit-xt
+    [libgroff]: Fix underspecified getenv() prototype.
+    
+    * src/libs/libgroff/getopt.c: Do it.  Seen when building groff on a
+      non-glibc-based system (clang 17 complains).
+```
