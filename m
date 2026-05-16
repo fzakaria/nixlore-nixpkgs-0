@@ -1,10 +1,12 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lasuite-docs: mark as linux only
-Date: Sat, 16 May 2026 10:57:55 +0000
-Message-ID: <520840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lasuite-docs: mark as linux only
+Date: Sat, 16 May 2026 10:57:56 +0000
+Message-ID: <520840.patch.a7e40a174b12@nixpkgs.nixlore.dev>
+In-Reply-To: <520840@nixpkgs.nixlore.dev>
+References: <520840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520840/commits/a7e40a174b121b1fbba6e47a064d9ea9400e7876
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Failing Hydra build: https://hydra.nixos.org/build/328963970
 
-Breaks the build and to my knowledge none of the maintainers / users will have the bandwidth to debug Darwin issues, so making this state explicit.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Breaks the build and to my knowledge none of the maintainers / users
+will have the bandwidth to debug Darwin issues, so making this state
+explicit.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/520840
-base-commit: af3f2921617d5c694bdadf8283a22108a79fab28
+ pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix | 2 +-
+ pkgs/by-name/la/lasuite-docs-frontend/package.nix             | 2 +-
+ pkgs/by-name/la/lasuite-docs/package.nix                      | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+index 2cfc05c5b251..5e16542be6a8 100644
+--- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+@@ -64,6 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
+       soyouzpanda
+       ma27
+     ];
+-    platforms = lib.platforms.all;
++    platforms = lib.platforms.linux;
+   };
+ })
+diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+index f4559db67265..8ad50e89bbe5 100644
+--- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+@@ -55,6 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
+       soyouzpanda
+       ma27
+     ];
+-    platforms = lib.platforms.all;
++    platforms = lib.platforms.linux;
+   };
+ })
+diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
+index 024b16dd7fb0..39f940778262 100644
+--- a/pkgs/by-name/la/lasuite-docs/package.nix
++++ b/pkgs/by-name/la/lasuite-docs/package.nix
+@@ -181,6 +181,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       ma27
+     ];
+     mainProgram = "docs";
+-    platforms = lib.platforms.all;
++    platforms = lib.platforms.linux;
+   };
+ })
