@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boringssl: 0.20260413.0 -> 0.20260508.0
-Date: Sun, 17 May 2026 12:43:02 +0000
-Message-ID: <520927.c4470701662@nixpkgs.nixlore.dev>
-In-Reply-To: <520927@nixpkgs.nixlore.dev>
-References: <520927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 150.0.1 -> 150.0.2
+Date: Sun, 17 May 2026 12:57:16 +0000
+Message-ID: <520802.merged.1779022636@nixpkgs.nixlore.dev>
+In-Reply-To: <520802@nixpkgs.nixlore.dev>
+References: <520802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520927#issuecomment-4470701662
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520802
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #521246
+Merged into master as e9dd4d10be957ecaa85d4c533391f59406c4ae69.
