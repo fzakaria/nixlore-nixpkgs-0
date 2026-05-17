@@ -1,97 +1,99 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.setuptools_80: init at 80.10.2
-Date: Sun, 17 May 2026 21:10:12 +0000
-Message-ID: <521373.patch.a03725a6c6bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.vcs-versioning: init at 1.1.1
+Date: Sun, 17 May 2026 21:10:13 +0000
+Message-ID: <521373.patch.d00eb26967df@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/a03725a6c6bdaa098a6e48a70c447a102385ff7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/d00eb26967dfa68e63cd0d901e6a50e9ce0ea8b6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-81 is the last version with pkg_resources module.
-80 is the last version with dry_run arg in copy_file function.
 ---
- .../python-modules/setuptools/80.nix          | 56 +++++++++++++++++++
+ .../python-modules/vcs-versioning/default.nix | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/setuptools/80.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vcs-versioning/default.nix
 
-diff --git a/pkgs/development/python-modules/setuptools/80.nix b/pkgs/development/python-modules/setuptools/80.nix
+diff --git a/pkgs/development/python-modules/vcs-versioning/default.nix b/pkgs/development/python-modules/vcs-versioning/default.nix
 new file mode 100644
-index 000000000000..a051cb776fa3
+index 000000000000..096da5eac421
 --- /dev/null
-+++ b/pkgs/development/python-modules/setuptools/80.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/vcs-versioning/default.nix
+@@ -0,0 +1,60 @@
 +{
-+  stdenv,
 +  lib,
 +  buildPythonPackage,
-+  distutils_80,
 +  fetchFromGitHub,
-+  python,
++  packaging,
++  setuptools,
++  git,
++  pytestCheckHook,
++  vcs-versioning,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "setuptools";
-+  version = "80.10.2";
++  pname = "vcs-versioning";
++  version = "1.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "pypa";
-+    repo = "setuptools";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kf2c4auQrZDGW8bM0SxOPFsR8IE4b0coevTxKWGtHp8=";
++    repo = "setuptools-scm";
++    tag = "vcs-versioning-v${finalAttrs.version}";
++    hash = "sha256-CfRzupWFtvmQLbubyr+eXRnLi4auZc2PA/Zz0aFNgaU=";
 +  };
 +
-+  patches = [
-+    ./reproducible-wheel.patch
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
++
++  postPatch = ''
++    pushd vcs-versioning
++  '';
++
++  build-system = [
++    setuptools
 +  ];
 +
-+  # Drop dependency on coherent.license, which in turn requires coherent.build
-+  postPatch = ''
-+    sed -i "/coherent.licensed/d" pyproject.toml
++  dependencies = [
++    packaging
++  ];
 +
-+    # Substitute version for reproducible builds
-+    substituteInPlace setuptools/version.py \
-+      --replace-fail '@version@' '${finalAttrs.version}'
-+  '';
++  pythonImportsCheck = [
++    "vcs_versioning"
++  ];
 +
-+  preBuild = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
-+    export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
-+  '';
++  doCheck = false; # infinite recursion with pytest
 +
-+  # Requires pytest, causing infinite recursion.
-+  doCheck = false;
++  nativeCheckInputs = [
++    git
++    pytestCheckHook
++  ];
 +
-+  passthru.tests = {
-+    inherit distutils_80;
-+  };
++  pytestFlags = [ "-vvv" ];
++
++  passthru.tests.pytest = vcs-versioning.overridePythonAttrs { doCheck = true; };
 +
 +  meta = {
-+    description = "Utilities to facilitate the installation of Python packages";
-+    homepage = "https://github.com/pypa/setuptools";
-+    changelog = "https://setuptools.pypa.io/en/stable/history.html#v${
-+      lib.replaceString "." "-" finalAttrs.version
-+    }";
-+    license = with lib.licenses; [ mit ];
-+    platforms = python.meta.platforms;
++    changelog = "https://github.com/pypa/setuptools-scm/releases/tag/${finalAttrs.src.tag}";
++    description = "The blessed package to manage your versions by scm tags";
++    homepage = "https://github.com/pypa/setuptools-scm/tree/main/vcs-versioning";
++    license = lib.licenses.mit;
 +    teams = [ lib.teams.python ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bf307ade35ac..126941497f48 100644
+index 126941497f48..0affe265a11a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -27,6 +27,8 @@ self: super: with self; {
+@@ -21069,6 +21069,8 @@ self: super: with self; {
  
-   setuptools = callPackage ../development/python-modules/setuptools { };
+   vcrpy = callPackage ../development/python-modules/vcrpy { };
  
-+  setuptools_80 = callPackage ../development/python-modules/setuptools/80.nix { };
++  vcs-versioning = callPackage ../development/python-modules/vcs-versioning { };
 +
-   # by_regex ensures inherit statements are sorted after the (first) attribute name that is inherited.
-   # keep-sorted start block=yes newline_separated=yes by_regex=["(?:inherit\\s+\\([^)]+\\)\\n?\\s*)?(.+)"]
-   a2a-sdk = callPackage ../development/python-modules/a2a-sdk { };
+   vcversioner = callPackage ../development/python-modules/vcversioner { };
+ 
+   vdf = callPackage ../development/python-modules/vdf { };
