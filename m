@@ -1,39 +1,44 @@
 From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] haskell.packages.ghc914.enummapset: fix tests with containers 0.8
-Date: Sun, 17 May 2026 14:03:50 +0000
-Message-ID: <521260.patch.179eff555391@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] haskellPackages.enummapset: add ilkecan to maintainers
+Date: Sun, 17 May 2026 14:03:51 +0000
+Message-ID: <521260.patch.11e0f4c67851@nixpkgs.nixlore.dev>
 In-Reply-To: <521260@nixpkgs.nixlore.dev>
 References: <521260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260/commits/179eff55539127602731817c997aad69a69b5d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260/commits/11e0f4c67851ae65388d1fb594705dff10ab2f77
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-9.14.x.nix       | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
+ pkgs/development/haskell-modules/hackage-packages.nix           | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index 87f893cfef7e..59f99ca79c3e 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -164,6 +164,16 @@ with haskellLib;
-   # Test suite issues
-   #
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 9dbd3029bd11..428ba754b74c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -225,6 +225,8 @@ package-maintainers:
+     - located-base
+   iblech:
+     - Agda
++  ilkecan:
++    - enummapset
+   jb55:
+     # - bson-lens
+     - cased
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index ef4aa6440414..4e7c3fc2cfb2 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -223971,6 +223971,7 @@ self: {
+       ];
+       description = "IntMap and IntSet with Enum keys/elements";
+       license = lib.licenses.bsd3;
++      maintainers = [ lib.maintainers.ilkecan ];
+     }
+   ) { };
  
-+  # Tests import containers internals which changed in containers-0.8
-+  # https://github.com/Mikolaj/enummapset/issues/28
-+  enummapset = appendPatches [
-+    (pkgs.fetchpatch {
-+      name = "enummapset-containers-0.8.patch";
-+      url = "https://github.com/Mikolaj/enummapset/commit/601e862fbf93cf03ed297016920fa0c0110a5e4c.patch";
-+      hash = "sha256-pxLW78lDB8ieoh0ZnR50NrZNUyTDkMaqzyy3V5PhlBo=";
-+    })
-+  ] super.enummapset;
-+
-   # Fails to compile with GHC 9.14 https://github.com/snoyberg/mono-traversable/pull/261
-   mono-traversable = dontCheck super.mono-traversable;
-   # doctests broke with GHC 9.14, something to do with error messages
