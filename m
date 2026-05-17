@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenASAR: Discord doesn't launch with it
-Date: Sun, 17 May 2026 19:19:13 +0000
-Message-ID: <521044.closed.1779045553@nixpkgs.nixlore.dev>
-In-Reply-To: <521044@nixpkgs.nixlore.dev>
-References: <521044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cometx: Add missing runtime dependencies
+Date: Sun, 17 May 2026 19:29:25 +0000
+Message-ID: <520976.merged.1779046165@nixpkgs.nixlore.dev>
+In-Reply-To: <520976@nixpkgs.nixlore.dev>
+References: <520976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521044
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520976
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e28cb70fbd13a6072c1f9ec9648e108fa510a72f.
