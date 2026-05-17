@@ -1,35 +1,17 @@
-From: "chemonke" <chemonke@pm.me>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.biopandas: fix numpy 2.4 compatibility
-Date: Sun, 17 May 2026 11:08:10 +0000
-Message-ID: <521225.patch.29da54e3707f@nixpkgs.nixlore.dev>
-In-Reply-To: <521225@nixpkgs.nixlore.dev>
-References: <521225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: deprecate
+Date: Sun, 17 May 2026 11:08:22 +0000
+Message-ID: <521074.c4470383043@nixpkgs.nixlore.dev>
+In-Reply-To: <521074@nixpkgs.nixlore.dev>
+References: <521074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521225/commits/29da54e3707f737aa8bda463bf2a4ff17b9edf34
-X-GitHub-Login: chemonke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521074#issuecomment-4470383043
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/biopandas/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+I made some more tests with some different configuration, and I couldn't make the blank template have a default template like what is suggested in the doc.
 
-diff --git a/pkgs/development/python-modules/biopandas/default.nix b/pkgs/development/python-modules/biopandas/default.nix
-index 98de452073da..a0359051aa20 100644
---- a/pkgs/development/python-modules/biopandas/default.nix
-+++ b/pkgs/development/python-modules/biopandas/default.nix
-@@ -22,6 +22,12 @@ buildPythonPackage rec {
-     hash = "sha256-dUeGjDDz9VA1NrFLGKy0ebaa+MU4c1tHi5YYkAspLRk=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace biopandas/mmtf/pandas_mmtf.py --replace-fail \
-+      'int(np.argwhere(np.array(model_indices) > ch_idx)[0]) + 1' \
-+      'int(np.argwhere(np.array(model_indices) > ch_idx)[0][0]) + 1'
-+  '';
-+
-   pythonRelaxDeps = [ "looseversion" ];
- 
-   build-system = [ setuptools ];
+This PR should be reopened
