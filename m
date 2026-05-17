@@ -1,52 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.charset-normaler: expose withMypyc flag
-Date: Sun, 17 May 2026 21:10:49 +0000
-Message-ID: <521373.patch.a9349934d2f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] fetchCargoVendor: break infinite recursion with ast-serialize
+Date: Sun, 17 May 2026 21:10:50 +0000
+Message-ID: <521373.patch.3ca34d25fce6@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/a9349934d2f581c60de5018b20bdaa33a9f65788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/3ca34d25fce6a6cf70a3284446ee2d96c6dbc558
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary to break the
-
-     fetch-cargo-vendor
-  -> ast-serialize
-  -> mypy
-  -> charset-normalizer
-  -> requests
-  -> fetch-cargo-vendor
-
-infinite recursion
+The ast-serialize package depends on fetchCargoVendor and is part of the
+bootstrap chain for requests.
 ---
- .../python-modules/charset-normalizer/default.nix            | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/build-support/rust/fetch-cargo-vendor.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-index 5137ceb0e83f..da6efe28e397 100644
---- a/pkgs/development/python-modules/charset-normalizer/default.nix
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -8,6 +8,7 @@
-   pytestCheckHook,
-   requests,
-   setuptools,
-+  withMypyc ? !isPyPy,
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+index 2802bf9e73f1..23c746921c57 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
++++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+@@ -3,7 +3,7 @@
+   stdenvNoCC,
+   runCommand,
+   writers,
+-  python3Packages,
++  python3,
+   cargo,
+   gitMinimal,
+   nix-prefetch-git,
+@@ -11,6 +11,16 @@
  }:
  
- buildPythonPackage rec {
-@@ -30,9 +31,9 @@ buildPythonPackage rec {
-   build-system = [
-     setuptools
-   ]
--  ++ lib.optional (!isPyPy) mypy;
-+  ++ lib.optional (withMypyc) mypy;
- 
--  env.CHARSET_NORMALIZER_USE_MYPYC = lib.optionalString (!isPyPy) "1";
-+  env.CHARSET_NORMALIZER_USE_MYPYC = lib.optionalString withMypyc "1";
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+ let
++  python = python3.override {
++    self = python;
++    packageOverrides = final: prev: {
++      # The ast-serialize package, a dependency for mypy, depends on
++      # fetchCargoVendor and is part of the bootstrap chain for requests.
++      charset-normalizer = prev.charset-normalizer.override { withMypyc = false; };
++    };
++  };
++  python3Packages = python.pkgs;
++
+   replaceWorkspaceValues = writers.writePython3Bin "replace-workspace-values" {
+     libraries = with python3Packages; [
+       tomli
