@@ -1,8 +1,8 @@
 From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Polonium removed but still supported by Plasma 6
-Date: Sun, 17 May 2026 01:56:37 +0000
-Message-ID: <520148.closed.1778982997@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2026 01:56:52 +0000
+Message-ID: <520148.closed.1778983012@nixpkgs.nixlore.dev>
 In-Reply-To: <520148@nixpkgs.nixlore.dev>
 References: <520148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
