@@ -1,17 +1,26 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
-Date: Sun, 17 May 2026 21:13:36 +0000
-Message-ID: <515962.c4472521617@nixpkgs.nixlore.dev>
-In-Reply-To: <515962@nixpkgs.nixlore.dev>
-References: <515962@nixpkgs.nixlore.dev>
+Subject: Re: Considering other JS runtimes for yt-dlp
+Date: Sun, 17 May 2026 21:16:20 +0000
+Message-ID: <515927.c4472528524@nixpkgs.nixlore.dev>
+In-Reply-To: <515927@nixpkgs.nixlore.dev>
+References: <515927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#issuecomment-4472521617
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515927#issuecomment-4472528524
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @uninsane Hope you don't mind me removing the PR from the queue, after giving a last look, I noticed the use of `rec`. I added a change request for it just now.
+> In my opinion node is a better choice here
 
-no problem! i'd assumed this dropped off your radar. i did check your earlier feedback had been applied before hitting 'merge', but next time i'll ping you before merging. i sometimes wish the merge queue had a feature like "merge this in 48hrs unless disabled" to ease these cases.
+deno is recommended by upstream https://github.com/yt-dlp/yt-dlp#strongly-recommended as @Mynacol already said and closure size is in my opinion not a good argument to change that.
+
+> also as I see now size of the node bundle maybe can be improved too as they have this:
+7.34 MiB simdjson.h
+
+If that is easily possible, yes sure.
+
+> I know nixos users already accustomed to cope with insane store sizes... but we can do better here.
+
+My system is 24 GB big and I usually have a close eye at new dependencies, especially dev outputs and usually intervene when things change and are added.
