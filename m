@@ -1,27 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gwenhywfar,libchipcard,aqbanking: migrate to by-name, add updateScript
-Date: Sun, 17 May 2026 08:30:37 +0000
-Message-ID: <517721.r4305082357@nixpkgs.nixlore.dev>
-In-Reply-To: <517721@nixpkgs.nixlore.dev>
-References: <517721@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rusty-v8 (deno, aarch64-linux)
+Date: Sun, 17 May 2026 14:55:13 +0000
+Message-ID: <517687.c4471112193@nixpkgs.nixlore.dev>
+In-Reply-To: <517687@nixpkgs.nixlore.dev>
+References: <517687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517721#pullrequestreview-4305082357
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517687#issuecomment-4471112193
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Again, it's a nit (which is why I'm approving anyway), but I'd still put the update script in a separate file at eg. `pkgs/by-name/aq/aqbanking/update.nix` and call that from the corresponding packages with parameters eg. like this:
-
-```nix
-passthru.updateScript = callPackage ../../aq/aqbanking/update.nix {
-  packageName = "gwenhywfar";
-};
-```
-
-This way we don't need to maintain the update script at three places.
-
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+PR in nixos-unstable, deno in hydra!!! thanks a lot for all the work :3
