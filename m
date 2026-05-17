@@ -1,33 +1,31 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] haskellPackages.postgres-websockets: remove obsolete override
-Date: Sun, 17 May 2026 14:03:12 +0000
-Message-ID: <521260.patch.b3d151a51ab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] haskell.packages.ghc914.ghc-trace-events: allow base >= 4.22
+Date: Sun, 17 May 2026 14:03:13 +0000
+Message-ID: <521260.patch.ffd5c0f686f1@nixpkgs.nixlore.dev>
 In-Reply-To: <521260@nixpkgs.nixlore.dev>
 References: <521260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260/commits/b3d151a51ab1eac16747ac4e5c56b2668336a2e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260/commits/ffd5c0f686f1d9cf85d40f897271ede10eae8527
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3db95aa5530c..d23139bd8034 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2568,10 +2568,6 @@ with haskellLib;
-   # https://github.com/brandonchinn178/tasty-autocollect/issues/54
-   tasty-autocollect = dontCheck super.tasty-autocollect;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+index 2361dd04a649..4c41486b5995 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+@@ -134,6 +134,8 @@ with haskellLib;
+     ] super.serialise
+   );
  
--  # 2026-07-17: jose < 0.13
--  # https://github.com/diogob/postgres-websockets/issues/116
--  postgres-websockets = doJailbreak super.postgres-websockets;
--
-   postgrest =
-     lib.pipe
-       (super.postgrest.overrideScope (
++  # https://github.com/maoe/ghc-trace-events/pull/17
++  ghc-trace-events = doJailbreak super.ghc-trace-events; # base < 4.22
+ 
+   ghc-exactprint_1_14_1_0 = addBuildDepends [
+     # cabal2nix drops conditional block: impl (ghc >= 9.14)
