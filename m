@@ -1,20 +1,17 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.14.48 -> 1.15.3
-Date: Sun, 17 May 2026 15:31:51 +0000
-Message-ID: <521278.c4471232126@nixpkgs.nixlore.dev>
-In-Reply-To: <521278@nixpkgs.nixlore.dev>
-References: <521278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport staging-26.05] libressl: add 4.3.1, remove unsupported 4.1.2, add myself as maintainer
+Date: Sun, 17 May 2026 15:33:11 +0000
+Message-ID: <521158.r4305659517@nixpkgs.nixlore.dev>
+In-Reply-To: <521158@nixpkgs.nixlore.dev>
+References: <521158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521278#issuecomment-4471232126
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521158#pullrequestreview-4305659517
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521278`
-Commit: `d3164d7321c59c87bbd8a6bb0176292453bf1ae6`
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
