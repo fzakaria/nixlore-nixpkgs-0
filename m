@@ -1,29 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hath-rust: 1.16.1 -> 1.17.0
-Date: Sun, 17 May 2026 16:44:40 +0000
-Message-ID: <521291.c4471479928@nixpkgs.nixlore.dev>
-In-Reply-To: <521291@nixpkgs.nixlore.dev>
-References: <521291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openclaw: 2026.5.7 -> 2026.5.12
+Date: Sun, 17 May 2026 16:45:13 +0000
+Message-ID: <521248.c4471483334@nixpkgs.nixlore.dev>
+In-Reply-To: <521248@nixpkgs.nixlore.dev>
+References: <521248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521291#issuecomment-4471479928
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248#issuecomment-4471483334
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 521248`
+Commit: [`7ebe7f71be184e6f9737c571e0fc88b179ddb1d5`](https://github.com/NixOS/nixpkgs/commit/7ebe7f71be184e6f9737c571e0fc88b179ddb1d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ebe7f71be184e6f9737c571e0fc88b179ddb1d5..pull/521248/head))
+Merge: [`b278116483dc050316262375ab1ce4a28dd72123`](https://github.com/NixOS/nixpkgs/commit/b278116483dc050316262375ab1ce4a28dd72123)
+
+Logs: https://github.com/0xaio/nixpkgs-review-gha/actions/runs/25996141389
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- openclaw
+
+  :white_check_mark: 1 package built:
+
+- rolldown
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- openclaw
+
+  :white_check_mark: 1 package built:
+
+- rolldown
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- openclaw
+
+  :white_check_mark: 1 package built:
+
+- rolldown
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- openclaw
+
+  :white_check_mark: 1 package built:
+
+- rolldown
