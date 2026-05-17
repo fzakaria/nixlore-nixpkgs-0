@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.coreapi: pin to setuptools_80
-Date: Sun, 17 May 2026 21:11:26 +0000
-Message-ID: <521373.patch.4143982e36f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.scales: pin to setuptools_80
+Date: Sun, 17 May 2026 21:11:27 +0000
+Message-ID: <521373.patch.b44ac20dfb04@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/4143982e36f38bc219d93fae4069f0b32ab5e1ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/b44ac20dfb04f54187e6a7dd95cdbfe83de341b2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/coreapi/default.nix | 4 ++--
+ pkgs/development/python-modules/scales/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coreapi/default.nix b/pkgs/development/python-modules/coreapi/default.nix
-index 7c810a0fb0c5..90c7c088308c 100644
---- a/pkgs/development/python-modules/coreapi/default.nix
-+++ b/pkgs/development/python-modules/coreapi/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/scales/default.nix b/pkgs/development/python-modules/scales/default.nix
+index e258bdf045f2..a0809ee2c5f3 100644
+--- a/pkgs/development/python-modules/scales/default.nix
++++ b/pkgs/development/python-modules/scales/default.nix
+@@ -5,7 +5,7 @@
+   pytestCheckHook,
+   fetchpatch2,
+   six,
 -  setuptools,
 +  setuptools_80,
-   django,
-   coreschema,
-   itypes,
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     hash = "sha256-nNUzQbBaT7woI3fmvPvIM0SVDnt4iC2rQ9bDgUeFzLA=";
-   };
+ }:
+ 
+ buildPythonPackage rec {
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     done;
+   '';
  
 -  build-system = [ setuptools ];
 +  build-system = [ setuptools_80 ];
  
-   dependencies = [
-     django
+   dependencies = [ six ];
+ 
