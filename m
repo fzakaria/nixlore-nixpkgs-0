@@ -1,39 +1,66 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kuma: 2.12.3 -> 2.13.6
-Date: Sun, 17 May 2026 11:07:09 +0000
-Message-ID: <521224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kuma: 2.12.3 -> 2.13.6
+Date: Sun, 17 May 2026 11:07:10 +0000
+Message-ID: <521224.patch.4a6121c4fd93@nixpkgs.nixlore.dev>
+In-Reply-To: <521224@nixpkgs.nixlore.dev>
+References: <521224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521224/commits/4a6121c4fd93b8a1936599902ba118ca17c58202
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update kuma to 2.13.6
-
-Change tag format and patch go version (1.26.3 is not yet available)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/` (tried kumactl config changes).
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521224
-base-commit: 2438eda940252dc1bd2e1b26b2179fd4143e5744
+ .../networking/cluster/kuma/default.nix        | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
+index a2d3ff4d459e..aa222b22873f 100644
+--- a/pkgs/applications/networking/cluster/kuma/default.nix
++++ b/pkgs/applications/networking/cluster/kuma/default.nix
+@@ -17,17 +17,21 @@
+ 
+ buildGoModule rec {
+   inherit pname;
+-  version = "2.12.3";
++  version = "2.13.6";
+   tags = lib.optionals enableGateway [ "gateway" ];
+ 
+   src = fetchFromGitHub {
+     owner = "kumahq";
+     repo = "kuma";
+-    tag = version;
+-    hash = "sha256-C/q3fCcMMnqjXeoO/t/YOKHLq8HDNfF+x75nCcjwwvE=";
++    tag = "v${version}";
++    hash = "sha256-oA6yN369Ndkm4+B15RnFXPGRFVFhKwGRunMGHZ1DZKo=";
+   };
+ 
+-  vendorHash = "sha256-KgZYKopW+FOdwBIGxa2RLiEbefZ/1vAhcsWtcYhgdFs=";
++  vendorHash = "sha256-f8FBx4ODzJHk7CwRCZ7Ot/YUEGrLQVx/a22X1vWj3kQ=";
++
++  postPatch = ''
++    substituteInPlace go.mod --replace-fail "go 1.26.3" "go 1.26.2"
++  '';
+ 
+   # no test files
+   doCheck = false;
+@@ -55,14 +59,14 @@ buildGoModule rec {
+ 
+   ldflags =
+     let
+-      prefix = "github.com/kumahq/kuma/pkg/version";
++      prefix = "github.com/kumahq/kuma/v2/pkg/version";
+     in
+     [
+       "-s"
+       "-w"
+       "-X ${prefix}.version=${version}"
+-      "-X ${prefix}.gitTag=${version}"
+-      "-X ${prefix}.gitCommit=${version}"
++      "-X ${prefix}.gitTag=v${version}"
++      "-X ${prefix}.gitCommit=v${version}"
+       "-X ${prefix}.buildDate=${version}"
+     ];
+ 
