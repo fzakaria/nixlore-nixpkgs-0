@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hath-rust: 1.16.1 -> 1.17.0
-Date: Sun, 17 May 2026 16:50:50 +0000
-Message-ID: <521296.patch.c3eca25ab66a@nixpkgs.nixlore.dev>
-In-Reply-To: <521296@nixpkgs.nixlore.dev>
-References: <521296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] kernel updates for 2026-05-17
+Date: Sun, 17 May 2026 16:50:57 +0000
+Message-ID: <521297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521296/commits/c3eca25ab66a09c17aac0b72b45723d90abad992
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521297
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce0f43e3c631abf3496c67e4a2bbbbde70dd4674)
----
- pkgs/by-name/ha/hath-rust/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- **linux_7_0: 7.0.8 -> 7.0.9**
+- **linux_6_18: 6.18.31 -> 6.18.32**
+- **linux_6_12: 6.12.89 -> 6.12.90**
+- **linux_6_6: 6.6.139 -> 6.6.140**
 
-diff --git a/pkgs/by-name/ha/hath-rust/package.nix b/pkgs/by-name/ha/hath-rust/package.nix
-index 55494c313376..711e4b79c63b 100644
---- a/pkgs/by-name/ha/hath-rust/package.nix
-+++ b/pkgs/by-name/ha/hath-rust/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hath-rust";
--  version = "1.16.1";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "james58899";
-     repo = "hath-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pRaheUWEbd2ClDxt5GDE0LF2xa+GU2/UnzZF/nH7DKc=";
-+    hash = "sha256-X27YlTDviX8F5gZK+CV3DvLKwDCW3MyWeHAWbju2UnE=";
-   };
- 
--  cargoHash = "sha256-vndJckLMbu0bO5WLUtzX88xrb/SKRm3TwEfrV3S0bCU=";
-+  cargoHash = "sha256-luXAi6JotliI0bUaXEv6qNv4hgYG/3dM8Jk/42aH7kk=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521297
+base-commit: 967217fbb6de96aa006d587d49470b9b2ed5a82d
