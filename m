@@ -1,39 +1,50 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dippi: 4.2.0 -> 5.0.2
-Date: Sun, 17 May 2026 07:07:01 +0000
-Message-ID: <521174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dippi: 4.2.0 -> 5.0.2
+Date: Sun, 17 May 2026 07:07:02 +0000
+Message-ID: <521174.patch.b59a7ac1dbc0@nixpkgs.nixlore.dev>
+In-Reply-To: <521174@nixpkgs.nixlore.dev>
+References: <521174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521174/commits/b59a7ac1dbc0f2736251f1b1307c9e3e82e64adb
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 5.0.2
-
-Add blueprint-compiler dependency
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521174
-base-commit: f9710d15003bad7a6ed5f1c14229164fac2f1458
+ pkgs/by-name/di/dippi/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/di/dippi/package.nix b/pkgs/by-name/di/dippi/package.nix
+index 8f601fddf0d9..138dfe7ffc7a 100644
+--- a/pkgs/by-name/di/dippi/package.nix
++++ b/pkgs/by-name/di/dippi/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  blueprint-compiler,
+   meson,
+   ninja,
+   pkg-config,
+@@ -16,16 +17,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dippi";
+-  version = "4.2.0";
++  version = "5.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "cassidyjames";
+     repo = "dippi";
+     rev = finalAttrs.version;
+-    hash = "sha256-iA7ymByLVrkOatW4Y79pGV7GhlS8G2gHY6PHpOfMq8g=";
++    hash = "sha256-PfJp4DOM4uaDaKMYeLS70LA00mCeW/jaLmduJ1Wej4k=";
+   };
+ 
+   nativeBuildInputs = [
++    blueprint-compiler
+     meson
+     ninja
+     vala
