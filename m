@@ -1,1160 +1,442 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fnv-hash-fast: 2.0.2 -> 2.0.3
-Date: Sun, 17 May 2026 14:21:33 +0000
-Message-ID: <521257.c4470965267@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2026 14:22:26 +0000
+Message-ID: <521257.c4470969045@nixpkgs.nixlore.dev>
 In-Reply-To: <521257@nixpkgs.nixlore.dev>
 References: <521257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521257#issuecomment-4470965267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521257#issuecomment-4470969045
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+copying path '/nix/store/1gazrl8fvjknwhhq54zk42fghpd88d96-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/z23ndxvmwjy1h918rmbixkkrvsymyjv4-python3.14-aiohomematic-test-support-2026.4.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/ydahhr8vayk5ndipwp4ch0r86fp1lkvz-manifest-check-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2' from 'https://build1.darmstadt.ccc.de'...
+copying path '/nix/store/cizyih2mkz83mr7mhp5pnngxk6an49an-python3.14-aiohomematic-2026.4.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/n4svr8jg1y6x1vhz81m8fq4ymglpiba0-python3.14-aiohomematic-config-2026.4.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/8rw6fmz4i0pqn84ijlfsflx9r6afrm91-python3.14-pytest-homeassistant-custom-component-0.13.331' from 'https://build1.darmstadt.ccc.de'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing manifest-check-hook
+Using manifestCheckPhase
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+unpacking source archive /nix/store/1gazrl8fvjknwhhq54zk42fghpd88d96-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tests/test_week_profile_sensor.py"
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/d8las0qplvj3qz7ii74ng0xkqfbgmv1d-python3.14-SukramJ-homematicip_local-2.6.0
+checking for references to /build/ in /nix/store/d8las0qplvj3qz7ii74ng0xkqfbgmv1d-python3.14-SukramJ-homematicip_local-2.6.0...
+patching script interpreter paths in /nix/store/d8las0qplvj3qz7ii74ng0xkqfbgmv1d-python3.14-SukramJ-homematicip_local-2.6.0
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Running phase: manifestCheckPhase
+Executing manifestCheckPhase
+Checking manifests ./custom_components/homematicip_local/manifest.json
+Finished executing manifestCheckPhase
+Running phase: pytestCheckPhase
+Executing pytestCheckPhase
+pytest flags: -m pytest -k not\ \(test_async_validate_config_and_get_system_information\)
+============================= test session starts ==============================
+platform linux -- Python 3.14.3, pytest-9.0.2, pluggy-1.6.0
+rootdir: /build/source
+configfile: pyproject.toml
+testpaths: tests
+plugins: homeassistant-custom-component-0.13.331, anyio-4.13.0, asyncio-1.3.0, socket-0.7.0, requests-mock-1.12.1, respx-0.22.0, syrupy-5.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 552 items / 1 deselected / 551 selected                              
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+tests/contract/test_set_schedule_service_contract.py ................... [  3%]
+...                                                                      [  3%]
+tests/test_backup.py ..........................                          [  8%]
+tests/test_binary_sensor.py ..                                           [  9%]
+tests/test_check_flow_translations.py ..................                 [ 12%]
+tests/test_climate_schedule_services.py ........                         [ 13%]
+tests/test_config_flow.py .............................................. [ 22%]
+............................E.                                           [ 27%]
+tests/test_device_action.py ...                                          [ 27%]
+tests/test_device_trigger.py ...                                         [ 28%]
+tests/test_diagnostics.py .                                              [ 28%]
+tests/test_entity_helper.py ......                                       [ 29%]
+tests/test_init.py ........                                              [ 31%]
+tests/test_init_extra.py ....                                            [ 31%]
+tests/test_light.py .................................................... [ 41%]
+.............................                                            [ 46%]
+tests/test_logbook.py ........                                           [ 48%]
+tests/test_mqtt.py ....                                                  [ 48%]
+tests/test_panel.py ......                                               [ 49%]
+tests/test_repairs.py ..                                                 [ 50%]
+tests/test_schedule_ccu_raw_data.py ..............                       [ 52%]
+tests/test_schedule_end_to_end.py ..........                             [ 54%]
+tests/test_sensor.py ..                                                  [ 54%]
+tests/test_services.py ..                                                [ 55%]
+tests/test_services_handlers.py ........................................ [ 62%]
+...............                                                          [ 65%]
+tests/test_set_schedule_service.py .........                             [ 66%]
+tests/test_smoke.py .                                                    [ 67%]
+tests/test_support.py ...........                                        [ 69%]
+tests/test_switch.py ..                                                  [ 69%]
+tests/test_update.py ................................................... [ 78%]
+....                                                                     [ 79%]
+tests/test_websocket_api.py ............................................ [ 87%]
+...............................                                          [ 93%]
+tests/test_websocket_api_panel.py .............................          [ 98%]
+tests/test_week_profile_sensor.py .........                              [100%]
 
-Command: `nixpkgs-review pr 521257`
-Commit: `fd223ce7b3e5b4a47da6fd0634ad2d276d236cee`
+==================================== ERRORS ====================================
+_________ ERROR at teardown of TestReauthFlow.test_reauth_flow_success _________
 
----
-### `x86_64-linux`
+expected_lingering_tasks = False, expected_lingering_timers = False
 
-  :x: 3 packages failed to build:
+    @pytest_asyncio.fixture(autouse=True)
+    def verify_cleanup(
+        expected_lingering_tasks: bool,
+        expected_lingering_timers: bool,
+    ) -> Generator[None]:
+        """Verify that the test has cleaned up resources correctly.
+    
+        This fixture requires the event loop to be stopped.
+        It therefore cannot be an async fixture.
+    
+        Use @pytest_asyncio.fixture to make sure the correct event loop is set
+        regardless before calling the fixture.
+        """
+        event_loop = asyncio.get_event_loop()
+        threads_before = frozenset(threading.enumerate())
+        tasks_before = asyncio.all_tasks(event_loop)
+        yield
+    
+        event_loop.run_until_complete(event_loop.shutdown_default_executor())
+    
+        if len(INSTANCES) >= 2:
+            count = len(INSTANCES)
+            for inst in INSTANCES:
+                inst.stop()
+            pytest.exit(f"Detected non stopped instances ({count}), aborting test run")
+    
+        # Warn and clean-up lingering tasks and timers
+        # before moving on to the next test.
+        tasks = asyncio.all_tasks(event_loop) - tasks_before
+        for task in tasks:
+            if expected_lingering_tasks:
+                _LOGGER.warning("Lingering task after test %r", task)
+            else:
+                pytest.fail(f"Lingering task after test {task!r}")
+            task.cancel()
+        if tasks:
+            event_loop.run_until_complete(asyncio.wait(tasks))
+    
+        for handle in get_scheduled_timer_handles(event_loop):
+            if not handle.cancelled():
+                with long_repr_strings():
+                    if expected_lingering_timers:
+                        _LOGGER.warning("Lingering timer after test %r", handle)
+                    elif handle._args and isinstance(job := handle._args[-1], HassJob):
+                        if job.cancel_on_shutdown:
+                            continue
+                        pytest.fail(f"Lingering timer after job {job!r}")
+                    else:
+                        pytest.fail(f"Lingering timer after test {handle!r}")
+                    handle.cancel()
+    
+        # Verify no threads where left behind.
+        threads = frozenset(threading.enumerate()) - threads_before
+        for thread in threads:
+            assert (
+                isinstance(thread, threading._DummyThread)
+                or thread.name.startswith("waitpid-")
+                or "_run_safe_shutdown_loop" in thread.name
+            )
+    
+        try:
+            # Verify the default time zone has been restored
+            assert dt_util.DEFAULT_TIME_ZONE is datetime.UTC
+        finally:
+            # Restore the default time zone to not break subsequent tests
+            dt_util.DEFAULT_TIME_ZONE = datetime.UTC
+    
+        try:
+            # Verify respx.mock has been cleaned up
+            assert not respx.mock.routes, (
+                "respx.mock routes not cleaned up, maybe the test needs to be decorated with @respx.mock"
+            )
+        finally:
+            # Clear mock routes not break subsequent tests
+            respx.mock.clear()
+    
+        try:
+            # Verify no socket connections were attempted
+>           assert not HASocketBlockedError.instances, "the test opens sockets"
+E           AssertionError: the test opens sockets
+E           assert not [HASocketBlockedError('A test tried to use socket.socket.')]
+E            +  where [HASocketBlockedError('A test tried to use socket.socket.')] = HASocketBlockedError.instances
 
-- home-assistant-custom-components.homematicip_local
-- home-assistant-custom-components.mypyllant
-- home-assistant-custom-components.yandex-station
+/nix/store/8rw6fmz4i0pqn84ijlfsflx9r6afrm91-python3.14-pytest-homeassistant-custom-component-0.13.331/lib/python3.14/site-packages/pytest_homeassistant_custom_component/plugins.py:468: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+INFO:homeassistant.loader:Loaded homeassistant from homeassistant.components.homeassistant
+------------------------------ Captured log setup ------------------------------
+INFO     homeassistant.loader:loader.py:785 Loaded homeassistant from homeassistant.components.homeassistant
+----------------------------- Captured stderr call -----------------------------
+INFO:homeassistant.loader:Loaded homematicip_local from custom_components.homematicip_local
+WARNING:homeassistant.loader:We found a custom integration homematicip_local which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO:homeassistant.setup:Setting up homematicip_local
+INFO:custom_components.homematicip_local:Migration to version 17 successful
+ERROR:homeassistant.config_entries:Error setting up entry Mock Title for homematicip_local
+Traceback (most recent call last):
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/config_entries.py", line 787, in __async_setup_with_context
+    result = await component.async_setup_entry(hass, self)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/__init__.py", line 166, in async_setup_entry
+    control = await ControlConfig(
+              ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    ).create_control_unit()
+    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 1173, in create_control_unit
+    return await ControlUnit.async_create(control_config=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 180, in async_create
+    central = await control_config.create_central()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 1140, in create_central
+    client_session=aiohttp_client.async_get_clientsession(self.hass),
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 230, in async_get_clientsession
+    session = _async_create_clientsession(
+        hass,
+    ...<3 lines>...
+        ssl_cipher=ssl_cipher,
+    )
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 293, in _async_create_clientsession
+    connector=_async_get_connector(hass, verify_ssl, family, ssl_cipher),
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 479, in _async_get_connector
+    resolver=_async_get_or_create_resolver(hass),
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/singleton.py", line 56, in wrapped
+    hass.data[data_key] = func(hass)
+                          ~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 496, in _async_get_or_create_resolver
+    resolver = _async_make_resolver(hass)
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 507, in _async_make_resolver
+    return HassAsyncDNSResolver(async_zeroconf=zeroconf.async_get_async_zeroconf(hass))
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/components/zeroconf/__init__.py", line 87, in async_get_async_zeroconf
+    return _async_get_instance(hass)
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/components/zeroconf/__init__.py", line 94, in _async_get_instance
+    zeroconf = HaZeroconf(**_async_get_zc_args(hass))
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_core.py", line 182, in __init__
+    listen_socket, respond_sockets = create_sockets(interfaces, unicast, ip_version, apple_p2p=apple_p2p)
+                                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_utils/net.py", line 451, in create_sockets
+    listen_socket = new_socket(bind_addr=("",), ip_version=ip_version, apple_p2p=apple_p2p)
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_utils/net.py", line 275, in new_socket
+    s = socket.socket(socket_family, socket.SOCK_DGRAM)
+  File "/nix/store/2a9kpdd7iv6j2ys7fjhxk761g9q0fx3m-python3.14-pytest-socket-0.7.0/lib/python3.14/site-packages/pytest_socket.py", line 89, in __new__
+    raise SocketBlockedError()
+pytest_homeassistant_custom_component.plugins.HASocketBlockedError: A test tried to use socket.socket.
+------------------------------ Captured log call -------------------------------
+INFO     homeassistant.loader:loader.py:785 Loaded homematicip_local from custom_components.homematicip_local
+WARNING  homeassistant.loader:loader.py:700 We found a custom integration homematicip_local which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO     homeassistant.setup:setup.py:393 Setting up homematicip_local
+INFO     custom_components.homematicip_local:__init__.py:444 Migration to version 17 successful
+ERROR    homeassistant.config_entries:config_entries.py:888 Error setting up entry Mock Title for homematicip_local
+Traceback (most recent call last):
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/config_entries.py", line 787, in __async_setup_with_context
+    result = await component.async_setup_entry(hass, self)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/__init__.py", line 166, in async_setup_entry
+    control = await ControlConfig(
+              ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    ).create_control_unit()
+    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 1173, in create_control_unit
+    return await ControlUnit.async_create(control_config=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 180, in async_create
+    central = await control_config.create_central()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 1140, in create_central
+    client_session=aiohttp_client.async_get_clientsession(self.hass),
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 230, in async_get_clientsession
+    session = _async_create_clientsession(
+        hass,
+    ...<3 lines>...
+        ssl_cipher=ssl_cipher,
+    )
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 293, in _async_create_clientsession
+    connector=_async_get_connector(hass, verify_ssl, family, ssl_cipher),
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 479, in _async_get_connector
+    resolver=_async_get_or_create_resolver(hass),
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/singleton.py", line 56, in wrapped
+    hass.data[data_key] = func(hass)
+                          ~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 496, in _async_get_or_create_resolver
+    resolver = _async_make_resolver(hass)
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 507, in _async_make_resolver
+    return HassAsyncDNSResolver(async_zeroconf=zeroconf.async_get_async_zeroconf(hass))
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/components/zeroconf/__init__.py", line 87, in async_get_async_zeroconf
+    return _async_get_instance(hass)
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/components/zeroconf/__init__.py", line 94, in _async_get_instance
+    zeroconf = HaZeroconf(**_async_get_zc_args(hass))
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_core.py", line 182, in __init__
+    listen_socket, respond_sockets = create_sockets(interfaces, unicast, ip_version, apple_p2p=apple_p2p)
+                                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_utils/net.py", line 451, in create_sockets
+    listen_socket = new_socket(bind_addr=("",), ip_version=ip_version, apple_p2p=apple_p2p)
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_utils/net.py", line 275, in new_socket
+    s = socket.socket(socket_family, socket.SOCK_DGRAM)
+  File "/nix/store/2a9kpdd7iv6j2ys7fjhxk761g9q0fx3m-python3.14-pytest-socket-0.7.0/lib/python3.14/site-packages/pytest_socket.py", line 89, in __new__
+    raise SocketBlockedError()
+pytest_homeassistant_custom_component.plugins.HASocketBlockedError: A test tried to use socket.socket.
+--------------------------- Captured stderr teardown ---------------------------
+ERROR:pytest_homeassistant_custom_component.plugins:Socket opened during test
+Traceback (most recent call last):
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/config_entries.py", line 787, in __async_setup_with_context
+    result = await component.async_setup_entry(hass, self)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/__init__.py", line 166, in async_setup_entry
+    control = await ControlConfig(
+              ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    ).create_control_unit()
+    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 1173, in create_control_unit
+    return await ControlUnit.async_create(control_config=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 180, in async_create
+    central = await control_config.create_central()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 1140, in create_central
+    client_session=aiohttp_client.async_get_clientsession(self.hass),
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 230, in async_get_clientsession
+    session = _async_create_clientsession(
+        hass,
+    ...<3 lines>...
+        ssl_cipher=ssl_cipher,
+    )
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 293, in _async_create_clientsession
+    connector=_async_get_connector(hass, verify_ssl, family, ssl_cipher),
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 479, in _async_get_connector
+    resolver=_async_get_or_create_resolver(hass),
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/singleton.py", line 56, in wrapped
+    hass.data[data_key] = func(hass)
+                          ~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 496, in _async_get_or_create_resolver
+    resolver = _async_make_resolver(hass)
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 507, in _async_make_resolver
+    return HassAsyncDNSResolver(async_zeroconf=zeroconf.async_get_async_zeroconf(hass))
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/components/zeroconf/__init__.py", line 87, in async_get_async_zeroconf
+    return _async_get_instance(hass)
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/components/zeroconf/__init__.py", line 94, in _async_get_instance
+    zeroconf = HaZeroconf(**_async_get_zc_args(hass))
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_core.py", line 182, in __init__
+    listen_socket, respond_sockets = create_sockets(interfaces, unicast, ip_version, apple_p2p=apple_p2p)
+                                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_utils/net.py", line 451, in create_sockets
+    listen_socket = new_socket(bind_addr=("",), ip_version=ip_version, apple_p2p=apple_p2p)
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_utils/net.py", line 275, in new_socket
+    s = socket.socket(socket_family, socket.SOCK_DGRAM)
+  File "/nix/store/2a9kpdd7iv6j2ys7fjhxk761g9q0fx3m-python3.14-pytest-socket-0.7.0/lib/python3.14/site-packages/pytest_socket.py", line 89, in __new__
+    raise SocketBlockedError()
+pytest_homeassistant_custom_component.plugins.HASocketBlockedError: A test tried to use socket.socket.
+---------------------------- Captured log teardown -----------------------------
+ERROR    pytest_homeassistant_custom_component.plugins:plugins.py:471 Socket opened during test
+Traceback (most recent call last):
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/config_entries.py", line 787, in __async_setup_with_context
+    result = await component.async_setup_entry(hass, self)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/__init__.py", line 166, in async_setup_entry
+    control = await ControlConfig(
+              ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    ).create_control_unit()
+    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 1173, in create_control_unit
+    return await ControlUnit.async_create(control_config=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 180, in async_create
+    central = await control_config.create_central()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/custom_components/homematicip_local/control_unit.py", line 1140, in create_central
+    client_session=aiohttp_client.async_get_clientsession(self.hass),
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 230, in async_get_clientsession
+    session = _async_create_clientsession(
+        hass,
+    ...<3 lines>...
+        ssl_cipher=ssl_cipher,
+    )
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 293, in _async_create_clientsession
+    connector=_async_get_connector(hass, verify_ssl, family, ssl_cipher),
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 479, in _async_get_connector
+    resolver=_async_get_or_create_resolver(hass),
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/singleton.py", line 56, in wrapped
+    hass.data[data_key] = func(hass)
+                          ~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 496, in _async_get_or_create_resolver
+    resolver = _async_make_resolver(hass)
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/helpers/aiohttp_client.py", line 507, in _async_make_resolver
+    return HassAsyncDNSResolver(async_zeroconf=zeroconf.async_get_async_zeroconf(hass))
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/components/zeroconf/__init__.py", line 87, in async_get_async_zeroconf
+    return _async_get_instance(hass)
+  File "/nix/store/niqs985q0hmbfrk5qq677bsw41d1jax1-homeassistant-2026.5.2/lib/python3.14/site-packages/homeassistant/components/zeroconf/__init__.py", line 94, in _async_get_instance
+    zeroconf = HaZeroconf(**_async_get_zc_args(hass))
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_core.py", line 182, in __init__
+    listen_socket, respond_sockets = create_sockets(interfaces, unicast, ip_version, apple_p2p=apple_p2p)
+                                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_utils/net.py", line 451, in create_sockets
+    listen_socket = new_socket(bind_addr=("",), ip_version=ip_version, apple_p2p=apple_p2p)
+  File "/nix/store/2g8zshhdwns9jnx8g1vf5sppz7v4hzx0-python3.14-zeroconf-0.148.0/lib/python3.14/site-packages/zeroconf/_utils/net.py", line 275, in new_socket
+    s = socket.socket(socket_family, socket.SOCK_DGRAM)
+  File "/nix/store/2a9kpdd7iv6j2ys7fjhxk761g9q0fx3m-python3.14-pytest-socket-0.7.0/lib/python3.14/site-packages/pytest_socket.py", line 89, in __new__
+    raise SocketBlockedError()
+pytest_homeassistant_custom_component.plugins.HASocketBlockedError: A test tried to use socket.socket.
+=============================== warnings summary ===============================
+tests/helper.py:177
+  /build/source/tests/helper.py:177: SyntaxWarning: 'return' in a 'finally' block
+    return data_point
 
-  :white_check_mark: 1125 packages built:
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_config_flow.py::TestReauthFlow::test_reauth_flow_success - AssertionError: the test opens sockets
+====== 551 passed, 1 deselected, 1 warning, 1 error in 117.82s (0:01:57) =======
+```
+cc @dotlambda
 
-- home-assistant
-- home-assistant-custom-components.auth_oidc
-- home-assistant-custom-components.blueprints-updater
-- home-assistant-custom-components.dreo
-- home-assistant-custom-components.elegoo_printer
-- home-assistant-custom-components.frigate
-- home-assistant-custom-components.gtfs-realtime
-- home-assistant-custom-components.hass_web_proxy
-- home-assistant-custom-components.midea_ac
-- home-assistant-custom-components.mitsubishi
-- home-assistant-custom-components.moonraker
-- home-assistant-custom-components.octopus_energy
-- home-assistant-custom-components.openplantbook
-- home-assistant-custom-components.oref_alert
-- home-assistant-custom-components.pirate-weather
-- home-assistant-custom-components.plant
-- home-assistant-custom-components.powercalc
-- home-assistant-custom-components.simple_pid_controller
-- home-assistant-custom-components.sleep_as_android_mqtt
-- home-assistant-custom-components.spook
-- home-assistant-custom-components.thewatchman
-- home-assistant-custom-components.waste_collection_schedule
-- home-assistant.dist
-- python313Packages.fnv-hash-fast
-- python313Packages.fnv-hash-fast.dist
-- python314Packages.fnv-hash-fast
-- python314Packages.fnv-hash-fast.dist
-- python314Packages.homeassistant-stubs
-- python314Packages.homeassistant-stubs.dist
-- tests.home-assistant-components.abode
-- tests.home-assistant-components.acaia
-- tests.home-assistant-components.accuweather
-- tests.home-assistant-components.acmeda
-- tests.home-assistant-components.actron_air
-- tests.home-assistant-components.adax
-- tests.home-assistant-components.adguard
-- tests.home-assistant-components.advantage_air
-- tests.home-assistant-components.aemet
-- tests.home-assistant-components.aftership
-- tests.home-assistant-components.agent_dvr
-- tests.home-assistant-components.ai_task
-- tests.home-assistant-components.air_quality
-- tests.home-assistant-components.airgradient
-- tests.home-assistant-components.airly
-- tests.home-assistant-components.airnow
-- tests.home-assistant-components.airobot
-- tests.home-assistant-components.airos
-- tests.home-assistant-components.airpatrol
-- tests.home-assistant-components.airq
-- tests.home-assistant-components.airthings
-- tests.home-assistant-components.airthings_ble
-- tests.home-assistant-components.airtouch4
-- tests.home-assistant-components.airtouch5
-- tests.home-assistant-components.airvisual
-- tests.home-assistant-components.airvisual_pro
-- tests.home-assistant-components.airzone
-- tests.home-assistant-components.airzone_cloud
-- tests.home-assistant-components.aladdin_connect
-- tests.home-assistant-components.alarm_control_panel
-- tests.home-assistant-components.alarmdecoder
-- tests.home-assistant-components.alert
-- tests.home-assistant-components.alexa
-- tests.home-assistant-components.alexa_devices
-- tests.home-assistant-components.altruist
-- tests.home-assistant-components.amberelectric
-- tests.home-assistant-components.ambient_network
-- tests.home-assistant-components.ambient_station
-- tests.home-assistant-components.analytics
-- tests.home-assistant-components.analytics_insights
-- tests.home-assistant-components.android_ip_webcam
-- tests.home-assistant-components.androidtv
-- tests.home-assistant-components.androidtv_remote
-- tests.home-assistant-components.anglian_water
-- tests.home-assistant-components.anova
-- tests.home-assistant-components.anthemav
-- tests.home-assistant-components.anthropic
-- tests.home-assistant-components.aosmith
-- tests.home-assistant-components.apache_kafka
-- tests.home-assistant-components.apcupsd
-- tests.home-assistant-components.api
-- tests.home-assistant-components.apple_tv
-- tests.home-assistant-components.application_credentials
-- tests.home-assistant-components.apprise
-- tests.home-assistant-components.aprilaire
-- tests.home-assistant-components.aprs
-- tests.home-assistant-components.apsystems
-- tests.home-assistant-components.aquacell
-- tests.home-assistant-components.aranet
-- tests.home-assistant-components.arcam_fmj
-- tests.home-assistant-components.arve
-- tests.home-assistant-components.assist_pipeline
-- tests.home-assistant-components.assist_satellite
-- tests.home-assistant-components.asuswrt
-- tests.home-assistant-components.atag
-- tests.home-assistant-components.aurora
-- tests.home-assistant-components.aurora_abb_powerone
-- tests.home-assistant-components.aussie_broadband
-- tests.home-assistant-components.autarco
-- tests.home-assistant-components.auth
-- tests.home-assistant-components.automation
-- tests.home-assistant-components.autoskope
-- tests.home-assistant-components.awair
-- tests.home-assistant-components.axis
-- tests.home-assistant-components.azure_data_explorer
-- tests.home-assistant-components.azure_devops
-- tests.home-assistant-components.azure_event_hub
-- tests.home-assistant-components.azure_storage
-- tests.home-assistant-components.backblaze_b2
-- tests.home-assistant-components.backup
-- tests.home-assistant-components.baf
-- tests.home-assistant-components.balboa
-- tests.home-assistant-components.bang_olufsen
-- tests.home-assistant-components.battery
-- tests.home-assistant-components.bayesian
-- tests.home-assistant-components.binary_sensor
-- tests.home-assistant-components.blackbird
-- tests.home-assistant-components.blebox
-- tests.home-assistant-components.blink
-- tests.home-assistant-components.blue_current
-- tests.home-assistant-components.bluemaestro
-- tests.home-assistant-components.blueprint
-- tests.home-assistant-components.bluesound
-- tests.home-assistant-components.bluetooth
-- tests.home-assistant-components.bluetooth_adapters
-- tests.home-assistant-components.bluetooth_le_tracker
-- tests.home-assistant-components.bmw_connected_drive
-- tests.home-assistant-components.bond
-- tests.home-assistant-components.bosch_alarm
-- tests.home-assistant-components.bosch_shc
-- tests.home-assistant-components.brands
-- tests.home-assistant-components.braviatv
-- tests.home-assistant-components.bring
-- tests.home-assistant-components.broadlink
-- tests.home-assistant-components.brother
-- tests.home-assistant-components.brottsplatskartan
-- tests.home-assistant-components.brunt
-- tests.home-assistant-components.bryant_evolution
-- tests.home-assistant-components.bsblan
-- tests.home-assistant-components.bthome
-- tests.home-assistant-components.buienradar
-- tests.home-assistant-components.button
-- tests.home-assistant-components.caldav
-- tests.home-assistant-components.calendar
-- tests.home-assistant-components.cambridge_audio
-- tests.home-assistant-components.camera
-- tests.home-assistant-components.canary
-- tests.home-assistant-components.casper_glow
-- tests.home-assistant-components.cast
-- tests.home-assistant-components.ccm15
-- tests.home-assistant-components.cert_expiry
-- tests.home-assistant-components.chacon_dio
-- tests.home-assistant-components.chess_com
-- tests.home-assistant-components.citybikes
-- tests.home-assistant-components.clicksend_tts
-- tests.home-assistant-components.climate
-- tests.home-assistant-components.cloud
-- tests.home-assistant-components.cloudflare
-- tests.home-assistant-components.co2signal
-- tests.home-assistant-components.coinbase
-- tests.home-assistant-components.color_extractor
-- tests.home-assistant-components.comelit
-- tests.home-assistant-components.comfoconnect
-- tests.home-assistant-components.command_line
-- tests.home-assistant-components.compensation
-- tests.home-assistant-components.compit
-- tests.home-assistant-components.concord232
-- tests.home-assistant-components.config
-- tests.home-assistant-components.configurator
-- tests.home-assistant-components.control4
-- tests.home-assistant-components.conversation
-- tests.home-assistant-components.cookidoo
-- tests.home-assistant-components.coolmaster
-- tests.home-assistant-components.counter
-- tests.home-assistant-components.cover
-- tests.home-assistant-components.cpuspeed
-- tests.home-assistant-components.crownstone
-- tests.home-assistant-components.cync
-- tests.home-assistant-components.daikin
-- tests.home-assistant-components.datadog
-- tests.home-assistant-components.date
-- tests.home-assistant-components.datetime
-- tests.home-assistant-components.deako
-- tests.home-assistant-components.debugpy
-- tests.home-assistant-components.deconz
-- tests.home-assistant-components.decora_wifi
-- tests.home-assistant-components.default_config
-- tests.home-assistant-components.deluge
-- tests.home-assistant-components.demo
-- tests.home-assistant-components.denon_rs232
-- tests.home-assistant-components.denonavr
-- tests.home-assistant-components.derivative
-- tests.home-assistant-components.devialet
-- tests.home-assistant-components.device_automation
-- tests.home-assistant-components.device_sun_light_trigger
-- tests.home-assistant-components.device_tracker
-- tests.home-assistant-components.devolo_home_control
-- tests.home-assistant-components.devolo_home_network
-- tests.home-assistant-components.dexcom
-- tests.home-assistant-components.dhcp
-- tests.home-assistant-components.diagnostics
-- tests.home-assistant-components.dialogflow
-- tests.home-assistant-components.directv
-- tests.home-assistant-components.discord
-- tests.home-assistant-components.discovergy
-- tests.home-assistant-components.dlink
-- tests.home-assistant-components.dlna_dmr
-- tests.home-assistant-components.dlna_dms
-- tests.home-assistant-components.dnsip
-- tests.home-assistant-components.door
-- tests.home-assistant-components.doorbell
-- tests.home-assistant-components.doorbird
-- tests.home-assistant-components.dormakaba_dkey
-- tests.home-assistant-components.downloader
-- tests.home-assistant-components.dremel_3d_printer
-- tests.home-assistant-components.drop_connect
-- tests.home-assistant-components.dropbox
-- tests.home-assistant-components.droplet
-- tests.home-assistant-components.dsmr
-- tests.home-assistant-components.dsmr_reader
-- tests.home-assistant-components.duckdns
-- tests.home-assistant-components.dunehd
-- tests.home-assistant-components.duotecno
-- tests.home-assistant-components.dwd_weather_warnings
-- tests.home-assistant-components.dynalite
-- tests.home-assistant-components.eafm
-- tests.home-assistant-components.earn_e_p1
-- tests.home-assistant-components.easyenergy
-- tests.home-assistant-components.ecobee
-- tests.home-assistant-components.ecoforest
-- tests.home-assistant-components.econet
-- tests.home-assistant-components.ecovacs
-- tests.home-assistant-components.ecowitt
-- tests.home-assistant-components.edl21
-- tests.home-assistant-components.efergy
-- tests.home-assistant-components.egauge
-- tests.home-assistant-components.eheimdigital
-- tests.home-assistant-components.eight_sleep
-- tests.home-assistant-components.ekeybionyx
-- tests.home-assistant-components.electrasmart
-- tests.home-assistant-components.electric_kiwi
-- tests.home-assistant-components.elevenlabs
-- tests.home-assistant-components.elgato
-- tests.home-assistant-components.elkm1
-- tests.home-assistant-components.elmax
-- tests.home-assistant-components.elvia
-- tests.home-assistant-components.emoncms
-- tests.home-assistant-components.emoncms_history
-- tests.home-assistant-components.emonitor
-- tests.home-assistant-components.emulated_hue
-- tests.home-assistant-components.emulated_kasa
-- tests.home-assistant-components.emulated_roku
-- tests.home-assistant-components.energenie_power_sockets
-- tests.home-assistant-components.energy
-- tests.home-assistant-components.energyid
-- tests.home-assistant-components.energyzero
-- tests.home-assistant-components.enigma2
-- tests.home-assistant-components.enocean
-- tests.home-assistant-components.enphase_envoy
-- tests.home-assistant-components.environment_canada
-- tests.home-assistant-components.epic_games_store
-- tests.home-assistant-components.epion
-- tests.home-assistant-components.epson
-- tests.home-assistant-components.eq3btsmart
-- tests.home-assistant-components.escea
-- tests.home-assistant-components.esphome
-- tests.home-assistant-components.essent
-- tests.home-assistant-components.eufylife_ble
-- tests.home-assistant-components.eurotronic_cometblue
-- tests.home-assistant-components.event
-- tests.home-assistant-components.everlights
-- tests.home-assistant-components.evil_genius_labs
-- tests.home-assistant-components.evohome
-- tests.home-assistant-components.ezviz
-- tests.home-assistant-components.faa_delays
-- tests.home-assistant-components.facebook
-- tests.home-assistant-components.fail2ban
-- tests.home-assistant-components.fan
-- tests.home-assistant-components.fastdotcom
-- tests.home-assistant-components.feedreader
-- tests.home-assistant-components.ffmpeg
-- tests.home-assistant-components.fibaro
-- tests.home-assistant-components.fido
-- tests.home-assistant-components.file
-- tests.home-assistant-components.file_upload
-- tests.home-assistant-components.filesize
-- tests.home-assistant-components.filter
-- tests.home-assistant-components.fing
-- tests.home-assistant-components.fints
-- tests.home-assistant-components.firefly_iii
-- tests.home-assistant-components.fireservicerota
-- tests.home-assistant-components.firmata
-- tests.home-assistant-components.fish_audio
-- tests.home-assistant-components.fitbit
-- tests.home-assistant-components.fivem
-- tests.home-assistant-components.fjaraskupan
-- tests.home-assistant-components.flexit_bacnet
-- tests.home-assistant-components.flic
-- tests.home-assistant-components.flipr
-- tests.home-assistant-components.flo
-- tests.home-assistant-components.flume
-- tests.home-assistant-components.fluss
-- tests.home-assistant-components.flux
-- tests.home-assistant-components.flux_led
-- tests.home-assistant-components.folder
-- tests.home-assistant-components.folder_watcher
-- tests.home-assistant-components.foobot
-- tests.home-assistant-components.forecast_solar
-- tests.home-assistant-components.forked_daapd
-- tests.home-assistant-components.foscam
-- tests.home-assistant-components.freebox
-- tests.home-assistant-components.freedns
-- tests.home-assistant-components.freedompro
-- tests.home-assistant-components.freshr
-- tests.home-assistant-components.fressnapf_tracker
-- tests.home-assistant-components.fritz
-- tests.home-assistant-components.fritzbox
-- tests.home-assistant-components.fritzbox_callmonitor
-- tests.home-assistant-components.fronius
-- tests.home-assistant-components.frontend
-- tests.home-assistant-components.frontier_silicon
-- tests.home-assistant-components.fujitsu_fglair
-- tests.home-assistant-components.fully_kiosk
-- tests.home-assistant-components.fumis
-- tests.home-assistant-components.fyta
-- tests.home-assistant-components.garage_door
-- tests.home-assistant-components.garages_amsterdam
-- tests.home-assistant-components.gardena_bluetooth
-- tests.home-assistant-components.gate
-- tests.home-assistant-components.generic
-- tests.home-assistant-components.generic_hygrostat
-- tests.home-assistant-components.generic_thermostat
-- tests.home-assistant-components.geniushub
-- tests.home-assistant-components.gentex_homelink
-- tests.home-assistant-components.geo_json_events
-- tests.home-assistant-components.geo_location
-- tests.home-assistant-components.geo_rss_events
-- tests.home-assistant-components.geocaching
-- tests.home-assistant-components.geofency
-- tests.home-assistant-components.geonetnz_quakes
-- tests.home-assistant-components.geonetnz_volcano
-- tests.home-assistant-components.ghost
-- tests.home-assistant-components.gios
-- tests.home-assistant-components.github
-- tests.home-assistant-components.glances
-- tests.home-assistant-components.go2rtc
-- tests.home-assistant-components.goalzero
-- tests.home-assistant-components.gogogate2
-- tests.home-assistant-components.goodwe
-- tests.home-assistant-components.google
-- tests.home-assistant-components.google_air_quality
-- tests.home-assistant-components.google_assistant
-- tests.home-assistant-components.google_assistant_sdk
-- tests.home-assistant-components.google_cloud
-- tests.home-assistant-components.google_drive
-- tests.home-assistant-components.google_generative_ai_conversation
-- tests.home-assistant-components.google_mail
-- tests.home-assistant-components.google_photos
-- tests.home-assistant-components.google_pubsub
-- tests.home-assistant-components.google_sheets
-- tests.home-assistant-components.google_tasks
-- tests.home-assistant-components.google_translate
-- tests.home-assistant-components.google_travel_time
-- tests.home-assistant-components.google_weather
-- tests.home-assistant-components.google_wifi
-- tests.home-assistant-components.govee_ble
-- tests.home-assistant-components.govee_light_local
-- tests.home-assistant-components.gpsd
-- tests.home-assistant-components.gpslogger
-- tests.home-assistant-components.graphite
-- tests.home-assistant-components.gree
-- tests.home-assistant-components.green_planet_energy
-- tests.home-assistant-components.greeneye_monitor
-- tests.home-assistant-components.group
-- tests.home-assistant-components.growatt_server
-- tests.home-assistant-components.guardian
-- tests.home-assistant-components.habitica
-- tests.home-assistant-components.hanna
-- tests.home-assistant-components.hardkernel
-- tests.home-assistant-components.hardware
-- tests.home-assistant-components.harmony
-- tests.home-assistant-components.hassio
-- tests.home-assistant-components.hddtemp
-- tests.home-assistant-components.hdfury
-- tests.home-assistant-components.hdmi_cec
-- tests.home-assistant-components.hegel
-- tests.home-assistant-components.heos
-- tests.home-assistant-components.here_travel_time
-- tests.home-assistant-components.hikvision
-- tests.home-assistant-components.hisense_aehw4a1
-- tests.home-assistant-components.history
-- tests.home-assistant-components.history_stats
-- tests.home-assistant-components.hive
-- tests.home-assistant-components.hko
-- tests.home-assistant-components.hlk_sw16
-- tests.home-assistant-components.holiday
-- tests.home-assistant-components.home_connect
-- tests.home-assistant-components.homeassistant
-- tests.home-assistant-components.homeassistant_alerts
-- tests.home-assistant-components.homeassistant_connect_zbt2
-- tests.home-assistant-components.homeassistant_green
-- tests.home-assistant-components.homeassistant_hardware
-- tests.home-assistant-components.homeassistant_sky_connect
-- tests.home-assistant-components.homeassistant_yellow
-- tests.home-assistant-components.homee
-- tests.home-assistant-components.homekit
-- tests.home-assistant-components.homekit_controller
-- tests.home-assistant-components.homematic
-- tests.home-assistant-components.homematicip_cloud
-- tests.home-assistant-components.homevolt
-- tests.home-assistant-components.homewizard
-- tests.home-assistant-components.homeworks
-- tests.home-assistant-components.honeywell
-- tests.home-assistant-components.honeywell_string_lights
-- tests.home-assistant-components.hr_energy_qube
-- tests.home-assistant-components.html5
-- tests.home-assistant-components.http
-- tests.home-assistant-components.huawei_lte
-- tests.home-assistant-components.hue
-- tests.home-assistant-components.hue_ble
-- tests.home-assistant-components.huisbaasje
-- tests.home-assistant-components.humidifier
-- tests.home-assistant-components.humidity
-- tests.home-assistant-components.hunterdouglas_powerview
-- tests.home-assistant-components.husqvarna_automower
-- tests.home-assistant-components.husqvarna_automower_ble
-- tests.home-assistant-components.huum
-- tests.home-assistant-components.hvv_departures
-- tests.home-assistant-components.hyperion
-- tests.home-assistant-components.hypontech
-- tests.home-assistant-components.ialarm
-- tests.home-assistant-components.iaqualink
-- tests.home-assistant-components.ibeacon
-- tests.home-assistant-components.icloud
-- tests.home-assistant-components.idasen_desk
-- tests.home-assistant-components.ifttt
-- tests.home-assistant-components.igloohome
-- tests.home-assistant-components.ign_sismologia
-- tests.home-assistant-components.illuminance
-- tests.home-assistant-components.image
-- tests.home-assistant-components.image_processing
-- tests.home-assistant-components.image_upload
-- tests.home-assistant-components.imap
-- tests.home-assistant-components.imeon_inverter
-- tests.home-assistant-components.imgw_pib
-- tests.home-assistant-components.immich
-- tests.home-assistant-components.improv_ble
-- tests.home-assistant-components.incomfort
-- tests.home-assistant-components.indevolt
-- tests.home-assistant-components.inels
-- tests.home-assistant-components.influxdb
-- tests.home-assistant-components.infrared
-- tests.home-assistant-components.inkbird
-- tests.home-assistant-components.input_boolean
-- tests.home-assistant-components.input_button
-- tests.home-assistant-components.input_datetime
-- tests.home-assistant-components.input_number
-- tests.home-assistant-components.input_select
-- tests.home-assistant-components.input_text
-- tests.home-assistant-components.insteon
-- tests.home-assistant-components.integration
-- tests.home-assistant-components.intelliclima
-- tests.home-assistant-components.intellifire
-- tests.home-assistant-components.intent
-- tests.home-assistant-components.intent_script
-- tests.home-assistant-components.iometer
-- tests.home-assistant-components.ios
-- tests.home-assistant-components.iotawatt
-- tests.home-assistant-components.iotty
-- tests.home-assistant-components.ipma
-- tests.home-assistant-components.ipp
-- tests.home-assistant-components.iqvia
-- tests.home-assistant-components.irm_kmi
-- tests.home-assistant-components.iron_os
-- tests.home-assistant-components.isal
-- tests.home-assistant-components.iskra
-- tests.home-assistant-components.islamic_prayer_times
-- tests.home-assistant-components.israel_rail
-- tests.home-assistant-components.iss
-- tests.home-assistant-components.ista_ecotrend
-- tests.home-assistant-components.isy994
-- tests.home-assistant-components.ituran
-- tests.home-assistant-components.izone
-- tests.home-assistant-components.jellyfin
-- tests.home-assistant-components.jewish_calendar
-- tests.home-assistant-components.juicenet
-- tests.home-assistant-components.justnimbus
-- tests.home-assistant-components.jvc_projector
-- tests.home-assistant-components.kaleidescape
-- tests.home-assistant-components.keenetic_ndms2
-- tests.home-assistant-components.kegtron
-- tests.home-assistant-components.keymitt_ble
-- tests.home-assistant-components.kiosker
-- tests.home-assistant-components.kira
-- tests.home-assistant-components.kitchen_sink
-- tests.home-assistant-components.kmtronic
-- tests.home-assistant-components.knocki
-- tests.home-assistant-components.knx
-- tests.home-assistant-components.kodi
-- tests.home-assistant-components.konnected
-- tests.home-assistant-components.kostal_plenticore
-- tests.home-assistant-components.kraken
-- tests.home-assistant-components.kulersky
-- tests.home-assistant-components.labs
-- tests.home-assistant-components.lacrosse_view
-- tests.home-assistant-components.lamarzocco
-- tests.home-assistant-components.lametric
-- tests.home-assistant-components.landisgyr_heat_meter
-- tests.home-assistant-components.lastfm
-- tests.home-assistant-components.launch_library
-- tests.home-assistant-components.laundrify
-- tests.home-assistant-components.lawn_mower
-- tests.home-assistant-components.lcn
-- tests.home-assistant-components.ld2410_ble
-- tests.home-assistant-components.leaone
-- tests.home-assistant-components.led_ble
-- tests.home-assistant-components.lektrico
-- tests.home-assistant-components.letpot
-- tests.home-assistant-components.lg_infrared
-- tests.home-assistant-components.lg_netcast
-- tests.home-assistant-components.lg_soundbar
-- tests.home-assistant-components.lg_thinq
-- tests.home-assistant-components.libre_hardware_monitor
-- tests.home-assistant-components.lichess
-- tests.home-assistant-components.lidarr
-- tests.home-assistant-components.liebherr
-- tests.home-assistant-components.life360
-- tests.home-assistant-components.lifx
-- tests.home-assistant-components.light
-- tests.home-assistant-components.linkplay
-- tests.home-assistant-components.litejet
-- tests.home-assistant-components.litterrobot
-- tests.home-assistant-components.livisi
-- tests.home-assistant-components.local_calendar
-- tests.home-assistant-components.local_file
-- tests.home-assistant-components.local_ip
-- tests.home-assistant-components.local_todo
-- tests.home-assistant-components.locative
-- tests.home-assistant-components.lock
-- tests.home-assistant-components.logbook
-- tests.home-assistant-components.logentries
-- tests.home-assistant-components.logger
-- tests.home-assistant-components.lojack
-- tests.home-assistant-components.london_air
-- tests.home-assistant-components.london_underground
-- tests.home-assistant-components.lookin
-- tests.home-assistant-components.loqed
-- tests.home-assistant-components.lovelace
-- tests.home-assistant-components.luftdaten
-- tests.home-assistant-components.lunatone
-- tests.home-assistant-components.lupusec
-- tests.home-assistant-components.lutron
-- tests.home-assistant-components.lutron_caseta
-- tests.home-assistant-components.lyric
-- tests.home-assistant-components.madvr
-- tests.home-assistant-components.mailgun
-- tests.home-assistant-components.manual
-- tests.home-assistant-components.manual_mqtt
-- tests.home-assistant-components.marytts
-- tests.home-assistant-components.mastodon
-- tests.home-assistant-components.matrix
-- tests.home-assistant-components.matter
-- tests.home-assistant-components.maxcube
-- tests.home-assistant-components.mazda
-- tests.home-assistant-components.mcp
-- tests.home-assistant-components.mcp_server
-- tests.home-assistant-components.mealie
-- tests.home-assistant-components.meater
-- tests.home-assistant-components.medcom_ble
-- tests.home-assistant-components.media_extractor
-- tests.home-assistant-components.media_player
-- tests.home-assistant-components.media_source
-- tests.home-assistant-components.melcloud
-- tests.home-assistant-components.melissa
-- tests.home-assistant-components.melnor
-- tests.home-assistant-components.meraki
-- tests.home-assistant-components.met
-- tests.home-assistant-components.met_eireann
-- tests.home-assistant-components.meteo_france
-- tests.home-assistant-components.meteo_lt
-- tests.home-assistant-components.meteoclimatic
-- tests.home-assistant-components.metoffice
-- tests.home-assistant-components.mfi
-- tests.home-assistant-components.microbees
-- tests.home-assistant-components.microsoft
-- tests.home-assistant-components.microsoft_face
-- tests.home-assistant-components.microsoft_face_detect
-- tests.home-assistant-components.microsoft_face_identify
-- tests.home-assistant-components.miele
-- tests.home-assistant-components.mikrotik
-- tests.home-assistant-components.mill
-- tests.home-assistant-components.min_max
-- tests.home-assistant-components.minecraft_server
-- tests.home-assistant-components.minio
-- tests.home-assistant-components.mjpeg
-- tests.home-assistant-components.moat
-- tests.home-assistant-components.mobile_app
-- tests.home-assistant-components.mochad
-- tests.home-assistant-components.modbus
-- tests.home-assistant-components.modem_callerid
-- tests.home-assistant-components.modern_forms
-- tests.home-assistant-components.moehlenhoff_alpha2
-- tests.home-assistant-components.moisture
-- tests.home-assistant-components.mold_indicator
-- tests.home-assistant-components.monarch_money
-- tests.home-assistant-components.monoprice
-- tests.home-assistant-components.monzo
-- tests.home-assistant-components.moon
-- tests.home-assistant-components.mopeka
-- tests.home-assistant-components.motion
-- tests.home-assistant-components.motion_blinds
-- tests.home-assistant-components.motionblinds_ble
-- tests.home-assistant-components.motioneye
-- tests.home-assistant-components.motionmount
-- tests.home-assistant-components.mpd
-- tests.home-assistant-components.mqtt
-- tests.home-assistant-components.mqtt_eventstream
-- tests.home-assistant-components.mqtt_json
-- tests.home-assistant-components.mqtt_room
-- tests.home-assistant-components.mqtt_statestream
-- tests.home-assistant-components.mta
-- tests.home-assistant-components.mullvad
-- tests.home-assistant-components.music_assistant
-- tests.home-assistant-components.mutesync
-- tests.home-assistant-components.my
-- tests.home-assistant-components.myneomitis
-- tests.home-assistant-components.myq
-- tests.home-assistant-components.mysensors
-- tests.home-assistant-components.mystrom
-- tests.home-assistant-components.mythicbeastsdns
-- tests.home-assistant-components.myuplink
-- tests.home-assistant-components.nam
-- tests.home-assistant-components.namecheapdns
-- tests.home-assistant-components.nanoleaf
-- tests.home-assistant-components.nasweb
-- tests.home-assistant-components.neato
-- tests.home-assistant-components.nederlandse_spoorwegen
-- tests.home-assistant-components.ness_alarm
-- tests.home-assistant-components.nest
-- tests.home-assistant-components.netatmo
-- tests.home-assistant-components.netgear
-- tests.home-assistant-components.netgear_lte
-- tests.home-assistant-components.network
-- tests.home-assistant-components.nexia
-- tests.home-assistant-components.nextbus
-- tests.home-assistant-components.nextcloud
-- tests.home-assistant-components.nextdns
-- tests.home-assistant-components.nfandroidtv
-- tests.home-assistant-components.nibe_heatpump
-- tests.home-assistant-components.nightscout
-- tests.home-assistant-components.niko_home_control
-- tests.home-assistant-components.nina
-- tests.home-assistant-components.nintendo_parental_controls
-- tests.home-assistant-components.nmap_tracker
-- tests.home-assistant-components.nmbs
-- tests.home-assistant-components.no_ip
-- tests.home-assistant-components.nobo_hub
-- tests.home-assistant-components.nordpool
-- tests.home-assistant-components.notify
-- tests.home-assistant-components.notify_events
-- tests.home-assistant-components.notion
-- tests.home-assistant-components.novy_cooker_hood
-- tests.home-assistant-components.nrgkick
-- tests.home-assistant-components.nsw_fuel_station
-- tests.home-assistant-components.nsw_rural_fire_service_feed
-- tests.home-assistant-components.ntfy
-- tests.home-assistant-components.nuheat
-- tests.home-assistant-components.nuki
-- tests.home-assistant-components.numato
-- tests.home-assistant-components.number
-- tests.home-assistant-components.nut
-- tests.home-assistant-components.nws
-- tests.home-assistant-components.nx584
-- tests.home-assistant-components.nyt_games
-- tests.home-assistant-components.nzbget
-- tests.home-assistant-components.obihai
-- tests.home-assistant-components.occupancy
-- tests.home-assistant-components.octoprint
-- tests.home-assistant-components.ohme
-- tests.home-assistant-components.ollama
-- tests.home-assistant-components.omie
-- tests.home-assistant-components.omnilogic
-- tests.home-assistant-components.onboarding
-- tests.home-assistant-components.oncue
-- tests.home-assistant-components.ondilo_ico
-- tests.home-assistant-components.onedrive
-- tests.home-assistant-components.onedrive_for_business
-- tests.home-assistant-components.onewire
-- tests.home-assistant-components.onkyo
-- tests.home-assistant-components.onvif
-- tests.home-assistant-components.open_meteo
-- tests.home-assistant-components.open_router
-- tests.home-assistant-components.openai_conversation
-- tests.home-assistant-components.openalpr_cloud
-- tests.home-assistant-components.opendisplay
-- tests.home-assistant-components.openerz
-- tests.home-assistant-components.openevse
-- tests.home-assistant-components.openexchangerates
-- tests.home-assistant-components.opengarage
-- tests.home-assistant-components.openhardwaremonitor
-- tests.home-assistant-components.openhome
-- tests.home-assistant-components.openrgb
-- tests.home-assistant-components.opensky
-- tests.home-assistant-components.opentherm_gw
-- tests.home-assistant-components.openuv
-- tests.home-assistant-components.openweathermap
-- tests.home-assistant-components.opnsense
-- tests.home-assistant-components.opower
-- tests.home-assistant-components.oralb
-- tests.home-assistant-components.orvibo
-- tests.home-assistant-components.osoenergy
-- tests.home-assistant-components.otbr
-- tests.home-assistant-components.otp
-- tests.home-assistant-components.ourgroceries
-- tests.home-assistant-components.overkiz
-- tests.home-assistant-components.overseerr
-- tests.home-assistant-components.ovo_energy
-- tests.home-assistant-components.owntracks
-- tests.home-assistant-components.p1_monitor
-- tests.home-assistant-components.palazzetti
-- tests.home-assistant-components.panasonic_viera
-- tests.home-assistant-components.panel_custom
-- tests.home-assistant-components.paperless_ngx
-- tests.home-assistant-components.peblar
-- tests.home-assistant-components.peco
-- tests.home-assistant-components.pegel_online
-- tests.home-assistant-components.persistent_notification
-- tests.home-assistant-components.person
-- tests.home-assistant-components.pglab
-- tests.home-assistant-components.philips_js
-- tests.home-assistant-components.pi_hole
-- tests.home-assistant-components.picnic
-- tests.home-assistant-components.picotts
-- tests.home-assistant-components.ping
-- tests.home-assistant-components.pjlink
-- tests.home-assistant-components.plaato
-- tests.home-assistant-components.plant
-- tests.home-assistant-components.playstation_network
-- tests.home-assistant-components.plex
-- tests.home-assistant-components.plugwise
-- tests.home-assistant-components.plum_lightpad
-- tests.home-assistant-components.point
-- tests.home-assistant-components.pooldose
-- tests.home-assistant-components.poolsense
-- tests.home-assistant-components.portainer
-- tests.home-assistant-components.power
-- tests.home-assistant-components.powerfox
-- tests.home-assistant-components.powerfox_local
-- tests.home-assistant-components.powerwall
-- tests.home-assistant-components.prana
-- tests.home-assistant-components.private_ble_device
-- tests.home-assistant-components.probe_plus
-- tests.home-assistant-components.profiler
-- tests.home-assistant-components.progettihwsw
-- tests.home-assistant-components.prometheus
-- tests.home-assistant-components.prosegur
-- tests.home-assistant-components.prowl
-- tests.home-assistant-components.proximity
-- tests.home-assistant-components.proxmoxve
-- tests.home-assistant-components.prusalink
-- tests.home-assistant-components.ps4
-- tests.home-assistant-components.pterodactyl
-- tests.home-assistant-components.pure_energie
-- tests.home-assistant-components.purpleair
-- tests.home-assistant-components.push
-- tests.home-assistant-components.pushbullet
-- tests.home-assistant-components.pushover
-- tests.home-assistant-components.pvoutput
-- tests.home-assistant-components.pvpc_hourly_pricing
-- tests.home-assistant-components.pyload
-- tests.home-assistant-components.python_script
-- tests.home-assistant-components.qbittorrent
-- tests.home-assistant-components.qbus
-- tests.home-assistant-components.qingping
-- tests.home-assistant-components.qld_bushfire
-- tests.home-assistant-components.qnap
-- tests.home-assistant-components.qnap_qsw
-- tests.home-assistant-components.quantum_gateway
-- tests.home-assistant-components.qwikswitch
-- tests.home-assistant-components.rabbitair
-- tests.home-assistant-components.rachio
-- tests.home-assistant-components.radarr
-- tests.home-assistant-components.radio_browser
-- tests.home-assistant-components.radio_frequency
-- tests.home-assistant-components.radiotherm
-- tests.home-assistant-components.rainbird
-- tests.home-assistant-components.rainforest_eagle
-- tests.home-assistant-components.rainforest_raven
-- tests.home-assistant-components.rainmachine
-- tests.home-assistant-components.random
-- tests.home-assistant-components.rapt_ble
-- tests.home-assistant-components.raspberry_pi
-- tests.home-assistant-components.rdw
-- tests.home-assistant-components.recollect_waste
-- tests.home-assistant-components.recorder
-- tests.home-assistant-components.recovery_mode
-- tests.home-assistant-components.reddit
-- tests.home-assistant-components.redgtech
-- tests.home-assistant-components.refoss
-- tests.home-assistant-components.rehlko
-- tests.home-assistant-components.remember_the_milk
-- tests.home-assistant-components.remote
-- tests.home-assistant-components.remote_calendar
-- tests.home-assistant-components.renault
-- tests.home-assistant-components.renson
-- tests.home-assistant-components.reolink
-- tests.home-assistant-components.repairs
-- tests.home-assistant-components.rest
-- tests.home-assistant-components.rest_command
-- tests.home-assistant-components.rflink
-- tests.home-assistant-components.rfxtrx
-- tests.home-assistant-components.rhasspy
-- tests.home-assistant-components.ridwell
-- tests.home-assistant-components.ring
-- tests.home-assistant-components.risco
-- tests.home-assistant-components.rituals_perfume_genie
-- tests.home-assistant-components.rmvtransport
-- tests.home-assistant-components.roborock
-- tests.home-assistant-components.roku
-- tests.home-assistant-components.romy
-- tests.home-assistant-components.roomba
-- tests.home-assistant-components.roon
-- tests.home-assistant-components.route_b_smart_meter
-- tests.home-assistant-components.rova
-- tests.home-assistant-components.rpi_power
-- tests.home-assistant-components.rss_feed_template
-- tests.home-assistant-components.ruckus_unleashed
-- tests.home-assistant-components.russound_rio
-- tests.home-assistant-components.ruuvi_gateway
-- tests.home-assistant-components.ruuvitag_ble
-- tests.home-assistant-components.rympro
-- tests.home-assistant-components.sabnzbd
-- tests.home-assistant-components.samsungtv
-- tests.home-assistant-components.sanix
-- tests.home-assistant-components.satel_integra
-- tests.home-assistant-components.saunum
-- tests.home-assistant-components.scene
-- tests.home-assistant-components.schedule
-- tests.home-assistant-components.schlage
-- tests.home-assistant-components.scrape
-- tests.home-assistant-components.screenlogic
-- tests.home-assistant-components.script
-- tests.home-assistant-components.search
-- tests.home-assistant-components.season
-- tests.home-assistant-components.select
-- tests.home-assistant-components.sense
-- tests.home-assistant-components.sensibo
-- tests.home-assistant-components.sensirion_ble
-- tests.home-assistant-components.sensor
-- tests.home-assistant-components.sensorpro
-- tests.home-assistant-components.sensorpush
-- tests.home-assistant-components.sensorpush_cloud
-- tests.home-assistant-components.sensoterra
-- tests.home-assistant-components.sentry
-- tests.home-assistant-components.senz
-- tests.home-assistant-components.seventeentrack
-- tests.home-assistant-components.sfr_box
-- tests.home-assistant-components.sftp_storage
-- tests.home-assistant-components.sharkiq
-- tests.home-assistant-components.shell_command
-- tests.home-assistant-components.shelly
-- tests.home-assistant-components.shopping_list
-- tests.home-assistant-components.sia
-- tests.home-assistant-components.sigfox
-- tests.home-assistant-components.sighthound
-- tests.home-assistant-components.signal_messenger
-- tests.home-assistant-components.simplefin
-- tests.home-assistant-components.simplepush
-- tests.home-assistant-components.simplisafe
-- tests.home-assistant-components.siren
-- tests.home-assistant-components.sky_remote
-- tests.home-assistant-components.skybell
-- tests.home-assistant-components.slack
-- tests.home-assistant-components.sleep_as_android
-- tests.home-assistant-components.sleepiq
-- tests.home-assistant-components.slide_local
-- tests.home-assistant-components.slimproto
-- tests.home-assistant-components.sma
-- tests.home-assistant-components.smappee
-- tests.home-assistant-components.smarla
-- tests.home-assistant-components.smart_meter_texas
-- tests.home-assistant-components.smartthings
-- tests.home-assistant-components.smarttub
-- tests.home-assistant-components.smarty
-- tests.home-assistant-components.smhi
-- tests.home-assistant-components.smlight
-- tests.home-assistant-components.smtp
-- tests.home-assistant-components.snapcast
-- tests.home-assistant-components.snmp
-- tests.home-assistant-components.snoo
-- tests.home-assistant-components.snooz
-- tests.home-assistant-components.solaredge
-- tests.home-assistant-components.solarlog
-- tests.home-assistant-components.solarman
-- tests.home-assistant-components.solax
-- tests.home-assistant-components.soma
-- tests.home-assistant-components.somfy_mylink
-- tests.home-assistant-components.sonarr
-- tests.home-assistant-components.songpal
-- tests.home-assistant-components.sonos
-- tests.home-assistant-components.soundtouch
-- tests.home-assistant-components.spaceapi
-- tests.home-assistant-components.spc
-- tests.home-assistant-components.speedtestdotnet
-- tests.home-assistant-components.spider
-- tests.home-assistant-components.splunk
-- tests.home-assistant-components.spotify
-- tests.home-assistant-components.sql
-- tests.home-assistant-components.squeezebox
-- tests.home-assistant-components.srp_energy
-- tests.home-assistant-components.ssdp
-- tests.home-assistant-components.starline
-- tests.home-assistant-components.starlink
-- tests.home-assistant-components.startca
-- tests.home-assistant-components.statistics
-- tests.home-assistant-components.statsd
-- tests.home-assistant-components.steam_online
-- tests.home-assistant-components.steamist
-- tests.home-assistant-components.stiebel_eltron
-- tests.home-assistant-components.stookwijzer
-- tests.home-assistant-components.stream
-- tests.home-assistant-components.streamlabswater
-- tests.home-assistant-components.stt
-- tests.home-assistant-components.subaru
-- tests.home-assistant-components.suez_water
-- tests.home-assistant-components.sun
-- tests.home-assistant-components.sunricher_dali
-- tests.home-assistant-components.sunweg
-- tests.home-assistant-components.surepetcare
-- tests.home-assistant-components.swiss_public_transport
-- tests.home-assistant-components.switch
-- tests.home-assistant-components.switch_as_x
-- tests.home-assistant-components.switchbee
-- tests.home-assistant-components.switchbot
-- tests.home-assistant-components.switchbot_cloud
-- tests.home-assistant-components.switcher_kis
-- tests.home-assistant-components.syncthing
-- tests.home-assistant-components.syncthru
-- tests.home-assistant-components.synology_dsm
-- tests.home-assistant-components.system_bridge
-- tests.home-assistant-components.system_health
-- tests.home-assistant-components.system_log
-- tests.home-assistant-components.systemmonitor
-- tests.home-assistant-components.systemnexa2
-- tests.home-assistant-components.tado
-- tests.home-assistant-components.tag
-- tests.home-assistant-components.tailscale
-- tests.home-assistant-components.tailwind
-- tests.home-assistant-components.tami4
-- tests.home-assistant-components.tankerkoenig
-- tests.home-assistant-components.tasmota
-- tests.home-assistant-components.tautulli
-- tests.home-assistant-components.tcp
-- tests.home-assistant-components.technove
-- tests.home-assistant-components.tedee
-- tests.home-assistant-components.telegram
-- tests.home-assistant-components.telegram_bot
-- tests.home-assistant-components.teleinfo
-- tests.home-assistant-components.tellduslive
-- tests.home-assistant-components.teltonika
-- tests.home-assistant-components.temper
-- tests.home-assistant-components.temperature
-- tests.home-assistant-components.template
-- tests.home-assistant-components.tesla_fleet
-- tests.home-assistant-components.tesla_wall_connector
-- tests.home-assistant-components.teslemetry
-- tests.home-assistant-components.tessie
-- tests.home-assistant-components.text
-- tests.home-assistant-components.thermobeacon
-- tests.home-assistant-components.thermopro
-- tests.home-assistant-components.thethingsnetwork
-- tests.home-assistant-components.thread
-- tests.home-assistant-components.threshold
-- tests.home-assistant-components.tibber
-- tests.home-assistant-components.tile
-- tests.home-assistant-components.tilt_ble
-- tests.home-assistant-components.tilt_pi
-- tests.home-assistant-components.time
-- tests.home-assistant-components.time_date
-- tests.home-assistant-components.timer
-- tests.home-assistant-components.tod
-- tests.home-assistant-components.todo
-- tests.home-assistant-components.todoist
-- tests.home-assistant-components.togrill
-- tests.home-assistant-components.tolo
-- tests.home-assistant-components.tomato
-- tests.home-assistant-components.tomorrowio
-- tests.home-assistant-components.toon
-- tests.home-assistant-components.totalconnect
-- tests.home-assistant-components.touchline
-- tests.home-assistant-components.touchline_sl
-- tests.home-assistant-components.tplink
-- tests.home-assistant-components.tplink_lte
-- tests.home-assistant-components.tplink_omada
-- tests.home-assistant-components.traccar
-- tests.home-assistant-components.traccar_server
-- tests.home-assistant-components.trace
-- tests.home-assistant-components.tractive
-- tests.home-assistant-components.tradfri
-- tests.home-assistant-components.trafikverket_camera
-- tests.home-assistant-components.trafikverket_ferry
-- tests.home-assistant-components.trafikverket_train
-- tests.home-assistant-components.trafikverket_weatherstation
-- tests.home-assistant-components.trane
-- tests.home-assistant-components.transmission
-- tests.home-assistant-components.transport_nsw
-- tests.home-assistant-components.trend
-- tests.home-assistant-components.triggercmd
-- tests.home-assistant-components.trmnl
-- tests.home-assistant-components.tts
-- tests.home-assistant-components.tuya
-- tests.home-assistant-components.twentemilieu
-- tests.home-assistant-components.twinkly
-- tests.home-assistant-components.twitch
-- tests.home-assistant-components.uhoo
-- tests.home-assistant-components.uk_transport
-- tests.home-assistant-components.ukraine_alarm
-- tests.home-assistant-components.unifi
-- tests.home-assistant-components.unifi_access
-- tests.home-assistant-components.unifi_discovery
-- tests.home-assistant-components.unifiprotect
-- tests.home-assistant-components.universal
-- tests.home-assistant-components.upb
-- tests.home-assistant-components.upcloud
-- tests.home-assistant-components.update
-- tests.home-assistant-components.upnp
-- tests.home-assistant-components.uptime
-- tests.home-assistant-components.uptime_kuma
-- tests.home-assistant-components.uptimerobot
-- tests.home-assistant-components.usage_prediction
-- tests.home-assistant-components.usb
-- tests.home-assistant-components.usgs_earthquakes_feed
-- tests.home-assistant-components.utility_meter
-- tests.home-assistant-components.uvc
-- tests.home-assistant-components.v2c
-- tests.home-assistant-components.vacuum
-- tests.home-assistant-components.vallox
-- tests.home-assistant-components.valve
-- tests.home-assistant-components.vegehub
-- tests.home-assistant-components.velbus
-- tests.home-assistant-components.velux
-- tests.home-assistant-components.venstar
-- tests.home-assistant-components.vera
-- tests.home-assistant-components.verisure
-- tests.home-assistant-components.version
-- tests.home-assistant-components.vesync
-- tests.home-assistant-components.vicare
-- tests.home-assistant-components.victron_ble
-- tests.home-assistant-components.victron_gx
-- tests.home-assistant-components.victron_remote_monitoring
-- tests.home-assistant-components.vilfo
-- tests.home-assistant-components.vivotek
-- tests.home-assistant-components.vizio
-- tests.home-assistant-components.vlc_telnet
-- tests.home-assistant-components.vodafone_station
-- tests.home-assistant-components.voicerss
-- tests.home-assistant-components.voip
-- tests.home-assistant-components.volumio
-- tests.home-assistant-components.volvo
-- tests.home-assistant-components.volvooncall
-- tests.home-assistant-components.wake_on_lan
-- tests.home-assistant-components.wake_word
-- tests.home-assistant-components.wallbox
-- tests.home-assistant-components.waqi
-- tests.home-assistant-components.water_heater
-- tests.home-assistant-components.waterfurnace
-- tests.home-assistant-components.watergate
-- tests.home-assistant-components.watts
-- tests.home-assistant-components.watttime
-- tests.home-assistant-components.waze_travel_time
-- tests.home-assistant-components.weather
-- tests.home-assistant-components.weatherflow
-- tests.home-assistant-components.weatherflow_cloud
-- tests.home-assistant-components.weatherkit
-- tests.home-assistant-components.web_rtc
-- tests.home-assistant-components.webdav
-- tests.home-assistant-components.webhook
-- tests.home-assistant-components.webmin
-- tests.home-assistant-components.webostv
-- tests.home-assistant-components.websocket_api
-- tests.home-assistant-components.weheat
-- tests.home-assistant-components.wemo
-- tests.home-assistant-components.whirlpool
-- tests.home-assistant-components.whois
-- tests.home-assistant-components.wiffi
-- tests.home-assistant-components.wiim
-- tests.home-assistant-components.wilight
-- tests.home-assistant-components.window
-- tests.home-assistant-components.withings
-- tests.home-assistant-components.wiz
-- tests.home-assistant-components.wled
-- tests.home-assistant-components.wmspro
-- tests.home-assistant-components.wolflink
-- tests.home-assistant-components.workday
-- tests.home-assistant-components.worldclock
-- tests.home-assistant-components.ws66i
-- tests.home-assistant-components.wsdot
-- tests.home-assistant-components.wyoming
-- tests.home-assistant-components.xbox
-- tests.home-assistant-components.xiaomi
-- tests.home-assistant-components.xiaomi_aqara
-- tests.home-assistant-components.xiaomi_ble
-- tests.home-assistant-components.xiaomi_miio
-- tests.home-assistant-components.yale_smart_alarm
-- tests.home-assistant-components.yalexs_ble
-- tests.home-assistant-components.yamaha
-- tests.home-assistant-components.yamaha_musiccast
-- tests.home-assistant-components.yandex_transport
-- tests.home-assistant-components.yandextts
-- tests.home-assistant-components.yardian
-- tests.home-assistant-components.yeelight
-- tests.home-assistant-components.yolink
-- tests.home-assistant-components.youless
-- tests.home-assistant-components.youtube
-- tests.home-assistant-components.zamg
-- tests.home-assistant-components.zeroconf
-- tests.home-assistant-components.zerproc
-- tests.home-assistant-components.zeversolar
-- tests.home-assistant-components.zha
-- tests.home-assistant-components.zimi
-- tests.home-assistant-components.zinvolt
-- tests.home-assistant-components.zodiac
-- tests.home-assistant-components.zone
-- tests.home-assistant-components.zoneminder
-- tests.home-assistant-components.zwave_js
-- tests.home-assistant-components.zwave_me
-
----
-WARNING: Some logs were not included in this report: there were too many.
+I assume this is the race I was seeing the other day.
