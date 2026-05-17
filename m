@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.installer: 1.0.0 -> 1.0.1
-Date: Sun, 17 May 2026 13:04:57 +0000
-Message-ID: <521245.closed.1779023097@nixpkgs.nixlore.dev>
-In-Reply-To: <521245@nixpkgs.nixlore.dev>
-References: <521245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-make: 0.68.0 -> 0.69.0
+Date: Sun, 17 May 2026 13:05:35 +0000
+Message-ID: <521178.merged.1779023135@nixpkgs.nixlore.dev>
+In-Reply-To: <521178@nixpkgs.nixlore.dev>
+References: <521178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521245
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521178
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bfe7253e482ae5c7d179d8446428d28849157059.
