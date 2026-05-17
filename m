@@ -1,42 +1,55 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] open-webui: 0.8.12 -> 0.9.5
-Date: Sun, 17 May 2026 21:07:39 +0000
-Message-ID: <520908.r4306296757@nixpkgs.nixlore.dev>
-In-Reply-To: <520908@nixpkgs.nixlore.dev>
-References: <520908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.guppy3: 3.1.6 -> 3.1.7
+Date: Sun, 17 May 2026 21:24:26 +0000
+Message-ID: <520807.c4472558882@nixpkgs.nixlore.dev>
+In-Reply-To: <520807@nixpkgs.nixlore.dev>
+References: <520807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520908#pullrequestreview-4306296757
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520807#issuecomment-4472558882
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The NixOS test was working before the upgrade, it looks like it needs some adjustments.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-We are also seeing the issue on master.
+Command: `nixpkgs-review pr 520807`
+Commit: [`54b9a4ce534a7bd1d1d0ea54c6856493310750ee`](https://github.com/NixOS/nixpkgs/commit/54b9a4ce534a7bd1d1d0ea54c6856493310750ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54b9a4ce534a7bd1d1d0ea54c6856493310750ee..pull/520807/head))
+Merge: [`66409ba474417b0aea0e3b4f94b40930f78e4fd5`](https://github.com/NixOS/nixpkgs/commit/66409ba474417b0aea0e3b4f94b40930f78e4fd5)
 
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/26003015668
 
-```
-open-webui> Rewriting #!/nix/store/sdfysgb89zdysrknjavcr0crs4qxpk8r-python3-3.13.12/bin/python3.13 to #!/nix/store/sdfysgb89zdysrknjavcr0crs4qxpk8r-python3-3.13.12
-open-webui> wrapping `/nix/store/r1w9fj5gf4wnk462yxwh410a2rwxn1rw-open-webui-0.9.5/bin/open-webui'...
-open-webui> Executing pythonRemoveTestsDir
-open-webui> Finished executing pythonRemoveTestsDir
-open-webui> Running phase: installCheckPhase
-open-webui> no Makefile or custom installCheckPhase, doing nothing
-open-webui> Running phase: pythonCatchConflictsPhase
-open-webui> Found duplicated packages in closure for dependency 'datasets': 
-open-webui>   datasets 3.6.0 (/nix/store/gc4qf65z1s9h8nd443qqmlj7a9mwjyim-python3.13-datasets-3.6.0)
-open-webui>     dependency chain:
-open-webui>       this derivation: /nix/store/r1w9fj5gf4wnk462yxwh410a2rwxn1rw-open-webui-0.9.5
-open-webui>       ...depending on: /nix/store/gc4qf65z1s9h8nd443qqmlj7a9mwjyim-python3.13-datasets-3.6.0
-open-webui>   datasets 4.0.0 (/nix/store/fh13sqqjnlbn6lfdjs6rvz3ajmid6xxb-python3.13-datasets-4.0.0)
-open-webui>     dependency chain:
-open-webui>       this derivation: /nix/store/r1w9fj5gf4wnk462yxwh410a2rwxn1rw-open-webui-0.9.5
-open-webui>       ...depending on: /nix/store/591syggihvfagqasi8m62g0wpkhc7iqg-python3.13-colbert-ai-0.2.21
-open-webui>       ...depending on: /nix/store/fh13sqqjnlbn6lfdjs6rvz3ajmid6xxb-python3.13-datasets-4.0.0
-open-webui> 
-open-webui> Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.guppy3
+- python313Packages.guppy3.dist
+- python314Packages.guppy3
+- python314Packages.guppy3.dist
+- tests.home-assistant-components.profiler
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.guppy3
+- python313Packages.guppy3.dist
+- python314Packages.guppy3
+- python314Packages.guppy3.dist
+- tests.home-assistant-components.profiler
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.guppy3
+- python313Packages.guppy3.dist
+- python314Packages.guppy3
+- python314Packages.guppy3.dist
