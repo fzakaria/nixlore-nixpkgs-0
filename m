@@ -1,27 +1,27 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] annot: init at 0.19.0
-Date: Sun, 17 May 2026 14:26:35 +0000
-Message-ID: <520338.c4470986127@nixpkgs.nixlore.dev>
-In-Reply-To: <520338@nixpkgs.nixlore.dev>
-References: <520338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Plasma 6.6.5 -> 6.7
+Date: Sun, 17 May 2026 16:21:33 +0000
+Message-ID: <520160.c4471365430@nixpkgs.nixlore.dev>
+In-Reply-To: <520160@nixpkgs.nixlore.dev>
+References: <520160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-4470986127
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520160#issuecomment-4471365430
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 520338`
-Commit: `499b105e2de7ef9bb01816123ba1929571f4f98c`
-
+@K900
+```
+im did:
+fork k900/nixpkgs -> andrew-isakov/nixpkgs
+upstream nixos/nixpkgs
+merge upstream->master
+rebase plasma-6.7->HEAD
+push in andrew-isakov/nixpkgs
+use github:andrew-isakov/nixpkgs/plasma-6.7 in flake.nix
+```
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- annot
+if you don't mind, I can do that too :)
+https://github.com/user-attachments/assets/ec685bb8-eb5c-4924-8b52-7ab2f4d48110
