@@ -1,123 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.packaging: 26.1 -> 26.2
-Date: Sun, 17 May 2026 21:10:24 +0000
-Message-ID: <521373.patch.bffbd23fea6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.certifi: 2026.01.04 -> 2026.04.22
+Date: Sun, 17 May 2026 21:10:25 +0000
+Message-ID: <521373.patch.d937cb6e2d2d@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/bffbd23fea6a2f260b60204fdd13e450641459b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/d937cb6e2d2d3f9e47dc7ae82bb54a27a64f2e99
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/packaging/blob/26.2/CHANGELOG.rst
+https://github.com/certifi/python-certifi/compare/2026.01.04...2026.04.22
 ---
- .../python-modules/packaging/default.nix      | 88 +++++++++----------
- 1 file changed, 43 insertions(+), 45 deletions(-)
+ pkgs/development/python-modules/certifi/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
-index ebf39f5d92cd..25e98c490a21 100644
---- a/pkgs/development/python-modules/packaging/default.nix
-+++ b/pkgs/development/python-modules/packaging/default.nix
-@@ -7,56 +7,54 @@
-   flit-core,
- 
-   # tests
-+  packaging,
-   pretend,
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index 94ef983a6a8e..2f1d3be1e64d 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -7,16 +7,16 @@
    pytestCheckHook,
  }:
  
--let
--  packaging = buildPythonPackage rec {
--    pname = "packaging";
--    version = "26.1";
--    pyproject = true;
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "packaging";
-+  version = "26.2";
-+  pyproject = true;
+   pname = "certifi";
+-  version = "2026.01.04";
++  version = "2026.04.22";
+   pyproject = true;
  
--    src = fetchPypi {
--      inherit pname version;
--      hash = "sha256-8EIVK2gcS/rFyuJ0KlXhA9J6suwPPYgDcTa2v+fJxd4=";
--    };
--
--    nativeBuildInputs = [ flit-core ];
--
--    nativeCheckInputs = [
--      pytestCheckHook
--      pretend
--    ];
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-/0Uv9aPoKM4RAZD+/xF4ux8uoigfogdarbmHwvsiFmE=";
-+  };
- 
--    pythonImportsCheck = [
--      "packaging"
--      "packaging.metadata"
--      "packaging.requirements"
--      "packaging.specifiers"
--      "packaging.tags"
--      "packaging.version"
-+  nativeBuildInputs = [ flit-core ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pretend
-+  ];
-+
-+  pythonImportsCheck = [
-+    "packaging"
-+    "packaging.metadata"
-+    "packaging.requirements"
-+    "packaging.specifiers"
-+    "packaging.tags"
-+    "packaging.version"
-+  ];
-+
-+  # Prevent circular dependency with pytest
-+  doCheck = false;
-+
-+  passthru.tests = packaging.overridePythonAttrs (_: {
-+    doCheck = true;
-+  });
-+
-+  meta = {
-+    changelog = "https://github.com/pypa/packaging/blob/${finalAttrs.version}/CHANGELOG.rst";
-+    description = "Core utilities for Python packages";
-+    downloadPage = "https://github.com/pypa/packaging";
-+    homepage = "https://packaging.pypa.io/";
-+    license = with lib.licenses; [
-+      bsd2
-+      asl20
-     ];
--
--    # Prevent circular dependency with pytest
--    doCheck = false;
--
--    passthru.tests = packaging.overridePythonAttrs (_: {
--      doCheck = true;
--    });
--
--    meta = {
--      changelog = "https://github.com/pypa/packaging/blob/${version}/CHANGELOG.rst";
--      description = "Core utilities for Python packages";
--      downloadPage = "https://github.com/pypa/packaging";
--      homepage = "https://packaging.pypa.io/";
--      license = with lib.licenses; [
--        bsd2
--        asl20
--      ];
--      maintainers = with lib.maintainers; [ bennofs ];
--      teams = [ lib.teams.python ];
--    };
-+    maintainers = with lib.maintainers; [ bennofs ];
-+    teams = [ lib.teams.python ];
+   src = fetchFromGitHub {
+     owner = "certifi";
+     repo = "python-certifi";
+-    rev = version;
+-    hash = "sha256-JXv12im46xKabIRVZ4FMSZUbpw2k8WCcaZZLX2pFteY=";
++    tag = finalAttrs.version;
++    hash = "sha256-bGeOrYd7ZUG0VIbgRiYIBK3JDRC5wpST5IrFHyWO/cg=";
    };
--in
--packaging
+ 
+   patches = [
+@@ -47,4 +47,4 @@ buildPythonPackage rec {
+     license = lib.licenses.isc;
+     maintainers = with lib.maintainers; [ koral ];
+   };
+-}
 +})
