@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] hath-rust: 1.16.1 -> 1.17.0
-Date: Sun, 17 May 2026 16:50:49 +0000
-Message-ID: <521296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hath-rust: 1.16.1 -> 1.17.0
+Date: Sun, 17 May 2026 16:50:50 +0000
+Message-ID: <521291.c4471516281@nixpkgs.nixlore.dev>
+In-Reply-To: <521291@nixpkgs.nixlore.dev>
+References: <521291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521291#issuecomment-4471516281
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #521291.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/521296
-base-commit: ed26090ee48529a77cf7bf2fdaa9667784e85db1
+Successfully created backport PR for `release-25.11`:
+- #521296
