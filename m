@@ -1,15 +1,17 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenvx: 1.65.0 -> 1.66.0
-Date: Sun, 17 May 2026 04:37:07 +0000
-Message-ID: <521030.c4469356272@nixpkgs.nixlore.dev>
-In-Reply-To: <521030@nixpkgs.nixlore.dev>
-References: <521030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.18.1 -> 1.18.2
+Date: Sun, 17 May 2026 04:40:47 +0000
+Message-ID: <520616.r4304830100@nixpkgs.nixlore.dev>
+In-Reply-To: <520616@nixpkgs.nixlore.dev>
+References: <520616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521030#issuecomment-4469356272
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520616#pullrequestreview-4304830100
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
