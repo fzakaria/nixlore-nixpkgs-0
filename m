@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apftool-rs: 0-unstable-2024-01-05 -> 1.2.3
-Date: Sat, 16 May 2026 20:47:02 +0000
-Message-ID: <518486.rc3253438462@nixpkgs.nixlore.dev>
-In-Reply-To: <518486.patch.1843ab145fff@nixpkgs.nixlore.dev>
-References: <518486@nixpkgs.nixlore.dev> <518486.patch.1843ab145fff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
+Date: Sun, 17 May 2026 00:32:01 +0000
+Message-ID: <518519.c4468645041@nixpkgs.nixlore.dev>
+In-Reply-To: <518519@nixpkgs.nixlore.dev>
+References: <518519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518486#discussion_r3253438462
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519#issuecomment-4468645041
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apftool-rs/package.nix b/pkgs/by-name/ap/apftool-rs/package.nix
-
-```suggestion
-})
-```
+Staging is now unrestricted afaik.
