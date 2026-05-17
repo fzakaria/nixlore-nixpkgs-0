@@ -1,95 +1,50 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flare: 1.14 -> 1.15
-Date: Sun, 17 May 2026 10:17:54 +0000
-Message-ID: <521209.patch.1cc50e7d1326@nixpkgs.nixlore.dev>
-In-Reply-To: <521209@nixpkgs.nixlore.dev>
-References: <521209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mlx: remove Gabriella439 from maintainers
+Date: Sun, 17 May 2026 10:18:13 +0000
+Message-ID: <521210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521209/commits/1cc50e7d13263c4b4cdc6f0df5f84c22d2d8d85b
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521210
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flare/engine.nix  | 11 ++---------
- pkgs/by-name/fl/flare/game.nix    | 13 +++----------
- pkgs/by-name/fl/flare/package.nix |  2 +-
- 3 files changed, 6 insertions(+), 20 deletions(-)
+No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3AGabriella439) since September 2025 despite 19 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2025-10-01+user-review-requested%3AGabriella439). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
 
-diff --git a/pkgs/by-name/fl/flare/engine.nix b/pkgs/by-name/fl/flare/engine.nix
-index afc85deac707..8b9e26d8e2d4 100644
---- a/pkgs/by-name/fl/flare/engine.nix
-+++ b/pkgs/by-name/fl/flare/engine.nix
-@@ -12,24 +12,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flare-engine";
--  version = "1.14";
-+  version = "1.15";
- 
-   src = fetchFromGitHub {
-     owner = "flareteam";
-     repo = "flare-engine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DIzfTqwZJ8NAPB/TWzvPjepHb7hIbIr+Kk+doXJmpLc=";
-+    hash = "sha256-QwrSMkJE8dNIODlmdi1c6qgTULhJP9HEV8wI7k5vHAA=";
-   };
- 
-   patches = [
-     ./desktop.patch
--
--    # cmake-4 compatibility patch
--    (fetchpatch {
--      name = "cmake-4.patch";
--      url = "https://github.com/flareteam/flare-engine/commit/9500379f886484382bba2f893faf49865de9f2c0.patch";
--      hash = "sha256-nUn54ZBEvvFkIhzE/UBbsvF0rFC9JAeQACTAPtsc1VI=";
--    })
-   ];
- 
-   nativeBuildInputs = [ cmake ];
-diff --git a/pkgs/by-name/fl/flare/game.nix b/pkgs/by-name/fl/flare/game.nix
-index 9a34465fbd36..c3868c8d2b3d 100644
---- a/pkgs/by-name/fl/flare/game.nix
-+++ b/pkgs/by-name/fl/flare/game.nix
-@@ -8,23 +8,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flare-game";
--  version = "1.14";
-+  version = "1.15";
- 
-   src = fetchFromGitHub {
-     owner = "flareteam";
-     repo = "flare-game";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tINIwxyQn8eeJCHwRmAMo2TYRgrgJlGaUrnrgbmM3Jo=";
-+    hash = "sha256-IsVfP8wmrublAqoVix7gOA4u8CRmXdyNzagnaXyFsxc=";
-   };
- 
--  patches = [
--    # cmake-4 compatibility patch
--    (fetchpatch {
--      name = "cmake-4.patch";
--      url = "https://github.com/flareteam/flare-game/commit/5b61dfd69f4ecbaca6439caa9ae41b3168e4d21a.patch";
--      hash = "sha256-5Um6LWAWQyialzO3KSebmLju0VOuz1S5dzavO9EWlLE=";
--    })
--  ];
-+  patches = [ ];
- 
-   nativeBuildInputs = [ cmake ];
- 
-diff --git a/pkgs/by-name/fl/flare/package.nix b/pkgs/by-name/fl/flare/package.nix
-index 40816cf42efd..cd6b7b980c95 100644
---- a/pkgs/by-name/fl/flare/package.nix
-+++ b/pkgs/by-name/fl/flare/package.nix
-@@ -7,7 +7,7 @@
- 
- buildEnv {
-   pname = "flare";
--  version = "1.14";
-+  version = "1.15";
- 
-   paths = [
-     (callPackage ./engine.nix { })
+@Gabriella439 if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521210
+base-commit: 0335310a1c35d7fcaa0d8603767bfa4326815593
