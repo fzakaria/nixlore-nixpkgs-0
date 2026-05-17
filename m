@@ -1,31 +1,19 @@
-From: "gefla" <gefla@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiiuse: Move lib to expected output path
-Date: Sun, 17 May 2026 21:44:37 +0000
-Message-ID: <521383.c4472602688@nixpkgs.nixlore.dev>
-In-Reply-To: <521383@nixpkgs.nixlore.dev>
-References: <521383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiodiscover: 2.7.1 -> 3.0.0
+Date: Sun, 17 May 2026 21:45:02 +0000
+Message-ID: <521176.r4306343860@nixpkgs.nixlore.dev>
+In-Reply-To: <521176@nixpkgs.nixlore.dev>
+References: <521176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521383#issuecomment-4472602688
-X-GitHub-Login: gefla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521176#pullrequestreview-4306343860
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 521318`
-Commit: `60dee377a09fa7f06d10150b5059a0e3fc7dea34`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- supertuxkart
-- wiiuse
-- wiiuse.dev
-- wiiuse.doc
-- wiiuse.lib
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
