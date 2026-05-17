@@ -1,29 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: remove IFD
-Date: Sun, 17 May 2026 11:44:53 +0000
-Message-ID: <521022.rc3254562977@nixpkgs.nixlore.dev>
-In-Reply-To: <521022.patch.ab474d84bcc7@nixpkgs.nixlore.dev>
-References: <521022@nixpkgs.nixlore.dev> <521022.patch.ab474d84bcc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wargus: mark Warcess.zip as broken
+Date: Sun, 17 May 2026 11:48:44 +0000
+Message-ID: <521042.rc3254567351@nixpkgs.nixlore.dev>
+In-Reply-To: <521042.rc3254525334@nixpkgs.nixlore.dev>
+References: <521042@nixpkgs.nixlore.dev> <521042.rc3254525334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521022#discussion_r3254562977
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521042#discussion_r3254567351
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/opensnitch.nix b/nixos/modules/services/security/opensnitch.nix
-> @@ -57,92 +57,18 @@ in
-> [...]
-> -              type = lib.types.ints.between 0 4;
-> -              description = ''
-> -                Default log level from 0 to 4 (debug, info, important, warning,
-> -                error).
-> -              '';
-> -            };
-> -
-> -            Firewall = lib.mkOption {
+> diff --git a/pkgs/by-name/wa/wargus/package.nix b/pkgs/by-name/wa/wargus/package.nix
+> @@ -27,6 +27,7 @@ let
+>    dataDownload = fetchurl {
+>      url = "https://archive.org/download/warcraft-ii-tides-of-darkness_202105/Warcess.zip";
+>      sha256 = "0yxgvf8xpv1w2bjmny4a38pa3xcdgqckk9abj21ilkc5zqzqmm9b";
+> +    meta.broken = true;
+>    };
 
-It probably also makes sense to keep the `services.opensnitch.settings.Firewall` option and default this to `nftables` if `config.networking.nftables.enable` is set and `iptables` otherwise. Previously this config option was *discoverable* and so it was obvious to explicitly set it as nftables, but if we abstract it away people have to *know* to set it to `nftables` which is less obvious without a dedicated option.
-
-The missing default is of course not your fault, but causes more harm now that the explicit option is gone entirely.
+the maintainer @astro tried to do that 4 years ago:
+- https://github.com/NixOS/nixpkgs/pull/208180
