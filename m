@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mir: 2.25.2 -> 2.26.0, miracle-wm: 0.8.3 -> 0.9.0
-Date: Sun, 17 May 2026 16:17:44 +0000
-Message-ID: <510717.merged.1779034664@nixpkgs.nixlore.dev>
-In-Reply-To: <510717@nixpkgs.nixlore.dev>
-References: <510717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 4.1.2 -> 4.2.3
+Date: Sun, 17 May 2026 18:02:45 +0000
+Message-ID: <510840.r4306064623@nixpkgs.nixlore.dev>
+In-Reply-To: <510840@nixpkgs.nixlore.dev>
+References: <510840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510717
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510840#pullrequestreview-4306064623
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 040d4ddeb626feb77f9c432b3d51583a7cc53e5e.
+Approved.
+
+lgtm, built and tested on aarch64-linux.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
