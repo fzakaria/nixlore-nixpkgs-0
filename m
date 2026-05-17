@@ -1,42 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.poetry-core: 2.3.2 -> 2.4.0
-Date: Sun, 17 May 2026 21:10:16 +0000
-Message-ID: <521373.patch.73b7906d92df@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.uv-build: 0.10.0 -> 0.11.8
+Date: Sun, 17 May 2026 21:10:17 +0000
+Message-ID: <521373.patch.ed3453c6941d@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/73b7906d92df92fad0ca571aa6d52df7bc2e9aa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/ed3453c6941da21956553959ece02f42bd119d09
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-poetry/poetry-core/compare/2.3.2...2.4.0
+Diff: https://github.com/astral-sh/uv/compare/0.10.0...0.11.8
 
-Changelog: https://github.com/python-poetry/poetry-core/blob/2.4.0/CHANGELOG.md
+Changelog: https://github.com/astral-sh/uv/blob/0.11.8/CHANGELOG.md
 ---
- pkgs/development/python-modules/poetry-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uv-build/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
-index be7b67a21b50..d158236eff78 100644
---- a/pkgs/development/python-modules/poetry-core/default.nix
-+++ b/pkgs/development/python-modules/poetry-core/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
+index c37b17d316c7..bf45da4ab785 100644
+--- a/pkgs/development/python-modules/uv-build/default.nix
++++ b/pkgs/development/python-modules/uv-build/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage rec {
-   pname = "poetry-core";
--  version = "2.3.2";
-+  version = "2.4.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "uv-build";
+-  version = "0.10.0";
++  version = "0.11.8";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "python-poetry";
-     repo = "poetry-core";
-     tag = version;
--    hash = "sha256-Rv6JCHsqu5rRvihGaUFcRk/NUT90bnIUM01QxUUkxh4=";
-+    hash = "sha256-i9EucMsoX8Z0iyhNDVYaczv1CSY/KaZpMjn/FGzIJU4=";
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-nD26zqKMK5LNkeYdqVYteeYL4mYaQQ/QlyjbMDDhLAY=";
++    hash = "sha256-wu9EA3z/qj29lfSj8wKE4p8XEAJQakQTg2AK8I/64us=";
    };
  
-   nativeCheckInputs = [
+   nativeBuildInputs = [
+@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-lEynVemQHCI7ZKD2+1n4K/AtEYRld2+aRLkDMSX8ejM=";
++    hash = "sha256-ygGRoZgD88Q2EkN0U4SDTwya96Ds3Pqy3Llj8cjGwnY=";
+   };
+ 
+   buildAndTestSubdir = "crates/uv-build";
+@@ -47,9 +47,10 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   meta = {
++    changelog = "https://github.com/astral-sh/uv/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Minimal build backend for uv";
+     homepage = "https://docs.astral.sh/uv/reference/settings/#build-backend";
+-    inherit (pkgs.uv.meta) changelog license;
++    inherit (pkgs.uv.meta) license;
+     maintainers = with lib.maintainers; [ bengsparks ];
+   };
+ })
