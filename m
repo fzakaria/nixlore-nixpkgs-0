@@ -1,50 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.certifi: 2026.01.04 -> 2026.04.22
-Date: Sun, 17 May 2026 21:10:25 +0000
-Message-ID: <521373.patch.d937cb6e2d2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.idna: 3.13 -> 3.14
+Date: Sun, 17 May 2026 21:10:26 +0000
+Message-ID: <521373.patch.ff97264d4555@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/d937cb6e2d2d3f9e47dc7ae82bb54a27a64f2e99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/ff97264d4555e412ed674c38e24973eecdaf4127
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/certifi/python-certifi/compare/2026.01.04...2026.04.22
+https://github.com/kjd/idna/releases/tag/v3.14
 ---
- pkgs/development/python-modules/certifi/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/idna/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index 94ef983a6a8e..2f1d3be1e64d 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -7,16 +7,16 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/idna/default.nix b/pkgs/development/python-modules/idna/default.nix
+index 9d4cbee7e5a1..08f1f6a1d6cf 100644
+--- a/pkgs/development/python-modules/idna/default.nix
++++ b/pkgs/development/python-modules/idna/default.nix
+@@ -8,14 +8,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "certifi";
--  version = "2026.01.04";
-+  version = "2026.04.22";
+ buildPythonPackage rec {
+   pname = "idna";
+-  version = "3.13";
++  version = "3.14";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "certifi";
-     repo = "python-certifi";
--    rev = version;
--    hash = "sha256-JXv12im46xKabIRVZ4FMSZUbpw2k8WCcaZZLX2pFteY=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-bGeOrYd7ZUG0VIbgRiYIBK3JDRC5wpST5IrFHyWO/cg=";
+     owner = "kjd";
+     repo = "idna";
+     tag = "v${version}";
+-    hash = "sha256-D72KUEwiFA/LdU/xE3sN+Abc6NpAsIlGSdB07V1nk68=";
++    hash = "sha256-cCyJsZc7+DpYQjS3nOfahrUcyFX2WtmmBKw8trZlELU=";
    };
  
-   patches = [
-@@ -47,4 +47,4 @@ buildPythonPackage rec {
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [ koral ];
-   };
--}
-+})
+   build-system = [ flit-core ];
