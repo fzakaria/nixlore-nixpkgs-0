@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httpdirfs: 1.2.7 -> 1.2.10
-Date: Sun, 17 May 2026 16:02:25 +0000
-Message-ID: <521285.patch.c78414e3fbff@nixpkgs.nixlore.dev>
-In-Reply-To: <521285@nixpkgs.nixlore.dev>
-References: <521285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bite: 0.3 -> 0.43
+Date: Sun, 17 May 2026 16:02:49 +0000
+Message-ID: <521227.rc3254934533@nixpkgs.nixlore.dev>
+In-Reply-To: <521227.patch.b17599a0313f@nixpkgs.nixlore.dev>
+References: <521227@nixpkgs.nixlore.dev> <521227.patch.b17599a0313f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521285/commits/c78414e3fbff2eeb1d9edaa7601ce972c208861d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521227#discussion_r3254934533
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httpdirfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bi/bite/package.nix b/pkgs/by-name/bi/bite/package.nix
+> @@ -21,16 +21,18 @@
+> [...]
+> +  __structuredAttrs = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "WINSDK";
+>      repo = "bite";
+> -    rev = "V${finalAttrs.version}";
+> -    hash = "sha256-gio4J+V8achSuR2vQa2dnvOR/u4Zbb5z0UE0xP0gGCU=";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/by-name/ht/httpdirfs/package.nix b/pkgs/by-name/ht/httpdirfs/package.nix
-index 7874f816a8d2..635ade85e860 100644
---- a/pkgs/by-name/ht/httpdirfs/package.nix
-+++ b/pkgs/by-name/ht/httpdirfs/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "httpdirfs";
--  version = "1.2.7";
-+  version = "1.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "fangfufu";
-     repo = "httpdirfs";
-     tag = finalAttrs.version;
--    hash = "sha256-6TGptKWX0hSNL3Z3ioP7puzozWLiMhCybN7hATQdD/k=";
-+    hash = "sha256-dfMavLEBXry1cW4o2yQjuvBbYIvct1GXzACj+9Hh4wE=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
