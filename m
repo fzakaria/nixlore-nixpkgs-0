@@ -1,25 +1,25 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mt32emu-qt: Add passthru.updateScript
-Date: Sun, 17 May 2026 17:05:45 +0000
-Message-ID: <521302.patch.848e23064f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mt32emu-smf2wav: Add passthru.updateScript
+Date: Sun, 17 May 2026 17:05:46 +0000
+Message-ID: <521302.patch.fb72c5797ac8@nixpkgs.nixlore.dev>
 In-Reply-To: <521302@nixpkgs.nixlore.dev>
 References: <521302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521302/commits/848e23064f80c709045580e0be5dac425af26d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521302/commits/fb72c5797ac8051281f5a9ad59e070baef539eb2
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mt/mt32emu-qt/package.nix | 56 ++++++++++++++++++++++++++
+ pkgs/by-name/mt/mt32emu-smf2wav/package.nix | 56 +++++++++++++++++++++
  1 file changed, 56 insertions(+)
 
-diff --git a/pkgs/by-name/mt/mt32emu-qt/package.nix b/pkgs/by-name/mt/mt32emu-qt/package.nix
-index 135f8e7431b1..28285a92ea1b 100644
---- a/pkgs/by-name/mt/mt32emu-qt/package.nix
-+++ b/pkgs/by-name/mt/mt32emu-qt/package.nix
+diff --git a/pkgs/by-name/mt/mt32emu-smf2wav/package.nix b/pkgs/by-name/mt/mt32emu-smf2wav/package.nix
+index 5fc711ccc164..5ed8a569792c 100644
+--- a/pkgs/by-name/mt/mt32emu-smf2wav/package.nix
++++ b/pkgs/by-name/mt/mt32emu-smf2wav/package.nix
 @@ -2,6 +2,10 @@
    lib,
    stdenv,
@@ -28,24 +28,24 @@ index 135f8e7431b1..28285a92ea1b 100644
 +  nix,
 +  writeShellApplication,
 +  _experimental-update-script-combinators,
-   alsa-lib,
    cmake,
-   libpulseaudio,
-@@ -70,6 +74,58 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s $out/{Applications/mt32emu-qt.app/Contents/MacOS,bin}/mt32emu-qt
-   '';
+   glib,
+   libmt32emu,
+@@ -50,6 +54,58 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "munt_WITH_MT32EMU_SMF2WAV" true)
+   ];
  
 +  passthru = {
 +    # Otherwise x.y.z in version != x_y_z in tag, and bump to same version is attempted
 +    unfixVersionScript = writeShellApplication {
-+      name = "unfix-mt32emu-qt-version";
++      name = "unfix-mt32emu-smf2wav-version";
 +
 +      runtimeInputs = [
 +        nix
 +      ];
 +
 +      text = ''
-+        export UPDATE_NIX_ATTR_PATH="''${UPDATE_NIX_ATTR_PATH:-mt32emu-qt}"
++        export UPDATE_NIX_ATTR_PATH="''${UPDATE_NIX_ATTR_PATH:-mt32emu-smf2wav}"
 +
 +        preUpdateScriptVersion="$(nix-instantiate . --eval --strict -A "$UPDATE_NIX_ATTR_PATH.version" | cut -d'"' -f2)"
 +        unfixedVersion="''${preUpdateScriptVersion//\./_}"
@@ -57,19 +57,19 @@ index 135f8e7431b1..28285a92ea1b 100644
 +    };
 +
 +    updateTagScript = gitUpdater {
-+      rev-prefix = "mt32emu_qt_";
++      rev-prefix = "mt32emu_smf2wav_";
 +    };
 +
 +    # gitUpdater lacks an option for modifying new tag
 +    fixVersionScript = writeShellApplication {
-+      name = "fix-mt32emu-qt-version";
++      name = "fix-mt32emu-smf2wav-version";
 +
 +      runtimeInputs = [
 +        nix
 +      ];
 +
 +      text = ''
-+        export UPDATE_NIX_ATTR_PATH="''${UPDATE_NIX_ATTR_PATH:-mt32emu-qt}"
++        export UPDATE_NIX_ATTR_PATH="''${UPDATE_NIX_ATTR_PATH:-mt32emu-smf2wav}"
 +
 +        postUpdateScriptVersion="$(nix-instantiate . --eval --strict -A "$UPDATE_NIX_ATTR_PATH.version" | cut -d'"' -f2)"
 +        fixedVersion="''${postUpdateScriptVersion//_/.}"
@@ -89,4 +89,4 @@ index 135f8e7431b1..28285a92ea1b 100644
 +
    meta = {
      homepage = "https://munt.sourceforge.net/";
-     description = "Synthesizer application built on Qt and libmt32emu";
+     description = "Produces a WAVE file from a Standard MIDI file (SMF)";
