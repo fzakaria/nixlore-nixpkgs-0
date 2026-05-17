@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] various: remove unused arguments, use finalAttrs
-Date: Sun, 17 May 2026 14:37:25 +0000
-Message-ID: <518844.rc3254805934@nixpkgs.nixlore.dev>
-In-Reply-To: <518844.rc3219156485@nixpkgs.nixlore.dev>
-References: <518844@nixpkgs.nixlore.dev> <518844.rc3219156485@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2026 14:41:41 +0000
+Message-ID: <518844.merged.1779028901@nixpkgs.nixlore.dev>
+In-Reply-To: <518844@nixpkgs.nixlore.dev>
+References: <518844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518844#discussion_r3254805934
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518844
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/es/eslint/package.nix b/pkgs/by-name/es/eslint/package.nix
-> @@ -35,7 +35,7 @@ buildNpmPackage rec {
->    };
->  
->    meta = {
-> -    changelog = "https://github.com/eslint/eslint/blob/${src.tag}/CHANGELOG.md";
-> +    changelog = "https://github.com/eslint/eslint/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-
-Good, thank you.
+Merged into master as 9d473bc4afea7278808fdf6649dfe226db892dbe.
