@@ -1,28 +1,67 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: deprecate
-Date: Sun, 17 May 2026 08:33:56 +0000
-Message-ID: <521074.c4469929670@nixpkgs.nixlore.dev>
-In-Reply-To: <521074@nixpkgs.nixlore.dev>
-References: <521074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.4.63 -> 6.4.65
+Date: Sun, 17 May 2026 08:42:03 +0000
+Message-ID: <521188.c4469964036@nixpkgs.nixlore.dev>
+In-Reply-To: <521188@nixpkgs.nixlore.dev>
+References: <521188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521074#issuecomment-4469929670
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521188#issuecomment-4469964036
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not true. This file is used when someone decides to open a blank issue. You have misinterpreted the documentation you linked
+## `nixpkgs-review` result
 
-I tested it beforehand, and this is not the case on my end :
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- [https://github.com/user-attachments/assets/818cd751-48bb-4764-a28a-7fc5667b74db](https://github.com/NixOS/nixpkgs/issues/new?template=BLANK_ISSUE)
-- [https://github.com/user-attachments/assets/2468b9de-3a49-4ee1-8e9a-80ddddbf2c86](https://github.com/NixOS/nixpkgs/issues/new?template=BLANK_ISSUE)
+Command: `nixpkgs-review pr 521188`
+Commit: [`18853ec7c5d6bce4c96494925f53d84decac146a`](https://github.com/NixOS/nixpkgs/commit/18853ec7c5d6bce4c96494925f53d84decac146a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18853ec7c5d6bce4c96494925f53d84decac146a..pull/521188/head))
+Merge: [`72d3bd3d5c15bc3b8dd2464aac9739a4a14c7d90`](https://github.com/NixOS/nixpkgs/commit/72d3bd3d5c15bc3b8dd2464aac9739a4a14c7d90)
 
-Please test on your end
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25985898189
 
-> Additionally, please review our commit conventions. We do not use the feat/chore nomenclature in Nixpkgs
+Download packages from cache:
 
-I know. I have no idea what to call it otherwise (except "config", "github", ... ?), feel free to propose what I should call it instead
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-521188-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/fbv77l5s6j2qcc4sxwmhppb8n8mh505w-praat-6.4.65
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-521188-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/aq40hf3kckmm0mkk2wwa2zn1v69scn1v-praat-6.4.65
+```
+---
+### `x86_64-linux`
 
-And apparently I'm not alone to not know : https://github.com/NixOS/nixpkgs/commits/master/.github/ISSUE_TEMPLATE.md
+  :white_check_mark: 1 package built:
+
+- praat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- praat
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
