@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhexen2: move env variable into env for structuredAttrs
-Date: Sun, 17 May 2026 00:26:07 +0000
-Message-ID: <521097.merged.1778977567@nixpkgs.nixlore.dev>
-In-Reply-To: <521097@nixpkgs.nixlore.dev>
-References: <521097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmp: enable assembly for aarch64-darwin
+Date: Sun, 17 May 2026 00:27:51 +0000
+Message-ID: <521132.r4304555353@nixpkgs.nixlore.dev>
+In-Reply-To: <521132@nixpkgs.nixlore.dev>
+References: <521132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521097
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521132#pullrequestreview-4304555353
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8945b7e8f6d0e60f298a6c9abb6bb210db61ffaa.
+The PR's base branch is set to `master`, but this PR causes 65013 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
