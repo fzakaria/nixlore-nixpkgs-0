@@ -1,28 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicadAddons.kikit, kicadAddons.kikit-library: fix unreproducability
-Date: Sun, 17 May 2026 17:00:12 +0000
-Message-ID: <521300.c4471577053@nixpkgs.nixlore.dev>
-In-Reply-To: <521300@nixpkgs.nixlore.dev>
-References: <521300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/blueman: Add option to enable Blueman tray applet"
+Date: Sun, 17 May 2026 17:00:57 +0000
+Message-ID: <521288.c4471582091@nixpkgs.nixlore.dev>
+In-Reply-To: <521288@nixpkgs.nixlore.dev>
+References: <521288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521300#issuecomment-4471577053
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521288#issuecomment-4471582091
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I guess [#475107 (comment)](https://github.com/NixOS/nixpkgs/pull/475107#issuecomment-4378573571) is the reason?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521300`
-Commit: `7d500eae46368cf1497ec145945c250852ab769f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- kicadAddons.kikit
-- kicadAddons.kikit-library
+I use Blueman and blueman-applet too, and I know perfectly well he’s right.
