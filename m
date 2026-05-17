@@ -1,19 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surelog: fix tcmalloc segfaulting on darwin
-Date: Sun, 17 May 2026 08:26:28 +0000
-Message-ID: <521190.r4305073276@nixpkgs.nixlore.dev>
-In-Reply-To: <521190@nixpkgs.nixlore.dev>
-References: <521190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.checkly_checkly: 1.22.0 -> 1.23.0
+Date: Sun, 17 May 2026 08:33:20 +0000
+Message-ID: <521191.merged.1779006800@nixpkgs.nixlore.dev>
+In-Reply-To: <521191@nixpkgs.nixlore.dev>
+References: <521191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521190#pullrequestreview-4305073276
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521191
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: hzeller <hzeller@users.noreply.github.com>
+Merged into master as 95c46397877e2283fb2bc3377bafca7ae116ede2.
