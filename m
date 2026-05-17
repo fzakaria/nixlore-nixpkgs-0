@@ -1,68 +1,95 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.scikit-build-core: 0.11.6 -> 0.12.2
-Date: Sun, 17 May 2026 21:11:09 +0000
-Message-ID: <521373.patch.3f544ddd49d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.pikepdf: 10.5.1 -> 10.6.0
+Date: Sun, 17 May 2026 21:11:10 +0000
+Message-ID: <521373.patch.e03a9010055c@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/3f544ddd49d65aadaea5fa53ee65bd1c1c129a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/e03a9010055c6c3c91c51ee529d29a5cd43dd601
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-build/scikit-build-core/blob/v0.12.2/docs/about/changelog.md
----
- .../scikit-build-core/default.nix              | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+Diff: https://github.com/pikepdf/pikepdf/compare/v10.5.1...v10.6.0
 
-diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
-index c0ee37ecae8e..61cd4585d23c 100644
---- a/pkgs/development/python-modules/scikit-build-core/default.nix
-+++ b/pkgs/development/python-modules/scikit-build-core/default.nix
-@@ -28,27 +28,24 @@
+Changelog: https://github.com/pikepdf/pikepdf/blob/v10.6.0/docs/releasenotes/version10.md
+---
+ .../python-modules/pikepdf/default.nix        | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index cb7214e768fb..43e519ca3a96 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   attrs,
+   buildPythonPackage,
++  cmake,
+   fetchFromGitHub,
+   hypothesis,
+   jbig2dec,
+@@ -9,23 +10,24 @@
+   lxml,
+   withMupdf ? false,
+   mupdf-headless,
++  nanobind,
++  ninja,
+   numpy,
+   packaging,
+   pillow,
+   psutil,
+-  pybind11,
+   pytest-xdist,
+   pytestCheckHook,
+   python-dateutil,
+   python-xmp-toolkit,
+   qpdf,
+-  setuptools,
+   replaceVars,
++  scikit-build-core,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "scikit-build-core";
--  version = "0.11.6";
-+  version = "0.12.2";
+ buildPythonPackage rec {
+   pname = "pikepdf";
+-  version = "10.5.1";
++  version = "10.6.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "scikit-build";
-     repo = "scikit-build-core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zBTDacTkeclz+/X0SUl1xkxLz4zsfeLOD4Ew0V1Y1iU=";
-+    hash = "sha256-JE6z44u1FLfI+Gguhd2rVUvY8tyEoo/WviGJmPRT8kc=";
+@@ -38,7 +40,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-x17cRef8rB5UQQws48G/IqeSp4B3CaLzIoUIQ8fJeUg=";
++    hash = "sha256-COEAY9/H9KZ1Tyj89CFMBl9ydTro82qk1XYWbaI9AFY=";
    };
  
    patches = [
--    # Backport an upstream commit to fix the tests on Darwin.
-     (fetchpatch {
--      url = "https://github.com/scikit-build/scikit-build-core/commit/c30f52a3b2bd01dc05f23d3b89332c213006afe0.patch";
--      excludes = [ ".github/workflows/ci.yml" ];
--      hash = "sha256-5E9QfF5UcSNY1wzHzieEEHEPYzPjUTb66CKCodYb9vo=";
-+      name = "setuptools-scm-10-compat.patch";
-+      url = "https://github.com/scikit-build/scikit-build-core/commit/1b870c538bf7ca679fc4a6e0cbba301c98d9ac35.patch";
-+      hash = "sha256-JUxBvKiAHpDlIIFkvU+CflTNA6m/auxW5wd5cVYpvcM=";
+@@ -54,18 +56,17 @@ buildPythonPackage rec {
      })
    ];
  
--  postPatch = "";
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "shims_enabled = not cflags_defined" "shims_enabled = False"
+-  '';
 -
+   buildInputs = [ qpdf ];
+ 
    build-system = [
-     hatch-vcs
-     hatchling
-@@ -84,6 +81,11 @@ buildPythonPackage (finalAttrs: {
-     "network"
+-    pybind11
+-    setuptools
++    cmake
++    nanobind
++    ninja
++    scikit-build-core
    ];
  
-+  disabledTests = [
-+    # wheel tags generated with wrong system name/version
-+    "test_wheel_tag"
-+  ];
++  dontUseCmakeConfigure = true;
 +
-   disabledTestPaths = [
-     # store permissions issue in Nix:
-     "tests/test_editable.py"
+   nativeCheckInputs = [
+     attrs
+     hypothesis
