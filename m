@@ -1,32 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.aiohasupervisor: drop wheel build dep
-Date: Sun, 17 May 2026 21:11:18 +0000
-Message-ID: <521373.patch.fc149bad32bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.xlib: pin setuptools_80
+Date: Sun, 17 May 2026 21:11:19 +0000
+Message-ID: <521373.patch.720b51f8029f@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/fc149bad32bfab5e8004960cc053e8b3748cc2df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/720b51f8029f4a02f0dc010b3f3d9c5693067e26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohasupervisor/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/xlib/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohasupervisor/default.nix b/pkgs/development/python-modules/aiohasupervisor/default.nix
-index a4a3aaf8d4c1..f9a93a152ce4 100644
---- a/pkgs/development/python-modules/aiohasupervisor/default.nix
-+++ b/pkgs/development/python-modules/aiohasupervisor/default.nix
-@@ -29,7 +29,8 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
--      --replace-fail "setuptools>=68.0,<82.1" "setuptools"
-+      --replace-fail "setuptools>=68.0,<82.1" "setuptools" \
-+      --replace-fail ', "wheel>=0.40,<0.47"' ""
-   '';
+diff --git a/pkgs/development/python-modules/xlib/default.nix b/pkgs/development/python-modules/xlib/default.nix
+index 73c1ff3eca83..13c97c7c9bb9 100644
+--- a/pkgs/development/python-modules/xlib/default.nix
++++ b/pkgs/development/python-modules/xlib/default.nix
+@@ -4,7 +4,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   six,
+-  setuptools,
++  setuptools_80,
+   setuptools-scm,
+   libx11,
+   xvfb,
+@@ -19,8 +19,6 @@ buildPythonPackage rec {
+   version = "0.33";
+   pyproject = true;
  
-   build-system = [ setuptools ];
+-  build-system = [ setuptools ];
+-
+   src = fetchFromGitHub {
+     owner = "python-xlib";
+     repo = "python-xlib";
+@@ -28,11 +26,13 @@ buildPythonPackage rec {
+     hash = "sha256-u06OWlMIOUzHOVS4hvm72jGgTSXWUqMvEQd8bTpFog0=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [
++    (setuptools-scm.override { setuptools = setuptools_80; })
++  ];
+ 
+   buildInputs = [ libx11 ];
+ 
+-  propagatedBuildInputs = [ six ];
++  dependencies = [ six ];
+ 
+   doCheck = !stdenv.hostPlatform.isDarwin;
+ 
