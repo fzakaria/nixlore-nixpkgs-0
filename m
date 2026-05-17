@@ -1,55 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fnv-hash-fast: 2.0.2 -> 2.0.3
-Date: Sun, 17 May 2026 13:34:36 +0000
-Message-ID: <521257.patch.fd223ce7b3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <521257@nixpkgs.nixlore.dev>
-References: <521257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdf2psf: 1.247 -> 1.248
+Date: Sun, 17 May 2026 13:37:43 +0000
+Message-ID: <521252.merged.1779025063@nixpkgs.nixlore.dev>
+In-Reply-To: <521252@nixpkgs.nixlore.dev>
+References: <521252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521257/commits/fd223ce7b3e5b4a47da6fd0634ad2d276d236cee
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521252
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/fnv-hash-fast/releases/tag/v2.0.3
----
- .../python-modules/fnv-hash-fast/default.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fnv-hash-fast/default.nix b/pkgs/development/python-modules/fnv-hash-fast/default.nix
-index 6c8b6313dbe9..538759009559 100644
---- a/pkgs/development/python-modules/fnv-hash-fast/default.nix
-+++ b/pkgs/development/python-modules/fnv-hash-fast/default.nix
-@@ -11,16 +11,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "fnv-hash-fast";
--  version = "2.0.2";
-+  version = "2.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "fnv-hash-fast";
--    tag = "v${version}";
--    hash = "sha256-wfiOI23LzdoTYl5/Wr/+3qvcJ3ce9ZrfETQXX1g6eIU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yDEgVNaSqZ1AJivpkpinZznKlPEXH6mjXBe5aVp/3hQ=";
-   };
- 
-   build-system = [
-@@ -42,8 +42,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Fast version of fnv1a";
-     homepage = "https://github.com/bdraco/fnv-hash-fast";
--    changelog = "https://github.com/bdraco/fnv-hash-fast/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/Bluetooth-Devices/fnv-hash-fast/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+Merged into master as 3849902757e881ccbf21df80d592e3b94a35131c.
