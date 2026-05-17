@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "gefla" <gefla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.26.4 -> 0.26.5
-Date: Sun, 17 May 2026 20:43:30 +0000
-Message-ID: <521347.c4472454579@nixpkgs.nixlore.dev>
-In-Reply-To: <521347@nixpkgs.nixlore.dev>
-References: <521347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiiuse: fix build
+Date: Sun, 17 May 2026 20:44:27 +0000
+Message-ID: <521318.closed.1779050667@nixpkgs.nixlore.dev>
+In-Reply-To: <521318@nixpkgs.nixlore.dev>
+References: <521318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521347#issuecomment-4472454579
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521318
+X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
