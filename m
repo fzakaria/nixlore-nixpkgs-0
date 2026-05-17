@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fdroidserver: 2.4.3 -> 2.4.5
-Date: Sun, 17 May 2026 05:03:45 +0000
-Message-ID: <521161.patch.caf66b1fcf20@nixpkgs.nixlore.dev>
-In-Reply-To: <521161@nixpkgs.nixlore.dev>
-References: <521161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jspecify: build fromSource with gradle
+Date: Sun, 17 May 2026 05:06:34 +0000
+Message-ID: <521149.r4304841404@nixpkgs.nixlore.dev>
+In-Reply-To: <521149@nixpkgs.nixlore.dev>
+References: <521149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521161/commits/caf66b1fcf20714d4d5aeb41d3964a57826a211f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521149#pullrequestreview-4304841404
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fd/fdroidserver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This mostly looks great, just a minor **non-blocking** (read: don't let this stop you from merging) nitpick.
 
-diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
-index b8cf0d26d0f3..cd322ac330d9 100644
---- a/pkgs/by-name/fd/fdroidserver/package.nix
-+++ b/pkgs/by-name/fd/fdroidserver/package.nix
-@@ -16,7 +16,7 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "fdroidserver";
--  version = "2.4.3";
-+  version = "2.4.5";
- 
-   pyproject = true;
- 
-@@ -24,7 +24,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     owner = "fdroid";
-     repo = "fdroidserver";
-     tag = finalAttrs.version;
--    hash = "sha256-9gRMjqxYKB/OSu1vn3jtNy1hROCpm8yJptlhkTt2hZw=";
-+    hash = "sha256-AiDhtYpaOXTRVY5QA7fOgfGbpCtdJYzt3tnY2lrGJao=";
-   };
- 
-   pythonRelaxDeps = [
+Also, consider including an update script like this:
+
+https://github.com/NixOS/nixpkgs/blob/81dfceac22510aa0d6b196c9bf4ccea8ad3daf14/pkgs/by-name/an/animeko/package.nix#L265-L268
+
+which makes the comment at lines 28-29 unnecessary.
