@@ -1,50 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] fetchCargoVendor: break infinite recursion with ast-serialize
-Date: Sun, 17 May 2026 21:10:50 +0000
-Message-ID: <521373.patch.3ca34d25fce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.librt: 0.9.0 -> 0.11.0
+Date: Sun, 17 May 2026 21:10:51 +0000
+Message-ID: <521373.patch.ca8d5fbb3d85@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/3ca34d25fce6a6cf70a3284446ee2d96c6dbc558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/ca8d5fbb3d8512fc85ef938839e6682d69e1df67
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ast-serialize package depends on fetchCargoVendor and is part of the
-bootstrap chain for requests.
+https://github.com/mypyc/librt/compare/v0.9.0...v0.11.0
 ---
- pkgs/build-support/rust/fetch-cargo-vendor.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/librt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index 2802bf9e73f1..23c746921c57 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -3,7 +3,7 @@
-   stdenvNoCC,
-   runCommand,
-   writers,
--  python3Packages,
-+  python3,
-   cargo,
-   gitMinimal,
-   nix-prefetch-git,
-@@ -11,6 +11,16 @@
- }:
+diff --git a/pkgs/development/python-modules/librt/default.nix b/pkgs/development/python-modules/librt/default.nix
+index c1531eed6054..628f0e68b0ab 100644
+--- a/pkgs/development/python-modules/librt/default.nix
++++ b/pkgs/development/python-modules/librt/default.nix
+@@ -11,14 +11,14 @@
  
- let
-+  python = python3.override {
-+    self = python;
-+    packageOverrides = final: prev: {
-+      # The ast-serialize package, a dependency for mypy, depends on
-+      # fetchCargoVendor and is part of the bootstrap chain for requests.
-+      charset-normalizer = prev.charset-normalizer.override { withMypyc = false; };
-+    };
-+  };
-+  python3Packages = python.pkgs;
-+
-   replaceWorkspaceValues = writers.writePython3Bin "replace-workspace-values" {
-     libraries = with python3Packages; [
-       tomli
+ buildPythonPackage rec {
+   pname = "librt";
+-  version = "0.9.0";
++  version = "0.11.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mypyc";
+     repo = "librt";
+     tag = "v${version}";
+-    hash = "sha256-RZGaOq8hmkwekCs1fKshDrx3vmHdJl/wI3IO9ZLH5rc=";
++    hash = "sha256-y9z1EdrZRiDtT8cxz/Ex/f6B/RfjnAXdGf7tM+77HGg=";
+   };
+ 
+   # https://github.com/mypyc/librt/blob/v0.7.8/.github/workflows/buildwheels.yml#L90-L93
