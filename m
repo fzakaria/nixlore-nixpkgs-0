@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sope: 5.12.7 -> 5.12.8
-Date: Sun, 17 May 2026 08:57:09 +0000
-Message-ID: <519663.c4470019591@nixpkgs.nixlore.dev>
-In-Reply-To: <519663@nixpkgs.nixlore.dev>
-References: <519663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] pocket-id: fix CVE-2026-43983, 1.15.0 -> 1.16.0
+Date: Sun, 17 May 2026 09:38:47 +0000
+Message-ID: <519749.c4470179698@nixpkgs.nixlore.dev>
+In-Reply-To: <519749@nixpkgs.nixlore.dev>
+References: <519749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519663#issuecomment-4470019591
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519749#issuecomment-4470179698
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-519663-to-release-25.11 origin/release-25.11
-cd .worktree/backport-519663-to-release-25.11
-git switch --create backport-519663-to-release-25.11
-git cherry-pick -x 241a0b3cbcd2f6c996365f043143f9968d43856d
-```
+Strange, the aarch64-darwin failure is due to a FOD hash mismatch in pnpm-deps: https://github.com/gepbird/nixpkgs-review-gha/actions/runs/25962801520/job/76320976616#step:6:709
