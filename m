@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-knots: 29.3.knots20260210 -> 29.3.knots20260508
-Date: Sun, 17 May 2026 11:28:47 +0000
-Message-ID: <519753.r4305348884@nixpkgs.nixlore.dev>
-In-Reply-To: <519753@nixpkgs.nixlore.dev>
-References: <519753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] docker: 29.4.2 -> 29.4.3
+Date: Sun, 17 May 2026 11:31:18 +0000
+Message-ID: <519939.r4305354199@nixpkgs.nixlore.dev>
+In-Reply-To: <519939@nixpkgs.nixlore.dev>
+References: <519939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519753#pullrequestreview-4305348884
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519939#pullrequestreview-4305354199
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
