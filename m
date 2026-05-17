@@ -1,49 +1,137 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] httptoolkit: 1.24.4 -> 1.26.0; httptoolkit-server: 1.24.2 -> 1.26.1
-Date: Sun, 17 May 2026 18:23:24 +0000
-Message-ID: <521330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] httptoolkit-server: 1.24.2 -> 1.26.1
+Date: Sun, 17 May 2026 18:23:25 +0000
+Message-ID: <521330.patch.474274d47486@nixpkgs.nixlore.dev>
+In-Reply-To: <521330@nixpkgs.nixlore.dev>
+References: <521330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521330/commits/474274d474860abbe60e398b5e52d219b35228f9
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/httptoolkit/httptoolkit-desktop/releases/tag/v1.26.0
-https://github.com/httptoolkit/httptoolkit-server/releases/tag/v1.26.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521330
-base-commit: 6a67ab0ec49f6dcb7097a1961ea87b403477bc54
+ .../by-name/ht/httptoolkit-server/package.nix | 41 ++++++++++---------
+ 1 file changed, 22 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/ht/httptoolkit-server/package.nix b/pkgs/by-name/ht/httptoolkit-server/package.nix
+index b1960919d465..9aa19b960d09 100644
+--- a/pkgs/by-name/ht/httptoolkit-server/package.nix
++++ b/pkgs/by-name/ht/httptoolkit-server/package.nix
+@@ -1,30 +1,33 @@
+ {
+   lib,
+-  nodejs_22,
++
+   buildNpmPackage,
+   fetchFromGitHub,
+   writeShellScriptBin,
+-  nss,
++
+   cmake,
++  nodejs_24,
++  nss,
+   pkg-config,
+-  openssl,
++
+   libdatachannel,
++  openssl,
+   plog,
+ }:
+ 
+ let
+-  nodejs = nodejs_22;
++  nodejs = nodejs_24;
+   buildNpmPackage' = buildNpmPackage.override { inherit nodejs; };
+ 
+   # update together with httptoolkit
+   # nixpkgs-update: no auto update
+-  version = "1.24.2";
++  version = "1.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "httptoolkit";
+     repo = "httptoolkit-server";
+     tag = "v${version}";
+-    hash = "sha256-tcUQe4YIUpQ9I5nq66K7LO84mLFo8YAdHY/c2HROSpk=";
++    hash = "sha256-pCEz5bgpzEjGeBoOp3fb/WBW+loCzjvCckJTEwK0o7U=";
+   };
+ 
+   overridesNodeModules = buildNpmPackage' {
+@@ -32,7 +35,7 @@ let
+     inherit version src;
+     sourceRoot = "${src.name}/overrides/js";
+ 
+-    npmDepsHash = "sha256-8cNGJdT8ndXa72ETttU2PjA8nfn+MTWesVVlA8GA1qQ=";
++    npmDepsHash = "sha256-B/W6kD6x10bfsuehRb9oObi+Gf3Hovm0jMNLcbuigeo=";
+ 
+     dontBuild = true;
+ 
+@@ -65,8 +68,8 @@ let
+     ];
+ 
+     buildInputs = [
+-      openssl
+       libdatachannel
++      openssl
+       plog
+     ];
+ 
+@@ -79,14 +82,14 @@ let
+       # don't use static libs and don't use FetchContent
+       # don't try to link plog (it's headers-only)
+       substituteInPlace CMakeLists.txt \
+-          --replace-fail 'OPENSSL_USE_STATIC_LIBS TRUE' 'OPENSSL_USE_STATIC_LIBS FALSE' \
+-          --replace-fail 'if(NOT libdatachannel)' 'if(false)' \
+-          --replace-fail 'datachannel-static' 'datachannel' \
+-          --replace-fail 'plog::plog' ""
++        --replace-fail 'OPENSSL_USE_STATIC_LIBS TRUE' 'OPENSSL_USE_STATIC_LIBS FALSE' \
++        --replace-fail 'if(NOT libdatachannel)' 'if(false)' \
++        --replace-fail 'datachannel-static' 'datachannel' \
++        --replace-fail 'plog::plog' ""
+ 
+       # don't fetch node headers
+       substituteInPlace node_modules/cmake-js/lib/dist.js \
+-          --replace-fail '!this.downloaded' 'false'
++        --replace-fail '!this.downloaded' 'false'
+     '';
+ 
+     installPhase = ''
+@@ -102,7 +105,7 @@ buildNpmPackage' {
+ 
+   patches = [ ./only-build-for-one-platform.patch ];
+ 
+-  npmDepsHash = "sha256-vhTe7EccEX57h7LDtNaaLaNR8xHSOlbnLtGrs7qT7pY=";
++  npmDepsHash = "sha256-OO1QI2KNbZo/2Bl6xC6oORVfDtBqjr2tuQmk6s70znM=";
+ 
+   npmFlags = [ "--ignore-scripts" ];
+ 
+@@ -117,8 +120,8 @@ buildNpmPackage' {
+   postConfigure = ''
+     # make sure `oclif-dev' doesn't fetch `node` binary to bundle with the app
+     substituteInPlace node_modules/@oclif/dev-cli/lib/tarballs/node.js --replace-fail \
+-        'async function fetchNodeBinary({ nodeVersion, output, platform, arch, tmp }) {' \
+-        'async function fetchNodeBinary({ nodeVersion, output, platform, arch, tmp }) { return;'
++      'async function fetchNodeBinary({ nodeVersion, output, platform, arch, tmp }) {' \
++      'async function fetchNodeBinary({ nodeVersion, output, platform, arch, tmp }) { return;'
+ 
+     # manually place our prebuilt `node-datachannel` binary into its place, since we used '--ignore-scripts'
+     ln -s ${nodeDatachannel}/build node_modules/node-datachannel/build
+@@ -152,12 +155,12 @@ buildNpmPackage' {
+ 
+     # disable updating functionality
+     substituteInPlace $out/share/httptoolkit-server/node_modules/@oclif/plugin-update/lib/commands/update.js \
+-        --replace-fail "await this.skipUpdate()" "'cannot update nix based package'"
++      --replace-fail "await this.skipUpdate()" "'cannot update nix based package'"
+ 
+     # the app determines if it's in production by checking if HTTPTOOLKIT_SERVER_BINPATH is set to anything
+     makeWrapper $out/share/httptoolkit-server/bin/run $out/bin/httptoolkit-server \
+-        --set HTTPTOOLKIT_SERVER_BINPATH dummy \
+-        --prefix PATH : ${lib.makeBinPath [ nss.tools ]}
++      --set HTTPTOOLKIT_SERVER_BINPATH dummy \
++      --prefix PATH : ${lib.makeBinPath [ nss.tools ]}
+ 
+     runHook postInstall
+   '';
