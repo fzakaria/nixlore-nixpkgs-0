@@ -1,53 +1,67 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.test-containers-bittorrent: enable in hydra
-Date: Sun, 17 May 2026 21:11:06 +0000
-Message-ID: <521374.patch.9289aa8a4bca@nixpkgs.nixlore.dev>
-In-Reply-To: <521374@nixpkgs.nixlore.dev>
-References: <521374@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.python-ldap: 3.4.5 -> 3.4.6
+Date: Sun, 17 May 2026 21:11:07 +0000
+Message-ID: <521373.patch.b5c57c52c8bf@nixpkgs.nixlore.dev>
+In-Reply-To: <521373@nixpkgs.nixlore.dev>
+References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521374/commits/9289aa8a4bca26ed94046ddb424e091c68b39bab
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/b5c57c52c8bf0af4ef51b3f5a5023d07611ac29c
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that https://github.com/NixOS/infra/pull/986 has landed, we can
-enable container based tests that don't require the ability for
-containers and vms to communicate.
+https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-3.4.6
 ---
- nixos/tests/nixos-test-driver/containers.nix | 7 ++++++-
- nixos/tests/test-containers-bittorrent.nix   | 2 --
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ .../python-modules/python-ldap/default.nix    | 22 +++++--------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/tests/nixos-test-driver/containers.nix b/nixos/tests/nixos-test-driver/containers.nix
-index 6f27a59255fa..8f76c9f97b5b 100644
---- a/nixos/tests/nixos-test-driver/containers.nix
-+++ b/nixos/tests/nixos-test-driver/containers.nix
-@@ -2,7 +2,12 @@
- {
-   name = "containers";
-   meta.maintainers = with pkgs.lib.maintainers; [ jfly ];
--  # https://github.com/NixOS/infra/issues/987
-+  # Relies upon /dev/net/tun, which is currently disabled in hydra due to
-+  # security concerns [0].
-+  # There is a PR [1] that will remove the requirement on /dev/net/tun. When/if
-+  # that lands, we can run this test in hydra.
-+  # [0]: https://github.com/NixOS/infra/issues/987#issuecomment-4261612652
-+  # [1]: https://github.com/NixOS/nixpkgs/pull/512268
-   meta.hydraPlatforms = [ ];
+diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
+index 26cba5d602e9..3e067291bab6 100644
+--- a/pkgs/development/python-modules/python-ldap/default.nix
++++ b/pkgs/development/python-modules/python-ldap/default.nix
+@@ -19,28 +19,18 @@
+   jaraco-functools,
+ }:
  
-   nodes = {
-diff --git a/nixos/tests/test-containers-bittorrent.nix b/nixos/tests/test-containers-bittorrent.nix
-index 478f76dadd34..aeac191cdc2e 100644
---- a/nixos/tests/test-containers-bittorrent.nix
-+++ b/nixos/tests/test-containers-bittorrent.nix
-@@ -51,8 +51,6 @@ in
-     maintainers = [
-       lib.maintainers.kmein
-     ];
--    # https://github.com/NixOS/infra/issues/987
--    hydraPlatforms = [ ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "python-ldap";
+-  version = "3.4.5";
++  version = "3.4.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "python-ldap";
+     repo = "python-ldap";
+-    tag = "python-ldap-${version}";
+-    hash = "sha256-olRu5HacRKaAcNbQczA+UCbDxhySUOO7qH0KdWlSbT0=";
++    tag = "python-ldap-${finalAttrs.version}";
++    hash = "sha256-j0viogO02O8G53ORq0u1U+B5I0mcpuB+E1Xvl7ZQKQw=";
    };
  
-   containers = {
+-  patches = [
+-    # https://github.com/python-ldap/python-ldap/pull/605
+-    ./python-3.14.patch
+-  ];
+-
+-  postPatch = ''
+-    # unused in 3.4.5; https://github.com/python-ldap/python-ldap/pull/597
+-    sed -i "/setuptools-scm/d" pyproject.toml
+-  '';
+-
+   build-system = [
+     distutils
+     setuptools
+@@ -80,8 +70,8 @@ buildPythonPackage rec {
+     description = "Python modules for implementing LDAP clients";
+     downloadPage = "https://github.com/python-ldap/python-ldap";
+     homepage = "https://www.python-ldap.org/";
+-    changelog = "https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-${version}";
++    changelog = "https://github.com/python-ldap/python-ldap/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.psfl;
+     maintainers = [ ];
+   };
+-}
++})
