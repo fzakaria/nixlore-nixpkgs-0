@@ -1,15 +1,22 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsies: 2026.01.26 -> 2026.05.14
-Date: Sun, 17 May 2026 19:46:35 +0000
-Message-ID: <521353.merged.1779047195@nixpkgs.nixlore.dev>
-In-Reply-To: <521353@nixpkgs.nixlore.dev>
-References: <521353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: add optional runtime tool dependencies
+Date: Sun, 17 May 2026 19:46:45 +0000
+Message-ID: <521332.rc3255377905@nixpkgs.nixlore.dev>
+In-Reply-To: <521332.patch.bc3ad25c5c64@nixpkgs.nixlore.dev>
+References: <521332@nixpkgs.nixlore.dev> <521332.patch.bc3ad25c5c64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521353
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521332#discussion_r3255377905
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df0fa8df0a48fa549bfb4a25240be8f91834f92c.
+> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+> @@ -30,6 +47,20 @@ stdenv.mkDerivation (
+>          "assets/prod/black-macos-1024.png"
+>        else
+>          "assets/prod/black-universal-1024.png";
+> +    azureDevOpsPackage = azure-cli.withExtensions [ azure-cli-extensions.azure-devops ];
+
+Lets inline this into runtimePackages
