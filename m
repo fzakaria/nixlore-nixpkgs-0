@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "DanielNoord" <DanielNoord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steelix: fix broken runtime path
-Date: Sun, 17 May 2026 04:08:15 +0000
-Message-ID: <517754.merged.1778990895@nixpkgs.nixlore.dev>
-In-Reply-To: <517754@nixpkgs.nixlore.dev>
-References: <517754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_mypy_1.19.1_=E2=86=92_2.1.0?=
+Date: Sun, 17 May 2026 05:48:30 +0000
+Message-ID: <517617.c4469517663@nixpkgs.nixlore.dev>
+In-Reply-To: <517617@nixpkgs.nixlore.dev>
+References: <517617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517754
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517617#issuecomment-4469517663
+X-GitHub-Login: DanielNoord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91d7e7af59f5e1339af3219f371836d280425149.
+That's a different version, `1.20.1` vs. `2.1.0` :)
