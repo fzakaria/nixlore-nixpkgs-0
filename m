@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] staging-nixos merge for 2026-05-17
-Date: Sun, 17 May 2026 23:45:52 +0000
-Message-ID: <521299.merged.1779061552@nixpkgs.nixlore.dev>
-In-Reply-To: <521299@nixpkgs.nixlore.dev>
-References: <521299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1390 -> 1.0.1409
+Date: Sun, 17 May 2026 23:49:35 +0000
+Message-ID: <521400.merged.1779061775@nixpkgs.nixlore.dev>
+In-Reply-To: <521400@nixpkgs.nixlore.dev>
+References: <521400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521299
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521400
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6534500df56e270c0558e47b9051d4fb42561ed2.
+Merged into master as 798d868d57d7ca8c04c0d52ef017b4b74b24cd0d.
