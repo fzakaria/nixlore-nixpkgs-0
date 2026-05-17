@@ -1,15 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update Oracle GraalVM hashes and URLs to version 25.0.2
-Date: Sat, 16 May 2026 22:53:16 +0000
-Message-ID: <495505.closed.1778971996@nixpkgs.nixlore.dev>
-In-Reply-To: <495505@nixpkgs.nixlore.dev>
-References: <495505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sox_ng: init at 14.7.1.2
+Date: Sun, 17 May 2026 04:23:54 +0000
+Message-ID: <495412.r4304813282@nixpkgs.nixlore.dev>
+In-Reply-To: <495412@nixpkgs.nixlore.dev>
+References: <495412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495505
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495412#pullrequestreview-4304813282
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
