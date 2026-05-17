@@ -1,131 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.distutils_80: init at 80.10.2
-Date: Sun, 17 May 2026 21:10:09 +0000
-Message-ID: <521373.patch.5aba6aebb699@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.setuptools: 80.10.1 -> 82.0.1
+Date: Sun, 17 May 2026 21:10:10 +0000
+Message-ID: <521373.patch.a0d82aa87667@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/5aba6aebb6996044bc15a3bb11a3855fa486845e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/a0d82aa87667d55a44560f9f8e5e20d0660bf32e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://setuptools.pypa.io/en/stable/history.html#v82-0-1
 ---
- .../python-modules/distutils/80.nix           | 91 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  3 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/development/python-modules/distutils/80.nix
+ .../python-modules/setuptools/default.nix          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distutils/80.nix b/pkgs/development/python-modules/distutils/80.nix
-new file mode 100644
-index 000000000000..8d9c304afded
---- /dev/null
-+++ b/pkgs/development/python-modules/distutils/80.nix
-@@ -0,0 +1,91 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonAtLeast,
-+  setuptools-scm,
-+  setuptools_80,
-+  python,
-+  docutils,
-+  jaraco-collections,
-+  jaraco-functools,
-+  jaraco-envs,
-+  jaraco-path,
-+  jaraco-text,
-+  libz,
-+  more-itertools,
-+  packaging,
-+  path,
-+  pyfakefs,
-+  pytestCheckHook,
-+  stdenv,
-+}:
-+
-+buildPythonPackage {
-+  pname = "distutils";
-+  inherit (setuptools_80) version;
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pypa";
-+    repo = "distutils";
-+    rev = "5ad8291ff2ad3e43583bc72a4c09299ca6134f09"; # correlate commit from setuptools version
-+    hash = "sha256-3Mqpe/Goj3lQ6GEbX3DHWjdoh7XsFIg9WkOCK138OAo=";
-+  };
-+
-+  postPatch = ''
-+    sed -i '/coherent\.licensed/d' pyproject.toml
-+  '';
-+
-+  build-system = [ setuptools-scm ];
-+
-+  dependencies = [
-+    jaraco-collections
-+    jaraco-functools
-+    more-itertools
-+    packaging
-+  ];
-+
-+  postInstall = ''
-+    rm -r $out/${python.sitePackages}/distutils
-+    ln -s ${setuptools_80}/${python.sitePackages}/setuptools/_distutils $out/${python.sitePackages}/distutils
-+  '';
-+
-+  pythonImportsCheck = [ "distutils" ];
-+
-+  nativeCheckInputs = [
-+    docutils
-+    jaraco-envs
-+    jaraco-path
-+    jaraco-text
-+    more-itertools
-+    path
-+    pyfakefs
-+    pytestCheckHook
-+  ];
-+
-+  checkInputs = [
-+    # https://github.com/pypa/distutils/blob/5ad8291ff2ad3e43583bc72a4c09299ca6134f09/distutils/tests/test_build_ext.py#L107
-+    libz
-+  ];
-+
-+  # jaraco-path depends ob pyobjc
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  disabledTests = [
-+    #  TypeError: byte_compile() got an unexpected keyword argument 'dry_run'
-+    "test_byte_compile"
-+    "test_byte_compile_optimized"
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.14") [
-+    #  AssertionError: assert '(?s:foo[^/]*)\\z' == '(?s:foo[^/]*)\\Z'
-+    "test_glob_to_re"
-+  ];
-+
-+  meta = {
-+    description = "Distutils as found in cpython";
-+    homepage = "https://github.com/pypa/distutils";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0927c751981e..bf307ade35ac 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4091,6 +4091,9 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 657d23f35073..7daa5062fbb8 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -7,16 +7,16 @@
+   python,
+ }:
  
-   distutils-extra = callPackage ../development/python-modules/distutils-extra { };
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "setuptools";
+-  version = "80.10.1";
++  version = "82.0.1";
+   pyproject = true;
  
-+  distutils_80 =
-+    if pythonOlder "3.12" then null else callPackage ../development/python-modules/distutils/80.nix { };
-+
-   dj-database-url = callPackage ../development/python-modules/dj-database-url { };
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "setuptools";
+-    tag = "v${version}";
+-    hash = "sha256-s/gfJc3yxvCE6cjP03vtIZqNFmoZKR3d7+4gTPk1hQg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-M4fB+R4UNla2VlcWNhfDLvExQMpjLkPkgVsU4vg6ImU=";
+   };
  
-   dj-email-url = callPackage ../development/python-modules/dj-email-url { };
+   patches = [
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+ 
+     # Substitute version for reproducible builds
+     substituteInPlace setuptools/version.py \
+-      --replace-fail '@version@' '${version}'
++      --replace-fail '@version@' '${finalAttrs.version}'
+   '';
+ 
+   preBuild = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+@@ -47,10 +47,10 @@ buildPythonPackage rec {
+     description = "Utilities to facilitate the installation of Python packages";
+     homepage = "https://github.com/pypa/setuptools";
+     changelog = "https://setuptools.pypa.io/en/stable/history.html#v${
+-      lib.replaceStrings [ "." ] [ "-" ] version
++      lib.replaceString "." "-" finalAttrs.version
+     }";
+     license = with lib.licenses; [ mit ];
+     platforms = python.meta.platforms;
+     teams = [ lib.teams.python ];
+   };
+-}
++})
