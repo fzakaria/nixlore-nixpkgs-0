@@ -1,15 +1,15 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_edusong:_4.0_=E2=86=92_4.2?=
-Date: Tue, 12 May 2026 17:41:54 +0000
-Message-ID: <465824.closed.1778607714@nixpkgs.nixlore.dev>
-In-Reply-To: <465824@nixpkgs.nixlore.dev>
-References: <465824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: move package to by-name and add avahi-compat override
+Date: Sun, 17 May 2026 17:36:41 +0000
+Message-ID: <465972.merged.1779039401@nixpkgs.nixlore.dev>
+In-Reply-To: <465972@nixpkgs.nixlore.dev>
+References: <465972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465824
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465972
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as afe4eb9bb6ece3afbdc5f19769d3bbbfe5c76465.
