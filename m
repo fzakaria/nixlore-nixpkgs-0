@@ -1,15 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ci/github-script/reviewers: revoke stale review requests
-Date: Sun, 17 May 2026 20:24:55 +0000
-Message-ID: <521360.c4472401677@nixpkgs.nixlore.dev>
-In-Reply-To: <521360@nixpkgs.nixlore.dev>
-References: <521360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/music-assistant: Add squeezelite/slimproto firewall ports
+Date: Sun, 17 May 2026 20:27:48 +0000
+Message-ID: <521226.rc3255432118@nixpkgs.nixlore.dev>
+In-Reply-To: <521226.patch.2f38420d34ff@nixpkgs.nixlore.dev>
+References: <521226@nixpkgs.nixlore.dev> <521226.patch.2f38420d34ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521360#issuecomment-4472401677
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521226#discussion_r3255432118
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I forgot about https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/backport.yml#L55. Still fine to merge, I'll just request a new GitHub app for backports.
+> diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
+> @@ -83,7 +83,18 @@ in
+> [...]
+> -        ++ lib.optional (lib.elem "snapcast" cfg.providers) 1780;
+> +        ++ lib.optional (lib.elem "snapcast" cfg.providers) 1780
+> +        ++ lib.optionals (lib.elem "squeezelite" cfg.providers) [
+> +          # https://lyrion.org/reference/slimproto-protocol/
+> +          3483 # Slimproto control
+> +          # https://lyrion.org/reference/cli/using-the-cli/
+> +          9000 # Slimproto JSON-RPC
+> +          9090 # Slimproto CLI
+
+I'm suspicious about the requirement for these two ports.
+
+The documentation reads as if they were on the LMS side, not the mass side. This list only tracks ingress ports for mass, not egress.
