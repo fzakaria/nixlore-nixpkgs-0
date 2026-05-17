@@ -1,27 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv.mkDerivation: follow-up performance improvements
-Date: Sun, 17 May 2026 21:13:39 +0000
-Message-ID: <513858.rc3255491946@nixpkgs.nixlore.dev>
-In-Reply-To: <513858.rc3213730344@nixpkgs.nixlore.dev>
-References: <513858@nixpkgs.nixlore.dev> <513858.rc3213730344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdjson: 4.6.0 -> 4.6.3
+Date: Sun, 17 May 2026 21:45:23 +0000
+Message-ID: <513578.c4472604232@nixpkgs.nixlore.dev>
+In-Reply-To: <513578@nixpkgs.nixlore.dev>
+References: <513578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858#discussion_r3255491946
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513578#issuecomment-4472604232
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -468,24 +468,44 @@ let
-> [...]
-> -        );
-> +        buildBuildOutputs =
-> +          if depsBuildBuild == [ ] then
-> +            [ ]
-> +          else
-> +            map (drv: getDev drv.__spliced.buildBuild or drv) (
-> +              checkDependencyList "depsBuildBuild" depsBuildBuild
-> +            );
-
-For historical bookkeeping, this is being done in https://github.com/NixOS/nixpkgs/pull/521144.
+outdated: staging has simdjson 4.6.4; see https://github.com/NixOS/nixpkgs/pull/509080
