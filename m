@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "andrinoff" <andrinoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uncrustify: 0.82.0 -> 0.83.0
-Date: Sun, 17 May 2026 09:23:20 +0000
-Message-ID: <521199.merged.1779009800@nixpkgs.nixlore.dev>
-In-Reply-To: <521199@nixpkgs.nixlore.dev>
-References: <521199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha: 0.37.0 -> 0.38.0
+Date: Sun, 17 May 2026 09:27:28 +0000
+Message-ID: <521192.r4305214254@nixpkgs.nixlore.dev>
+In-Reply-To: <521192@nixpkgs.nixlore.dev>
+References: <521192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521199
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521192#pullrequestreview-4305214254
+X-GitHub-Login: andrinoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e76d848162d9c6401bf518f804a805a28048ce7.
+Approved.
+
+Reviewed-by: andrinoff <andrinoff@users.noreply.github.com>
