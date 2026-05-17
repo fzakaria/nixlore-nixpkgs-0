@@ -1,56 +1,64 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.xlib: pin setuptools_80
-Date: Sun, 17 May 2026 21:11:19 +0000
-Message-ID: <521373.patch.720b51f8029f@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python3Packages.syrupy: 5.1.0 -> 5.2.0
+Date: Sun, 17 May 2026 21:11:20 +0000
+Message-ID: <521373.patch.3dc26f2e52e7@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/720b51f8029f4a02f0dc010b3f3d9c5693067e26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/3dc26f2e52e702403288e7854101e5ee9e732d34
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xlib/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/syrupy-project/syrupy/compare/v5.1.0...v5.2.0
 
-diff --git a/pkgs/development/python-modules/xlib/default.nix b/pkgs/development/python-modules/xlib/default.nix
-index 73c1ff3eca83..13c97c7c9bb9 100644
---- a/pkgs/development/python-modules/xlib/default.nix
-+++ b/pkgs/development/python-modules/xlib/default.nix
-@@ -4,7 +4,7 @@
+Changelog: https://github.com/syrupy-project/syrupy/blob/v5.2.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/syrupy/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index 4b2b521e033c..0a04f704a740 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -1,9 +1,9 @@
+ {
+   lib,
+-  attrs,
    buildPythonPackage,
    fetchFromGitHub,
-   six,
--  setuptools,
-+  setuptools_80,
-   setuptools-scm,
-   libx11,
-   xvfb,
-@@ -19,8 +19,6 @@ buildPythonPackage rec {
-   version = "0.33";
+-  poetry-core,
++  hatchling,
++  hypothesis,
+   pydantic,
+   pytest,
+   pytest-xdist,
+@@ -12,22 +12,22 @@
+ 
+ buildPythonPackage rec {
+   pname = "syrupy";
+-  version = "5.1.0";
++  version = "5.2.0";
    pyproject = true;
  
--  build-system = [ setuptools ];
--
    src = fetchFromGitHub {
-     owner = "python-xlib";
-     repo = "python-xlib";
-@@ -28,11 +26,13 @@ buildPythonPackage rec {
-     hash = "sha256-u06OWlMIOUzHOVS4hvm72jGgTSXWUqMvEQd8bTpFog0=";
+     owner = "syrupy-project";
+     repo = "syrupy";
+     tag = "v${version}";
+-    hash = "sha256-oogH5Q+0leZsfu/7r3tZmB2rxjcUOmGAsn4Z50oSlH8=";
++    hash = "sha256-tivRKADRYyyNmNOOd0w2qTseA3t7TMwkAkQ/Kr6wp6U=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    (setuptools-scm.override { setuptools = setuptools_80; })
-+  ];
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
  
-   buildInputs = [ libx11 ];
+   buildInputs = [ pytest ];
  
--  propagatedBuildInputs = [ six ];
-+  dependencies = [ six ];
- 
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
+   nativeCheckInputs = [
+-    attrs
++    hypothesis
+     invoke
+     pydantic
+     pytest
