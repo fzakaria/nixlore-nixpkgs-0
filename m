@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albyhub: 1.21.6 -> 1.22.2
-Date: Sun, 17 May 2026 21:05:16 +0000
-Message-ID: <519160.merged.1779051916@nixpkgs.nixlore.dev>
-In-Reply-To: <519160@nixpkgs.nixlore.dev>
-References: <519160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnomeExtensions: update for gnome 50
+Date: Sun, 17 May 2026 23:19:53 +0000
+Message-ID: <519427.merged.1779059993@nixpkgs.nixlore.dev>
+In-Reply-To: <519427@nixpkgs.nixlore.dev>
+References: <519427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519427
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adb3470045f2bc97e4ebe64218c56b28d4fb7393.
+Merged into staging-next as 3338db579d99ee6b40e3388f6c80df43ac56249a.
