@@ -1,28 +1,40 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvitop: 1.6.2 -> 1.7.0
-Date: Sun, 17 May 2026 12:06:00 +0000
-Message-ID: <521233.c4470573802@nixpkgs.nixlore.dev>
-In-Reply-To: <521233@nixpkgs.nixlore.dev>
-References: <521233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jbig2enc: 0.30 -> 0.31
+Date: Sun, 17 May 2026 12:07:15 +0000
+Message-ID: <521234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521233#issuecomment-4470573802
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521234
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update to 0.31. Add pkg-config as dependency.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog:
+https://github.com/agl/jbig2enc/releases/tag/0.31
 
-Command: `nixpkgs-review pr 521233`
-Commit: `620a972ce8db8a98a2fa13ea3d3c85ddddc0c9cb`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nvitop
-- nvitop.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/521234
+base-commit: b6563aa306ef48f102d7277883dca5ffc92d39fc
