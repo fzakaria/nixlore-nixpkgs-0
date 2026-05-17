@@ -1,15 +1,16 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "tcurdt" <tcurdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
-Date: Sun, 17 May 2026 11:16:55 +0000
-Message-ID: <507424.c4470402471@nixpkgs.nixlore.dev>
-In-Reply-To: <507424@nixpkgs.nixlore.dev>
-References: <507424@nixpkgs.nixlore.dev>
+Subject: Re: [25.11] direnv: build failure on darwin due to test-fish failure
+Date: Sun, 17 May 2026 11:52:20 +0000
+Message-ID: <507531.c4470531536@nixpkgs.nixlore.dev>
+In-Reply-To: <507531@nixpkgs.nixlore.dev>
+References: <507531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424#issuecomment-4470402471
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507531#issuecomment-4470531536
+X-GitHub-Login: tcurdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dschrempf that's indeed the workaround, but it was inconsistent reportedly (add to that issues with how the GUI presented itself on X11 window managers).
+pinning fish via overlay to `github:NixOS/nixpkgs/9b8e6819224551756919099c1fce6e347f5a3803` seems to work 🙏
+but given this is 25.11, I am a little confused how this sneaked in.
