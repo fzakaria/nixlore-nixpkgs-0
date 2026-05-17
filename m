@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 2.8.6 -> 2.8.7
-Date: Sun, 17 May 2026 03:32:47 +0000
-Message-ID: <520987.c4469160223@nixpkgs.nixlore.dev>
-In-Reply-To: <520987@nixpkgs.nixlore.dev>
-References: <520987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.4.49 -> 0.4.52
+Date: Sun, 17 May 2026 03:32:51 +0000
+Message-ID: <521014.c4469160404@nixpkgs.nixlore.dev>
+In-Reply-To: <521014@nixpkgs.nixlore.dev>
+References: <521014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520987#issuecomment-4469160223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521014#issuecomment-4469160404
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
