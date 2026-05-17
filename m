@@ -1,33 +1,32 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] haskellPackages.finite-typelits: allow QuickCheck 2.16
-Date: Sun, 17 May 2026 12:36:33 +0000
-Message-ID: <521243.patch.58545c6507d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] haskellPackages.test-framework: run tests
+Date: Sun, 17 May 2026 12:36:34 +0000
+Message-ID: <521243.patch.3f0c2996b012@nixpkgs.nixlore.dev>
 In-Reply-To: <521243@nixpkgs.nixlore.dev>
 References: <521243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521243/commits/58545c6507d2534ee951c4aaa9279448b338a408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521243/commits/3f0c2996b012d5eba6f9c5343d209d8e0004c62a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 64a0093e2ba3..fff9fd7360cb 100644
+index fff9fd7360cb..8f3b03f2dfea 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1509,6 +1509,10 @@ with haskellLib;
-   # Break infinite recursion via optparse-applicative (alternatively, dontCheck syb)
-   prettyprinter-ansi-terminal = dontCheck super.prettyprinter-ansi-terminal;
+@@ -1040,9 +1040,6 @@ with haskellLib;
+   # This packages compiles 4+ hours on a fast machine. That's just unreasonable.
+   CHXHtml = dontDistribute super.CHXHtml;
  
-+  # 2026-05-18: allow QuickCheck 2.16
-+  # Already updated upstream, but not released on hackage, yet.
-+  finite-typelits = warnAfterVersion "0.2.1.0" (doJailbreak super.finite-typelits);
-+
-   # 2026-05-16: allow QuickCheck 2.16
-   # https://github.com/pcapriotti/optparse-applicative/issues/516
-   optparse-applicative = doJailbreak super.optparse-applicative;
+-  # Avoid "QuickCheck >=2.3 && <2.10" dependency we cannot fulfill in lts-11.x.
+-  test-framework = dontCheck super.test-framework;
+-
+   # Test suite won't compile against tasty-hunit 0.10.x.
+   binary-parsers = dontCheck super.binary-parsers;
+ 
