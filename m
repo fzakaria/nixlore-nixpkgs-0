@@ -1,24 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zipline: 4.5.3 -> 4.6.0
-Date: Sun, 17 May 2026 18:25:05 +0000
-Message-ID: <521326.c4472080536@nixpkgs.nixlore.dev>
-In-Reply-To: <521326@nixpkgs.nixlore.dev>
-References: <521326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] t3code: add optional runtime tool dependencies
+Date: Sun, 17 May 2026 18:25:56 +0000
+Message-ID: <521332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521326#issuecomment-4472080536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521332
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Adds overridable runtime tool options to `t3code` and wires enabled tools into the `t3code` and `t3code-desktop` wrapper
+  `PATH`.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-521326-to-release-25.11 origin/release-25.11
-cd .worktree/backport-521326-to-release-25.11
-git switch --create backport-521326-to-release-25.11
-git cherry-pick -x 95c4d71846bc9b792d0a9f6b842156610dd7ac05
-```
+  This lets users opt into provider/tool integrations without changing the package shape. The default package includes
+  `codex`, `git`, and `gh`; `glab`, `bitbucket-cli`, `claude-code`, `jujutsu`, and Azure DevOps support remain opt-in.
+  Disabled tools are not referenced by the wrapper and do not enter the runtime closure.
+
+  ## Things done
+
+  - Built on platform:
+    - [x] x86_64-linux
+    - [ ] aarch64-linux
+    - [ ] x86_64-darwin
+    - [ ] aarch64-darwin
+  - Tested, as applicable:
+    - [ ] [NixOS tests] in [nixos/tests].
+    - [ ] [Package tests] at `passthru.tests`.
+    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - Nixpkgs Release Notes
+    - [ ] Package update: when the change is major or breaking.
+  - NixOS Release Notes
+    - [ ] Module addition: when adding a new NixOS module.
+    - [ ] Module update: when the change is significant.
+  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+  Validation performed:
+
+  - `nix eval --raw .#t3code.meta.mainProgram`
+  - `nix build .#t3code --no-link`
+  - `nix build --impure --no-link --expr 'let pkgs = import ./. { config.allowUnfree = true; }; in pkgs.t3code.override
+  { enableBitbucket = true; enableClaude = true; enableJujutsu = true; enableGitLab = true; enableAzureDevOps = true; }'`
+  - `nix build --impure --no-link --expr 'let pkgs = import ./. {}; in pkgs.t3code.override { enableCodex = false; enableGit =
+  false; enableGitHub = false; }'`
+  - `nix shell nixpkgs#nixfmt-rfc-style -c nixfmt --check package.nix`
+  - `git diff --check -- package.nix`
+
+  [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+  [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+  [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+  [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+  [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+  [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+  [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+  [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+  [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521332
+base-commit: 7a544fb75e975f756df7e7681512ed22dcf54c18
