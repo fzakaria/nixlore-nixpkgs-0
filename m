@@ -1,69 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.deprecated: pin to setuptools_80
-Date: Sun, 17 May 2026 21:11:03 +0000
-Message-ID: <521373.patch.1434d0780e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.blockdiag: pin to setuptools_80
+Date: Sun, 17 May 2026 21:11:04 +0000
+Message-ID: <521373.patch.fb8cdd0dba95@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/1434d0780e5235485f7ab251f4be595ab2cf34ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/fb8cdd0dba95d2d293b648e7156b1419a96725e1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/deprecated/default.nix           | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/blockdiag/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deprecated/default.nix b/pkgs/development/python-modules/deprecated/default.nix
-index 195534a8add3..4dce3b873c78 100644
---- a/pkgs/development/python-modules/deprecated/default.nix
-+++ b/pkgs/development/python-modules/deprecated/default.nix
-@@ -3,13 +3,13 @@
-   fetchFromGitHub,
-   buildPythonPackage,
-   pythonAtLeast,
+diff --git a/pkgs/development/python-modules/blockdiag/default.nix b/pkgs/development/python-modules/blockdiag/default.nix
+index ba1e71eab352..7ca2aece7bfa 100644
+--- a/pkgs/development/python-modules/blockdiag/default.nix
++++ b/pkgs/development/python-modules/blockdiag/default.nix
+@@ -10,7 +10,7 @@
+   pillow,
+   pytestCheckHook,
+   reportlab,
 -  setuptools,
 +  setuptools_80,
-   wrapt,
-   pytestCheckHook,
-   sphinxHook,
+   webcolors,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "deprecated";
-   version = "1.3.1";
-   pyproject = true;
-@@ -22,15 +22,15 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "tantale";
-     repo = "deprecated";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-1mB9aRZOsaW7Mqcu1SWIYTusQ7MlMvUucdTyfu++Nx8=";
-   };
+@@ -48,14 +48,14 @@ buildPythonPackage rec {
+     # note: this is a postPatch as `seqdiag` uses them directly
+   '';
  
 -  build-system = [ setuptools ];
 +  build-system = [ setuptools_80 ];
  
-   nativeBuildInputs = [ sphinxHook ];
+   dependencies = [
+     docutils
+     funcparserlib
+     pillow
+     reportlab
+-    setuptools
++    setuptools_80
+     webcolors
+   ];
  
--  propagatedBuildInputs = [ wrapt ];
-+  dependencies = [ wrapt ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-@@ -43,9 +43,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "deprecated" ];
- 
-   meta = {
-+    changelog = "https://github.com/laurent-laporte-pro/deprecated/releases/tag/${finalAttrs.src.tag}";
-     homepage = "https://github.com/tantale/deprecated";
-     description = "Python @deprecated decorator to deprecate old python classes, functions or methods";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ tilpner ];
-   };
--}
-+})
