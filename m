@@ -1,53 +1,95 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.syrupy: use finalAttrs
-Date: Sun, 17 May 2026 21:11:21 +0000
-Message-ID: <521373.patch.065869b1b2d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Packages.numcodecs: 0.16.3 -> 0.16.5
+Date: Sun, 17 May 2026 21:11:22 +0000
+Message-ID: <521373.patch.0d33bcce4ecd@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/065869b1b2d0a6894eba98a8967263c97dca45eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/0d33bcce4ecd82a7568ff200c6c65dfc3af9357b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/syrupy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/numcodecs/default.nix      | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
-index 0a04f704a740..c4f84e150699 100644
---- a/pkgs/development/python-modules/syrupy/default.nix
-+++ b/pkgs/development/python-modules/syrupy/default.nix
-@@ -10,7 +10,7 @@
-   invoke,
- }:
+diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
+index c32b3e679805..ef6f77ba48fe 100644
+--- a/pkgs/development/python-modules/numcodecs/default.nix
++++ b/pkgs/development/python-modules/numcodecs/default.nix
+@@ -11,15 +11,18 @@
+   py-cpuinfo,
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "syrupy";
-   version = "5.2.0";
+   # dependencies
+-  deprecated,
+   numpy,
++  typing-extensions,
+ 
+   # optional-dependencies
+   crc32c,
++  google-crc32c,
++  pcodec,
+   pyzstd,
+ 
+   # tests
+   msgpack,
++  python,
+   pytestCheckHook,
+   importlib-metadata,
+   zstd,
+@@ -27,12 +30,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "numcodecs";
+-  version = "0.16.3";
++  version = "0.16.5";
    pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "syrupy-project";
-     repo = "syrupy";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-tivRKADRYyyNmNOOd0w2qTseA3t7TMwkAkQ/Kr6wp6U=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-U9cFhl+q8KeSfJc683d1MgAcj7tlPeEZwehEYIYU15k=";
++    hash = "sha256-DQ+2CFL4TAvZVDzE0que79N/yO/MQQrNR3fmKh0wAxg=";
    };
  
-@@ -44,10 +44,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "syrupy" ];
+   build-system = [
+@@ -43,14 +46,15 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    deprecated
+     numpy
++    typing-extensions
+   ];
+ 
+   optional-dependencies = {
+     crc32c = [ crc32c ];
++    google_crc32c = [ google-crc32c ];
+     msgpack = [ msgpack ];
+-    pyzstd = [ pyzstd ];
++    pcodec = [ pcodec ];
+     # zfpy = [ zfpy ];
+   };
+ 
+@@ -61,12 +65,18 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     importlib-metadata
++    pyzstd
+     zstd
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
+ 
++  disabledTestPaths = [
++    # https://github.com/zarr-developers/numcodecs/issues/815
++    "numcodecs/tests/test_pcodec.py"
++  ];
++
+   # https://github.com/NixOS/nixpkgs/issues/255262
+-  preCheck = "pushd $out";
++  preCheck = "pushd $out/${python.sitePackages}";
+   postCheck = "popd";
  
    meta = {
--    changelog = "https://github.com/syrupy-project/syrupy/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/syrupy-project/syrupy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Pytest Snapshot Test Utility";
-     homepage = "https://github.com/syrupy-project/syrupy";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
