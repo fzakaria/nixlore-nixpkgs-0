@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ber_metaocaml: 114 -> 153
-Date: Sat, 16 May 2026 18:14:04 +0000
-Message-ID: <508161.merged.1778955244@nixpkgs.nixlore.dev>
-In-Reply-To: <508161@nixpkgs.nixlore.dev>
-References: <508161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ant: 1.10.15 -> 1.10.17
+Date: Sun, 17 May 2026 19:19:24 +0000
+Message-ID: <508362.r4306171534@nixpkgs.nixlore.dev>
+In-Reply-To: <508362@nixpkgs.nixlore.dev>
+References: <508362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508161
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508362#pullrequestreview-4306171534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd963c137fdf007d3fa7c92fa21f8708c0f92a0b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
