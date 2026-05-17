@@ -1,32 +1,50 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
-Date: Sun, 17 May 2026 20:57:18 +0000
-Message-ID: <515962.c4472484165@nixpkgs.nixlore.dev>
-In-Reply-To: <515962@nixpkgs.nixlore.dev>
-References: <515962@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2026 21:00:24 +0000
+Message-ID: <515962.rc3255475121@nixpkgs.nixlore.dev>
+In-Reply-To: <515962.patch.8b6f1f024b15@nixpkgs.nixlore.dev>
+References: <515962@nixpkgs.nixlore.dev> <515962.patch.8b6f1f024b15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#issuecomment-4472484165
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#discussion_r3255475121
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/si/signal-cli/libsignal-jni.nix b/pkgs/by-name/si/signal-cli/libsignal-jni.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  protobuf,
+> +  perl,
+> +  jdk,
+> +  gitMinimal,
+> +  llvmPackages,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think we should use the `finalAttrs` pattern here.
 
-Command: `nixpkgs-review pr 515962`
-Commit: `d0ec99fe79f10c0c73ac4948b04ae9b377dfa66a`
+The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
 
----
-### `x86_64-linux`
+Why is this pattern preferred to `rec` ?
 
-  :fast_forward: 1 package marked as broken and skipped:
+Let's take this simple code example:
 
-- tests.config-nix-unit
+```nix
+mkDerivation rec {
+   foo = 1;
+   bar = foo + 1;
+}
+```
 
-  :white_check_mark: 2 packages built:
+And then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
 
-- scli
-- signal-cli
+Let me share a couple of useful links regarding the `finalAttrs` pattern:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent examples of implementations: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+finalAttrs+pattern+
+
+Feel free to reach out if you need some assistance.
