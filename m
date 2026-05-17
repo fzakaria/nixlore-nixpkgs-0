@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flint: 3.4.0 -> 3.5.0
-Date: Sun, 17 May 2026 09:53:40 +0000
-Message-ID: <513976.merged.1779011620@nixpkgs.nixlore.dev>
-In-Reply-To: <513976@nixpkgs.nixlore.dev>
-References: <513976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.lomiri-gallery-app: Disable youtubeSupport in used mpv
+Date: Sun, 17 May 2026 16:13:46 +0000
+Message-ID: <513737.c4471339399@nixpkgs.nixlore.dev>
+In-Reply-To: <513737@nixpkgs.nixlore.dev>
+References: <513737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513976
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513737#issuecomment-4471339399
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c573549d68b08a7a82ac78997ee46af47b312511.
+`deno` issues have gone away since I opened this PR… Revisiting in case it ever becomes relevant again.
