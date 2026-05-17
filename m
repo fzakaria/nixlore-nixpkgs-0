@@ -1,99 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.vcs-versioning: init at 1.1.1
-Date: Sun, 17 May 2026 21:10:13 +0000
-Message-ID: <521373.patch.d00eb26967df@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.setuptools-scm: 9.2.2 -> 10.0.5
+Date: Sun, 17 May 2026 21:10:14 +0000
+Message-ID: <521373.patch.729d33e350be@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/d00eb26967dfa68e63cd0d901e6a50e9ce0ea8b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/729d33e350be215e02394760f6caa6cea36766ad
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pypa/setuptools_scm/blob/10.0.5/CHANGELOG.md
 ---
- .../python-modules/vcs-versioning/default.nix | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/vcs-versioning/default.nix
+ .../python-modules/setuptools-scm/default.nix          | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vcs-versioning/default.nix b/pkgs/development/python-modules/vcs-versioning/default.nix
-new file mode 100644
-index 000000000000..096da5eac421
---- /dev/null
-+++ b/pkgs/development/python-modules/vcs-versioning/default.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  packaging,
-+  setuptools,
-+  git,
-+  pytestCheckHook,
+diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
+index 876eb1e9cbd8..3b855063ad5e 100644
+--- a/pkgs/development/python-modules/setuptools-scm/default.nix
++++ b/pkgs/development/python-modules/setuptools-scm/default.nix
+@@ -8,8 +8,7 @@
+   setuptools,
+ 
+   # dependencies
+-  packaging,
+-  typing-extensions,
 +  vcs-versioning,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "vcs-versioning";
-+  version = "1.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pypa";
-+    repo = "setuptools-scm";
-+    tag = "vcs-versioning-v${finalAttrs.version}";
-+    hash = "sha256-CfRzupWFtvmQLbubyr+eXRnLi4auZc2PA/Zz0aFNgaU=";
-+  };
-+
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
-+
-+  postPatch = ''
-+    pushd vcs-versioning
-+  '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    packaging
-+  ];
-+
-+  pythonImportsCheck = [
-+    "vcs_versioning"
-+  ];
-+
-+  doCheck = false; # infinite recursion with pytest
-+
-+  nativeCheckInputs = [
-+    git
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlags = [ "-vvv" ];
-+
-+  passthru.tests.pytest = vcs-versioning.overridePythonAttrs { doCheck = true; };
-+
-+  meta = {
-+    changelog = "https://github.com/pypa/setuptools-scm/releases/tag/${finalAttrs.src.tag}";
-+    description = "The blessed package to manage your versions by scm tags";
-+    homepage = "https://github.com/pypa/setuptools-scm/tree/main/vcs-versioning";
-+    license = lib.licenses.mit;
-+    teams = [ lib.teams.python ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 126941497f48..0affe265a11a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21069,6 +21069,8 @@ self: super: with self; {
  
-   vcrpy = callPackage ../development/python-modules/vcrpy { };
+   # optional-dependencies
+   rich,
+@@ -17,13 +16,13 @@
  
-+  vcs-versioning = callPackage ../development/python-modules/vcs-versioning { };
-+
-   vcversioner = callPackage ../development/python-modules/vcversioner { };
+ buildPythonPackage rec {
+   pname = "setuptools-scm";
+-  version = "9.2.2";
++  version = "10.0.5";
+   pyproject = true;
  
-   vdf = callPackage ../development/python-modules/vdf { };
+   src = fetchPypi {
+     pname = "setuptools_scm";
+     inherit version;
+-    hash = "sha256-HGdKtGZWhqCIfX4kwDqyXyQgHCE+guponS8+Fp7371c=";
++    hash = "sha256-u7qP51RRbN79AX9EVnIXdebvlmK9eIf7Uq4mgT1IOMM=";
+   };
+ 
+   postPatch = null;
+@@ -31,9 +30,8 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    packaging
+     setuptools
+-    typing-extensions
++    vcs-versioning
+   ];
+ 
+   optional-dependencies = {
