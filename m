@@ -1,33 +1,33 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] haskellPackages.hedgehog-classes: allow hedgehog 1.6
-Date: Sun, 17 May 2026 12:36:24 +0000
-Message-ID: <521243.patch.4c79be7954ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] haskellPackages.io-sim: run tests
+Date: Sun, 17 May 2026 12:36:25 +0000
+Message-ID: <521243.patch.cfae19b0e2df@nixpkgs.nixlore.dev>
 In-Reply-To: <521243@nixpkgs.nixlore.dev>
 References: <521243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521243/commits/4c79be7954ae0490cb1db10621cd4d469f5d3d4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521243/commits/cfae19b0e2df002f14659b3a2e57c28a6496bfcf
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7e40ed81f42f..a4937dc30903 100644
+index a4937dc30903..dc91299e6a6e 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2692,6 +2692,10 @@ with haskellLib;
-   # 2025-04-09: jailbreak to allow hedgehog >= 1.5
-   hw-int = warnAfterVersion "0.0.2.0" (doJailbreak super.hw-int);
+@@ -445,10 +445,6 @@ with haskellLib;
+   # https://github.com/sol/ghc-bench/issues/81
+   ghc-bench = dontCheck super.ghc-bench;
  
-+  # 2026-05-17: allow hedgehog 1.6
-+  # https://github.com/hedgehogqa/haskell-hedgehog-classes/pull/65
-+  hedgehog-classes = doJailbreak super.hedgehog-classes;
-+
-   # 2025-04-09: jailbreak to allow tasty-quickcheck >= 0.11
-   bzlib = warnAfterVersion "0.5.2.0" (doJailbreak super.bzlib);
- 
+-  # Needs QuickCheck >= 2.16
+-  # https://github.com/input-output-hk/io-sim/issues/248
+-  io-sim = dontCheck super.io-sim;
+-
+   # Test suites broken by hakyll 4.16, but lib is still okay
+   # https://github.com/LaurentRDC/hakyll-images/issues/14
+   hakyll-images = dontCheck super.hakyll-images;
