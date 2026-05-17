@@ -1,21 +1,29 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Sat, 16 May 2026 08:43:39 +0000
-Message-ID: <486412.c4466366352@nixpkgs.nixlore.dev>
-In-Reply-To: <486412@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2026 20:04:46 +0000
+Message-ID: <486412.rc3255402737@nixpkgs.nixlore.dev>
+In-Reply-To: <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev> <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-4466366352
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r3255402737
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if that helps, but when I ran the AppImage version using the river window manager (no DE), I manually added the webkitgtk_4_1 lib for SpotiFLAC to work:
-> 
-> ```
-> LD_LIBRARY_PATH=/nix/store/mah3qz9bsr5d0ach1xmkbfbnd2dsrkvp-webkitgtk-2.52.1+abi=4.1/lib/ appimage-run SpotiFLAC-amd64.AppImage
-> ```
+> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +  pnpmConfigHook,
+> +  makeDesktopItem,
+> +  copyDesktopItems,
+> +  makeWrapper,
+> +  wrapGAppsHook3,
+> +}:
+> +
+> +buildGo126Module (finalAttrs: {
 
-The issue should already be fixed with the latest commit, let me know if I'm wrong.
+```suggestion
+buildGoModule (finalAttrs: {
+```
