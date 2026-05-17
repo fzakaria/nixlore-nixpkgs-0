@@ -2,14 +2,14 @@ From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cassette: 0.2.1.g49 -> er-0.2.0
 Date: Sun, 17 May 2026 23:41:09 +0000
-Message-ID: <518959.c4472878302@nixpkgs.nixlore.dev>
+Message-ID: <518959.closed.1779061269@nixpkgs.nixlore.dev>
 In-Reply-To: <518959@nixpkgs.nixlore.dev>
 References: <518959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518959#issuecomment-4472878302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518959
 X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #521399
+Closed without merging.
