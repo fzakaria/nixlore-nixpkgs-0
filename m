@@ -1,127 +1,78 @@
 From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvmPackages.tblgen: Prepare for lldb-tblgen without causing a mass rebuild
-Date: Sun, 17 May 2026 10:33:36 +0000
-Message-ID: <521214.patch.e7cfdf524c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvmPackages.lldb: add cross-compilation support
+Date: Sun, 17 May 2026 10:33:37 +0000
+Message-ID: <521214.patch.aa4e6b2b9700@nixpkgs.nixlore.dev>
 In-Reply-To: <521214@nixpkgs.nixlore.dev>
 References: <521214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521214/commits/e7cfdf524c9db4956b8fcd1dc6706a3500ce041d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521214/commits/aa4e6b2b97008bcd3ded121ab8825a400fd96bef
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/common/tblgen.nix          | 63 +++++++++++--------
- 1 file changed, 37 insertions(+), 26 deletions(-)
+ .../compilers/llvm/common/lldb/default.nix    | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
-index 5153ad54764b..f549e1381c71 100644
---- a/pkgs/development/compilers/llvm/common/tblgen.nix
-+++ b/pkgs/development/compilers/llvm/common/tblgen.nix
-@@ -14,6 +14,17 @@
+diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
+index e146f1d896b8..ea3b8846d6c5 100644
+--- a/pkgs/development/compilers/llvm/common/lldb/default.nix
++++ b/pkgs/development/compilers/llvm/common/lldb/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
    stdenv,
-   version,
-   clangPatches,
-+  # List of tablegen targets.
-+  targets ? [
-+    # TODO: sort on mass rebuild
-+    "llvm-tblgen"
-+    "clang-tblgen"
-+    "clang-tidy-confusable-chars-gen"
-+    "mlir-tblgen"
-+  ]
-+  ++ lib.optionals (lib.versionOlder release_version "20") [
-+    "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
-+  ],
- }:
- 
- let
-@@ -36,31 +47,38 @@ let
-   # to build.
-   pname = "llvm-tblgen";
- 
-+  # TODO: remove on mass rebuild
-+  targetsSortedToAvoidMassRebuild = lib.filter (lib.flip lib.elem targets) [
-+    "clang-tblgen"
-+    "lldb-tblgen"
-+    "llvm-tblgen"
-+    "clang-tidy-confusable-chars-gen"
-+    "mlir-tblgen"
-+  ];
-+
-+  targetsToProject = {
-+    "clang-pseudo-gen" = "clang-tools-extra";
-+    "clang-tblgen" = "clang";
-+    "clang-tidy-confusable-chars-gen" = "clang-tools-extra";
-+    "lldb-tblgen" = "lldb";
-+    "llvm-tblgen" = "llvm";
-+    "mlir-tblgen" = "mlir";
++  buildPackages,
+   llvm_meta,
+   release_version,
+   cmake,
+@@ -35,6 +36,13 @@ let
+     name = "lldb-dap";
+     version = "0.2.0";
+   };
++  tblgen = buildPackages.llvmPackages.tblgen.override {
++    targets = [
++      "clang-tblgen"
++      "lldb-tblgen"
++      "llvm-tblgen"
++    ];
 +  };
+ in
+ 
+ stdenv.mkDerivation (
+@@ -79,6 +87,14 @@ stdenv.mkDerivation (
+       ./lldb-add-include-cstdint.patch
+     ];
+ 
++    postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++      # The cpython setup-hook correctly sets the _PYTHON_SYSCONFIGDATA_NAME
++      # and _PYTHON_HOST_PLATFORM environment variables so the script which
++      # interogates sysconfig works correctly in the cross environment
++      substituteInPlace CMakeLists.txt \
++        --replace-fail 'NOT DEFINED ''${var} AND NOT CMAKE_CROSSCOMPILING' 'NOT DEFINED ''${var}'
++    '';
 +
-+  # TODO: sort on mass rebuild
-+  projects = lib.unique (map (t: targetsToProject."${t}") targets);
-+
-   src' =
-     if monorepoSrc != null then
-       runCommand "${pname}-src-${version}" { } ''
-         mkdir -p "$out"
-         cp -r ${monorepoSrc}/cmake "$out"
-         cp -r ${monorepoSrc}/third-party "$out"
--        cp -r ${monorepoSrc}/llvm "$out"
--        cp -r ${monorepoSrc}/clang "$out"
--        cp -r ${monorepoSrc}/clang-tools-extra "$out"
--        cp -r ${monorepoSrc}/mlir "$out"
-+        ${lib.concatStringsSep "\n" (map (p: ''cp -r ${monorepoSrc}/${p} "$out"'') projects)}
-       ''
-     else
-       src;
+     nativeBuildInputs = [
+       cmake
+       ninja
+@@ -95,6 +111,7 @@ stdenv.mkDerivation (
+     ];
  
--  # List of tablegen targets.
--  targets = [
--    "clang-tblgen"
--    "llvm-tblgen"
--    "clang-tidy-confusable-chars-gen"
--    "mlir-tblgen"
--  ]
--  ++ lib.optionals (lib.versionOlder release_version "20") [
--    "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
--  ];
--
-   self = stdenv.mkDerivation (finalAttrs: {
-     inherit pname version patches;
- 
-@@ -69,7 +87,7 @@ let
- 
-     __structuredAttrs = true;
- 
--    postPatch = ''
-+    postPatch = lib.optionalString (lib.elem "clang" projects) ''
-       (
-         cd ../clang
-         chmod u+rwX -R .
-@@ -92,20 +110,13 @@ let
- 
-     cmakeFlags = [
-       # Projects with tablegen-like tools.
--      "-DLLVM_ENABLE_PROJECTS=${
--        lib.concatStringsSep ";" [
--          "llvm"
--          "clang"
--          "clang-tools-extra"
--          "mlir"
--        ]
--      }"
-+      "-DLLVM_ENABLE_PROJECTS=${lib.concatStringsSep ";" projects}"
+     buildInputs = [
++      python3
+       ncurses
+       zlib
+       libedit
+@@ -139,6 +156,10 @@ stdenv.mkDerivation (
+       (lib.cmakeFeature "LLDB_TEST_C_COMPILER" "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc")
+       (lib.cmakeFeature "-DLLDB_TEST_CXX_COMPILER" "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++")
      ]
++    ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++      (lib.cmakeFeature "LLVM_TABLEGEN" "${tblgen}/bin/llvm-tblgen")
++      (lib.cmakeFeature "LLDB_TABLEGEN_EXE" "${tblgen}/bin/lldb-tblgen")
++    ]
      ++ devExtraCmakeFlags;
  
--    ninjaFlags = targets;
-+    ninjaFlags = finalAttrs.targets;
- 
--    inherit targets;
-+    targets = targetsSortedToAvoidMassRebuild;
- 
-     installPhase = ''
-       mkdir -p $out/bin
+     doCheck = false;
