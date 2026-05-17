@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gpsp: 0-unstable-2026-04-20 -> 0-unstable-2026-05-12
-Date: Sun, 17 May 2026 19:18:47 +0000
-Message-ID: <521340.merged.1779045527@nixpkgs.nixlore.dev>
-In-Reply-To: <521340@nixpkgs.nixlore.dev>
-References: <521340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add nvenc library path
+Date: Sun, 17 May 2026 19:18:49 +0000
+Message-ID: <521343.r4306170705@nixpkgs.nixlore.dev>
+In-Reply-To: <521343@nixpkgs.nixlore.dev>
+References: <521343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521340
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521343#pullrequestreview-4306170705
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0ace4c53dad6178c1e50e209f9a483e8d731a11.
+Approved.
+
+LGTM
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
