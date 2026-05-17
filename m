@@ -1,20 +1,17 @@
-From: "LucasOe" <LucasOe@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: resources: Resources has moved to GNOME GitLab
-Date: Sun, 17 May 2026 05:52:19 +0000
-Message-ID: <521165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv.mkDerivation: warn on nested lists
+Date: Sun, 17 May 2026 05:53:05 +0000
+Message-ID: <521144.r4304887301@nixpkgs.nixlore.dev>
+In-Reply-To: <521144@nixpkgs.nixlore.dev>
+References: <521144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521165
-X-GitHub-Login: LucasOe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521144#pullrequestreview-4304887301
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resources is now part of [GNOME Incubator](https://gitlab.gnome.org/GNOME/Incubator/resources). All further development and discussion will happen on GNOME GitLab.
-
-The package still fetches from and links to the archived GitHub repository. The package metadata and source should be updated to use the new upstream location.
-
-@lukas-heiligenbrunner @EwuUwe @GraysonTinker @Aleksanaa @getchoo @michaelgrahamevans
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/521165
+The PR's base branch is set to `master`, but this PR causes 14769 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
