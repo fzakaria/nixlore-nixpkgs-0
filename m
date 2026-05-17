@@ -1,47 +1,19 @@
-From: "dseum" <me@denniseum.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surelog: fix tcmalloc segfaulting on darwin
-Date: Sun, 17 May 2026 08:05:42 +0000
-Message-ID: <521190.patch.f4ee2a10de4c@nixpkgs.nixlore.dev>
-In-Reply-To: <521190@nixpkgs.nixlore.dev>
-References: <521190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/activation: fix handling of user activation
+Date: Sun, 17 May 2026 08:10:40 +0000
+Message-ID: <521094.c4469857923@nixpkgs.nixlore.dev>
+In-Reply-To: <521094@nixpkgs.nixlore.dev>
+References: <521094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521190/commits/f4ee2a10de4cc3836798814a34d99373ebcb99df
-X-GitHub-Login: dseum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521094#issuecomment-4469857923
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/surelog/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+@ElvishJerricco sent it to me yesterday, I was too tired to react.
 
-diff --git a/pkgs/by-name/su/surelog/package.nix b/pkgs/by-name/su/surelog/package.nix
-index 8c468f40e21b..81ed06ece3ca 100644
---- a/pkgs/by-name/su/surelog/package.nix
-+++ b/pkgs/by-name/su/surelog/package.nix
-@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     libuuid
--    gperftools
-     uhdm
-     capnproto
-     antlr4.runtime.cpp
-     nlohmann_json
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ gperftools ];
- 
-   cmakeFlags = [
-     "-DSURELOG_USE_HOST_CAPNP=On"
-@@ -57,7 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DSURELOG_USE_HOST_ANTLR=On"
-     "-DSURELOG_USE_HOST_JSON=On"
-     "-DANTLR_JAR_LOCATION=${antlr4.jarLocation}"
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "-DSURELOG_WITH_TCMALLOC=Off" ];
- 
-   doCheck = true;
-   checkPhase = ''
+So, my current understanding is that both PRs have different fixes that are both correct (yours respects the X-* directives for migrated units), mine makes sure dbus-broker isn't considered migrated in the first place (the logic only checks for things in /etc, this however isn't the case for anything coming from `systemd.packages`).
+
+Both fix the immediate symptom, mine also makes sure that user activation scripts are only being run once per switch.
