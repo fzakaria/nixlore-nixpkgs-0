@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.snapcast: migrate to nspawn container
-Date: Sun, 17 May 2026 23:40:05 +0000
-Message-ID: <521397.merged.1779061205@nixpkgs.nixlore.dev>
-In-Reply-To: <521397@nixpkgs.nixlore.dev>
-References: <521397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel updates for 2026-05-17
+Date: Sun, 17 May 2026 23:40:09 +0000
+Message-ID: <521297.merged.1779061209@nixpkgs.nixlore.dev>
+In-Reply-To: <521297@nixpkgs.nixlore.dev>
+References: <521297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521397
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521297
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f99e958db9b966e9bf3b5724e87566007579991c.
+Merged into staging-nixos as c2bed7083ea6994010e91568ba01283e44bd64c9.
