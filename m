@@ -1,52 +1,51 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2026.3.0 -> 2026.5.0
-Date: Sun, 17 May 2026 23:35:45 +0000
-Message-ID: <521398.patch.bcac9dc0e17a@nixpkgs.nixlore.dev>
-In-Reply-To: <521398@nixpkgs.nixlore.dev>
-References: <521398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cassette: 0.2.1.g49 -> 0.2.2
+Date: Sun, 17 May 2026 23:36:01 +0000
+Message-ID: <521399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521398/commits/bcac9dc0e17a084db50ca945aa19726b3a2fa18e
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521399
+X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cloudflare/cloudflared/releases/tag/2026.5.0
-Diff: https://github.com/cloudflare/cloudflared/compare/2026.3.0...2026.5.0
----
- pkgs/by-name/cl/cloudflared/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+- Update cassette to 0.2.2.
+- Constrain nix-update to v-prefixed numeric tags so legacy ver-* tags are not selected.
 
-diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
-index 301cc0fd57b5..a8b305857789 100644
---- a/pkgs/by-name/cl/cloudflared/package.nix
-+++ b/pkgs/by-name/cl/cloudflared/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cloudflared";
--  version = "2026.3.0";
-+  version = "2026.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cloudflared";
-     tag = finalAttrs.version;
--    hash = "sha256-oGe6ZZeIcFC+ST78m54upFJmbPL2udwtFHaC8vrH4cg=";
-+    hash = "sha256-3Znww+QsG7voek6XfwXVUmHCG+dIrMif2rMZXpZyNn0=";
-   };
- 
-   vendorHash = null;
-@@ -68,6 +68,11 @@ buildGoModule (finalAttrs: {
-     #   Should be false
-     substituteInPlace "datagramsession/manager_test.go" \
-       --replace-warn "TestManagerCtxDoneCloseSessions" "SkipManagerCtxDoneCloseSessions"
-+
-+    # Workaround for: curves_test.go:121:
-+    #   Should be true
-+    substituteInPlace "crypto/curves_test.go" \
-+      --replace-warn "TestSupportedCurvesNegotiation" "SkipSupportedCurvesNegotiation"
-   '';
- 
-   doCheck = !stdenv.hostPlatform.isDarwin;
+Changelog: https://github.com/Rirusha/Cassette/releases/tag/v0.2.2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521399
+base-commit: 9d007f00799c89eb785a5ab5242a0521cbd5b4c1
