@@ -1,50 +1,21 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-client: init at 26.7.0
-Date: Sat, 16 May 2026 23:39:58 +0000
-Message-ID: <506686.c4468543902@nixpkgs.nixlore.dev>
-In-Reply-To: <506686@nixpkgs.nixlore.dev>
-References: <506686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
+Date: Sun, 17 May 2026 05:01:09 +0000
+Message-ID: <506700.c4469398439@nixpkgs.nixlore.dev>
+In-Reply-To: <506700@nixpkgs.nixlore.dev>
+References: <506700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506686#issuecomment-4468543902
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#issuecomment-4469398439
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@xworld21 Could you help run the following command?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+nixpkgs-review pr 506700 -p tests --package-regex="texlive.*"
+```
 
-Command: `nixpkgs-review pr 506686`
-Commit: `6b48848ceac23d816b77ee9894dcd9de62acb295`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- actual-client
-- actual-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- actual-client
-- actual-server
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- actual-server
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- actual-server
+You could add the `--post-result` flag to the above command or type `nixpkgs-review --post-result` inside the review shell. You could also run without posting the result repeatedly to rule out transient build failures before posting the result.
