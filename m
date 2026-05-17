@@ -1,30 +1,17 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unigine-superposition: remove dependency on mailspring
-Date: Sun, 17 May 2026 00:28:32 +0000
-Message-ID: <521129.c4468637181@nixpkgs.nixlore.dev>
-In-Reply-To: <521129@nixpkgs.nixlore.dev>
-References: <521129@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xdg-desktop-portal-termfilechooser:_replace_sys?= =?utf-8?q?temd_dependency_with_s=E2=80=A6?=
+Date: Sun, 17 May 2026 00:28:53 +0000
+Message-ID: <521127.r4304556849@nixpkgs.nixlore.dev>
+In-Reply-To: <521127@nixpkgs.nixlore.dev>
+References: <521127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521129#issuecomment-4468637181
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521127#pullrequestreview-4304556849
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#521129](https://github.com/NixOS/nixpkgs/pull/521129)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 521129`
-Commit: [`4380e0c675fa3dc186e21d68b8c4aa5a55a777c1`](https://github.com/NixOS/nixpkgs/commit/4380e0c675fa3dc186e21d68b8c4aa5a55a777c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4380e0c675fa3dc186e21d68b8c4aa5a55a777c1..pull/521129/head))
-Merge: [`2a49ed88238c03d2a402c0e3a46be8921b0d5cbb`](https://github.com/NixOS/nixpkgs/commit/2a49ed88238c03d2a402c0e3a46be8921b0d5cbb)
-
-Logs: https://github.com/wrench-exile-legacy/nixpkgs-review-gha/actions/runs/25976796958
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unigine-superposition
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
