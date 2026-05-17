@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.5.2 -> 1.6.0
-Date: Sun, 17 May 2026 20:15:21 +0000
-Message-ID: <521361.patch.16849ed7e58a@nixpkgs.nixlore.dev>
-In-Reply-To: <521361@nixpkgs.nixlore.dev>
-References: <521361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plandex: 2.1.2 -> 2.2.1
+Date: Sun, 17 May 2026 20:17:54 +0000
+Message-ID: <521249.c4472376909@nixpkgs.nixlore.dev>
+In-Reply-To: <521249@nixpkgs.nixlore.dev>
+References: <521249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521361/commits/16849ed7e58ac259474396cc32e7987091043814
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521249#issuecomment-4472376909
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index cfacecc7c0d8..c0578c7915c9 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.5.2";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uZBJMK+naX4ilos3xO1ZMcU/MflshOYIruAljzWiD3Q=";
-+    hash = "sha256-8w4k+l0uqIFgIVBuK0H/Mhvwp2HHEzvKmExkTiRUmEM=";
-   };
- 
--  cargoHash = "sha256-bsKDo3gndqm7Z0j+6K2H9kWUAYOGna6Bk++yfr59HU4=";
-+  cargoHash = "sha256-PcQc7LpQqnTiAfTL+E67Ibbsw5UI7j0YICiHpxWrrj8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+The project is dead, I'll remove it instead.
