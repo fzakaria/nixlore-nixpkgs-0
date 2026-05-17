@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Schneider" <michael@m1-s.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] github/workflows: build nixos manual on PRs targeting staging-nixos
-Date: Sun, 17 May 2026 21:19:09 +0000
-Message-ID: <521376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github/workflows: build nixos manual on PRs targeting staging-nixos
+Date: Sun, 17 May 2026 21:19:10 +0000
+Message-ID: <521376.patch.bbcf1b76c767@nixpkgs.nixlore.dev>
+In-Reply-To: <521376@nixpkgs.nixlore.dev>
+References: <521376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521376/commits/bbcf1b76c7673e320f3ce4635acb67570b66def1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #509875.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit da6b84dbdc276815bf3d3dadd6998f5700549b42)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521376
-base-commit: 77485cad1c3c579c18adaa2b38a2f76cb3559df2
+ .github/workflows/build.yml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index ea1ddd46e243..ca662723c5d1 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -85,7 +85,9 @@ jobs:
+       - name: Build NixOS manual
+         if: |
+           contains(matrix.builds, 'manual-nixos') && !cancelled() &&
+-          contains(fromJSON(inputs.baseBranch).type, 'primary')
++          (contains(fromJSON(inputs.baseBranch).type, 'primary')
++            || startsWith(fromJSON(inputs.baseBranch).branch, 'staging-nixos')
++          )
+         run: nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A manual-nixos --out-link nixos-manual
+ 
+       - name: Build Nixpkgs manual
