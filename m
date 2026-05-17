@@ -1,53 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.platformdirs: 4.5.1 -> 4.9.6
-Date: Sun, 17 May 2026 21:10:42 +0000
-Message-ID: <521373.patch.5addde923dd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.pathspec: 1.0.4 -> 1.1.1
+Date: Sun, 17 May 2026 21:10:43 +0000
+Message-ID: <521373.patch.7bd04c0097c8@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/5addde923dd9b990d839992a20ea379eab46333a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/7bd04c0097c8e274f1090eb2d3c6f390217c7605
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tox-dev/platformdirs/compare/4.5.1...4.9.6
-
-Changelog: https://github.com/tox-dev/platformdirs/releases/tag/4.9.6
+https://github.com/cpburnz/python-pathspec/blob/v1.1.1/CHANGES.rst
 ---
- pkgs/development/python-modules/platformdirs/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pathspec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
-index fd0cc9667c0d..3c81d609b50f 100644
---- a/pkgs/development/python-modules/platformdirs/default.nix
-+++ b/pkgs/development/python-modules/platformdirs/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/pathspec/default.nix b/pkgs/development/python-modules/pathspec/default.nix
+index 925f2896c54b..a0f0b47f599f 100644
+--- a/pkgs/development/python-modules/pathspec/default.nix
++++ b/pkgs/development/python-modules/pathspec/default.nix
+@@ -14,12 +14,12 @@
  
  buildPythonPackage rec {
-   pname = "platformdirs";
--  version = "4.5.1";
-+  version = "4.9.6";
+   pname = "pathspec";
+-  version = "1.0.4";
++  version = "1.1.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "platformdirs";
-     tag = version;
--    hash = "sha256-wDhhfS8r0fCYOUJUu2kwH+fyTPmS+aPUiqWN21Fedoc=";
-+    hash = "sha256-/aoJquWRn1UQZa96uZba15tDO+IGEHN9/duu9JYXmd4=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AhDiroohqRN8DUcFeMsOWVr4ftqm6/Ev8XbxSgLg5kU=";
++    hash = "sha256-F9tezVJBBKEg4XOBTJA2epapjQfEWy4QwvORn/+Rv1o=";
    };
  
-   build-system = [
-@@ -34,6 +34,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "platformdirs" ];
- 
-+  preCheck = ''
-+    unset XDG_DATA_DIRS
-+  '';
-+
-   meta = {
-     description = "Module for determining appropriate platform-specific directories";
-     homepage = "https://platformdirs.readthedocs.io/";
+   nativeBuildInputs = [ flit-core ];
