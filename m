@@ -1,17 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
-Date: Sun, 17 May 2026 08:28:55 +0000
-Message-ID: <503858.r4305078057@nixpkgs.nixlore.dev>
-In-Reply-To: <503858@nixpkgs.nixlore.dev>
-References: <503858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angie: 1.11.3 -> 1.11.5
+Date: Sun, 17 May 2026 09:35:01 +0000
+Message-ID: <503732.r4305228528@nixpkgs.nixlore.dev>
+In-Reply-To: <503732@nixpkgs.nixlore.dev>
+References: <503732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#pullrequestreview-4305078057
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503732#pullrequestreview-4305228528
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
