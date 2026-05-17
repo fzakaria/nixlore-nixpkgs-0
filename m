@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fladder: add darwin support
-Date: Sun, 17 May 2026 08:52:29 +0000
-Message-ID: <510266.c4470005255@nixpkgs.nixlore.dev>
-In-Reply-To: <510266@nixpkgs.nixlore.dev>
-References: <510266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastmcp: 3.2.3 -> 3.2.4
+Date: Sun, 17 May 2026 10:26:26 +0000
+Message-ID: <510339.rc3254466532@nixpkgs.nixlore.dev>
+In-Reply-To: <510339.rc3251425059@nixpkgs.nixlore.dev>
+References: <510339@nixpkgs.nixlore.dev> <510339.rc3251425059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510266#issuecomment-4470005255
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510339#discussion_r3254466532
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+> @@ -118,8 +119,40 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +      --replace-fail \
+> +        'import inspect''\nimport json' \
+> +        'import inspect''\nimport json''\nimport os' \
+> +      --replace-fail \
+> +        'StdioMCPServer(command="python", args=[str(script_path)])' \
+> +        'StdioMCPServer(command="python", args=[str(script_path)], env={"PYTHONPATH": os.environ.get("PYTHONPATH", "")})'
+> +  '';
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6917
+Yes, that would be better I think.
