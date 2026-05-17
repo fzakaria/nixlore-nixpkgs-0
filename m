@@ -1,40 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.pytest-mypy-plugins: 4.0.2 -> 4.0.3
-Date: Sun, 17 May 2026 21:11:16 +0000
-Message-ID: <521373.patch.47cb1d0c8ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.jupyter-packaging: disable FutureWarning
+Date: Sun, 17 May 2026 21:11:17 +0000
+Message-ID: <521373.patch.116e9f56ccdb@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/47cb1d0c8ef0815fdd2c2c5fc7c208c71c55b285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/116e9f56ccdbf7571273708dd4431896e317a4cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/typeddjango/pytest-mypy-plugins/releases/tag/4.0.3
 ---
- .../python-modules/pytest-mypy-plugins/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/jupyter-packaging/default.nix       | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-index 4c073d30e042..9ba4e2bef69a 100644
---- a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-+++ b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-packaging/default.nix b/pkgs/development/python-modules/jupyter-packaging/default.nix
+index 9c56beb7f3a3..516cf273d441 100644
+--- a/pkgs/development/python-modules/jupyter-packaging/default.nix
++++ b/pkgs/development/python-modules/jupyter-packaging/default.nix
+@@ -31,9 +31,9 @@ buildPythonPackage rec {
+     })
+   ];
  
- buildPythonPackage rec {
-   pname = "pytest-mypy-plugins";
--  version = "4.0.2";
-+  version = "4.0.3";
-   pyproject = true;
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
  
-   src = fetchFromGitHub {
-     owner = "typeddjango";
-     repo = "pytest-mypy-plugins";
-     tag = version;
--    hash = "sha256-py6sspmhQ2vjXEEn+X6kx1+fTiS1M0P8z+kbgVItW/k=";
-+    hash = "sha256-RyHoZniVLtunqz42tuVeAoiUm/e5JvvwX2MMCAJBhy8=";
-   };
+-  propagatedBuildInputs = [
++  dependencies = [
+     deprecation
+     packaging
+     setuptools
+@@ -45,7 +45,11 @@ buildPythonPackage rec {
+     pytest-timeout
+   ];
  
-   build-system = [ setuptools ];
+-  pytestFlags = [ "-Wignore::DeprecationWarning" ];
++  pytestFlags = [
++    "-Wignore::DeprecationWarning"
++    # The 'wheel' package is no longer the canonical location of the 'bdist_wheel' command, and will be removed in a future release. Please update to setuptools v70.1 or later which contains an integrated version of this command.
++    "-Wignore::FutureWarning"
++  ];
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
