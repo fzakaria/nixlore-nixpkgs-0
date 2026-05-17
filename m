@@ -1,107 +1,83 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.pycurl: 7.45.6 -> 7.46.0
-Date: Sun, 17 May 2026 21:10:38 +0000
-Message-ID: <521373.patch.527b10263179@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.pydantic-core: 2.41.5 -> 2.46.4
+Date: Sun, 17 May 2026 21:10:39 +0000
+Message-ID: <521373.patch.81d9d52bf7a5@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/527b10263179b75f9ad1f71aa2e74ad3a2641651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/81d9d52bf7a580609f6885fda75f085617be2d9e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pycurl/pycurl/blob/REL_7_46_0/ChangeLog
 ---
- .../python-modules/pycurl/default.nix         | 37 ++++---------------
- 1 file changed, 7 insertions(+), 30 deletions(-)
+ .../python-modules/pydantic-core/default.nix  | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index 49be840bf8f9..e37e001a3419 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -4,19 +4,19 @@
+diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+index c59679649a88..6f580895976f 100644
+--- a/pkgs/development/python-modules/pydantic-core/default.nix
++++ b/pkgs/development/python-modules/pydantic-core/default.nix
+@@ -2,9 +2,7 @@
+   lib,
    buildPythonPackage,
-   isPyPy,
    fetchFromGitHub,
--  fetchpatch,
-   curl,
-   openssl,
-   bottle,
+-  cargo,
+   rustPlatform,
+-  rustc,
+   typing-extensions,
    pytestCheckHook,
-   flaky,
-   flask,
-+  numpy,
-   setuptools,
- }:
+   hypothesis,
+@@ -21,26 +19,31 @@
+ let
+   pydantic-core = buildPythonPackage rec {
+     pname = "pydantic-core";
+-    version = "2.41.5";
++    version = "2.46.4";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "pycurl";
--  version = "7.45.6";
-+  version = "7.46.0";
-   pyproject = true;
+     src = fetchFromGitHub {
+       owner = "pydantic";
+-      repo = "pydantic-core";
+-      tag = "v${version}";
+-      hash = "sha256-oIYHLSep8tWOXEaUybXG8Gv9WBoPGQ1Aj7QyqYksvMw=";
++      repo = "pydantic";
++      tag = "core-v${version}";
++      hash = "sha256-G4Xo6BF6tOn4g/qG3RNDP3/+lYnCOuw3AB1OrVOGcSA=";
+     };
  
-   disabled = isPyPy; # https://github.com/pycurl/pycurl/issues/208
-@@ -25,24 +25,9 @@ buildPythonPackage rec {
-     owner = "pycurl";
-     repo = "pycurl";
-     tag = "REL_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-M4rO0CaI2SmjdJVS7hWnJZrL72WvayB4aKn707KoNiQ=";
-+    hash = "sha256-F40bJ7TYFK2dVkDJGGxl7XV46fKmjwvUYYulcwGL6hk=";
-   };
++    sourceRoot = "${src.name}/pydantic-core";
++
+     cargoDeps = rustPlatform.fetchCargoVendor {
+-      inherit pname version src;
+-      hash = "sha256-Kvc0a34C6oGc9oS/iaPaazoVUWn5ABUgrmPa/YocV+Y=";
++      inherit
++        pname
++        version
++        src
++        sourceRoot
++        ;
++      hash = "sha256-5L317YTV7/Bc/YJLLzc745oJntiYkcZupdeUxiQwcOU=";
+     };
  
--  patches = [
--    # curl 8.16 compatibility
--    (fetchpatch {
--      url = "https://github.com/pycurl/pycurl/commit/eb7f52eeef85feb6c117678d52803050bbdd7bc8.patch";
--      hash = "sha256-hdwazS7R9duuMd/7S3SNAxVcToo3GhtyWu/1Q6qTMYc=";
--    })
--    # curl 8.17+ compatibility
--    # https://github.com/pycurl/pycurl/pull/909
--    (fetchpatch {
--      name = "pycurl-8.17.0-compat.patch";
--      url = "https://github.com/pycurl/pycurl/commit/ea92e3ca230a3ff3d464cb6816102fa157177aca.patch";
--      hash = "sha256-kmlsG0SFfS9FdRNp8pPgudcWK6hSyD9x5oAedZLgBcY=";
--    })
--  ];
--
-   preConfigure = ''
-     substituteInPlace setup.py \
-       --replace-fail '--static-libs' '--libs'
-@@ -64,6 +49,7 @@ buildPythonPackage rec {
-     bottle
-     flaky
-     flask
-+    numpy
-     pytestCheckHook
-   ];
+     nativeBuildInputs = [
+-      cargo
+       rustPlatform.cargoSetupHook
+       rustPlatform.maturinBuildHook
+-      rustc
+     ];
  
-@@ -90,24 +76,15 @@ buildPythonPackage rec {
-     "test_libcurl_ssl_gnutls"
-     # AssertionError: assert 'crypto' in ['curl']
-     "test_ssl_in_static_libs"
--    # https://github.com/pycurl/pycurl/issues/819
--    "test_multi_socket_select"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # https://github.com/pycurl/pycurl/issues/729
--    "test_easy_pause_unpause"
--    "test_multi_socket_action"
-+    # expected socketp to be None again after unassign()
-+    "test_clear_via_assign_none_inside_callback_resets_socketp"
-+    "test_multi_unassign_inside_socket_callback"
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-     # Fatal Python error: Segmentation fault
-     "cadata_test"
-   ];
+     dependencies = [ typing-extensions ];
+@@ -64,9 +67,8 @@ let
+     ];
  
--  disabledTestPaths = [
--    # https://github.com/pycurl/pycurl/issues/856
--    "tests/multi_test.py"
--  ];
--
-   meta = {
-     description = "Python Interface To The cURL library";
-     homepage = "http://pycurl.io/";
+     meta = {
+-      changelog = "https://github.com/pydantic/pydantic-core/releases/tag/${src.tag}";
+       description = "Core validation logic for pydantic written in rust";
+-      homepage = "https://github.com/pydantic/pydantic-core";
++      homepage = "https://github.com/pydantic/pydantic/tree/main/pydantic-core";
+       license = lib.licenses.mit;
+       inherit (pydantic.meta) maintainers;
+     };
