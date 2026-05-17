@@ -1,22 +1,28 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gamescope: blurry when used with native resolution
-Date: Sun, 17 May 2026 13:25:49 +0000
-Message-ID: <521103.c4470808231@nixpkgs.nixlore.dev>
-In-Reply-To: <521103@nixpkgs.nixlore.dev>
-References: <521103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openclaw: 2026.5.7 -> 2026.5.12
+Date: Sun, 17 May 2026 13:27:41 +0000
+Message-ID: <521248.c4470812818@nixpkgs.nixlore.dev>
+In-Reply-To: <521248@nixpkgs.nixlore.dev>
+References: <521248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521103#issuecomment-4470808231
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248#issuecomment-4470812818
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't tested the PR, but I have been patching gamescope to use `-fno-fast-math` for some time, and it works fine in my case. If you want to patch gamescope to try this yourself, you can override gamescope like so:
-```nix
-gamescope = prev.gamescope.overrideAttrs (oldAttrs: {
-  NIX_CFLAGS_COMPILE = (oldAttrs.NIX_CFLAGS_COMPILE or [ ]) ++ [ "-fno-fast-math" ];
-});
-```
+## `nixpkgs-review` result
 
-I'm not sure what we should do on nixpkgs' side, it would be better if it was fixed upstream, but there isn't much activity upstream concerning this issue.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521248`
+Commit: `7ebe7f71be184e6f9737c571e0fc88b179ddb1d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openclaw
+- rolldown
