@@ -1,65 +1,24 @@
-From: "Nicholas Malcolm" <bubylou@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] numa: init at 0.20.0
-Date: Sun, 17 May 2026 21:18:28 +0000
-Message-ID: <521375.patch.1b6536710850@nixpkgs.nixlore.dev>
-In-Reply-To: <521375@nixpkgs.nixlore.dev>
-References: <521375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] github/workflows: build nixos manual on PRs targeting staging-nixos
+Date: Sun, 17 May 2026 21:19:09 +0000
+Message-ID: <521376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521375/commits/1b653671085015b92adad386686d6e0f8192803e
-X-GitHub-Login: bubylou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numa/package.nix | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/nu/numa/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #509875.
 
-diff --git a/pkgs/by-name/nu/numa/package.nix b/pkgs/by-name/nu/numa/package.nix
-new file mode 100644
-index 000000000000..f874e436d51e
---- /dev/null
-+++ b/pkgs/by-name/nu/numa/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  rustPlatform,
-+  nix-update-script,
-+  lib,
-+  fetchFromGitHub,
-+}:
-+let
-+  pname = "numa";
-+  version = "0.20.0";
-+  gitHash = "sha256-RCb3k8uDnF3bUXAoKbEM6xBC7S9sKyDRy+bjhodqPeg=";
-+  cargoHash = "sha256-svTcUocOSHNmXcPQaBusOSh3oVb2kRbPS9Hy4XdVpv4=";
-+
-+  src = fetchFromGitHub {
-+    owner = "razvandimescu";
-+    repo = pname;
-+    tag = "v${version}";
-+    hash = gitHash;
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  inherit
-+    pname
-+    src
-+    version
-+    cargoHash
-+    ;
-+
-+  __structuredAttrs = true;
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Portable DNS resolver in Rust";
-+    homepage = "https://numa.rs";
-+    changelog = "https://github.com/razvandimescu/numa/releases/tag/v${version}";
-+    license = with lib.licenses; mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ bubylou ];
-+    mainProgram = "numa";
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521376
+base-commit: 77485cad1c3c579c18adaa2b38a2f76cb3559df2
