@@ -1,27 +1,34 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscreen: 1.3.0 -> 1.4.0
-Date: Sun, 17 May 2026 19:20:12 +0000
-Message-ID: <520316.c4472222302@nixpkgs.nixlore.dev>
-In-Reply-To: <520316@nixpkgs.nixlore.dev>
-References: <520316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny{-unwrapped,-desktop}: 4.11.1 -> 4.12.1
+Date: Sun, 17 May 2026 19:21:10 +0000
+Message-ID: <520385.r4306173694@nixpkgs.nixlore.dev>
+In-Reply-To: <520385@nixpkgs.nixlore.dev>
+References: <520385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520316#issuecomment-4472222302
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520385#pullrequestreview-4306173694
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Seems fine.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 520316 --package openscreen`
-Commit: `3bbe54258a68b83f5bd089ac9d19dae07b1d0aba`
+Command: `nixpkgs-review pr 520385`
+Commit: `fb6fa1041271cc6ad24e7a7156e4f0ca3bf7ddce`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- openscreen
+- cinny (cinny-unwrapped)
+- cinny-desktop
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
