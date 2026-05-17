@@ -1,19 +1,21 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_technitium-dns-server_14.3.0_=E2=86=92_15.2?=
-Date: Sun, 17 May 2026 18:58:21 +0000
-Message-ID: <521262.c4472170523@nixpkgs.nixlore.dev>
-In-Reply-To: <521262@nixpkgs.nixlore.dev>
-References: <521262@nixpkgs.nixlore.dev>
+Subject: Re: nixos/steam: steam just won't launch sometimes
+Date: Sun, 17 May 2026 19:00:04 +0000
+Message-ID: <521087.c4472174344@nixpkgs.nixlore.dev>
+In-Reply-To: <521087@nixpkgs.nixlore.dev>
+References: <521087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521262#issuecomment-4472170523
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521087#issuecomment-4472174344
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are waiting for someone to merge it.
-#513783
+oh man then i reverted a bunch of stuff that had fixed it previously and suddenly it just randomly launches again
 
-next time please look in the PR's first.
-If you need it now you can overwrite the package in your system.
+and it fucking launched when i was trying to strace it to get logs like the wiki said
+
+i didn't even run the command right i passed `-consone` instead of `-console`
+
+i'm gonna cry
