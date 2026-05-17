@@ -1,66 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.31.4 -> 0.32.0
-Date: Sun, 17 May 2026 22:48:37 +0000
-Message-ID: <519843.c4472750298@nixpkgs.nixlore.dev>
-In-Reply-To: <519843@nixpkgs.nixlore.dev>
-References: <519843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geoarrow-rust: init at 0.6.1
+Date: Sun, 17 May 2026 22:49:27 +0000
+Message-ID: <519849.c4472752206@nixpkgs.nixlore.dev>
+In-Reply-To: <519849@nixpkgs.nixlore.dev>
+References: <519849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519843#issuecomment-4472750298
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519849#issuecomment-4472752206
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> From my understanding, we should package whatever they claim is the latest stable Python release, i.e. 0.6.1 at the time of writing. So let's go with that.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519843`
-Commit: `a5323d06c0c5d0bfb65b1f1eb1ebaca94134c90e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.lerobot
-- python313Packages.rerun-notebook
-- python313Packages.rerun-sdk
-- python314Packages.rerun-notebook
-- python314Packages.rerun-sdk
-- rerun
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.lerobot
-- python313Packages.rerun-notebook
-- python313Packages.rerun-sdk
-- python314Packages.rerun-notebook
-- python314Packages.rerun-sdk
-- rerun
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.rerun-notebook
-- python314Packages.rerun-notebook
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.rerun-sdk
-- python314Packages.rerun-sdk
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.rerun-notebook
-- python314Packages.rerun-notebook
-- rerun
+Thanks, I have changed to `v0.6.1` and now it uses the python release tag.
