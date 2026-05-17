@@ -1,27 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: remove IFD
-Date: Sun, 17 May 2026 11:58:56 +0000
-Message-ID: <521022.rc3254582658@nixpkgs.nixlore.dev>
-In-Reply-To: <521022.rc3254562977@nixpkgs.nixlore.dev>
-References: <521022@nixpkgs.nixlore.dev> <521022.rc3254562977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwipe: 0.40 -> 0.41
+Date: Sun, 17 May 2026 12:11:49 +0000
+Message-ID: <520922.c4470587135@nixpkgs.nixlore.dev>
+In-Reply-To: <520922@nixpkgs.nixlore.dev>
+References: <520922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521022#discussion_r3254582658
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520922#issuecomment-4470587135
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/opensnitch.nix b/nixos/modules/services/security/opensnitch.nix
-> @@ -57,92 +57,18 @@ in
-> [...]
-> -              type = lib.types.ints.between 0 4;
-> -              description = ''
-> -                Default log level from 0 to 4 (debug, info, important, warning,
-> -                error).
-> -              '';
-> -            };
-> -
-> -            Firewall = lib.mkOption {
+## `nixpkgs-review` result
 
-thanks
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520922`
+Commit: `ab5899742fa5da3340fa26c0758f2a2d6cee8f3b`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nwipe
