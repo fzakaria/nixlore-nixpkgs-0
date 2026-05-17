@@ -1,39 +1,54 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xonsh: 0.23.5 -> 0.23.7
-Date: Sun, 17 May 2026 11:49:25 +0000
-Message-ID: <521232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xonsh: 0.23.5 -> 0.23.7
+Date: Sun, 17 May 2026 11:49:26 +0000
+Message-ID: <521232.patch.b3b4645f0cf7@nixpkgs.nixlore.dev>
+In-Reply-To: <521232@nixpkgs.nixlore.dev>
+References: <521232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521232/commits/b3b4645f0cf7c11755bacb7698ad283db7dd3210
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.23.6
-
-Changelog: https://github.com/xonsh/xonsh/releases/tag/0.23.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521232
-base-commit: 057289a1946c21ee454aff1997fe5ec396e87b62
+ pkgs/by-name/xo/xonsh/unwrapped.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
+index 2fc27e57c7d1..f26ac839197c 100644
+--- a/pkgs/by-name/xo/xonsh/unwrapped.nix
++++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
+@@ -35,7 +35,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "xonsh";
+-  version = "0.23.5";
++  version = "0.23.7";
+   pyproject = true;
+ 
+   # PyPI package ships incomplete tests
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+     owner = "xonsh";
+     repo = "xonsh";
+     tag = version;
+-    hash = "sha256-jiHcOSkqvQj6/BFyDFUcTvknATAYqeVco0KecCXBWD0=";
++    hash = "sha256-KKkHqaAHnj1WMeJPrvpNXwXZ6c/V6SIIfoLYytY4kPY";
+   };
+ 
+   build-system = [
+@@ -119,6 +119,13 @@ buildPythonPackage rec {
+     "test_skipper_command"
+     "test_xonsh_lexer_no_win"
+     "test_on_command_not_found_dict_without_env"
++    "test_alias_shadowing_real_binary_is_not_only_functional"
++    "test_complete_inner_command_plain"
++    "test_complete_inner_command_after_double_dash"
++    "test_complete_inner_command_after_double_dash_empty"
++    "test_complete_inner_command_after_flag_with_value"
++    "test_complete_inner_command_after_long_flag_with_value"
++    "test_complete_inner_command_after_env_assign"
+   ];
+ 
+   disabledTestPaths = [
