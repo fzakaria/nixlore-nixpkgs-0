@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pynobo: 1.8.1 -> 1.9.0
-Date: Sun, 17 May 2026 21:39:46 +0000
-Message-ID: <521368.c4472592730@nixpkgs.nixlore.dev>
-In-Reply-To: <521368@nixpkgs.nixlore.dev>
-References: <521368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-hound: 1.7.2 -> 3.2
+Date: Sun, 17 May 2026 21:40:40 +0000
+Message-ID: <521060.c4472594596@nixpkgs.nixlore.dev>
+In-Reply-To: <521060@nixpkgs.nixlore.dev>
+References: <521060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521368#issuecomment-4472592730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521060#issuecomment-4472594596
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 521368`
-Commit: `98d73ff3d4412e942b265b2178a5fdbf33044b86`
+Command: `nixpkgs-review pr 521060`
+Commit: `26918a78124498ecbc93fa774c161e17d605d597`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pynobo
-- python313Packages.pynobo.dist
-- python314Packages.pynobo
-- python314Packages.pynobo.dist
-- tests.home-assistant-components.nobo_hub
+- git-hound
