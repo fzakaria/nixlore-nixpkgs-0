@@ -1,17 +1,19 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ant: build from source
-Date: Sun, 17 May 2026 21:43:41 +0000
-Message-ID: <521111.c4472600718@nixpkgs.nixlore.dev>
-In-Reply-To: <521111@nixpkgs.nixlore.dev>
-References: <521111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.life360: 7.0.1 -> 7.1.0
+Date: Sun, 17 May 2026 21:43:43 +0000
+Message-ID: <521175.r4306342650@nixpkgs.nixlore.dev>
+In-Reply-To: <521175@nixpkgs.nixlore.dev>
+References: <521175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521111#issuecomment-4472600718
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521175#pullrequestreview-4306342650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we should wait for the bump to be merged first and I'll rebase.
+Approved.
 
-PR #508362 is merged!
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
