@@ -1,41 +1,29 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.pytest-md-report: relax typepy
-Date: Sun, 17 May 2026 06:11:06 +0000
-Message-ID: <521166.patch.b0b7795b646b@nixpkgs.nixlore.dev>
-In-Reply-To: <521166@nixpkgs.nixlore.dev>
-References: <521166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quisk: 4.2.50 -> 4.2.51
+Date: Sun, 17 May 2026 06:18:11 +0000
+Message-ID: <521080.c4469571397@nixpkgs.nixlore.dev>
+In-Reply-To: <521080@nixpkgs.nixlore.dev>
+References: <521080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521166/commits/b0b7795b646be33e242af71ff74802c91d542294
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521080#issuecomment-4469571397
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-md-report/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@kashw2 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pytest-md-report/default.nix b/pkgs/development/python-modules/pytest-md-report/default.nix
-index 676b41729691..867ac7364909 100644
---- a/pkgs/development/python-modules/pytest-md-report/default.nix
-+++ b/pkgs/development/python-modules/pytest-md-report/default.nix
-@@ -9,6 +9,7 @@
-   tcolorpy,
-   typepy,
-   pytestCheckHook,
-+  pythonRelaxDepsHook,
- }:
- 
- buildPythonPackage rec {
-@@ -39,6 +40,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pytest_md_report" ];
- 
-+  pythonRelaxDeps = [
-+    "typepy"
-+  ];
-+
-   meta = {
-     description = "Pytest plugin to make a test results report with Markdown table format";
-     homepage = "https://github.com/thombashi/pytest-md-report";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
