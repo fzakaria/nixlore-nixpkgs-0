@@ -1,50 +1,49 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] praat: 6.4.63 -> 6.4.65
-Date: Sun, 17 May 2026 08:00:02 +0000
-Message-ID: <521188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] praat: 6.4.63 -> 6.4.65
+Date: Sun, 17 May 2026 08:00:03 +0000
+Message-ID: <521188.patch.18853ec7c5d6@nixpkgs.nixlore.dev>
+In-Reply-To: <521188@nixpkgs.nixlore.dev>
+References: <521188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521188/commits/18853ec7c5d6bce4c96494925f53d84decac146a
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 6.4.65
-
-change endianess handling (this is done by upstream now)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521188
-base-commit: dc0902aa400c1498adb0c3a6b3e2c8dbba664627
+ pkgs/by-name/pr/praat/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/pr/praat/package.nix b/pkgs/by-name/pr/praat/package.nix
+index 08b5e00ceef1..78ee87bb9771 100644
+--- a/pkgs/by-name/pr/praat/package.nix
++++ b/pkgs/by-name/pr/praat/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "praat";
+-  version = "6.4.63";
++  version = "6.4.65";
+ 
+   src = fetchFromGitHub {
+     owner = "praat";
+     repo = "praat.github.io";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-96fw5WRk1/zex65hcRdmx0wq2FTVett3FRDPhmsZr6g=";
++    hash = "sha256-v4cAFLSJllrNgTm6ewR40HYvdi8a1bZcEBz/BTdFsxA=";
+   };
+ 
+   strictDeps = true;
+@@ -44,9 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+   configurePhase = ''
+     runHook preConfigure
+ 
+-    cp makefiles/makefile.defs.linux.pulse-gcc.${
+-      if stdenv.hostPlatform.isLittleEndian then "LE" else "BE"
+-    } makefile.defs
++    cp makefiles/makefile.defs.linux.pulse-gcc makefile.defs
+ 
+     runHook postConfigure
+   '';
