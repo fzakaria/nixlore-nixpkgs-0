@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnMolotov" <JohnMolotov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flint: 3.4.0 -> 3.5.0
-Date: Sat, 16 May 2026 23:04:43 +0000
-Message-ID: <513976.r4304477299@nixpkgs.nixlore.dev>
-In-Reply-To: <513976@nixpkgs.nixlore.dev>
-References: <513976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
+Date: Sun, 17 May 2026 03:07:24 +0000
+Message-ID: <513841.rc3253948443@nixpkgs.nixlore.dev>
+In-Reply-To: <513841.rc3231073633@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev> <513841.rc3231073633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513976#pullrequestreview-4304477299
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3253948443
+X-GitHub-Login: JohnMolotov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fa/fastflowlm/package.nix b/pkgs/by-name/fa/fastflowlm/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    # Create symlink for xclbins that flm expects in bin/
+> +    ln -sf ../share/flm/xclbins $out/bin/xclbins
+> +  '';
+> +
+> +  meta = {
+> +    description = "High-performance LLM inference engine for AMD Ryzen AI NPUs";
+> +    homepage = "https://github.com/FastFlowLM/FastFlowLM";
+> +    license = lib.licenses.mit;
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Ah, it looks like the NPU kernels are proprietary. Note that the binaries aren't compiled code, it's hardware circuit definitions. I'm completely fine with marking it nonfree if you think that still counts.
