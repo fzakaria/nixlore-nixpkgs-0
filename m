@@ -1,15 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] writeTextFile: use `installPhase` and `installCheckPhase`, customisable via `derivationArgs`
-Date: Sun, 17 May 2026 12:51:34 +0000
-Message-ID: <514080.r4272970861@nixpkgs.nixlore.dev>
-In-Reply-To: <514080@nixpkgs.nixlore.dev>
-References: <514080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkssh: 0.13.0 -> 0.14.0
+Date: Sun, 17 May 2026 16:19:09 +0000
+Message-ID: <514228.r4305752757@nixpkgs.nixlore.dev>
+In-Reply-To: <514228@nixpkgs.nixlore.dev>
+References: <514228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514080#pullrequestreview-4272970861
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514228#pullrequestreview-4305752757
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey sorry so I haven't found the time to read the tests, and I am not motivated enough, but I certainly endorse these changes. I have 1 more concrete comment left. This needs another reviewer, good luck.
+Approved.
+
+The PR title should match the commit message.
+This is highly needed as it breaks authentication workflows with the OpenSSH version not only on unstable, but also on stable. I vote for backporting also. Is there something speaking against this?
+
+Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
