@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Minimal: exclude zstd on minimal
-Date: Sun, 17 May 2026 21:10:05 +0000
-Message-ID: <521373.patch.6c1d92dac9ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.installer: 1.0.0 -> 1.0.1
+Date: Sun, 17 May 2026 21:10:06 +0000
+Message-ID: <521373.patch.7385b5369eb8@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/6c1d92dac9ae370ea4c8780d02ee23d1fbe28a2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/7385b5369eb87464fc2a2ad05ad97699664beb90
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evade eval errors during bootstrap.
+https://github.com/pypa/installer/blob/1.0.1/docs/changelog.md
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/installer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 849ed85648e0..1df3ba77044a 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -31,6 +31,7 @@
-   sqlite,
-   xz,
-   zlib,
-+  withZstd ? !withMinimalDeps,
-   zstd,
+diff --git a/pkgs/development/python-modules/installer/default.nix b/pkgs/development/python-modules/installer/default.nix
+index b0fcdf21f463..677be93995a5 100644
+--- a/pkgs/development/python-modules/installer/default.nix
++++ b/pkgs/development/python-modules/installer/default.nix
+@@ -10,14 +10,14 @@
  
-   # platform-specific dependencies
-@@ -289,7 +290,7 @@ let
-     ++ optionals withExpat [
-       expat
-     ]
--    ++ optionals (passthru.pythonAtLeast "3.14") [
-+    ++ optionals (withZstd && passthru.pythonAtLeast "3.14") [
-       zstd
-     ]
-     ++ optionals bluezSupport [
+ buildPythonPackage rec {
+   pname = "installer";
+-  version = "1.0.0";
++  version = "1.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "installer";
+     rev = version;
+-    hash = "sha256-zOnDOaH+9h78Z1667n1Cr8HIm8+OPn2Vc1Zl4XksiCM=";
++    hash = "sha256-GkHLZfzHfTcBL8wQmIGlNkVodEw9Pih4i1SS36mSfBo=";
+   };
+ 
+   patches = [
