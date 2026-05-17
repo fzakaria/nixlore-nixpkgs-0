@@ -1,15 +1,224 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilycares" <emilycares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-pooldose: 0.9.0 -> 0.9.1
-Date: Sun, 17 May 2026 12:52:22 +0000
-Message-ID: <521219.merged.1779022342@nixpkgs.nixlore.dev>
-In-Reply-To: <521219@nixpkgs.nixlore.dev>
-References: <521219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDartApplication: Check if variable is defined
+Date: Sun, 17 May 2026 12:55:28 +0000
+Message-ID: <521216.c4470730550@nixpkgs.nixlore.dev>
+In-Reply-To: <521216@nixpkgs.nixlore.dev>
+References: <521216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521219
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521216#issuecomment-4470730550
+X-GitHub-Login: emilycares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7a1abfeb59f96b9757a667cab36f8d56750efa6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521216`
+Commit: `5bea21f20153645e67994fb5d5e446d31a6d4c6d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 198 packages built:
+
+- adw-gtk3
+- ags
+- alisthelper
+- alisthelper.debug
+- alisthelper.pubcache
+- badgemagic-app
+- badgemagic-app.debug
+- badgemagic-app.pubcache
+- bitwarden-desktop
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
+- butterfly
+- butterfly.debug
+- butterfly.pubcache
+- convertall
+- convertall.debug
+- convertall.pubcache
+- cosmic-settings-daemon
+- cosmic-settings-daemon.debug
+- cwtch-ui
+- cwtch-ui.debug
+- cwtch-ui.pubcache
+- dart-sass
+- dart-sass.pubcache
+- dart_frog_cli
+- dart_frog_cli.pubcache
+- discourse
+- discourseAllPlugins
+- domine
+- domine.pubcache
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache
+- feishin
+- finamp
+- finamp.debug
+- finamp.pubcache
+- firmware-updater
+- firmware-updater.debug
+- firmware-updater.pubcache
+- fladder
+- fladder.debug
+- fladder.pubcache
+- flclash
+- flclash.debug
+- flclash.pubcache
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- fluffychat
+- fluffychat-web
+- fluffychat-web.pubcache
+- fluffychat.debug
+- fluffychat.pubcache
+- flutter (flutter341, flutterPackages-bin.stable, flutterPackages-bin.v3_41, flutterPackages.stable, flutterPackages.v3_41)
+- flutter329 (flutterPackages-bin.v3_29, flutterPackages.v3_29)
+- flutter332 (flutterPackages-bin.v3_32, flutterPackages.v3_32)
+- flutter335 (flutterPackages-bin.v3_35, flutterPackages.v3_35)
+- flutter338 (flutterPackages-bin.v3_38, flutterPackages.v3_38)
+- flutterPackages-source.v3_41 (flutterPackages-source.stable)
+- flutterPackages-source.v3_32
+- flutterPackages-source.v3_35
+- flutterPackages-source.v3_38
+- fvm
+- fvm.pubcache
+- gitbutler
+- gitlab
+- gitlab-ee
+- gopeed
+- gopeed.debug
+- gopeed.pubcache
+- homer
+- hover
+- hyprpanel
+- interstellar
+- interstellar.debug
+- interstellar.pubcache
+- intiface-central
+- intiface-central.debug
+- intiface-central.pubcache
+- jaspr_cli
+- jaspr_cli.pubcache
+- jekyll
+- jellyflix
+- jellyflix.debug
+- jellyflix.pubcache
+- jsonnet
+- jsonnet.doc
+- kazumi
+- kazumi.debug
+- kazumi.pubcache
+- libretrack
+- libretrack.debug
+- libretrack.pubcache
+- localsend
+- localsend.debug
+- localsend.pubcache
+- mangayomi
+- mangayomi.debug
+- mangayomi.pubcache
+- mealie
+- mealie.dist
+- melos
+- melos.pubcache
+- mhabit
+- mhabit.debug
+- mhabit.pubcache
+- mono_repo
+- mono_repo.pubcache
+- musicpod
+- musicpod.debug
+- musicpod.pubcache
+- n8n
+- oneanime
+- oneanime.debug
+- oneanime.pubcache
+- onyx
+- onyx.debug
+- onyx.pubcache
+- pana
+- pana.pubcache
+- peertube
+- peertube.cli
+- peertube.runner
+- pied
+- pied.debug
+- pied.pubcache
+- piliplus
+- piliplus.debug
+- piliplus.pubcache
+- plezy
+- plezy.debug
+- plezy.pubcache
+- protoc-gen-dart
+- protoc-gen-dart.pubcache
+- proxypin
+- proxypin.debug
+- proxypin.pubcache
+- quarto
+- quartoMinimal
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- r2modman
+- recon
+- recon.debug
+- recon.pubcache
+- redisinsight
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- rustdesk-flutter
+- rustdesk-flutter.debug
+- rustdesk-flutter.pubcache
+- saber
+- saber.debug
+- saber.pubcache
+- server-box
+- server-box.debug
+- server-box.pubcache
+- serverpod_cli
+- serverpod_cli.pubcache
+- shopware-cli
+- sideswap
+- sideswap.debug
+- sideswap.pubcache
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
+- sly
+- sly.debug
+- sly.pubcache
+- tts-mod-vault
+- tts-mod-vault.debug
+- tts-mod-vault.pubcache
+- tuliprox
+- unsure
+- unsure.pubcache
+- vaultwarden-webvault
+- venera
+- venera.debug
+- venera.pubcache
+- vikunja
+- vikunja-desktop
+- voicevox
+- vscode-runner
+- vscode-runner.pubcache
+- webdev
+- webdev.pubcache
+- windsend
+- windsend.debug
+- windsend.pubcache
+- wox
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
