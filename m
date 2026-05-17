@@ -1,37 +1,48 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zenith: 0.14.3 -> 0.15.0
-Date: Sun, 17 May 2026 09:45:41 +0000
-Message-ID: <521203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zenith: 0.14.3 -> 0.15.0
+Date: Sun, 17 May 2026 09:45:42 +0000
+Message-ID: <521203.patch.b094945dc7de@nixpkgs.nixlore.dev>
+In-Reply-To: <521203@nixpkgs.nixlore.dev>
+References: <521203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521203/commits/b094945dc7de37fbb100896c8373fcc3af2fec3d
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.15.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521203
-base-commit: 81db9bbdef076bee3ad8239e2c9e2ebd9bd795ca
+ pkgs/by-name/ze/zenith/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zenith/package.nix b/pkgs/by-name/ze/zenith/package.nix
+index 612be65a8d60..ab062dcb4c43 100644
+--- a/pkgs/by-name/ze/zenith/package.nix
++++ b/pkgs/by-name/ze/zenith/package.nix
+@@ -8,21 +8,21 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zenith";
+-  version = "0.14.3";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bvaisvil";
+     repo = "zenith";
+     rev = finalAttrs.version;
+-    hash = "sha256-D/o8JmKLiT8LhmJ6q2h7f5vJQNXAN5aCislxwDw9yqo=";
++    hash = "sha256-NOQ+LqymP1VQ80up6XR7kBYRfWey82wbDbGkf1NsQhc=";
+   };
+ 
+   # remove cargo config so it can find the linker on aarch64-linux
+   postPatch = ''
+-    rm .cargo/config
++    rm .cargo/config.toml
+   '';
+ 
+-  cargoHash = "sha256-/SRZWbsAvV4rgEsVj5WRgc5KJZm+JvIs1QTgaK/+l+g=";
++  cargoHash = "sha256-OABHxLLysx/atZBWCMJCcypugzs5OFtRp2KW3dkp2DE=";
+ 
+   nativeBuildInputs = [ rustPlatform.bindgenHook ] ++ lib.optional nvidiaSupport makeWrapper;
+ 
