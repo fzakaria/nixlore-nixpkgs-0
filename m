@@ -1,64 +1,83 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "Jakob Stender Guldberg" <jakob1379@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: add optional runtime tool dependencies
-Date: Sun, 17 May 2026 18:25:56 +0000
-Message-ID: <521332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: add optional runtime tool dependencies
+Date: Sun, 17 May 2026 18:25:57 +0000
+Message-ID: <521332.patch.bc3ad25c5c64@nixpkgs.nixlore.dev>
+In-Reply-To: <521332@nixpkgs.nixlore.dev>
+References: <521332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521332/commits/bc3ad25c5c64366fa9be8c5162bad9990630173e
 X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds overridable runtime tool options to `t3code` and wires enabled tools into the `t3code` and `t3code-desktop` wrapper
-  `PATH`.
-
-  This lets users opt into provider/tool integrations without changing the package shape. The default package includes
-  `codex`, `git`, and `gh`; `glab`, `bitbucket-cli`, `claude-code`, `jujutsu`, and Azure DevOps support remain opt-in.
-  Disabled tools are not referenced by the wrapper and do not enter the runtime closure.
-
-  ## Things done
-
-  - Built on platform:
-    - [x] x86_64-linux
-    - [ ] aarch64-linux
-    - [ ] x86_64-darwin
-    - [ ] aarch64-darwin
-  - Tested, as applicable:
-    - [ ] [NixOS tests] in [nixos/tests].
-    - [ ] [Package tests] at `passthru.tests`.
-    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - Nixpkgs Release Notes
-    - [ ] Package update: when the change is major or breaking.
-  - NixOS Release Notes
-    - [ ] Module addition: when adding a new NixOS module.
-    - [ ] Module update: when the change is significant.
-  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-  Validation performed:
-
-  - `nix eval --raw .#t3code.meta.mainProgram`
-  - `nix build .#t3code --no-link`
-  - `nix build --impure --no-link --expr 'let pkgs = import ./. { config.allowUnfree = true; }; in pkgs.t3code.override
-  { enableBitbucket = true; enableClaude = true; enableJujutsu = true; enableGitLab = true; enableAzureDevOps = true; }'`
-  - `nix build --impure --no-link --expr 'let pkgs = import ./. {}; in pkgs.t3code.override { enableCodex = false; enableGit =
-  false; enableGitHub = false; }'`
-  - `nix shell nixpkgs#nixfmt-rfc-style -c nixfmt --check package.nix`
-  - `git diff --check -- package.nix`
-
-  [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-  [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-  [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-  [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-  [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-  [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-  [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-  [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-  [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521332
-base-commit: 7a544fb75e975f756df7e7681512ed22dcf54c18
+ pkgs/by-name/t3/t3code/package.nix | 37 ++++++++++++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+index 876d578e30e1..e6ea715e5e33 100644
+--- a/pkgs/by-name/t3/t3code/package.nix
++++ b/pkgs/by-name/t3/t3code/package.nix
+@@ -18,6 +18,23 @@
+   writableTmpDirAsHomeHook,
+   writeDarwinBundle,
+   xcbuild,
++  enableAzureDevOps ? false,
++  azure-cli,
++  azure-cli-extensions,
++  enableBitbucket ? false,
++  bitbucket-cli,
++  enableClaude ? false,
++  claude-code,
++  enableCodex ? true,
++  codex,
++  enableGitHub ? true,
++  gh,
++  enableGit ? true,
++  git,
++  enableGitLab ? false,
++  glab,
++  enableJujutsu ? false,
++  jujutsu,
+ }:
+ 
+ stdenv.mkDerivation (
+@@ -30,6 +47,22 @@ stdenv.mkDerivation (
+         "assets/prod/black-macos-1024.png"
+       else
+         "assets/prod/black-universal-1024.png";
++    runtimePackages =
++      lib.optionals enableAzureDevOps [
++        azure-cli.withExtensions
++        [ azure-cli-extensions.azure-devops ]
++      ]
++      ++ lib.optionals enableBitbucket [ bitbucket-cli ]
++      ++ lib.optionals enableClaude [ claude-code ]
++      ++ lib.optionals enableCodex [ codex ]
++      ++ lib.optionals enableGitHub [ gh ]
++      ++ lib.optionals enableGit [ git ]
++      ++ lib.optionals enableGitLab [ glab ]
++      ++ lib.optionals enableJujutsu [ jujutsu ];
++    runtimePathWrapperArgs = lib.optionalString (runtimePackages != [ ]) ''
++      \
++        --prefix PATH : ${lib.makeBinPath runtimePackages}
++    '';
+     nodeModules = stdenvNoCC.mkDerivation {
+       pname = "${finalAttrs.pname}-node_modules";
+       inherit (finalAttrs) src version strictDeps;
+@@ -166,11 +199,11 @@ stdenv.mkDerivation (
+       find "$out"/libexec/t3code -xtype l -delete
+ 
+       makeWrapper ${lib.getExe nodejs} "$out"/bin/t3code \
+-        --add-flags "$out"/libexec/t3code/apps/server/dist/bin.mjs
++        --add-flags "$out"/libexec/t3code/apps/server/dist/bin.mjs ${runtimePathWrapperArgs}
+ 
+       makeWrapper ${lib.getExe electron} "$out"/bin/t3code-desktop \
+         --add-flags "$out"/libexec/t3code/apps/desktop/dist-electron/main.cjs \
+-        --inherit-argv0
++        --inherit-argv0 ${runtimePathWrapperArgs}
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mkdir --parents "$out/Applications/${appName}.app/Contents/"{MacOS,Resources}
