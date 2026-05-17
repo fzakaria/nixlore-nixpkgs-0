@@ -1,124 +1,97 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-rs: 0.10.0 -> 0.10.6
-Date: Sun, 17 May 2026 09:55:07 +0000
-Message-ID: <521205.patch.4dfd6538aed7@nixpkgs.nixlore.dev>
-In-Reply-To: <521205@nixpkgs.nixlore.dev>
-References: <521205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenith: 0.14.3 -> 0.15.0
+Date: Sun, 17 May 2026 09:55:22 +0000
+Message-ID: <521203.c4470212718@nixpkgs.nixlore.dev>
+In-Reply-To: <521203@nixpkgs.nixlore.dev>
+References: <521203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521205/commits/4dfd6538aed768a8ef9fd2eb33c62814a1b1635e
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521203#issuecomment-4470212718
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clash-rs/package.nix       | 28 ++++++++++++++---
- pkgs/by-name/cl/clash-rs/skip-npm-ci.patch | 35 ++++++++++++++++++++++
- 2 files changed, 59 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/cl/clash-rs/skip-npm-ci.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
-index de5edae3fcab..ce601655695b 100644
---- a/pkgs/by-name/cl/clash-rs/package.nix
-+++ b/pkgs/by-name/cl/clash-rs/package.nix
-@@ -6,25 +6,44 @@
-   versionCheckHook,
-   cmake,
-   pkg-config,
-+  nodejs,
-+  fetchNpmDeps,
-+  npmHooks,
-   nix-update-script,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clash-rs";
--  version = "0.10.0";
-+  version = "0.10.6";
- 
-   src = fetchFromGitHub {
-     owner = "Watfaq";
-     repo = "clash-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r+9tFw4B/7g/4EEYnX0Zcv4jPeGbcVgdtpAcSyk/cxA=";
-+    hash = "sha256-ncMJxVNHAgeXWhqZgWt3nth4BXqrrBaAEWmOVF/KsPg=";
-   };
- 
--  cargoHash = "sha256-D/TalJ0fBD4ZoHwU6uj5P0O6xFwinL9hE91bQhxC7s8=";
-+  patches = [
-+    # Remove the `npm ci` call in build.rs as it fails.
-+    ./skip-npm-ci.patch
-+  ];
-+
-+  cargoHash = "sha256-WI+wg6cu0cBFrZYyN3GXlfHOmo/cVo2uMLn1D5YTOCQ=";
-+
-+  npmDeps = fetchNpmDeps {
-+    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-+    inherit (finalAttrs) src;
-+    sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
-+    hash = "sha256-8fDeO7Yx+m2s0mzTO7MkQOQ0UYs8B2vFnNevHHZFghc=";
-+  };
-+
-+  npmRoot = "clash-dashboard";
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-     rustPlatform.bindgenHook
-+    nodejs
-+    npmHooks.npmConfigHook
-   ];
- 
-   nativeInstallCheckInputs = [
-@@ -33,8 +52,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   env = {
--    # requires features: sync_unsafe_cell, unbounded_shifts, let_chains, ip
-+    # requires features: sync_unsafe_cell, unbounded_shifts, let_chains, ip, if_let_guard
-     RUSTC_BOOTSTRAP = 1;
-+    RUSTFLAGS = "-Zcrate-attr=feature(if_let_guard)";
-   };
- 
-   buildFeatures = [ "plus" ];
-diff --git a/pkgs/by-name/cl/clash-rs/skip-npm-ci.patch b/pkgs/by-name/cl/clash-rs/skip-npm-ci.patch
-new file mode 100644
-index 000000000000..cb148e9bb9df
---- /dev/null
-+++ b/pkgs/by-name/cl/clash-rs/skip-npm-ci.patch
-@@ -0,0 +1,35 @@
-+diff --git a/clash-lib/build.rs b/clash-lib/build.rs
-+index e8c8d44..adf9a74 100644
-+--- a/clash-lib/build.rs
-++++ b/clash-lib/build.rs
-+@@ -81,25 +81,11 @@ fn build_dashboard() -> anyhow::Result<()> {
-+     // On Windows npm is a .cmd script, not a binary.
-+     let npm = if cfg!(windows) { "npm.cmd" } else { "npm" };
-+
-+-    // Use /tmp for the npm cache so that non-root users inside cross containers
-+-    // (which run as UID 1001) are not blocked by a root-owned /.npm directory
-+-    // that the nodesource pre-build step may have created.
-+-    let npm_cache = std::env::temp_dir().join("npm-cache");
-+-
-+-    // Run `npm ci` to install dependencies (no-op if already up to date).
-+-    let status = match std::process::Command::new(npm)
-+-        .args(["ci", "--prefer-offline", "--cache"])
-+-        .arg(&npm_cache)
-+-        .current_dir(&dashboard_dir)
-+-        .status()
-+-    {
-+-        Ok(s) => s,
-+-        Err(e) => {
-+-            anyhow::bail!("npm not found; is Node.js installed? ({e})");
-+-        }
-+-    };
-+-
-+-    anyhow::ensure!(status.success(), "`npm ci` failed with status {status}");
-++    // Use npm_config_cache from the environment if available (Nix),
-++    // otherwise fall back to /tmp for the npm cache.
-++    let npm_cache = std::env::var_os("npm_config_cache")
-++        .map(std::path::PathBuf::from)
-++        .unwrap_or_else(|| std::env::temp_dir().join("npm-cache"));
-+
-+     // Run `npm run build`.
-+     let status = std::process::Command::new(npm)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521203`
+Commit: [`b094945dc7de37fbb100896c8373fcc3af2fec3d`](https://github.com/NixOS/nixpkgs/commit/b094945dc7de37fbb100896c8373fcc3af2fec3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b094945dc7de37fbb100896c8373fcc3af2fec3d..pull/521203/head))
+Merge: [`19796f20996da7fdd32cac5c75f392ce8ddbca57`](https://github.com/NixOS/nixpkgs/commit/19796f20996da7fdd32cac5c75f392ce8ddbca57)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25987477350
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-521203-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/p94n26m8z0n20h02y4qdi54fdjvqnwq6-zenith-0.15.0 \
+  /nix/store/wwnh2qh1wknm8ns01fg94khwh3gfvbij-zenith-0.15.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-521203-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/5l9xl0nxvc1w66hb291q1xwk6xvxb1n6-zenith-0.15.0 \
+  /nix/store/wvpjnk5c92r0hgzmgjib713nhwlqq076-zenith-0.15.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-521203-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/m9j9sr769jb0jh4538vafp99s69qci8s-zenith-0.15.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-521203-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/3slg93ra3nycbnfgibh9yq8508ma50r0-zenith-0.15.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zenith
+- zenith-nvidia
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zenith
+- zenith-nvidia
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zenith
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zenith
