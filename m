@@ -1,28 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openclaw: 2026.5.7 -> 2026.5.12
-Date: Sun, 17 May 2026 13:27:41 +0000
-Message-ID: <521248.c4470812818@nixpkgs.nixlore.dev>
-In-Reply-To: <521248@nixpkgs.nixlore.dev>
-References: <521248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/activation: fix handling of user activation
+Date: Sun, 17 May 2026 13:28:18 +0000
+Message-ID: <521094.c4470814240@nixpkgs.nixlore.dev>
+In-Reply-To: <521094@nixpkgs.nixlore.dev>
+References: <521094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248#issuecomment-4470812818
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521094#issuecomment-4470814240
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@r-vdp don't get me wrong, I do agree that your fix is something that should be merged!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+My current understanding however is that both stc-ng changes are orthogonal, i.e. it's both correct that X-* needs to be honored for unit migrations, at the same time unit migration shouldn't be considered at all for units from `systemd.packages`, no?
 
-Command: `nixpkgs-review pr 521248`
-Commit: `7ebe7f71be184e6f9737c571e0fc88b179ddb1d5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- openclaw
-- rolldown
+In other words, the way I see it, both PRs fix a common symptom on their own, but IMHO the things both change are correct and should thus land. Or am I missing something?
