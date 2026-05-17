@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ggml: 0.11.0 -> 0.12.0
-Date: Sun, 17 May 2026 12:45:44 +0000
-Message-ID: <521247.patch.de0bb5a126d9@nixpkgs.nixlore.dev>
-In-Reply-To: <521247@nixpkgs.nixlore.dev>
-References: <521247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.installer: 1.0.0 -> 1.0.1
+Date: Sun, 17 May 2026 12:48:02 +0000
+Message-ID: <521245.r4305452916@nixpkgs.nixlore.dev>
+In-Reply-To: <521245@nixpkgs.nixlore.dev>
+References: <521245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521247/commits/de0bb5a126d93ba07b3754f010ffe578a7ab80e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521245#pullrequestreview-4305452916
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gg/ggml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/gg/ggml/package.nix b/pkgs/by-name/gg/ggml/package.nix
-index fcff606fa304..f183837ea19f 100644
---- a/pkgs/by-name/gg/ggml/package.nix
-+++ b/pkgs/by-name/gg/ggml/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ggml";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "ggml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T/dacPlHo7wy1+lMYQdTPd+7exNDuKvZNeuvPDbKJJ0=";
-+    hash = "sha256-xho510x/7LrCHzmw++zdTg+lI96SebJkdotqIUGLwac=";
-   };
- 
-   # The cmake package does not handle absolute CMAKE_INSTALL_LIBDIR and CMAKE_INSTALL_INCLUDEDIR
+The PR's base branch is set to `master`, but this PR causes 65341 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
