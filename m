@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.checkly_checkly: 1.22.0 -> 1.23.0
-Date: Sun, 17 May 2026 08:16:17 +0000
-Message-ID: <521191.patch.cf6c1aaa2250@nixpkgs.nixlore.dev>
-In-Reply-To: <521191@nixpkgs.nixlore.dev>
-References: <521191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-make: 0.68.0 -> 0.69.0
+Date: Sun, 17 May 2026 08:18:27 +0000
+Message-ID: <521178.c4469877449@nixpkgs.nixlore.dev>
+In-Reply-To: <521178@nixpkgs.nixlore.dev>
+References: <521178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521191/commits/cf6c1aaa2250b037203892e48669b62b555e53d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521178#issuecomment-4469877449
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c0b65b74389b..74e492f5b721 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -155,11 +155,11 @@
-     "vendorHash": "sha256-SO3CX7pZ+q7ytz/55cxTPlW7ByY1zKhxkQxMiqAvm8o="
-   },
-   "checkly_checkly": {
--    "hash": "sha256-S83+rMPCN3Bt5kftmViYS2yUTsZsFtdiAE14WrBu+XA=",
-+    "hash": "sha256-v9px/k2b6zUza8ZvoOfxQLNyofcIKOLYVmGAmkyA3TQ=",
-     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
-     "owner": "checkly",
-     "repo": "terraform-provider-checkly",
--    "rev": "v1.22.0",
-+    "rev": "v1.23.0",
-     "spdx": null,
-     "vendorHash": "sha256-fY1oLzNYYNmUvOVNCWZlo2pvn2SgGjc4JnMORZdt/ss="
-   },
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521178`
+Commit: `bc538e24ab705511d8e7099f1f6ebba707c37d20`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fzf-make
