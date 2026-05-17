@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv.mkDerivation: warn on nested lists
-Date: Sun, 17 May 2026 05:53:05 +0000
-Message-ID: <521144.r4304887301@nixpkgs.nixlore.dev>
-In-Reply-To: <521144@nixpkgs.nixlore.dev>
-References: <521144@nixpkgs.nixlore.dev>
+Subject: Re: resources: Resources has moved to GNOME GitLab
+Date: Sun, 17 May 2026 05:56:38 +0000
+Message-ID: <521165.c4469530414@nixpkgs.nixlore.dev>
+In-Reply-To: <521165@nixpkgs.nixlore.dev>
+References: <521165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521144#pullrequestreview-4304887301
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521165#issuecomment-4469530414
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 14769 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+I was planning on switching this over with the next update, since autoupdates aren't working anyway. A PR is welcome if you'd like it to be updated sooner.
+
+Edit: for my notes, it also needs a license fix to GPLv3+
