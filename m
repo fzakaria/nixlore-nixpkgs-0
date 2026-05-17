@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/haskell/eval-pkg-sets.sh: add script for checking eval
-Date: Sun, 17 May 2026 13:19:47 +0000
-Message-ID: <510902.merged.1779023987@nixpkgs.nixlore.dev>
-In-Reply-To: <510902@nixpkgs.nixlore.dev>
-References: <510902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mir: 2.25.2 -> 2.26.0, miracle-wm: 0.8.3 -> 0.9.0
+Date: Sun, 17 May 2026 16:12:21 +0000
+Message-ID: <510717.c4471335051@nixpkgs.nixlore.dev>
+In-Reply-To: <510717@nixpkgs.nixlore.dev>
+References: <510717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510902
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510717#issuecomment-4471335051
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 9db26c0d78332cf31d816e4691e1e8f61d2bd565.
+No solution for the `miracle-wm` issue in sight yet, so merging as-is.
