@@ -1,48 +1,43 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@ballards.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yalexs: skip tests on python 3.14
-Date: Sun, 17 May 2026 07:54:53 +0000
-Message-ID: <521186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yalexs: skip tests on python 3.14
+Date: Sun, 17 May 2026 07:54:54 +0000
+Message-ID: <521186.patch.45128bdc6802@nixpkgs.nixlore.dev>
+In-Reply-To: <521186@nixpkgs.nixlore.dev>
+References: <521186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521186/commits/45128bdc68021d3b94fa5699f50a03204a1001e7
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aiounittest is broken on python 3.14, so until upstream drops that dependency we can't run the test suite on 3.14.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+aiounittest is broken on python 3.14, so until upstream drops that
+dependency we can't run the test suite on 3.14.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521186
-base-commit: dc0902aa400c1498adb0c3a6b3e2c8dbba664627
+ pkgs/development/python-modules/yalexs/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/yalexs/default.nix b/pkgs/development/python-modules/yalexs/default.nix
+index e1983ff665ec..ee3f3f587a8a 100644
+--- a/pkgs/development/python-modules/yalexs/default.nix
++++ b/pkgs/development/python-modules/yalexs/default.nix
+@@ -5,6 +5,7 @@
+   aioresponses,
+   aiounittest,
+   buildPythonPackage,
++  pythonOlder,
+   ciso8601,
+   fetchFromGitHub,
+   freenub,
+@@ -64,6 +65,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "yalexs" ];
+ 
++  # aiounittest doesn't work with python 3.14
++  # https://github.com/Yale-Libs/yalexs/issues/335
++  doCheck = pythonOlder "3.14";
++
+   meta = {
+     description = "Python API for Yale Access (formerly August) Smart Lock and Doorbell";
+     homepage = "https://github.com/bdraco/yalexs";
