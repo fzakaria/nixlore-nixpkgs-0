@@ -1,36 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.digitalocean_digitalocean: 2.85.1 -> 2.86.0
-Date: Sun, 17 May 2026 15:11:50 +0000
-Message-ID: <521272.patch.0dedd2e78c68@nixpkgs.nixlore.dev>
-In-Reply-To: <521272@nixpkgs.nixlore.dev>
-References: <521272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] porn-vault: 0.30.0-rc.11 -> 0.40.0-beta.10
+Date: Sun, 17 May 2026 15:14:57 +0000
+Message-ID: <521273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521272/commits/0dedd2e78c68af38093b1f7e280c06bf61354428
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521273
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update porn-vault
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9898ca53dee6..b98c04128fb1 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -310,11 +310,11 @@
-     "vendorHash": null
-   },
-   "digitalocean_digitalocean": {
--    "hash": "sha256-LmG3NpDkGgaQRworjC+CEhXxMO1lPbgOVhFTiObNkCA=",
-+    "hash": "sha256-HGPoP6vJ7fVgFrqL92ZeO8Kno6bSGhcsHjqZipo0XoY=",
-     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
-     "owner": "digitalocean",
-     "repo": "terraform-provider-digitalocean",
--    "rev": "v2.85.1",
-+    "rev": "v2.86.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+This version features a full rewrite, so might include breaking changes and it's not to be backported.
+
+I added the only breaking change I found, a change in the settings, to the NixOS changelog.
+
+In my testing I couldn't find any other breaking changes and it seems overall more stable than the previous version, plus has some extra features, ~~so I chose to push this update now (even tho is a beta version, the previous packaged version was also a beta (all PV versions in the last few years were betas) and is now unmaintained)~~ but upstream plans to release a new stable version soon so I'll wait for that before un-drafting this.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521273
+base-commit: 50eed2b76751844f293ff213b2bb9ca15ca2f184
