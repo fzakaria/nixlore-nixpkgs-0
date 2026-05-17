@@ -1,50 +1,47 @@
-From: "dseum" <dseum@users.noreply.github.com>
+From: "dseum" <me@denniseum.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] surelog: fix tcmalloc segfaulting on darwin
-Date: Sun, 17 May 2026 08:05:41 +0000
-Message-ID: <521190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] surelog: fix tcmalloc segfaulting on darwin
+Date: Sun, 17 May 2026 08:05:42 +0000
+Message-ID: <521190.patch.f4ee2a10de4c@nixpkgs.nixlore.dev>
+In-Reply-To: <521190@nixpkgs.nixlore.dev>
+References: <521190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521190/commits/f4ee2a10de4cc3836798814a34d99373ebcb99df
 X-GitHub-Login: dseum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Darwin, the precompilation of ASTs with the compiled surelog was causing segfaulting due to tcmalloc. I disabled tcmalloc for compilation of surelog and removed gperftools, which should be unnecessary now.
-
-https://github.com/NixOS/nixpkgs/issues/516381
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521190
-base-commit: dc0902aa400c1498adb0c3a6b3e2c8dbba664627
+ pkgs/by-name/su/surelog/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/surelog/package.nix b/pkgs/by-name/su/surelog/package.nix
+index 8c468f40e21b..81ed06ece3ca 100644
+--- a/pkgs/by-name/su/surelog/package.nix
++++ b/pkgs/by-name/su/surelog/package.nix
+@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libuuid
+-    gperftools
+     uhdm
+     capnproto
+     antlr4.runtime.cpp
+     nlohmann_json
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ gperftools ];
+ 
+   cmakeFlags = [
+     "-DSURELOG_USE_HOST_CAPNP=On"
+@@ -57,7 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DSURELOG_USE_HOST_ANTLR=On"
+     "-DSURELOG_USE_HOST_JSON=On"
+     "-DANTLR_JAR_LOCATION=${antlr4.jarLocation}"
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "-DSURELOG_WITH_TCMALLOC=Off" ];
+ 
+   doCheck = true;
+   checkPhase = ''
