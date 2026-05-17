@@ -1,19 +1,17 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.73.0 -> 0.75.3 and change source repo
-Date: Sun, 17 May 2026 03:23:19 +0000
-Message-ID: <520018.r4304737742@nixpkgs.nixlore.dev>
-In-Reply-To: <520018@nixpkgs.nixlore.dev>
-References: <520018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.2.15 -> 3.2.16
+Date: Sun, 17 May 2026 08:52:28 +0000
+Message-ID: <519760.c4470005219@nixpkgs.nixlore.dev>
+In-Reply-To: <519760@nixpkgs.nixlore.dev>
+References: <519760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520018#pullrequestreview-4304737742
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519760#issuecomment-4470005219
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM, thanks
-
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6917
