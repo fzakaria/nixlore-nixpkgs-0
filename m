@@ -1,39 +1,97 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.distutils: 80.10.1 -> 82.0.1
-Date: Sun, 17 May 2026 21:10:11 +0000
-Message-ID: <521373.patch.388458978c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.setuptools_80: init at 80.10.2
+Date: Sun, 17 May 2026 21:10:12 +0000
+Message-ID: <521373.patch.a03725a6c6bd@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/388458978c392b723a844df7b5f906684a96f974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/a03725a6c6bdaa098a6e48a70c447a102385ff7a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+81 is the last version with pkg_resources module.
+80 is the last version with dry_run arg in copy_file function.
 ---
- pkgs/development/python-modules/distutils/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/setuptools/80.nix          | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/setuptools/80.nix
 
-diff --git a/pkgs/development/python-modules/distutils/default.nix b/pkgs/development/python-modules/distutils/default.nix
-index 727b109d64bc..1039dea6e13f 100644
---- a/pkgs/development/python-modules/distutils/default.nix
-+++ b/pkgs/development/python-modules/distutils/default.nix
-@@ -29,10 +29,14 @@ buildPythonPackage {
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = "distutils";
--    rev = "5ad8291ff2ad3e43583bc72a4c09299ca6134f09"; # correlate commit from setuptools version
--    hash = "sha256-3Mqpe/Goj3lQ6GEbX3DHWjdoh7XsFIg9WkOCK138OAo=";
-+    rev = "f10ac6219960991c98b821cf2544bf9c2864ebc2"; # correlate commit from setuptools version
-+    hash = "sha256-KzC7zvrC7fsAQhLFZvep/F+yDRzsBDYtir1EA7gdpGM=";
-   };
- 
+diff --git a/pkgs/development/python-modules/setuptools/80.nix b/pkgs/development/python-modules/setuptools/80.nix
+new file mode 100644
+index 000000000000..a051cb776fa3
+--- /dev/null
++++ b/pkgs/development/python-modules/setuptools/80.nix
+@@ -0,0 +1,56 @@
++{
++  stdenv,
++  lib,
++  buildPythonPackage,
++  distutils_80,
++  fetchFromGitHub,
++  python,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "setuptools";
++  version = "80.10.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pypa";
++    repo = "setuptools";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kf2c4auQrZDGW8bM0SxOPFsR8IE4b0coevTxKWGtHp8=";
++  };
++
++  patches = [
++    ./reproducible-wheel.patch
++  ];
++
++  # Drop dependency on coherent.license, which in turn requires coherent.build
 +  postPatch = ''
-+    sed -i '/coherent\.licensed/d' pyproject.toml
++    sed -i "/coherent.licensed/d" pyproject.toml
++
++    # Substitute version for reproducible builds
++    substituteInPlace setuptools/version.py \
++      --replace-fail '@version@' '${finalAttrs.version}'
 +  '';
 +
-   build-system = [ setuptools-scm ];
++  preBuild = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
++    export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
++  '';
++
++  # Requires pytest, causing infinite recursion.
++  doCheck = false;
++
++  passthru.tests = {
++    inherit distutils_80;
++  };
++
++  meta = {
++    description = "Utilities to facilitate the installation of Python packages";
++    homepage = "https://github.com/pypa/setuptools";
++    changelog = "https://setuptools.pypa.io/en/stable/history.html#v${
++      lib.replaceString "." "-" finalAttrs.version
++    }";
++    license = with lib.licenses; [ mit ];
++    platforms = python.meta.platforms;
++    teams = [ lib.teams.python ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bf307ade35ac..126941497f48 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -27,6 +27,8 @@ self: super: with self; {
  
-   dependencies = [
+   setuptools = callPackage ../development/python-modules/setuptools { };
+ 
++  setuptools_80 = callPackage ../development/python-modules/setuptools/80.nix { };
++
+   # by_regex ensures inherit statements are sorted after the (first) attribute name that is inherited.
+   # keep-sorted start block=yes newline_separated=yes by_regex=["(?:inherit\\s+\\([^)]+\\)\\n?\\s*)?(.+)"]
+   a2a-sdk = callPackage ../development/python-modules/a2a-sdk { };
