@@ -1,19 +1,29 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tectonic-unwrapped: small change to v2 test comment
-Date: Sun, 17 May 2026 07:13:34 +0000
-Message-ID: <521108.c4469697497@nixpkgs.nixlore.dev>
-In-Reply-To: <521108@nixpkgs.nixlore.dev>
-References: <521108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] officecli: 1.0.92 -> 1.0.93
+Date: Sun, 17 May 2026 07:19:55 +0000
+Message-ID: <521068.c4469712732@nixpkgs.nixlore.dev>
+In-Reply-To: <521068@nixpkgs.nixlore.dev>
+References: <521068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521108#issuecomment-4469697497
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521068#issuecomment-4469712732
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw I asked GPT 5.5 to test & analyze the failure in codex, and it suggests:
+@qrzbing wants to merge this PR.
 
-> The reason sandboxing matters: on Darwin, `watchexec` goes through `notify`, which pulls in the macOS `fsevent-sys` backend. That backend depends on macOS FSEvents service delivery. Inside the Nix Darwin sandbox, the watcher can apparently initialize, but it never receives path-change events for the temp project. With `sandbox = false`, those host OS file events arrive normally, so the same test succeeds.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: qrzbing is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qrzbing is a maintainer of all touched packages on the master branch.
 
-... which may or may not be correct but it sounds reasonable to me. Though I don't see a way to fix this other than simply skipping the test.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
