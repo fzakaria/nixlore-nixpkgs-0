@@ -1,19 +1,27 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: Use runtime instruction dispatch for massive speedups
-Date: Sun, 17 May 2026 21:41:54 +0000
-Message-ID: <518204.c4472597093@nixpkgs.nixlore.dev>
-In-Reply-To: <518204@nixpkgs.nixlore.dev>
-References: <518204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2026.02.11 -> 2026.05.03
+Date: Sun, 17 May 2026 22:19:47 +0000
+Message-ID: <518196.rc3255577989@nixpkgs.nixlore.dev>
+In-Reply-To: <518196.patch.727e729b2260@nixpkgs.nixlore.dev>
+References: <518196@nixpkgs.nixlore.dev> <518196.patch.727e729b2260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518204#issuecomment-4472597093
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518196#discussion_r3255577989
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> which I didn't fully get, and the one where I said "I do not understand this point".
+> diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
+> @@ -12,34 +12,34 @@
+> [...]
+>      copyDesktopItems
+>    ];
+>  
+> -  preBuild = ''
+> -    # Build fails at executing dart from sass-embedded
+> -    rm -r node_modules/sass-embedded*
+> +  postPatch = ''
+> +    # V2026.05.03 seems to have an out of date lockfile
 
-upstream enables these flags for vulkan, rocm, cuda, and a few others, but they do not enable it for cann and openvino.
-
-what i was getting was to check if the target IS  {vulkan, rocm, cuda} and enable it for that, this way if we add new targets like I was pointing to in the new PR then they will have to add it manually. different targets may conflict with overly aggressive default options, for example on intel (openvino) it would be actually be pointless, but yourself and sandro may once again have a different opinion on this matter
+Can we patch the lockfile instead or is the diff not smaller?
