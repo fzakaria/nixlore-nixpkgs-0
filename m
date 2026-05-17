@@ -1,17 +1,30 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmp: enable assembly for aarch64-darwin
-Date: Sun, 17 May 2026 00:27:51 +0000
-Message-ID: <521132.r4304555353@nixpkgs.nixlore.dev>
-In-Reply-To: <521132@nixpkgs.nixlore.dev>
-References: <521132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unigine-superposition: remove dependency on mailspring
+Date: Sun, 17 May 2026 00:28:32 +0000
+Message-ID: <521129.c4468637181@nixpkgs.nixlore.dev>
+In-Reply-To: <521129@nixpkgs.nixlore.dev>
+References: <521129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521132#pullrequestreview-4304555353
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521129#issuecomment-4468637181
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 65013 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result for [#521129](https://github.com/NixOS/nixpkgs/pull/521129)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521129`
+Commit: [`4380e0c675fa3dc186e21d68b8c4aa5a55a777c1`](https://github.com/NixOS/nixpkgs/commit/4380e0c675fa3dc186e21d68b8c4aa5a55a777c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4380e0c675fa3dc186e21d68b8c4aa5a55a777c1..pull/521129/head))
+Merge: [`2a49ed88238c03d2a402c0e3a46be8921b0d5cbb`](https://github.com/NixOS/nixpkgs/commit/2a49ed88238c03d2a402c0e3a46be8921b0d5cbb)
+
+Logs: https://github.com/wrench-exile-legacy/nixpkgs-review-gha/actions/runs/25976796958
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unigine-superposition
