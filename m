@@ -1,44 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.charset-normalizer: provide ast-serialize build dep
-Date: Sun, 17 May 2026 21:10:59 +0000
-Message-ID: <521373.patch.73599831a40b@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.matplotlib: relax setuptools-scm constraint
+Date: Sun, 17 May 2026 21:11:00 +0000
+Message-ID: <521373.patch.29184d79fafd@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/73599831a40bdf3e1e777de1721a73d446239d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/29184d79fafd851f7f99926042c595eecd39cd48
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that mypy requires ast-serialize at build time, charset-normalizer
-wants it too.
 ---
- .../python-modules/charset-normalizer/default.nix           | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/matplotlib/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-index da6efe28e397..7454c0643eb1 100644
---- a/pkgs/development/python-modules/charset-normalizer/default.nix
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   isPyPy,
-+  ast-serialize,
-   mypy,
-   pytestCheckHook,
-   requests,
-@@ -31,7 +32,10 @@ buildPythonPackage rec {
-   build-system = [
-     setuptools
-   ]
--  ++ lib.optional (withMypyc) mypy;
-+  ++ lib.optionals withMypyc [
-+    ast-serialize
-+    mypy
-+  ];
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index ff7fb38852a5..2311afef7a39 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -100,7 +100,8 @@ buildPythonPackage rec {
+     ''
+     + ''
+       substituteInPlace pyproject.toml \
+-        --replace-fail "meson-python>=0.13.1,<0.17.0" meson-python
++        --replace-fail "meson-python>=0.13.1,<0.17.0" meson-python \
++        --replace-fail "setuptools_scm>=7,<10" setuptools_scm
  
-   env.CHARSET_NORMALIZER_USE_MYPYC = lib.optionalString withMypyc "1";
- 
+       patchShebangs tools
+     ''
