@@ -1,15 +1,28 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tree-sitter: fix webUISupport build for 0.26.x
-Date: Sun, 17 May 2026 22:40:03 +0000
-Message-ID: <521237.c4472732129@nixpkgs.nixlore.dev>
-In-Reply-To: <521237@nixpkgs.nixlore.dev>
-References: <521237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiiuse: Move lib to expected output path
+Date: Sun, 17 May 2026 22:42:32 +0000
+Message-ID: <521383.c4472737123@nixpkgs.nixlore.dev>
+In-Reply-To: <521383@nixpkgs.nixlore.dev>
+References: <521383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521237#issuecomment-4472732129
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521383#issuecomment-4472737123
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this close #493699?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521383`
+Commit: `73468e850213cbc879b5283d1b5a071f9aa01a6c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- supertuxkart
+- wiiuse
