@@ -1,48 +1,50 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "Antonis Kotronakis" <mail@akotro.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tuwunel: added environmentFile option
-Date: Sun, 17 May 2026 23:56:11 +0000
-Message-ID: <521402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tuwunel: added environmentFile option
+Date: Sun, 17 May 2026 23:56:12 +0000
+Message-ID: <521402.patch.e21e664067a8@nixpkgs.nixlore.dev>
+In-Reply-To: <521402@nixpkgs.nixlore.dev>
+References: <521402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521402/commits/e21e664067a86ac8c874d697f0b41950552b70b5
 X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a `environmentFile` option for passing arbitrary sensitive environment variables.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521402
-base-commit: 6224380a3c7687b8c19541cc3f7b3a0648fee7d2
+ nixos/modules/services/matrix/tuwunel.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
+index 6296fd6cb6cf..6a17ac5f726d 100644
+--- a/nixos/modules/services/matrix/tuwunel.nix
++++ b/nixos/modules/services/matrix/tuwunel.nix
+@@ -62,6 +62,19 @@ in
+       };
+     };
+ 
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      example = "/run/secrets/matrix-tuwunel.env";
++      description = ''
++        Path to a file containing sensitive environment variables as described in {manpage}`systemd.exec(5).
++
++        Refer to
++        <https://matrix-construct.github.io/tuwunel/configuration.html#environment-variables>
++        for specifying options as environment variables.
++      '';
++    };
++
+     settings = lib.mkOption {
+       type = lib.types.submodule {
+         freeformType = format.type;
+@@ -255,6 +268,7 @@ in
+         ExecStart = lib.getExe cfg.package;
+         Restart = "on-failure";
+         RestartSec = 10;
++        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+       };
+     };
+   };
