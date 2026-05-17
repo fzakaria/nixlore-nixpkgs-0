@@ -1,19 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 4.1.2 -> 4.2.3
-Date: Sun, 17 May 2026 18:02:45 +0000
-Message-ID: <510840.r4306064623@nixpkgs.nixlore.dev>
-In-Reply-To: <510840@nixpkgs.nixlore.dev>
-References: <510840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 3.11.4 -> 3.11.5
+Date: Sun, 17 May 2026 22:15:33 +0000
+Message-ID: <510760.c4472668526@nixpkgs.nixlore.dev>
+In-Reply-To: <510760@nixpkgs.nixlore.dev>
+References: <510760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510840#pullrequestreview-4306064623
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510760#issuecomment-4472668526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm, built and tested on aarch64-linux.
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+merge conflict
