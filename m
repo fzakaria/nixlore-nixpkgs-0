@@ -1,50 +1,19 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbig2enc: 0.30 -> 0.31
-Date: Sun, 17 May 2026 12:07:16 +0000
-Message-ID: <521234.patch.d762203398bc@nixpkgs.nixlore.dev>
-In-Reply-To: <521234@nixpkgs.nixlore.dev>
-References: <521234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] haskellPackages: stackage LTS 24.38 -> Nightly 2026-05-16 / ghc: 9.10 -> 9.12
+Date: Sun, 17 May 2026 12:12:09 +0000
+Message-ID: <521235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521234/commits/d762203398bc94197afbb5da0007282e104dc8c6
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521235
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jb/jbig2enc/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Bumps Stackage to latest Nightly and updates the default GHC version to 9.12. Includes changes required to Eval and to run cabal2nix-unstable on the branch again.
 
-diff --git a/pkgs/by-name/jb/jbig2enc/package.nix b/pkgs/by-name/jb/jbig2enc/package.nix
-index e7abf22a3e1e..14990b26fe8b 100644
---- a/pkgs/by-name/jb/jbig2enc/package.nix
-+++ b/pkgs/by-name/jb/jbig2enc/package.nix
-@@ -11,20 +11,24 @@
-   libtiff,
-   python3,
-   autoreconfHook,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jbig2enc";
--  version = "0.30";
-+  version = "0.31";
- 
-   src = fetchFromGitHub {
-     owner = "agl";
-     repo = "jbig2enc";
-     rev = finalAttrs.version;
--    hash = "sha256-B19l2NdMq+wWKQ5f/y5aoPiBtQnn6sqpaIoyIq+ugTg=";
-+    hash = "sha256-UafMDNEMr+8keSgIXBNxnhR24qRrx7F0+ShleF/G2AQ=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
- 
-   buildInputs = [
-     leptonica
+Did not push to `haskell-updates` directly to have a PR to reference later / look at the diff. Will still merge immediately, so that I can start a hydra run on haskell-updates.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521235
+base-commit: 2e0690adfb8c266fb5466e40c4b74ce66ac7cbc0
