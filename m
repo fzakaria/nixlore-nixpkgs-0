@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 1.1.0 -> 1.1.7
-Date: Sun, 17 May 2026 10:24:07 +0000
-Message-ID: <511965.merged.1779013447@nixpkgs.nixlore.dev>
-In-Reply-To: <511965@nixpkgs.nixlore.dev>
-References: <511965@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_stalwart_0.15.5_=E2=86=92_0.16.0_(+ui,spamr?= =?utf-8?q?ules)?=
+Date: Sun, 17 May 2026 13:00:06 +0000
+Message-ID: <511880.c4470742938@nixpkgs.nixlore.dev>
+In-Reply-To: <511880@nixpkgs.nixlore.dev>
+References: <511880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511965
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511880#issuecomment-4470742938
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3449b594ba82555cb2d6bd71c83d4a8128f79107.
+@pandapip1: 
+> Given the feature freeze, there is zero chance of making it into 26.05.
+> 
+
+At the very least, someone can package the latest version as `stalwart_016x` (or something to that effect) to `master`.
+
+Or is plan to go all-in on nixOS module rewrite for `0.16.x` with no backwards compatibility with `0.15.x`?
