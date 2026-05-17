@@ -1,35 +1,30 @@
 From: "ibbem" <ibbem@ibbem.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] maintainers: add ibbem
-Date: Sun, 17 May 2026 15:18:19 +0000
-Message-ID: <521275.patch.8e629613f4bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pass-git-helper: add ibbem as maintainer
+Date: Sun, 17 May 2026 15:18:20 +0000
+Message-ID: <521275.patch.1028ac4309ff@nixpkgs.nixlore.dev>
 In-Reply-To: <521275@nixpkgs.nixlore.dev>
 References: <521275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521275/commits/8e629613f4bd375fb47462ca98974f673b8cc2fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521275/commits/1028ac4309ff975e0178072e25692b11fab8b263
 X-GitHub-Login: ibbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pa/pass-git-helper/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 486a8a2c8d70..fa4e42ac9a3b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11270,6 +11270,12 @@
-     githubId = 1031119;
-     name = "Ian-Woo Kim";
+diff --git a/pkgs/by-name/pa/pass-git-helper/package.nix b/pkgs/by-name/pa/pass-git-helper/package.nix
+index 36f755873c8d..1fb89e316f16 100644
+--- a/pkgs/by-name/pa/pass-git-helper/package.nix
++++ b/pkgs/by-name/pa/pass-git-helper/package.nix
+@@ -37,6 +37,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     license = lib.licenses.lgpl3Plus;
+     maintainers = with lib.maintainers; [
+       hmenke
++      ibbem
+     ];
+     mainProgram = "pass-git-helper";
    };
-+  ibbem = {
-+    name = "ibbem";
-+    github = "ibbem";
-+    githubId = 61984399;
-+    email = "ibbem@ibbem.net";
-+  };
-   ibizaman = {
-     email = "ibizapeanut@gmail.com";
-     github = "ibizaman";
