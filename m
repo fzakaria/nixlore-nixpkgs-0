@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.zipp: 3.23.1 -> 4.0.0
-Date: Sun, 17 May 2026 21:10:44 +0000
-Message-ID: <521373.patch.2d6cb3936936@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.skia-pathops: 0.9.1 -> 0.9.2
+Date: Sun, 17 May 2026 21:10:45 +0000
+Message-ID: <521373.patch.83fbf8ebee98@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/2d6cb39369369a3ba4d77291e1b2acb628427f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/83fbf8ebee98139688e59d538b3c0e89191a80c4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jaraco/zipp/compare/v3.23.1...v4.0.0
 ---
- pkgs/development/python-modules/zipp/default.nix | 4 ++--
+ pkgs/development/python-modules/skia-pathops/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
-index 9981e18a166e..bd2c8c65ad88 100644
---- a/pkgs/development/python-modules/zipp/default.nix
-+++ b/pkgs/development/python-modules/zipp/default.nix
-@@ -11,14 +11,14 @@
- let
-   zipp = buildPythonPackage rec {
-     pname = "zipp";
--    version = "3.23.1";
-+    version = "4.0.0";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
+index 275f8814a9cb..8db6aca481ec 100644
+--- a/pkgs/development/python-modules/skia-pathops/default.nix
++++ b/pkgs/development/python-modules/skia-pathops/default.nix
+@@ -16,13 +16,13 @@
  
-     src = fetchFromGitHub {
-       owner = "jaraco";
-       repo = "zipp";
-       tag = "v${version}";
--      hash = "sha256-SC5aMiQsAPLNjCdOHDAMYX2iDSwZltjXxAJJgZnPlJ0=";
-+      hash = "sha256-JkU35S+BpDvWca1+BP61z3W5oyxf/RI21WXZ9fZ65SQ=";
-     };
+ buildPythonPackage rec {
+   pname = "skia-pathops";
+-  version = "0.9.1";
++  version = "0.9.2";
+   pyproject = true;
  
-     postPatch = ''
+   src = fetchPypi {
+     pname = "skia_pathops";
+     inherit version;
+-    hash = "sha256-8Sc+9NojVw8z5253U5CEhOWkokaPexCJ+REMzuYpP5k=";
++    hash = "sha256-S22EWfb0ppKCyyb8oMK7CzIcxYqb+cxleaUqOR7cAxk=";
+   };
+ 
+   postPatch = ''
