@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.mirakuru: increase darwin test timeout
-Date: Sun, 17 May 2026 16:05:04 +0000
-Message-ID: <514828.c4471313295@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2026 18:04:52 +0000
+Message-ID: <514828.c4471995139@nixpkgs.nixlore.dev>
 In-Reply-To: <514828@nixpkgs.nixlore.dev>
 References: <514828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514828#issuecomment-4471313295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514828#issuecomment-4471995139
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,18 @@ Command: `nixpkgs-review pr 514828`
 Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :fast_forward: 6 packages marked as broken and skipped:
+  :fast_forward: 10 packages marked as broken and skipped:
 
 - picosnitch
 - picosnitch.dist
+- python313Packages.multiscale-spatial-image
+- python313Packages.multiscale-spatial-image.dist
 - python313Packages.reflex-chakra
 - python313Packages.reflex-chakra.dist
+- python314Packages.multiscale-spatial-image
+- python314Packages.multiscale-spatial-image.dist
 - python314Packages.reflex-chakra
 - python314Packages.reflex-chakra.dist
 
@@ -47,7 +51,7 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python314Packages.swh-scheduler.dist
 - swh
 
-  :white_check_mark: 795 packages built:
+  :white_check_mark: 766 packages built:
 
 - aider-chat-full
 - aider-chat-full.dist
@@ -144,8 +148,6 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python313Packages.cf-xarray.dist
 - python313Packages.cltk
 - python313Packages.cltk.dist
-- python313Packages.clu
-- python313Packages.clu.dist
 - python313Packages.cmdstanpy
 - python313Packages.cmdstanpy.dist
 - python313Packages.coiled
@@ -162,12 +164,8 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python313Packages.dash.dist
 - python313Packages.datashader
 - python313Packages.datashader.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
 - python313Packages.energyflow
 - python313Packages.energyflow.dist
-- python313Packages.executorch
-- python313Packages.executorch.dist
 - python313Packages.experiment-utilities
 - python313Packages.experiment-utilities.dist
 - python313Packages.explorerscript
@@ -210,8 +208,6 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python313Packages.ipydatawidgets.dist
 - python313Packages.itables
 - python313Packages.itables.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
 - python313Packages.kmapper
 - python313Packages.kmapper.dist
 - python313Packages.kokoro
@@ -308,8 +304,6 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python313Packages.morecantile.dist
 - python313Packages.msticpy
 - python313Packages.msticpy.dist
-- python313Packages.multiscale-spatial-image
-- python313Packages.multiscale-spatial-image.dist
 - python313Packages.napari
 - python313Packages.napari.dist
 - python313Packages.narwhals
@@ -400,8 +394,6 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python313Packages.sagemaker-mlflow.dist
 - python313Packages.sasmodels
 - python313Packages.sasmodels.dist
-- python313Packages.scikit-tda
-- python313Packages.scikit-tda.dist
 - python313Packages.scipp
 - python313Packages.scipp.dist
 - python313Packages.shimmy
@@ -476,22 +468,16 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python313Packages.tcia-utils.dist
 - python313Packages.templateflow
 - python313Packages.templateflow.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
 - python313Packages.textnets
 - python313Packages.textnets.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
 - python313Packages.traittypes
 - python313Packages.traittypes.dist
 - python313Packages.translatehtml
 - python313Packages.translatehtml.dist
 - python313Packages.txtai
 - python313Packages.txtai.dist
-- python313Packages.unstructured-inference
-- python313Packages.unstructured-inference.dist
 - python313Packages.vega
 - python313Packages.vega.dist
 - python313Packages.vegafusion
@@ -603,8 +589,6 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python314Packages.ipydatawidgets.dist
 - python314Packages.itables
 - python314Packages.itables.dist
-- python314Packages.k-diffusion
-- python314Packages.k-diffusion.dist
 - python314Packages.kmapper
 - python314Packages.kmapper.dist
 - python314Packages.labelbox
@@ -645,8 +629,6 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python314Packages.morecantile.dist
 - python314Packages.msticpy
 - python314Packages.msticpy.dist
-- python314Packages.multiscale-spatial-image
-- python314Packages.multiscale-spatial-image.dist
 - python314Packages.napari
 - python314Packages.napari.dist
 - python314Packages.narwhals
@@ -733,8 +715,6 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python314Packages.sagemaker-mlflow.dist
 - python314Packages.sasmodels
 - python314Packages.sasmodels.dist
-- python314Packages.scikit-tda
-- python314Packages.scikit-tda.dist
 - python314Packages.scipp
 - python314Packages.scipp.dist
 - python314Packages.shiny
@@ -801,8 +781,6 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - python314Packages.traittypes.dist
 - python314Packages.txtai
 - python314Packages.txtai.dist
-- python314Packages.unstructured-inference
-- python314Packages.unstructured-inference.dist
 - python314Packages.vega
 - python314Packages.vega.dist
 - python314Packages.vegafusion
@@ -839,15 +817,12 @@ Commit: `9632df5681e5a9472271e18bd47c50d7ab62cfa3`
 - theharvester.dist
 - tocpdf
 - tocpdf.dist
-- tts
-- tts.dist
-- unstructured-api
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-linux`
 
 python313Packages.bambi
 <pre>adding &#x27;bambi/terms/utils.py&#x27;
@@ -856,7 +831,7 @@ adding &#x27;bambi-0.17.2.dist-info/METADATA&#x27;
 adding &#x27;bambi-0.17.2.dist-info/WHEEL&#x27;
 adding &#x27;bambi-0.17.2.dist-info/top_level.txt&#x27;
 adding &#x27;bambi-0.17.2.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
+removing build/bdist.linux-aarch64/wheel
 Successfully built bambi-0.17.2-py3-none-any.whl
 Finished creating a wheel...
 /build/source/dist /build/source
@@ -875,7 +850,7 @@ python313Packages.cartopy
 <pre>FAILED tests/mpl/test_axes.py::test_geoaxes_no_subslice - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_axes.py::test_geoaxes_set_boundary_clipping - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_contour.py::test_plot_after_contour_doesnt_shrink[contour] - AssertionError:
-FAILED tests/mpl/test_gridliner.py::test_gridliner_labels_zoom - assert [&lt;cartopy.mpl...0244e50&gt;, ...] == [&lt;cartopy.mpl...0244e50&gt;, ...]
+FAILED tests/mpl/test_gridliner.py::test_gridliner_labels_zoom - assert [&lt;cartopy.mpl...5a44ec0&gt;, ...] == [&lt;cartopy.mpl...5a44ec0&gt;, ...]
 FAILED tests/mpl/test_images.py::test_imshow - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_images.py::test_stock_img - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_images.py::test_pil_Image - Failed: Error: Image files did not match.
@@ -891,7 +866,7 @@ FAILED tests/test_polygon.py::TestMisc::test_infinite_loop_bounds[InterruptedGoo
 FAILED tests/test_polygon.py::TestMisc::test_infinite_loop_bounds[Mollweide] - assert 0.0 == nan ± ???
 FAILED tests/test_polygon.py::TestMisc::test_tiny_point_between_boundary_points - AssertionError: Got area 85832.84574015415, expecting ~81336
 FAILED tests/test_vector_transform.py::Test_vector_scalar_to_grid::test_with_transform - AssertionError:
-= 39 failed, 625 passed, 7 skipped, 219 deselected, 2 xfailed, 7 warnings in 15.95s =</pre>
+= 39 failed, 625 passed, 7 skipped, 219 deselected, 2 xfailed, 7 warnings in 18.37s =</pre>
 
 python313Packages.swh-scheduler
 <pre>  +     &#x27;kwargs&#x27;: &#x27;[Filtered]&#x27;,
@@ -903,15 +878,15 @@ python313Packages.swh-scheduler
   -     },
         &#x27;task_name&#x27;: &#x27;swh.scheduler.tests.tasks.error&#x27;,
     }
-====== 2 failed, 660 passed, 1 xfailed, 349 warnings in 128.00s (0:02:08) ======
+====== 2 failed, 660 passed, 1 xfailed, 349 warnings in 163.31s (0:02:43) ======
 stopping postgresql
-waiting for server to shut down....2026-05-17 15:58:16.975 UTC [523] LOG:  received fast shutdown request
-2026-05-17 15:58:16.975 UTC [523] LOG:  aborting any active transactions
-2026-05-17 15:58:16.977 UTC [523] LOG:  background worker &quot;logical replication launcher&quot; (PID 529) exited with exit code 1
-2026-05-17 15:58:16.977 UTC [524] LOG:  shutting down
-2026-05-17 15:58:16.977 UTC [524] LOG:  checkpoint starting: shutdown immediate
-2026-05-17 15:58:16.988 UTC [524] LOG:  checkpoint complete: wrote 975 buffers (6.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.011 s, sync=0.001 s, total=0.012 s; sync files=317, longest=0.001 s, average=0.000 s; distance=4507 kB, estimate=4507 kB; lsn=0/1953688, redo lsn=0/1953688
-2026-05-17 15:58:16.996 UTC [523] LOG:  database system is shut down
+waiting for server to shut down....2026-05-17 16:01:04.653 UTC [523] LOG:  received fast shutdown request
+2026-05-17 16:01:04.653 UTC [523] LOG:  aborting any active transactions
+2026-05-17 16:01:04.656 UTC [523] LOG:  background worker &quot;logical replication launcher&quot; (PID 529) exited with exit code 1
+2026-05-17 16:01:04.657 UTC [524] LOG:  shutting down
+2026-05-17 16:01:04.657 UTC [524] LOG:  checkpoint starting: shutdown immediate
+2026-05-17 16:01:04.672 UTC [524] LOG:  checkpoint complete: wrote 975 buffers (6.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.014 s, sync=0.001 s, total=0.016 s; sync files=317, longest=0.001 s, average=0.000 s; distance=4507 kB, estimate=4507 kB; lsn=0/1953678, redo lsn=0/1953678
+2026-05-17 16:01:04.687 UTC [523] LOG:  database system is shut down
  done
 server stopped</pre>
 
@@ -919,7 +894,7 @@ python314Packages.cartopy
 <pre>FAILED tests/mpl/test_axes.py::test_geoaxes_no_subslice - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_axes.py::test_geoaxes_set_boundary_clipping - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_contour.py::test_plot_after_contour_doesnt_shrink[contour] - AssertionError:
-FAILED tests/mpl/test_gridliner.py::test_gridliner_labels_zoom - assert [&lt;cartopy.mpl...b7540c0&gt;, ...] == [&lt;cartopy.mpl...b7540c0&gt;, ...]
+FAILED tests/mpl/test_gridliner.py::test_gridliner_labels_zoom - assert [&lt;cartopy.mpl...1094050&gt;, ...] == [&lt;cartopy.mpl...1094050&gt;, ...]
 FAILED tests/mpl/test_images.py::test_imshow - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_images.py::test_stock_img - Failed: Error: Image files did not match.
 FAILED tests/mpl/test_images.py::test_pil_Image - Failed: Error: Image files did not match.
@@ -935,7 +910,7 @@ FAILED tests/test_polygon.py::TestMisc::test_infinite_loop_bounds[InterruptedGoo
 FAILED tests/test_polygon.py::TestMisc::test_infinite_loop_bounds[Mollweide] - assert 0.0 == nan ± ???
 FAILED tests/test_polygon.py::TestMisc::test_tiny_point_between_boundary_points - AssertionError: Got area 85832.84574015415, expecting ~81336
 FAILED tests/test_vector_transform.py::Test_vector_scalar_to_grid::test_with_transform - AssertionError:
-= 39 failed, 625 passed, 7 skipped, 219 deselected, 2 xfailed, 7 warnings in 14.99s =</pre>
+= 39 failed, 625 passed, 7 skipped, 219 deselected, 2 xfailed, 7 warnings in 18.41s =</pre>
 
 python314Packages.opensfm
 <pre>
@@ -957,7 +932,7 @@ opensfm/test/test_types.py:293: AssertionError
 =========================== short test summary info ============================
 FAILED opensfm/test/test_commands.py::test_run_all - _pickle.UnpicklingError: global &#x27;numpy._core.numeric._frombuffer&#x27; is forbidden
 FAILED opensfm/test/test_types.py::test_shot_view_ref_count - assert 1 == 2
-================= 2 failed, 250 passed, 1 deselected in 59.35s =================</pre>
+============ 2 failed, 250 passed, 1 deselected in 75.66s (0:01:15) ============</pre>
 
 python314Packages.swh-scheduler
 <pre>  +     &#x27;kwargs&#x27;: &#x27;[Filtered]&#x27;,
@@ -969,14 +944,14 @@ python314Packages.swh-scheduler
   -     },
         &#x27;task_name&#x27;: &#x27;swh.scheduler.tests.tasks.error&#x27;,
     }
-====== 2 failed, 660 passed, 1 xfailed, 350 warnings in 119.94s (0:01:59) ======
+====== 2 failed, 660 passed, 1 xfailed, 350 warnings in 167.34s (0:02:47) ======
 stopping postgresql
-waiting for server to shut down....2026-05-17 16:03:13.299 UTC [523] LOG:  received fast shutdown request
-2026-05-17 16:03:13.299 UTC [523] LOG:  aborting any active transactions
-2026-05-17 16:03:13.300 UTC [523] LOG:  background worker &quot;logical replication launcher&quot; (PID 529) exited with exit code 1
-2026-05-17 16:03:13.300 UTC [524] LOG:  shutting down
-2026-05-17 16:03:13.300 UTC [524] LOG:  checkpoint starting: shutdown immediate
-2026-05-17 16:03:13.311 UTC [524] LOG:  checkpoint complete: wrote 975 buffers (6.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.001 s, total=0.011 s; sync files=317, longest=0.001 s, average=0.000 s; distance=4507 kB, estimate=4507 kB; lsn=0/1953688, redo lsn=0/1953688
-2026-05-17 16:03:13.319 UTC [523] LOG:  database system is shut down
+waiting for server to shut down....2026-05-17 16:07:36.148 UTC [523] LOG:  received fast shutdown request
+2026-05-17 16:07:36.148 UTC [523] LOG:  aborting any active transactions
+2026-05-17 16:07:36.150 UTC [523] LOG:  background worker &quot;logical replication launcher&quot; (PID 529) exited with exit code 1
+2026-05-17 16:07:36.151 UTC [524] LOG:  shutting down
+2026-05-17 16:07:36.151 UTC [524] LOG:  checkpoint starting: shutdown immediate
+2026-05-17 16:07:36.167 UTC [524] LOG:  checkpoint complete: wrote 975 buffers (6.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.015 s, sync=0.001 s, total=0.017 s; sync files=317, longest=0.001 s, average=0.000 s; distance=4507 kB, estimate=4507 kB; lsn=0/1953678, redo lsn=0/1953678
+2026-05-17 16:07:36.182 UTC [523] LOG:  database system is shut down
  done
 server stopped</pre>
