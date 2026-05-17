@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gpsp: 0-unstable-2026-04-20 -> 0-unstable-2026-05-12
-Date: Sun, 17 May 2026 18:50:55 +0000
-Message-ID: <521340.patch.8d2a3a7008ce@nixpkgs.nixlore.dev>
-In-Reply-To: <521340@nixpkgs.nixlore.dev>
-References: <521340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script: update npm versions
+Date: Sun, 17 May 2026 18:51:30 +0000
+Message-ID: <521341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521340/commits/8d2a3a7008ce122b04ee60555c71b2c47d920323
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/gpsp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #520661.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/gpsp.nix b/pkgs/applications/emulators/libretro/cores/gpsp.nix
-index 33071a1fa586..927fde20bfbd 100644
---- a/pkgs/applications/emulators/libretro/cores/gpsp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/gpsp.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "gpsp";
--  version = "0-unstable-2026-04-20";
-+  version = "0-unstable-2026-05-12";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "gpsp";
--    rev = "eca3bee1e2d2043d42f0480012c1e7ec85498f88";
--    hash = "sha256-GvS9HoHzT1Dr3OGLJFwMdB6+lw3vyKMRHzHuLdMxpY8=";
-+    rev = "d6decfa351b575e2936afebba26d41ec20e4ddcd";
-+    hash = "sha256-kqqNyBEaWlj9E4tZz7VK2186Y6DRDtcFBMIH7GpUDx4=";
-   };
- 
-   makefile = "Makefile";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521341
+base-commit: f327c6a85f24aab0c1b4ba3f7b1eeb11af922420
