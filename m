@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cell: init at 0.5.0
-Date: Sun, 17 May 2026 11:33:45 +0000
-Message-ID: <517295.c4470484618@nixpkgs.nixlore.dev>
-In-Reply-To: <517295@nixpkgs.nixlore.dev>
-References: <517295@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: virtiofsd missing as dependency
+Date: Sun, 17 May 2026 13:55:04 +0000
+Message-ID: <517409.c4470889116@nixpkgs.nixlore.dev>
+In-Reply-To: <517409@nixpkgs.nixlore.dev>
+References: <517409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517295#issuecomment-4470484618
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517409#issuecomment-4470889116
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> How did you install virtiofsd?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3022
+
+Then I did it wrong. I just threw it in as a system package (see step 4)...
