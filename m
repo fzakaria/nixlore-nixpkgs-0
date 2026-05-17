@@ -1,15 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Blui42" <Blui42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: m32edit
-Date: Sun, 17 May 2026 11:52:00 +0000
-Message-ID: <521002.c4470529914@nixpkgs.nixlore.dev>
-In-Reply-To: <521002@nixpkgs.nixlore.dev>
-References: <521002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opensnitch: remove IFD
+Date: Sun, 17 May 2026 11:52:44 +0000
+Message-ID: <521022.rc3254573497@nixpkgs.nixlore.dev>
+In-Reply-To: <521022.rc3254562977@nixpkgs.nixlore.dev>
+References: <521022@nixpkgs.nixlore.dev> <521022.rc3254562977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521002#issuecomment-4470529914
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521022#discussion_r3254573497
+X-GitHub-Login: Blui42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe mark the package as broken in the meantime
+> diff --git a/nixos/modules/services/security/opensnitch.nix b/nixos/modules/services/security/opensnitch.nix
+> @@ -57,92 +57,18 @@ in
+> [...]
+> -              type = lib.types.ints.between 0 4;
+> -              description = ''
+> -                Default log level from 0 to 4 (debug, info, important, warning,
+> -                error).
+> -              '';
+> -            };
+> -
+> -            Firewall = lib.mkOption {
+
+:+1: Fixed
