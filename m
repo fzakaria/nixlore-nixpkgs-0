@@ -1,54 +1,48 @@
-From: "Lars W. Andersen" <lars@factus.dk>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] whisper-dictate: fix platforms, add maintainer; add larswa to maintainer list
-Date: Sun, 17 May 2026 11:45:21 +0000
-Message-ID: <521229.patch.d3a678dcb23c@nixpkgs.nixlore.dev>
-In-Reply-To: <521229@nixpkgs.nixlore.dev>
-References: <521229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yourkit-java: 2025.9-b175 -> 2025.9.175; refactor; simplify updateScript
+Date: Sun, 17 May 2026 11:46:35 +0000
+Message-ID: <521230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521229/commits/d3a678dcb23c8133dc9e6e040406ec7dce92706f
-X-GitHub-Login: Larswa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521230
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Restrict platforms to linux (pynput is broken = isDarwin in nixpkgs)
-- Add larswa as maintainer
-- Add larswa entry to maintainer-list.nix
----
- maintainers/maintainer-list.nix             | 6 ++++++
- pkgs/by-name/wh/whisper-dictate/package.nix | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+the old version was not available anymore so this also fixes the build
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 486a8a2c8d70..1c5c4df04d23 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15168,6 +15168,12 @@
-     githubId = 182024;
-     name = "Lars Rasmusson";
-   };
-+  larswa = {
-+    email = "lars@factus.dk";
-+    github = "Larswa";
-+    githubId = 1431240;
-+    name = "Lars W. Andersen";
-+  };
-   lasandell = {
-     email = "lasandell@gmail.com";
-     github = "lasandell";
-diff --git a/pkgs/by-name/wh/whisper-dictate/package.nix b/pkgs/by-name/wh/whisper-dictate/package.nix
-index ebb568d91757..7c79af7f3e37 100644
---- a/pkgs/by-name/wh/whisper-dictate/package.nix
-+++ b/pkgs/by-name/wh/whisper-dictate/package.nix
-@@ -65,8 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/FactusConsulting/whisper-dictate";
-     changelog = "https://github.com/FactusConsulting/whisper-dictate/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ];
--    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ larswa ];
-+    platforms = lib.platforms.linux;
-     mainProgram = "whisper-dictate";
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux + pkgsCross.aarch64-multiplatform
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521230
+base-commit: 5bc8b1007f5de1c981570263a805119f64e90cb3
