@@ -1,49 +1,107 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.pandas: 2.3.3 -> 3.0.3
-Date: Sun, 17 May 2026 21:10:37 +0000
-Message-ID: <521373.patch.5d71cbbabe6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.pycurl: 7.45.6 -> 7.46.0
+Date: Sun, 17 May 2026 21:10:38 +0000
+Message-ID: <521373.patch.527b10263179@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/5d71cbbabe6aa159eaa35d0de1d95979cfbd2fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/527b10263179b75f9ad1f71aa2e74ad3a2641651
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pandas.pydata.org/docs/whatsnew/index.html
+https://github.com/pycurl/pycurl/blob/REL_7_46_0/ChangeLog
 ---
- pkgs/development/python-modules/pandas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pycurl/default.nix         | 37 ++++---------------
+ 1 file changed, 7 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index 947122608e8c..88c164c5a93f 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -63,14 +63,14 @@
- let
-   pandas = buildPythonPackage rec {
-     pname = "pandas";
--    version = "2.3.3";
-+    version = "3.0.3";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
+index 49be840bf8f9..e37e001a3419 100644
+--- a/pkgs/development/python-modules/pycurl/default.nix
++++ b/pkgs/development/python-modules/pycurl/default.nix
+@@ -4,19 +4,19 @@
+   buildPythonPackage,
+   isPyPy,
+   fetchFromGitHub,
+-  fetchpatch,
+   curl,
+   openssl,
+   bottle,
+   pytestCheckHook,
+   flaky,
+   flask,
++  numpy,
+   setuptools,
+ }:
  
-     src = fetchFromGitHub {
-       owner = "pandas-dev";
-       repo = "pandas";
-       tag = "v${version}";
--      hash = "sha256-jY1uM9HmJzoFk26ilbtzJnxAsQhmXS19r73JcFeFWRQ=";
-+      hash = "sha256-G+pWdmft/kcxv97ySa+0ZFEgvMKuNaK33DseZQ8R1z8=";
-     };
+ buildPythonPackage rec {
+   pname = "pycurl";
+-  version = "7.45.6";
++  version = "7.46.0";
+   pyproject = true;
  
-     # A NOTE regarding the Numpy version relaxing: Both Numpy versions 1.x &
-@@ -86,7 +86,7 @@ let
-     # that override globally the `numpy` attribute to point to `numpy_1`.
-     postPatch = ''
-       substituteInPlace pyproject.toml \
--        --replace-fail "numpy>=2.0" numpy
-+        --replace-fail "numpy>=2.0.0" numpy
-     '';
+   disabled = isPyPy; # https://github.com/pycurl/pycurl/issues/208
+@@ -25,24 +25,9 @@ buildPythonPackage rec {
+     owner = "pycurl";
+     repo = "pycurl";
+     tag = "REL_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-M4rO0CaI2SmjdJVS7hWnJZrL72WvayB4aKn707KoNiQ=";
++    hash = "sha256-F40bJ7TYFK2dVkDJGGxl7XV46fKmjwvUYYulcwGL6hk=";
+   };
  
-     build-system = [
+-  patches = [
+-    # curl 8.16 compatibility
+-    (fetchpatch {
+-      url = "https://github.com/pycurl/pycurl/commit/eb7f52eeef85feb6c117678d52803050bbdd7bc8.patch";
+-      hash = "sha256-hdwazS7R9duuMd/7S3SNAxVcToo3GhtyWu/1Q6qTMYc=";
+-    })
+-    # curl 8.17+ compatibility
+-    # https://github.com/pycurl/pycurl/pull/909
+-    (fetchpatch {
+-      name = "pycurl-8.17.0-compat.patch";
+-      url = "https://github.com/pycurl/pycurl/commit/ea92e3ca230a3ff3d464cb6816102fa157177aca.patch";
+-      hash = "sha256-kmlsG0SFfS9FdRNp8pPgudcWK6hSyD9x5oAedZLgBcY=";
+-    })
+-  ];
+-
+   preConfigure = ''
+     substituteInPlace setup.py \
+       --replace-fail '--static-libs' '--libs'
+@@ -64,6 +49,7 @@ buildPythonPackage rec {
+     bottle
+     flaky
+     flask
++    numpy
+     pytestCheckHook
+   ];
+ 
+@@ -90,24 +76,15 @@ buildPythonPackage rec {
+     "test_libcurl_ssl_gnutls"
+     # AssertionError: assert 'crypto' in ['curl']
+     "test_ssl_in_static_libs"
+-    # https://github.com/pycurl/pycurl/issues/819
+-    "test_multi_socket_select"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # https://github.com/pycurl/pycurl/issues/729
+-    "test_easy_pause_unpause"
+-    "test_multi_socket_action"
++    # expected socketp to be None again after unassign()
++    "test_clear_via_assign_none_inside_callback_resets_socketp"
++    "test_multi_unassign_inside_socket_callback"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+     # Fatal Python error: Segmentation fault
+     "cadata_test"
+   ];
+ 
+-  disabledTestPaths = [
+-    # https://github.com/pycurl/pycurl/issues/856
+-    "tests/multi_test.py"
+-  ];
+-
+   meta = {
+     description = "Python Interface To The cURL library";
+     homepage = "http://pycurl.io/";
