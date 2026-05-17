@@ -1,50 +1,31 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Teddy Ni" <dev@ted.bio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.requests-futures: set darwinAllowLocalNetworking
-Date: Sun, 17 May 2026 22:28:35 +0000
-Message-ID: <521389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.requests-futures: set darwinAllowLocalNetworking
+Date: Sun, 17 May 2026 22:28:36 +0000
+Message-ID: <521389.patch.ab6a19b2cfe4@nixpkgs.nixlore.dev>
+In-Reply-To: <521389@nixpkgs.nixlore.dev>
+References: <521389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521389/commits/ab6a19b2cfe4a0946e39f6163061561870c525f9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables building this package on Darwin with the sandbox enabled.
-
-It extracts part of https://github.com/NixOS/nixpkgs/pull/402244, which currently has merge conflicts.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521389
-base-commit: 85e94b2f06ce2d1a4a0465deaaffa308ccef285f
+ pkgs/development/python-modules/requests-futures/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
+index a58bd2237356..13ef6eb39594 100644
+--- a/pkgs/development/python-modules/requests-futures/default.nix
++++ b/pkgs/development/python-modules/requests-futures/default.nix
+@@ -35,6 +35,8 @@ buildPythonPackage rec {
+     werkzeug
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   pythonImportsCheck = [ "requests_futures" ];
+ 
+   meta = {
