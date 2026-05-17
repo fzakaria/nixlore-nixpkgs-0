@@ -1,18 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Bump JDK packages
-Date: Sun, 17 May 2026 00:08:21 +0000
-Message-ID: <519192.c4468595165@nixpkgs.nixlore.dev>
-In-Reply-To: <519192@nixpkgs.nixlore.dev>
-References: <519192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crimson, raleway, geist-font: use installFonts hook
+Date: Sun, 17 May 2026 02:22:32 +0000
+Message-ID: <519116.r4304677090@nixpkgs.nixlore.dev>
+In-Reply-To: <519116@nixpkgs.nixlore.dev>
+References: <519116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519192#issuecomment-4468595165
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519116#pullrequestreview-4304677090
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst @ryand56 I made two PRs that address packages that fail to build with `zulu25` on Darwin:
+Approved.
 
-* PR #519643
-* PR #521125
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
