@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: remove IFD
-Date: Sun, 17 May 2026 12:12:51 +0000
-Message-ID: <521022.r4305405380@nixpkgs.nixlore.dev>
-In-Reply-To: <521022@nixpkgs.nixlore.dev>
-References: <521022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwipe: 0.40 -> 0.41
+Date: Sun, 17 May 2026 12:17:36 +0000
+Message-ID: <520922.merged.1779020256@nixpkgs.nixlore.dev>
+In-Reply-To: <520922@nixpkgs.nixlore.dev>
+References: <520922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521022#pullrequestreview-4305405380
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520922
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Test passes and changes look sane, just waiting for RM confirmation before i hit the button. This is a much-needed clean-up, thank you for tackling this!
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as 24485fd65ce5e3a7a7c4b4f2e7a8462077f5f999.
