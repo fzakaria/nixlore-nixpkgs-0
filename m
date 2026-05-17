@@ -1,17 +1,15 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/blueman: Add option to enable Blueman tray applet"
-Date: Sun, 17 May 2026 17:00:57 +0000
-Message-ID: <521288.c4471582091@nixpkgs.nixlore.dev>
-In-Reply-To: <521288@nixpkgs.nixlore.dev>
-References: <521288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hath-rust: 1.16.1 -> 1.17.0
+Date: Sun, 17 May 2026 17:00:59 +0000
+Message-ID: <521296.merged.1779037259@nixpkgs.nixlore.dev>
+In-Reply-To: <521296@nixpkgs.nixlore.dev>
+References: <521296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521288#issuecomment-4471582091
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess [#475107 (comment)](https://github.com/NixOS/nixpkgs/pull/475107#issuecomment-4378573571) is the reason?
-
-I use Blueman and blueman-applet too, and I know perfectly well he’s right.
+Merged into release-25.11 as 43769f2d5159aef6c6dcfec796b280d62ac00b6c.
