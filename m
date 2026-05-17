@@ -1,30 +1,31 @@
-From: "Fernando Bryan Reza Campos" <fer.rezac@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] markitdown: add top-level alias
-Date: Sun, 17 May 2026 21:38:53 +0000
-Message-ID: <521382.patch.c5d51591b456@nixpkgs.nixlore.dev>
-In-Reply-To: <521382@nixpkgs.nixlore.dev>
-References: <521382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pynobo: 1.8.1 -> 1.9.0
+Date: Sun, 17 May 2026 21:39:46 +0000
+Message-ID: <521368.c4472592730@nixpkgs.nixlore.dev>
+In-Reply-To: <521368@nixpkgs.nixlore.dev>
+References: <521368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521382/commits/c5d51591b45608482ac0af34005cf7d7cb691f26
-X-GitHub-Login: Yrrrrrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521368#issuecomment-4472592730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/markitdown/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
- create mode 100644 pkgs/by-name/ma/markitdown/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/markitdown/package.nix b/pkgs/by-name/ma/markitdown/package.nix
-new file mode 100644
-index 000000000000..e1cd39804848
---- /dev/null
-+++ b/pkgs/by-name/ma/markitdown/package.nix
-@@ -0,0 +1,5 @@
-+{ python3Packages }:
-+
-+(python3Packages.toPythonApplication python3Packages.markitdown).overrideAttrs (_: {
-+  __structuredAttrs = true;
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521368`
+Commit: `98d73ff3d4412e942b265b2178a5fdbf33044b86`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pynobo
+- python313Packages.pynobo.dist
+- python314Packages.pynobo
+- python314Packages.pynobo.dist
+- tests.home-assistant-components.nobo_hub
