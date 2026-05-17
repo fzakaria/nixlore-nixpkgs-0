@@ -1,48 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Sun, 17 May 2026 18:35:08 +0000
-Message-ID: <514826.c4472117342@nixpkgs.nixlore.dev>
-In-Reply-To: <514826@nixpkgs.nixlore.dev>
-References: <514826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mirakuru: increase darwin test timeout
+Date: Sun, 17 May 2026 19:16:00 +0000
+Message-ID: <514828.rc3255335985@nixpkgs.nixlore.dev>
+In-Reply-To: <514828.patch.b30f3da85530@nixpkgs.nixlore.dev>
+References: <514828@nixpkgs.nixlore.dev> <514828.patch.b30f3da85530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#issuecomment-4472117342
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514828#discussion_r3255335985
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
+> @@ -25,6 +25,11 @@ buildPythonPackage rec {
+>      hash = "sha256-3WyjvHxr+6kG+cLSCEZkHoA70mSoT66ubmp0W9g2yJM=";
+>    };
+>  
+> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 514826`
-Commit: `c4b0fa64b33a9147f0f3f9af93cd1a4f024e80b2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yb
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yb
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yb
+```suggestion
+  postPatch = ''
+```
+A person updating on linux should not break this.
