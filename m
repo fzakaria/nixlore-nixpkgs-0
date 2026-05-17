@@ -1,19 +1,20 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: remove IFD
-Date: Sun, 17 May 2026 16:06:12 +0000
-Message-ID: <521022.r4305710996@nixpkgs.nixlore.dev>
-In-Reply-To: <521022@nixpkgs.nixlore.dev>
-References: <521022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cometx: Add missing runtime dependencies
+Date: Sun, 17 May 2026 16:12:27 +0000
+Message-ID: <520976.r4305730022@nixpkgs.nixlore.dev>
+In-Reply-To: <520976@nixpkgs.nixlore.dev>
+References: <520976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521022#pullrequestreview-4305710996
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520976#pullrequestreview-4305730022
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-As this is fixing some broken behaviour, I am fine with having this merged with a release note.
+👍 change LGTM
+👍 commit message LGTM
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Reviewed-by: das-g <das-g@users.noreply.github.com>
