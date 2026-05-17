@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amneziawg-go: 0.2.17 -> 0.2.18
-Date: Sun, 17 May 2026 11:48:45 +0000
-Message-ID: <521231.patch.b80ff01aca61@nixpkgs.nixlore.dev>
-In-Reply-To: <521231@nixpkgs.nixlore.dev>
-References: <521231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xonsh: 0.23.5 -> 0.23.7
+Date: Sun, 17 May 2026 11:49:25 +0000
+Message-ID: <521232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521231/commits/b80ff01aca61544a2f716c40e6ae8b7980a9dbeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521232
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amneziawg-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to 0.23.6
 
-diff --git a/pkgs/by-name/am/amneziawg-go/package.nix b/pkgs/by-name/am/amneziawg-go/package.nix
-index 5f43cbce15f2..673059093dde 100644
---- a/pkgs/by-name/am/amneziawg-go/package.nix
-+++ b/pkgs/by-name/am/amneziawg-go/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "amneziawg-go";
--  version = "0.2.17";
-+  version = "0.2.18";
- 
-   src = fetchFromGitHub {
-     owner = "amnezia-vpn";
-     repo = "amneziawg-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3I0rtTgW4rVjdSLEjdpv0+7k9imSAF56d5ZksJBxRLs=";
-+    hash = "sha256-zuP8j3Khw8RbpBlJxoKmTAm3V8Y+c2aL4dNuRIrxWjU=";
-   };
- 
-   postPatch = ''
+Changelog: https://github.com/xonsh/xonsh/releases/tag/0.23.6
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521232
+base-commit: 057289a1946c21ee454aff1997fe5ec396e87b62
