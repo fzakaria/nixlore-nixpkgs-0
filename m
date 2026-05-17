@@ -1,15 +1,25 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README: explain more accurately passthru.updateScript & r-ryantm
-Date: Sun, 17 May 2026 21:35:42 +0000
-Message-ID: <502056.r4306331584@nixpkgs.nixlore.dev>
-In-Reply-To: <502056@nixpkgs.nixlore.dev>
-References: <502056@nixpkgs.nixlore.dev>
+Date: Sun, 17 May 2026 21:46:35 +0000
+Message-ID: <502056.rc3255538177@nixpkgs.nixlore.dev>
+In-Reply-To: <502056.rc3255521034@nixpkgs.nixlore.dev>
+References: <502056@nixpkgs.nixlore.dev> <502056.rc3255521034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502056#pullrequestreview-4306331584
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502056#discussion_r3255538177
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, that makes things clearer.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -919,9 +923,10 @@ Nixpkgs periodically tries to update all packages that have a `passthru.updateSc
+>  > }
+>  > ```
+>  >
+> -> For simple packages, this is often enough, and will ensure that the package is updated automatically by [`nixpkgs-update`](https://github.com/nix-community/nixpkgs-update) when a new version is released.
+> -> The [update bot](https://nix-community.org/update-bot) runs periodically to attempt to automatically update packages, and will run `passthru.updateScript` if set.
+> -> While not strictly necessary if the project is listed on [Repology](https://repology.org), using `nix-update-script` allows the package to update via many more sources (e.g. GitHub releases).
+> +> `nix-update` is a little bit more flexible then `nixpkgs-update` in performing updates, so it can be useful for cases such as:
+
+Thanks! Fixed.
