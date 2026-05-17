@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] officecli: 1.0.92 -> 1.0.93
-Date: Sun, 17 May 2026 07:24:17 +0000
-Message-ID: <521068.merged.1779002657@nixpkgs.nixlore.dev>
-In-Reply-To: <521068@nixpkgs.nixlore.dev>
-References: <521068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_local: 2.8.0 -> 2.9.0
+Date: Sun, 17 May 2026 07:26:37 +0000
+Message-ID: <521173.merged.1779002797@nixpkgs.nixlore.dev>
+In-Reply-To: <521173@nixpkgs.nixlore.dev>
+References: <521173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521068
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521173
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bd8e6b80d331662041c094f35ff3642c598e55c.
+Merged into master as e2852726826d8b946b312d8d1779c97b8018af69.
