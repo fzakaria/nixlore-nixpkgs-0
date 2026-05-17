@@ -1,34 +1,29 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_6_6: 6.6.139 -> 6.6.140
-Date: Sun, 17 May 2026 23:40:55 +0000
-Message-ID: <521401.patch.c9a679eb7750@nixpkgs.nixlore.dev>
-In-Reply-To: <521401@nixpkgs.nixlore.dev>
-References: <521401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassette: 0.2.1.g49 -> 0.2.2
+Date: Sun, 17 May 2026 23:41:23 +0000
+Message-ID: <521399.c4472878730@nixpkgs.nixlore.dev>
+In-Reply-To: <521399@nixpkgs.nixlore.dev>
+References: <521399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521401/commits/c9a679eb7750f3164b4f91741bee8cb07d4342a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521399#issuecomment-4472878730
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4470e6455f1dfc0071696ac6a60dccb15f2fc37b)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@AveryanAlex wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index ecb5577fa9f4..448a6a216e2e 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.139",
--        "hash": "sha256:0h6pygw7fwmkl4p0w0jq64bzx0qv74bgwcn3qsaaqf5f3lvp3kd7",
-+        "version": "6.6.140",
-+        "hash": "sha256:1nxpckv5kq4i0vhg0nszzkq1sf9lsjjkaf8q8wvpyc6ll9s9cz6n",
-         "lts": true
-     },
-     "6.12": {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: AveryanAlex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AveryanAlex is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
