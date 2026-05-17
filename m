@@ -1,89 +1,191 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.fastapi-pagination: init at 0.15.12
-Date: Sun, 17 May 2026 13:14:41 +0000
-Message-ID: <521253.patch.6edb444389b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.codecarbon: init at 3.2.6
+Date: Sun, 17 May 2026 13:14:42 +0000
+Message-ID: <521253.patch.300c8f1335e7@nixpkgs.nixlore.dev>
 In-Reply-To: <521253@nixpkgs.nixlore.dev>
 References: <521253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521253/commits/6edb444389b6ff2dd8ca02cc9e24f3371c573181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521253/commits/300c8f1335e7d117080ea3c17f28f44948e7fa22
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fastapi-pagination/default.nix            | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastapi-pagination/default.nix
+ .../python-modules/codecarbon/default.nix     | 152 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 154 insertions(+)
+ create mode 100644 pkgs/development/python-modules/codecarbon/default.nix
 
-diff --git a/pkgs/development/python-modules/fastapi-pagination/default.nix b/pkgs/development/python-modules/fastapi-pagination/default.nix
+diff --git a/pkgs/development/python-modules/codecarbon/default.nix b/pkgs/development/python-modules/codecarbon/default.nix
 new file mode 100644
-index 000000000000..b00f868fac28
+index 000000000000..73407458e071
 --- /dev/null
-+++ b/pkgs/development/python-modules/fastapi-pagination/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/codecarbon/default.nix
+@@ -0,0 +1,152 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  hatchling,
++  setuptools,
 +
 +  # dependencies
-+  fastapi,
++  arrow,
++  authlib,
++  click,
++  nvidia-ml-py,
++  pandas,
++  prometheus-client,
++  psutil,
++  py-cpuinfo,
++  pycountry,
 +  pydantic,
-+  typing-extensions,
++  questionary,
++  rapidfuzz,
++  requests,
++  rich,
++  typer,
++
++  # optional-dependencies
++  amdsmi,
++  dash,
++  dash-bootstrap-components,
++  fire,
++
++  # tests
++  bcrypt,
++  dependency-injector,
++  email-validator,
++  fastapi,
++  fastapi-pagination,
++  httpx,
++  jwt,
++  logfire,
++  psycopg2,
++  pydantic-settings,
++  pytestCheckHook,
++  requests-mock,
++  responses,
++  sqlalchemy,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "fastapi-pagination";
-+  version = "0.15.12";
++  pname = "codecarbon";
++  version = "3.2.6";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "uriyyo";
-+    repo = "fastapi-pagination";
-+    tag = finalAttrs.version;
-+    hash = "sha256-AzpNyTzlzPHkrx8BghZFHer3w+GpNIUYRo15rRRO0UY=";
++    owner = "mlco2";
++    repo = "codecarbon";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Nzt+CKXnv6zvWKsFD7duguVj0AA4eWZgFUlBdIEujD8=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    setuptools
 +  ];
 +
 +  dependencies = [
-+    fastapi
++    arrow
++    authlib
++    click
++    nvidia-ml-py
++    pandas
++    prometheus-client
++    psutil
++    py-cpuinfo
++    pycountry
 +    pydantic
-+    typing-extensions
++    questionary
++    rapidfuzz
++    requests
++    rich
++    typer
 +  ];
 +
-+  pythonImportsCheck = [ "fastapi_pagination" ];
++  optional-dependencies = {
++    amdsmi = [
++      amdsmi
++    ];
++    carbonboard = [
++      dash
++      dash-bootstrap-components
++      fire
++    ];
++    viz-legacy = [
++      dash
++      dash-bootstrap-components
++      fire
++    ];
++  };
 +
-+  # Tests require network access
-+  doCheck = false;
++  pythonImportsCheck = [ "codecarbon" ];
++
++  nativeBuildInputs = [
++    bcrypt
++    dash
++    dependency-injector
++    email-validator
++    fastapi
++    fastapi-pagination
++    httpx
++    jwt
++    logfire
++    psycopg2
++    pydantic-settings
++    pytestCheckHook
++    requests-mock
++    responses
++    sqlalchemy
++  ];
++
++  enabledTestPaths = [
++    "carbonserver/tests/"
++  ];
++
++  disabledTestPaths = [
++    # Fail in the sandbox:
++    # FileNotFoundError: [Errno 2] No such file or directory: '/sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj'
++    "examples/"
++
++    # _pytest.outcomes.Exit: CODECARBON_API_URL is not defined
++    "carbonserver/tests/api/integration/test_api_black_box.py"
++
++    # Require unpackaged (and unmaintained) fief-client
++    "carbonserver/tests/api/routers/"
++    "carbonserver/tests/api/service/test_auth_provider.py"
++
++    # Require internet access
++    "carbonserver/tests/api/integration/test_project_cascade_delete.py"
++  ];
++
++  disabledTests = [
++    # AttributeError: <module 'jwt' from ...> does not have the attribute 'decode'
++    "test_check_user_from_jwt"
++  ];
 +
 +  meta = {
-+    description = "FastAPI pagination";
-+    homepage = "https://github.com/uriyyo/fastapi-pagination";
-+    changelog = "https://github.com/uriyyo/fastapi-pagination/releases/tag/${finalAttrs.src.tag}";
++    description = "Track emissions from Compute and recommend ways to reduce their impact on the environment";
++    homepage = "https://github.com/mlco2/codecarbon";
++    changelog = "https://github.com/mlco2/codecarbon/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0443a3664d6a..89670e56dacf 100644
+index 89670e56dacf..75a1ff10b2df 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5421,6 +5421,8 @@ self: super: with self; {
+@@ -2978,6 +2978,8 @@ self: super: with self; {
  
-   fastapi-mcp = callPackage ../development/python-modules/fastapi-mcp { };
+   cocotb-bus = callPackage ../development/python-modules/cocotb-bus { };
  
-+  fastapi-pagination = callPackage ../development/python-modules/fastapi-pagination { };
++  codecarbon = callPackage ../development/python-modules/codecarbon { };
 +
-   fastapi-sso = callPackage ../development/python-modules/fastapi-sso { };
+   codepy = callPackage ../development/python-modules/codepy { };
  
-   fastapi-versionizer = callPackage ../development/python-modules/fastapi-versionizer { };
+   coffea = callPackage ../development/python-modules/coffea { };
