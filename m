@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/reviewers: revoke stale review requests
-Date: Sun, 17 May 2026 20:15:21 +0000
-Message-ID: <519758.c4472370933@nixpkgs.nixlore.dev>
-In-Reply-To: <519758@nixpkgs.nixlore.dev>
-References: <519758@nixpkgs.nixlore.dev>
+Subject: Re: python312Packages.torch: build failed
+Date: Sun, 17 May 2026 20:32:32 +0000
+Message-ID: <520019.c4472429849@nixpkgs.nixlore.dev>
+In-Reply-To: <520019@nixpkgs.nixlore.dev>
+References: <520019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519758#issuecomment-4472370933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520019#issuecomment-4472429849
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #521360
+Thanks for reporting.
+However, I personally won't be dealing with that for the following reasons.
+- Maintaining a fairly working `python3Packages` package set on `master` (for unstable channels) is already a massive amount of work. Nixpkgs maintainers currently does not have the bandwidth to backport fixes and baby sit python packages on stable.
+- Having said that, PyTorch is an important package and should be taken care of, but 26.05 will be available in less than 2 weeks. I encourage you to switch to that when it's out, if you don't want to simply use an unstable channel.
+
+Of course, if you are motivated to try and fix it, I'd be more than happy to review a PR.
