@@ -1,55 +1,145 @@
-From: "ManUtopiK" <ManUtopiK@users.noreply.github.com>
+From: "ManUtopiK" <emmanuel.salomon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bifrost: init at 2.3.2; nixos/bifrost: init
-Date: Sun, 17 May 2026 12:15:46 +0000
-Message-ID: <521236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bifrost: init at 2.3.2
+Date: Sun, 17 May 2026 12:15:47 +0000
+Message-ID: <521236.patch.d2f5e3c9612c@nixpkgs.nixlore.dev>
+In-Reply-To: <521236@nixpkgs.nixlore.dev>
+References: <521236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521236/commits/d2f5e3c9612c68ba53dfa039f881a4076a03cb41
 X-GitHub-Login: ManUtopiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [Bifrost](https://github.com/maximhq/bifrost), an OpenAI-compatible HTTP gateway by Maxim AI that unifies access to 15+ LLM providers, exposes Model Context Protocol (MCP) servers behind a single endpoint, and adds semantic caching, automatic failover and weighted key selection. Apache-2.0.
-
-Two commits:
-
-- `bifrost: init at 2.3.2`: package at `pkgs/by-name/bi/bifrost/`. Builds the admin UI (Vite + TanStack Router) with `buildNpmPackage` and the Go binary with `buildGo127Module`. CGO enabled for the bundled SQLite backend. Internal Go workspace dependencies (`core`, `framework`, `plugins/*`) are wired with `replace` directives appended to `transports/go.mod` since the source is shipped as a monorepo of independent modules.
-- `nixos/bifrost: init`: adds `services.bifrost` at `nixos/modules/services/misc/bifrost.nix` and a NixOS test at `nixos/tests/bifrost.nix`. Options: `enable`, `package`, `host`, `port`, `stateDir`, `logLevel`, `logStyle`, `settings` (JSON `config.json`), `environment`, `environmentFile`, `openFirewall`, `extraArgs`. Hardened systemd unit with `DynamicUser=true`, `StateDirectory=`, and the usual protect/restrict directives.
-
-### Notes
-
-- Updated to 2.3.2. The v2 breaking changes ([changelog](https://docs.getbifrost.ai/changelogs/v2.0.0), [migration guide](https://docs.getbifrost.ai/migration-guides/v2.0.0)) are confined to the HTTP API, the Go plugin interface and observability attribute names; the `bifrost-http` CLI flags used by the module (`-host`, `-port`, `-app-dir`, `-log-level`, `-log-style`) are unchanged.
-- v2 requires Go 1.27, hence `buildGo127Module`; 2.3 declares `go 1.27.3`, which `master` now provides.
-- Upstream tags the `transports` Go module independently of the rest of the monorepo, so `tag = "transports/v${version}"`.
-- On startup Bifrost fetches its pricing datasheets from `getbifrost.ai` and exits when that fails with nothing cached. The unit therefore orders itself after `network-online.target` and restarts on failure (bounded by `StartLimitBurst`, so a persistently broken gateway ends up `failed` instead of flapping).
-- The NixOS test points `settings.framework.pricing.{pricing_url,model_parameters_url}` at a local static server with empty datasheets, so the gateway runs in the network-less VM. It checks the admin UI, the OpenAI-compatible `/v1/models` endpoint, and that the service is still up after the pricing sync.
-- Original Nix packaging upstream is by @ReStranger (in `nix/{packages,modules}/` of the source tree). This PR is a port to nixpkgs conventions.
-
-### AI disclosure
-
-The 2.3.2 update (rebase, version and hash bump, compatibility checks against the 2.3.x sources and release notes) was prepared with Claude Code (claude-opus-5-5); both commits carry an `Assisted-by:` trailer.
-
-### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`?
-- [x] Tested, as applicable:
-  - [x] NixOS test(s): `nix-build -A nixosTests.bifrost`
-  - [x] Tested compilation of all packages that depend on this change using `nix-build -A bifrost`
-  - [x] Tested basic functionality of all binary files: service starts and serves the embedded admin UI, initialises its SQLite store
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits CONTRIBUTING.md
-
-cc @ReStranger for visibility, original packaging credits to you.
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521236
-base-commit: 2c2a25b34f09bfc107bd9456c6bf380d38b68e26
+ pkgs/by-name/bi/bifrost/package.nix | 119 ++++++++++++++++++++++++++++
+ 1 file changed, 119 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bifrost/package.nix
+
+diff --git a/pkgs/by-name/bi/bifrost/package.nix b/pkgs/by-name/bi/bifrost/package.nix
+new file mode 100644
+index 000000000000..c939f20904a4
+--- /dev/null
++++ b/pkgs/by-name/bi/bifrost/package.nix
+@@ -0,0 +1,119 @@
++{
++  lib,
++  buildGo127Module,
++  buildNpmPackage,
++  fetchFromGitHub,
++  pkg-config,
++  sqlite,
++  nix-update-script,
++}:
++
++let
++  version = "2.3.2";
++
++  src = fetchFromGitHub {
++    owner = "maximhq";
++    repo = "bifrost";
++    tag = "transports/v${version}";
++    hash = "sha256-qkAn7D/fZkCumpwjD11gSF5MSUKZqQ2/HojYxJJJcCg=";
++  };
++
++  ui = buildNpmPackage {
++    pname = "bifrost-ui";
++    inherit version src;
++    sourceRoot = "${src.name}/ui";
++
++    npmDepsHash = "sha256-sH7vaaCBRLSwDUNj/C1mwQtaQ+1Ft8AJkILHnugkceQ=";
++
++    # The default `build` script also copies its output into the Go tree, which
++    # lies outside this source root; `build-enterprise` only runs the build.
++    npmBuildScript = "build-enterprise";
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p "$out/ui"
++      cp -R --no-preserve=all out/. "$out/ui/"
++      runHook postInstall
++    '';
++  };
++in
++buildGo127Module (finalAttrs: {
++  pname = "bifrost";
++  inherit version src;
++
++  __structuredAttrs = true;
++
++  modRoot = "transports";
++  subPackages = [ "bifrost-http" ];
++  vendorHash = "sha256-0Pp/BY4OSUf7TVcjxsFOF9eq2kOg7oX07tVx2okplEA=";
++
++  doCheck = false;
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ sqlite ];
++
++  env.CGO_ENABLED = "1";
++
++  # The `transports` module references sibling modules via `replace` directives
++  # that point at relative paths inside the workspace. Re-declare them here so
++  # buildGoModule resolves them from the unpacked source tree.
++  postPatch = ''
++    cat >> transports/go.mod <<'EOF'
++
++    replace github.com/maximhq/bifrost/core => ../core
++    replace github.com/maximhq/bifrost/framework => ../framework
++    replace github.com/maximhq/bifrost/plugins/compat => ../plugins/compat
++    replace github.com/maximhq/bifrost/plugins/governance => ../plugins/governance
++    replace github.com/maximhq/bifrost/plugins/logging => ../plugins/logging
++    replace github.com/maximhq/bifrost/plugins/maxim => ../plugins/maxim
++    replace github.com/maximhq/bifrost/plugins/mocker => ../plugins/mocker
++    replace github.com/maximhq/bifrost/plugins/modelcatalogresolver => ../plugins/modelcatalogresolver
++    replace github.com/maximhq/bifrost/plugins/otel => ../plugins/otel
++    replace github.com/maximhq/bifrost/plugins/prompts => ../plugins/prompts
++    replace github.com/maximhq/bifrost/plugins/routing => ../plugins/routing
++    replace github.com/maximhq/bifrost/plugins/semanticcache => ../plugins/semanticcache
++    replace github.com/maximhq/bifrost/plugins/telemetry => ../plugins/telemetry
++    EOF
++  '';
++
++  # `goModules` inherits `postPatch` on its own, but also `preBuild`, which the
++  # module fetcher has no use for: it would pull the whole UI into the fetcher
++  # and rebuild it on every UI change.
++  overrideModAttrs = _: _: {
++    preBuild = "";
++  };
++
++  # Provide the pre-built UI for //go:embed all:ui inside bifrost-http.
++  preBuild = ''
++    rm -rf bifrost-http/ui
++    mkdir -p bifrost-http/ui
++    cp -R --no-preserve=all ${ui}/ui/. bifrost-http/ui/
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${version}"
++  ];
++
++  passthru = {
++    inherit ui;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "High-performance LLM gateway with native MCP support";
++    longDescription = ''
++      Bifrost is an OpenAI-compatible HTTP gateway that unifies access to 15+
++      LLM providers, exposes Model Context Protocol (MCP) servers behind a
++      single endpoint, and adds semantic caching, automatic failover and
++      weighted key selection.
++    '';
++    homepage = "https://github.com/maximhq/bifrost";
++    changelog = "https://github.com/maximhq/bifrost/releases/tag/transports/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ManUtopiK ];
++    mainProgram = "bifrost-http";
++    platforms = lib.platforms.linux;
++  };
++})
