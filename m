@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel updates for 2026-05-17
-Date: Sun, 17 May 2026 23:40:09 +0000
-Message-ID: <521297.merged.1779061209@nixpkgs.nixlore.dev>
-In-Reply-To: <521297@nixpkgs.nixlore.dev>
-References: <521297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1390 -> 1.0.1409
+Date: Sun, 17 May 2026 23:40:10 +0000
+Message-ID: <521400.r4306470076@nixpkgs.nixlore.dev>
+In-Reply-To: <521400@nixpkgs.nixlore.dev>
+References: <521400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521297
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521400#pullrequestreview-4306470076
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as c2bed7083ea6994010e91568ba01283e44bd64c9.
+Approved.
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
