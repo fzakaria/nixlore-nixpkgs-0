@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.kreuzwerker_docker: 4.2.0 -> 4.4.0
-Date: Sun, 17 May 2026 02:39:54 +0000
-Message-ID: <521134.merged.1778985594@nixpkgs.nixlore.dev>
-In-Reply-To: <521134@nixpkgs.nixlore.dev>
-References: <521134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv.mkDerivation: warn on nested lists
+Date: Sun, 17 May 2026 02:45:24 +0000
+Message-ID: <521144.r4304700106@nixpkgs.nixlore.dev>
+In-Reply-To: <521144@nixpkgs.nixlore.dev>
+References: <521144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521134
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521144#pullrequestreview-4304700106
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ab1cda4b6b45e637d0901e110e7850f2882d19.
+The PR's base branch is set to `master`, but this PR causes 9247 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
