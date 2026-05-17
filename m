@@ -1,24 +1,79 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@ruuda.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport staging-26.05] libressl: add 4.3.1, remove unsupported 4.1.2, add myself as maintainer
-Date: Sun, 17 May 2026 04:59:51 +0000
-Message-ID: <521158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libressl_4_3: init at 4.3.1
+Date: Sun, 17 May 2026 04:59:52 +0000
+Message-ID: <521158.patch.c6eddcf80ad0@nixpkgs.nixlore.dev>
+In-Reply-To: <521158@nixpkgs.nixlore.dev>
+References: <521158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521158/commits/c6eddcf80ad012ce92537c3191f65ccf52b66495
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #515600.
+I also added expiration date comments on all of them, because I always
+spend some time chasing what the support dates are, and it would save
+maintainer time to be able to see what to do with these branches.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit feb7c9ff7812521077ce8ac75c0cdc8f5de31152)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521158
-base-commit: b9dc57c0a4f0130b8804d45313d2de719ade8878
+ pkgs/by-name/li/libressl/default.nix | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix      |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
+index 7a266936f6c4..7a7408243433 100644
+--- a/pkgs/by-name/li/libressl/default.nix
++++ b/pkgs/by-name/li/libressl/default.nix
+@@ -111,13 +111,17 @@ let
+         identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "openbsd" version;
+       };
+     };
++
+   # https://github.com/libressl/portable/pull/1206
++  # This got merged in February 2026 and is included as of LibreSSL 4.3.0.
+   common-cmake-install-full-dirs-patch = fetchpatch {
+     url = "https://github.com/libressl/portable/commit/a15ea0710398eaeed3be53cf643e80a1e80c981d.patch";
+     hash = "sha256-Mlf4SrGCCqALQicbGtmVGdkdfcE8DEGYkOuVyG2CozM=";
+   };
+ in
+ {
++  # 4.1 was released April 2025 and became unsupported on April 28, 2026,
++  # one year after the release of OpenBSD 7.7.
+   libressl_4_1 = generic {
+     version = "4.1.2";
+     hash = "sha256-+6Ti+ip/UjBt96OJlwoQ6YuX6w7bKZqf252/SZmcYeE=";
+@@ -137,6 +141,8 @@ in
+     ];
+   };
+ 
++  # 4.2 was released October 2025 and will become unsupported on October 22,
++  # 2026, one year after the release of OpenBSD 7.8.
+   libressl_4_2 = generic {
+     version = "4.2.1";
+     hash = "sha256-bVwvWFg1iOp5H0yGRQBAcdAN+lVKW/eIoAbKHrWr1ws=";
+@@ -144,4 +150,11 @@ in
+       common-cmake-install-full-dirs-patch
+     ];
+   };
++
++  # 4.3 was released April 2026 and will become unsupported one year after the
++  # release of OpenBSD 7.9.
++  libressl_4_3 = generic {
++    version = "4.3.1";
++    hash = "sha256-wttCrOFOfVQZgm+rNadC7G5NEnJaBRpR0M6jwQug+lA=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 893992d7ac21..c875435d59d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6955,6 +6955,7 @@ with pkgs;
+   inherit (callPackages ../by-name/li/libressl { })
+     libressl_4_1
+     libressl_4_2
++    libressl_4_3
+     ;
+ 
+   openssl = openssl_3_6;
