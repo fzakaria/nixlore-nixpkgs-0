@@ -1,25 +1,76 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
-Date: Sat, 16 May 2026 13:54:30 +0000
-Message-ID: <512256.c4467051749@nixpkgs.nixlore.dev>
-In-Reply-To: <512256@nixpkgs.nixlore.dev>
-References: <512256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pelican: 4.11.0 -> 4.12.0
+Date: Sun, 17 May 2026 00:43:13 +0000
+Message-ID: <512440.c4468671412@nixpkgs.nixlore.dev>
+In-Reply-To: <512440@nixpkgs.nixlore.dev>
+References: <512440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#issuecomment-4467051749
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512440#issuecomment-4468671412
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I consider the error message to be an integral part of the module system. We should make sure that we don't accidentally degrade them when making changes.
+## `nixpkgs-review` result
 
-For most of those assertions the threshold of what they should do is just identify that our custom error message is hit, and not something else, like an obscure type error or whatnot.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'd do `git checkout lib/tests/modules.sh`, then, iiuc:
-```sh
-checkConfigError 'The option is declared in .options. (as options\.wrong1)' config.wrong1 ./error-mkOption-in-config.nix
-```
+Command: `nixpkgs-review pr 512440`
+Commit: `f14aea98e37cdb37ebcbf8bfb4244a1ea73d2356`
 
-The string between `'` quotes is a regex, so you _could_ match arbitrary option names, but we may as well be specific and make sure that it keeps working correctly.
-Substitution could be done with `"` quotes instead of `'` quotes, but I don't think we need that. It's just two assertions, so there's no need to generalize their logic.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pelican
+- python313Packages.pelican.dist
+- python313Packages.pytomlpp
+- python313Packages.pytomlpp.dist
+- python314Packages.pelican
+- python314Packages.pelican.dist
+- python314Packages.pytomlpp
+- python314Packages.pytomlpp.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pelican
+- python313Packages.pelican.dist
+- python313Packages.pytomlpp
+- python313Packages.pytomlpp.dist
+- python314Packages.pelican
+- python314Packages.pelican.dist
+- python314Packages.pytomlpp
+- python314Packages.pytomlpp.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pelican
+- python313Packages.pelican.dist
+- python313Packages.pytomlpp
+- python313Packages.pytomlpp.dist
+- python314Packages.pelican
+- python314Packages.pelican.dist
+- python314Packages.pytomlpp
+- python314Packages.pytomlpp.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pelican
+- python313Packages.pelican.dist
+- python313Packages.pytomlpp
+- python313Packages.pytomlpp.dist
+- python314Packages.pelican
+- python314Packages.pelican.dist
+- python314Packages.pytomlpp
+- python314Packages.pytomlpp.dist
