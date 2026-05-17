@@ -1,60 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.setuptools-scm: 9.2.2 -> 10.0.5
-Date: Sun, 17 May 2026 21:10:14 +0000
-Message-ID: <521373.patch.729d33e350be@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.zope-event: 6.1 -> 6.2
+Date: Sun, 17 May 2026 21:10:15 +0000
+Message-ID: <521373.patch.2372f065add7@nixpkgs.nixlore.dev>
 In-Reply-To: <521373@nixpkgs.nixlore.dev>
 References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/729d33e350be215e02394760f6caa6cea36766ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373/commits/2372f065add76dcb494b003989827c862231c461
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/setuptools_scm/blob/10.0.5/CHANGELOG.md
+https://github.com/zopefoundation/zope.event/blob/6.2/CHANGES.rst
 ---
- .../python-modules/setuptools-scm/default.nix          | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../python-modules/zope-event/default.nix        | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
-index 876eb1e9cbd8..3b855063ad5e 100644
---- a/pkgs/development/python-modules/setuptools-scm/default.nix
-+++ b/pkgs/development/python-modules/setuptools-scm/default.nix
-@@ -8,8 +8,7 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/zope-event/default.nix b/pkgs/development/python-modules/zope-event/default.nix
+index 0c33629346d7..5d8ff0a4d2a9 100644
+--- a/pkgs/development/python-modules/zope-event/default.nix
++++ b/pkgs/development/python-modules/zope-event/default.nix
+@@ -2,23 +2,23 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
++  setuptools_80,
+   pytestCheckHook,
+ }:
  
-   # dependencies
--  packaging,
--  typing-extensions,
-+  vcs-versioning,
- 
-   # optional-dependencies
-   rich,
-@@ -17,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "setuptools-scm";
--  version = "9.2.2";
-+  version = "10.0.5";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "zope-event";
+-  version = "6.1";
++  version = "6.2";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "setuptools_scm";
-     inherit version;
--    hash = "sha256-HGdKtGZWhqCIfX4kwDqyXyQgHCE+guponS8+Fp7371c=";
-+    hash = "sha256-u7qP51RRbN79AX9EVnIXdebvlmK9eIf7Uq4mgT1IOMM=";
+   src = fetchFromGitHub {
+     owner = "zopefoundation";
+     repo = "zope.event";
+-    tag = version;
+-    hash = "sha256-ugyHPqqFcObgldThkkUQgZnl1fVEcXYFnXyAxNwUFIE=";
++    tag = finalAttrs.version;
++    hash = "sha256-FoE9bdr/JcOaB8/OQTUmxGrNgIDc1vPDlmZq0v+bjmQ=";
    };
  
-   postPatch = null;
-@@ -31,9 +30,8 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
+-  build-system = [ setuptools ];
++  build-system = [ setuptools_80 ];
  
-   dependencies = [
--    packaging
-     setuptools
--    typing-extensions
-+    vcs-versioning
-   ];
+   pythonImportsCheck = [ "zope.event" ];
  
-   optional-dependencies = {
+@@ -31,8 +31,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Event publishing system";
+     homepage = "https://github.com/zopefoundation/zope.event";
+-    changelog = "https://github.com/zopefoundation/zope.event/blob/${src.tag}/CHANGES.rst";
++    changelog = "https://github.com/zopefoundation/zope.event/blob/${finalAttrs.src.tag}/CHANGES.rst";
+     license = lib.licenses.zpl21;
+     maintainers = [ ];
+   };
+-}
++})
