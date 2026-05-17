@@ -1,58 +1,29 @@
-From: "poz" <poz@poz.pet>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ironbar: 0.18.0 -> 0.19.0
-Date: Sun, 17 May 2026 16:44:06 +0000
-Message-ID: <521293.patch.d0375d5e8f1f@nixpkgs.nixlore.dev>
-In-Reply-To: <521293@nixpkgs.nixlore.dev>
-References: <521293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hath-rust: 1.16.1 -> 1.17.0
+Date: Sun, 17 May 2026 16:44:40 +0000
+Message-ID: <521291.c4471479928@nixpkgs.nixlore.dev>
+In-Reply-To: <521291@nixpkgs.nixlore.dev>
+References: <521291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521293/commits/d0375d5e8f1fc7d50994c77fe829ed7e7927c0a2
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521291#issuecomment-4471479928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/ironbar/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
-index 7dfade94684e..8e4e1f47191c 100644
---- a/pkgs/by-name/ir/ironbar/package.nix
-+++ b/pkgs/by-name/ir/ironbar/package.nix
-@@ -12,7 +12,6 @@
-   gtk4-layer-shell,
-   adwaita-icon-theme,
-   libxkbcommon,
--  openssl,
-   pkg-config,
-   hicolor-icon-theme,
-   rustPlatform,
-@@ -33,16 +32,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "ironbar";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "JakeStanger";
-     repo = "ironbar";
-     rev = "v${version}";
--    hash = "sha256-vhkNdvzY9xd8qmKgKtpVRTdvmS1QxnGKDFCpttqX1GE=";
-+    hash = "sha256-9UPBSOgiyBOlUYZlx+xQN5PTPwDWCDdYKdCAhigzHwA=";
-   };
- 
--  cargoHash = "sha256-ptzq0407IaNrXXiksQKXDUbs2wPTz4GHtnCG49EbOcY=";
-+  cargoHash = "sha256-ticVPKKfQnz21LpegKDwAtizi7bavIPEmpXsrZdRN48=";
- 
-   buildInputs = [
-     gtk4
-@@ -58,7 +57,6 @@ rustPlatform.buildRustPackage rec {
-     systemd
-     dbus
-   ]
--  ++ lib.optionals (hasFeature "http") [ openssl ]
-   ++ lib.optionals (hasFeature "volume") [ libpulseaudio ]
-   ++ lib.optionals (hasFeature "cairo") [ luajit ]
-   ++ lib.optionals (hasFeature "keyboard") [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
