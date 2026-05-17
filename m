@@ -1,71 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql80: 8.0.45 -> 8.0.46
-Date: Sun, 17 May 2026 16:50:46 +0000
-Message-ID: <521295.patch.0b80d02bb877@nixpkgs.nixlore.dev>
-In-Reply-To: <521295@nixpkgs.nixlore.dev>
-References: <521295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hath-rust: 1.16.1 -> 1.17.0
+Date: Sun, 17 May 2026 16:50:49 +0000
+Message-ID: <521296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521295/commits/0b80d02bb877e373f27e640e8a360f881fd3a520
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-46.html
+Bot-based backport to `release-25.11`, triggered by a label in #521291.
 
-Fixes CVE-2026-34270
-Fixes CVE-2026-34271
-Fixes CVE-2026-34276
-Fixes CVE-2026-34308
-Fixes CVE-2026-22009
-Fixes CVE-2026-22017
-Fixes CVE-2026-34303
-Fixes CVE-2025-14017
-Fixes CVE-2026-34318
-Fixes CVE-2026-34317
-Fixes CVE-2025-14017
-Fixes CVE-2026-34318
-Fixes CVE-2026-34317
-Fixes CVE-2026-34319
-Fixes CVE-2026-22004
-Fixes CVE-2026-34304
-Fixes CVE-2026-35236
-Fixes CVE-2026-35237
-Fixes CVE-2026-35238
-Fixes CVE-2026-35239
-Fixes CVE-2026-21998
-Fixes CVE-2026-22005
-Fixes CVE-2026-22002
-Fixes CVE-2026-35240
-Fixes CVE-2026-22015
-Fixes CVE-2026-22001
-Fixes CVE-2026-34293
-Fixes CVE-2026-34267
-Fixes CVE-2026-34278
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-https://www.oracle.com/security-alerts/cpuapr2026.html#AppendixMSQL
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Not-cherry-picked-because: mysql80 has been dropped on unstable.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index 5c46c339cb15..6698faa7787c 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -30,11 +30,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql";
--  version = "8.0.45";
-+  version = "8.0.46";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
--    hash = "sha256-tDXyLmWMj8k7gWmPo0uaVjJaMEs/Pf+H8n+2dMkKu8s=";
-+    hash = "sha256-4NGpiuUYjGpO/tdMdP8oEV1LeRvJ1ZGnjhTSCt7Wc0Q=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/521296
+base-commit: ed26090ee48529a77cf7bf2fdaa9667784e85db1
