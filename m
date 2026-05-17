@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/blueman: blueman-applet systemd unit fails with bad-setting
-Date: Sun, 17 May 2026 19:24:54 +0000
-Message-ID: <514705.closed.1779045894@nixpkgs.nixlore.dev>
-In-Reply-To: <514705@nixpkgs.nixlore.dev>
-References: <514705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-lsp: init at 262.4739.0
+Date: Sun, 17 May 2026 19:42:36 +0000
+Message-ID: <514623.c4472294903@nixpkgs.nixlore.dev>
+In-Reply-To: <514623@nixpkgs.nixlore.dev>
+References: <514623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514705
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514623#issuecomment-4472294903
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/package-request-kotlin-lsp/74476/2
