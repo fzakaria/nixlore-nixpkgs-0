@@ -1,17 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] honk: drop
-Date: Mon, 18 May 2026 09:20:09 +0000
-Message-ID: <510538.rc3257726006@nixpkgs.nixlore.dev>
-In-Reply-To: <510538.rc3141679005@nixpkgs.nixlore.dev>
-References: <510538@nixpkgs.nixlore.dev> <510538.rc3141679005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo: remove runtime references to cargo-bootstrap
+Date: Mon, 18 May 2026 13:09:11 +0000
+Message-ID: <510169.rc3259137270@nixpkgs.nixlore.dev>
+In-Reply-To: <510169.rc3104805788@nixpkgs.nixlore.dev>
+References: <510169@nixpkgs.nixlore.dev> <510169.rc3104805788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510538#discussion_r3257726006
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510169#discussion_r3259137270
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+> @@ -109,6 +109,13 @@ rustPlatform.buildRustPackage.override
+>        runHook postInstallCheck
+>      '';
+>  
+> +    # Make sure our build rustc/cargo never make it into our runtime closure
+> +    disallowedReferences = [
+> +      rustPlatform.rust.cargo
+> +      rustPlatform.rust.rustc
 
-Thanks for the feedback. To be honest, I am a bit confused, in the end I don't really know what to do. What do you suggest concretely ?
+Oh, my mistake.  Why don't we want to recurse, though?
