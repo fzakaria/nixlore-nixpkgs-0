@@ -1,51 +1,23 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proton-client: fix build with bcrypt 72-byte limit
-Date: Mon, 18 May 2026 14:15:59 +0000
-Message-ID: <521592.c4478566493@nixpkgs.nixlore.dev>
-In-Reply-To: <521592@nixpkgs.nixlore.dev>
-References: <521592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlyoffice-documentserver: add document-{templates,formats}
+Date: Mon, 18 May 2026 14:16:00 +0000
+Message-ID: <521578.rc3259588087@nixpkgs.nixlore.dev>
+In-Reply-To: <521578.rc3259406969@nixpkgs.nixlore.dev>
+References: <521578@nixpkgs.nixlore.dev> <521578.rc3259406969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521592#issuecomment-4478566493
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521578#discussion_r3259588087
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/on/onlyoffice-documentserver/package.nix b/pkgs/by-name/on/onlyoffice-documentserver/package.nix
+> @@ -181,6 +189,9 @@ let
+>        mkdir -p $out/var/www/onlyoffice/documentserver/server/schema
+>        cp -r ${server-src}/schema/* $out/var/www/onlyoffice/documentserver/server/schema
+>  
+> +      mkdir -p $out/var/www/onlyoffice/documentserver/document-templates
+> +      cp -r ${document-templates-src}/* $out/var/www/onlyoffice/documentserver/document-templates
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 521592`
-Commit: [`27627b0c6607ab98858ce799162262aa61c1b219`](https://github.com/NixOS/nixpkgs/commit/27627b0c6607ab98858ce799162262aa61c1b219) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27627b0c6607ab98858ce799162262aa61c1b219..pull/521592/head))
-Merge: [`354e71a8e070887c8751f0474c26dc5931eacf0c`](https://github.com/NixOS/nixpkgs/commit/354e71a8e070887c8751f0474c26dc5931eacf0c)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26038665221
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.proton-client
-- python313Packages.proton-client.dist
-- python314Packages.proton-client
-- python314Packages.proton-client.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.proton-client
-- python313Packages.proton-client.dist
-- python314Packages.proton-client
-- python314Packages.proton-client.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I can give it a try
