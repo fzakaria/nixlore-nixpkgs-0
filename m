@@ -1,27 +1,20 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esh: 0.1.1 -> 0.3.2
-Date: Mon, 18 May 2026 19:07:50 +0000
-Message-ID: <516334.rc3261387304@nixpkgs.nixlore.dev>
-In-Reply-To: <516334.rc3261085794@nixpkgs.nixlore.dev>
-References: <516334@nixpkgs.nixlore.dev> <516334.rc3261085794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pysdl3: allow update script to update docfiles
+Date: Mon, 18 May 2026 21:57:31 +0000
+Message-ID: <516273.c4482620133@nixpkgs.nixlore.dev>
+In-Reply-To: <516273@nixpkgs.nixlore.dev>
+References: <516273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516334#discussion_r3261387304
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516273#issuecomment-4482620133
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/es/esh/package.nix b/pkgs/by-name/es/esh/package.nix
-> @@ -8,39 +8,49 @@
-> [...]
-> +    substituteInPlace tests/test-cli-dump.exp \
-> +        --replace-fail '!/bin/sh' '!${runtimeShell}'
-> +    substituteInPlace tests/test-eval-error.t \
-> +        --replace-fail 'cut' '${coreutils}/bin/cut' \
-> +        --replace-fail ' rev' ' ${util-linux}/bin/rev'
-> +    substituteInPlace tests/test-eval-error-nested.t \
-> +        --replace-fail 'cut' '${coreutils}/bin/cut' \
-> +        --replace-fail ' rev' ' ${util-linux}/bin/rev'
+_As a side note, the doc versions are currently out of date for pysdl3 again._
 
-just replacing any 'rev' in the file seemed to dangerous. with a space before the 'rev' was the longest match that would work for both occurences.
+I'm testing to try and get it working with manual `nixpkgs-update update ...` calls (based on the [interactive updates docs](https://nix-community.github.io/nixpkgs-update/interactive-updates/#interactive-updates)).
+Not sure how to get it to use the current local state instead of the upstream state when comparing, that is breaking the tests but would be irrelevant if merged...
+
+`nix-update --use-update-script python3Packages.pysdl.passthru.docfile.${platform}` works beautifully, at least.
