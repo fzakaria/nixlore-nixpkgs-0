@@ -1,41 +1,59 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: disallow building nixos tests on darwin
-Date: Mon, 18 May 2026 06:49:40 +0000
-Message-ID: <521465.patch.86e668d9b98c@nixpkgs.nixlore.dev>
-In-Reply-To: <521465@nixpkgs.nixlore.dev>
-References: <521465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.141 -> 2.1.143
+Date: Mon, 18 May 2026 06:51:18 +0000
+Message-ID: <521463.c4475136617@nixpkgs.nixlore.dev>
+In-Reply-To: <521463@nixpkgs.nixlore.dev>
+References: <521463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521465/commits/86e668d9b98cd07f68e29908cdc1c0af53b5a04d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521463#issuecomment-4475136617
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit a921361c0a58d770276e59fd2ab6f7becab9bed1)
----
- pkgs/by-name/ma/mailpit/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
-index 2f83a2a169dd..4af3b4aa66d8 100644
---- a/pkgs/by-name/ma/mailpit/package.nix
-+++ b/pkgs/by-name/ma/mailpit/package.nix
-@@ -83,13 +83,15 @@ buildGoModule (finalAttrs: {
- 
-   passthru = {
-     tests = {
--      inherit (nixosTests) mailpit;
-       # cannot use versionCheckHook due to the extra --no-release-check flag
-       # for workarounds and other solutions see https://github.com/NixOS/nixpkgs/pull/486143#discussion_r2754533347
-       version = testers.testVersion {
-         package = mailpit;
-         command = "mailpit version --no-release-check";
-       };
-+    }
-+    // lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
-+      inherit (nixosTests) mailpit;
-     };
- 
-     updateScript = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521463`
+Commit: [`06a68a96bbc0f0c558d91ce2d2a334af3896a913`](https://github.com/NixOS/nixpkgs/commit/06a68a96bbc0f0c558d91ce2d2a334af3896a913) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06a68a96bbc0f0c558d91ce2d2a334af3896a913..pull/521463/head))
+Merge: [`df7e2f4f53a274963df4fc24c4ce4ec98e13be79`](https://github.com/NixOS/nixpkgs/commit/df7e2f4f53a274963df4fc24c4ce4ec98e13be79)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/26017892848
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
