@@ -1,27 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS NRF nghttp2-server.c discover_handler use after free
-Date: Mon, 18 May 2026 08:26:40 +0000
-Message-ID: <521485@nixpkgs.nixlore.dev>
+Subject: Open5GS NRF context.c ogs_sbi_nf_service_add denial of service
+Date: Mon, 18 May 2026 08:26:43 +0000
+Message-ID: <521486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521486
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8746](https://nvd.nist.gov/vuln/detail/CVE-2026-8746)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1661)
+- [CVE-2026-8744](https://nvd.nist.gov/vuln/detail/CVE-2026-8744)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1662)
 - affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A security flaw has been discovered in Open5GS up to 2.7.7. Affected by this issue is the function discover_handler in the library /lib/sbi/nghttp2-server.c of the component NRF. The manipulation results in use after free. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.
+A vulnerability was determined in Open5GS up to 2.7.7. Affected is the function ogs_sbi_subscription_data_add/ogs_sbi_nf_service_add in the library /lib/sbi/context.c of the component NRF. Executing a manipulation can lead to denial of service. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. This patch is called 819db11a08b9736a3576c4f99ceb28f7eb99523a. A patch should be applied to remediate this issue.
 
 ## References
 
-- [VDB-364333 | Open5GS NRF nghttp2-server.c discover_handler use after free](https://vuldb.com/vuln/364333) (`vdb-entry`, `technical-description`)
-- https://github.com/open5gs/open5gs/issues/4476 (`issue-tracking`, `exploit`)
+- [VDB-364331 | Open5GS NRF context.c ogs_sbi_nf_service_add denial of service](https://vuldb.com/vuln/364331) (`vdb-entry`, `technical-description`)
+- https://github.com/open5gs/open5gs/issues/4465 (`issue-tracking`)
+- https://github.com/open5gs/open5gs/pull/4534 (`issue-tracking`, `patch`)
+- https://github.com/open5gs/open5gs/issues/4466 (`issue-tracking`, `exploit`)
+- https://github.com/open5gs/open5gs/commit/819db11a08b9736a3576c4f99ceb28f7eb99523a (`patch`)
 
 **2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -62,4 +65,4 @@ Affected packages
 - `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/521485
+GitHub: https://github.com/NixOS/nixpkgs/issues/521486
