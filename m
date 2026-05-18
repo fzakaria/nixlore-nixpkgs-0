@@ -1,15 +1,16 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/reframe: add to module-list.nix, switch to freeformType
-Date: Mon, 18 May 2026 17:53:56 +0000
-Message-ID: <521128.merged.1779126836@nixpkgs.nixlore.dev>
-In-Reply-To: <521128@nixpkgs.nixlore.dev>
-References: <521128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: build and bundle lrclib-solver
+Date: Mon, 18 May 2026 18:26:48 +0000
+Message-ID: <521432.c4480674064@nixpkgs.nixlore.dev>
+In-Reply-To: <521432@nixpkgs.nixlore.dev>
+References: <521432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521128
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432#issuecomment-4480674064
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 557226d6ea09b65505557f58f6fe9af2599289ba.
+Tested the steps in #490125 and it no longer fails at that step, it at least offers you the dialog box afterwards (to choose synced or unsynced lyrics).
+I don't have actual lyrics to upload, so I didn't check further, but this is probably enough to assume it works.
