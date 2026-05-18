@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.29.7 -> 1.30.0
-Date: Mon, 18 May 2026 05:57:30 +0000
-Message-ID: <521421.c4474800049@nixpkgs.nixlore.dev>
-In-Reply-To: <521421@nixpkgs.nixlore.dev>
-References: <521421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: Migrate to cudaPackages
+Date: Mon, 18 May 2026 05:58:57 +0000
+Message-ID: <521327.r4307579427@nixpkgs.nixlore.dev>
+In-Reply-To: <521327@nixpkgs.nixlore.dev>
+References: <521327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521421#issuecomment-4474800049
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521327#pullrequestreview-4307579427
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @drupol sorry for troubling you again, merge bot doesn't seem to trigger, please review and merge.
+Approved.
 
-Note: the failures on darwin are not real failures. they just can't run nixos tests.
+Reviewed-by: gbtb <gbtb@users.noreply.github.com>
