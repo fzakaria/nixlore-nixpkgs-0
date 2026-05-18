@@ -1,56 +1,57 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lohit-fonts: use installFonts
-Date: Mon, 18 May 2026 15:52:08 +0000
-Message-ID: <521626.patch.3a32efc2eaa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] data/fonts/gdouros: use installFonts
+Date: Mon, 18 May 2026 15:52:09 +0000
+Message-ID: <521626.patch.bcab0f4fb97d@nixpkgs.nixlore.dev>
 In-Reply-To: <521626@nixpkgs.nixlore.dev>
 References: <521626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521626/commits/3a32efc2eaa2014fe86c6a24b8e7baab98327ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521626/commits/bcab0f4fb97d00a15714f4b832f8c4696cf90bb6
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/lohit-fonts/default.nix | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ pkgs/data/fonts/gdouros/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/data/fonts/lohit-fonts/default.nix b/pkgs/data/fonts/lohit-fonts/default.nix
-index 58c83ec56640..a73ebe717dd7 100644
---- a/pkgs/data/fonts/lohit-fonts/default.nix
-+++ b/pkgs/data/fonts/lohit-fonts/default.nix
+diff --git a/pkgs/data/fonts/gdouros/default.nix b/pkgs/data/fonts/gdouros/default.nix
+index d6244752efec..2f369570312b 100644
+--- a/pkgs/data/fonts/gdouros/default.nix
++++ b/pkgs/data/fonts/gdouros/default.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenvNoCC,
-   fetchurl,
+   fetchzip,
 +  installFonts,
  }:
+ 
  let
-   fonts = {
-@@ -110,19 +111,13 @@ let
+@@ -70,7 +71,7 @@ let
+       hash,
+       description,
+     }:
+-    stdenvNoCC.mkDerivation rec {
++    stdenvNoCC.mkDerivation {
+       inherit pname version;
+ 
+       src = fetchzip {
+@@ -79,14 +80,10 @@ let
          inherit hash;
        };
  
 -      installPhase = ''
 -        runHook preInstall
-+      nativeBuildInputs = [
-+        installFonts
-+      ];
++      nativeBuildInputs = [ installFonts ];
  
--        mkdir -p $out/share/fonts/truetype
--        cp -v *.ttf $out/share/fonts/truetype/
--
--        mkdir -p $out/etc/fonts/conf.d
--        cp -v *.conf $out/etc/fonts/conf.d
--
--        mkdir -p "$out/share/doc/lohit-${pname}"
--        cp -v ChangeLog* COPYRIGHT* "$out/share/doc/lohit-${pname}/"
+-        mkdir -p $out/share/{fonts/opentype,doc/${pname}}
+-        mv *.otf                -t "$out/share/fonts/opentype"
+-        mv *.{odt,ods,pdf,xlsx}       -t "$out/share/doc/${pname}"  || true  # install docs if any
 -
 -        runHook postInstall
 +      postInstall = ''
-+        install -Dm644 *.conf -t $out/etc/fonts/conf.d
-+        install -Dm644 ChangeLog* COPYRIGHT* -t "$out/share/doc/lohit-${pname}/"
++        install -Dm644 *.{odt,ods,pdf,xlsx} -t "$out/share/doc/${pname}" || true  # install docs if any
        '';
  
        meta = {
