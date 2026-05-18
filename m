@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenv: 4.12.0 -> 4.12.2
-Date: Mon, 18 May 2026 20:24:28 +0000
-Message-ID: <520936.r4313600597@nixpkgs.nixlore.dev>
-In-Reply-To: <520936@nixpkgs.nixlore.dev>
-References: <520936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-enhance: 0.6.0 -> 0.6.1
+Date: Mon, 18 May 2026 20:24:52 +0000
+Message-ID: <520942.r4313603281@nixpkgs.nixlore.dev>
+In-Reply-To: <520942@nixpkgs.nixlore.dev>
+References: <520942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520936#pullrequestreview-4313600597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520942#pullrequestreview-4313603281
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
