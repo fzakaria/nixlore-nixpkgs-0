@@ -1,50 +1,46 @@
 From: "Noon van der Silk" <noonsilk+-noonsilk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.dagster-graphql: init at 1.13.5
-Date: Mon, 18 May 2026 14:45:58 +0000
-Message-ID: <521607.patch.b694e2925002@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.dagster-postgres: init at 0.29.5
+Date: Mon, 18 May 2026 14:45:59 +0000
+Message-ID: <521607.patch.09da8575f2f4@nixpkgs.nixlore.dev>
 In-Reply-To: <521607@nixpkgs.nixlore.dev>
 References: <521607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521607/commits/b694e292500231e4c1efe910f00ba9ee6ee6f524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521607/commits/09da8575f2f4bdca4f730f2c5f1ab94d712e90d9
 X-GitHub-Login: silky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GraphQL layer for interacting with a Dagster instance.
+PostgreSQL storage backend for Dagster.
 ---
- .../dagster-graphql/default.nix               | 66 +++++++++++++++++++
+ .../dagster-postgres/default.nix              | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/dagster-graphql/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dagster-postgres/default.nix
 
-diff --git a/pkgs/development/python-modules/dagster-graphql/default.nix b/pkgs/development/python-modules/dagster-graphql/default.nix
+diff --git a/pkgs/development/python-modules/dagster-postgres/default.nix b/pkgs/development/python-modules/dagster-postgres/default.nix
 new file mode 100644
-index 000000000000..a578225088b1
+index 000000000000..0e508a7ab8b3
 --- /dev/null
-+++ b/pkgs/development/python-modules/dagster-graphql/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/dagster-postgres/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  nix-update-script,
 +  pythonOlder,
 +
 +  hatchling,
 +
 +  dagster,
-+  gql,
-+  graphene,
-+  requests,
-+  requests-toolbelt,
-+  starlette,
++  psycopg2,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "dagster-graphql";
-+  version = "1.13.5";
++  pname = "dagster-postgres";
++  # Tracks the Dagster libraries 0.X versioning (offset from core: 1.13.5 -> 0.29.5).
++  version = "0.29.5";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.10";
@@ -52,55 +48,50 @@ index 000000000000..a578225088b1
 +  src = fetchFromGitHub {
 +    owner = "dagster-io";
 +    repo = "dagster";
-+    tag = finalAttrs.version;
++    tag = "1.13.5";
 +    hash = "sha256-I/yve9ztaaV9AXnWkocFplgrhxCm6KI7bd/W9TawQOM=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/python_modules/dagster-graphql";
++  sourceRoot = "${finalAttrs.src.name}/python_modules/libraries/dagster-postgres";
 +
 +  build-system = [ hatchling ];
 +
++  # Upstream pins `psycopg2-binary`; nixpkgs builds `psycopg2` from source which
++  # exposes the same `psycopg2` Python import, so drop the pip-name constraint
++  # from the wheel's metadata and depend on `psycopg2` instead.
++  pythonRemoveDeps = [ "psycopg2-binary" ];
++
 +  dependencies = [
 +    dagster
-+    gql
-+    graphene
-+    requests
-+    # Upstream depends on `gql[requests]`; pull in the `requests-toolbelt`
-+    # transitive that the gql.transport.requests module imports at top level.
-+    requests-toolbelt
-+    starlette
++    psycopg2
 +  ];
 +
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "dagster_graphql" ];
++  pythonImportsCheck = [ "dagster_postgres" ];
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^(\\d+\\.\\d+\\.\\d+)$"
-+    ];
-+  };
++  # nix-update-script is omitted: this package uses Dagster's offset library
++  # versioning (0.X.Y here vs the monorepo's 1.A.B tag), so both `version` and
++  # `src.tag` must move together on each bump. Update manually.
 +
 +  meta = {
-+    description = "GraphQL layer for interacting with a Dagster instance";
++    description = "PostgreSQL storage backend for Dagster";
 +    homepage = "https://github.com/dagster-io/dagster";
 +    changelog = "https://github.com/dagster-io/dagster/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ silky ];
-+    mainProgram = "dagster-graphql";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4357e7d72b1a..abbd89e51bf7 100644
+index abbd89e51bf7..dd63b200993f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3557,6 +3557,8 @@ self: super: with self; {
+@@ -3561,6 +3561,8 @@ self: super: with self; {
  
-   dagster-dg-core = callPackage ../development/python-modules/dagster-dg-core { };
- 
-+  dagster-graphql = callPackage ../development/python-modules/dagster-graphql { };
-+
    dagster-pipes = callPackage ../development/python-modules/dagster-pipes { };
  
++  dagster-postgres = callPackage ../development/python-modules/dagster-postgres { };
++
    dagster-rest-resources = callPackage ../development/python-modules/dagster-rest-resources { };
+ 
+   dagster-shared = callPackage ../development/python-modules/dagster-shared { };
