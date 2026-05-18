@@ -1,40 +1,29 @@
-From: "Arthur Ficial" <arti.ficial@fullstackoptimization.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apfel-llm: 1.0.5 -> 1.3.5
-Date: Mon, 18 May 2026 11:00:15 +0000
-Message-ID: <521534.patch.8706769d46f7@nixpkgs.nixlore.dev>
-In-Reply-To: <521534@nixpkgs.nixlore.dev>
-References: <521534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plutovg: 1.3.2 -> 1.3.3
+Date: Mon, 18 May 2026 11:00:52 +0000
+Message-ID: <521503.c4477003678@nixpkgs.nixlore.dev>
+In-Reply-To: <521503@nixpkgs.nixlore.dev>
+References: <521503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521534/commits/8706769d46f71715fde932a2b8bd7e4ad2543c66
-X-GitHub-Login: Arthur-Ficial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521503#issuecomment-4477003678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apfel-llm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@hatch01 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ap/apfel-llm/package.nix b/pkgs/by-name/ap/apfel-llm/package.nix
-index 17429d03f1c6..b8cd5c0b258c 100644
---- a/pkgs/by-name/ap/apfel-llm/package.nix
-+++ b/pkgs/by-name/ap/apfel-llm/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "apfel-llm";
--  version = "1.0.5";
-+  version = "1.3.5";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Building from source requires swift 6.3.0 while nixpkgs only has 5.10.1
-   src = fetchurl {
-     url = "https://github.com/Arthur-Ficial/apfel/releases/download/v${finalAttrs.version}/apfel-${finalAttrs.version}-arm64-macos.tar.gz";
--    hash = "sha256-etEOYkYVPm08SRE3nuKcDigS7lCkUUgMacOl/sLv/1A=";
-+    hash = "sha256-435kzJGaxJ6nGNQ0GospCNQrvMlTquMkoapPAWy2IT4=";
-   };
- 
-   sourceRoot = ".";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hatch01 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
