@@ -1,25 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: explain more accurately passthru.updateScript & r-ryantm
-Date: Sun, 17 May 2026 21:46:35 +0000
-Message-ID: <502056.rc3255538177@nixpkgs.nixlore.dev>
-In-Reply-To: <502056.rc3255521034@nixpkgs.nixlore.dev>
-References: <502056@nixpkgs.nixlore.dev> <502056.rc3255521034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blazesym-c: init at 0.1.7
+Date: Mon, 18 May 2026 03:47:04 +0000
+Message-ID: <502387.c4474090381@nixpkgs.nixlore.dev>
+In-Reply-To: <502387@nixpkgs.nixlore.dev>
+References: <502387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502056#discussion_r3255538177
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502387#issuecomment-4474090381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -919,9 +923,10 @@ Nixpkgs periodically tries to update all packages that have a `passthru.updateSc
->  > }
->  > ```
->  >
-> -> For simple packages, this is often enough, and will ensure that the package is updated automatically by [`nixpkgs-update`](https://github.com/nix-community/nixpkgs-update) when a new version is released.
-> -> The [update bot](https://nix-community.org/update-bot) runs periodically to attempt to automatically update packages, and will run `passthru.updateScript` if set.
-> -> While not strictly necessary if the project is listed on [Repology](https://repology.org), using `nix-update-script` allows the package to update via many more sources (e.g. GitHub releases).
-> +> `nix-update` is a little bit more flexible then `nixpkgs-update` in performing updates, so it can be useful for cases such as:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks! Fixed.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6924
