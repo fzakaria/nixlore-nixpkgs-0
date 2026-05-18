@@ -1,48 +1,38 @@
-From: "calliecameron" <calliecameron@users.noreply.github.com>
+From: "Callie Cameron" <callie@calliecameron.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] npins: add nix-prefetch-docker as a runtime dependency
-Date: Mon, 18 May 2026 15:04:29 +0000
-Message-ID: <521612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] npins: add nix-prefetch-docker as a runtime dependency
+Date: Mon, 18 May 2026 15:04:30 +0000
+Message-ID: <521612.patch.0e34addb436c@nixpkgs.nixlore.dev>
+In-Reply-To: <521612@nixpkgs.nixlore.dev>
+References: <521612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521612/commits/0e34addb436c433e5b0912366a042cca51dafa12
 X-GitHub-Login: calliecameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Needed for 'npins add container' to work.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521612
-base-commit: cd68bed74cf678aafe9bef7370bd28744cf455ba
+ pkgs/by-name/np/npins/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/np/npins/package.nix b/pkgs/by-name/np/npins/package.nix
+index 0d04604c35cf..1337438243a0 100644
+--- a/pkgs/by-name/np/npins/package.nix
++++ b/pkgs/by-name/np/npins/package.nix
+@@ -6,12 +6,14 @@
+ 
+   # runtime dependencies
+   nix-prefetch-git,
++  nix-prefetch-docker,
+   git, # for git ls-remote
+ }:
+ 
+ let
+   runtimePath = lib.makeBinPath [
+     nix-prefetch-git
++    nix-prefetch-docker
+     git
+   ];
+ in
