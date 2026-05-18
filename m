@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dyfrgi" <dyfrgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xbyak: 7.36.2 -> 7.37.4
-Date: Mon, 18 May 2026 12:44:43 +0000
-Message-ID: <521562.patch.890335c2cc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <521562@nixpkgs.nixlore.dev>
-References: <521562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rapid-photo-downloader: change homepage to correct URL
+Date: Mon, 18 May 2026 12:46:01 +0000
+Message-ID: <521563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521562/commits/890335c2cc2cc2bc94925b769fe9e2380b4a4363
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521563
+X-GitHub-Login: dyfrgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xb/xbyak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+www.damonlynch.net returns a TLS certificate with the wrong CN, resulting in a browser error. The domain without the www returns a good TLS certificate. It's also the URL used on the project's GitHub.
 
-diff --git a/pkgs/by-name/xb/xbyak/package.nix b/pkgs/by-name/xb/xbyak/package.nix
-index 21dd4ddda9a4..24945d78ae0f 100644
---- a/pkgs/by-name/xb/xbyak/package.nix
-+++ b/pkgs/by-name/xb/xbyak/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xbyak";
--  version = "7.36.2";
-+  version = "7.37.4";
- 
-   src = fetchFromGitHub {
-     owner = "herumi";
-     repo = "xbyak";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SrP5PYK9GrHQcR0bbwAXPxGCyd4J1qGqXFC1eVh9XVQ=";
-+    hash = "sha256-JK4r2Fh083JJm9gm7GpdjMJ4G8wZGw5eGLCgtZh5HrE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521563
+base-commit: 1b6072807371684dbf78fbbe0a8d57acff814004
