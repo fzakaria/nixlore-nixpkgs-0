@@ -1,19 +1,87 @@
-From: "JoePricey" <JoePricey@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] nextcloud32: 32.0.8 -> 32.0.9, nextcloud33: 33.0.2 -> 33.0.3
-Date: Mon, 18 May 2026 16:17:17 +0000
-Message-ID: <521632.c4479611758@nixpkgs.nixlore.dev>
-In-Reply-To: <521632@nixpkgs.nixlore.dev>
-References: <521632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] copr-cli: init at 2.5
+Date: Mon, 18 May 2026 16:17:30 +0000
+Message-ID: <521630.c4479613158@nixpkgs.nixlore.dev>
+In-Reply-To: <521630@nixpkgs.nixlore.dev>
+References: <521630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521632#issuecomment-4479611758
-X-GitHub-Login: JoePricey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521630#issuecomment-4479613158
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Howdy! First attempt at a NixOS contribution.
+## `nixpkgs-review` result
 
-I've followed the suggestion in https://github.com/NixOS/nixpkgs/pull/515733#issuecomment-4366010104 but not much more. Looking at adding it to my overlay on a test instance.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Will have a look at the "Things done" links in the PR template, but would appreciate any pointers to documentation in general, or for Nextcloud changes in particular.
+Command: `nixpkgs-review pr 521630`
+Commit: [`016ea93fd080c4cecc98deedfa507f84561d53a6`](https://github.com/NixOS/nixpkgs/commit/016ea93fd080c4cecc98deedfa507f84561d53a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/016ea93fd080c4cecc98deedfa507f84561d53a6..pull/521630/head))
+Merge: [`623176f1384e31971ecf21025230bfef3e84c057`](https://github.com/NixOS/nixpkgs/commit/623176f1384e31971ecf21025230bfef3e84c057)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/26045419936
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- copr-cli
+- copr-cli.dist
+- python313Packages.copr
+- python313Packages.copr.dist
+- python313Packages.koji
+- python313Packages.koji.dist
+- python314Packages.copr
+- python314Packages.copr.dist
+- python314Packages.koji
+- python314Packages.koji.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- copr-cli
+- copr-cli.dist
+- python313Packages.copr
+- python313Packages.copr.dist
+- python313Packages.koji
+- python313Packages.koji.dist
+- python314Packages.copr
+- python314Packages.copr.dist
+- python314Packages.koji
+- python314Packages.koji.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- copr-cli
+- copr-cli.dist
+- python313Packages.copr
+- python313Packages.copr.dist
+- python313Packages.koji
+- python313Packages.koji.dist
+- python314Packages.copr
+- python314Packages.copr.dist
+- python314Packages.koji
+- python314Packages.koji.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- copr-cli
+- copr-cli.dist
+- python313Packages.copr
+- python313Packages.copr.dist
+- python313Packages.koji
+- python313Packages.koji.dist
+- python314Packages.copr
+- python314Packages.copr.dist
+- python314Packages.koji
+- python314Packages.koji.dist
