@@ -1,49 +1,55 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine-staging: 11.8 -> 11.9
-Date: Mon, 18 May 2026 08:15:24 +0000
-Message-ID: <521481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine-staging: 11.8 -> 11.9
+Date: Mon, 18 May 2026 08:15:25 +0000
+Message-ID: <521481.patch.3c5ccc0569b6@nixpkgs.nixlore.dev>
+In-Reply-To: <521481@nixpkgs.nixlore.dev>
+References: <521481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521481/commits/3c5ccc0569b61b1b5ca9ee81c2657b9d8b972df2
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff : https://gitlab.winehq.org/wine/wine/-/compare/wine-11.8...wine-11.9
-Changelog : https://gitlab.winehq.org/wine/wine/-/releases/wine-11.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521481
-base-commit: 89ac2b794d0369ad1135bf136144d6ec9e8e6d64
+ pkgs/applications/emulators/wine/sources.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index d6f624271e9b..40fd2da565b1 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -151,9 +151,9 @@ rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the hash for staging as well.
+-    version = "11.8";
++    version = "11.9";
+     url = "https://dl.winehq.org/wine/source/11.x/wine-${version}.tar.xz";
+-    hash = "sha256-U6qFmV1Ll/ARahxWuKahQXcw71mid4GdLT0xNk6lVrA=";
++    hash = "sha256-45zBjbKHNYokNvivSYvtx+RE1V65nvVFtg53i7TqD28=";
+ 
+     patches = [
+       # Also look for root certificates at $NIX_SSL_CERT_FILE
+@@ -163,7 +163,7 @@ rec {
+     # see https://gitlab.winehq.org/wine/wine-staging
+     staging = fetchFromGitLab {
+       inherit version;
+-      hash = "sha256-lW5dfCfsB+z84mlLpfmkR7QDxmhL+RcBufSftUutHto=";
++      hash = "sha256-IQSu/Nr3JynVv95/jaZCZrCQWKE8/pp9JGEwfmDdI9s=";
+       domain = "gitlab.winehq.org";
+       owner = "wine";
+       repo = "wine-staging";
+@@ -186,9 +186,9 @@ rec {
+ 
+     ## see http://wiki.winehq.org/Mono
+     mono = fetchurl rec {
+-      version = "11.0.0";
++      version = "11.1.0";
+       url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
+-      hash = "sha256-1+/t4Lm9z1ITT4zWztWdn+zpdvcLEaQAvbR7hkVpzSc=";
++      hash = "sha256-3rA0FDH4Jgsgn/9rx53cxUFLl/jpI2q5+9ykzlngqbk=";
+     };
+ 
+     updateScript = writeShellScript "update-wine-unstable" ''
