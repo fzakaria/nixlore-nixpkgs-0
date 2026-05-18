@@ -1,15 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] wayle: 0.2.3 -> 0.3.0
-Date: Mon, 18 May 2026 13:06:58 +0000
-Message-ID: <521548.c4477973207@nixpkgs.nixlore.dev>
-In-Reply-To: <521548@nixpkgs.nixlore.dev>
-References: <521548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: do not leak outputName out of loop
+Date: Mon, 18 May 2026 13:07:43 +0000
+Message-ID: <521547.r4310407906@nixpkgs.nixlore.dev>
+In-Reply-To: <521547@nixpkgs.nixlore.dev>
+References: <521547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521548#issuecomment-4477973207
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521547#pullrequestreview-4310407906
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+You've smoke tested this?
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
