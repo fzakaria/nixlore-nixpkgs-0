@@ -1,42 +1,27 @@
-From: "Karrfy" <Karrfy@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-cachyos-slr-bin: init at cachyos-11.0-20260602-slr
-Date: Mon, 18 May 2026 23:21:39 +0000
-Message-ID: <521722.c4483084371@nixpkgs.nixlore.dev>
-In-Reply-To: <521722@nixpkgs.nixlore.dev>
-References: <521722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 10.0.2 -> 10.0.3
+Date: Mon, 18 May 2026 23:25:21 +0000
+Message-ID: <521752.rc3262755271@nixpkgs.nixlore.dev>
+In-Reply-To: <521752.rc3262717226@nixpkgs.nixlore.dev>
+References: <521752@nixpkgs.nixlore.dev> <521752.rc3262717226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521722#issuecomment-4483084371
-X-GitHub-Login: Karrfy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521752#discussion_r3262755271
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
+> @@ -3,23 +3,23 @@
+> [...]
+>      kicadVersion = {
+> -      version = "10.0.2";
+> +      version = "10.0.3";
+>        src = {
+> -        rev = "94c02dfc4a778a094cd8ad7b1d2348a96f024123";
+> -        sha256 = "0bk86javsfm1mwlksnv8p7pws5ii3zag6aah13gn5zlc31z295yh";
+> +        rev = "146a4f2a7585c65bc580427a19b6fe2ec4a3f622";
+> +        sha256 = "sha256-QymURH/eVMJ6lveqb8bPYqQHxFxfc8G7KMSELg6QqlE=";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 521722`
-Commit: [`f7d69e0b6fd08c8770371b7865177e4a8748faef`](https://github.com/NixOS/nixpkgs/commit/f7d69e0b6fd08c8770371b7865177e4a8748faef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7d69e0b6fd08c8770371b7865177e4a8748faef..pull/521722/head))
-Merge: [`3735b827062044c0188841edb585462752ebf159`](https://github.com/NixOS/nixpkgs/commit/3735b827062044c0188841edb585462752ebf159)
-
-Logs: https://github.com/Karrfy/nixpkgs-review-gha/actions/runs/26066014074
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-cachyos-bin
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+run the upgrade script, looking if it compiles.
