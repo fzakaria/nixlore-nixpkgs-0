@@ -1,15 +1,17 @@
-From: "keegancsmith" <keegancsmith@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1779094967-g3f6594 -> 0.0.1779772576-g751b94
-Date: Mon, 18 May 2026 09:04:51 +0000
-Message-ID: <521393.c4476076801@nixpkgs.nixlore.dev>
-In-Reply-To: <521393@nixpkgs.nixlore.dev>
-References: <521393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpsxdec: 2.0 -> 2.1
+Date: Mon, 18 May 2026 09:06:30 +0000
+Message-ID: <521366.r4308754280@nixpkgs.nixlore.dev>
+In-Reply-To: <521366@nixpkgs.nixlore.dev>
+References: <521366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521393#issuecomment-4476076801
-X-GitHub-Login: keegancsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521366#pullrequestreview-4308754280
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Landing this will cause conflicts in https://github.com/NixOS/nixpkgs/pull/521496 so will hold off for a bit unless reviews take forever on that PR.
+Approved.
+
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
