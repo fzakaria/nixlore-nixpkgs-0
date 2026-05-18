@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rbtools: skip git-svn tests requiring svn checkout
-Date: Mon, 18 May 2026 16:23:02 +0000
-Message-ID: <521525.r4311912645@nixpkgs.nixlore.dev>
-In-Reply-To: <521525@nixpkgs.nixlore.dev>
-References: <521525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warp-lang: refresh dynamic-link.patch for 1.11.0
+Date: Mon, 18 May 2026 16:24:10 +0000
+Message-ID: <521520.r4311918999@nixpkgs.nixlore.dev>
+In-Reply-To: <521520@nixpkgs.nixlore.dev>
+References: <521520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521525#pullrequestreview-4311912645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521520#pullrequestreview-4311918999
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
