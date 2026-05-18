@@ -1,49 +1,67 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccfits: init at 2.7
-Date: Mon, 18 May 2026 07:38:48 +0000
-Message-ID: <521473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccfits: init at 2.7
+Date: Mon, 18 May 2026 07:38:49 +0000
+Message-ID: <521473.patch.a103e1245235@nixpkgs.nixlore.dev>
+In-Reply-To: <521473@nixpkgs.nixlore.dev>
+References: <521473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521473/commits/a103e12452359cbeab4942591d2e09a43da9d9e5
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ccfits is an object oriented interface to cfitsio.
-* [repology page](https://repology.org/project/ccfits/versions) with overview of other distros that ship this library
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521473
-base-commit: 67fc381c7559d73e5e595441fa3b1bc21a6f195e
+ pkgs/by-name/cc/ccfits/package.nix | 42 ++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/cc/ccfits/package.nix
+
+diff --git a/pkgs/by-name/cc/ccfits/package.nix b/pkgs/by-name/cc/ccfits/package.nix
+new file mode 100644
+index 000000000000..14285b2b08f6
+--- /dev/null
++++ b/pkgs/by-name/cc/ccfits/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  cfitsio,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ccfits";
++  version = "2.7";
++
++  src = fetchurl {
++    url = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/ccfits/v${finalAttrs.finalPackage.version}/CCfits-${finalAttrs.finalPackage.version}.tar.gz";
++    hash = "sha256-9jVG0v7sv3MswIqqqAoutTNK2jf7JTAYG3NjpdvesBo=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++  enableParallelBuilding = true;
++
++  buildInputs = [ cfitsio ];
++
++  # $out/bin/cookbook only needed for manual tests
++  postInstall = ''
++    rm -rf $out/bin/
++  '';
++
++  meta = {
++    homepage = "https://heasarc.gsfc.nasa.gov/docs/software/fitsio/ccfits/";
++    description = "An object oriented interface to the cfitsio library";
++    longDescription = ''
++      CCfits is an object oriented interface to the cfitsio library. It is
++      designed to make the capabilities of cfitsio available to programmers
++      working in C++. It is written in ANSI C++ and implemented using the C++
++      Standard Library with namespaces, exception handling, and member
++      template functions.
++    '';
++    license = lib.licenses.cfitsio;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ panicgh ];
++  };
++})
