@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dolibarr: 23.0.2 -> 23.0.3
-Date: Mon, 18 May 2026 22:50:21 +0000
-Message-ID: <521396.c4482930741@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 22:54:53 +0000
+Message-ID: <521396.merged.1779144893@nixpkgs.nixlore.dev>
 In-Reply-To: <521396@nixpkgs.nixlore.dev>
 References: <521396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521396#issuecomment-4482930741
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521396
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How's this related to nixos-cuda?
-
-Nothing. My PRs are being automatically replicated so that our CI can run on them.
+Merged into master as 7c82af85ac3a782e56efce38f1136a75d335f491.
