@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 3.2.21 -> 3.4.16
-Date: Mon, 18 May 2026 22:44:41 +0000
-Message-ID: <521728.r4314484488@nixpkgs.nixlore.dev>
-In-Reply-To: <521728@nixpkgs.nixlore.dev>
-References: <521728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-22 -> 7.1.2-23
+Date: Mon, 18 May 2026 22:47:20 +0000
+Message-ID: <521646.merged.1779144440@nixpkgs.nixlore.dev>
+In-Reply-To: <521646@nixpkgs.nixlore.dev>
+References: <521646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521728#pullrequestreview-4314484488
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521646
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into staging-next as 4b976b66a1711d537ac4c3a247cf7612a96e695d.
