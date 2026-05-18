@@ -1,25 +1,24 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp: 3.0.8 -> 3.2.4
-Date: Sun, 17 May 2026 18:33:09 +0000
-Message-ID: <505244.rc3255278809@nixpkgs.nixlore.dev>
-In-Reply-To: <505244.rc3255276880@nixpkgs.nixlore.dev>
-References: <505244@nixpkgs.nixlore.dev> <505244.rc3255276880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwts: 25.09.00 -> 26.07.00, remove kernel module, remove pcre
+Date: Mon, 18 May 2026 13:48:17 +0000
+Message-ID: <505060.rc3259400624@nixpkgs.nixlore.dev>
+In-Reply-To: <505060.patch.7f5c1b254d4f@nixpkgs.nixlore.dev>
+References: <505060@nixpkgs.nixlore.dev> <505060.patch.7f5c1b254d4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505244#discussion_r3255278809
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505060#discussion_r3259400624
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-> @@ -354,8 +318,8 @@ stdenv.mkDerivation (finalAttrs: {
->    passthru = {
->      # The declarations for `gimp-with-plugins` wrapper,
->      # used for determining plug-in installation paths
-> -    majorVersion = "${lib.versions.major finalAttrs.version}.0";
-> -    targetLibDir = "lib/gimp/${finalAttrs.passthru.majorVersion}";
-> +    majorVersion = "${lib.versions.major finalAttrs.version}.2";
-> +    targetLibDir = "lib/gimp/${lib.versions.major finalAttrs.version}.0";
+> diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
+> @@ -55,6 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      substituteInPlace src/lib/src/fwts_devicetree.c \
+>                        src/devicetree/dt_base/dt_base.c \
+>        --replace-fail "dtc -I" "${dtc}/bin/dtc -I"
+> +
+> +    substituteInPlace src/lib/src/Makefile.am \
+> +      --replace-fail "libfwts_la_LIBADD =" "libfwts_la_LIBADD = -lz"
 
-The libs (and plugins) follow the API version, which is still set to 3.0: https://gitlab.gnome.org/GNOME/gimp/-/blob/master/meson.build?ref_type=heads#L58.
+We can't just set this in makeFlags?
