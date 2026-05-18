@@ -1,56 +1,47 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/31] electron-source.electron_42: 42.0.1 -> 42.1.0
-Date: Mon, 18 May 2026 14:15:40 +0000
-Message-ID: <521597.patch.3dd6c112743f@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/31] electron_41-bin: 41.5.2 -> 41.6.1
+Date: Mon, 18 May 2026 14:15:41 +0000
+Message-ID: <521597.patch.cedd93026e30@nixpkgs.nixlore.dev>
 In-Reply-To: <521597@nixpkgs.nixlore.dev>
 References: <521597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521597/commits/3dd6c112743f60b76251d5bb36435c7f1b4d6c01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521597/commits/cedd93026e3042f5c8d6d5a8ac84162faf13e73f
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v42.1.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v42.0.1...v42.1.0
+- Changelog: https://github.com/electron/electron/releases/tag/v41.6.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v41.5.2...v41.6.1
 
-(cherry picked from commit 61de89a6feb86058f6716cd43b3418940f9caa36)
+(cherry picked from commit 86ff26fb8054e81a9816838525d7b91d564a0c6b)
 ---
- pkgs/development/tools/electron/info.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/electron/binary/info.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 50ead26f6c3b..0fc383df7911 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -4202,10 +4202,10 @@
-             },
-             "src/electron": {
-                 "args": {
--                    "hash": "sha256-uv2I4EVje8Dd5FgoC6jJOiISbd5kBbqI37so45R+Qy4=",
-+                    "hash": "sha256-QVWPIw2G5ai9dCLZ6K1ZuJKydMFexA17X1gtB3XeXKc=",
-                     "owner": "electron",
-                     "repo": "electron",
--                    "tag": "v42.0.1"
-+                    "tag": "v42.1.0"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -5513,7 +5513,7 @@
-             }
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index a79e9e920398..7eb51de77232 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -45,14 +45,14 @@
+     },
+     "41": {
+         "hashes": {
+-            "aarch64-darwin": "107fc8fd403a73f75116d4e11a96ee00fffc3a7e1e3cf3d4d1d79128f547335e",
+-            "aarch64-linux": "f369c35fa2c8180a4a04f91771df08b83fb135a4825660be09918d965c82dca7",
+-            "armv7l-linux": "1190afe3f95008961781402bb52893cff7f0cd4cbeb8569df0b35c80a943c380",
++            "aarch64-darwin": "b41988e6aa105e550931d9d2eff15c0bb99c39871c2ff5af87f105c44edc5a7a",
++            "aarch64-linux": "b69fb25275d744e272afe3775aed0cce20c8ad2309744558089c33da92c0432a",
++            "armv7l-linux": "f318e60b182fc791ba90bd7c586ee7e1f603daf90925b64d7c295e8b7a610875",
+             "headers": "1n1w2ngk44w9khbh4bnw6kfakawdxh3wii3hkynbjzj21swvqzrb",
+-            "x86_64-darwin": "a31411ff1705bc52f260c283b42ae1320a1de7b2422a9ab8e7d44009c8100c75",
+-            "x86_64-linux": "47a1cf28685b695e6c1cf6307ebb79a234122c2da9b2a87a80ccbb00cd8df037"
++            "x86_64-darwin": "fc802de570925bf75ca5911ffd8a8736232de2c742430938b2b621c79af93db4",
++            "x86_64-linux": "8f1bbd1ea46c5e4fc5f3ae9a04554de9da2fe0c65fbd8751b8493d2b39bf7a97"
          },
-         "electron_yarn_data": {
--            "hash": "sha256-PT4mxXZ2Dcao7/iouNhrFZbGwO7kFbdJANFfA8UR4Ew=",
-+            "hash": "sha256-jNlIaaXY6CMDkmA+4a9HFJhHBOw0KkLhn16ysSYVyk8=",
-             "missing_hashes": {
-                 "@oxfmt/binding-android-arm-eabi@npm:0.42.0": "42c08d87ce491086843070241f8777fa2cb968f4a08f67b3f6c33a8f67e0b3eac50eae146daede743e90e3bc32326951c5188814eea02e9c3e4a9764a4b492ba",
-                 "@oxfmt/binding-android-arm64@npm:0.42.0": "73e6609498d05c655c6a435af9f3e4f341137c260c7ae27fbb0377573574ca5200bd9f187aa90d442879733bbd0c4e91ae023c3b4579c9a57413a0b2922c023a",
-@@ -5557,6 +5557,6 @@
-         },
-         "modules": "146",
-         "node": "24.15.0",
--        "version": "42.0.1"
-+        "version": "42.1.0"
-     }
- }
+-        "version": "41.5.2"
++        "version": "41.6.1"
+     },
+     "42": {
+         "hashes": {
