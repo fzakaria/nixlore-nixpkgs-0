@@ -1,57 +1,62 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] data/fonts/gdouros: use installFonts
-Date: Mon, 18 May 2026 15:52:09 +0000
-Message-ID: <521626.patch.bcab0f4fb97d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mplus-outline-fonts: use installFonts
+Date: Mon, 18 May 2026 15:52:10 +0000
+Message-ID: <521626.patch.c01bebe4a52c@nixpkgs.nixlore.dev>
 In-Reply-To: <521626@nixpkgs.nixlore.dev>
 References: <521626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521626/commits/bcab0f4fb97d00a15714f4b832f8c4696cf90bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521626/commits/c01bebe4a52cfc7f5b2140b9f0f3e9d94ac1db58
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/gdouros/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../fonts/mplus-outline-fonts/default.nix     | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/data/fonts/gdouros/default.nix b/pkgs/data/fonts/gdouros/default.nix
-index d6244752efec..2f369570312b 100644
---- a/pkgs/data/fonts/gdouros/default.nix
-+++ b/pkgs/data/fonts/gdouros/default.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/data/fonts/mplus-outline-fonts/default.nix b/pkgs/data/fonts/mplus-outline-fonts/default.nix
+index d9fcbcbfec75..bf56b2bdf339 100644
+--- a/pkgs/data/fonts/mplus-outline-fonts/default.nix
++++ b/pkgs/data/fonts/mplus-outline-fonts/default.nix
+@@ -3,6 +3,7 @@
    stdenvNoCC,
-   fetchzip,
+   fetchurl,
+   fetchFromGitHub,
 +  installFonts,
  }:
  
  let
-@@ -70,7 +71,7 @@ let
-       hash,
-       description,
-     }:
--    stdenvNoCC.mkDerivation rec {
-+    stdenvNoCC.mkDerivation {
-       inherit pname version;
+@@ -18,13 +19,7 @@ in
+       hash = "sha256-ROuXO0tq/1dN5FTbEF3cI+Z0nCKUc0vZyx4Nc05M3Xk=";
+     };
  
-       src = fetchzip {
-@@ -79,14 +80,10 @@ let
-         inherit hash;
-       };
- 
--      installPhase = ''
--        runHook preInstall
-+      nativeBuildInputs = [ installFonts ];
- 
--        mkdir -p $out/share/{fonts/opentype,doc/${pname}}
--        mv *.otf                -t "$out/share/fonts/opentype"
--        mv *.{odt,ods,pdf,xlsx}       -t "$out/share/doc/${pname}"  || true  # install docs if any
+-    installPhase = ''
+-      runHook preInstall
 -
--        runHook postInstall
-+      postInstall = ''
-+        install -Dm644 *.{odt,ods,pdf,xlsx} -t "$out/share/doc/${pname}" || true  # install docs if any
-       '';
+-      install -m444 -Dt $out/share/fonts/truetype/${pname} *.ttf
+-
+-      runHook postInstall
+-    '';
++    nativeBuildInputs = [ installFonts ];
  
-       meta = {
+     meta = {
+       description = "M+ Outline Fonts (legacy OSDN release)";
+@@ -46,15 +41,7 @@ in
+       hash = "sha256-jzDDUs1dKjqNjsMeTA2/4vm+akIisnOuE2mPQS7IDSA=";
+     };
+ 
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/share/fonts/{truetype,opentype}/${pname}
+-      mv fonts/ttf/* $out/share/fonts/truetype/${pname}
+-      mv fonts/otf/* $out/share/fonts/opentype/${pname}
+-
+-      runHook postInstall
+-    '';
++    nativeBuildInputs = [ installFonts ];
+ 
+     meta = {
+       description = "M+ Outline Fonts (GitHub release)";
