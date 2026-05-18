@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ZenithFluff" <ZenithFluff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python{2,3}Packages.pythonImportChecksHook: use a "clean" $PYTHONPATH
-Date: Tue, 12 May 2026 01:33:48 +0000
-Message-ID: <458558.c4426538955@nixpkgs.nixlore.dev>
-In-Reply-To: <458558@nixpkgs.nixlore.dev>
-References: <458558@nixpkgs.nixlore.dev>
+Subject: Re: spectacle: copy does not work in selection mode
+Date: Mon, 18 May 2026 00:17:42 +0000
+Message-ID: <458748.c4472968885@nixpkgs.nixlore.dev>
+In-Reply-To: <458748@nixpkgs.nixlore.dev>
+References: <458748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458558#issuecomment-4426538955
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458748#issuecomment-4472968885
+X-GitHub-Login: ZenithFluff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do the thing. I'm starting python-updates.
+I've been having this issue a lot lately idk how to fix it
