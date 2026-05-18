@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fuse2: drop
-Date: Mon, 18 May 2026 11:05:43 +0000
-Message-ID: <521536.closed.1779102343@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 11:05:45 +0000
+Message-ID: <521536.reopened.1779102345@nixpkgs.nixlore.dev>
 In-Reply-To: <521536@nixpkgs.nixlore.dev>
 References: <521536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
