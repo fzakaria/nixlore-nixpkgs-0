@@ -1,69 +1,53 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-pylint: fix tests with newer pytest
-Date: Mon, 18 May 2026 13:32:48 +0000
-Message-ID: <521575.patch.c514b3f9d128@nixpkgs.nixlore.dev>
-In-Reply-To: <521575@nixpkgs.nixlore.dev>
-References: <521575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytask: 0.5.8 -> 0.6.0
+Date: Mon, 18 May 2026 13:34:57 +0000
+Message-ID: <521576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521575/commits/c514b3f9d128c64677a3e00f2f29085a9a649425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521576
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-pylint/default.nix        | 12 ++++++++++++
- .../python-modules/pytest-pylint/pytest-9.patch     | 13 +++++++++++++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-pylint/pytest-9.patch
+Release: https://github.com/pytask-dev/pytask/releases/tag/v0.6.0
+Diff: https://github.com/pytask-dev/pytask/compare/v0.5.8...v0.6.0
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/development/python-modules/pytest-pylint/default.nix b/pkgs/development/python-modules/pytest-pylint/default.nix
-index 93e5f6cab127..f24ce58efcee 100644
---- a/pkgs/development/python-modules/pytest-pylint/default.nix
-+++ b/pkgs/development/python-modules/pytest-pylint/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  fetchpatch2,
-   setuptools,
-   pylint,
-   pytest,
-@@ -19,6 +20,17 @@ buildPythonPackage rec {
-     hash = "sha256-iHZLjh1c+hiAkkjgzML8BQNfCMNfCwIi3c/qHDxOVT4=";
-   };
- 
-+  patches = [
-+    # Use pathlib.Path in plugin hooks for pytest 8.1+ compatibility.
-+    (fetchpatch2 {
-+      url = "https://github.com/carsongee/pytest-pylint/commit/62457e8013df106116fb2a62c7c44870103ff393.patch?full_index=1";
-+      hash = "sha256-EnlHEe5uZkvrWO8B33xkQ3LCQ7Bj5/oLES//NP8vkwE=";
-+    })
-+    # Handle test output difference in pytest 9.
-+    # https://github.com/carsongee/pytest-pylint/pull/196
-+    ./pytest-9.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace-fail "pytest-runner" ""
-diff --git a/pkgs/development/python-modules/pytest-pylint/pytest-9.patch b/pkgs/development/python-modules/pytest-pylint/pytest-9.patch
-new file mode 100644
-index 000000000000..fcfd449561c5
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-pylint/pytest-9.patch
-@@ -0,0 +1,13 @@
-+diff --git a/pytest_pylint/tests/test_pytest_pylint.py b/pytest_pylint/tests/test_pytest_pylint.py
-+index 4c87ac336690defb2f2d472b389945c91fae5d31..f6478c018f5974acb2fdd95f1d461ca71e1302ba 100644
-+--- a/pytest_pylint/tests/test_pytest_pylint.py
-++++ b/pytest_pylint/tests/test_pytest_pylint.py
-+@@ -38,7 +38,7 @@ def test_nodeid_no_dupepath(testdir):
-+     testdir.makepyfile(app="import sys")
-+     result = testdir.runpytest("--pylint", "--verbose")
-+     assert re.search(
-+-        r"^FAILED\s+app\.py::PYLINT$", result.stdout.str(), flags=re.MULTILINE
-++        r"^FAILED\s+app\.py::PYLINT( |$)", result.stdout.str(), flags=re.MULTILINE
-+     )
-+
-+
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327156479)](https://hydra.nixos.org/build/327156479)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521576
+base-commit: f23bab7757705942a1a113db4453570bbe1362be
