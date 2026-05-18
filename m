@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.robotframework-seleniumlibrary: 6.8.0 -> 6.9.0
-Date: Mon, 18 May 2026 18:33:44 +0000
-Message-ID: <521664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.robotframework-seleniumlibrary: 6.8.0 -> 6.9.0
+Date: Mon, 18 May 2026 18:33:45 +0000
+Message-ID: <521664.patch.edeafee436e5@nixpkgs.nixlore.dev>
+In-Reply-To: <521664@nixpkgs.nixlore.dev>
+References: <521664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521664/commits/edeafee436e50b0b4640bf7f524f9747979b85eb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/robotframework/SeleniumLibrary/compare/v6.8.0...v6.9.0
 
 Changelog: https://github.com/robotframework/SeleniumLibrary/blob/v6.9.0/docs/SeleniumLibrary-6.9.0.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521664
-base-commit: de20e51b2b5f12ef0001f27633112b6634f8d0c8
+ .../python-modules/robotframework-seleniumlibrary/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+index e961bf26a03b..a2002907ec4c 100644
+--- a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
++++ b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "robotframework-seleniumlibrary";
+-  version = "6.8.0";
++  version = "6.9.0";
+   pyproject = true;
+ 
+   # no tests included in PyPI tarball
+@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "robotframework";
+     repo = "SeleniumLibrary";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TyYlcmoV5q3mfV4II/7P/SApfSNd3yC1EFYcuHllcyQ=";
++    hash = "sha256-NiB1dJWivyDc1ucldQ2cs3jTWt3hHY6AGsboKPmY+mo=";
+   };
+ 
+   build-system = [ setuptools ];
