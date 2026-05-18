@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.license: add CFITSIO license, cfitsio: change license and homepage
-Date: Mon, 18 May 2026 06:06:18 +0000
-Message-ID: <521119.merged.1779084378@nixpkgs.nixlore.dev>
-In-Reply-To: <521119@nixpkgs.nixlore.dev>
-References: <521119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.29.7 -> 1.30.0
+Date: Mon, 18 May 2026 06:07:08 +0000
+Message-ID: <521421.c4474844164@nixpkgs.nixlore.dev>
+In-Reply-To: <521421@nixpkgs.nixlore.dev>
+References: <521421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521119
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521421#issuecomment-4474844164
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b6295c126a7aaca672f6f85d0c1e61674fb1f07.
+Would it be possible to disable the tests for Darwin ? This would reduce the amount of failures on Hydra at some point.
