@@ -1,63 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rbtools: skip git-svn tests requiring svn checkout
-Date: Mon, 18 May 2026 10:53:15 +0000
-Message-ID: <521525.c4476948722@nixpkgs.nixlore.dev>
-In-Reply-To: <521525@nixpkgs.nixlore.dev>
-References: <521525@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] Skaware spring 2026
+Date: Mon, 18 May 2026 10:53:51 +0000
+Message-ID: <521530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521525#issuecomment-4476948722
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521530
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Checked man pages but seems only execline has been updated.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 521525`
-Commit: [`57b570768aaac947b38d5d3382a8911fa925f49e`](https://github.com/NixOS/nixpkgs/commit/57b570768aaac947b38d5d3382a8911fa925f49e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57b570768aaac947b38d5d3382a8911fa925f49e..pull/521525/head))
-Merge: [`c3f0038de4fdc25e31ed77f4d09743b099d4f581`](https://github.com/NixOS/nixpkgs/commit/c3f0038de4fdc25e31ed77f4d09743b099d4f581)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26028478215
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.rbtools
-- python313Packages.rbtools.dist
-- python314Packages.rbtools
-- python314Packages.rbtools.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.rbtools
-- python313Packages.rbtools.dist
-- python314Packages.rbtools
-- python314Packages.rbtools.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.rbtools
-- python313Packages.rbtools.dist
-- python314Packages.rbtools
-- python314Packages.rbtools.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.rbtools
-- python313Packages.rbtools.dist
-- python314Packages.rbtools
-- python314Packages.rbtools.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/521530
+base-commit: 0d1c214dbd7864da7f15625052988aaf409fc11d
