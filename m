@@ -1,18 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mpi4py: 4.1.1 -> 4.1.2
-Date: Mon, 18 May 2026 11:51:06 +0000
-Message-ID: <521509.c4477371753@nixpkgs.nixlore.dev>
-In-Reply-To: <521509@nixpkgs.nixlore.dev>
-References: <521509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhdl-ls: 0.86.0 -> 0.87.0
+Date: Mon, 18 May 2026 11:54:26 +0000
+Message-ID: <521511.merged.1779105266@nixpkgs.nixlore.dev>
+In-Reply-To: <521511@nixpkgs.nixlore.dev>
+References: <521511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521509#issuecomment-4477371753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521511
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failures are no regression:
-
-- https://hydra.nixos.org/build/327817025
-- https://hydra.nixos.org/build/327809612
+Merged into master as 35a98a47dbc05cc8c826abe0f826512a4126e679.
