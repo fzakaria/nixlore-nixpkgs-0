@@ -1,49 +1,27 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.smtml: 0.26.0 -> 0.27.0
-Date: Mon, 18 May 2026 19:53:36 +0000
-Message-ID: <520431.c4481480184@nixpkgs.nixlore.dev>
-In-Reply-To: <520431@nixpkgs.nixlore.dev>
-References: <520431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_580: 580.159.03 -> 580.159.04
+Date: Mon, 18 May 2026 20:03:28 +0000
+Message-ID: <520219.rc3261751190@nixpkgs.nixlore.dev>
+In-Reply-To: <520219.rc3247350274@nixpkgs.nixlore.dev>
+References: <520219@nixpkgs.nixlore.dev> <520219.rc3247350274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520431#issuecomment-4481480184
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520219#discussion_r3261751190
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -127,12 +127,13 @@ rec {
+> [...]
+>  
+>    dc_580 = generic rec {
+> -    version = "580.159.03";
+> +    version = "580.159.04";
+>      url = "https://us.download.nvidia.com/tesla/${version}/NVIDIA-Linux-x86_64-${version}.run";
+> -    sha256_64bit = "sha256-MshdmbD2QMlQH2GzndrSCP0CiNAVxPvF/QQ1wHeD+nc=";
+> +    sha256_64bit = "sha256-weZnYbCI0Xs632y2l53przi+JoTRArABoXbc+vq9yh4=";
+> +    persistencedVersion = "580.159.03";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 520431`
-Commit: [`aa422e0ecfa5c32f3e985b770bc193d198a8c48e`](https://github.com/NixOS/nixpkgs/commit/aa422e0ecfa5c32f3e985b770bc193d198a8c48e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa422e0ecfa5c32f3e985b770bc193d198a8c48e..pull/520431/head))
-Merge: [`d729260d8ea5f2e9fe5e56b23713f6ba4569dfb6`](https://github.com/NixOS/nixpkgs/commit/d729260d8ea5f2e9fe5e56b23713f6ba4569dfb6)
-
-Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/26056617222
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ocamlPackages.smtml (ocamlPackages_latest.smtml)
-- ocamlPackages.symex (ocamlPackages_latest.symex)
-- owi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ocamlPackages.smtml (ocamlPackages_latest.smtml)
-- ocamlPackages.symex (ocamlPackages_latest.symex)
-- owi
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- ocamlPackages.smtml (ocamlPackages_latest.smtml)
-- ocamlPackages.symex (ocamlPackages_latest.symex)
+No sign that nvidia is pushing the persistenced to their public repos, so I'll consider this good enough.
