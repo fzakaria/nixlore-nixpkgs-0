@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polyphone: 2.5.1 -> 2.6.0
-Date: Mon, 18 May 2026 20:16:50 +0000
-Message-ID: <521700.patch.80edb21ba1de@nixpkgs.nixlore.dev>
-In-Reply-To: <521700@nixpkgs.nixlore.dev>
-References: <521700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mustang: init at 2.23.0
+Date: Mon, 18 May 2026 20:17:28 +0000
+Message-ID: <521687.c4481710181@nixpkgs.nixlore.dev>
+In-Reply-To: <521687@nixpkgs.nixlore.dev>
+References: <521687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521700/commits/80edb21ba1def8ea1983631ab0dda43100118250
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521687#issuecomment-4481710181
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polyphone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/polyphone/package.nix b/pkgs/by-name/po/polyphone/package.nix
-index a451f30b3208..60045c8bc53d 100644
---- a/pkgs/by-name/po/polyphone/package.nix
-+++ b/pkgs/by-name/po/polyphone/package.nix
-@@ -14,14 +14,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.5.1";
-+  version = "2.6.0";
-   pname = "polyphone";
- 
-   src = fetchFromGitHub {
-     owner = "davy7125";
-     repo = "polyphone";
-     tag = finalAttrs.version;
--    hash = "sha256-zs8fdHC1/bR2m05+SEmsMPyxATE/KHcAj57DNYt63rQ=";
-+    hash = "sha256-uDEdeRIQIVKwmku9EXm6LLfpq2XGO5gNXuiJjlZ5Sj4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521687`
+Commit: [`c33744dfa0356ef629d7c1bf11cc50c2f6d4c4e3`](https://github.com/NixOS/nixpkgs/commit/c33744dfa0356ef629d7c1bf11cc50c2f6d4c4e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c33744dfa0356ef629d7c1bf11cc50c2f6d4c4e3..pull/521687/head))
+Merge: [`1691d6a664b1cb7d87b425944c77656fbfa1d6f1`](https://github.com/NixOS/nixpkgs/commit/1691d6a664b1cb7d87b425944c77656fbfa1d6f1)
+
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/26056886014
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mustang
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mustang
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mustang
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mustang
