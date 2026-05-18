@@ -1,52 +1,35 @@
-From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
+From: "Nidhish Chauhan" <solemnsquire@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] berk76-tetris: init at 1.1.0
-Date: Mon, 18 May 2026 18:11:08 +0000
-Message-ID: <521659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add castorNova2
+Date: Mon, 18 May 2026 18:11:09 +0000
+Message-ID: <521659.patch.e0a1ee72af27@nixpkgs.nixlore.dev>
+In-Reply-To: <521659@nixpkgs.nixlore.dev>
+References: <521659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521659/commits/e0a1ee72af2796ba37c4b6f82664f6294f150665
 X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/380688
-
-Adds a package of [berk7-tetris](https://github.com/oldcompcz/tetris) which is and ASCII Art Tetris on terminal.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521659
-base-commit: f12b3df87983e846a0e74e4b47c8af9ae90f8ef2
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cb8b35d2f483..bda71b2ca18a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4542,6 +4542,12 @@
+     githubId = 53847249;
+     name = "Casey Avila";
+   };
++  castorNova2 = {
++    email = "solemnsquire@gmail.com";
++    github = "castorNova2";
++    githubId = 84083897;
++    name = "Nidhish Chauhan";
++  };
+   catap = {
+     email = "kirill@korins.ky";
+     github = "catap";
