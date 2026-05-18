@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-mcp: init at 3.0.0-beta.10
-Date: Fri, 15 May 2026 09:00:15 +0000
-Message-ID: <491453.c4458429190@nixpkgs.nixlore.dev>
-In-Reply-To: <491453@nixpkgs.nixlore.dev>
-References: <491453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] meowlnir: 26.01 -> 26.05
+Date: Mon, 18 May 2026 10:16:19 +0000
+Message-ID: <491155.c4476656951@nixpkgs.nixlore.dev>
+In-Reply-To: <491155@nixpkgs.nixlore.dev>
+References: <491155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491453#issuecomment-4458429190
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491155#issuecomment-4476656951
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Updated to v26.05
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6911
+https://mau.fi/blog/2026-05-mautrix-release/
+https://github.com/maunium/meowlnir/releases/v0.2605.0
