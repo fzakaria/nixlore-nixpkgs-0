@@ -1,27 +1,30 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
-Date: Mon, 18 May 2026 21:45:29 +0000
-Message-ID: <513841.rc3262386844@nixpkgs.nixlore.dev>
-In-Reply-To: <513841.patch.9834d15a6758@nixpkgs.nixlore.dev>
-References: <513841@nixpkgs.nixlore.dev> <513841.patch.9834d15a6758@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 21:46:03 +0000
+Message-ID: <513841.rc3262390537@nixpkgs.nixlore.dev>
+In-Reply-To: <513841.patch.3e93e86619f2@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev> <513841.patch.3e93e86619f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3262386844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3262390537
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tokenizers-cpp/package.nix b/pkgs/by-name/to/tokenizers-cpp/package.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/by-name/xr/xrt/package.nix b/pkgs/by-name/xr/xrt/package.nix
+> @@ -0,0 +1,122 @@
 > [...]
-> +    inherit tokenizers-c;
-> +  };
+> +    # Disable aiebu tests that reference the disabled utilities
+> +    substituteInPlace src/runtime_src/core/common/aiebu/CMakeLists.txt \
+> +      --replace-fail "add_subdirectory(test)" ""
+> +  '';
 > +
-> +  meta = {
-> +    description = "C++ wrapper for Hugging Face tokenizers with cross-platform support";
-> +    homepage = "https://github.com/mlc-ai/tokenizers-cpp";
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ ];
+> +  cmakeFlags = [
+> +    "-DXRT_NATIVE_BUILD=yes"
+> +    "-DXRT_SKIP_SUBMODULE_UPDATE=yes"
 
-Why not adding yourself to the maintainers?
+```suggestion
+    (lib.cmakeBool "XRT_NATIVE_BUILD" true)
+    (lib.cmakeBool "XRT_SKIP_SUBMODULE_UPDATE" true)
+```
