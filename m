@@ -1,17 +1,29 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghui: vendor package-lock.json and auto-regenerate via nix-update
-Date: Mon, 18 May 2026 15:09:49 +0000
-Message-ID: <518359.c4479016097@nixpkgs.nixlore.dev>
-In-Reply-To: <518359@nixpkgs.nixlore.dev>
-References: <518359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mustang-cli: init at 2.23.1
+Date: Mon, 18 May 2026 16:26:03 +0000
+Message-ID: <518374.rc3260461600@nixpkgs.nixlore.dev>
+In-Reply-To: <518374.patch.ec29e2cd792f@nixpkgs.nixlore.dev>
+References: <518374@nixpkgs.nixlore.dev> <518374.patch.ec29e2cd792f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518359#issuecomment-4479016097
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518374#discussion_r3260461600
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we vendor the lockfile in a way that lets the update script regenerate it? And will that work across OSes?
+> diff --git a/pkgs/by-name/mu/mustang-cli/package.nix b/pkgs/by-name/mu/mustang-cli/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +maven.buildMavenPackage {
+> +  inherit version;
+> +  pname = "mustang-cli";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ZUGFeRD";
+> +    repo = "mustangproject";
+> +    rev = "core-${version}";
 
-If so, let's do that please.
+```suggestion
+    tag = "core-${version}";
+```
