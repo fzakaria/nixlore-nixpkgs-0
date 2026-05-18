@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csmith: bump, fix darwin build
-Date: Mon, 18 May 2026 05:07:29 +0000
-Message-ID: <521441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csmith: bump, fix darwin build
+Date: Mon, 18 May 2026 05:07:30 +0000
+Message-ID: <521441.patch.14afe4bdd847@nixpkgs.nixlore.dev>
+In-Reply-To: <521441@nixpkgs.nixlore.dev>
+References: <521441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521441/commits/14afe4bdd847f4a1c79cab49485a0ceab50cdef9
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,47 @@ Content-Transfer-Encoding: 8bit
 Link: https://hydra.nixos.org/build/326966717
 ZHF: https://github.com/NixOS/nixpkgs/issues/516381
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521441
-base-commit: 1cd96e79de936d5b5d54c529d267138be1db9390
+ pkgs/by-name/cs/csmith/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/cs/csmith/package.nix b/pkgs/by-name/cs/csmith/package.nix
+index 80830a36167a..2e682f6d21e9 100644
+--- a/pkgs/by-name/cs/csmith/package.nix
++++ b/pkgs/by-name/cs/csmith/package.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  cmake,
+   m4,
+   makeWrapper,
+   libbsd,
+@@ -10,14 +11,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "csmith";
+-  version = "2.3.0";
++  version = "2.3.0-unstable-2026-03-01";
+ 
+-  src = fetchurl {
+-    url = "https://embed.cs.utah.edu/csmith/${pname}-${version}.tar.gz";
+-    sha256 = "1mb5zgixsyf86slggs756k8a5ddmj980md3ic9sa1y75xl5cqizj";
++  src = fetchFromGitHub {
++    owner = "csmith-project";
++    repo = "csmith";
++    rev = "0cdc710315cfee9035e22ef4363ca479270d1934";
++    hash = "sha256-m0xdGtccxGFMHFYRCultkEfMEs9ju8ccx7kZbxNTapE=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
++    cmake
+     m4
+     makeWrapper
+   ];
