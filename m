@@ -1,50 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.mini-media-player: 1.16.11 -> 1.6.12
-Date: Mon, 18 May 2026 19:50:05 +0000
-Message-ID: <521692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.mini-media-player: 1.16.11 -> 1.16.12
+Date: Mon, 18 May 2026 19:50:06 +0000
+Message-ID: <521692.patch.7c27202d6857@nixpkgs.nixlore.dev>
+In-Reply-To: <521692@nixpkgs.nixlore.dev>
+References: <521692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521692/commits/7c27202d6857cc691695c4e40b72c187f6688359
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/kalkih/mini-media-player/releases/tag/v1.16.12
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521692
-base-commit: a266e20576360367d2ef34d27b7b79be8c54daff
+ .../custom-lovelace-modules/mini-media-player/package.nix   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/package.nix
+index 5762e612c9fc..1b530d91e23c 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "mini-media-player";
+-  version = "1.16.11";
++  version = "1.16.12";
+ 
+   src = fetchFromGitHub {
+     owner = "kalkih";
+     repo = "mini-media-player";
+     rev = "v${version}";
+-    hash = "sha256-jbT+skF/WQmfPob6TZ7ff9mgnWvC9siE+WgFONXqGbw=";
++    hash = "sha256-hLQ8MHzBmvxqqgI18qmSePUOZBznCYg9cpHr/YcDHts=";
+   };
+ 
+-  npmDepsHash = "sha256-crF/KesvY5GvH14n9KrND5O7sJxsSV2Nbcod2stesvg=";
++  npmDepsHash = "sha256-gGOvBSHzBSl7eUpjuoddzZATL4GBluvbfxc8vjiZZgo=";
+ 
+   installPhase = ''
+     runHook preInstall
