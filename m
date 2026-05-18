@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsd: init at 3.0.0
-Date: Sun, 17 May 2026 11:27:40 +0000
-Message-ID: <498943.merged.1779017260@nixpkgs.nixlore.dev>
-In-Reply-To: <498943@nixpkgs.nixlore.dev>
-References: <498943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] helium: init at 0.20.3
+Date: Mon, 18 May 2026 16:16:58 +0000
+Message-ID: <498572.c4479609512@nixpkgs.nixlore.dev>
+In-Reply-To: <498572@nixpkgs.nixlore.dev>
+References: <498572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498943
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4479609512
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a98758b320db76df7dda4c3a10a8b521d6c101f.
+FWIW I've been daily driving https://github.com/penal-colony/helium-nix for the past 5 days without issues 👍🏽
