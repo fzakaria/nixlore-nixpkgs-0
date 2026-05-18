@@ -1,15 +1,23 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "JoePricey" <JoePricey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] qbz: 1.2.12 -> 1.2.13
-Date: Mon, 18 May 2026 18:54:02 +0000
-Message-ID: <521666.c4480904657@nixpkgs.nixlore.dev>
-In-Reply-To: <521666@nixpkgs.nixlore.dev>
-References: <521666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] nextcloud32: 32.0.8 -> 32.0.9, nextcloud33: 33.0.2 -> 33.0.3
+Date: Mon, 18 May 2026 18:54:03 +0000
+Message-ID: <521632.rc3261295336@nixpkgs.nixlore.dev>
+In-Reply-To: <521632.rc3261073139@nixpkgs.nixlore.dev>
+References: <521632@nixpkgs.nixlore.dev> <521632.rc3261073139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521666#issuecomment-4480904657
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521632#discussion_r3261295336
+X-GitHub-Login: JoePricey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/servers/nextcloud/packages/33.json b/pkgs/servers/nextcloud/packages/33.json
+> @@ -479,4 +479,4 @@
+>        "agpl"
+>      ]
+>    }
+> -}
+> +}
+
+Apologies. Overzealous formatter in my IDE and I wasn't careful adding. Should be fixed in both 32.json & 33.json.
