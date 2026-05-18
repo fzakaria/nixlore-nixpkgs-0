@@ -1,92 +1,68 @@
 From: "remix7531" <131352678+remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytanque: init at 0.2.2
-Date: Mon, 18 May 2026 11:20:18 +0000
-Message-ID: <521543.patch.30216efb5dd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocq-mcp: init at 0.2.1-unstable-2026-05-06
+Date: Mon, 18 May 2026 11:20:19 +0000
+Message-ID: <521543.patch.7aa3e407152e@nixpkgs.nixlore.dev>
 In-Reply-To: <521543@nixpkgs.nixlore.dev>
 References: <521543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521543/commits/30216efb5dd6d39de30085023f27aeb4f7eed07e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521543/commits/7aa3e407152ed5a10b2bc8f49555d38fb8479834
 X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python client for the Petanque JSON-RPC interface to coq-lsp.
+MCP server for Rocq/Coq proof development.
 ---
- .../python-modules/pytanque/default.nix       | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytanque/default.nix
+ pkgs/by-name/ro/rocq-mcp/package.nix | 42 ++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rocq-mcp/package.nix
 
-diff --git a/pkgs/development/python-modules/pytanque/default.nix b/pkgs/development/python-modules/pytanque/default.nix
+diff --git a/pkgs/by-name/ro/rocq-mcp/package.nix b/pkgs/by-name/ro/rocq-mcp/package.nix
 new file mode 100644
-index 000000000000..9c7b2696a8d2
+index 000000000000..0c44a7364d08
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytanque/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/ro/rocq-mcp/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  pythonOlder,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  requests,
-+  typing-extensions,
-+
-+  # tests
-+  pytestCheckHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "pytanque";
-+  version = "0.2.2";
++python3Packages.buildPythonApplication {
++  pname = "rocq-mcp";
++  version = "0.2.1-unstable-2026-05-06";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "LLM4Rocq";
-+    repo = "pytanque";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1Hae21BuMdE6MjRdiBO7fcsuS4HzahOdLLhynAUox3I=";
++    repo = "rocq-mcp";
++    rev = "612dec76009237e89c52a85bd29c10a75e712831";
++    hash = "sha256-UdlwMv+bceC0xLTL+5q2l+1gKYrs6ChKAb01fIC+7dU=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    requests
-+    typing-extensions
++  build-system = with python3Packages; [
++    setuptools
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = with python3Packages; [
++    fastmcp
++    psutil
++    pytanque
++  ];
 +
 +  # Tests require a running pet-server (Petanque/coq-lsp).
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "pytanque" ];
++  pythonImportsCheck = [ "rocq_mcp" ];
 +
 +  meta = {
-+    description = "Python client for the Petanque JSON-RPC interface to coq-lsp";
-+    homepage = "https://github.com/LLM4Rocq/pytanque";
++    description = "MCP server for Rocq/Coq proof development";
++    homepage = "https://github.com/LLM4Rocq/rocq-mcp";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ remix7531 ];
++    mainProgram = "rocq-mcp";
 +  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75a1ff10b2df..e132299299e9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15357,6 +15357,8 @@ self: super: with self; {
- 
-   pytankerkoenig = callPackage ../development/python-modules/pytankerkoenig { };
- 
-+  pytanque = callPackage ../development/python-modules/pytanque { };
-+
-   pytap2 = callPackage ../development/python-modules/pytap2 { };
- 
-   pytapo = callPackage ../development/python-modules/pytapo { };
++}
