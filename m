@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 2.2.3 -> 2.3.0
-Date: Mon, 18 May 2026 13:55:24 +0000
-Message-ID: <517401.merged.1779112524@nixpkgs.nixlore.dev>
-In-Reply-To: <517401@nixpkgs.nixlore.dev>
-References: <517401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] command-not-found: don't require lib.mkForce to set dbPath
+Date: Mon, 18 May 2026 14:05:38 +0000
+Message-ID: <517324.r4310860012@nixpkgs.nixlore.dev>
+In-Reply-To: <517324@nixpkgs.nixlore.dev>
+References: <517324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#pullrequestreview-4310860012
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22cb7cd39dc45d44e08d67a007c71bb0399798bc.
+Approved.
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
