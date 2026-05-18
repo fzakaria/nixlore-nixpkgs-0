@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Jojo4GH" <Jojo4GH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lacrosse-view: 1.1.1 -> 1.1.2
-Date: Mon, 18 May 2026 19:08:07 +0000
-Message-ID: <520876.merged.1779131287@nixpkgs.nixlore.dev>
-In-Reply-To: <520876@nixpkgs.nixlore.dev>
-References: <520876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nav: 1.5.0 -> 1.5.2
+Date: Mon, 18 May 2026 19:47:26 +0000
+Message-ID: <520991.r4313312048@nixpkgs.nixlore.dev>
+In-Reply-To: <520991@nixpkgs.nixlore.dev>
+References: <520991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520876
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520991#pullrequestreview-4313312048
+X-GitHub-Login: Jojo4GH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f93770b58496beea142b624095514bb649b7776e.
+Approved.
+
+Reviewed-by: Jojo4GH <Jojo4GH@users.noreply.github.com>
