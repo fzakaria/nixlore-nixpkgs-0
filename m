@@ -1,29 +1,29 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-documentserver: add document-{templates,formats}
-Date: Mon, 18 May 2026 13:50:20 +0000
-Message-ID: <521578.rc3259414744@nixpkgs.nixlore.dev>
-In-Reply-To: <521578.patch.e9c2b96139a4@nixpkgs.nixlore.dev>
-References: <521578@nixpkgs.nixlore.dev> <521578.patch.e9c2b96139a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: 3.1.0 -> 3.1.1
+Date: Mon, 18 May 2026 13:52:08 +0000
+Message-ID: <521566.c4478369071@nixpkgs.nixlore.dev>
+In-Reply-To: <521566@nixpkgs.nixlore.dev>
+References: <521566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521578#discussion_r3259414744
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521566#issuecomment-4478369071
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onlyoffice-documentserver/package.nix b/pkgs/by-name/on/onlyoffice-documentserver/package.nix
-> @@ -27,6 +27,14 @@ let
-> [...]
->      hash = "sha256-uN1L/4I7wrg0BqAAu3zdn8LqtdfJDAHnAMbCvzQnOvI=";
->    };
-> +  # This is required but not included in the submodules for some reason.
-> +  # https://github.com/ONLYOFFICE/server/blob/34adaeeb4cc1e032a5cf188924880a25546dc67c/Makefile#L81-L83
-> +  document-templates-src = fetchFromGitHub {
-> +    owner = "ONLYOFFICE";
-> +    repo = "document-templates";
-> +    tag = "v9.3.1.1";
+@chillcicada wants to merge this PR.
 
-perhaps go straight for 9.3.1.11?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
 
-(for `server` we follow the git worktree reference from `DocumentServer`, but at first there doesn't seem to be one for document-templates)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
