@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chess-tui: 2.5.1 -> 2.7.0
-Date: Mon, 18 May 2026 17:15:28 +0000
-Message-ID: <520781.c4480067620@nixpkgs.nixlore.dev>
-In-Reply-To: <520781@nixpkgs.nixlore.dev>
-References: <520781@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_musescore:_4.6.5_=E2=86=92_4.7.0?=
+Date: Mon, 18 May 2026 17:25:24 +0000
+Message-ID: <520710.c4480153191@nixpkgs.nixlore.dev>
+In-Reply-To: <520710@nixpkgs.nixlore.dev>
+References: <520710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520781#issuecomment-4480067620
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520710#issuecomment-4480153191
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ByteSudoer wants to merge this PR.
+Opened an upstream help issue for the macos build errors:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ByteSudoer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ByteSudoer is a maintainer of all touched packages on the master branch.
+- https://github.com/musescore/MuseScore/issues/33467
 
-:x: Pull Request could not be merged (#305350)
+In the worst case, if they won't reply and we won't fix it we should be able to apply the PR as is.
