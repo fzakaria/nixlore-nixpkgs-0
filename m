@@ -1,30 +1,19 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.langgraph-store-mongodb: 0.2.0 -> 0.3.0
-Date: Mon, 18 May 2026 15:49:46 +0000
-Message-ID: <521570.c4479383197@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 15:49:47 +0000
+Message-ID: <521570.r4311678925@nixpkgs.nixlore.dev>
 In-Reply-To: <521570@nixpkgs.nixlore.dev>
 References: <521570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521570#issuecomment-4479383197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521570#pullrequestreview-4311678925
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 521570`
-Commit: `078e2e0b1e27ab140f5bc1e9b412835c2c3148d7`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
