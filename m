@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] kibot: init at 1.8.5
-Date: Mon, 18 May 2026 21:09:55 +0000
-Message-ID: <505852.rc3262168535@nixpkgs.nixlore.dev>
-In-Reply-To: <505852.patch.381c2d9d1fc0@nixpkgs.nixlore.dev>
-References: <505852@nixpkgs.nixlore.dev> <505852.patch.381c2d9d1fc0@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 21:10:45 +0000
+Message-ID: <505852.rc3262173491@nixpkgs.nixlore.dev>
+In-Reply-To: <505852.patch.b9838f928c64@nixpkgs.nixlore.dev>
+References: <505852@nixpkgs.nixlore.dev> <505852.patch.b9838f928c64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852#discussion_r3262168535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852#discussion_r3262173491
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kiauto/default.nix b/pkgs/development/python-modules/kiauto/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix b/pkgs/by-name/in/interactive-html-bom-inti-cmnb/package.nix
+> @@ -0,0 +1,64 @@
 > [...]
 > +
-> +  build-system = [ setuptools ];
+> +  buildPhase = ''
+> +    python setup.py build
+> +  '';
 > +
-> +  dependencies = [
-> +    xvfbwrapper
-> +    psutil
-> +    kicad9Pkg
-> +    kicad9
+> +  installPhase = ''
+> +    python setup.py install --prefix=$out
+> +  '';
 
-That looks odd but might be correct, I am not sure.
+Why do we need to overwrite the default phases here?
