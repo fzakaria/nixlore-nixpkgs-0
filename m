@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopls: 0.21.1 -> 0.22.0
-Date: Mon, 18 May 2026 23:48:10 +0000
-Message-ID: <521763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopls: 0.21.1 -> 0.22.0
+Date: Mon, 18 May 2026 23:48:11 +0000
+Message-ID: <521763.patch.b31b0b70118b@nixpkgs.nixlore.dev>
+In-Reply-To: <521763@nixpkgs.nixlore.dev>
+References: <521763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521763/commits/b31b0b70118b7b50952e574b67c02353b6ad3665
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/golang/tools/compare/gopls/v0.21.1...gopls/v0.22.0
 
 Changelog: https://github.com/golang/tools/releases/tag/gopls/v0.22.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521763
-base-commit: 95fd4dc6976cd1f850c513c042699efd7f54caff
+ pkgs/by-name/go/gopls/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/gopls/package.nix b/pkgs/by-name/go/gopls/package.nix
+index c097a90c3341..d2553b063e58 100644
+--- a/pkgs/by-name/go/gopls/package.nix
++++ b/pkgs/by-name/go/gopls/package.nix
+@@ -11,17 +11,17 @@
+ 
+ buildGoLatestModule (finalAttrs: {
+   pname = "gopls";
+-  version = "0.21.1";
++  version = "0.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "tools";
+     tag = "gopls/v${finalAttrs.version}";
+-    hash = "sha256-D/HBqFy5pNSOhMxx/G102HuL+l+oPljsG8rPNLZjUCs=";
++    hash = "sha256-JO3FHKBjAGPPuVvrgdc4RZJreiPHbZp+4RwiZubusVg=";
+   };
+ 
+   modRoot = "gopls";
+-  vendorHash = "sha256-hT0rvmTyniUdZx1ZVd80nJgsWUpOMKkb9VaCAlKM4lk=";
++  vendorHash = "sha256-mZvjoEgVZ5iNTiduLEC3Oy4RCcxEdVlN6a0Us47IdIQ=";
+ 
+   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
+   ldflags = [ "-X main.version=v${finalAttrs.version}" ];
