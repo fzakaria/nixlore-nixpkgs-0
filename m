@@ -1,103 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.spotapi: init at 1.2.7
-Date: Mon, 18 May 2026 05:51:20 +0000
-Message-ID: <521452.patch.9ffdbb9971e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.spotipyfree: init at 1.5.0
+Date: Mon, 18 May 2026 05:51:21 +0000
+Message-ID: <521452.patch.530df7f631da@nixpkgs.nixlore.dev>
 In-Reply-To: <521452@nixpkgs.nixlore.dev>
 References: <521452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521452/commits/9ffdbb9971e37328d033e0ed5768ad6ed655da47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521452/commits/530df7f631da6b539e6da656ab38cc9df108bae0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spotapi/default.nix        | 64 +++++++++++++++++++
+ .../python-modules/spotipyfree/default.nix    | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/spotapi/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spotipyfree/default.nix
 
-diff --git a/pkgs/development/python-modules/spotapi/default.nix b/pkgs/development/python-modules/spotapi/default.nix
+diff --git a/pkgs/development/python-modules/spotipyfree/default.nix b/pkgs/development/python-modules/spotipyfree/default.nix
 new file mode 100644
-index 000000000000..77f379bca7aa
+index 000000000000..11a0aec1df39
 --- /dev/null
-+++ b/pkgs/development/python-modules/spotapi/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/spotipyfree/default.nix
+@@ -0,0 +1,39 @@
 +{
-+  beautifulsoup4,
 +  buildPythonPackage,
-+  colorama,
 +  fetchPypi,
 +  lib,
-+  pillow,
 +  pymongo,
-+  pyotp,
-+  readerwriterlock,
-+  redis,
-+  requests,
 +  setuptools,
-+  tls-client,
-+  typing-extensions,
-+  validators,
-+  websockets,
++  spotapi,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "spotapi";
-+  version = "1.2.7";
++  pname = "spotipyfree";
++  version = "1.5.0";
 +  pyproject = true;
 +
 +  # no tags on GitHub
 +  src = fetchPypi {
 +    inherit (finalAttrs) pname version;
-+    hash = "sha256-x4UA65A4UvxqlDN5upHsPPa5yv8gKZw3kqLou/1xVtY=";
++    hash = "sha256-MwqdvhpMWjGlH8mB2yGUWPghNLllUcbZ6jZjpftpYRk=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    beautifulsoup4
-+    colorama
-+    pillow
-+    pyotp
-+    readerwriterlock
-+    requests
-+    tls-client
-+    typing-extensions
-+    validators
-+  ]
-+  # optional dependencies are always imported
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++    pymongo
++    spotapi
++  ];
 +
-+  optional-dependencies = {
-+    pymongo = [ pymongo ];
-+    redis = [ redis ];
-+    websocket = [ websockets ];
-+  };
++  pythonImportsCheck = [ "SpotipyFree" ];
 +
-+  pythonImportsCheck = [ "spotapi" ];
-+
-+  # upstream has no unit tests
++  # upstream has no tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Python wrapper for the public & private Spotify API";
-+    homepage = "https://github.com/Aran404/SpotAPI";
-+    license = lib.licenses.gpl3Only;
++    description = "Spotipy-compatible wrapper using SpotAPI";
++    homepage = "https://github.com/TzurSoffer/spotipyFree";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83b3268d35ec..512b3b292241 100644
+index 512b3b292241..4b92cf472b74 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18563,6 +18563,8 @@ self: super: with self; {
- 
-   splunk-sdk = callPackage ../development/python-modules/splunk-sdk { };
- 
-+  spotapi = callPackage ../development/python-modules/spotapi { };
-+
-   spotifyaio = callPackage ../development/python-modules/spotifyaio { };
+@@ -18569,6 +18569,8 @@ self: super: with self; {
  
    spotipy = callPackage ../development/python-modules/spotipy { };
+ 
++  spotipyfree = callPackage ../development/python-modules/spotipyfree { };
++
+   spsdk = callPackage ../development/python-modules/spsdk { };
+ 
+   spsdk-mcu-link = callPackage ../development/python-modules/spsdk-mcu-link { };
