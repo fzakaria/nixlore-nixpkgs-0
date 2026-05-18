@@ -1,41 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-22 -> 7.1.2-23
-Date: Mon, 18 May 2026 17:35:34 +0000
-Message-ID: <521646.patch.151051dc5206@nixpkgs.nixlore.dev>
-In-Reply-To: <521646@nixpkgs.nixlore.dev>
-References: <521646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tauon: 9.1.3 -> 10.0.1
+Date: Mon, 18 May 2026 17:36:12 +0000
+Message-ID: <521640.c4480227795@nixpkgs.nixlore.dev>
+In-Reply-To: <521640@nixpkgs.nixlore.dev>
+References: <521640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521646/commits/151051dc52067d1a704d212bcf6d7fc202e4fa3a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521640#issuecomment-4480227795
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-22...7.1.2-23
+## `nixpkgs-review` result
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521640`
+Commit: `39809106f155d58124586dd1af9f11ea562ec975`
+
 ---
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index 6899856ca0ac..bbf070eaac05 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -88,13 +88,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-22";
-+  version = "7.1.2-23";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-ogXN+PrWQHlQF2B+KEWIYrc6DFQ1ZuvhAHEYt90Kw+o=";
-+    hash = "sha256-zYk75q+EyWq5g/AHFU6v8a7gye0aDAEe/ZZvjqR9ZTc=";
-   };
- 
-   outputs = [
+  :white_check_mark: 1 package built:
+
+- tauon
