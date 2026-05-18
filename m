@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.19.5 -> 0.19.6
-Date: Mon, 18 May 2026 16:12:57 +0000
-Message-ID: <521381.merged.1779120777@nixpkgs.nixlore.dev>
-In-Reply-To: <521381@nixpkgs.nixlore.dev>
-References: <521381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
+Date: Mon, 18 May 2026 16:12:59 +0000
+Message-ID: <521373.rc3260389164@nixpkgs.nixlore.dev>
+In-Reply-To: <521373.patch.a03c2ddc0f4f@nixpkgs.nixlore.dev>
+References: <521373@nixpkgs.nixlore.dev> <521373.patch.a03c2ddc0f4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521381
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#discussion_r3260389164
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9a2f2a5c1046114cb43c4a6b81b5470b6e8a09e.
+> diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+> @@ -68,15 +62,19 @@ buildPythonPackage rec {
+>    nativeCheckInputs = [
+>      cloudpickle
+>      dirty-equals
+> +    hypothesis
+> +    (inline-snapshot.overridePythonAttrs { doCheck = false; })
+
+I thought we were no longer allowed to overrideAttrs and the like? Should we just move the tests of inline-snapshot to passthru?
