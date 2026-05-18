@@ -1,52 +1,54 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] various(pkgs/data/fonts): use `installFonts`
-Date: Mon, 18 May 2026 15:52:06 +0000
-Message-ID: <521626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] liberation_ttf: use installFonts hook
+Date: Mon, 18 May 2026 15:52:07 +0000
+Message-ID: <521626.patch.39f7e919f2e2@nixpkgs.nixlore.dev>
+In-Reply-To: <521626@nixpkgs.nixlore.dev>
+References: <521626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521626/commits/39f7e919f2e29d9d0965d2898535a399cdd8d5c1
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-only changed the least crazy/specific ones
-
-upd: just realized there's a tracker at #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521626
-base-commit: fdccec115599f476209d125b79f219fcea669be4
+ pkgs/data/fonts/liberation-fonts/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/data/fonts/liberation-fonts/default.nix b/pkgs/data/fonts/liberation-fonts/default.nix
+index bf211347e022..6a13ca682586 100644
+--- a/pkgs/data/fonts/liberation-fonts/default.nix
++++ b/pkgs/data/fonts/liberation-fonts/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   fontforge,
++  installFonts,
+   python3,
+ }:
+ let
+@@ -10,6 +11,7 @@ let
+ 
+   commonNativeBuildInputs = [
+     fontforge
++    installFonts
+     python3
+   ];
+   common =
+@@ -34,12 +36,14 @@ let
+       inherit nativeBuildInputs postPatch;
+ 
+       installPhase = ''
+-        find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
++        runHook preInstall
+ 
+         for i in ${toString docsToInstall}; do
+           # not all docs exist in all versions
+           install -m444 -Dt $out/share/doc/${pname}-${version} $i || true
+         done
++
++        runHook postInstall
+       '';
+ 
+       meta = {
