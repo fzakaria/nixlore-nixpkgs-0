@@ -1,15 +1,19 @@
-From: "ferguscollins" <ferguscollins@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro: add melonDS DS core
-Date: Mon, 18 May 2026 15:08:41 +0000
-Message-ID: <521417.closed.1779116921@nixpkgs.nixlore.dev>
-In-Reply-To: <521417@nixpkgs.nixlore.dev>
-References: <521417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF-xen: init
+Date: Mon, 18 May 2026 15:26:48 +0000
+Message-ID: <521333.r4311501982@nixpkgs.nixlore.dev>
+In-Reply-To: <521333@nixpkgs.nixlore.dev>
+References: <521333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521417
-X-GitHub-Login: ferguscollins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521333#pullrequestreview-4311501982
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+This diff looks fine to me.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
