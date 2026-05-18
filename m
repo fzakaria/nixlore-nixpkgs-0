@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linear: init at 1.30.2
-Date: Mon, 18 May 2026 22:38:13 +0000
-Message-ID: <521092.c4482869254@nixpkgs.nixlore.dev>
-In-Reply-To: <521092@nixpkgs.nixlore.dev>
-References: <521092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolibarr: 23.0.2 -> 23.0.3
+Date: Mon, 18 May 2026 22:49:18 +0000
+Message-ID: <521396.r4314500503@nixpkgs.nixlore.dev>
+In-Reply-To: <521396@nixpkgs.nixlore.dev>
+References: <521396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521092#issuecomment-4482869254
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521396#pullrequestreview-4314500503
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6928
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
