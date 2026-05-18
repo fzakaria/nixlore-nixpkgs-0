@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clash-verge: relax `checkReversePath` in TUN mode
-Date: Mon, 18 May 2026 11:42:56 +0000
-Message-ID: <517118.c4477314555@nixpkgs.nixlore.dev>
-In-Reply-To: <517118@nixpkgs.nixlore.dev>
-References: <517118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 2.2.3 -> 2.3.0
+Date: Mon, 18 May 2026 13:20:35 +0000
+Message-ID: <517401.r4310503362@nixpkgs.nixlore.dev>
+In-Reply-To: <517401@nixpkgs.nixlore.dev>
+References: <517401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517118#issuecomment-4477314555
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517401#pullrequestreview-4310503362
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3024
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
