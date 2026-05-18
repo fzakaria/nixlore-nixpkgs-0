@@ -1,30 +1,30 @@
 From: "Noon van der Silk" <noonsilk+-noonsilk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.dagster: init at 1.13.5
-Date: Mon, 18 May 2026 14:45:53 +0000
-Message-ID: <521607.patch.7e9750404f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.dagster-cloud-cli: init at 1.13.5
+Date: Mon, 18 May 2026 14:45:54 +0000
+Message-ID: <521607.patch.172e485139f1@nixpkgs.nixlore.dev>
 In-Reply-To: <521607@nixpkgs.nixlore.dev>
 References: <521607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521607/commits/7e9750404f58c35752cee66c6f87ddfaa6041902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521607/commits/172e485139f17fb0ad296530218c6f3dd2c1d6ad
 X-GitHub-Login: silky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cloud-native orchestrator for data pipelines.
+Command-line interface for Dagster+ Cloud.
 ---
- .../python-modules/dagster/default.nix        | 113 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 115 insertions(+)
- create mode 100644 pkgs/development/python-modules/dagster/default.nix
+ .../dagster-cloud-cli/default.nix             | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dagster-cloud-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/dagster/default.nix b/pkgs/development/python-modules/dagster/default.nix
+diff --git a/pkgs/development/python-modules/dagster-cloud-cli/default.nix b/pkgs/development/python-modules/dagster-cloud-cli/default.nix
 new file mode 100644
-index 000000000000..3d3497939dd1
+index 000000000000..eb0e9ea23291
 --- /dev/null
-+++ b/pkgs/development/python-modules/dagster/default.nix
-@@ -0,0 +1,113 @@
++++ b/pkgs/development/python-modules/dagster-cloud-cli/default.nix
+@@ -0,0 +1,74 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,37 +33,22 @@ index 000000000000..3d3497939dd1
 +  pythonOlder,
 +
 +  hatchling,
++  setuptools,
 +
-+  alembic,
-+  antlr4-python3-runtime,
 +  click,
-+  coloredlogs,
-+  dagster-pipes,
 +  dagster-shared,
-+  docstring-parser,
-+  filelock,
-+  grpcio,
-+  grpcio-health-checking,
++  github3-py,
 +  jinja2,
-+  protobuf,
-+  python-dotenv,
-+  pytz,
++  packaging,
++  pyyaml,
++  questionary,
 +  requests,
-+  rich,
-+  six,
-+  sqlalchemy,
-+  structlog,
-+  tabulate,
-+  tomli,
-+  toposort,
-+  tqdm,
-+  tzdata,
-+  universal-pathlib,
-+  watchdog,
++  typer,
++  validators,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "dagster";
++  pname = "dagster-cloud-cli";
 +  version = "1.13.5";
 +  pyproject = true;
 +
@@ -76,51 +61,27 @@ index 000000000000..3d3497939dd1
 +    hash = "sha256-I/yve9ztaaV9AXnWkocFplgrhxCm6KI7bd/W9TawQOM=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/python_modules/dagster";
++  sourceRoot = "${finalAttrs.src.name}/python_modules/libraries/dagster-cloud-cli";
 +
 +  build-system = [ hatchling ];
 +
-+  # Upstream's caps are tighter than nixpkgs' current versions:
-+  # coloredlogs<=14.0 (nixpkgs ships 15.x) and protobuf<7 (nixpkgs ships 7.x).
-+  pythonRelaxDeps = [
-+    "coloredlogs"
-+    "protobuf"
-+  ];
-+
 +  dependencies = [
-+    alembic
-+    antlr4-python3-runtime
 +    click
-+    coloredlogs
-+    dagster-pipes
 +    dagster-shared
-+    docstring-parser
-+    filelock
-+    grpcio
-+    grpcio-health-checking
++    github3-py
 +    jinja2
-+    protobuf
-+    python-dotenv
-+    pytz
++    packaging
++    pyyaml
++    questionary
 +    requests
-+    rich
-+    six
-+    sqlalchemy
-+    structlog
-+    tabulate
-+    tomli
-+    toposort
-+    tqdm
-+    tzdata
-+    universal-pathlib
-+    watchdog
++    setuptools
++    typer
++    validators
 +  ];
 +
-+  # FIXME: upstream test suite needs a full monorepo checkout and many extras;
-+  # rely on pythonImportsCheck for smoke testing.
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "dagster" ];
++  pythonImportsCheck = [ "dagster_cloud_cli" ];
 +
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [
@@ -130,23 +91,23 @@ index 000000000000..3d3497939dd1
 +  };
 +
 +  meta = {
-+    description = "Cloud-native orchestrator for data pipelines";
++    description = "Command-line interface for Dagster+ Cloud";
 +    homepage = "https://github.com/dagster-io/dagster";
 +    changelog = "https://github.com/dagster-io/dagster/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ silky ];
-+    mainProgram = "dagster";
++    mainProgram = "dagster-cloud";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71291968410e..9a63d4faa8ec 100644
+index 9a63d4faa8ec..b3ae5cb65543 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3549,6 +3549,8 @@ self: super: with self; {
+@@ -3551,6 +3551,8 @@ self: super: with self; {
  
-   daff = callPackage ../development/python-modules/daff { };
+   dagster = callPackage ../development/python-modules/dagster { };
  
-+  dagster = callPackage ../development/python-modules/dagster { };
++  dagster-cloud-cli = callPackage ../development/python-modules/dagster-cloud-cli { };
 +
    dagster-pipes = callPackage ../development/python-modules/dagster-pipes { };
  
