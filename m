@@ -1,19 +1,79 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bash: Reset title bar only for interactive shells
-Date: Mon, 18 May 2026 19:45:58 +0000
-Message-ID: <521688.r4313299176@nixpkgs.nixlore.dev>
-In-Reply-To: <521688@nixpkgs.nixlore.dev>
-References: <521688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bincopy: 20.1.0 -> 20.1.1
+Date: Mon, 18 May 2026 19:46:40 +0000
+Message-ID: <521690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521688#pullrequestreview-4313299176
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521690
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+* Closes #497836, resolves the merge conflict
+* [Upstream diff](https://github.com/eerimoq/bincopy/compare/20.1.0...20.1.1)
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+## Things done
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `e304ad2dbba93206ec536a848965c5b6b76d9738`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bincopy
+- python313Packages.bincopy.dist
+- python314Packages.bincopy
+- python314Packages.bincopy.dist
+
+spsdk currently fails due to pytest-notebook failing, see [Hydra](https://hydra.nixos.org/build/328961191).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521690
+base-commit: a266e20576360367d2ef34d27b7b79be8c54daff
