@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "onatustun" <onatustun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clarifai-grpc: 12.4.0 -> 12.4.1
-Date: Mon, 18 May 2026 20:23:09 +0000
-Message-ID: <521086.merged.1779135789@nixpkgs.nixlore.dev>
-In-Reply-To: <521086@nixpkgs.nixlore.dev>
-References: <521086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spell-cli: init at 0-unstable-2026-05-17
+Date: Mon, 18 May 2026 20:26:33 +0000
+Message-ID: <521276.c4481806149@nixpkgs.nixlore.dev>
+In-Reply-To: <521276@nixpkgs.nixlore.dev>
+References: <521276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521086
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521276#issuecomment-4481806149
+X-GitHub-Login: onatustun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as added3564dd660328cb661f401b74a46d743330e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521276`
+Commit: `3b6248d675f92f692debe88261cad6300e8142bb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spell-cli
