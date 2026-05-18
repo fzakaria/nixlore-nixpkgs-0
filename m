@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-xapp: 3.0.2 -> 3.0.3
-Date: Mon, 18 May 2026 22:29:31 +0000
-Message-ID: <521673.merged.1779143371@nixpkgs.nixlore.dev>
-In-Reply-To: <521673@nixpkgs.nixlore.dev>
-References: <521673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aurulent-sans: migration to installFonts
+Date: Mon, 18 May 2026 22:29:34 +0000
+Message-ID: <521735.c4482796436@nixpkgs.nixlore.dev>
+In-Reply-To: <521735@nixpkgs.nixlore.dev>
+References: <521735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521673
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521735#issuecomment-4482796436
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 762ebf5a1b8ab2791f7e91da86e94e7db0928b89.
+Note: moves fonts into `opentype` directory:
+```
+│   --- result-local/share
+├── +++ result-remote/share
+│ │   --- result-local/share/fonts
+│ ├── +++ result-remote/share/fonts
+│ │ ├── file list
+│ │ │ @@ -1,4 +1 @@
+│ │ │ -AurulentSans-Bold.otf
+│ │ │ -AurulentSans-BoldItalic.otf
+│ │ │ -AurulentSans-Italic.otf
+│ │ │ -AurulentSans-Regular.otf
+│ │ │ +opentype
+```
