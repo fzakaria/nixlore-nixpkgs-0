@@ -1,50 +1,38 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] util-linux: 2.42 -> 2.42.1
-Date: Mon, 18 May 2026 14:19:56 +0000
-Message-ID: <521603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix: remove util-linux test special-casing
+Date: Mon, 18 May 2026 14:19:57 +0000
+Message-ID: <521603.patch.a74e4f1c48e2@nixpkgs.nixlore.dev>
+In-Reply-To: <521603@nixpkgs.nixlore.dev>
+References: <521603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521603/commits/a74e4f1c48e260b21410ca0143797b944f5eb9cf
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bugfix release allowing us to drop patches. Tested util-linuxMinimal and util-linux on the darwin community builder with a cherry-pick, pkgsMusl, and the normal pkgs set.
-
-Changelog: https://lore.kernel.org/util-linux/dryjs4vfzzysrhuxa4khf7frezdmouv6ys5nqsx7u46nvk4mg6@z4o37akcrh6y/T/#u
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixed-by: https://lore.kernel.org/util-linux/dryjs4vfzzysrhuxa4khf7frezdmouv6ys5nqsx7u46nvk4mg6@z4o37akcrh6y/T/#u
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521603
-base-commit: f25f9861cdac5b2202d3c99ebdc002bc87cf6d2a
+ .../nix/modular/tests/functional/package.nix              | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/modular/tests/functional/package.nix b/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
+index b8bf89d99f7f..597c89f08c4d 100644
+--- a/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
++++ b/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
+@@ -73,14 +73,6 @@ mkMesonDerivation (finalAttrs: {
+       echo $PWD | grep tests/functional
+     '';
+ 
+-  # Test contains invocation of `script` broken by util-linux regression:
+-  # https://github.com/util-linux/util-linux/commit/70507ab9eaed10b8dd77b77d4ea25c11ee726bed
+-  preCheck =
+-    assert util-linux.version == "2.42";
+-    ''
+-      echo "exit 77" > ../json.sh
+-    '';
+-
+   mesonCheckFlags = [
+     "--print-errorlogs"
+   ];
