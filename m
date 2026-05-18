@@ -1,31 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trio-asyncio: 0.15.0 -> 0.16.0
-Date: Mon, 18 May 2026 05:56:21 +0000
-Message-ID: <521446.c4474795306@nixpkgs.nixlore.dev>
-In-Reply-To: <521446@nixpkgs.nixlore.dev>
-References: <521446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.29.7 -> 1.30.0
+Date: Mon, 18 May 2026 05:57:30 +0000
+Message-ID: <521421.c4474800049@nixpkgs.nixlore.dev>
+In-Reply-To: <521421@nixpkgs.nixlore.dev>
+References: <521421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521446#issuecomment-4474795306
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521421#issuecomment-4474800049
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi @drupol sorry for troubling you again, merge bot doesn't seem to trigger, please review and merge.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521446`
-Commit: `75f73363257c449f777341c013e9e29449806e84`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pytest-aio
-- python313Packages.returns
-- python313Packages.solarlog-cli
-- python313Packages.trio-asyncio
-- yutto
+Note: the failures on darwin are not real failures. they just can't run nixos tests.
