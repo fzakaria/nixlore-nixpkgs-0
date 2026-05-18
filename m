@@ -1,17 +1,34 @@
-From: "singhc7" <singhc7@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apftool-rs: 0-unstable-2024-01-05 -> 1.2.3
-Date: Mon, 18 May 2026 00:07:08 +0000
-Message-ID: <518486.rc3255712002@nixpkgs.nixlore.dev>
-In-Reply-To: <518486.rc3253438462@nixpkgs.nixlore.dev>
-References: <518486@nixpkgs.nixlore.dev> <518486.rc3253438462@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 00:15:07 +0000
+Message-ID: <518486.c4472959607@nixpkgs.nixlore.dev>
+In-Reply-To: <518486@nixpkgs.nixlore.dev>
+References: <518486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518486#discussion_r3255712002
-X-GitHub-Login: singhc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518486#issuecomment-4472959607
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apftool-rs/package.nix b/pkgs/by-name/ap/apftool-rs/package.nix
+## `nixpkgs-review` result
 
-Done in [1843ab1](https://github.com/NixOS/nixpkgs/commit/1843ab145fff53e058eaad07e96c4a54758d0980)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518486`
+Commit: `1843ab145fff53e058eaad07e96c4a54758d0980`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apftool-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apftool-rs
