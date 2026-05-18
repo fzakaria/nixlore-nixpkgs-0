@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textnets: 0.10.4 -> 0.10.5
-Date: Mon, 18 May 2026 20:49:18 +0000
-Message-ID: <521573.r4313788115@nixpkgs.nixlore.dev>
-In-Reply-To: <521573@nixpkgs.nixlore.dev>
-References: <521573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbom-utility: 0.18.1 -> 0.19.0
+Date: Mon, 18 May 2026 20:49:57 +0000
+Message-ID: <521581.r4313793115@nixpkgs.nixlore.dev>
+In-Reply-To: <521581@nixpkgs.nixlore.dev>
+References: <521581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521573#pullrequestreview-4313788115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521581#pullrequestreview-4313793115
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
