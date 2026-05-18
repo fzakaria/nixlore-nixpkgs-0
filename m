@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spotdl: 4.4.4 -> 4.5.0
-Date: Mon, 18 May 2026 16:03:55 +0000
-Message-ID: <521452.rc3260335156@nixpkgs.nixlore.dev>
-In-Reply-To: <521452.patch.9ffdbb9971e3@nixpkgs.nixlore.dev>
-References: <521452@nixpkgs.nixlore.dev> <521452.patch.9ffdbb9971e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
+Date: Mon, 18 May 2026 16:05:50 +0000
+Message-ID: <521373.rc3260347447@nixpkgs.nixlore.dev>
+In-Reply-To: <521373.patch.3ca34d25fce6@nixpkgs.nixlore.dev>
+References: <521373@nixpkgs.nixlore.dev> <521373.patch.3ca34d25fce6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521452#discussion_r3260335156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#discussion_r3260347447
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spotapi/default.nix b/pkgs/development/python-modules/spotapi/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+> @@ -3,14 +3,22 @@
 > [...]
-> +    pyotp
-> +    readerwriterlock
-> +    requests
-> +    tls-client
-> +    typing-extensions
-> +    validators
-> +  ]
-> +  # optional dependecnies are always imported
+>    cargo,
+>    gitMinimal,
+>    nix-prefetch-git,
+>    cacert,
+>  }:
+>  
+>  let
+> +  python = python3.override {
 
-```suggestion
-  # optional dependencies are always imported
-```
+Would be good to also add the commit message as a comment here
