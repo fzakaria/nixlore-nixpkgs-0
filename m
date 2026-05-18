@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.29.7 -> 1.30.0
-Date: Mon, 18 May 2026 06:07:08 +0000
-Message-ID: <521421.c4474844164@nixpkgs.nixlore.dev>
-In-Reply-To: <521421@nixpkgs.nixlore.dev>
-References: <521421@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_llvmPackages=5Fgit:_23.0.0?= =?utf-8?q?-unstable-2026-05-10_->_23.0.0-unstable-2026-=E2=80=A6?=
+Date: Mon, 18 May 2026 06:07:18 +0000
+Message-ID: <521453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521421#issuecomment-4474844164
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to disable the tests for Darwin ? This would reduce the amount of failures on Hydra at some point.
+Bot-based backport to `release-25.11`, triggered by a label in #521428.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521453
+base-commit: d6e752208fbf4acdc3cbf6dc55945bb697f604c2
