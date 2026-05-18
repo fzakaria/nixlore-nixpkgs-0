@@ -1,52 +1,84 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "blenderfreaky" <blenderfreaky@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mustang: init at 2.23.0
-Date: Mon, 18 May 2026 19:40:03 +0000
-Message-ID: <521687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mustang: init at 2.23.0
+Date: Mon, 18 May 2026 19:40:04 +0000
+Message-ID: <521687.patch.c33744dfa035@nixpkgs.nixlore.dev>
+In-Reply-To: <521687@nixpkgs.nixlore.dev>
+References: <521687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521687/commits/c33744dfa0356ef629d7c1bf11cc50c2f6d4c4e3
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Mustang, a FOSS library and CLI written in Java, for working with EU electronic invoices (Factur-X/ZUGFeRD, UNCEFACT/CII XRechnung, which are slowly being made mandatory for invoices in the EU)
-
-https://github.com/ZUGFeRD/mustangproject
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521687
-base-commit: a266e20576360367d2ef34d27b7b79be8c54daff
+ pkgs/by-name/mu/mustang/package.nix | 59 +++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/mu/mustang/package.nix
+
+diff --git a/pkgs/by-name/mu/mustang/package.nix b/pkgs/by-name/mu/mustang/package.nix
+new file mode 100644
+index 000000000000..db4738a333f1
+--- /dev/null
++++ b/pkgs/by-name/mu/mustang/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  fetchFromGitHub,
++  maven,
++  makeWrapper,
++  stripJavaArchivesHook,
++  jre,
++}:
++maven.buildMavenPackage (finalAttrs: {
++  pname = "mustang";
++  version = "2.23.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "ZUGFeRD";
++    repo = "mustangproject";
++    tag = "core-${finalAttrs.version}";
++    hash = "sha256-c9bj0aPS49xEPWCe/0jtRTnRwrP4BXypCPvjn3+LGyU=";
++  };
++
++  # The pom at the 2.23 tag wasn't updated, so patch it manually to actually match the version
++  postPatch = ''
++    substituteInPlace pom.xml library/pom.xml validator/pom.xml Mustang-CLI/pom.xml \
++      --replace-fail 2.22.1-SNAPSHOT ${finalAttrs.version}
++  '';
++
++  mvnHash = "sha256-ekSgGKY3OMFAEM3bNByBXrU3tpbDcbJ0fmCTRz7NIkA=";
++
++  nativeBuildInputs = [
++    makeWrapper
++    stripJavaArchivesHook
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 Mustang-CLI/target/Mustang-CLI-${finalAttrs.version}.jar $out/share/java/Mustang-CLI.jar
++    install -Dm644 library/target/library-${finalAttrs.version}.jar $out/share/java/library.jar
++    install -Dm644 validator/target/validator-${finalAttrs.version}.jar $out/share/java/validator.jar
++
++    makeWrapper ${jre}/bin/java $out/bin/mustang \
++      --argv0 Mustang \
++      --add-flags "-jar $out/share/java/Mustang-CLI.jar"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Open-source Java library and CLI for ZUGFeRD/Factur-X/XRechnung electronic invoices";
++    homepage = "https://www.mustangproject.org/";
++    changelog = "https://github.com/ZUGFeRD/mustangproject/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    mainProgram = "mustang";
++    maintainers = with lib.maintainers; [ kilyanni ];
++    inherit (jre.meta) platforms;
++  };
++})
