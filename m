@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 2.2.17 -> 2.3.9
-Date: Mon, 18 May 2026 16:08:13 +0000
-Message-ID: <521448.c4479543610@nixpkgs.nixlore.dev>
-In-Reply-To: <521448@nixpkgs.nixlore.dev>
-References: <521448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
+Date: Mon, 18 May 2026 16:09:16 +0000
+Message-ID: <521373.rc3260367122@nixpkgs.nixlore.dev>
+In-Reply-To: <521373.patch.95dd19e324a1@nixpkgs.nixlore.dev>
+References: <521373@nixpkgs.nixlore.dev> <521373.patch.95dd19e324a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521448#issuecomment-4479543610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#discussion_r3260367122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/mako/default.nix b/pkgs/development/python-modules/mako/default.nix
+> @@ -20,19 +20,19 @@
+> [...]
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "sqlalchemy";
+>      repo = "mako";
+> -    tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+> -    hash = "sha256-lxGlYyKbrDpr2LHcsqTow+s2l8+g+63M5j8xJt++tGo=";
+> +    tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sarahec is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+    tag = "rel_${lib.replaceString "." "_" finalAttrs.version}";
+```
+nit
