@@ -1,52 +1,65 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove dsferruzza
-Date: Mon, 18 May 2026 05:47:27 +0000
-Message-ID: <521451.patch.15ee3931529e@nixpkgs.nixlore.dev>
-In-Reply-To: <521451@nixpkgs.nixlore.dev>
-References: <521451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.29.7 -> 1.30.0
+Date: Mon, 18 May 2026 05:48:19 +0000
+Message-ID: <521421.c4474759930@nixpkgs.nixlore.dev>
+In-Reply-To: <521421@nixpkgs.nixlore.dev>
+References: <521421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521451/commits/15ee3931529ea5385708b514de21b11a61b24b28
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521421#issuecomment-4474759930
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix       | 6 ------
- pkgs/by-name/ve/veracrypt/package.nix | 5 +----
- 2 files changed, 1 insertion(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4fd3e84b498e..36d50ece969d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7370,12 +7370,6 @@
-     github = "DSeeLP";
-     githubId = 46624152;
-   };
--  dsferruzza = {
--    email = "david.sferruzza@gmail.com";
--    github = "dsferruzza";
--    githubId = 1931963;
--    name = "David Sferruzza";
--  };
-   dsluijk = {
-     name = "Dany Sluijk";
-     email = "nix@dany.dev";
-diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
-index d55219ecf251..dc19606ebea4 100644
---- a/pkgs/by-name/ve/veracrypt/package.nix
-+++ b/pkgs/by-name/ve/veracrypt/package.nix
-@@ -74,10 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
-       asl20 # and
-       unfree # TrueCrypt License version 3.0
-     ];
--    maintainers = with lib.maintainers; [
--      dsferruzza
--      ryand56
--    ];
-+    maintainers = [ lib.maintainers.ryand56 ];
-     platforms = lib.platforms.linux;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521421 -a mailpit.tests`
+Commit: [`93b52bc0e74abfcef3f8d8d4ee48b3f16dce5db9`](https://github.com/NixOS/nixpkgs/commit/93b52bc0e74abfcef3f8d8d4ee48b3f16dce5db9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93b52bc0e74abfcef3f8d8d4ee48b3f16dce5db9..pull/521421/head))
+Merge: [`03fa91b6797a02c0b2a93817c423a2241cc4fe8b`](https://github.com/NixOS/nixpkgs/commit/03fa91b6797a02c0b2a93817c423a2241cc4fe8b)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26010899727
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.tests.mailpit
+- mailpit.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.tests.mailpit
+- mailpit.tests.version
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mailpit.tests.mailpit
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.tests.version
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mailpit.tests.mailpit
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.tests.version
