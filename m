@@ -1,48 +1,34 @@
-From: "es-sai-fi" <es-sai-fi@users.noreply.github.com>
+From: "es-sai-fi" <athousandheavenlycats@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yaziPlugins.kanagawa: init at 0-unstable-2026-01-02
-Date: Mon, 18 May 2026 04:14:17 +0000
-Message-ID: <521433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add es-sai-fi
+Date: Mon, 18 May 2026 04:14:18 +0000
+Message-ID: <521433.patch.01228f0a9e40@nixpkgs.nixlore.dev>
+In-Reply-To: <521433@nixpkgs.nixlore.dev>
+References: <521433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521433/commits/01228f0a9e40db5205615957de384b838a301895
 X-GitHub-Login: es-sai-fi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kanagawa theme for yazi: https://github.com/dangooddd/kanagawa.yazi
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521433
-base-commit: ff8c4a133aa7a53ab187f57896b434348189d9c8
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4ba831d44d31..bce8c1176e1d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8306,6 +8306,11 @@
+     githubId = 5427394;
+     name = "Ersin Akinci";
+   };
++  es-sai-fi = {
++    name = "es-sai-fi";
++    github = "es-sai-fi";
++    githubId = 96452903;
++  };
+   esau79p = {
+     github = "EsAu79p";
+     githubId = 21313906;
