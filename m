@@ -1,80 +1,30 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/reviewers: keep team members when revoking stale requests
-Date: Mon, 18 May 2026 15:46:55 +0000
-Message-ID: <521625.patch.b721b82180ec@nixpkgs.nixlore.dev>
-In-Reply-To: <521625@nixpkgs.nixlore.dev>
-References: <521625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-store-mongodb: 0.2.0 -> 0.3.0
+Date: Mon, 18 May 2026 15:49:46 +0000
+Message-ID: <521570.c4479383197@nixpkgs.nixlore.dev>
+In-Reply-To: <521570@nixpkgs.nixlore.dev>
+References: <521570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521625/commits/b721b82180ec6f975c65e6efaab574df24416a33
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521570#issuecomment-4479383197
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-https://redirect.github.com/NixOS/nixpkgs/pull/519758#issuecomment-4478985966
----
- ci/github-script/bot.js       |  1 +
- ci/github-script/reviewers.js | 22 +++++++++++++++++++++-
- 2 files changed, 22 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index 0fa2851ff38b..d7602c627977 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -494,6 +494,7 @@ module.exports = async ({ github, context, core, dry }) => {
-           owners,
-           getUser,
-           getTeam,
-+          getTeamMembers,
-         })
-       }
-     }
-diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
-index 6fc6ede00f96..41b9f9228536 100644
---- a/ci/github-script/reviewers.js
-+++ b/ci/github-script/reviewers.js
-@@ -12,6 +12,7 @@ async function handleReviewers({
-   owners,
-   getUser,
-   getTeam,
-+  getTeamMembers,
- }) {
-   const pull_number = pull_request.number
- 
-@@ -158,6 +159,25 @@ async function handleReviewers({
-   )
-   log('reviewers - teams_not_yet_reached', teams_not_yet_reached.join(', '))
- 
-+  // Also keep members of teams_to_reach: GitHub's per-team code-review-assignment
-+  // can turn a team request into individual bot-attributed adds.
-+  const team_member_logins = new Set(
-+    (
-+      await Promise.all(
-+        Array.from(teams_to_reach, async (slug) => {
-+          const ms = await getTeamMembers(slug)
-+          return ms.map(({ login }) => login.toLowerCase())
-+        }),
-+      )
-+    ).flat(),
-+  )
-+  log(
-+    'reviewers - team_member_logins',
-+    Array.from(team_member_logins).join(', '),
-+  )
-+
-+  const users_to_keep = users_to_reach.union(team_member_logins)
-+
-   // The usernames of bots that make review requests we may auto-revoke.
-   const revokable_requesters = ['github-actions[bot]', 'nixpkgs-ci[bot]']
- 
-@@ -183,7 +203,7 @@ async function handleReviewers({
-   // Pending requests no longer in the to_reach set, excluding the engaged
-   // and anything not requested by our own bot.
-   const users_to_remove = Array.from(
--    pending_users.difference(users_to_reach).difference(users_engaged),
-+    pending_users.difference(users_to_keep).difference(users_engaged),
-   ).filter((login) =>
-     revokable_requesters.includes(last_request_actor_for_user.get(login)),
-   )
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521570`
+Commit: `078e2e0b1e27ab140f5bc1e9b412835c2c3148d7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
