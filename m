@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-05-17
-Date: Mon, 18 May 2026 07:38:52 +0000
-Message-ID: <521449.c4475445833@nixpkgs.nixlore.dev>
-In-Reply-To: <521449@nixpkgs.nixlore.dev>
-References: <521449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests-futures: set darwinAllowLocalNetworking
+Date: Mon, 18 May 2026 07:54:57 +0000
+Message-ID: <521389.c4475561010@nixpkgs.nixlore.dev>
+In-Reply-To: <521389@nixpkgs.nixlore.dev>
+References: <521389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521449#issuecomment-4475445833
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521389#issuecomment-4475561010
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #521474
+I don't have darwin so I cannot comment on this but
+
+https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/26007311151
+
+says at least it builds on x86_64-darwin with sandbox=relaxed so approved?
