@@ -1,36 +1,29 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hash_extender: add Darwin to badPlatforms
-Date: Mon, 18 May 2026 04:48:26 +0000
-Message-ID: <521438.patch.71ed03f8d566@nixpkgs.nixlore.dev>
-In-Reply-To: <521438@nixpkgs.nixlore.dev>
-References: <521438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 15.17.0 -> 15.18.0
+Date: Mon, 18 May 2026 04:58:08 +0000
+Message-ID: <521357.c4474506720@nixpkgs.nixlore.dev>
+In-Reply-To: <521357@nixpkgs.nixlore.dev>
+References: <521357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521438/commits/71ed03f8d5664ee21bf8bab6640ac837ebe7731a
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521357#issuecomment-4474506720
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hasn't been building for a while.
+@sarahec wants to merge this PR.
 
-Link: https://hydra.nixos.org/build/325915848/nixlog/3
-ZHF: https://github.com/NixOS/nixpkgs/issues/516381
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarahec is a maintainer of all touched packages on the master branch.
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ha/hash_extender/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ha/hash_extender/package.nix b/pkgs/by-name/ha/hash_extender/package.nix
-index 4dc84bb5ba5c..af192e02f956 100644
---- a/pkgs/by-name/ha/hash_extender/package.nix
-+++ b/pkgs/by-name/ha/hash_extender/package.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation {
-     mainProgram = "hash_extender";
-     homepage = "https://github.com/iagox86/hash_extender";
-     license = lib.licenses.bsd3;
-+    badPlatforms = lib.platforms.darwin;
-     maintainers = [ ];
-   };
- }
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
