@@ -1,79 +1,46 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "afableth" <afableth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-pylint: fix tests with newer pytest
-Date: Mon, 18 May 2026 13:40:54 +0000
-Message-ID: <521575.c4478271777@nixpkgs.nixlore.dev>
-In-Reply-To: <521575@nixpkgs.nixlore.dev>
-References: <521575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] worker-build: 0.7.4 -> 0.8.3
+Date: Mon, 18 May 2026 13:44:08 +0000
+Message-ID: <521579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521575#issuecomment-4478271777
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521579
+X-GitHub-Login: afableth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 521575`
-Commit: [`c514b3f9d128c64677a3e00f2f29085a9a649425`](https://github.com/NixOS/nixpkgs/commit/c514b3f9d128c64677a3e00f2f29085a9a649425) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c514b3f9d128c64677a3e00f2f29085a9a649425..pull/521575/head))
-Merge: [`0e4d8992f77d0a761c8eba763912a870421dab56`](https://github.com/NixOS/nixpkgs/commit/0e4d8992f77d0a761c8eba763912a870421dab56)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26036770886
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.pytest-docker
-- python313Packages.pytest-docker.dist
-- python313Packages.pytest-pylint
-- python313Packages.pytest-pylint.dist
-- python314Packages.pytest-docker
-- python314Packages.pytest-docker.dist
-- python314Packages.pytest-pylint
-- python314Packages.pytest-pylint.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.pytest-docker
-- python313Packages.pytest-docker.dist
-- python313Packages.pytest-pylint
-- python313Packages.pytest-pylint.dist
-- python314Packages.pytest-docker
-- python314Packages.pytest-docker.dist
-- python314Packages.pytest-pylint
-- python314Packages.pytest-pylint.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.pytest-docker
-- python313Packages.pytest-docker.dist
-- python313Packages.pytest-pylint
-- python313Packages.pytest-pylint.dist
-- python314Packages.pytest-docker
-- python314Packages.pytest-docker.dist
-- python314Packages.pytest-pylint
-- python314Packages.pytest-pylint.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.pytest-docker
-- python313Packages.pytest-docker.dist
-- python313Packages.pytest-pylint
-- python313Packages.pytest-pylint.dist
-- python314Packages.pytest-docker
-- python314Packages.pytest-docker.dist
-- python314Packages.pytest-pylint
-- python314Packages.pytest-pylint.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/521579
+base-commit: 1ef60956844033b24f740396dad378cc03084ee2
