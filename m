@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.9.3970.64 -> 7.9.3970.67
-Date: Mon, 18 May 2026 09:36:07 +0000
-Message-ID: <521405.c4476349301@nixpkgs.nixlore.dev>
-In-Reply-To: <521405@nixpkgs.nixlore.dev>
-References: <521405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.9.3 -> 0.9.4
+Date: Mon, 18 May 2026 09:40:27 +0000
+Message-ID: <521443.c4476380754@nixpkgs.nixlore.dev>
+In-Reply-To: <521443@nixpkgs.nixlore.dev>
+References: <521443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521405#issuecomment-4476349301
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521443#issuecomment-4476380754
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #521504
+@NixOS/nixpkgs-merge-bot merge
