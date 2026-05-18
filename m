@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: 1.2.12 -> 1.2.13
-Date: Mon, 18 May 2026 18:43:15 +0000
-Message-ID: <521380.c4480813920@nixpkgs.nixlore.dev>
-In-Reply-To: <521380@nixpkgs.nixlore.dev>
-References: <521380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassette: 0.2.1.g49 -> 0.2.2
+Date: Mon, 18 May 2026 18:45:12 +0000
+Message-ID: <521399.merged.1779129912@nixpkgs.nixlore.dev>
+In-Reply-To: <521399@nixpkgs.nixlore.dev>
+References: <521399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521380#issuecomment-4480813920
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521399
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #521666
+Merged into master as 622b54dc8b9b14aa55c7327313ddb8c95dabe864.
