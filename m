@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
-Date: Mon, 18 May 2026 16:09:16 +0000
-Message-ID: <521373.rc3260367122@nixpkgs.nixlore.dev>
-In-Reply-To: <521373.patch.95dd19e324a1@nixpkgs.nixlore.dev>
-References: <521373@nixpkgs.nixlore.dev> <521373.patch.95dd19e324a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.19.5 -> 0.19.6
+Date: Mon, 18 May 2026 16:12:57 +0000
+Message-ID: <521381.merged.1779120777@nixpkgs.nixlore.dev>
+In-Reply-To: <521381@nixpkgs.nixlore.dev>
+References: <521381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#discussion_r3260367122
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521381
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mako/default.nix b/pkgs/development/python-modules/mako/default.nix
-> @@ -20,19 +20,19 @@
-> [...]
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "sqlalchemy";
->      repo = "mako";
-> -    tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
-> -    hash = "sha256-lxGlYyKbrDpr2LHcsqTow+s2l8+g+63M5j8xJt++tGo=";
-> +    tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-
-```suggestion
-    tag = "rel_${lib.replaceString "." "_" finalAttrs.version}";
-```
-nit
+Merged into master as d9a2f2a5c1046114cb43c4a6b81b5470b6e8a09e.
