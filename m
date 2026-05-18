@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.97 -> 3.1.98
-Date: Mon, 18 May 2026 21:19:43 +0000
-Message-ID: <521709.c4482316119@nixpkgs.nixlore.dev>
-In-Reply-To: <521709@nixpkgs.nixlore.dev>
-References: <521709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 10.0.2 -> 10.0.3
+Date: Mon, 18 May 2026 21:20:11 +0000
+Message-ID: <521721.r4314013921@nixpkgs.nixlore.dev>
+In-Reply-To: <521721@nixpkgs.nixlore.dev>
+References: <521721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521709#issuecomment-4482316119
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521721#pullrequestreview-4314013921
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521709`
-Commit: `94ac6b143b064b271962472706c6b0e6585a41a4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
-- python314Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python.dist
+Changes requested.
