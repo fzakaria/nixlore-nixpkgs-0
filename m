@@ -1,50 +1,30 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pomsky: add nix-update-script
-Date: Mon, 18 May 2026 11:12:37 +0000
-Message-ID: <521540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pomsky: add progrm_jarvis to maintainers
+Date: Mon, 18 May 2026 11:12:38 +0000
+Message-ID: <521540.patch.887cfb921d8a@nixpkgs.nixlore.dev>
+In-Reply-To: <521540@nixpkgs.nixlore.dev>
+References: <521540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521540/commits/887cfb921d8a3077f732b20007d59c8267717a35
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself to maintainers of `pomsky` and add `updateScript` to it.
-
-Part of #458096
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521540
-base-commit: d44557224d767d0caea6bc6b9a6c3713bb6a9dc3
+ pkgs/by-name/po/pomsky/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/po/pomsky/package.nix b/pkgs/by-name/po/pomsky/package.nix
+index 08b7ec07aef5..930f2aaed671 100644
+--- a/pkgs/by-name/po/pomsky/package.nix
++++ b/pkgs/by-name/po/pomsky/package.nix
+@@ -44,6 +44,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       mit # or
+       asl20
+     ];
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.progrm_jarvis ];
+   };
+ })
