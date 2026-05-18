@@ -1,22 +1,15 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "onatustun" <onatustun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: add optional runtime tool dependencies
-Date: Mon, 18 May 2026 19:57:27 +0000
-Message-ID: <521332.rc3261713136@nixpkgs.nixlore.dev>
-In-Reply-To: <521332.rc3255380340@nixpkgs.nixlore.dev>
-References: <521332@nixpkgs.nixlore.dev> <521332.rc3255380340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spell-cli: init at 0-unstable-2026-05-17
+Date: Mon, 18 May 2026 19:58:59 +0000
+Message-ID: <521276.c4481532907@nixpkgs.nixlore.dev>
+In-Reply-To: <521276@nixpkgs.nixlore.dev>
+References: <521276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521332#discussion_r3261713136
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521276#issuecomment-4481532907
+X-GitHub-Login: onatustun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-> @@ -18,6 +27,14 @@
->    writableTmpDirAsHomeHook,
->    writeDarwinBundle,
->    xcbuild,
-> +  enableAzureDevOps ? false,
-
-no clue where that went... Remade it.
+@kilyanni Thanks for the suggestion I am now building Skia from source like the neovide pkg.
