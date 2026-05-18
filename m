@@ -1,189 +1,152 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netcap: 0.6.11 -> 0.9.0
-Date: Mon, 18 May 2026 19:25:54 +0000
-Message-ID: <521678.patch.79910cfb4e12@nixpkgs.nixlore.dev>
-In-Reply-To: <521678@nixpkgs.nixlore.dev>
-References: <521678@nixpkgs.nixlore.dev>
+Subject: nixos/bash: default logout code breaks Vagrant
+Date: Mon, 18 May 2026 19:27:22 +0000
+Message-ID: <521679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521678/commits/79910cfb4e129c324d0aa6f52e4b1eb00ad2957a
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521679
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netcap/ndpi_4_0.nix  | 32 -------------------
- pkgs/by-name/ne/netcap/ndpi_4_14.nix | 32 +++++++++++++++++++
- pkgs/by-name/ne/netcap/package.nix   | 47 +++++++++++++++++++++++-----
- 3 files changed, 71 insertions(+), 40 deletions(-)
- delete mode 100644 pkgs/by-name/ne/netcap/ndpi_4_0.nix
- create mode 100644 pkgs/by-name/ne/netcap/ndpi_4_14.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ne/netcap/ndpi_4_0.nix b/pkgs/by-name/ne/netcap/ndpi_4_0.nix
-deleted file mode 100644
-index 8f63ddcc337a..000000000000
---- a/pkgs/by-name/ne/netcap/ndpi_4_0.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{
--  ndpi,
--  fetchFromGitHub,
--  lib,
--  stdenv,
--  autoreconfHook,
--  autoconf,
--  automake,
--  fixDarwinDylibNames,
--}:
--
--ndpi.overrideAttrs (
--  finalAttrs: prevAttrs: {
--    version = "4.0";
--
--    src = fetchFromGitHub {
--      inherit (prevAttrs.src) owner repo;
--      tag = finalAttrs.version;
--      hash = "sha256-vWx6IVyxPJBgOkXpHdnvstvDGJbAtndFPtowpjLd32o=";
--    };
--
--    configureScript = "./autogen.sh";
--
--    nativeBuildInputs =
--      lib.remove autoreconfHook prevAttrs.nativeBuildInputs
--      ++ [
--        autoconf
--        automake
--      ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
--  }
--)
-diff --git a/pkgs/by-name/ne/netcap/ndpi_4_14.nix b/pkgs/by-name/ne/netcap/ndpi_4_14.nix
-new file mode 100644
-index 000000000000..73adccca7d2e
---- /dev/null
-+++ b/pkgs/by-name/ne/netcap/ndpi_4_14.nix
-@@ -0,0 +1,32 @@
-+{
-+  ndpi,
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+  autoreconfHook,
-+  autoconf,
-+  automake,
-+  fixDarwinDylibNames,
-+}:
-+
-+ndpi.overrideAttrs (
-+  finalAttrs: prevAttrs: {
-+    version = "4.14";
-+
-+    src = fetchFromGitHub {
-+      inherit (prevAttrs.src) owner repo;
-+      tag = finalAttrs.version;
-+      hash = "sha256-W8ZBWMQH6bRHl+fXmG3XLO37UxEnSgCVCgzfwy8N+OM=";
-+    };
-+
-+    configureScript = "./autogen.sh";
-+
-+    nativeBuildInputs =
-+      lib.remove autoreconfHook prevAttrs.nativeBuildInputs
-+      ++ [
-+        autoconf
-+        automake
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
-+  }
-+)
-diff --git a/pkgs/by-name/ne/netcap/package.nix b/pkgs/by-name/ne/netcap/package.nix
-index 92768c3334e3..5cd67f88757d 100644
---- a/pkgs/by-name/ne/netcap/package.nix
-+++ b/pkgs/by-name/ne/netcap/package.nix
-@@ -8,32 +8,63 @@
-   libprotoident,
-   libflowmanager,
-   libtrace,
-+  ndpi,
-+  pkg-config,
-+  protobuf,
-+  protoc-gen-go,
-+  yara-x,
-   versionCheckHook,
-   nix-update-script,
- }:
- let
--  ndpi = callPackage ./ndpi_4_0.nix { };
-+  ndpi_4_14 = callPackage ./ndpi_4_14.nix { };
- in
- buildGoModule (finalAttrs: {
-   pname = "netcap";
--  version = "0.6.11";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "dreadl0ck";
-     repo = "netcap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SCBKOIC/s+rfrVWmryp9EBp7ARpZZcxymsnZWtEHrhk=";
-+    hash = "sha256-hk0aPU+pQ+A90GvlFhCRpj4hRiFOcpcP64xznh50Kts=";
-   };
- 
--  vendorHash = "sha256-MvHrJLhcFA0fEgK+YT0rwI6wIwTGMcLWQt6AYkx1eZM=";
-+  vendorHash = "sha256-DLjSeSXwA4zPVg3ISPqEHTihIp9uVu7dXv9bTSepsaI=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    protobuf
-+    protoc-gen-go
-+  ];
-+
-+  postPatch = ''
-+    rm go.work go.work.sum
-+  '';
-+
-+  preBuild = ''
-+    # satisfiy go:embed
-+    mkdir -p cmd/capture/webui/frontend/dist
-+    touch cmd/capture/webui/frontend/dist/index.html
-+
-+    # generate protobuf types
-+    # we need to patch the proto file to have a valid go_package
-+    substituteInPlace netcap.proto --replace-fail 'option go_package = "types";' 'option go_package = "github.com/dreadl0ck/netcap/types";'
-+    protoc --go_out=. --go_opt=paths=source_relative netcap.proto
-+    mv netcap.pb.go types/
-+
-+    # Patch types to replace calling String() (panics) with string literal
-+    find types -name "*.go" -exec sed -i 's/Type_NC_\([A-Za-z0-9_]*\).String()/"NC_\1"/g' {} +
-+  '';
- 
-   subPackages = [ "cmd" ];
- 
-   buildInputs = [
-     libpcap
-+    yara-x
-   ]
-   ++ lib.optionals withDpi [
--    ndpi
-+    ndpi_4_14
-     libprotoident
-     libflowmanager
-     libtrace
-@@ -50,14 +81,14 @@ buildGoModule (finalAttrs: {
- 
-   env = lib.optionalAttrs withDpi {
-     CGO_LDFLAGS = toString [
--      "-L${ndpi}/lib"
-+      "-L${ndpi_4_14}/lib"
-       "-lndpi"
-       "-L${libprotoident}/lib"
--      "-lndpi"
-+      "-lprotoident"
-     ];
- 
-     CGO_CFLAGS = toString [
--      "-I${ndpi}/include"
-+      "-I${ndpi_4_14}/include"
-       "-I${libprotoident}/include"
-     ];
-   };
+- Unstable (26.05)
+
+### Describe the bug
+
+This commit https://github.com/NixOS/nixpkgs/commit/1a01e367f6ecc25c4d6c0a7bcad19e30d06e8f70 adds default shell code to be executed on logout, namely `printf '\e]0;\a'`.
+
+This `printf` breaks Vagrant:
+```
+    nixsap: VirtualBox Version: 7.2
+==> nixsap: Setting hostname...
+The following SSH command responded with a non-zero exit status.
+Vagrant assumes that this means the command failed!
+
+mv  /etc/nixos/vagrant-hostname.nix
+
+Stdout from the command:
+
+
+
+Stderr from the command:
+
+mv: missing destination file operand after ''$'\033'']0'
+Try 'mv --help' for more information.
+bash: line 4: $'\a': command not found
+```
+
+Note that a fancy file created, but it is not visible in the `mv` command failed above:
+```
+[root@nixos:~]# ls -lh 
+total 4.0K
+-rw------- 1 root root 61 May 17 18:31 ''$'\033'']0;'$'\a'
+```
+
+This is exactly the out put of that `printf` and for some reason it destroys previous output. The Vagrant code responsible for setting the hostname is in `plugins/guests/nixos/cap/change_host_name.rb`:
+```
+...
+        # Create a temp file.
+        def self.mktemp(machine)
+          path = nil
+
+          machine.communicate.execute("mktemp --suffix -vagrant-upload") do |type, result|
+            path = result.chomp if type == :stdout
+          end
+          path
+        end
+...
+```
+
+This code successfully executes `mktemp`, gets proper path... followed by that control sequence from `printf`.
+
+
+Here is another example from a `Vagrantfile`:
+```
+...
+    nixos.trigger.after :up do |after_up|
+      after_up.name = "Extract machine info for use with nixos-rebuild"
+      after_up.ruby do |env, machine|
+        machine_dir = "machines/#{machine.name}"
+
+        FileUtils.mkdir_p machine_dir
+
+        machine.communicate.execute('nixos-generate-config --show-hardware-config') do |type, result|
+          p result
+          File.write("#{machine_dir}/hardware-configuration.nix", result)
+        end
+
+      end
+    end
+...
+```
+
+Note the control sequence at the end:
+```
+...
+==> nixos: Running trigger: Extract machine info for use with nixos-rebuild...
+"# Do not modify this file!  It was generated by \xE2\x80\x98nixos-generate-config\xE2\x80\x99\n# and may be overwritten by future invocations.  Please make changes\n# to /etc/nixos/configuration.nix instead.\n{ config, lib, pkgs, modulesPath, ... }:\n\n{\n  imports = [ ];\n\n  boot.initrd.availableKernelModules = [ \"ata_piix\" \"ohci_pci\" \"ehci_pci\" \"ahci\" \"sd_mod\" \"sr_mod\" ];\n  boot.initrd.kernelModules = [ ];\n  boot.kernelModules = [ ];\n  boot.extraModulePackages = [ ];\n\n  fileSystems.\"/\" =\n    { device = \"/dev/disk/by-uuid/a9aebefc-4f94-4a97-a499-06f6ef5ad93d\";\n      fsType = \"ext4\";\n    };\n\n  fileSystems.\"/boot\" =\n    { device = \"/dev/disk/by-uuid/1C3B-3A7F\";\n      fsType = \"vfat\";\n      options = [ \"fmask=0022\" \"dmask=0022\" ];\n    };\n\n  swapDevices = [ ];\n\n  nixpkgs.hostPlatform = lib.mkDefault \"x86_64-linux\";\n  virtualisation.virtualbox.guest.enable = true;\n}\n"
+"\e]0;\a"
+```
+
+And this is what gets into the file:
+```
+$ xxd  machines/nixos/hardware-configuration.nix 
+00000000: 1b5d 303b 07                             .]0;.
+```
+
+The solution is to avoid that logout code for non-interactive shells. Maybe it should have two options: `logout` and `interactiveLogout` and that `printf` would go into the latter one and the latter one would be guarded by `if [ -n "$PS1" ]; then` as it is done for `interactiveShellInit`.
+
+### Steps to reproduce
+
+Deploy default NixOS with recent Vagrant (create a Vagrant box after installing NixOS from an ISO)
+
+### Expected behaviour
+
+Vagrant successfully communicate with NixOS' shell.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+F
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/521679
