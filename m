@@ -1,15 +1,27 @@
-From: "jervw" <jervw@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpls: 0.21.1 -> 0.21.3
-Date: Mon, 18 May 2026 10:51:50 +0000
-Message-ID: <520992.c4476938418@nixpkgs.nixlore.dev>
-In-Reply-To: <520992@nixpkgs.nixlore.dev>
-References: <520992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.248.0 -> 1.249.0
+Date: Mon, 18 May 2026 11:46:23 +0000
+Message-ID: <520586.c4477338728@nixpkgs.nixlore.dev>
+In-Reply-To: <520586@nixpkgs.nixlore.dev>
+References: <520586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520992#issuecomment-4476938418
-X-GitHub-Login: jervw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520586#issuecomment-4477338728
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520586`
+Commit: `56ffecfa10674021d9a3efe9f15477f3b7b4bb18`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-tools
