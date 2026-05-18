@@ -1,21 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tuwunel: added environmentFile option
-Date: Mon, 18 May 2026 08:33:45 +0000
-Message-ID: <521402.r4308520813@nixpkgs.nixlore.dev>
-In-Reply-To: <521402@nixpkgs.nixlore.dev>
-References: <521402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.2.8 -> 3.2.9
+Date: Mon, 18 May 2026 08:34:22 +0000
+Message-ID: <521304.merged.1779093262@nixpkgs.nixlore.dev>
+In-Reply-To: <521304@nixpkgs.nixlore.dev>
+References: <521304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521402#pullrequestreview-4308520813
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521304
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look good.  Tests passed locally.
-
-Thank you!
-
-Reviewed-by: scvalex <scvalex@users.noreply.github.com>
+Merged into master as 53ba5ab0b2dffc1c1df0925018b6b5c9dd2612d1.
