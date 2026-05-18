@@ -1,27 +1,16 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kavita: 0.8.8.3 -> 0.9.0.2
-Date: Mon, 18 May 2026 15:49:50 +0000
-Message-ID: <515309.rc3260237852@nixpkgs.nixlore.dev>
-In-Reply-To: <515309.rc3255432494@nixpkgs.nixlore.dev>
-References: <515309@nixpkgs.nixlore.dev> <515309.rc3255432494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/etc-overlay: replace `pkgs.move-mount-beneath` with `mount`, move-mount-beneath: drop
+Date: Mon, 18 May 2026 18:04:31 +0000
+Message-ID: <515304.c4480465235@nixpkgs.nixlore.dev>
+In-Reply-To: <515304@nixpkgs.nixlore.dev>
+References: <515304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515309#discussion_r3260237852
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515304#issuecomment-4480465235
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kavita/package.nix b/pkgs/by-name/ka/kavita/package.nix
-> @@ -31,18 +31,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->  
-> -      substituteInPlace API/Startup.cs API/Services/LocalizationService.cs API/Controllers/FallbackController.cs \
-> +      substituteInPlace Kavita.Server/Startup.cs Kavita.Services/LocalizationService.cs Kavita.Server/Controllers/FallbackController.cs \
->          --subst-var-by webroot "${finalAttrs.frontend}/lib/node_modules/kavita-webui/dist/browser"
->      '';
->  
-> -    executables = [ "API" ];
-> +    #executables = [ "Kavita.Server/API" ];
-
-Good catch, missed it when I was testing whether the build works fine without it.
+Mentioning @nikstur and referencing the issue: https://github.com/util-linux/util-linux/issues/2604
+Also the move-mount-beneath package should be removed then https://github.com/NixOS/nixpkgs/pull/445778
