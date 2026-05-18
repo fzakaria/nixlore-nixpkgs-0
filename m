@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Sun, 17 May 2026 20:04:55 +0000
-Message-ID: <486412.rc3255402911@nixpkgs.nixlore.dev>
-In-Reply-To: <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev> <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 05:58:09 +0000
+Message-ID: <486412.c4474802827@nixpkgs.nixlore.dev>
+In-Reply-To: <486412@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r3255402911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-4474802827
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
-> @@ -0,0 +1,113 @@
-> +{
-> +  lib,
-> +  buildGo126Module,
+## `nixpkgs-review` result
 
-```suggestion
-  buildGoModule,
-```
-That is the default on master
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486412`
+Commit: `8d6269a73cd56824ff8a9bd931896baf4e64b341`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotiflac
