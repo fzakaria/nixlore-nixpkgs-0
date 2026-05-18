@@ -1,15 +1,19 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] professor: 2.4.2 -> 2.5.8
-Date: Mon, 18 May 2026 15:43:01 +0000
-Message-ID: <518030.merged.1779118981@nixpkgs.nixlore.dev>
-In-Reply-To: <518030@nixpkgs.nixlore.dev>
-References: <518030@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_symlink_symbols_and_footprint_libraries_into_ki?= =?utf-8?q?cad-base_so_that_kicad=E2=80=A6?=
+Date: Mon, 18 May 2026 19:56:42 +0000
+Message-ID: <518028.r4313386991@nixpkgs.nixlore.dev>
+In-Reply-To: <518028@nixpkgs.nixlore.dev>
+References: <518028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518030
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518028#pullrequestreview-4313386991
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b08921f202c3ab3e982d3ab50f3e5a831016f425.
+Approved.
+
+This works for me as well
+
+Reviewed-by: activexray <activexray@users.noreply.github.com>
