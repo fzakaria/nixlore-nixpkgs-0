@@ -1,48 +1,35 @@
-From: "Usu171" <Usu171@users.noreply.github.com>
+From: "Usu171" <usu171@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keifu: init at 0.3.0
-Date: Mon, 18 May 2026 09:57:28 +0000
-Message-ID: <521508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add usu171
+Date: Mon, 18 May 2026 09:57:29 +0000
+Message-ID: <521508.patch.a92f3a3d97b8@nixpkgs.nixlore.dev>
+In-Reply-To: <521508@nixpkgs.nixlore.dev>
+References: <521508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521508/commits/a92f3a3d97b8b7f1ffaed6727088371db4a88cf7
 X-GitHub-Login: Usu171
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[keifu](https://github.com/trasta298/keifu) ia a TUI tool to visualize Git commit graphs with branch genealogy
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521508
-base-commit: cae91756d2efab6e06567b5c357cdff15a4d0339
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 486a8a2c8d70..611d3bd4e658 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28673,6 +28673,12 @@
+     github = "usrfriendly";
+     githubId = 2502060;
+   };
++  usu171 = {
++    email = "usu171@proton.me";
++    github = "Usu171";
++    githubId = "52230991";
++    name = "Usu171";
++  };
+   utdemir = {
+     email = "me@utdemir.com";
+     github = "utdemir";
