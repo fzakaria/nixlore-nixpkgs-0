@@ -1,19 +1,19 @@
-From: "linusg" <linusg@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiesel: init at 0.2.0
-Date: Mon, 18 May 2026 18:04:04 +0000
-Message-ID: <521655.r4312527468@nixpkgs.nixlore.dev>
-In-Reply-To: <521655@nixpkgs.nixlore.dev>
-References: <521655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hddfancontrol: add meta.platforms
+Date: Mon, 18 May 2026 18:08:14 +0000
+Message-ID: <521657.r4312563809@nixpkgs.nixlore.dev>
+In-Reply-To: <521657@nixpkgs.nixlore.dev>
+References: <521657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521655#pullrequestreview-4312527468
-X-GitHub-Login: linusg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521657#pullrequestreview-4312563809
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Project author here; I approve <3
+lgtm!
 
-Reviewed-by: linusg <linusg@users.noreply.github.com>
+Reviewed-by: tbutter <tbutter@users.noreply.github.com>
