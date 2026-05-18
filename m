@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "remix7531" <remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stgit: 2.5.5 -> 2.6.1
-Date: Mon, 18 May 2026 09:50:06 +0000
-Message-ID: <521506.patch.f31af0de6e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <521506@nixpkgs.nixlore.dev>
-References: <521506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocq-mcp: init at 0.2.1-unstable-2026-05-06; python3Packages.pytanque: init at 0.2.2
+Date: Mon, 18 May 2026 09:53:00 +0000
+Message-ID: <521507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521506/commits/f31af0de6e5d56a59561d21960322503c3a74323
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521507
+X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stgit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/st/stgit/package.nix b/pkgs/by-name/st/stgit/package.nix
-index 815a575ec60b..1199bed8099c 100644
---- a/pkgs/by-name/st/stgit/package.nix
-+++ b/pkgs/by-name/st/stgit/package.nix
-@@ -19,16 +19,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stgit";
--  version = "2.5.5";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "stacked-git";
-     repo = "stgit";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zl3xy4t15QwdHeo0cjtorOcmD6oerprUswoMubpVLGU=";
-+    hash = "sha256-mR2XsZrTQhpKU5qfOm9Cbj/2zQ9zE8judJkSGtgZHCI=";
-   };
- 
--  cargoHash = "sha256-HPwKKh2QAG690u5pVIIp6Mu6ejaXmIuSuzMLt2tvwhw=";
-+  cargoHash = "sha256-cOd3t/l+b2gnM0G+atyUXK7oU4JBGXlJY64UmfGuhdU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Adds two new packages enabling the Rocq MCP toolchain on Nix:
+
+- `python3Packages.pytanque` (0.2.2) — Python client for the Petanque JSON-RPC interface to coq-lsp (https://github.com/LLM4Rocq/pytanque).
+- `rocq-mcp` (0.2.1-unstable-2026-05-06) — MCP server for Rocq/Coq proof development built on FastMCP (https://github.com/LLM4Rocq/rocq-mcp). Pinned to `main` since 0.2.1 is unreleased upstream but is the first version requiring `fastmcp >= 3.1` and `psutil`, both now available in nixpkgs.
+
+This was previously blocked on fastmcp 3 landing in nixpkgs; with fastmcp 3.2.3 in tree, both packages now build.
+
+### Things done
+
+- Built `python3Packages.pytanque` and `rocq-mcp` on x86_64-linux.
+- Verified the `rocq-mcp` entrypoint launches (FastMCP banner prints).
+- Upstream tests for both packages require a running `pet-server`; `doCheck = false` with `pythonImportsCheck` kept as a smoke test.
+- [x] Built on platform(s): x86_64-linux
+- [ ] For new packages please note label "9.needs: package (maintainer)"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521507
+base-commit: cae91756d2efab6e06567b5c357cdff15a4d0339
