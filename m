@@ -1,30 +1,30 @@
 From: "Noon van der Silk" <noonsilk+-noonsilk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.dagster-dg-cli: init at 1.13.5
-Date: Mon, 18 May 2026 14:45:57 +0000
-Message-ID: <521607.patch.c615f0684c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.dagster-graphql: init at 1.13.5
+Date: Mon, 18 May 2026 14:45:58 +0000
+Message-ID: <521607.patch.b694e2925002@nixpkgs.nixlore.dev>
 In-Reply-To: <521607@nixpkgs.nixlore.dev>
 References: <521607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521607/commits/c615f0684c11bb09efbee227ba5b7e05a2092279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521607/commits/b694e292500231e4c1efe910f00ba9ee6ee6f524
 X-GitHub-Login: silky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Developer-tooling CLI for Dagster projects; provides the `dg` command.
+GraphQL layer for interacting with a Dagster instance.
 ---
- .../python-modules/dagster-dg-cli/default.nix | 62 +++++++++++++++++++
+ .../dagster-graphql/default.nix               | 66 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/dagster-dg-cli/default.nix
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dagster-graphql/default.nix
 
-diff --git a/pkgs/development/python-modules/dagster-dg-cli/default.nix b/pkgs/development/python-modules/dagster-dg-cli/default.nix
+diff --git a/pkgs/development/python-modules/dagster-graphql/default.nix b/pkgs/development/python-modules/dagster-graphql/default.nix
 new file mode 100644
-index 000000000000..681dc6d79012
+index 000000000000..a578225088b1
 --- /dev/null
-+++ b/pkgs/development/python-modules/dagster-dg-cli/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/dagster-graphql/default.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -35,14 +35,15 @@ index 000000000000..681dc6d79012
 +  hatchling,
 +
 +  dagster,
-+  dagster-cloud-cli,
-+  dagster-dg-core,
-+  dagster-rest-resources,
-+  typer,
++  gql,
++  graphene,
++  requests,
++  requests-toolbelt,
++  starlette,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "dagster-dg-cli";
++  pname = "dagster-graphql";
 +  version = "1.13.5";
 +  pyproject = true;
 +
@@ -55,21 +56,24 @@ index 000000000000..681dc6d79012
 +    hash = "sha256-I/yve9ztaaV9AXnWkocFplgrhxCm6KI7bd/W9TawQOM=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/python_modules/libraries/dagster-dg-cli";
++  sourceRoot = "${finalAttrs.src.name}/python_modules/dagster-graphql";
 +
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
 +    dagster
-+    dagster-cloud-cli
-+    dagster-dg-core
-+    dagster-rest-resources
-+    typer
++    gql
++    graphene
++    requests
++    # Upstream depends on `gql[requests]`; pull in the `requests-toolbelt`
++    # transitive that the gql.transport.requests module imports at top level.
++    requests-toolbelt
++    starlette
 +  ];
 +
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "dagster_dg_cli" ];
++  pythonImportsCheck = [ "dagster_graphql" ];
 +
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [
@@ -79,24 +83,24 @@ index 000000000000..681dc6d79012
 +  };
 +
 +  meta = {
-+    description = "Developer-tooling CLI for Dagster projects";
++    description = "GraphQL layer for interacting with a Dagster instance";
 +    homepage = "https://github.com/dagster-io/dagster";
 +    changelog = "https://github.com/dagster-io/dagster/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ silky ];
-+    mainProgram = "dg";
++    mainProgram = "dagster-graphql";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd53dddd333b..4357e7d72b1a 100644
+index 4357e7d72b1a..abbd89e51bf7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3553,6 +3553,8 @@ self: super: with self; {
+@@ -3557,6 +3557,8 @@ self: super: with self; {
  
-   dagster-cloud-cli = callPackage ../development/python-modules/dagster-cloud-cli { };
- 
-+  dagster-dg-cli = callPackage ../development/python-modules/dagster-dg-cli { };
-+
    dagster-dg-core = callPackage ../development/python-modules/dagster-dg-core { };
  
++  dagster-graphql = callPackage ../development/python-modules/dagster-graphql { };
++
    dagster-pipes = callPackage ../development/python-modules/dagster-pipes { };
+ 
+   dagster-rest-resources = callPackage ../development/python-modules/dagster-rest-resources { };
