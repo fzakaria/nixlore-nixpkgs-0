@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] famistudio: 4.5.0 -> 4.5.1
-Date: Mon, 18 May 2026 13:38:01 +0000
-Message-ID: <521577.patch.2c7e8adda01f@nixpkgs.nixlore.dev>
-In-Reply-To: <521577@nixpkgs.nixlore.dev>
-References: <521577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] onlyoffice-documentserver: add document-{templates,formats}
+Date: Mon, 18 May 2026 13:38:37 +0000
+Message-ID: <521578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521577/commits/2c7e8adda01f4020a2282078164e2cfe32966163
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521578
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/famistudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is required for WOPI operations, otherwise the discovery endpoint will throw
+```
+mai 14 18:58:03 onlyoffice-wrapper[31901]: [2026-05-14T18:58:03.608]
+[ERROR] [localhost] [docId] [userId] nodeJS - wopiDiscovery error:Error:
+ENOENT: no such file or directory, scandir
+'/var/www/onlyoffice/documentserver/document-templates/new/en-US/'
+mai 14 18:58:03 onlyoffice-wrapper[31901]:     at async readdir
+(node:internal/fs/promises:956:18)
+mai 14 18:58:03 onlyoffice-wrapper[31901]:     at async
+getTemplatesFolderExts
+(/nix/store/hyjpbwg2ckaqb50ky8wcklj4ixnpx59g-onlyoffice-server-DocService/lib/node_modules/coauthoring/sources/wopiClient.js:126:24)
+```
+## Things done
 
-diff --git a/pkgs/by-name/fa/famistudio/package.nix b/pkgs/by-name/fa/famistudio/package.nix
-index 077a641a7d48..6493f8d92fbd 100644
---- a/pkgs/by-name/fa/famistudio/package.nix
-+++ b/pkgs/by-name/fa/famistudio/package.nix
-@@ -30,13 +30,13 @@ let
- in
- buildDotnetModule (finalAttrs: {
-   pname = "famistudio";
--  version = "4.5.0";
-+  version = "4.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "BleuBleu";
-     repo = "FamiStudio";
-     tag = finalAttrs.version;
--    hash = "sha256-Yvbb8f3bFnSiC6AcYuczwPZhU7FZpqpB9YEd52brXtw=";
-+    hash = "sha256-VbE9wdO//rAEtxHtol/4hHd9tw4berdncMjIXZvOIYE=";
-   };
- 
-   postPatch =
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521578
+base-commit: c858d987308dbf21286e778b692b5a1143b16259
