@@ -1,36 +1,17 @@
-From: "voidlily" <voidlily@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stakk: init at 1.17.1
-Date: Mon, 18 May 2026 04:12:56 +0000
-Message-ID: <520225.rc3256302899@nixpkgs.nixlore.dev>
-In-Reply-To: <520225.patch.c37a44015146@nixpkgs.nixlore.dev>
-References: <520225@nixpkgs.nixlore.dev> <520225.patch.c37a44015146@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_musescore_4.6.5_=E2=86=92_4.7.0?=
+Date: Mon, 18 May 2026 04:20:27 +0000
+Message-ID: <520298.c4474311903@nixpkgs.nixlore.dev>
+In-Reply-To: <520298@nixpkgs.nixlore.dev>
+References: <520298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520225#discussion_r3256302899
-X-GitHub-Login: voidlily
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520298#issuecomment-4474311903
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stakk/package.nix b/pkgs/by-name/st/stakk/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "stakk";
-> +  version = "1.14.0";
-> +
-> +  src = fetchCrate {
-> +    inherit (finalAttrs) pname version;
-> +    hash = "sha256-FTDxPMofplYfAlD7Dg8yKAwSdBd5EgRff5QZzVTIkbQ=";
-> +  };
+> That was me here :)
 
-```suggestion
-  src = fetchFromGitHub {
-    owner = "glennib";
-    repo = "stakk";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-cdzkQ+A6nFuz2XrMytz85hXClnt9MO53Q5HKJrEKm4c=";
-  };
-```
-
-If `fetchFromGitHub` is preferred for rust packages rather than `fetchCrate`
+Thank you btw, saved me a TON of effort
