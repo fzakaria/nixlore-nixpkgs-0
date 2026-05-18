@@ -1,29 +1,48 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluetooth: broken by unrelated commit
-Date: Mon, 18 May 2026 21:26:18 +0000
-Message-ID: <521528.c4482374595@nixpkgs.nixlore.dev>
-In-Reply-To: <521528@nixpkgs.nixlore.dev>
-References: <521528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pomsky: add nix-update-script
+Date: Mon, 18 May 2026 21:53:43 +0000
+Message-ID: <521540.c4482599299@nixpkgs.nixlore.dev>
+In-Reply-To: <521540@nixpkgs.nixlore.dev>
+References: <521540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521528#issuecomment-4482374595
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521540#issuecomment-4482599299
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How did you get to the dwproton change you've highlighted as the source of your problems?
+## `nixpkgs-review` result
 
-I used the github commits page to see all the commits to unstable between the broken and working dates, then picked a commit inbetween, and tested it like this:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-# flake.nix
-{
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/COMMIT_HASH";
-    ...
-  }
-}
-```
+Command: `nixpkgs-review pr 521540`
+Commit: `317f6166f4e21d8922da883ed7624ffb08596ca7`
 
-When I do that on `e93bd807` it works, and on `cfd61f84` it doesnt 🤷
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pomsky
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pomsky
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pomsky
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pomsky
