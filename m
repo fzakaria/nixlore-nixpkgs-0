@@ -1,22 +1,28 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: add optional runtime tool dependencies
-Date: Mon, 18 May 2026 15:43:17 +0000
-Message-ID: <521332.rc3260196287@nixpkgs.nixlore.dev>
-In-Reply-To: <521332.rc3255380340@nixpkgs.nixlore.dev>
-References: <521332@nixpkgs.nixlore.dev> <521332.rc3255380340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.19.5 -> 0.19.6
+Date: Mon, 18 May 2026 15:48:37 +0000
+Message-ID: <521381.c4479373963@nixpkgs.nixlore.dev>
+In-Reply-To: <521381@nixpkgs.nixlore.dev>
+References: <521381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521332#discussion_r3260196287
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521381#issuecomment-4479373963
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-> @@ -18,6 +27,14 @@
->    writableTmpDirAsHomeHook,
->    writeDarwinBundle,
->    xcbuild,
-> +  enableAzureDevOps ? false,
+## `nixpkgs-review` result
 
-Yes
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521381`
+Commit: `f0d021e9fc6b046445d6e1a485254f117de245c7`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cargo-deny
+- servo
