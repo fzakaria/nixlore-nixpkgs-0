@@ -1,17 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.141 -> 2.1.143
-Date: Mon, 18 May 2026 14:45:06 +0000
-Message-ID: <521463.r4311173049@nixpkgs.nixlore.dev>
-In-Reply-To: <521463@nixpkgs.nixlore.dev>
-References: <521463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 26.0.4 -> 26.0.5
+Date: Mon, 18 May 2026 15:22:56 +0000
+Message-ID: <521455.c4479129979@nixpkgs.nixlore.dev>
+In-Reply-To: <521455@nixpkgs.nixlore.dev>
+References: <521455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521463#pullrequestreview-4311173049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521455#issuecomment-4479129979
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521455`
+Commit: `fe3fb028ed7efa8fbdc8d3520b2f3071e1faa7d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin
