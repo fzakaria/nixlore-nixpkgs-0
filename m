@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.29.7 -> 1.30.0
-Date: Mon, 18 May 2026 07:24:32 +0000
-Message-ID: <521462.r4308053205@nixpkgs.nixlore.dev>
-In-Reply-To: <521462@nixpkgs.nixlore.dev>
-References: <521462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-ls: 0.23.0 -> 0.23.1
+Date: Mon, 18 May 2026 07:31:16 +0000
+Message-ID: <521470.r4308096099@nixpkgs.nixlore.dev>
+In-Reply-To: <521470@nixpkgs.nixlore.dev>
+References: <521470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521462#pullrequestreview-4308053205
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521470#pullrequestreview-4308096099
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
