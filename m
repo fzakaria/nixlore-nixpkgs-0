@@ -1,39 +1,103 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiogram: 3.28.0 -> 3.28.2
-Date: Mon, 18 May 2026 01:58:32 +0000
-Message-ID: <521418.patch.cf8a9fa0b7f8@nixpkgs.nixlore.dev>
-In-Reply-To: <521418@nixpkgs.nixlore.dev>
-References: <521418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: 2.2.0 -> 2.3.1
+Date: Mon, 18 May 2026 02:01:05 +0000
+Message-ID: <521317.c4473599820@nixpkgs.nixlore.dev>
+In-Reply-To: <521317@nixpkgs.nixlore.dev>
+References: <521317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521418/commits/cf8a9fa0b7f82535aaab7433020f4d2c6dc62150
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521317#issuecomment-4473599820
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-index 794258dc934a..d146990fdbdc 100644
---- a/pkgs/development/python-modules/aiogram/default.nix
-+++ b/pkgs/development/python-modules/aiogram/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiogram";
--  version = "3.28.0";
-+  version = "3.28.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aiogram";
-     repo = "aiogram";
-     tag = "v${version}";
--    hash = "sha256-jy0OOeDiDh2ff3wIR6mYc8P8dOIgVeK0WVQYeug4yEI=";
-+    hash = "sha256-Xf8uE0W/YNCrXoPuxOTixsWdqH5k3dJZDh5AdSNHTFw=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521317`
+Commit: [`4efaddb292afffb71fd777d04cabfc9b455cbf80`](https://github.com/NixOS/nixpkgs/commit/4efaddb292afffb71fd777d04cabfc9b455cbf80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4efaddb292afffb71fd777d04cabfc9b455cbf80..pull/521317/head))
+Merge: [`cf46a2e9739929872f08b4389acb761f290250a6`](https://github.com/NixOS/nixpkgs/commit/cf46a2e9739929872f08b4389acb761f290250a6)
+
+Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/26007833886
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- apitrace
+- cpptrace
+- ctypes_sh
+- dwarfdump (dwarfdump.bin, dwarfdump.dev, dwarfdump.lib, libdwarf.bin)
+- dwarfs
+- elf-dissector
+- gearlever
+- kvrocks
+- libdwarf
+- libdwarf.dev
+- libdwarf.lib
+- odamex
+- prometheus-kvrocks-exporter
+- python313Packages.libdebug
+- python313Packages.libdebug.dist
+- python314Packages.libdebug
+- python314Packages.libdebug.dist
+- quickshell
+- quickshell.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- apitrace
+- cpptrace
+- ctypes_sh
+- dwarfdump (dwarfdump.bin, dwarfdump.dev, dwarfdump.lib, libdwarf.bin)
+- dwarfs
+- elf-dissector
+- gearlever
+- kvrocks
+- libdwarf
+- libdwarf.dev
+- libdwarf.lib
+- odamex
+- prometheus-kvrocks-exporter
+- python313Packages.libdebug
+- python313Packages.libdebug.dist
+- python314Packages.libdebug
+- python314Packages.libdebug.dist
+- quickshell
+- quickshell.debug
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 9 packages built:
+
+- cpptrace
+- dwarfdump (dwarfdump.bin, dwarfdump.dev, dwarfdump.lib, libdwarf.bin)
+- kvrocks
+- libdwarf
+- libdwarf.dev
+- libdwarf.lib
+- odamex
+- prometheus-kvrocks-exporter
+- vengi-tools
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 9 packages built:
+
+- cpptrace
+- dwarfdump (dwarfdump.bin, dwarfdump.dev, dwarfdump.lib, libdwarf.bin)
+- kvrocks
+- libdwarf
+- libdwarf.dev
+- libdwarf.lib
+- odamex
+- prometheus-kvrocks-exporter
+- vengi-tools
