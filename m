@@ -1,15 +1,27 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.8.9 -> 3.8.10
-Date: Mon, 18 May 2026 12:39:22 +0000
-Message-ID: <521551.c4477757987@nixpkgs.nixlore.dev>
-In-Reply-To: <521551@nixpkgs.nixlore.dev>
-References: <521551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] siyuan: support darwin
+Date: Mon, 18 May 2026 12:39:26 +0000
+Message-ID: <521546.rc3258944491@nixpkgs.nixlore.dev>
+In-Reply-To: <521546.patch.062581ebdc8c@nixpkgs.nixlore.dev>
+References: <521546@nixpkgs.nixlore.dev> <521546.patch.062581ebdc8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521551#issuecomment-4477757987
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521546#discussion_r3258944491
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
+> @@ -114,26 +117,53 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ''
+> +  + lib.optionalString isDarwin ''
+> +    electronBuilderArgs+=(
+> +      -c.mac.identity=null
+> +      -c.mac.provisioningProfile=null
+> +      -c.mac.entitlements=null
+> +      -c.mac.entitlementsInherit=null
+> +      -c.mac.hardenedRuntime=false
+
+Are these required? If yes, why?
