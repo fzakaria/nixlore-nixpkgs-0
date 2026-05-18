@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dune_3: 3.23.1 -> 3.25.0
-Date: Sun, 10 May 2026 00:49:07 +0000
-Message-ID: <504487.c4414078481@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 07:32:25 +0000
+Message-ID: <504487.c4475403533@nixpkgs.nixlore.dev>
 In-Reply-To: <504487@nixpkgs.nixlore.dev>
 References: <504487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504487#issuecomment-4414078481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504487#issuecomment-4475403533
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for dune_3 is: Composable build system
 
 meta.homepage for dune_3 is: https://dune.build/
 
-meta.changelog for dune_3 is: https://github.com/ocaml/dune/raw/3.23.0/CHANGES.md
+meta.changelog for dune_3 is: https://github.com/ocaml/dune/raw/3.23.1/CHANGES.md
 
 ###### Updates performed
 - Version update
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/ocaml/dune/releases/tag/3.23.0)
+- [Release on GitHub](https://github.com/ocaml/dune/releases/tag/3.23.1)
 
-- [Compare changes on GitHub](https://github.com/ocaml/dune/compare/3.21.1...3.23.0)
+- [Compare changes on GitHub](https://github.com/ocaml/dune/compare/3.21.1...3.23.1)
 
 ###### Impact
 
@@ -39,16 +39,16 @@ meta.changelog for dune_3 is: https://github.com/ocaml/dune/raw/3.23.0/CHANGES.m
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 3.23.0 with grep in /nix/store/dxnhdqpb58723qkg7bdcpg0i648yjn6j-dune-3.23.0
-- found 3.23.0 in filename of file in /nix/store/dxnhdqpb58723qkg7bdcpg0i648yjn6j-dune-3.23.0
+- found 3.23.1 with grep in /nix/store/vh85n4hf7fd9iz6kc0qkla438ha20c87-dune-3.23.1
+- found 3.23.1 in filename of file in /nix/store/vh85n4hf7fd9iz6kc0qkla438ha20c87-dune-3.23.1
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-2978 total rebuild path(s)
+2977 total rebuild path(s)
 
-2978 package rebuild(s)
+2977 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -107,7 +107,7 @@ coqPackages.deriving
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/dxnhdqpb58723qkg7bdcpg0i648yjn6j-dune-3.23.0 \
+nix-store -r /nix/store/vh85n4hf7fd9iz6kc0qkla438ha20c87-dune-3.23.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -119,16 +119,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A dune_3 https://github.com/r-ryantm/nixpkgs/archive/5d5ca54f52a2d96e28aa651e86ae86e237411ddd.tar.gz
+nix-build -A dune_3 https://github.com/r-ryantm/nixpkgs/archive/55c365878069f994b59cac5dfaaf8635a0661c6c.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/5d5ca54f52a2d96e28aa651e86ae86e237411ddd#dune_3
+nix build github:r-ryantm/nixpkgs/55c365878069f994b59cac5dfaaf8635a0661c6c#dune_3
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/dxnhdqpb58723qkg7bdcpg0i648yjn6j-dune-3.23.0
-ls -la /nix/store/dxnhdqpb58723qkg7bdcpg0i648yjn6j-dune-3.23.0/bin
+ls -la /nix/store/vh85n4hf7fd9iz6kc0qkla438ha20c87-dune-3.23.1
+ls -la /nix/store/vh85n4hf7fd9iz6kc0qkla438ha20c87-dune-3.23.1/bin
 ```
 ---
 
