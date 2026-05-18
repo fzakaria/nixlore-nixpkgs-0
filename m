@@ -1,19 +1,22 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF-xen: init
-Date: Mon, 18 May 2026 15:26:48 +0000
-Message-ID: <521333.r4311501982@nixpkgs.nixlore.dev>
-In-Reply-To: <521333@nixpkgs.nixlore.dev>
-References: <521333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: add optional runtime tool dependencies
+Date: Mon, 18 May 2026 15:43:17 +0000
+Message-ID: <521332.rc3260196287@nixpkgs.nixlore.dev>
+In-Reply-To: <521332.rc3255380340@nixpkgs.nixlore.dev>
+References: <521332@nixpkgs.nixlore.dev> <521332.rc3255380340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521333#pullrequestreview-4311501982
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521332#discussion_r3260196287
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+> @@ -18,6 +27,14 @@
+>    writableTmpDirAsHomeHook,
+>    writeDarwinBundle,
+>    xcbuild,
+> +  enableAzureDevOps ? false,
 
-This diff looks fine to me.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Yes
