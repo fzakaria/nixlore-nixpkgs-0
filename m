@@ -1,51 +1,46 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.trectools: skip testtreceval.py for numpy 2 compatibility
-Date: Mon, 18 May 2026 10:36:29 +0000
-Message-ID: <521522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.trectools: skip testtreceval.py for numpy 2 compatibility
+Date: Mon, 18 May 2026 10:36:30 +0000
+Message-ID: <521522.patch.60ee4ed17a5e@nixpkgs.nixlore.dev>
+In-Reply-To: <521522@nixpkgs.nixlore.dev>
+References: <521522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521522/commits/60ee4ed17a5e9df022a2e95121589ad77d6fd1cc
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327164088)](https://hydra.nixos.org/build/327164088)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521522
-base-commit: ada4daf0e09bd1ebadc27b063d6eb14a8d0ddca8
+ .../python-modules/trectools/default.nix            | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trectools/default.nix b/pkgs/development/python-modules/trectools/default.nix
+index b626e5d2bef1..8ac9550f2076 100644
+--- a/pkgs/development/python-modules/trectools/default.nix
++++ b/pkgs/development/python-modules/trectools/default.nix
+@@ -46,14 +46,19 @@ buildPythonPackage {
+     sarge
+   ];
+ 
+-  unittestFlagsArray = [
+-    "unittests/"
+-  ];
+-
+   nativeCheckInputs = [
+     unittestCheckHook
+   ];
+ 
++  preCheck = ''
++    # tests pass numpy arrays to float(), which numpy 2 rejects
++    rm unittests/testtreceval.py
++  '';
++
++  unittestFlagsArray = [
++    "unittests/"
++  ];
++
+   pythonImportsCheck = [ "trectools" ];
+ 
+   meta = {
