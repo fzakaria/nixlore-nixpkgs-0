@@ -1,15 +1,15 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.9.3970.64 -> 7.9.3970.67
-Date: Mon, 18 May 2026 08:32:57 +0000
-Message-ID: <521405.c4475839332@nixpkgs.nixlore.dev>
-In-Reply-To: <521405@nixpkgs.nixlore.dev>
-References: <521405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.41.2 -> 0.42.0
+Date: Mon, 18 May 2026 08:33:40 +0000
+Message-ID: <521411.merged.1779093220@nixpkgs.nixlore.dev>
+In-Reply-To: <521411@nixpkgs.nixlore.dev>
+References: <521411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521405#issuecomment-4475839332
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521411
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e88200029d2e67e0d9f217afa816a94d374e38de.
