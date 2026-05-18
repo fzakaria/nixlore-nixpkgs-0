@@ -1,17 +1,15 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "jervw" <jervw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_musescore:_4.6.5_=E2=86=92_4.7.0?=
-Date: Mon, 18 May 2026 10:37:30 +0000
-Message-ID: <520710.c4476826756@nixpkgs.nixlore.dev>
-In-Reply-To: <520710@nixpkgs.nixlore.dev>
-References: <520710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpls: 0.21.1 -> 0.21.3
+Date: Mon, 18 May 2026 10:51:50 +0000
+Message-ID: <520992.c4476938418@nixpkgs.nixlore.dev>
+In-Reply-To: <520992@nixpkgs.nixlore.dev>
+References: <520992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520710#issuecomment-4476826756
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520992#issuecomment-4476938418
+X-GitHub-Login: jervw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey so I changed the commit order a bit and improved a few things.
-
-Works for me, thank you.
+@NixOS/nixpkgs-merge-bot merge
