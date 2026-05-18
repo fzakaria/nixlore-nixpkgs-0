@@ -1,13 +1,13 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/reframe: add to module-list.nix, switch to freeformType
-Date: Mon, 18 May 2026 17:35:48 +0000
-Message-ID: <521128.rc3260840236@nixpkgs.nixlore.dev>
-In-Reply-To: <521128.patch.1a120813362a@nixpkgs.nixlore.dev>
-References: <521128@nixpkgs.nixlore.dev> <521128.patch.1a120813362a@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 17:37:59 +0000
+Message-ID: <521128.rc3260850535@nixpkgs.nixlore.dev>
+In-Reply-To: <521128.rc3260840236@nixpkgs.nixlore.dev>
+References: <521128@nixpkgs.nixlore.dev> <521128.rc3260840236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521128#discussion_r3260840236
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521128#discussion_r3260850535
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        }
 > +      );
 
-this is more like what you want i belive
-
-```nix
-type = lib.types.submodule {
-  freeformType = settingsFormat.type;
-};
-```
+Removing `lib.types.attrsOf`? just confirming.
