@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mustang-cli: init at 2.23.1
-Date: Mon, 18 May 2026 16:26:18 +0000
-Message-ID: <518374.rc3260462965@nixpkgs.nixlore.dev>
-In-Reply-To: <518374.patch.ec29e2cd792f@nixpkgs.nixlore.dev>
-References: <518374@nixpkgs.nixlore.dev> <518374.patch.ec29e2cd792f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: Use runtime instruction dispatch for massive speedups
+Date: Mon, 18 May 2026 18:31:42 +0000
+Message-ID: <518204.c4480725709@nixpkgs.nixlore.dev>
+In-Reply-To: <518204@nixpkgs.nixlore.dev>
+References: <518204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518374#discussion_r3260462965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518204#issuecomment-4480725709
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mustang-cli/package.nix b/pkgs/by-name/mu/mustang-cli/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share/Mustang-CLI
-> +    install -Dm644 Mustang-CLI/target/Mustang-CLI-${mismatchedVersion}-SNAPSHOT.jar $out/share/Mustang-CLI
-> +
-> +    makeWrapper ${jre}/bin/java $out/bin/mustang-cli \
+> they do not enable it for cann and openvino
 
-Can we use a minimal jre here? You can use jdeps to find the modules.
+@yuannan Ah, thanks, I understand now.
+
+I found this comment on the PR that added the flags to all except those docker images:
+
+* https://github.com/ggml-org/llama.cpp/pull/12749#pullrequestreview-2743165250
+
+> if any of these images are intended to be used on Arm (maybe Vulkan?), it would need the same logic as the CPU image to disable `GGML_BACKEND_DL` on Arm builds
+
+I don't fully understand it; maybe `GGML_BACKEND_DL` doesn't work on ARM for some reason?
+
+I asked upstream here whether the absence of the flags for those 2 Dockerfiles is purpose or an oversight:
+
+* https://github.com/ggml-org/llama.cpp/issues/23292
