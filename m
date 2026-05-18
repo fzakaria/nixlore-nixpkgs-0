@@ -1,78 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.spotipyfree: init at 1.5.0
-Date: Mon, 18 May 2026 05:51:21 +0000
-Message-ID: <521452.patch.530df7f631da@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] spotdl: 4.4.4 -> 4.5.0
+Date: Mon, 18 May 2026 05:51:22 +0000
+Message-ID: <521452.patch.4450235f52be@nixpkgs.nixlore.dev>
 In-Reply-To: <521452@nixpkgs.nixlore.dev>
 References: <521452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521452/commits/530df7f631da6b539e6da656ab38cc9df108bae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521452/commits/4450235f52bea0598276fb70402d308eb2127577
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/spotipyfree/default.nix    | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/spotipyfree/default.nix
+Diff: https://github.com/spotDL/spotify-downloader/compare/v4.4.4...v4.5.0
 
-diff --git a/pkgs/development/python-modules/spotipyfree/default.nix b/pkgs/development/python-modules/spotipyfree/default.nix
-new file mode 100644
-index 000000000000..11a0aec1df39
---- /dev/null
-+++ b/pkgs/development/python-modules/spotipyfree/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  buildPythonPackage,
-+  fetchPypi,
-+  lib,
-+  pymongo,
-+  setuptools,
-+  spotapi,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "spotipyfree";
-+  version = "1.5.0";
-+  pyproject = true;
-+
-+  # no tags on GitHub
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-MwqdvhpMWjGlH8mB2yGUWPghNLllUcbZ6jZjpftpYRk=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    pymongo
-+    spotapi
-+  ];
-+
-+  pythonImportsCheck = [ "SpotipyFree" ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Spotipy-compatible wrapper using SpotAPI";
-+    homepage = "https://github.com/TzurSoffer/spotipyFree";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 512b3b292241..4b92cf472b74 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18569,6 +18569,8 @@ self: super: with self; {
+Changelog: https://github.com/spotDL/spotify-downloader/releases/tag/v4.5.0
+---
+ pkgs/by-name/sp/spotdl/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spotdl/package.nix b/pkgs/by-name/sp/spotdl/package.nix
+index 7abb861e6d2e..99fb2cd777b4 100644
+--- a/pkgs/by-name/sp/spotdl/package.nix
++++ b/pkgs/by-name/sp/spotdl/package.nix
+@@ -8,14 +8,14 @@
  
-   spotipy = callPackage ../development/python-modules/spotipy { };
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "spotdl";
+-  version = "4.4.4";
++  version = "4.5.0";
+   pyproject = true;
  
-+  spotipyfree = callPackage ../development/python-modules/spotipyfree { };
-+
-   spsdk = callPackage ../development/python-modules/spsdk { };
+   src = fetchFromGitHub {
+     owner = "spotDL";
+     repo = "spotify-downloader";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GKkkYA1Z6YsthIKE8Hf/vKRHU7kPCKabOh28i/JSSOc=";
++    hash = "sha256-u5t8t9NJq+h/ujeLObKDCQG4brTqwdjSDslemmhePdc=";
+   };
  
-   spsdk-mcu-link = callPackage ../development/python-modules/spsdk-mcu-link { };
+   build-system = with python3Packages; [ hatchling ];
+@@ -35,19 +35,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       pykakasi
+       python-multipart
+       python-slugify
+-      pytube
+       rapidfuzz
+       requests
+       rich
+       soundcloud-v2
+       spotipy
++      spotipyfree
+       syncedlyrics
+       uvicorn
+       websockets
+       yt-dlp
+       ytmusicapi
+     ]
+-    ++ python-slugify.optional-dependencies.unidecode;
++    ++ python-slugify.optional-dependencies.unidecode
++    ++ yt-dlp.optional-dependencies.default;
+ 
+   nativeCheckInputs = with python3Packages; [
+     pyfakefs
