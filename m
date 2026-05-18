@@ -1,57 +1,30 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] veloren: formatting and cleanup
-Date: Mon, 18 May 2026 23:08:46 +0000
-Message-ID: <521756.patch.62b227cea0f3@nixpkgs.nixlore.dev>
-In-Reply-To: <521756@nixpkgs.nixlore.dev>
-References: <521756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 10.0.2 -> 10.0.3
+Date: Mon, 18 May 2026 23:12:58 +0000
+Message-ID: <521752.rc3262717226@nixpkgs.nixlore.dev>
+In-Reply-To: <521752.patch.25dd50acb753@nixpkgs.nixlore.dev>
+References: <521752@nixpkgs.nixlore.dev> <521752.patch.25dd50acb753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521756/commits/62b227cea0f3f672e07439b877a6a43d0688de8b
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521752#discussion_r3262717226
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and cleanup
----
- pkgs/by-name/ve/veloren/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
+> @@ -3,23 +3,23 @@
+> [...]
+>      kicadVersion = {
+> -      version = "10.0.2";
+> +      version = "10.0.3";
+>        src = {
+> -        rev = "94c02dfc4a778a094cd8ad7b1d2348a96f024123";
+> -        sha256 = "0bk86javsfm1mwlksnv8p7pws5ii3zag6aah13gn5zlc31z295yh";
+> +        rev = "146a4f2a7585c65bc580427a19b6fe2ec4a3f622";
+> +        sha256 = "sha256-QymURH/eVMJ6lveqb8bPYqQHxFxfc8G7KMSELg6QqlE=";
 
-diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
-index 0dbd30ab7659..43b515447dd7 100644
---- a/pkgs/by-name/ve/veloren/package.nix
-+++ b/pkgs/by-name/ve/veloren/package.nix
-@@ -32,7 +32,6 @@ let
-   timestamp = "1769191511";
-   rev = "1d12f35edd6cdbfc1fb921c167cdd7beeeffe248";
- in
--
- rustPlatform.buildRustPackage {
-   pname = "veloren";
-   inherit version;
-@@ -52,14 +51,16 @@ rustPlatform.buildRustPackage {
- 
-   postPatch = ''
-     # Force vek to build in unstable mode
--    cat <<'EOF' | tee "$cargoDepsCopy"/*/vek-*/build.rs
-+    tee "$cargoDepsCopy"/*/vek-*/build.rs > /dev/null <<'EOF'
-     fn main() {
-       println!("cargo:rustc-check-cfg=cfg(nightly)");
-       println!("cargo:rustc-cfg=nightly");
-     }
-     EOF
-+
-     # Fix assets path
-     substituteAllInPlace common/assets/src/lib.rs
-+
-     # Do not use mold, it produces broken binaries
-     substituteInPlace .cargo/config.toml --replace-fail mold gold
-   '';
-@@ -127,6 +128,7 @@ rustPlatform.buildRustPackage {
-     install -Dm644 assets/voxygen/net.veloren.veloren.desktop -t "$out/share/applications"
-     install -Dm644 assets/voxygen/net.veloren.veloren.png -t "$out/share/icons/hicolor/256x256/apps"
-     install -Dm644 assets/voxygen/net.veloren.veloren.metainfo.xml -t "$out/share/metainfo"
-+
-     # Assets directory
-     mkdir -p "$out/share/veloren"; cp -ar assets "$out/share/veloren/"
-   '';
+```suggestion
+        sha256 = "0ldaj072x16452xw2wszbk20g932rz36zappjrxc4m6ygx298aa3";
+```
+These hashes need to be in base32 form for consistency with the update script, or we can modernize these but rename these fields to hash. WDYT?
