@@ -1,18 +1,35 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] john: split out *2john scripts into john-data
-Date: Mon, 18 May 2026 17:10:44 +0000
-Message-ID: <521623.c4480030712@nixpkgs.nixlore.dev>
-In-Reply-To: <521623@nixpkgs.nixlore.dev>
-References: <521623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: 4.5.0 -> 4.5.1
+Date: Mon, 18 May 2026 17:11:27 +0000
+Message-ID: <521577.r4312197934@nixpkgs.nixlore.dev>
+In-Reply-To: <521577@nixpkgs.nixlore.dev>
+References: <521577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521623#issuecomment-4480030712
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521577#pullrequestreview-4312197934
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we should split the package similar to what Kali Linux does and introduce a second package containing all the *2john scripts.
-https://www.kali.org/tools/john/
+Approved.
 
-Also this is related to: https://github.com/NixOS/nixpkgs/issues/81418
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521577`
+Commit: `2c7e8adda01f4020a2282078164e2cfe32966163`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- famistudio
+
+---
+
+Launches, sounds fine. LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
