@@ -1,42 +1,51 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.psycopg2cffi: disable test_notify on python 3.13+
-Date: Mon, 18 May 2026 14:06:10 +0000
-Message-ID: <521591.patch.b6a14fbf9f63@nixpkgs.nixlore.dev>
-In-Reply-To: <521591@nixpkgs.nixlore.dev>
-References: <521591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.proton-client: fix build with bcrypt 72-byte limit
+Date: Mon, 18 May 2026 14:06:49 +0000
+Message-ID: <521592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521591/commits/b6a14fbf9f636f069222d849a11ca2968323f4c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521592
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psycopg2cffi/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/development/python-modules/psycopg2cffi/default.nix b/pkgs/development/python-modules/psycopg2cffi/default.nix
-index 8f361c109dee..5f538647776e 100644
---- a/pkgs/development/python-modules/psycopg2cffi/default.nix
-+++ b/pkgs/development/python-modules/psycopg2cffi/default.nix
-@@ -7,6 +7,7 @@
-   postgresql,
-   postgresqlTestHook,
-   pytestCheckHook,
-+  pythonAtLeast,
-   setuptools,
-   six,
-   stdenv,
-@@ -56,6 +57,11 @@ buildPythonPackage rec {
-     "testEmptyArray"
-   ];
- 
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.13") [
-+    # testutils.script_to_py3 imports lib2to3, removed in 3.13
-+    "psycopg2cffi/tests/psycopg2_tests/test_notify.py"
-+  ];
-+
-   env = {
-     PGDATABASE = "psycopg2_test";
-   };
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327152562)](https://hydra.nixos.org/build/327152562)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521592
+base-commit: a7a284f6a4ccdbbbabba943b6a628a3468b0a8c5
