@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npkill: 0.12.2 -> 0.12.2-1
-Date: Mon, 18 May 2026 00:02:27 +0000
-Message-ID: <519487.merged.1779062547@nixpkgs.nixlore.dev>
-In-Reply-To: <519487@nixpkgs.nixlore.dev>
-References: <519487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cel-go: 0.28.0 -> 0.28.1
+Date: Mon, 18 May 2026 20:40:19 +0000
+Message-ID: <519554.c4481958490@nixpkgs.nixlore.dev>
+In-Reply-To: <519554@nixpkgs.nixlore.dev>
+References: <519554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519487
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519554#issuecomment-4481958490
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd354e350c5912d6f0cbf639eaf08616e68a1079.
+Superseded by #519793.
