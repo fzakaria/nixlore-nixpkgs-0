@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-parallel: 1.22.0 -> 1.23.0
-Date: Mon, 18 May 2026 08:31:12 +0000
-Message-ID: <521350.r4308505829@nixpkgs.nixlore.dev>
-In-Reply-To: <521350@nixpkgs.nixlore.dev>
-References: <521350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.9.3970.64 -> 7.9.3970.67
+Date: Mon, 18 May 2026 08:32:18 +0000
+Message-ID: <521405.r4308512447@nixpkgs.nixlore.dev>
+In-Reply-To: <521405@nixpkgs.nixlore.dev>
+References: <521405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521350#pullrequestreview-4308505829
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521405#pullrequestreview-4308512447
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: max06 <max06@users.noreply.github.com>
