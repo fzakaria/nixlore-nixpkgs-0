@@ -1,19 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: do not leak outputName out of loop
-Date: Mon, 18 May 2026 13:07:43 +0000
-Message-ID: <521547.r4310407906@nixpkgs.nixlore.dev>
-In-Reply-To: <521547@nixpkgs.nixlore.dev>
-References: <521547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] siyuan: support darwin
+Date: Mon, 18 May 2026 13:13:23 +0000
+Message-ID: <521546.rc3259164612@nixpkgs.nixlore.dev>
+In-Reply-To: <521546.rc3258944491@nixpkgs.nixlore.dev>
+References: <521546@nixpkgs.nixlore.dev> <521546.rc3258944491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521547#pullrequestreview-4310407906
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521546#discussion_r3259164612
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
+> @@ -114,26 +117,53 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ''
+> +  + lib.optionalString isDarwin ''
+> +    electronBuilderArgs+=(
+> +      -c.mac.identity=null
+> +      -c.mac.provisioningProfile=null
+> +      -c.mac.entitlements=null
+> +      -c.mac.entitlementsInherit=null
+> +      -c.mac.hardenedRuntime=false
 
-You've smoke tested this?
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+`-c.mac.identity=null` disables signing by itself, no? Cannot check ATM.
