@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolibarr: 23.0.2 -> 23.0.3
-Date: Mon, 18 May 2026 22:54:53 +0000
-Message-ID: <521396.merged.1779144893@nixpkgs.nixlore.dev>
-In-Reply-To: <521396@nixpkgs.nixlore.dev>
-References: <521396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remarkable-mouse: unstable-2024-02-23 -> 7.2.0
+Date: Mon, 18 May 2026 23:05:08 +0000
+Message-ID: <521083.rc3262693592@nixpkgs.nixlore.dev>
+In-Reply-To: <521083@nixpkgs.nixlore.dev>
+References: <521083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521083#discussion_r3262693592
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c82af85ac3a782e56efce38f1136a75d335f491.
+> diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
+> @@ -8,21 +8,29 @@
+> [...]
+> -    hash = "sha256-0X/7SIfSnlEL98fxJBAYrHAkRmdtymqA7xBmVoa5VIw=";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-/p+Vg5SzyIH2m0OWthKQ3xgV1KJlAlr1M0bdIi8O2Po=";
+>    };
+>  
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +  enableParallelBuilding = true;
+
+Nit: is this actually useful, it's a pure python package without native extensions?
