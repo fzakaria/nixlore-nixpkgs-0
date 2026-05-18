@@ -1,49 +1,49 @@
-From: "SchweGELBin" <schwegelbin@gmail.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-signal: 26.04 -> 26.05
-Date: Mon, 18 May 2026 10:21:51 +0000
-Message-ID: <521518.patch.4551cb7248e7@nixpkgs.nixlore.dev>
-In-Reply-To: <521518@nixpkgs.nixlore.dev>
-References: <521518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-slack: 26.04 -> 26.05
+Date: Mon, 18 May 2026 10:22:14 +0000
+Message-ID: <521519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521518/commits/4551cb7248e70bbddd8382ce6e39db99c3139883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521519
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-signal/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://mau.fi/blog/2026-05-mautrix-release/
+https://github.com/mautrix/slack/releases/v0.2605.0
 
-diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
-index 2c70b6cc1dee..c0c7e9978038 100644
---- a/pkgs/by-name/ma/mautrix-signal/package.nix
-+++ b/pkgs/by-name/ma/mautrix-signal/package.nix
-@@ -20,14 +20,14 @@ let
- in
- buildGoModule rec {
-   pname = "mautrix-signal";
--  version = "26.04";
--  tag = "v0.2604.0";
-+  version = "26.05";
-+  tag = "v0.2605.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
-     inherit tag;
--    hash = "sha256-DKJ8BiBu3lhBqeqjCsNNSwF+iSFd8QnJ4wDS7EGU/UM=";
-+    hash = "sha256-IGDVfauU+zRbwEN6FdI9t5TjnKAm22NsuxiUiDPhK2Q=";
-   };
- 
-   buildInputs =
-@@ -46,7 +46,7 @@ buildGoModule rec {
-     CGO_LDFLAGS = toString [ cppStdLib ];
-   };
- 
--  vendorHash = "sha256-rTDEB8OS0RbXNlKHrdtBPkti2PzjbuxaoAKa3uri5CM=";
-+  vendorHash = "sha256-Njl4kwhx+vlqQI8CeA8gfanEKClvMefoM3Sy3UUYllc=";
- 
-   ldflags = [
-     "-X"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521519
+base-commit: cae91756d2efab6e06567b5c357cdff15a4d0339
