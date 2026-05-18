@@ -1,31 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.music-assistant: run in nspawn container
-Date: Mon, 18 May 2026 00:06:04 +0000
-Message-ID: <521404.patch.d47356a647a9@nixpkgs.nixlore.dev>
-In-Reply-To: <521404@nixpkgs.nixlore.dev>
-References: <521404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jspecify: build fromSource with gradle
+Date: Mon, 18 May 2026 00:08:42 +0000
+Message-ID: <521149.rc3255714043@nixpkgs.nixlore.dev>
+In-Reply-To: <521149.patch.4d07bd6b4660@nixpkgs.nixlore.dev>
+References: <521149@nixpkgs.nixlore.dev> <521149.patch.4d07bd6b4660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521404/commits/d47356a647a91bc8811b3968ffb921282c1617d2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521149#discussion_r3255714043
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/music-assistant.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/js/jspecify/package.nix b/pkgs/by-name/js/jspecify/package.nix
+> @@ -1,34 +1,63 @@
+> [...]
+> -    install -Dm444 ${finalAttrs.src.jar} $out/share/java/${finalAttrs.pname}-${finalAttrs.version}.jar
+> +    install -Dm644 build/libs/jspecify-${finalAttrs.version}.jar \
+> +      $out/share/java/jspecify-${finalAttrs.version}.jar
+>  
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = writeShellScript "update-jspecify" ''
 
-diff --git a/nixos/tests/music-assistant.nix b/nixos/tests/music-assistant.nix
-index ac667ee95303..b307e97d6db2 100644
---- a/nixos/tests/music-assistant.nix
-+++ b/nixos/tests/music-assistant.nix
-@@ -7,7 +7,7 @@
-   name = "music-assistant";
-   meta.maintainers = with lib.maintainers; [ hexa ];
- 
--  nodes.machine = {
-+  containers.machine = {
-     services.music-assistant = {
-       enable = true;
-     };
+I think this would be cleaner with `_experimental-update-script-combinators.sequence` and `nix-update-script`. See https://github.com/NixOS/nixpkgs/pull/513463 for an example of that pattern.
