@@ -1,15 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghatm: 1.0.0 -> 1.0.0-0
-Date: Mon, 18 May 2026 23:39:15 +0000
-Message-ID: <521569.closed.1779147555@nixpkgs.nixlore.dev>
-In-Reply-To: <521569@nixpkgs.nixlore.dev>
-References: <521569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taisei: on darwin now!
+Date: Mon, 18 May 2026 23:41:55 +0000
+Message-ID: <521761.r4314696815@nixpkgs.nixlore.dev>
+In-Reply-To: <521761@nixpkgs.nixlore.dev>
+References: <521761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521569
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#pullrequestreview-4314696815
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `master`, but this PR causes 5711 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
