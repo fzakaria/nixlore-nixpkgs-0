@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.29.7 -> 1.30.0
-Date: Mon, 18 May 2026 08:04:12 +0000
-Message-ID: <521462.c4475631823@nixpkgs.nixlore.dev>
-In-Reply-To: <521462@nixpkgs.nixlore.dev>
-References: <521462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: disallow building nixos tests on darwin
+Date: Mon, 18 May 2026 08:04:13 +0000
+Message-ID: <521465.c4475631927@nixpkgs.nixlore.dev>
+In-Reply-To: <521465@nixpkgs.nixlore.dev>
+References: <521465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521462#issuecomment-4475631823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521465#issuecomment-4475631927
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
