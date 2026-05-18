@@ -1,75 +1,55 @@
-From: "Morgan Jones" <me@numin.it>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] util-linux: 2.42 -> 2.42.1
-Date: Mon, 18 May 2026 14:19:58 +0000
-Message-ID: <521603.patch.28dd6b9df165@nixpkgs.nixlore.dev>
-In-Reply-To: <521603@nixpkgs.nixlore.dev>
-References: <521603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.powerapi: fix build with python 3.14
+Date: Mon, 18 May 2026 14:22:55 +0000
+Message-ID: <521598.c4478627439@nixpkgs.nixlore.dev>
+In-Reply-To: <521598@nixpkgs.nixlore.dev>
+References: <521598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521603/commits/28dd6b9df1650e52f3564ee98ec3ebea744b0ca8
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521598#issuecomment-4478627439
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ut/util-linux/package.nix | 36 ++------------------------
- 1 file changed, 2 insertions(+), 34 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 0c9c7542a23c..3c26f7b0d780 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -43,11 +43,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "util-linux" + lib.optionalString isMinimal "-minimal";
--  version = "2.42";
-+  version = "2.42.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor finalAttrs.version}/util-linux-${finalAttrs.version}.tar.xz";
--    hash = "sha256-NFKyYLuqd11udJrDuyIRF4UAP8H0RJcAJcjaJt+nWOk=";
-+    hash = "sha256-gukVjrEqmwtWnYThaH/tndGP6JzNjvWsNCchinwNf38=";
-   };
- 
-   # Note: fetchpatch/fetchpatch2 cause infinite recursion with util-linuxMinimal.
-@@ -57,38 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # which isn't valid on NixOS (and a compatibility link on most other modern
-     # distros anyway).
-     ./rtcwake-search-PATH-for-shutdown.patch
--
--    # Fix compile of 2.42+ on Darwin.
--    # https://lore.kernel.org/util-linux/CAEUYr6ZjVX1bd-xcBGtFN_ZYwQnXDYsw7d1-7sTpF2BbgfrR+g@mail.gmail.com/T/#u
--    # Different fix than originally proposed; we just don't compile that file on Darwin now and the previous patch was able to be reverted.
--    # See: https://github.com/util-linux/util-linux/commit/6ccf20d2fd8e45eed70bd1b915c0d16f646bf133
--    (fetchurl {
--      name = "pidfd-utils-linux-only.patch";
--      url = "https://github.com/util-linux/util-linux/commit/afdade4a3d8e4e6070343c5576470c575719b81f.patch";
--      hash = "sha256-EnHsIhU6jaS4Qm+kQMP2an7Ay08nKbIO0MbU7Y2pwkU=";
--    })
--
--    # Musl does not define AT_HANDLE_FID, hard-code it if left undefined.
--    # https://github.com/util-linux/util-linux/pull/4203
--    (fetchurl {
--      name = "fix-musl-nsenter.patch";
--      url = "https://github.com/util-linux/util-linux/commit/000aff333e5c3a23967280cb0d6451fbbfc9c91b.patch";
--      hash = "sha256-6K3jRr2RsAfHnweBOlMn2F0h8hD3xjZobJ1pSlCQHw8=";
--    })
--
--    # `script` is broken with options after non-option args and has new memory leaks
--    # https://lore.kernel.org/util-linux/adi3573O-5gr9m2q@per.namespace.at/T/#t
--    # https://github.com/util-linux/util-linux/pull/4201
--    (fetchurl {
--      name = "script-fix-backwards-compat.patch";
--      url = "https://github.com/util-linux/util-linux/commit/70507ab9eaed10b8dd77b77d4ea25c11ee726bed.patch";
--      hash = "sha256-PpFtv8XOK36npCVSvdgKcxGQmkJtgdyMmlN+4yQuWS8=";
--    })
--    (fetchurl {
--      name = "script-fix-memory-leaks.patch";
--      url = "https://github.com/util-linux/util-linux/commit/2f1c12a49500ca7ed9c3d5e80664c1622925456b.patch";
--      hash = "sha256-9ZwA6sZwM1rQDoxV5x1KHLWxsFpI5CGWJqubtdEHj/I=";
--    })
-   ];
- 
-   # We separate some of the utilities into their own outputs. This
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521598`
+Commit: [`3a1392cd338eeb7e5368f6d9dbe3f273b67c7c83`](https://github.com/NixOS/nixpkgs/commit/3a1392cd338eeb7e5368f6d9dbe3f273b67c7c83) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a1392cd338eeb7e5368f6d9dbe3f273b67c7c83..pull/521598/head))
+Merge: [`dc2afd39b172503e5c8b56e531f0fd3d273e6c24`](https://github.com/NixOS/nixpkgs/commit/dc2afd39b172503e5c8b56e531f0fd3d273e6c24)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26039154245
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.powerapi
+- python314Packages.powerapi.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.powerapi
+- python314Packages.powerapi.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.powerapi
+- python314Packages.powerapi.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.powerapi
+- python314Packages.powerapi.dist
