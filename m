@@ -1,17 +1,29 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 26.4.0-0 -> 26.4.1-0
-Date: Mon, 18 May 2026 18:03:30 +0000
-Message-ID: <521650.r4312523160@nixpkgs.nixlore.dev>
-In-Reply-To: <521650@nixpkgs.nixlore.dev>
-References: <521650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 16.3.0 -> 16.4.0
+Date: Mon, 18 May 2026 18:03:57 +0000
+Message-ID: <521608.c4480460454@nixpkgs.nixlore.dev>
+In-Reply-To: <521608@nixpkgs.nixlore.dev>
+References: <521608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521650#pullrequestreview-4312523160
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521608#issuecomment-4480460454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@wrbbz wants to merge this PR.
 
-Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: wrbbz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrbbz is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
