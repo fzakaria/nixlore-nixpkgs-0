@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscreen: 1.3.0 -> 1.4.0
-Date: Mon, 18 May 2026 12:47:56 +0000
-Message-ID: <520316.c4477822562@nixpkgs.nixlore.dev>
-In-Reply-To: <520316@nixpkgs.nixlore.dev>
-References: <520316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mvnd: use finalAttrs
+Date: Mon, 18 May 2026 12:51:40 +0000
+Message-ID: <520353.merged.1779108700@nixpkgs.nixlore.dev>
+In-Reply-To: <520353@nixpkgs.nixlore.dev>
+References: <520353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520316#issuecomment-4477822562
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520353
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should wait a little longer for @TomaSajt's review?
+Merged into master as 2bcb47e558a279ce684ff91e62d263a2bb5dcbe9.
