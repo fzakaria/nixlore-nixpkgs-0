@@ -1,42 +1,36 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "Mag1cByt3s" <ppeinecke@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] john: split out *2john scripts into john-data
-Date: Mon, 18 May 2026 15:42:00 +0000
-Message-ID: <521623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mag1cbyt3s
+Date: Mon, 18 May 2026 15:42:01 +0000
+Message-ID: <521623.patch.116b1c633fb1@nixpkgs.nixlore.dev>
+In-Reply-To: <521623@nixpkgs.nixlore.dev>
+References: <521623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521623/commits/116b1c633fb1e560961028c3491b7ddf2548cabc
 X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Splits the interpreted `*2john` conversion scripts out of the core `john` package into a separate **`john-data`** package (#522355), mirroring the split done by Debian and [Kali](https://www.kali.org/tools/john/). This keeps the large python/perl runtime closure those scripts need out of the core package; `john` now ships only the binary and the compiled C helpers.
-
-Rebased onto current `master` after #530092 - `john` is now based on `1.9.0-Jumbo-1-unstable-2026-06-07`. The original "fix the source hash / drop `-std=gnu17`" rationale no longer applies; this is now purely the split + cleanup.
-
-Changes (the `john` side):
-
-- Stop installing the interpreted `*.py` / `*.pl` scripts here; they move to the new `john-data` package (#522355), dropping the python/perl propagated closure and the `wrapPython` / `makeWrapper` machinery that only existed to wrap them.
-- Drop unused `buildInputs` (`nss`, `nspr`, `libkrb5`, `re2`) and the redundant explicit `gcc`; the build only uses `$CC` and the supported-format set is unchanged.
-- Symlink `etc/john/rules` -> `share/john/rules` so `john.conf`'s `.include <rules/*.rule>` directives resolve (e.g. `--rules=best64`).
-- Add `mag1cbyt3s` as maintainer.
-
-Related: #81418 (NixOS for pentesting). Follow-up package: #522355 - stacked on this PR, so **merge this first**.
-
-Verified: `nix-build -A john --no-out-link` succeeds; `john --test=0` passes (`raw-md5`/`bcrypt`/`sha512crypt`); `--rules=best64` resolves; **456** formats supported; no python/perl in the runtime closure; no other nixpkgs package references the removed scripts.
-
-_Disclosure: this PR was prepared with AI assistance, per the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy); all changes were reviewed and verified by the maintainer._
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Ran `nixpkgs-review` on this PR.
-- [x] Fits `CONTRIBUTING.md`, `pkgs/README.md`, `maintainers/README.md` and other READMEs.
-- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
-
+Assisted-by: Claude Code (Claude Opus 4.8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521623
-base-commit: 760e7ee2cb4673a2cb04ec0c0ab136cc00c582d4
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c65dcc3e0882..6939652c1a32 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16633,6 +16633,12 @@
+     githubId = 1433367;
+     name = "Marc Fontaine";
+   };
++  mag1cbyt3s = {
++    email = "ppeinecke@protonmail.com";
++    github = "Mag1cByt3s";
++    githubId = 48777549;
++    name = "MagicBytes";
++  };
+   magicquark = {
+     name = "magicquark";
+     github = "magicquark";
