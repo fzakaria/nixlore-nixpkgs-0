@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2026-05-09 -> 0-unstable-2026-05-18
-Date: Mon, 18 May 2026 14:07:02 +0000
-Message-ID: <521568.merged.1779113222@nixpkgs.nixlore.dev>
-In-Reply-To: <521568@nixpkgs.nixlore.dev>
-References: <521568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pigpio: move env variable into env for structuredAttrs
+Date: Mon, 18 May 2026 14:07:03 +0000
+Message-ID: <521580.merged.1779113223@nixpkgs.nixlore.dev>
+In-Reply-To: <521580@nixpkgs.nixlore.dev>
+References: <521580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521568
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521580
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26fb84ecec8a8c5980fd9e5fb1764be9e8c2dc5b.
+Merged into master as 3e6432f5d9f81df31ad29d2d6eed33d269060418.
