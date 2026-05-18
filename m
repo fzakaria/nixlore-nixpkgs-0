@@ -1,19 +1,15 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hddfancontrol: add meta.platforms
-Date: Mon, 18 May 2026 18:08:14 +0000
-Message-ID: <521657.r4312563809@nixpkgs.nixlore.dev>
-In-Reply-To: <521657@nixpkgs.nixlore.dev>
-References: <521657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 16.3.0 -> 16.4.0
+Date: Mon, 18 May 2026 18:09:08 +0000
+Message-ID: <521608.merged.1779127748@nixpkgs.nixlore.dev>
+In-Reply-To: <521608@nixpkgs.nixlore.dev>
+References: <521608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521657#pullrequestreview-4312563809
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm!
-
-Reviewed-by: tbutter <tbutter@users.noreply.github.com>
+Merged into master as 26e740532c51e6169c016151278334fb84fe79a7.
