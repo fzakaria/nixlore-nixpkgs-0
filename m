@@ -1,26 +1,26 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nextcloud32Packages: update
-Date: Mon, 18 May 2026 16:12:36 +0000
-Message-ID: <521632.patch.aad764ac7b95@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nextcloud33Packages: update
+Date: Mon, 18 May 2026 16:12:37 +0000
+Message-ID: <521632.patch.4aaba36168f8@nixpkgs.nixlore.dev>
 In-Reply-To: <521632@nixpkgs.nixlore.dev>
 References: <521632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521632/commits/aad764ac7b958adc7fd802237f06692cd6e83a17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521632/commits/4aaba36168f8aa81086a3c95e04392a13dfb9a50
 X-GitHub-Login: JoePricey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2c13acf38a40cc4a65059fded28e4e43c8df925)
+(cherry picked from commit 4e798b9e350a6ae60d052cbe60b41647b971ef1a)
 ---
- pkgs/servers/nextcloud/packages/32.json | 74 ++++++++++++-------------
- 1 file changed, 37 insertions(+), 37 deletions(-)
+ pkgs/servers/nextcloud/packages/33.json | 82 ++++++++++++-------------
+ 1 file changed, 41 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/32.json b/pkgs/servers/nextcloud/packages/32.json
-index 6a6a4b1f0987..f5df4cf0bca2 100644
---- a/pkgs/servers/nextcloud/packages/32.json
-+++ b/pkgs/servers/nextcloud/packages/32.json
+diff --git a/pkgs/servers/nextcloud/packages/33.json b/pkgs/servers/nextcloud/packages/33.json
+index dbb1ce4fd63a..e0baf288e913 100644
+--- a/pkgs/servers/nextcloud/packages/33.json
++++ b/pkgs/servers/nextcloud/packages/33.json
 @@ -10,9 +10,9 @@
      ]
    },
@@ -38,12 +38,12 @@ index 6a6a4b1f0987..f5df4cf0bca2 100644
      ]
    },
    "contacts": {
--    "hash": "sha256-rEDSTyUAC+0cOh0MRAPwVrGMGhEflTznjl1+GJTuDpI=",
--    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v8.3.7/contacts-v8.3.7.tar.gz",
--    "version": "8.3.7",
-+    "hash": "sha256-EFD/HhSNY7JRciJiDMpLD4x2DYH9zh1KokjPOWInYIM=",
-+    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v8.3.9/contacts-v8.3.9.tar.gz",
-+    "version": "8.3.9",
+-    "hash": "sha256-2ptmc9Om0wELHVlqjqjZtY3dLCe5RbyxrylNeOa1CGA=",
+-    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v8.4.3/contacts-v8.4.3.tar.gz",
+-    "version": "8.4.3",
++    "hash": "sha256-R3CVtzeS0i4z2AqC65CUXGFCkMw/1ikKUx19xDZDIM8=",
++    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v8.4.5/contacts-v8.4.5.tar.gz",
++    "version": "8.4.5",
      "description": "The Nextcloud contacts app is a user interface for Nextcloud's CardDAV server. Easily sync contacts from various devices with your Nextcloud and edit them online.\n\n* 🚀 **Integration with other Nextcloud apps!** Currently Mail and Calendar – more to come.\n* 🎉 **Never forget a birthday!** You can sync birthdays and other recurring events with your Nextcloud Calendar.\n* 👥 **Sharing of Adressbooks!** You want to share your contacts with your friends or coworkers? No problem!\n* 🙈 **We’re not reinventing the wheel!** Based on the great and open SabreDAV library.",
      "homepage": "https://github.com/nextcloud/contacts#readme",
      "licenses": [
@@ -59,6 +59,19 @@ index 6a6a4b1f0987..f5df4cf0bca2 100644
 +    "version": "4.7.0",
      "description": "👥 Allows for better collaboration with external users by allowing users to create guests account.\n\nGuests accounts can be created from the share menu by entering either the recipients email or name and choosing \"create guest account\", once the share is created the guest user will receive an email notification about the mail with a link to set their password.\n\nGuests users can only access files shared to them and cannot create any files outside of shares, additionally, the apps accessible to guest accounts are whitelisted.",
      "homepage": "https://github.com/nextcloud/guests/",
+     "licenses": [
+@@ -200,9 +200,9 @@
+     ]
+   },
+   "integration_paperless": {
+-    "hash": "sha256-IAVGxRNHE5QIob0AA5Oy1k1QyDqcHEEvLlr8SE4D+CA=",
+-    "url": "https://github.com/nextcloud-releases/integration_paperless/releases/download/v1.0.11/integration_paperless-v1.0.11.tar.gz",
+-    "version": "1.0.11",
++    "hash": "sha256-KFVieY21441OeUwPUT2AdvsFjPjfrLEHBLwAu0//jJM=",
++    "url": "https://github.com/nextcloud-releases/integration_paperless/releases/download/v1.0.12/integration_paperless-v1.0.12.tar.gz",
++    "version": "1.0.12",
+     "description": "Integration with the [Paperless](https://docs.paperless-ngx.com) Document Management System.\nIt adds a file action menu item that can be used to upload a file from your Nextcloud Files to Paperless.",
+     "homepage": "",
      "licenses": [
 @@ -210,9 +210,9 @@
      ]
@@ -116,12 +129,12 @@ index 6a6a4b1f0987..f5df4cf0bca2 100644
      ]
    },
    "richdocuments": {
--    "hash": "sha256-WTcaX95WhIPL6rJI4VSkh313Vnh5CUd8nawnBuMkf48=",
--    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v9.0.3/richdocuments-v9.0.3.tar.gz",
--    "version": "9.0.3",
-+    "hash": "sha256-n/cJi5eFsyIISwy8k6fLAzN8tgRIKCCaaoTPD6B3mKU=",
-+    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v9.0.6/richdocuments-v9.0.6.tar.gz",
-+    "version": "9.0.6",
+-    "hash": "sha256-A/8pGeoGW/lsNU9izR6E3Jr79GJED3fh4OEf+kVwV6E=",
+-    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v10.1.0/richdocuments-v10.1.0.tar.gz",
+-    "version": "10.1.0",
++    "hash": "sha256-opa/fyrCtnaK6eiHqQ49cNfs3Nl0pi7L1IizLyfy+Co=",
++    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v10.1.3/richdocuments-v10.1.3.tar.gz",
++    "version": "10.1.3",
      "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
      "homepage": "https://collaboraoffice.com/",
      "licenses": [
@@ -142,29 +155,34 @@ index 6a6a4b1f0987..f5df4cf0bca2 100644
      ]
    },
    "spreed": {
--    "hash": "sha256-NGrffWAK+GQe8Lt7HtvL297qDc7TQZy+CiOyL2Iow3o=",
--    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v22.0.11/spreed-v22.0.11.tar.gz",
--    "version": "22.0.11",
-+    "hash": "sha256-U6cFZnGXHGkXf1vat1M4m/ac/OQar2tyAir0vQ+STD0=",
-+    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v22.0.12/spreed-v22.0.12.tar.gz",
-+    "version": "22.0.12",
+-    "hash": "sha256-iObSHHRSihndCZ8568GEdXZ94lyzi3a+1z5dU+SjPII=",
+-    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v23.0.3/spreed-v23.0.3.tar.gz",
+-    "version": "23.0.3",
++    "hash": "sha256-R4o6W4EnSnjt+6IEpEiFbVVt3m52vBlNzOLA9kHmUr4=",
++    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v23.0.4/spreed-v23.0.4.tar.gz",
++    "version": "23.0.4",
      "description": "Chat, video & audio-conferencing using WebRTC\n\n* 💬 **Chat** Nextcloud Talk comes with a simple text chat, allowing you to share or upload files from your Nextcloud Files app or local device and mention other participants.\n* 👥 **Private, group, public and password protected calls!** Invite someone, a whole group or send a public link to invite to a call.\n* 🌐 **Federated chats** Chat with other Nextcloud users on their servers\n* 💻 **Screen sharing!** Share your screen with the participants of your call.\n* 🚀 **Integration with other Nextcloud apps** like Files, Calendar, User status, Dashboard, Flow, Maps, Smart picker, Contacts, Deck, and many more.\n* 🌉 **Sync with other chat solutions** With [Matterbridge](https://github.com/42wim/matterbridge/) being integrated in Talk, you can easily sync a lot of other chat solutions to Nextcloud Talk and vice-versa.",
      "homepage": "https://github.com/nextcloud/spreed",
      "licenses": [
-@@ -390,9 +390,9 @@
+@@ -390,13 +390,13 @@
      ]
    },
    "tables": {
--    "hash": "sha256-8TA8HIQjdYcIzRoEIBAAR6T83sylZ9ysRbwwsWHrLqA=",
--    "url": "https://github.com/nextcloud-releases/tables/releases/download/v1.0.5/tables-v1.0.5.tar.gz",
--    "version": "1.0.5",
-+    "hash": "sha256-PAwDm1/NVKRbVqzEhKqYkeU+XOZy5dsPMtCV9/HUshA=",
-+    "url": "https://github.com/nextcloud-releases/tables/releases/download/v1.0.7/tables-v1.0.7.tar.gz",
-+    "version": "1.0.7",
+-    "hash": "sha256-4v24FNg0XKzpKoYKZzQjfAkC7JJZmfoJ7THsoK0A34E=",
+-    "url": "https://github.com/nextcloud-releases/tables/releases/download/v2.0.1/tables-v2.0.1.tar.gz",
+-    "version": "2.0.1",
++    "hash": "sha256-ocBIQf6ae3BZCJoK45oltv3tpE5uBQSiWJ0jlK9eYMw=",
++    "url": "https://github.com/nextcloud-releases/tables/releases/download/v2.1.0/tables-v2.1.0.tar.gz",
++    "version": "2.1.0",
      "description": "Manage data the way you need it.\n\nWith this app you are able to create your own tables with individual columns. You can start with a template or from scratch and add your wanted columns.\nYou can choose from the following column types:\n- Text line or rich text\n- Link to urls or other nextcloud resources\n- Numbers\n- Progress bar\n- Stars rating\n- Yes/No tick\n- Date and/or time\n- (Multi) selection\n- Users, groups and teams\n\nShare your tables and views with users and groups within your cloud.\n\nHave a good time and manage whatever you want.",
      "homepage": "https://github.com/nextcloud/tables",
      "licenses": [
-@@ -470,10 +470,10 @@
+-      "agpl"
++      "AGPL-3.0-or-later"
+     ]
+   },
+   "tasks": {
+@@ -460,10 +460,10 @@
      ]
    },
    "user_saml": {
