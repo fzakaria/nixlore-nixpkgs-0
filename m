@@ -1,51 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.avea: migrate to finalAttrs
-Date: Mon, 18 May 2026 05:40:14 +0000
-Message-ID: <521450.patch.5a5a725065b4@nixpkgs.nixlore.dev>
-In-Reply-To: <521450@nixpkgs.nixlore.dev>
-References: <521450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove dsferruzza
+Date: Mon, 18 May 2026 05:47:26 +0000
+Message-ID: <521451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521450/commits/5a5a725065b4eaab08dfd975c6ae0710e36eb46e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521451
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/avea/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Adsferruzza+sort%3Acreated-desc) since April 2022, despite 10 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+created%3A%3E%3D2022-04-21+user-review-requested%3Adsferruzza+). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/006ecdbdeb4b1c7c4cbd8963d64e80be95348436/maintainers/README.md#losing-maintainer-status).
 
-diff --git a/pkgs/development/python-modules/avea/default.nix b/pkgs/development/python-modules/avea/default.nix
-index c8524f498a4f..5e0b8d9694d7 100644
---- a/pkgs/development/python-modules/avea/default.nix
-+++ b/pkgs/development/python-modules/avea/default.nix
-@@ -7,7 +7,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "avea";
-   version = "1.7.0";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "k0rventen";
-     repo = "avea";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-cBYS8Q70K5MXZ63uI6OGkUsskJ7rkgTBPjlAsxmtmVA=";
-   };
- 
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module for interacting with Elgato's Avea bulb";
-     homepage = "https://github.com/k0rventen/avea";
--    changelog = "https://github.com/k0rventen/avea/releases/tag/${src.tag}";
-+    changelog = "https://github.com/k0rventen/avea/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+@dsferruzza, if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521451
+base-commit: 1cd96e79de936d5b5d54c529d267138be1db9390
