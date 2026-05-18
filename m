@@ -1,27 +1,15 @@
-From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mustang-cli: init at 2.23.1
-Date: Mon, 18 May 2026 10:26:13 +0000
-Message-ID: <518374.rc3258131928@nixpkgs.nixlore.dev>
-In-Reply-To: <518374.rc3213677324@nixpkgs.nixlore.dev>
-References: <518374@nixpkgs.nixlore.dev> <518374.rc3213677324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcs-sdk-python: 0.26.0 -> 0.26.1
+Date: Mon, 18 May 2026 12:26:47 +0000
+Message-ID: <518161.merged.1779107207@nixpkgs.nixlore.dev>
+In-Reply-To: <518161@nixpkgs.nixlore.dev>
+References: <518161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518374#discussion_r3258131928
-X-GitHub-Login: angelodlfrtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518161
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mustang-cli/package.nix b/pkgs/by-name/mu/mustang-cli/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  mvnHash = "sha256-ekSgGKY3OMFAEM3bNByBXrU3tpbDcbJ0fmCTRz7NIkA=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share/Mustang-CLI
-> +    install -Dm644 Mustang-CLI/target/Mustang-CLI-2.22.1-SNAPSHOT.jar $out/share/Mustang-CLI
-
-Ok, updated with mismatchedVersion.
+Merged into master as 4d5a8efe499c45118aa87e60ea1f18575255b108.
