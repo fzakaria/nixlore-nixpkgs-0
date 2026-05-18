@@ -1,29 +1,33 @@
 From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] various: migrate packages to by-name
-Date: Mon, 18 May 2026 00:03:39 +0000
-Message-ID: <514031.rc3255707058@nixpkgs.nixlore.dev>
-In-Reply-To: <514031.r4306504899@nixpkgs.nixlore.dev>
-References: <514031@nixpkgs.nixlore.dev> <514031.r4306504899@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 00:11:15 +0000
+Message-ID: <514031.rc3255717641@nixpkgs.nixlore.dev>
+In-Reply-To: <514031.patch.7d6386fbe94f@nixpkgs.nixlore.dev>
+References: <514031@nixpkgs.nixlore.dev> <514031.patch.7d6386fbe94f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514031#discussion_r3255707058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514031#discussion_r3255717641
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/micro-full/package.nix b/pkgs/by-name/mi/micro-full/package.nix
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/by-name/cp/cplex/package.nix b/pkgs/by-name/cp/cplex/package.nix
+> @@ -17,9 +17,12 @@
 > [...]
-> +  {
-> +    extraPackages = [
-> +      wl-clipboard
-> +      xclip
-> +    ];
-> +  }
-> +  // removeAttrs args [
-> +    "micro.wrapper"
+>    glibcLocales,
+> -  releasePath ? null,
+> +  config,
+>  }:
+>  
+> +let
+> +  releasePath = config.cplex.releasePath or null;
+> +in
 
 ```suggestion
-    "micro"
+  config,
+  releasePath ? config.cplex.releasePath or null,
+}:
 ```
+
+it's nice to preserve the non-`config` route of customizing packages
