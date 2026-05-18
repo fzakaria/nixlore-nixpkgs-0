@@ -1,38 +1,38 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kilo-Org kilocode File Diff API Endpoint worktree-diff.ts Bun.file path traversal
-Date: Mon, 18 May 2026 08:26:47 +0000
-Message-ID: <521488@nixpkgs.nixlore.dev>
+Subject: Open5GS NRF context.c ogs_sbi_nf_instance_set_id denial of service
+Date: Mon, 18 May 2026 08:26:49 +0000
+Message-ID: <521489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521489
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8765](https://nvd.nist.gov/vuln/detail/CVE-2026-8765)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1664)
-- affected package maintainers: cc @xiaoxiangmoe
+- [CVE-2026-8730](https://nvd.nist.gov/vuln/detail/CVE-2026-8730)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1665)
+- affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A vulnerability was detected in Kilo-Org kilocode up to 7.0.47. This vulnerability affects the function Bun.file of the file packages/opencode/src/kilocode/review/worktree-diff.ts of the component File Diff API Endpoint. Performing a manipulation of the argument File results in path traversal. It is possible to initiate the attack remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
+A flaw has been found in Open5GS up to 2.7.6. This impacts the function ogs_sbi_nf_instance_set_id in the library /lib/sbi/context.c of the component NRF. Executing a manipulation of the argument nfInstanceId can lead to denial of service. The attack may be performed from remote. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [VDB-364390 | Kilo-Org kilocode File Diff API Endpoint worktree-diff.ts Bun.file path traversal](https://vuldb.com/vuln/364390) (`vdb-entry`, `technical-description`)
-- https://gist.github.com/YLChen-007/1770f4530b0c933dc61f15b02aa0629d (`exploit`)
+- [VDB-364319 | Open5GS NRF context.c ogs_sbi_nf_instance_set_id denial of service](https://vuldb.com/vuln/364319) (`vdb-entry`, `technical-description`)
+- https://github.com/open5gs/open5gs/issues/4462 (`issue-tracking`, `exploit`)
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -42,9 +42,9 @@ A vulnerability was detected in Kilo-Org kilocode up to 7.0.47. This vulnerabili
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -59,7 +59,7 @@ A vulnerability was detected in Kilo-Org kilocode up to 7.0.47. This vulnerabili
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `kilocode-cli` (0.25.1@nixos-unstable)
+- `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/521488
+GitHub: https://github.com/NixOS/nixpkgs/issues/521489
