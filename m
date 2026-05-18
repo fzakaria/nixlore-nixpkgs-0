@@ -1,67 +1,24 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccfits: init at 2.7
-Date: Mon, 18 May 2026 07:38:49 +0000
-Message-ID: <521473.patch.a103e1245235@nixpkgs.nixlore.dev>
-In-Reply-To: <521473@nixpkgs.nixlore.dev>
-References: <521473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-05-17
+Date: Mon, 18 May 2026 07:38:50 +0000
+Message-ID: <521474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521473/commits/a103e12452359cbeab4942591d2e09a43da9d9e5
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cc/ccfits/package.nix | 42 ++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/cc/ccfits/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #521449.
 
-diff --git a/pkgs/by-name/cc/ccfits/package.nix b/pkgs/by-name/cc/ccfits/package.nix
-new file mode 100644
-index 000000000000..14285b2b08f6
---- /dev/null
-+++ b/pkgs/by-name/cc/ccfits/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  cfitsio,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ccfits";
-+  version = "2.7";
-+
-+  src = fetchurl {
-+    url = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/ccfits/v${finalAttrs.finalPackage.version}/CCfits-${finalAttrs.finalPackage.version}.tar.gz";
-+    hash = "sha256-9jVG0v7sv3MswIqqqAoutTNK2jf7JTAYG3NjpdvesBo=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [ cfitsio ];
-+
-+  # $out/bin/cookbook only needed for manual tests
-+  postInstall = ''
-+    rm -rf $out/bin/
-+  '';
-+
-+  meta = {
-+    homepage = "https://heasarc.gsfc.nasa.gov/docs/software/fitsio/ccfits/";
-+    description = "An object oriented interface to the cfitsio library";
-+    longDescription = ''
-+      CCfits is an object oriented interface to the cfitsio library. It is
-+      designed to make the capabilities of cfitsio available to programmers
-+      working in C++. It is written in ANSI C++ and implemented using the C++
-+      Standard Library with namespaces, exception handling, and member
-+      template functions.
-+    '';
-+    license = lib.licenses.cfitsio;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ panicgh ];
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521474
+base-commit: afefb2bc204dfa12b0a55940dad502c176570c00
