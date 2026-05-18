@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.29.7 -> 1.30.0
-Date: Mon, 18 May 2026 06:41:06 +0000
-Message-ID: <521421.c4475060417@nixpkgs.nixlore.dev>
-In-Reply-To: <521421@nixpkgs.nixlore.dev>
-References: <521421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlivePackages: add mainProgram to all packages with a single binary
+Date: Mon, 18 May 2026 06:51:50 +0000
+Message-ID: <521238.c4475139550@nixpkgs.nixlore.dev>
+In-Reply-To: <521238@nixpkgs.nixlore.dev>
+References: <521238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521421#issuecomment-4475060417
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521238#issuecomment-4475139550
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #521462
+I mean usage of the env var `$NIX_MAIN_PROGRAM` in nixpkgs.
+
+> by nix run
+
+https://github.com/NixOS/nix/issues/4498
