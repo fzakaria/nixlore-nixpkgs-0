@@ -1,19 +1,17 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdwarf: 2.2.0 -> 2.3.1
-Date: Mon, 18 May 2026 02:01:06 +0000
-Message-ID: <521317.r4306824616@nixpkgs.nixlore.dev>
-In-Reply-To: <521317@nixpkgs.nixlore.dev>
-References: <521317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-qube-heatpump: 1.9.0 -> 1.10.0
+Date: Mon, 18 May 2026 02:06:56 +0000
+Message-ID: <521415.r4306838288@nixpkgs.nixlore.dev>
+In-Reply-To: <521415@nixpkgs.nixlore.dev>
+References: <521415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521317#pullrequestreview-4306824616
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521415#pullrequestreview-4306838288
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: theobori <theobori@users.noreply.github.com>
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
