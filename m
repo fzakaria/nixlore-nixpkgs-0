@@ -1,50 +1,52 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove dsferruzza
-Date: Mon, 18 May 2026 05:47:26 +0000
-Message-ID: <521451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove dsferruzza
+Date: Mon, 18 May 2026 05:47:27 +0000
+Message-ID: <521451.patch.15ee3931529e@nixpkgs.nixlore.dev>
+In-Reply-To: <521451@nixpkgs.nixlore.dev>
+References: <521451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521451/commits/15ee3931529ea5385708b514de21b11a61b24b28
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Adsferruzza+sort%3Acreated-desc) since April 2022, despite 10 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+created%3A%3E%3D2022-04-21+user-review-requested%3Adsferruzza+). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/006ecdbdeb4b1c7c4cbd8963d64e80be95348436/maintainers/README.md#losing-maintainer-status).
-
-@dsferruzza, if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521451
-base-commit: 1cd96e79de936d5b5d54c529d267138be1db9390
+ maintainers/maintainer-list.nix       | 6 ------
+ pkgs/by-name/ve/veracrypt/package.nix | 5 +----
+ 2 files changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4fd3e84b498e..36d50ece969d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7370,12 +7370,6 @@
+     github = "DSeeLP";
+     githubId = 46624152;
+   };
+-  dsferruzza = {
+-    email = "david.sferruzza@gmail.com";
+-    github = "dsferruzza";
+-    githubId = 1931963;
+-    name = "David Sferruzza";
+-  };
+   dsluijk = {
+     name = "Dany Sluijk";
+     email = "nix@dany.dev";
+diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
+index d55219ecf251..dc19606ebea4 100644
+--- a/pkgs/by-name/ve/veracrypt/package.nix
++++ b/pkgs/by-name/ve/veracrypt/package.nix
+@@ -74,10 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+       asl20 # and
+       unfree # TrueCrypt License version 3.0
+     ];
+-    maintainers = with lib.maintainers; [
+-      dsferruzza
+-      ryand56
+-    ];
++    maintainers = [ lib.maintainers.ryand56 ];
+     platforms = lib.platforms.linux;
+   };
+ })
