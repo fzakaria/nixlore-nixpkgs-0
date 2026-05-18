@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prettier: 3.6.2 -. 3.8.1
-Date: Mon, 18 May 2026 15:20:42 +0000
-Message-ID: <490347.closed.1779117642@nixpkgs.nixlore.dev>
-In-Reply-To: <490347@nixpkgs.nixlore.dev>
-References: <490347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy: add nginx support
+Date: Mon, 18 May 2026 15:44:47 +0000
+Message-ID: <490234.c4479343841@nixpkgs.nixlore.dev>
+In-Reply-To: <490234@nixpkgs.nixlore.dev>
+References: <490234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490347
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490234#issuecomment-4479343841
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@zimward How's the current version - all feedback reasonably addressed?
