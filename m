@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delve: 1.26.1 -> 1.26.3
+Subject: Re: [PATCH 0/1] cri-tools: 1.35.0 -> 1.36.0
 Date: Mon, 18 May 2026 13:49:54 +0000
-Message-ID: <513136.c4478348822@nixpkgs.nixlore.dev>
-In-Reply-To: <513136@nixpkgs.nixlore.dev>
-References: <513136@nixpkgs.nixlore.dev>
+Message-ID: <513186.c4478348944@nixpkgs.nixlore.dev>
+In-Reply-To: <513186@nixpkgs.nixlore.dev>
+References: <513186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513136#issuecomment-4478348822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513186#issuecomment-4478348944
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
