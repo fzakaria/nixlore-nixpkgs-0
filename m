@@ -1,23 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyquil: disable on python 3.13+
-Date: Mon, 18 May 2026 21:26:49 +0000
-Message-ID: <521590.r4314080910@nixpkgs.nixlore.dev>
-In-Reply-To: <521590@nixpkgs.nixlore.dev>
-References: <521590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tauon: 9.1.3 -> 10.0.1
+Date: Mon, 18 May 2026 21:27:15 +0000
+Message-ID: <521640.rc3262277506@nixpkgs.nixlore.dev>
+In-Reply-To: <521640.rc3262187914@nixpkgs.nixlore.dev>
+References: <521640@nixpkgs.nixlore.dev> <521640.rc3262187914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521590#pullrequestreview-4314080910
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521640#discussion_r3262277506
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
 
-More context: https://github.com/rigetti/pyquil/issues/1816#issuecomment-4079049263
-
-TL;DR: There's a v5 branch that supports Python 3.13, but upstream has only released rc versions so far, so disabling makes sense here.
-
-Thanks!
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+The question is mainly which one the tauon pyproject.toml refers to? If it points to pypresence then keeping lynxpresence here in the derivation doesn't really do anything. If it does refer to pypresence then waiting for #438068 sounds like a good idea.
