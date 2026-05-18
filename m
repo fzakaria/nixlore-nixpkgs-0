@@ -1,40 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.genai-prices: 0.0.59 -> 0.0.60
-Date: Mon, 18 May 2026 14:11:39 +0000
-Message-ID: <521596.patch.d823742231a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.lasuite-docs: run in nspawn container
+Date: Mon, 18 May 2026 14:11:40 +0000
+Message-ID: <521596.patch.2d2c7dc04c73@nixpkgs.nixlore.dev>
 In-Reply-To: <521596@nixpkgs.nixlore.dev>
 References: <521596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521596/commits/d823742231a5c213b7c4b32c3d2ab1ddd56101f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521596/commits/2d2c7dc04c73dd3cf9c58c69c047896993382ea1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/genai-prices/compare/v0.0.59...v0.0.60
 ---
- pkgs/development/python-modules/genai-prices/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/web-apps/lasuite-docs.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/genai-prices/default.nix b/pkgs/development/python-modules/genai-prices/default.nix
-index d3702f0c0403..19c9aacdfea4 100644
---- a/pkgs/development/python-modules/genai-prices/default.nix
-+++ b/pkgs/development/python-modules/genai-prices/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/nixos/tests/web-apps/lasuite-docs.nix b/nixos/tests/web-apps/lasuite-docs.nix
+index d57a9158779d..9e3eb4e234f3 100644
+--- a/nixos/tests/web-apps/lasuite-docs.nix
++++ b/nixos/tests/web-apps/lasuite-docs.nix
+@@ -14,12 +14,9 @@ in
+     soyouzpanda
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "genai-prices";
--  version = "0.0.59";
-+  version = "0.0.60";
-   pyproject = true;
+-  nodes.machine =
++  containers.machine =
+     { pkgs, ... }:
+     {
+-      virtualisation.diskSize = 4 * 1024;
+-      virtualisation.memorySize = 4 * 1024;
+-
+       networking.hosts."127.0.0.1" = [ domain ];
  
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "genai-prices";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ANYl6wxjAZYnzvKhMsmC2eyg33ngF8DaYd67KCBGHLg=";
-+    hash = "sha256-txcaBPxIUssTlnDNhe2f9Jlr5LaZT1zIcJslMK3Bayk=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/python";
+       environment.systemPackages = with pkgs; [
