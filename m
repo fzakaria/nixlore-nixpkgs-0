@@ -1,35 +1,63 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qtile: disable flaky tests
-Date: Mon, 18 May 2026 10:41:05 +0000
-Message-ID: <521526.patch.e1fe85f76cde@nixpkgs.nixlore.dev>
-In-Reply-To: <521526@nixpkgs.nixlore.dev>
-References: <521526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typed-argparse: disable tests broken by python 3.14
+Date: Mon, 18 May 2026 10:41:06 +0000
+Message-ID: <521521.c4476854042@nixpkgs.nixlore.dev>
+In-Reply-To: <521521@nixpkgs.nixlore.dev>
+References: <521521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521526/commits/e1fe85f76cdec1e594a6f774867813f1f2b30e06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521521#issuecomment-4476854042
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qtile/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index 1ca2185d1dae..aff452f93978 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -196,6 +196,12 @@ buildPythonPackage (finalAttrs: {
- 
-     # Probably won't work in the Nix sandbox due to `xcffib.ConnectionException`
-     "test_urgent_hook_fire"
-+
-+    # flaky: race between force_update() executor task and widget.info() read
-+    "test_threadpolltext_force_update"
-+
-+    # flaky: race between repl server bind and client connect
-+    "test_repl_server_executes_code"
-   ];
- 
-   passthru = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521521`
+Commit: [`14b561e2a46d32e1d66c014e70ec42b6d1b13528`](https://github.com/NixOS/nixpkgs/commit/14b561e2a46d32e1d66c014e70ec42b6d1b13528) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14b561e2a46d32e1d66c014e70ec42b6d1b13528..pull/521521/head))
+Merge: [`4cd00cfe850aabb03302d37455d15d689da129bd`](https://github.com/NixOS/nixpkgs/commit/4cd00cfe850aabb03302d37455d15d689da129bd)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26028194795
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.typed-argparse
+- python313Packages.typed-argparse.dist
+- python314Packages.typed-argparse
+- python314Packages.typed-argparse.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.typed-argparse
+- python313Packages.typed-argparse.dist
+- python314Packages.typed-argparse
+- python314Packages.typed-argparse.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.typed-argparse
+- python313Packages.typed-argparse.dist
+- python314Packages.typed-argparse
+- python314Packages.typed-argparse.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.typed-argparse
+- python313Packages.typed-argparse.dist
+- python314Packages.typed-argparse
+- python314Packages.typed-argparse.dist
