@@ -1,35 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radicle-node-unstable: 1.9.0-rc.3 -> 1.9.0
-Date: Mon, 18 May 2026 16:44:55 +0000
-Message-ID: <521635.patch.5459a80df36b@nixpkgs.nixlore.dev>
-In-Reply-To: <521635@nixpkgs.nixlore.dev>
-References: <521635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-desktop: mark darwin as badPlatform
+Date: Mon, 18 May 2026 16:45:23 +0000
+Message-ID: <521595.merged.1779122723@nixpkgs.nixlore.dev>
+In-Reply-To: <521595@nixpkgs.nixlore.dev>
+References: <521595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521635/commits/5459a80df36b135456c295f56cad4c547fb6cbf6
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521595
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
----
- pkgs/by-name/ra/radicle-node/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ra/radicle-node/unstable.nix b/pkgs/by-name/ra/radicle-node/unstable.nix
-index 6834585b47a6..941b98452eb4 100644
---- a/pkgs/by-name/ra/radicle-node/unstable.nix
-+++ b/pkgs/by-name/ra/radicle-node/unstable.nix
-@@ -1,8 +1,8 @@
- { radicle-node }:
- 
- radicle-node.override {
--  version = "1.9.0-rc.3";
--  srcHash = "sha256-NUxrNv0NbqZqE0zx8L+PS32jFeb/upoGtZorEcL4O1c=";
--  cargoHash = "sha256-WUOfZ41ImJQhX5Jqj6z8v28oapG/sP4zBe8inkfDlbA=";
-+  version = "1.9.0";
-+  srcHash = "sha256-ECged52tJaBSW2ua3MPDEBdGKPJ50Q347evd5wdbbU0=";
-+  cargoHash = "sha256-Vb86Zx851Mrn9yaNuIQHEuVr7PrD7plPZhPGFJOLKRg=";
-   updateScript = ./update-unstable.sh;
- }
+Merged into master as 86e782842b34663fb42b3ba7db97fcb263742a30.
