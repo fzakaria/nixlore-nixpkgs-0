@@ -1,48 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rclone: remove fuse2
-Date: Mon, 18 May 2026 21:48:20 +0000
-Message-ID: <521729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rclone: remove fuse2
+Date: Mon, 18 May 2026 21:48:21 +0000
+Message-ID: <521729.patch.a7e450a7ffa2@nixpkgs.nixlore.dev>
+In-Reply-To: <521729@nixpkgs.nixlore.dev>
+References: <521729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521729/commits/a7e450a7ffa21cf00070d0398ff4d0655e394181
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521729
-base-commit: 908c981f9ba81e5633db56924a3133bad95965e2
+ pkgs/by-name/rc/rclone/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/rc/rclone/package.nix b/pkgs/by-name/rc/rclone/package.nix
+index 53d7c0822637..0ee5e84c6469 100644
+--- a/pkgs/by-name/rc/rclone/package.nix
++++ b/pkgs/by-name/rc/rclone/package.nix
+@@ -8,9 +8,7 @@
+   versionCheckHook,
+   makeWrapper,
+   enableCmount ? true,
+-  fuse,
+   fuse3,
+-  macfuse-stubs,
+   librclone,
+   nix-update-script,
+ }:
+@@ -40,11 +38,9 @@ buildGoModule (finalAttrs: {
+     makeWrapper
+   ];
+ 
+-  buildInputs = lib.optional enableCmount (
+-    if stdenv.hostPlatform.isDarwin then macfuse-stubs else fuse
+-  );
++  buildInputs = lib.optional enableCmount fuse3;
+ 
+-  tags = lib.optionals enableCmount [ "cmount" ];
++  tags = [ "fuse3" ] ++ lib.optionals enableCmount [ "cmount" ];
+ 
+   ldflags = [
+     "-s"
+@@ -54,7 +50,7 @@ buildGoModule (finalAttrs: {
+ 
+   postConfigure = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     substituteInPlace vendor/github.com/winfsp/cgofuse/fuse/host_cgo.go \
+-        --replace-fail '"libfuse.so.2"' '"${lib.getLib fuse}/lib/libfuse.so.2"'
++        --replace-fail "fuse.h" "fuse3/fuse.h"
+   '';
+ 
+   postInstall =
