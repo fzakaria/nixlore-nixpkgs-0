@@ -1,15 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: 2.3.4 -> 2.4.0
-Date: Mon, 18 May 2026 17:39:21 +0000
-Message-ID: <516180.merged.1779125961@nixpkgs.nixlore.dev>
-In-Reply-To: <516180@nixpkgs.nixlore.dev>
-References: <516180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esh: 0.1.1 -> 0.3.2
+Date: Mon, 18 May 2026 18:05:25 +0000
+Message-ID: <516334.rc3261004204@nixpkgs.nixlore.dev>
+In-Reply-To: <516334.rc3253392804@nixpkgs.nixlore.dev>
+References: <516334@nixpkgs.nixlore.dev> <516334.rc3253392804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516180
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516334#discussion_r3261004204
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 245423b3971ac0bf6e254befa5cad56a9cceb3d6.
+> diff --git a/pkgs/by-name/es/esh/package.nix b/pkgs/by-name/es/esh/package.nix
+> @@ -34,13 +34,26 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    postPatch = ''
+> -    patchShebangs .
+> +    patchShebangs esh
+> +    patchShebangs tests/*.t
+> +    patchShebangs tests/run-tests
+> +    patchShebangs tests/diff-test
+
+thank you. i initially thought i needed these. removed and still works.
