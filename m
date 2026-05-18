@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs: built without Unicode 17 support
-Date: Mon, 18 May 2026 13:54:45 +0000
-Message-ID: <520492.c4478390830@nixpkgs.nixlore.dev>
-In-Reply-To: <520492@nixpkgs.nixlore.dev>
-References: <520492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.r8127: init at 11.015.00
+Date: Mon, 18 May 2026 14:43:54 +0000
+Message-ID: <520140.rc3259786634@nixpkgs.nixlore.dev>
+In-Reply-To: <520140.patch.6365bfda8917@nixpkgs.nixlore.dev>
+References: <520140@nixpkgs.nixlore.dev> <520140.patch.6365bfda8917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520492#issuecomment-4478390830
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520140#discussion_r3259786634
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's just almost-infinite blast radius while implementing something scarily complex; adding a new version is safe but advancing the default needs some energy reserves to fix the fallout.
+> diff --git a/pkgs/os-specific/linux/r8127/default.nix b/pkgs/os-specific/linux/r8127/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  installPhase =
+> +    let
+> +      modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/realtek/r8127";
+> +    in
+> +    ''
+> +      runHook preInstall
+> +
+> +      install -Dm0644 r8127.ko ${modDestDir}/r8127.ko
+
+Very optional nit, I think you can simply do:
+
+```suggestion
+      install -Dm0644 *.ko -t ${modDestDir}
+```
