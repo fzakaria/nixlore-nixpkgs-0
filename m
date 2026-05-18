@@ -1,16 +1,17 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "tiferrei" <tiferrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mas: add updateScript
-Date: Mon, 18 May 2026 17:17:09 +0000
-Message-ID: <509753.c4480081285@nixpkgs.nixlore.dev>
-In-Reply-To: <509753@nixpkgs.nixlore.dev>
-References: <509753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11]: mas: 2.2.2 -> 6.0.1
+Date: Mon, 18 May 2026 17:23:41 +0000
+Message-ID: <509715.c4480139353@nixpkgs.nixlore.dev>
+In-Reply-To: <509715@nixpkgs.nixlore.dev>
+References: <509715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509753#issuecomment-4480081285
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509715#issuecomment-4480139353
+X-GitHub-Login: tiferrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look good to me, but I'm a contributor rather than a committer, so I can't merge (contributor reviews just help committers evaluate PRs faster)
-You'll need to wait for a committer to take a look
+@rgoldberg I believe it would not, no. The updateScript simply automates the opening of PRs bumping the versions. They still need to be manually reviewed, approved and merged.
+
+Currently the equivalent of this PR has already landed in nixpkgs-unstable, this is a request to backport to the stable release. A bump to 7.0.0 would need to first pass to master / nixpkgs-unstable, and then be backported into release, as this PR does for 6.0.1.
