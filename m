@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.viser: 1.0.20 -> 1.0.27 + clean
-Date: Mon, 18 May 2026 13:01:28 +0000
-Message-ID: <514883.merged.1779109288@nixpkgs.nixlore.dev>
-In-Reply-To: <514883@nixpkgs.nixlore.dev>
-References: <514883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.accounts-qml-module: init at 0.7-unstable-2023-10-28
+Date: Mon, 18 May 2026 19:04:35 +0000
+Message-ID: <514783.rc3261364243@nixpkgs.nixlore.dev>
+In-Reply-To: <514783.rc3255349802@nixpkgs.nixlore.dev>
+References: <514783@nixpkgs.nixlore.dev> <514783.rc3255349802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514883
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514783#discussion_r3261364243
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baaf0a7b9db10f33f373eff6997652d110e4024f.
+> diff --git a/pkgs/development/libraries/accounts-qml-module/default.nix b/pkgs/development/libraries/accounts-qml-module/default.nix
+> @@ -14,6 +14,9 @@
+>    xvfb-run,
+>  }:
+>  
+> +let
+> +  withQt6 = lib.strings.versionAtLeast qtbase.version "6";
+
+I suppose that's more correct, yeah.
