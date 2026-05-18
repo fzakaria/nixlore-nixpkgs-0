@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvnd: use finalAttrs
-Date: Mon, 18 May 2026 12:51:40 +0000
-Message-ID: <520353.merged.1779108700@nixpkgs.nixlore.dev>
-In-Reply-To: <520353@nixpkgs.nixlore.dev>
-References: <520353@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_SOGo_before_5.12.7,_when_PostgreSQL_or_MariaDB_is_used,_and?= =?utf-8?q?_=E2=80=A6?=
+Date: Mon, 18 May 2026 13:25:29 +0000
+Message-ID: <520460.c4478125160@nixpkgs.nixlore.dev>
+In-Reply-To: <520460@nixpkgs.nixlore.dev>
+References: <520460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520353
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520460#issuecomment-4478125160
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bcb47e558a279ce684ff91e62d263a2bb5dcbe9.
+Well there is nothing left to do, we can close :)
