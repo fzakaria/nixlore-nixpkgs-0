@@ -1,15 +1,19 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "hyshka" <hyshka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.librt: fix cross compilation
-Date: Mon, 18 May 2026 16:30:17 +0000
-Message-ID: <521604.merged.1779121817@nixpkgs.nixlore.dev>
-In-Reply-To: <521604@nixpkgs.nixlore.dev>
-References: <521604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop hyshka
+Date: Mon, 18 May 2026 16:31:00 +0000
+Message-ID: <521627.r4311961963@nixpkgs.nixlore.dev>
+In-Reply-To: <521627@nixpkgs.nixlore.dev>
+References: <521627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521604
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521627#pullrequestreview-4311961963
+X-GitHub-Login: hyshka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as acfa851ea8061f28708896afb64d868a95107f7e.
+Approved.
+
+Thank you, I'd love to contribute more in the future, but my time has been limited. 🙏
+
+Reviewed-by: hyshka <hyshka@users.noreply.github.com>
