@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "fmoda3" <fmoda3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat: 11.0.21 -> 11.0.22
-Date: Mon, 18 May 2026 00:46:10 +0000
-Message-ID: <519726.merged.1779065170@nixpkgs.nixlore.dev>
-In-Reply-To: <519726@nixpkgs.nixlore.dev>
-References: <519726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge: 2.0.1 -> 2.0.2
+Date: Mon, 18 May 2026 02:18:52 +0000
+Message-ID: <519844.c4473684794@nixpkgs.nixlore.dev>
+In-Reply-To: <519844@nixpkgs.nixlore.dev>
+References: <519844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519726
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519844#issuecomment-4473684794
+X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64e79a178cb8eab2485e676ec40195d1818b5c09.
+@NixOS/nixpkgs-merge-bot merge
