@@ -1,50 +1,15 @@
-From: "FlashOnFire_" <flashonfire.dev@gmail.com>
+From: "Random936" <Random936@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.librt: fix cross compilation
-Date: Mon, 18 May 2026 14:27:01 +0000
-Message-ID: <521604.patch.0ddb2c508c42@nixpkgs.nixlore.dev>
-In-Reply-To: <521604@nixpkgs.nixlore.dev>
-References: <521604@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_nginx_1.28.3_=E2=86=92_1.30.1_following?= =?utf-8?q?_CVE-2026-42945_with_CVSS_score_of_9.2?=
+Date: Mon, 18 May 2026 14:28:02 +0000
+Message-ID: <521589.c4478678280@nixpkgs.nixlore.dev>
+In-Reply-To: <521589@nixpkgs.nixlore.dev>
+References: <521589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521604/commits/0ddb2c508c423ce9df7a073fbe1db2deb84b41ba
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521589#issuecomment-4478678280
+X-GitHub-Login: Random936
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: FlashOnFire_ <flashonfire.dev@gmail.com>
----
- pkgs/development/python-modules/librt/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/development/python-modules/librt/default.nix b/pkgs/development/python-modules/librt/default.nix
-index 044a9c742517..c1531eed6054 100644
---- a/pkgs/development/python-modules/librt/default.nix
-+++ b/pkgs/development/python-modules/librt/default.nix
-@@ -6,6 +6,7 @@
-   mypy-extensions,
-   python,
-   pytest,
-+  stdenv,
- }:
- 
- buildPythonPackage rec {
-@@ -23,6 +24,18 @@ buildPythonPackage rec {
-   # https://github.com/mypyc/librt/blob/v0.7.8/.github/workflows/buildwheels.yml#L90-L93
-   postPatch = ''
-     cp -rv lib-rt/* .
-+
-+    # build_setup.py patches CCompiler.spawn to inject architecture-specific
-+    # SIMD flags based on platform.machine() (which returns the build arch instead
-+    # of the target arch). When cross-compiling, this causes the compiler to abort
-+    # with "unrecognized command-line option" errors.
-+    #
-+    # The patch below forces the use of the target architecture, in order
-+    # to keep SIMD flags for x86_64 targets while avoiding them elsewhere.
-+    substituteInPlace build_setup.py \
-+      --replace-fail \
-+        'X86_64 = platform.machine() in ("x86_64", "AMD64", "amd64")' \
-+        'X86_64 = ${if stdenv.hostPlatform.isx86_64 then "True" else "False"}'
-   '';
- 
-   build-system = [
+Didn't see that issue. Sorry about that!
