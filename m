@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.26.10.18 -> 2.26.19.17
-Date: Mon, 18 May 2026 04:57:39 +0000
-Message-ID: <521021.c4474504883@nixpkgs.nixlore.dev>
-In-Reply-To: <521021@nixpkgs.nixlore.dev>
-References: <521021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_zen: 7.0.7-zen2 -> 7.0.8-zen1
+Date: Mon, 18 May 2026 06:04:17 +0000
+Message-ID: <521038.merged.1779084257@nixpkgs.nixlore.dev>
+In-Reply-To: <521038@nixpkgs.nixlore.dev>
+References: <521038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521021#issuecomment-4474504883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521038
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iivusly wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: iivusly is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iivusly is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Merged into release-25.11 as d6e752208fbf4acdc3cbf6dc55945bb697f604c2.
