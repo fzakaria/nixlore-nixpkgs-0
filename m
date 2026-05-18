@@ -1,45 +1,17 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] kdePackages.calligra: fix build with poppler 26.04.0
-Date: Mon, 18 May 2026 18:30:25 +0000
-Message-ID: <521663.patch.356c27549af4@nixpkgs.nixlore.dev>
-In-Reply-To: <521663@nixpkgs.nixlore.dev>
-References: <521663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jfx-bridge: disable test_remote_inheritance on python 3.14
+Date: Mon, 18 May 2026 18:30:57 +0000
+Message-ID: <521602.c4480720249@nixpkgs.nixlore.dev>
+In-Reply-To: <521602@nixpkgs.nixlore.dev>
+References: <521602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521663/commits/356c27549af413b6a5cf842a9b133d09868ad980
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521602#issuecomment-4480720249
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/gear/calligra/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> There's also #507105
 
-diff --git a/pkgs/kde/gear/calligra/default.nix b/pkgs/kde/gear/calligra/default.nix
-index 4e816b99551e..cbd17e8fc688 100644
---- a/pkgs/kde/gear/calligra/default.nix
-+++ b/pkgs/kde/gear/calligra/default.nix
-@@ -1,6 +1,7 @@
- {
-   mkKdeDerivation,
-   lib,
-+  fetchpatch,
-   boost,
-   eigen,
-   gsl,
-@@ -26,6 +27,14 @@
- mkKdeDerivation {
-   pname = "calligra";
- 
-+  patches = [
-+    # Fix build with Poppler 26.04
-+    (fetchpatch {
-+      url = "https://invent.kde.org/office/calligra/-/commit/e9aae90db47ca87d639b8f2b17ec75c1b6093e27.patch";
-+      hash = "sha256-V21Bw0xV/E4a9v8Yrt0vZ3AU1LJFHul1k92u+nsp85I=";
-+    })
-+  ];
-+
-   extraBuildInputs = [
-     boost
-     eigen
+Oh, we could just let them drop it instead. My bad, my GitHub search filter is a little strict so I didn't catch it.
