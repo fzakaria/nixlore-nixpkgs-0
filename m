@@ -1,38 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-140-unwrapped: 140.10.2esr -> 140.11.0esr
-Date: Mon, 18 May 2026 16:05:00 +0000
-Message-ID: <521629.patch.7851eccc52fc@nixpkgs.nixlore.dev>
-In-Reply-To: <521629@nixpkgs.nixlore.dev>
-References: <521629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kubernetes-validate: 1.35.0 -> 1.36.0
+Date: Mon, 18 May 2026 16:08:34 +0000
+Message-ID: <521561.c4479546562@nixpkgs.nixlore.dev>
+In-Reply-To: <521561@nixpkgs.nixlore.dev>
+References: <521561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521629/commits/7851eccc52fc432f9ad8cebb55fbf358f8ce324d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521561#issuecomment-4479546562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.11.0/releasenotes/
-(cherry picked from commit 2078cdccb53dabbb6cc7e88be24792a4428794de)
----
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Lykos153 wants to merge this PR.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index deeecde37523..ca7547cf6f1b 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.10.2esr";
-+  version = "140.11.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "bda7d5e6d59a2ad310e3f3e6e8ec05c78222edce266671d5d454dfa3e8f0086add3b9c0099db907cb62b2587ed47026ba7b3aa4f0406693d142d8d91b818d551";
-+    sha512 = "d06adb3ef4de1324e3d61872d70de31ab08ac013f33903549bed28c6ebcc5b4dee94bb36388282c1935d77d1a564079f3adbf08d6bb80284a899cbb3d861300c";
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Lykos153 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Lykos153 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
