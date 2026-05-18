@@ -1,54 +1,56 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] liberation_ttf: use installFonts hook
-Date: Mon, 18 May 2026 15:52:07 +0000
-Message-ID: <521626.patch.39f7e919f2e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lohit-fonts: use installFonts
+Date: Mon, 18 May 2026 15:52:08 +0000
+Message-ID: <521626.patch.3a32efc2eaa2@nixpkgs.nixlore.dev>
 In-Reply-To: <521626@nixpkgs.nixlore.dev>
 References: <521626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521626/commits/39f7e919f2e29d9d0965d2898535a399cdd8d5c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521626/commits/3a32efc2eaa2014fe86c6a24b8e7baab98327ac1
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/liberation-fonts/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/data/fonts/lohit-fonts/default.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/data/fonts/liberation-fonts/default.nix b/pkgs/data/fonts/liberation-fonts/default.nix
-index bf211347e022..6a13ca682586 100644
---- a/pkgs/data/fonts/liberation-fonts/default.nix
-+++ b/pkgs/data/fonts/liberation-fonts/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   fontforge,
+diff --git a/pkgs/data/fonts/lohit-fonts/default.nix b/pkgs/data/fonts/lohit-fonts/default.nix
+index 58c83ec56640..a73ebe717dd7 100644
+--- a/pkgs/data/fonts/lohit-fonts/default.nix
++++ b/pkgs/data/fonts/lohit-fonts/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
 +  installFonts,
-   python3,
  }:
  let
-@@ -10,6 +11,7 @@ let
+   fonts = {
+@@ -110,19 +111,13 @@ let
+         inherit hash;
+       };
  
-   commonNativeBuildInputs = [
-     fontforge
-+    installFonts
-     python3
-   ];
-   common =
-@@ -34,12 +36,14 @@ let
-       inherit nativeBuildInputs postPatch;
+-      installPhase = ''
+-        runHook preInstall
++      nativeBuildInputs = [
++        installFonts
++      ];
  
-       installPhase = ''
--        find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
-+        runHook preInstall
- 
-         for i in ${toString docsToInstall}; do
-           # not all docs exist in all versions
-           install -m444 -Dt $out/share/doc/${pname}-${version} $i || true
-         done
-+
-+        runHook postInstall
+-        mkdir -p $out/share/fonts/truetype
+-        cp -v *.ttf $out/share/fonts/truetype/
+-
+-        mkdir -p $out/etc/fonts/conf.d
+-        cp -v *.conf $out/etc/fonts/conf.d
+-
+-        mkdir -p "$out/share/doc/lohit-${pname}"
+-        cp -v ChangeLog* COPYRIGHT* "$out/share/doc/lohit-${pname}/"
+-
+-        runHook postInstall
++      postInstall = ''
++        install -Dm644 *.conf -t $out/etc/fonts/conf.d
++        install -Dm644 ChangeLog* COPYRIGHT* -t "$out/share/doc/lohit-${pname}/"
        '';
  
        meta = {
