@@ -1,59 +1,79 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "alfarel" <alfarelcynthesis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tauon: build and bundle lrclib-solver
-Date: Mon, 18 May 2026 04:01:28 +0000
-Message-ID: <521432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tauon: build and bundle lrclib-solver
+Date: Mon, 18 May 2026 04:01:29 +0000
+Message-ID: <521432.patch.ce70ace726fe@nixpkgs.nixlore.dev>
+In-Reply-To: <521432@nixpkgs.nixlore.dev>
+References: <521432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432/commits/ce70ace726fe73aabfb6230c0294699ca5064d79
 X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds the small rust binary that is used for this feature.
-
-~~I have not (yet?) tested it, since I don't want to send false lyrics, but the binary itself seems very simple, so now that it is built and placed correctly it should work.~~
-Has been tested past the failure point (but not to the actual upload) and seems to have been detected fine.
-
-Fixes: #490125
-After: #521640
-
-See `$out/lib/python3.13/site-packages/tauon` for where the binary is linked to, which matches the error shown in the issue.
-
-~~It might be best to wait a little bit to see about a response to Taiko2k/Tauon#2139 before this is worth merging.~~
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - Currently broken with `lix` and their `nix-eval-jobs`.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521432
-base-commit: 4224881cd3e5fab0d78abf2c469b4521f7351ad3
+ pkgs/by-name/ta/tauon/package.nix | 31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
+index a6629e1e6947..bf5a77b7299a 100644
+--- a/pkgs/by-name/ta/tauon/package.nix
++++ b/pkgs/by-name/ta/tauon/package.nix
+@@ -24,13 +24,11 @@
+   wavpack,
+   ffmpeg,
+   pulseaudio,
++  rustPlatform,
+   withDiscordRPC ? true,
+ }:
+-python3Packages.buildPythonApplication rec {
+-  pname = "tauon";
++let
+   version = "10.0.1";
+-  pyproject = true;
+-
+   src = fetchFromGitHub {
+     owner = "Taiko2k";
+     repo = "Tauon";
+@@ -38,6 +36,28 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-atLyNePy3pc3xJFliy5hITC5R0VU6jfHYqfq8RxqGoM=";
+   };
+ 
++  lrclib-solver = rustPlatform.buildRustPackage {
++    pname = "lrclib-solver";
++    inherit version;
++    src = "${src}/src/lrclib-solver";
++    cargoHash = "sha256-uNEf0d462W9mJHGLeAE/aLjpyzKT5orKZ7BYQ+53msY=";
++
++    meta = {
++      mainProgram = "lrclib-solver";
++      license = lib.licenses.gpl3;
++      maintainers = with lib.maintainers; [
++        jansol
++        alfarel
++      ];
++      platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    };
++  };
++in
++python3Packages.buildPythonApplication {
++  pname = "tauon";
++  pyproject = true;
++  inherit version src;
++
+   postUnpack = ''
+     rmdir source/src/phazor/kissfft
+     ln -s ${kissfft.src} source/src/phazor/kissfft
+@@ -136,8 +156,11 @@ python3Packages.buildPythonApplication rec {
+     install -Dm755 extra/tauonmb.desktop $out/share/applications/tauonmb.desktop
+     mkdir -p $out/share/icons/hicolor/scalable/apps
+     install -Dm644 extra/tauonmb{,-symbolic}.svg $out/share/icons/hicolor/scalable/apps
++    ln -s ${lib.getExe lrclib-solver} $out/${python3Packages.python.sitePackages}/tauon/lrclib-solver
+   '';
+ 
++  passthru = { inherit lrclib-solver; };
++
+   meta = {
+     description = "Linux desktop music player from the future";
+     mainProgram = "tauon";
