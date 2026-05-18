@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghatm: 1.0.0 -> 1.0.0-0
-Date: Mon, 18 May 2026 13:11:15 +0000
-Message-ID: <521569.patch.d1bee62aa626@nixpkgs.nixlore.dev>
-In-Reply-To: <521569@nixpkgs.nixlore.dev>
-References: <521569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: 3.1.0 -> 3.1.1
+Date: Mon, 18 May 2026 13:16:43 +0000
+Message-ID: <521566.r4310476249@nixpkgs.nixlore.dev>
+In-Reply-To: <521566@nixpkgs.nixlore.dev>
+References: <521566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521569/commits/d1bee62aa6268331b074f622fe86367c42c00552
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521566#pullrequestreview-4310476249
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghatm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/gh/ghatm/package.nix b/pkgs/by-name/gh/ghatm/package.nix
-index 2adbb39e7ce5..4fec5869b4ff 100644
---- a/pkgs/by-name/gh/ghatm/package.nix
-+++ b/pkgs/by-name/gh/ghatm/package.nix
-@@ -9,7 +9,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "ghatm";
--  version = "1.0.0";
-+  version = "1.0.0-0";
- 
-   src = fetchFromGitHub {
-     owner = "suzuki-shunsuke";
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
