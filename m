@@ -1,86 +1,103 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.readerwriterlock: init at 1.0.9
-Date: Mon, 18 May 2026 05:51:19 +0000
-Message-ID: <521452.patch.5d889bec9ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.spotapi: init at 1.2.7
+Date: Mon, 18 May 2026 05:51:20 +0000
+Message-ID: <521452.patch.9ffdbb9971e3@nixpkgs.nixlore.dev>
 In-Reply-To: <521452@nixpkgs.nixlore.dev>
 References: <521452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521452/commits/5d889bec9ddf30056316980754574b88398863ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521452/commits/9ffdbb9971e37328d033e0ed5768ad6ed655da47
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../readerwriterlock/default.nix              | 47 +++++++++++++++++++
+ .../python-modules/spotapi/default.nix        | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/readerwriterlock/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spotapi/default.nix
 
-diff --git a/pkgs/development/python-modules/readerwriterlock/default.nix b/pkgs/development/python-modules/readerwriterlock/default.nix
+diff --git a/pkgs/development/python-modules/spotapi/default.nix b/pkgs/development/python-modules/spotapi/default.nix
 new file mode 100644
-index 000000000000..68ebefb26605
+index 000000000000..77f379bca7aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/readerwriterlock/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/spotapi/default.nix
+@@ -0,0 +1,64 @@
 +{
++  beautifulsoup4,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  colorama,
++  fetchPypi,
 +  lib,
-+  pythonOlder,
++  pillow,
++  pymongo,
++  pyotp,
++  readerwriterlock,
++  redis,
++  requests,
 +  setuptools,
++  tls-client,
 +  typing-extensions,
-+  unittestCheckHook,
++  validators,
++  websockets,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "readerwriterlock";
-+  version = "1.0.9";
++  pname = "spotapi";
++  version = "1.2.7";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "elarivie";
-+    repo = "pyReaderWriterLock";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8FC+4aDgGpF1BmOdlkFtMy7OfWdSmvn9fjKXSmmeJlg=";
++  # no tags on GitHub
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-x4UA65A4UvxqlDN5upHsPPa5yv8gKZw3kqLou/1xVtY=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
++    beautifulsoup4
++    colorama
++    pillow
++    pyotp
++    readerwriterlock
++    requests
++    tls-client
 +    typing-extensions
-+  ];
++    validators
++  ]
++  # optional dependencies are always imported
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 +
-+  pythonImportsCheck = [ "readerwriterlock" ];
++  optional-dependencies = {
++    pymongo = [ pymongo ];
++    redis = [ redis ];
++    websocket = [ websockets ];
++  };
 +
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+  ];
++  pythonImportsCheck = [ "spotapi" ];
 +
-+  unittestFlags = [ "tests" ];
-+
-+  # RuntimeError: There is no current event loop in thread 'MainThread'.
-+  doCheck = pythonOlder "3.14";
++  # upstream has no unit tests
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/elarivie/pyReaderWriterLock/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    description = "Python 3 implementation of the Readers-writers problem";
-+    homepage = "https://github.com/elarivie/pyReaderWriterLock";
-+    license = lib.licenses.mit;
++    description = "Python wrapper for the public & private Spotify API";
++    homepage = "https://github.com/Aran404/SpotAPI";
++    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.dotlambda ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75a1ff10b2df..83b3268d35ec 100644
+index 83b3268d35ec..512b3b292241 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16775,6 +16775,8 @@ self: super: with self; {
+@@ -18563,6 +18563,8 @@ self: super: with self; {
  
-   readchar = callPackage ../development/python-modules/readchar { };
+   splunk-sdk = callPackage ../development/python-modules/splunk-sdk { };
  
-+  readerwriterlock = callPackage ../development/python-modules/readerwriterlock { };
++  spotapi = callPackage ../development/python-modules/spotapi { };
 +
-   readlike = callPackage ../development/python-modules/readlike { };
+   spotifyaio = callPackage ../development/python-modules/spotifyaio { };
  
-   readmdict = callPackage ../development/python-modules/readmdict { };
+   spotipy = callPackage ../development/python-modules/spotipy { };
