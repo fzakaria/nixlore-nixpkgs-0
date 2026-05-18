@@ -1,15 +1,15 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] cinny{-unwrapped,-desktop}: 4.11.1 -> 4.12.1
-Date: Mon, 18 May 2026 06:27:43 +0000
-Message-ID: <521349.c4474955088@nixpkgs.nixlore.dev>
-In-Reply-To: <521349@nixpkgs.nixlore.dev>
-References: <521349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.29.7 -> 1.30.0
+Date: Mon, 18 May 2026 06:27:52 +0000
+Message-ID: <521421.c4474955904@nixpkgs.nixlore.dev>
+In-Reply-To: <521421@nixpkgs.nixlore.dev>
+References: <521421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521349#issuecomment-4474955088
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521421#issuecomment-4474955904
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@drupol done in https://github.com/NixOS/nixpkgs/pull/521457 let's review/merge it first and I will run the nixpkgs-review again on this pr. then you can merge this.
