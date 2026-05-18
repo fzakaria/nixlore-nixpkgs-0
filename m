@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mirakuru: increase darwin test timeout
-Date: Mon, 18 May 2026 07:13:09 +0000
-Message-ID: <514828.merged.1779088389@nixpkgs.nixlore.dev>
-In-Reply-To: <514828@nixpkgs.nixlore.dev>
-References: <514828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/i18n: fix eval for non-glibc systems (e.g. musl)
+Date: Mon, 18 May 2026 09:48:01 +0000
+Message-ID: <514825.merged.1779097681@nixpkgs.nixlore.dev>
+In-Reply-To: <514825@nixpkgs.nixlore.dev>
+References: <514825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514828
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514825
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 23efd5e6fcd2ebf02486146f141d5348449694ab.
+Merged into master as 9488f36f153d68b72c3693d58704d1e936e6b219.
