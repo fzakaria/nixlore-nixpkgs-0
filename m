@@ -1,40 +1,43 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-staging: 11.8 -> 11.9
-Date: Mon, 18 May 2026 09:12:53 +0000
-Message-ID: <521481.c4476147790@nixpkgs.nixlore.dev>
-In-Reply-To: <521481@nixpkgs.nixlore.dev>
-References: <521481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: switch to binaries from npm
+Date: Mon, 18 May 2026 09:13:50 +0000
+Message-ID: <521496.rc3257686583@nixpkgs.nixlore.dev>
+In-Reply-To: <521496.patch.1d1f55b868ef@nixpkgs.nixlore.dev>
+References: <521496@nixpkgs.nixlore.dev> <521496.patch.1d1f55b868ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521481#issuecomment-4476147790
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521496#discussion_r3257686583
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/am/amp-cli/package.nix b/pkgs/by-name/am/amp-cli/package.nix
+> @@ -1,90 +1,101 @@
+> [...]
+> +            x86_64-linux = "sha256-5B2QchBO9Cb/KJI8FN0Jnatr9daw3Xqb99pOjkLEurQ=";
+> +            aarch64-linux = "sha256-M+S+qoGalRunTB+LCV9fDKite335l0ch+dSc5mSOVBo=";
+> +            x86_64-darwin = "sha256-RL0+ION5ddP0Ju7iUzJKpIhN41CBSuBVE2z4p00kIiU=";
+> +            aarch64-darwin = "sha256-g/a3zFLLBdIMGNx2tJqeBXcOlO32ebMvKoUkBEFoJPI=";
+> +          }
+> +          .${_system};
+> +      }
+> +    ) platforms;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521481`
-Commit: `3c5ccc0569b61b1b5ca9ee81c2657b9d8b972df2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- pipelight
-- vtfedit
-- wine-staging (winePackages.stagingFull)
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.unstable
-- wine64Packages.unstableFull
-- winePackages.staging
-- winePackages.unstable
-- winePackages.unstableFull
-- wineWow64Packages.staging
-- wineWow64Packages.stagingFull
-- wineWow64Packages.unstable
-- wineWow64Packages.unstableFull
+nit: usually the `_` prefix to a variable means that the variable goes unused (this is for static analysis tools really) but here it is used. so we could rename it to something like `system'` or any better options you may have
+```suggestion
+    sources = lib.mapAttrs (
+      system': platform:
+      fetchurl {
+        url = "https://static.ampcode.com/cli/${finalAttrs.version}/amp-${platform}.gz";
+        hash =
+          {
+            x86_64-linux = "sha256-5B2QchBO9Cb/KJI8FN0Jnatr9daw3Xqb99pOjkLEurQ=";
+            aarch64-linux = "sha256-M+S+qoGalRunTB+LCV9fDKite335l0ch+dSc5mSOVBo=";
+            x86_64-darwin = "sha256-RL0+ION5ddP0Ju7iUzJKpIhN41CBSuBVE2z4p00kIiU=";
+            aarch64-darwin = "sha256-g/a3zFLLBdIMGNx2tJqeBXcOlO32ebMvKoUkBEFoJPI=";
+          }
+          .${system'};
+      }
+    ) platforms;
+```
