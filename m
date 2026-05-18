@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS NRF client.c ogs_sbi_client_add denial of service
-Date: Mon, 18 May 2026 08:26:38 +0000
-Message-ID: <521484@nixpkgs.nixlore.dev>
+Subject: Open5GS NRF nghttp2-server.c discover_handler use after free
+Date: Mon, 18 May 2026 08:26:40 +0000
+Message-ID: <521485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521485
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-8731](https://nvd.nist.gov/vuln/detail/CVE-2026-8731)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1660)
+- [CVE-2026-8746](https://nvd.nist.gov/vuln/detail/CVE-2026-8746)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1661)
 - affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A vulnerability has been found in Open5GS up to 2.7.7. Affected is the function ogs_sbi_client_add in the library /lib/sbi/client.c of the component NRF. The manipulation of the argument client_pool leads to denial of service. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.
+A security flaw has been discovered in Open5GS up to 2.7.7. Affected by this issue is the function discover_handler in the library /lib/sbi/nghttp2-server.c of the component NRF. The manipulation results in use after free. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [VDB-364320 | Open5GS NRF client.c ogs_sbi_client_add denial of service](https://vuldb.com/vuln/364320) (`vdb-entry`, `technical-description`)
-- https://github.com/open5gs/open5gs/issues/4464 (`issue-tracking`, `exploit`)
+- [VDB-364333 | Open5GS NRF nghttp2-server.c discover_handler use after free](https://vuldb.com/vuln/364333) (`vdb-entry`, `technical-description`)
+- https://github.com/open5gs/open5gs/issues/4476 (`issue-tracking`, `exploit`)
 
 **2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -62,4 +62,4 @@ Affected packages
 - `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/521484
+GitHub: https://github.com/NixOS/nixpkgs/issues/521485
