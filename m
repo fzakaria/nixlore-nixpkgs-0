@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 2.18.3 -> 2.19.0
-Date: Mon, 18 May 2026 13:21:29 +0000
-Message-ID: <514069.r4310510208@nixpkgs.nixlore.dev>
-In-Reply-To: <514069@nixpkgs.nixlore.dev>
-References: <514069@nixpkgs.nixlore.dev>
+Subject: Re: pkgsi686Linux.openldap: test checks won't let it compile on x86_64
+Date: Mon, 18 May 2026 13:47:46 +0000
+Message-ID: <514113.c4478330809@nixpkgs.nixlore.dev>
+In-Reply-To: <514113@nixpkgs.nixlore.dev>
+References: <514113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514069#pullrequestreview-4310510208
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514113#issuecomment-4478330809
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Revert of openldap via staging makes little sense (staging has the fix); escalating the revert to a faster track might not be better than picking the fix there
