@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia-ui: 0.22.3 -> 0.23.0
-Date: Mon, 18 May 2026 23:16:11 +0000
-Message-ID: <521724.c4483061698@nixpkgs.nixlore.dev>
-In-Reply-To: <521724@nixpkgs.nixlore.dev>
-References: <521724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 10.0.2 -> 10.0.3
+Date: Mon, 18 May 2026 23:16:32 +0000
+Message-ID: <521752.rc3262729048@nixpkgs.nixlore.dev>
+In-Reply-To: <521752.rc3262717226@nixpkgs.nixlore.dev>
+References: <521752@nixpkgs.nixlore.dev> <521752.rc3262717226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521724#issuecomment-4483061698
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521752#discussion_r3262729048
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kilyanni wants to merge this PR.
+> diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
+> @@ -3,23 +3,23 @@
+> [...]
+>      kicadVersion = {
+> -      version = "10.0.2";
+> +      version = "10.0.3";
+>        src = {
+> -        rev = "94c02dfc4a778a094cd8ad7b1d2348a96f024123";
+> -        sha256 = "0bk86javsfm1mwlksnv8p7pws5ii3zag6aah13gn5zlc31z295yh";
+> +        rev = "146a4f2a7585c65bc580427a19b6fe2ec4a3f622";
+> +        sha256 = "sha256-QymURH/eVMJ6lveqb8bPYqQHxFxfc8G7KMSELg6QqlE=";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kilyanni is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Waah, okay.
