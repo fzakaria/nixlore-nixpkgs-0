@@ -1,27 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] siyuan: support darwin
-Date: Mon, 18 May 2026 12:39:26 +0000
-Message-ID: <521546.rc3258944491@nixpkgs.nixlore.dev>
-In-Reply-To: <521546.patch.062581ebdc8c@nixpkgs.nixlore.dev>
-References: <521546@nixpkgs.nixlore.dev> <521546.patch.062581ebdc8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: do not leak outputName out of loop
+Date: Mon, 18 May 2026 12:45:46 +0000
+Message-ID: <521547.rc3258985016@nixpkgs.nixlore.dev>
+In-Reply-To: <521547.patch.fea908fde99e@nixpkgs.nixlore.dev>
+References: <521547@nixpkgs.nixlore.dev> <521547.patch.fea908fde99e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521546#discussion_r3258944491
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521547#discussion_r3258985016
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
-> @@ -114,26 +117,53 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -29,10 +29,11 @@ if [[ -n "${NIX_ATTRS_JSON_FILE:-}" ]]; then
 > [...]
-> +  ''
-> +  + lib.optionalString isDarwin ''
-> +    electronBuilderArgs+=(
-> +      -c.mac.identity=null
-> +      -c.mac.provisioningProfile=null
-> +      -c.mac.entitlements=null
-> +      -c.mac.entitlementsInherit=null
-> +      -c.mac.hardenedRuntime=false
+>  
+> -    for outputName in "${!outputs[@]}"; do
+> +    for outputName_ in "${!outputs[@]}"; do
+>          # ex: out=/nix/store/...
+> -        export "$outputName=${outputs[$outputName]}"
+> +        export "${outputName_}=${outputs[${outputName_}]}"
+>      done
+> +    unset outputName_
 
-Are these required? If yes, why?
+Worth pulling out a function so it could be local?
