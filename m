@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-copilot-cli: 1.0.44 -> 1.0.48
-Date: Mon, 18 May 2026 22:47:41 +0000
-Message-ID: <521746.patch.d478a75bbe05@nixpkgs.nixlore.dev>
-In-Reply-To: <521746@nixpkgs.nixlore.dev>
-References: <521746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] imagemagick: 7.1.2-22 -> 7.1.2-23
+Date: Mon, 18 May 2026 22:47:58 +0000
+Message-ID: <521747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521746/commits/d478a75bbe05ade00a222f77ba649adfaa5df45b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-copilot-cli/sources.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #521646.
 
-diff --git a/pkgs/by-name/gi/github-copilot-cli/sources.json b/pkgs/by-name/gi/github-copilot-cli/sources.json
-index 9da8d15a1536..de168105a064 100644
---- a/pkgs/by-name/gi/github-copilot-cli/sources.json
-+++ b/pkgs/by-name/gi/github-copilot-cli/sources.json
-@@ -1,19 +1,19 @@
- {
--  "version": "1.0.44",
-+  "version": "1.0.48",
-   "x86_64-linux": {
-     "name": "copilot-linux-x64",
--    "hash": "sha256-/wdMa5iYdRGiLukIuGzUmXIXaa+lmxaI79M5gHCS0Dw="
-+    "hash": "sha256-8qEnjDwv4iy8vlHA0u4lH3Yh0uoiEf4cezZoqzs2P/0="
-   },
-   "aarch64-linux": {
-     "name": "copilot-linux-arm64",
--    "hash": "sha256-Lq9Fu4OGNMpBPrOXm4MSiWarArG8XNamH0WYFqfVXps="
-+    "hash": "sha256-Wle9EaLxdwpDP54EG945xleDj32k97fAWdpXUKZpq3s="
-   },
-   "x86_64-darwin": {
-     "name": "copilot-darwin-x64",
--    "hash": "sha256-z5k8EKSzPKpSYNawl47ranPhW4KiBC078vx1smiZ9jI="
-+    "hash": "sha256-kOLkzcMFP9bFF/vqJmkQ8jJZ7omn2CT5i8hnPcWJrB4="
-   },
-   "aarch64-darwin": {
-     "name": "copilot-darwin-arm64",
--    "hash": "sha256-1am4zC3h0dbgiuZYzDUgacbucPJtEbPXdjtG5ECYMxo="
-+    "hash": "sha256-uJJW/f6x76O6P5yISO6ETNNOpIXVNBa/MEtsabGNQ3g="
-   }
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521747
+base-commit: 06a11693765b2f7bb86bbe61a40b84189f307362
