@@ -1,52 +1,43 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makePythonWriter: remove a useless (and incorrect) check
-Date: Mon, 18 May 2026 22:19:09 +0000
-Message-ID: <521741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makePythonWriter: remove a useless pypy check
+Date: Mon, 18 May 2026 22:19:10 +0000
+Message-ID: <521741.patch.14403d56305e@nixpkgs.nixlore.dev>
+In-Reply-To: <521741@nixpkgs.nixlore.dev>
+References: <521741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521741/commits/14403d56305e7592b7c9f7f08ae06439bdffd466
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #468459.
-
-It seems like it would previously always evaluate to `true`, which has never caused any issues [citation needed] (by not being `false`), but the presence of this check itself can have undesirable consequences (see comment below).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521741
-base-commit: 013b417c0948977724348e7f96fa93179600c674
+ pkgs/build-support/writers/scripts.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 01afb249d407..572409a45f31 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -1192,15 +1192,12 @@ rec {
+       ])
+       // {
+         interpreter =
+-          if pythonPackages != pkgs.pypy2Packages || pythonPackages != pkgs.pypy3Packages then
+-            if libraries == [ ] then
+-              python.interpreter
+-            else if (lib.isFunction libraries) then
+-              (python.withPackages libraries).interpreter
+-            else
+-              (python.withPackages (ps: libraries)).interpreter
++          if libraries == [ ] then
++            python.interpreter
++          else if (lib.isFunction libraries) then
++            (python.withPackages libraries).interpreter
+           else
+-            python.interpreter;
++            (python.withPackages (ps: libraries)).interpreter;
+         check = optionalString (python.isPy3k && doCheck) (
+           writeDash "pythoncheck.sh" ''
+             exec ${buildPythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
