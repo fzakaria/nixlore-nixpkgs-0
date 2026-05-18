@@ -1,15 +1,17 @@
-From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassette: 0.2.1.g49 -> er-0.2.0
-Date: Sun, 17 May 2026 23:41:09 +0000
-Message-ID: <518959.closed.1779061269@nixpkgs.nixlore.dev>
-In-Reply-To: <518959@nixpkgs.nixlore.dev>
-References: <518959@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tdarr-node_2.66.01_=E2=86=92_2.73.01?=
+Date: Mon, 18 May 2026 03:04:02 +0000
+Message-ID: <519009.c4473876882@nixpkgs.nixlore.dev>
+In-Reply-To: <519009@nixpkgs.nixlore.dev>
+References: <519009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518959
-X-GitHub-Login: AveryanAlex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519009#issuecomment-4473876882
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+that PR is now up to 2.74
+
+Again, just waiting to be merged atm
