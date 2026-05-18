@@ -1,45 +1,79 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] onlyoffice-documentserver: add document-formats
-Date: Mon, 18 May 2026 13:38:39 +0000
-Message-ID: <521578.patch.e9c2b96139a4@nixpkgs.nixlore.dev>
-In-Reply-To: <521578@nixpkgs.nixlore.dev>
-References: <521578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-pylint: fix tests with newer pytest
+Date: Mon, 18 May 2026 13:40:54 +0000
+Message-ID: <521575.c4478271777@nixpkgs.nixlore.dev>
+In-Reply-To: <521575@nixpkgs.nixlore.dev>
+References: <521575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521578/commits/e9c2b96139a489b71880724e3cee1895470ae70c
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521575#issuecomment-4478271777
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change-Id: Ic8d2a532669eb0f398a14be6609106eda7e37e89
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
----
- pkgs/by-name/on/onlyoffice-documentserver/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/on/onlyoffice-documentserver/package.nix b/pkgs/by-name/on/onlyoffice-documentserver/package.nix
-index 3960c7d160cd..b2b889c966ef 100644
---- a/pkgs/by-name/on/onlyoffice-documentserver/package.nix
-+++ b/pkgs/by-name/on/onlyoffice-documentserver/package.nix
-@@ -35,6 +35,12 @@ let
-     tag = "v9.3.1.1";
-     hash = "sha256-+52+MK/8DARJrQRbIpN5nk3j3J9cy6Wd1FDMnCVZKRE=";
-   };
-+  document-formats-src = fetchFromGitHub {
-+    owner = "ONLYOFFICE";
-+    repo = "document-formats";
-+    tag = "v9.3.1.1";
-+    hash = "sha256-HpGhV+PGbQ5hHH6mPQTAdFpBT3nUni4VtDxTExJypAc=";
-+  };
-   common = buildNpmPackage (finalAttrs: {
-     name = "onlyoffice-server-Common";
-     src = server-src;
-@@ -190,6 +196,7 @@ let
-       cp -r ${server-src}/schema/* $out/var/www/onlyoffice/documentserver/server/schema
- 
-       ln -s ${document-templates-src} $out/var/www/onlyoffice/documentserver/document-templates
-+      ln -s ${document-formats-src} $out/var/www/onlyoffice/documentserver/document-formats
- 
-       ## required for bwrap --bind
-       chmod u+w $out/var
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521575`
+Commit: [`c514b3f9d128c64677a3e00f2f29085a9a649425`](https://github.com/NixOS/nixpkgs/commit/c514b3f9d128c64677a3e00f2f29085a9a649425) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c514b3f9d128c64677a3e00f2f29085a9a649425..pull/521575/head))
+Merge: [`0e4d8992f77d0a761c8eba763912a870421dab56`](https://github.com/NixOS/nixpkgs/commit/0e4d8992f77d0a761c8eba763912a870421dab56)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26036770886
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pytest-docker
+- python313Packages.pytest-docker.dist
+- python313Packages.pytest-pylint
+- python313Packages.pytest-pylint.dist
+- python314Packages.pytest-docker
+- python314Packages.pytest-docker.dist
+- python314Packages.pytest-pylint
+- python314Packages.pytest-pylint.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pytest-docker
+- python313Packages.pytest-docker.dist
+- python313Packages.pytest-pylint
+- python313Packages.pytest-pylint.dist
+- python314Packages.pytest-docker
+- python314Packages.pytest-docker.dist
+- python314Packages.pytest-pylint
+- python314Packages.pytest-pylint.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pytest-docker
+- python313Packages.pytest-docker.dist
+- python313Packages.pytest-pylint
+- python313Packages.pytest-pylint.dist
+- python314Packages.pytest-docker
+- python314Packages.pytest-docker.dist
+- python314Packages.pytest-pylint
+- python314Packages.pytest-pylint.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pytest-docker
+- python313Packages.pytest-docker.dist
+- python313Packages.pytest-pylint
+- python313Packages.pytest-pylint.dist
+- python314Packages.pytest-docker
+- python314Packages.pytest-docker.dist
+- python314Packages.pytest-pylint
+- python314Packages.pytest-pylint.dist
