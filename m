@@ -1,15 +1,15 @@
-From: "RichardJActon" <RichardJActon@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.globus-sdk 3.63.0 -> 3.65.0
-Date: Wed, 13 May 2026 06:10:27 +0000
-Message-ID: <452382.closed.1778652627@nixpkgs.nixlore.dev>
-In-Reply-To: <452382@nixpkgs.nixlore.dev>
-References: <452382@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: python3Packages.platformdirs 4.3.8 -> 4.5.0
+Date: Mon, 18 May 2026 20:06:02 +0000
+Message-ID: <452271.c4481597153@nixpkgs.nixlore.dev>
+In-Reply-To: <452271@nixpkgs.nixlore.dev>
+References: <452271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452382
-X-GitHub-Login: RichardJActon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452271#issuecomment-4481597153
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Completed in 6b37b1747972abe0747f934804ec285f6aa9e8a5 (#452330)
