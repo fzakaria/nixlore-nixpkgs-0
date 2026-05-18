@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.41.2 -> 0.42.0
-Date: Mon, 18 May 2026 08:33:40 +0000
-Message-ID: <521411.merged.1779093220@nixpkgs.nixlore.dev>
-In-Reply-To: <521411@nixpkgs.nixlore.dev>
-References: <521411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tuwunel: added environmentFile option
+Date: Mon, 18 May 2026 08:33:45 +0000
+Message-ID: <521402.r4308520813@nixpkgs.nixlore.dev>
+In-Reply-To: <521402@nixpkgs.nixlore.dev>
+References: <521402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521411
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521402#pullrequestreview-4308520813
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e88200029d2e67e0d9f217afa816a94d374e38de.
+Approved.
+
+Changes look good.  Tests passed locally.
+
+Thank you!
+
+Reviewed-by: scvalex <scvalex@users.noreply.github.com>
