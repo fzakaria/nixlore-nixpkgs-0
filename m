@@ -1,48 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.music-assistant: run in nspawn container
-Date: Mon, 18 May 2026 00:06:03 +0000
-Message-ID: <521404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.music-assistant: run in nspawn container
+Date: Mon, 18 May 2026 00:06:04 +0000
+Message-ID: <521404.patch.d47356a647a9@nixpkgs.nixlore.dev>
+In-Reply-To: <521404@nixpkgs.nixlore.dev>
+References: <521404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521404/commits/d47356a647a91bc8811b3968ffb921282c1617d2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @emilylange
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521404
-base-commit: fd354e350c5912d6f0cbf639eaf08616e68a1079
+ nixos/tests/music-assistant.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/music-assistant.nix b/nixos/tests/music-assistant.nix
+index ac667ee95303..b307e97d6db2 100644
+--- a/nixos/tests/music-assistant.nix
++++ b/nixos/tests/music-assistant.nix
+@@ -7,7 +7,7 @@
+   name = "music-assistant";
+   meta.maintainers = with lib.maintainers; [ hexa ];
+ 
+-  nodes.machine = {
++  containers.machine = {
+     services.music-assistant = {
+       enable = true;
+     };
