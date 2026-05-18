@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppsspp: 1.20.3 -> 1.20.4
-Date: Mon, 18 May 2026 21:53:19 +0000
-Message-ID: <520915.c4482597073@nixpkgs.nixlore.dev>
-In-Reply-To: <520915@nixpkgs.nixlore.dev>
-References: <520915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiles-tui-file-manager: init at 14.61.0
+Date: Mon, 18 May 2026 22:13:02 +0000
+Message-ID: <520803.c4482699585@nixpkgs.nixlore.dev>
+In-Reply-To: <520803@nixpkgs.nixlore.dev>
+References: <520803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520915#issuecomment-4482597073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520803#issuecomment-4482699585
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@igorcafe wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :x: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: igorcafe is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+I will close this PR because it now has merge conflicts with `CONTRIBUTING.md` (which just was updated to include our new AI policy). Please feel free to make another PR taking into account the feedback above (and the new policy). Thanks!
