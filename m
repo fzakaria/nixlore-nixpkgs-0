@@ -1,27 +1,28 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dusklight: init at 1.2.0
-Date: Mon, 18 May 2026 13:42:37 +0000
-Message-ID: <519024.c4478287237@nixpkgs.nixlore.dev>
-In-Reply-To: <519024@nixpkgs.nixlore.dev>
-References: <519024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: 1.35.0 -> 1.36.0
+Date: Mon, 18 May 2026 13:50:22 +0000
+Message-ID: <519032.c4478352917@nixpkgs.nixlore.dev>
+In-Reply-To: <519032@nixpkgs.nixlore.dev>
+References: <519032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519024#issuecomment-4478287237
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519032#issuecomment-4478352917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@saschagrunert wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 519024`
-Commit: `a686695fe0ae3e004a958e87c14645493d974458`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dusklight
+:x: Pull Request could not be merged (#305350)
