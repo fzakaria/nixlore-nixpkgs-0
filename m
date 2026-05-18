@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsi686Linux.openldap: test checks won't let it compile on x86_64
-Date: Mon, 18 May 2026 13:47:46 +0000
-Message-ID: <514113.c4478330809@nixpkgs.nixlore.dev>
-In-Reply-To: <514113@nixpkgs.nixlore.dev>
-References: <514113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 2.18.3 -> 2.19.0
+Date: Mon, 18 May 2026 13:49:56 +0000
+Message-ID: <514069.c4478349139@nixpkgs.nixlore.dev>
+In-Reply-To: <514069@nixpkgs.nixlore.dev>
+References: <514069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514113#issuecomment-4478330809
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514069#issuecomment-4478349139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert of openldap via staging makes little sense (staging has the fix); escalating the revert to a faster track might not be better than picking the fix there
+@vdemeester wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vdemeester is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
