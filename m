@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotip: 0.6.3 -> 0.6.4
-Date: Mon, 18 May 2026 20:42:59 +0000
-Message-ID: <521716.patch.8ed14ec51d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <521716@nixpkgs.nixlore.dev>
-References: <521716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytask: 0.5.8 -> 0.6.0
+Date: Mon, 18 May 2026 20:47:38 +0000
+Message-ID: <521576.rc3262029728@nixpkgs.nixlore.dev>
+In-Reply-To: <521576.patch.1085cd5f2f54@nixpkgs.nixlore.dev>
+References: <521576@nixpkgs.nixlore.dev> <521576.patch.1085cd5f2f54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521716/commits/8ed14ec51d8ac8bdc9341f70cc8a315c0b87519f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521576#discussion_r3262029728
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotip/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytask/default.nix b/pkgs/development/python-modules/pytask/default.nix
+> @@ -41,28 +41,34 @@ buildPythonPackage rec {
+> [...]
+> +  };
+> +
+>    nativeCheckInputs = [
+> -    pytestCheckHook
+>      cloudpickle
+>      git
+>      nbmake
+> +    networkx
 
-diff --git a/pkgs/by-name/go/gotip/package.nix b/pkgs/by-name/go/gotip/package.nix
-index f2fbe865f170..92a8bc90b03d 100644
---- a/pkgs/by-name/go/gotip/package.nix
-+++ b/pkgs/by-name/go/gotip/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gotip";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "lusingander";
-     repo = "gotip";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9oLHvIY2GlBq7NdsWG1CC+jhH3LvnC9rxCwPtS2aN9o=";
-+    hash = "sha256-CgTznW4SwKrJ4Q7dIo2ebn51G13nP36tv8n2G9T+MZ0=";
-   };
- 
--  vendorHash = "sha256-ft2mmOClDil5/bLNToJM8Ui6YDeoYjvTtbYX6Dy9yjo=";
-+  vendorHash = "sha256-Sj7JzyWviGxp10O1zGONN49TXtwquXYJ1KoijIVcyj0=";
- 
-   ldflags = [
-     "-s"
+```suggestion
+```
