@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.epex_spot: 3.0.0 -> 3.1.0-dev-3
-Date: Thu, 07 May 2026 16:27:23 +0000
-Message-ID: <465556.closed.1778171243@nixpkgs.nixlore.dev>
-In-Reply-To: <465556@nixpkgs.nixlore.dev>
-References: <465556@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: python3Packages.certifi 2025.07.14 -> 2025.11.12
+Date: Mon, 18 May 2026 19:06:41 +0000
+Message-ID: <465593.c4481017926@nixpkgs.nixlore.dev>
+In-Reply-To: <465593@nixpkgs.nixlore.dev>
+References: <465593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465556
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465593#issuecomment-4481017926
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Completed in 2d9fa8dac53191ed2b89a55daca249450b078b29
