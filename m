@@ -1,15 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.knack: 0.13.0 -> 0.14.0
-Date: Mon, 18 May 2026 19:12:39 +0000
-Message-ID: <521665.merged.1779131559@nixpkgs.nixlore.dev>
-In-Reply-To: <521665@nixpkgs.nixlore.dev>
-References: <521665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] marimo: 0.21.1 -> 0.23.6
+Date: Mon, 18 May 2026 19:13:01 +0000
+Message-ID: <521675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521665
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521675
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85957206449de5cd236fc5c2de7324c8ca7a304a.
+Supersedes #511368 — squashes @zeshi09's three commits into a single correctly-titled commit (authorship retained) and bumps further to 0.23.6.
+
+Changes:
+- `marimo: 0.21.1 -> 0.23.4` (squashed from #511368, adds `pyzmq` dependency)
+- `marimo: 0.23.4 -> 0.23.6`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Tested basic functionality
+
+cc @zeshi09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521675
+base-commit: 85957206449de5cd236fc5c2de7324c8ca7a304a
