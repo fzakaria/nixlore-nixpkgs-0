@@ -1,81 +1,45 @@
-From: "jlp237" <jlp237@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/prefect: ExecStart hardcodes `pkgs.prefect` instead of `cfg.package`, so `services.prefect.package` has no effect on running units
-Date: Mon, 18 May 2026 14:39:42 +0000
-Message-ID: <521606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldap-manager: 1.1.4 -> 1.4.1
+Date: Mon, 18 May 2026 14:42:06 +0000
+Message-ID: <521605.c4478791759@nixpkgs.nixlore.dev>
+In-Reply-To: <521605@nixpkgs.nixlore.dev>
+References: <521605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521606
-X-GitHub-Login: jlp237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521605#issuecomment-4478791759
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-Unstable (26.05) — reproduced on master as of today; the offending lines are still present.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 521605`
+Commit: [`276e50d733984c31016704829abba358979e4862`](https://github.com/NixOS/nixpkgs/commit/276e50d733984c31016704829abba358979e4862) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/276e50d733984c31016704829abba358979e4862..pull/521605/head))
+Merge: [`4038eb4d0509e3c1bb3f597a314c755110684632`](https://github.com/NixOS/nixpkgs/commit/4038eb4d0509e3c1bb3f597a314c755110684632)
 
-`nixos/modules/services/scheduling/prefect.nix` hardcodes `${pkgs.prefect}/bin/prefect` in the `ExecStart` of both the `prefect-server` and `prefect-worker` systemd units (see [`prefect.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/scheduling/prefect.nix)), instead of using `${cfg.package}/bin/prefect`. The module exposes a `services.prefect.package` option, but setting it has **no effect on the running services** — only the `environment.systemPackages = cfg.package;` line further down honours it.
-
-This is surprising because every other `services.*` NixOS module that exposes a `package` option uses it in `ExecStart`. Users who want to ship a patched / version-overridden Prefect via `services.prefect.package = myPrefect;` silently get the stock `pkgs.prefect` instead.
-
-### Steps to reproduce
-
-1. Apply the following NixOS config:
-
-    ```nix
-    { pkgs, ... }:
-    let
-      myPrefect = pkgs.prefect.overrideAttrs (_: { pname = "prefect-marker"; });
-    in {
-      services.prefect.enable = true;
-      services.prefect.package = myPrefect;
-    }
-    ```
-2. Build the system and inspect the unit:
-
-    ```bash
-    nixos-rebuild build
-    grep ExecStart result/etc/systemd/system/prefect-server.service
-    ```
-3. Observe that the ExecStart still references the stock `pkgs.prefect`, not the override.
-
-### Expected behaviour
-```
-ExecStart=/nix/store/...-prefect-marker-X.Y.Z/bin/prefect server start ...
-```
-### Actual behaviour
-```
-ExecStart=/nix/store/...-prefect-X.Y.Z/bin/prefect server start ...
-```
-`services.prefect.package` is silently ignored. The only working workaround today is to override `pkgs.prefect` itself via `nixpkgs.overlays`, which is heavier than necessary and surprises module users.
-
-### Additional context
-
-Two-line proposed fix: in `nixos/modules/services/scheduling/prefect.nix`, replace both occurrences of `${pkgs.prefect}/bin/prefect` in the `ExecStart` lines of the `prefect-server` and `prefect-worker` services with `${cfg.package}/bin/prefect`. No behaviour change for users who don't set `services.prefect.package`. Happy to send a PR if a maintainer can confirm the direction.
-
-### System metadata
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.6.0, macOS 15.7.3`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Lix, like Nix) 2.94.0`
- - channels(root): `<none — flake-based>`
- - nixpkgs: `github:NixOS/nixpkgs/nixpkgs-unstable`
-```
-### Notify maintainers
-
-The module has no `meta.maintainers` block of its own; pinging the `pkgs.prefect` package maintainers per `meta.maintainers`:
-
-@happysalada @mrmebelman
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/26040321232
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-I assert that this issue is relevant for Nixpkgs.
+- ldap-manager
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/521606
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ldap-manager
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
