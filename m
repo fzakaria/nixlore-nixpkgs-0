@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_beets_2.5.1_=E2=86=92_2.6.1?=
-Date: Sat, 16 May 2026 21:51:33 +0000
-Message-ID: <490060.c4468297950@nixpkgs.nixlore.dev>
-In-Reply-To: <490060@nixpkgs.nixlore.dev>
-References: <490060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prettier: 3.6.2 -. 3.8.1
+Date: Mon, 18 May 2026 15:20:42 +0000
+Message-ID: <490347.c4479107634@nixpkgs.nixlore.dev>
+In-Reply-To: <490347@nixpkgs.nixlore.dev>
+References: <490347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490060#issuecomment-4468297950
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490347#issuecomment-4479107634
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see the commit message of:
-
-- https://github.com/NixOS/nixpkgs/pull/517614 - https://github.com/NixOS/nixpkgs/commit/c7467d63cfd6974855d5730e330fcdb7874f7ac7
+Superseded by https://github.com/NixOS/nixpkgs/pull/518919
