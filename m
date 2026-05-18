@@ -1,44 +1,107 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: 0.41.2 -> 0.42.0
-Date: Mon, 18 May 2026 00:56:12 +0000
-Message-ID: <521411.patch.819d96972b66@nixpkgs.nixlore.dev>
-In-Reply-To: <521411@nixpkgs.nixlore.dev>
-References: <521411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppitertools: 2.1 -> 2.3
+Date: Mon, 18 May 2026 00:59:21 +0000
+Message-ID: <521316.c4473269170@nixpkgs.nixlore.dev>
+In-Reply-To: <521316@nixpkgs.nixlore.dev>
+References: <521316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521411/commits/819d96972b6678de6e97124aae16d214e5c19b70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521316#issuecomment-4473269170
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index e07f14806b03..a9e4fff504e9 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -15,18 +15,18 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "gemini-cli";
--  version = "0.41.2";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "google-gemini";
-     repo = "gemini-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4jwEviWYzan97pVn0RWfWU4XS8c27L4ZJUwa2iGlFxY=";
-+    hash = "sha256-QYSzJdyjJ5SvPkI/uf/wu8MdM76W+djai6zD38IJpos=";
-   };
- 
-   nodejs = nodejs_22;
- 
--  npmDepsHash = "sha256-4znN1YR3AX2SKeCJjUS8cm6WGcOGPXI27xrQCotBjgQ=";
-+  npmDepsHash = "sha256-hKNEJ/MAseYs8WLr36h40pYv+5nef8EPhZIfmPKYJPY=";
- 
-   dontPatchElf = stdenv.hostPlatform.isDarwin;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521316`
+Commit: [`dd8b0df563e2670d0fde89b86c2abf32b2bcc4c6`](https://github.com/NixOS/nixpkgs/commit/dd8b0df563e2670d0fde89b86c2abf32b2bcc4c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd8b0df563e2670d0fde89b86c2abf32b2bcc4c6..pull/521316/head))
+Merge: [`4778c72d4fbec28502c8182b61ad553ef02df4dc`](https://github.com/NixOS/nixpkgs/commit/4778c72d4fbec28502c8182b61ad553ef02df4dc)
+
+Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/26007862545
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- cppitertools
+
+---
+
+Error logs: `x86_64-linux`
+
+cppitertools
+<pre>structuredAttrs is enabled
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/9shsyyrrg8xdwbic3yxjkyc6zyrp6vrl-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+substituteStream() in derivation cppitertools-2.3: ERROR: pattern \ \ DIRECTORY\ . doesn&#x27;t match anything in file &#x27;CMakeLists.txt&#x27;</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- cppitertools
+
+---
+
+Error logs: `aarch64-linux`
+
+cppitertools
+<pre>structuredAttrs is enabled
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/9shsyyrrg8xdwbic3yxjkyc6zyrp6vrl-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+substituteStream() in derivation cppitertools-2.3: ERROR: pattern \ \ DIRECTORY\ . doesn&#x27;t match anything in file &#x27;CMakeLists.txt&#x27;</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- cppitertools
+
+---
+
+Error logs: `x86_64-darwin`
+
+cppitertools
+<pre>structuredAttrs is enabled
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/9shsyyrrg8xdwbic3yxjkyc6zyrp6vrl-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+substituteStream() in derivation cppitertools-2.3: ERROR: pattern \ \ DIRECTORY\ . doesn&#x27;t match anything in file &#x27;CMakeLists.txt&#x27;</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- cppitertools
+
+---
+
+Error logs: `aarch64-darwin`
+
+cppitertools
+<pre>structuredAttrs is enabled
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/9shsyyrrg8xdwbic3yxjkyc6zyrp6vrl-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+substituteStream() in derivation cppitertools-2.3: ERROR: pattern \ \ DIRECTORY\ . doesn&#x27;t match anything in file &#x27;CMakeLists.txt&#x27;</pre>
