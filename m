@@ -1,38 +1,34 @@
-From: "moonpiedumplings" <jeff.fonseca777@gmail.com>
+From: "Jeffrey Fonseca" <43561042+moonpiedumplings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] quarto: fix https://github.com/NixOS/nixpkgs/issues/256074
-Date: Mon, 18 May 2026 20:41:52 +0000
-Message-ID: <521713.patch.ec346d68043c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Apply suggestion from @FliegendeWurst
+Date: Mon, 18 May 2026 20:41:53 +0000
+Message-ID: <521713.patch.6379f8b2609f@nixpkgs.nixlore.dev>
 In-Reply-To: <521713@nixpkgs.nixlore.dev>
 References: <521713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521713/commits/ec346d68043ce404d478e3bf2e257e9a33bf5edb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521713/commits/6379f8b2609f311fd1fbac2c6f8421750fc990e2
 X-GitHub-Login: moonpiedumplings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Better way to do it.
+
+Co-authored-by: Arne Keller <arne.keller@posteo.de>
 ---
- pkgs/by-name/qu/quarto/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/qu/quarto/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/qu/quarto/package.nix b/pkgs/by-name/qu/quarto/package.nix
-index f7d808b2cd30..455c1100ee3f 100644
+index 455c1100ee3f..dc9e2a32dfe9 100644
 --- a/pkgs/by-name/qu/quarto/package.nix
 +++ b/pkgs/by-name/qu/quarto/package.nix
-@@ -74,7 +74,14 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir bin/tools/aarch64
+     mkdir bin/tools/x86_64
  
-     mkdir -p $out/bin $out/share
+-    ln -s ${lib.makeBinPath [ pandoc ]}/pandoc bin/tools/x86_64/pandoc
++    ln -s ${lib.getExe pandoc} bin/tools/x86_64/pandoc
+     ln -s ${lib.makeBinPath [ pandoc ]}/pandoc bin/tools/aarch64/pandoc
  
--    rm -r bin/tools
-+    rm -r bin/tools/*
-+
-+    mkdir bin/tools/aarch64
-+    mkdir bin/tools/x86_64
-+
-+    ln -s ${lib.makeBinPath [ pandoc ]}/pandoc bin/tools/x86_64/pandoc
-+    ln -s ${lib.makeBinPath [ pandoc ]}/pandoc bin/tools/aarch64/pandoc
-+
  
-     mv bin/* $out/bin
-     mv share/* $out/share
