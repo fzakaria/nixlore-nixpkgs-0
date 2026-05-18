@@ -1,47 +1,73 @@
 From: "alfarel" <alfarelcynthesis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tauon: 9.1.3 -> 10.0.1
-Date: Mon, 18 May 2026 17:16:38 +0000
-Message-ID: <521640.patch.cd8a4c871d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tauon: use upstream pypresence again
+Date: Mon, 18 May 2026 17:16:39 +0000
+Message-ID: <521640.patch.fd0e507b58d2@nixpkgs.nixlore.dev>
 In-Reply-To: <521640@nixpkgs.nixlore.dev>
 References: <521640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521640/commits/cd8a4c871d9ff10094aef441518f6f25d31f9882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521640/commits/fd0e507b58d23259b5614fde1106ef1cc0b253e1
 X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tauon/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tauon/package.nix | 23 ++---------------------
+ 1 file changed, 2 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-index 52a5c551496e..5d2f85a2def9 100644
+index 5d2f85a2def9..a6629e1e6947 100644
 --- a/pkgs/by-name/ta/tauon/package.nix
 +++ b/pkgs/by-name/ta/tauon/package.nix
-@@ -27,7 +27,6 @@
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchPypi,
+   kissfft,
+   miniaudio,
+   pkg-config,
+@@ -27,24 +26,6 @@
    pulseaudio,
    withDiscordRPC ? true,
  }:
+-let
+-  # fork of pypresence, to be reverted if/when there's an upstream release
+-  lynxpresence = python3Packages.buildPythonPackage rec {
+-    pname = "lynxpresence";
+-    version = "4.6.2";
+-    pyproject = true;
 -
- let
-   # fork of pypresence, to be reverted if/when there's an upstream release
-   lynxpresence = python3Packages.buildPythonPackage rec {
-@@ -48,14 +47,14 @@ let
- in
+-    src = fetchPypi {
+-      inherit pname version;
+-      hash = "sha256-w4WShLTTSf4JGQVL4lTkbOLL8C7cjnf8WwHyfwKK2zA=";
+-    };
+-
+-    build-system = with python3Packages; [ setuptools ];
+-
+-    doCheck = false; # tests require internet connection
+-    pythonImportsCheck = [ "lynxpresence" ];
+-  };
+-in
  python3Packages.buildPythonApplication rec {
    pname = "tauon";
--  version = "9.1.3";
-+  version = "10.0.1";
-   pyproject = true;
+   version = "10.0.1";
+@@ -73,7 +54,7 @@ python3Packages.buildPythonApplication rec {
+   pythonRemoveDeps = [
+     "opencc"
+     "tekore"
+-    # Whether or not it is enabled (withDiscordRPC), it isn't present during build.
++    # Not present when withDiscordRPC is disabled.
+     "pypresence"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "Tauon";
-     tag = "v${version}";
--    hash = "sha256-Z/+8UCtwvY9000b1Y+HaTIehK8axzyR+eeeBPhllS4U=";
-+    hash = "sha256-atLyNePy3pc3xJFliy5hITC5R0VU6jfHYqfq8RxqGoM=";
-   };
+@@ -130,7 +111,7 @@ python3Packages.buildPythonApplication rec {
+       setproctitle
+       tidalapi
+     ]
+-    ++ lib.optional withDiscordRPC lynxpresence
++    ++ lib.optional withDiscordRPC pypresence
+     ++ lib.optional stdenv.hostPlatform.isLinux pulsectl;
  
-   postUnpack = ''
+   makeWrapperArgs = [
