@@ -1,50 +1,47 @@
-From: "EndCredits" <EndCredits@users.noreply.github.com>
+From: "EndCredits" <admin@endcredits.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trimal: Add support for building on darwin platform
-Date: Mon, 18 May 2026 17:33:53 +0000
-Message-ID: <521645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trimal: Add support for building on darwin platform
+Date: Mon, 18 May 2026 17:33:54 +0000
+Message-ID: <521645.patch.690de090b3e6@nixpkgs.nixlore.dev>
+In-Reply-To: <521645@nixpkgs.nixlore.dev>
+References: <521645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521645/commits/690de090b3e6bb9c7041d80af44531b58a0dd7e2
 X-GitHub-Login: EndCredits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Override the default g++ compiler to make it work on macOS which is using clang.
+* Override the default g++ compiler to make it work on macOS which
+  is using clang.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: EndCredits <admin@endcredits.cc>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521645
-base-commit: f617387ecdba7aea705516a220bab60c77b3b9b1
+ pkgs/by-name/tr/trimal/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tr/trimal/package.nix b/pkgs/by-name/tr/trimal/package.nix
+index 80f61cd3a0f8..e66e3a25b2bb 100644
+--- a/pkgs/by-name/tr/trimal/package.nix
++++ b/pkgs/by-name/tr/trimal/package.nix
+@@ -20,6 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
+     echo Source root reset to ''${sourceRoot}
+   '';
+ 
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}c++"
++    "CXX=${stdenv.cc.targetPrefix}c++"
++  ];
++
+   installPhase = ''
+     mkdir -p $out/bin
+     cp -a trimal readal statal $out/bin
+@@ -28,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Tool for the automated removal of spurious sequences or poorly aligned regions from a multiple sequence alignment";
+     license = lib.licenses.gpl3;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     homepage = "http://trimal.cgenomics.org";
+     maintainers = [ lib.maintainers.bzizou ];
+   };
