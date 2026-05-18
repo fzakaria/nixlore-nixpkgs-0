@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx-doc: update source
-Date: Mon, 18 May 2026 22:26:00 +0000
-Message-ID: <521271.merged.1779143160@nixpkgs.nixlore.dev>
-In-Reply-To: <521271@nixpkgs.nixlore.dev>
-References: <521271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linear: init at 1.30.2
+Date: Mon, 18 May 2026 22:38:13 +0000
+Message-ID: <521092.c4482869254@nixpkgs.nixlore.dev>
+In-Reply-To: <521092@nixpkgs.nixlore.dev>
+References: <521092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521271
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521092#issuecomment-4482869254
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d9dee84ad4d572ccad9f02c9e56d09a8887d30c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6928
