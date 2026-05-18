@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitrise: 2.39.5 -> 2.40.0
-Date: Mon, 18 May 2026 06:22:01 +0000
-Message-ID: <521459.patch.6ecd9bb237cb@nixpkgs.nixlore.dev>
-In-Reply-To: <521459@nixpkgs.nixlore.dev>
-References: <521459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: disallow building nixos tests on darwin
+Date: Mon, 18 May 2026 06:23:16 +0000
+Message-ID: <521457.c4474924728@nixpkgs.nixlore.dev>
+In-Reply-To: <521457@nixpkgs.nixlore.dev>
+References: <521457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521459/commits/6ecd9bb237cb4bd438df738c507c7fba72ccd9f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521457#issuecomment-4474924728
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitrise/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
-index d8b09698aee7..c0b20a3222f8 100644
---- a/pkgs/by-name/bi/bitrise/package.nix
-+++ b/pkgs/by-name/bi/bitrise/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "bitrise";
--  version = "2.39.5";
-+  version = "2.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitrise-io";
-     repo = "bitrise";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2AT6coAJFXt0eZicXABojGOHay2oU7pe70IKJX/dyk8=";
-+    hash = "sha256-jY1aJAk3O7jAfQAYPpQIgUD+CMxcBAggE0bvWeAEgDk=";
-   };
- 
-   # many tests rely on writable $HOME/.bitrise and require network access
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521457 -a mailpit.passthru.tests`
+Commit: [`a921361c0a58d770276e59fd2ab6f7becab9bed1`](https://github.com/NixOS/nixpkgs/commit/a921361c0a58d770276e59fd2ab6f7becab9bed1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a921361c0a58d770276e59fd2ab6f7becab9bed1..pull/521457/head))
+Merge: [`99da2926f80b858f03fb2fd7bad81f3e6f77533f`](https://github.com/NixOS/nixpkgs/commit/99da2926f80b858f03fb2fd7bad81f3e6f77533f)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26016811934
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
