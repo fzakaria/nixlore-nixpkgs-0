@@ -1,15 +1,27 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llm-wiki: init at 0.4.10 [LLM-assisted contribution]
-Date: Mon, 18 May 2026 16:34:18 +0000
-Message-ID: <521355.c4479742900@nixpkgs.nixlore.dev>
-In-Reply-To: <521355@nixpkgs.nixlore.dev>
-References: <521355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spotdl: 4.4.4 -> 4.5.0
+Date: Mon, 18 May 2026 16:36:07 +0000
+Message-ID: <521452.rc3260519642@nixpkgs.nixlore.dev>
+In-Reply-To: <521452.rc3260333143@nixpkgs.nixlore.dev>
+References: <521452@nixpkgs.nixlore.dev> <521452.rc3260333143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521355#issuecomment-4479742900
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521452#discussion_r3260519642
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, the app is not that great. While I created this derivation to use it myself, I'm not sure it's actually a good app that I want to be responsible for. And I have no idea if I'll even continue using it, so I'll put this PR into draft-mode for now, so hopefully nobody spends time on this until I decide what I want to do. At the same time, it's here if someone wants/needs it :shrug:
+> diff --git a/pkgs/development/python-modules/readerwriterlock/default.nix b/pkgs/development/python-modules/readerwriterlock/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    unittestCheckHook
+> +  ];
+> +
+> +  unittestFlags = [ "tests" ];
+> +
+> +  # RuntimeError: There is no current event loop in thread 'MainThread'.
+
+Correct.
