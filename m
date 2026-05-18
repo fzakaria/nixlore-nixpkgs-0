@@ -1,51 +1,41 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "Disguised Pigeon" <rubcessis.unofficial@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.11] nixos/swap: please shellcheck
-Date: Mon, 18 May 2026 22:01:07 +0000
-Message-ID: <521734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/swap: Fix shellcheck issues
+Date: Mon, 18 May 2026 22:01:08 +0000
+Message-ID: <521734.patch.2767184fb5ee@nixpkgs.nixlore.dev>
+In-Reply-To: <521734@nixpkgs.nixlore.dev>
+References: <521734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521734/commits/2767184fb5ee57f53975f72309dcec424c40cdb5
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports of #457346 & #466869
-Fixes #469102
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit feee5345272bb3088c3b4281975e5de43ea26b37)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521734
-base-commit: 50841089178ae6aad6dfe57cebdbf0fe3a8baf51
+ nixos/modules/config/swap.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index bd4b9cd0475e..fd26c09a19b2 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -297,7 +297,7 @@ in
+               ${lib.optionalString (sw.size != null) ''
+                 currentSize=$(( $(stat -c "%s" "$DEVICE" 2>/dev/null || echo 0) / 1024 / 1024 ))
+                 if [[ ! -b "$DEVICE" && "${toString sw.size}" != "$currentSize" ]]; then
+-                  if [[ $(stat -f -c %T $(dirname "$DEVICE")) == "btrfs" ]]; then
++                  if [[ $(stat -f -c %T "$(dirname "$DEVICE")") == "btrfs" ]]; then
+                     # Use btrfs mkswapfile to speed up the creation of swapfile.
+                     rm -f "$DEVICE"
+                     btrfs filesystem mkswapfile --size "${toString sw.size}M" --uuid clear "$DEVICE"
+@@ -308,7 +308,7 @@ in
+ 
+                     echo "Creating swap file using dd and mkswap."
+                     dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
+-                    ${lib.optionalString (!sw.randomEncryption.enable) "mkswap ${sw.realDevice}"}
++                    ${lib.optionalString (!sw.randomEncryption.enable) "mkswap \"${sw.realDevice}\""}
+                   fi
+                 fi
+               ''}
