@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trectools: skip testtreceval.py for numpy 2 compatibility
-Date: Mon, 18 May 2026 16:06:03 +0000
-Message-ID: <521522.merged.1779120363@nixpkgs.nixlore.dev>
-In-Reply-To: <521522@nixpkgs.nixlore.dev>
-References: <521522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cobang: add python dependency and update
+Date: Mon, 18 May 2026 16:07:00 +0000
+Message-ID: <521537.r4311815061@nixpkgs.nixlore.dev>
+In-Reply-To: <521537@nixpkgs.nixlore.dev>
+References: <521537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521522
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521537#pullrequestreview-4311815061
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34ca0151917ace396ee9227a0e4d47b67bf8e01c.
+Approved.
+
+@skorpy2009 I can confirm that to works on aarch64
+
+Reviewed-by: dvaerum <dvaerum@users.noreply.github.com>
