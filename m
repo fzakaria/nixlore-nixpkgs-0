@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dusklight: init at 1.2.0
-Date: Mon, 18 May 2026 15:22:34 +0000
-Message-ID: <519024.merged.1779117754@nixpkgs.nixlore.dev>
-In-Reply-To: <519024@nixpkgs.nixlore.dev>
-References: <519024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonearm: add auto-update script
+Date: Mon, 18 May 2026 15:58:19 +0000
+Message-ID: <518936.rc3260299577@nixpkgs.nixlore.dev>
+In-Reply-To: <518936.patch.de3c59ca011a@nixpkgs.nixlore.dev>
+References: <518936@nixpkgs.nixlore.dev> <518936.patch.de3c59ca011a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519024
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518936#discussion_r3260299577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 962d09558c2829ad072c2f381695a53aa5bf0361.
+> diff --git a/pkgs/by-name/to/tonearm/package.nix b/pkgs/by-name/to/tonearm/package.nix
+> @@ -39,16 +40,17 @@ let
+>    };
+>  in
+>  buildGo126Module (finalAttrs: {
+
+```suggestion
+buildGoModule (finalAttrs: {
+```
+That is the default now
