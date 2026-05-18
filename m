@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_22.libc: fix by using hdrgen unconditionally
-Date: Mon, 18 May 2026 09:50:52 +0000
-Message-ID: <518990.merged.1779097852@nixpkgs.nixlore.dev>
-In-Reply-To: <518990@nixpkgs.nixlore.dev>
-References: <518990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peergos: 1.25.0 -> 1.26.0
+Date: Mon, 18 May 2026 10:52:44 +0000
+Message-ID: <518842.r4309507052@nixpkgs.nixlore.dev>
+In-Reply-To: <518842@nixpkgs.nixlore.dev>
+References: <518842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518990
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518842#pullrequestreview-4309507052
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cae91756d2efab6e06567b5c357cdff15a4d0339.
+Approved.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
