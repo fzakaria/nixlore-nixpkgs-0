@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywmspro: 0.3.3 -> 0.3.4
-Date: Mon, 18 May 2026 12:32:03 +0000
-Message-ID: <520861.merged.1779107523@nixpkgs.nixlore.dev>
-In-Reply-To: <520861@nixpkgs.nixlore.dev>
-References: <520861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.customisation: small performance improvements for `extendDerivation`
+Date: Mon, 18 May 2026 12:44:50 +0000
+Message-ID: <520652.c4477799122@nixpkgs.nixlore.dev>
+In-Reply-To: <520652@nixpkgs.nixlore.dev>
+References: <520652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520861
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520652#issuecomment-4477799122
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 061f2fd91922c1b9ebdb13d65e48de2294bc835f.
+I tried to avoid duplication as much as I could, but I don't think there's really a good way to get around it. The whole point is to avoid primops in the happy case.
