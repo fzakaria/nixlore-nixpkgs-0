@@ -1,19 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equicord: 2026-04-22 -> 2026-05-26
-Date: Mon, 18 May 2026 12:00:50 +0000
-Message-ID: <515575.r4309922589@nixpkgs.nixlore.dev>
-In-Reply-To: <515575@nixpkgs.nixlore.dev>
-References: <515575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbyak: 7.36 -> 7.37
+Date: Mon, 18 May 2026 14:50:02 +0000
+Message-ID: <515622.c4478854360@nixpkgs.nixlore.dev>
+In-Reply-To: <515622@nixpkgs.nixlore.dev>
+References: <515622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515575#pullrequestreview-4309922589
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515622#issuecomment-4478854360
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+@ryand56 why did you close this?
