@@ -1,46 +1,72 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] threema-desktop: 1.2.49 -> 1.2.50
-Date: Mon, 18 May 2026 15:14:20 +0000
-Message-ID: <521617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] threema-desktop: 1.2.49 -> 1.2.50
+Date: Mon, 18 May 2026 15:14:21 +0000
+Message-ID: <521617.patch.ed689a7d5a4c@nixpkgs.nixlore.dev>
+In-Reply-To: <521617@nixpkgs.nixlore.dev>
+References: <521617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521617/commits/ed689a7d5a4c4b566e63770c71a695dd874e071e
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521617
-base-commit: 64f5a79fc09c1d842c21ea6bca17cc13bedf9685
+ pkgs/by-name/th/threema-desktop/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/th/threema-desktop/package.nix b/pkgs/by-name/th/threema-desktop/package.nix
+index 9045cf2ef85a..b48cd41bde3b 100644
+--- a/pkgs/by-name/th/threema-desktop/package.nix
++++ b/pkgs/by-name/th/threema-desktop/package.nix
+@@ -10,26 +10,26 @@
+ }:
+ 
+ let
+-  version = "1.2.49";
++  version = "1.2.50";
+   electronSrc = fetchFromGitHub {
+     owner = "threema-ch";
+     repo = "threema-web-electron";
+     tag = version;
+-    hash = "sha256-8Zy+LMxszqCT17FFz8sEMAtBSTXhU/F2Nz9MfEA82xw=";
++    hash = "sha256-SVVzrgK4VdkMEVRQ9PUftB4ktchTq7JgawVz8AxMSZs=";
+   };
+ 
+   threema-web = buildNpmPackage rec {
+     pname = "threema-web";
+-    version = "2.6.2";
++    version = "2.6.4";
+ 
+     src = fetchFromGitHub {
+       owner = "threema-ch";
+       repo = "threema-web";
+       tag = "v${version}";
+-      hash = "sha256-GmyWKJdDgiRS7XxNjCyvt92Bn48kpP3+ZsfRouyUCM0=";
++      hash = "sha256-yDJbTkeCsQ3ToEpLoPC9ow0fbJhrvyrkrtYqIFEuhBU=";
+     };
+ 
+-    npmDepsHash = "sha256-KDkJ2jdtHVK40b0ja/Nj6t5Bcl5frh7rzteWD74AKOM=";
++    npmDepsHash = "sha256-g6NqQYhGuMSwVq94CCDOUzC4e0GdWKqDBfQY2pfitsw=";
+     npmBuildScript = "dist";
+ 
+     nativeBuildInputs = [
+@@ -54,7 +54,7 @@ let
+     inherit version;
+     src = electronSrc;
+     sourceRoot = "${src.name}/app";
+-    npmDepsHash = "sha256-Nn1WIyGRAG009GlJIedl0QUeKLalY+H3Mj8w4J1GE6I=";
++    npmDepsHash = "sha256-zSrW8/XBJejYWKuDMIkZLYnFd3M9JG8/mjxuvGWfQqw=";
+     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     dontNpmBuild = true;
+     prePatch = ''
+@@ -73,7 +73,7 @@ buildNpmPackage rec {
+   inherit version;
+   src = electronSrc;
+ 
+-  npmDepsHash = "sha256-i37rIAIhoIU9tnioyhPFR1GWBfygMREZ0HCYE7ujXuE=";
++  npmDepsHash = "sha256-5HDYcJAZ06lI3ZCO2zHi3FCNUUe06vy/Vggo0K1P7q8=";
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
