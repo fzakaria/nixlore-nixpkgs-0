@@ -1,49 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Firefox: 150.0.3 -> 151.0; 140.10.2esr -> 140.11.0esr
-Date: Mon, 18 May 2026 12:49:59 +0000
-Message-ID: <521564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] buildMozillaMach: revert macOS sdk 26.4 update and minimize patches
+Date: Mon, 18 May 2026 12:50:00 +0000
+Message-ID: <521564.patch.9bc58d3f1dab@nixpkgs.nixlore.dev>
+In-Reply-To: <521564@nixpkgs.nixlore.dev>
+References: <521564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521564/commits/9bc58d3f1dab91fa785e1bfaa66219797f959ea8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/151.0/releasenotes/
-https://www.firefox.com/en-US/firefox/140.11.0/releasenotes/
+The scope of these update patches should be minimized to prevent
+conflicts.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 6df107b9a39bd8765a247fedefe72f2f17501ef8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521564
-base-commit: 5c3910d940424bf8f97ebb9024eeb789554a7999
+ .../build-mozilla-mach/default.nix            | 27 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index efaff0805e95..7ed18a7bcb1b 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -332,14 +332,31 @@ buildStdenv.mkDerivation {
+       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
+       ./139-wayland-drag-animation.patch
+     ]
+-    # Revert apple sdk bump to 26.1 and 26.2
++    # Revert apple sdk bump to 26.1, 26.2 and 26.4
++    ++
++      lib.optionals (lib.versionAtLeast version "151" && lib.versionOlder apple-sdk_26.version "26.4")
++        [
++          (fetchpatch {
++            url = "https://github.com/mozilla-firefox/firefox/commit/d06b47c9e398ceb04193f904e090f23a5a1f4906.patch";
++            hash = "sha256-N458KSOOiotmji5VjgdbhueZ3yTVx47UtsWnmOe8XFQ=";
++            revert = true;
++            includes = [
++              "build/moz.configure/toolchain.configure"
++              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
++            ];
++          })
++        ]
+     ++
+       lib.optionals (lib.versionAtLeast version "148" && lib.versionOlder apple-sdk_26.version "26.2")
+         [
+           (fetchpatch {
+             url = "https://github.com/mozilla-firefox/firefox/commit/73cbb9ff0fdbf8b13f38d078ce01ef6ec0794f9c.patch";
+-            hash = "sha256-ghdddJxsaxXzLZpOOfwss+2S/UUcbLqKGzWWqKy9h/k=";
++            hash = "sha256-3eBhCuiT61pbeCrvK13vg0OFV4gn/JTvsGXmLN4MBTQ=";
+             revert = true;
++            includes = [
++              "build/moz.configure/toolchain.configure"
++              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
++            ];
+           })
+         ]
+     ++
+@@ -347,8 +364,12 @@ buildStdenv.mkDerivation {
+         [
+           (fetchpatch {
+             url = "https://github.com/mozilla-firefox/firefox/commit/c1cd0d56e047a40afb2a59a56e1fd8043e448e05.patch";
+-            hash = "sha256-bFHLy3b0jOcROqltIwHwSAqWYve8OZHbiPMOdhLUCLc=";
++            hash = "sha256-NPaA5tYz3BUxB2ads5HZyYWJ+aS9pTzQp+AKFkfmdXA=";
+             revert = true;
++            includes = [
++              "build/moz.configure/toolchain.configure"
++              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
++            ];
+           })
+         ]
+     ++ extraPatches;
