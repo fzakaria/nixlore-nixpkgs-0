@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "remix7531" <remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: 0.14.0 -> 0.15.0
-Date: Mon, 18 May 2026 10:01:08 +0000
-Message-ID: <521505.c4476537222@nixpkgs.nixlore.dev>
-In-Reply-To: <521505@nixpkgs.nixlore.dev>
-References: <521505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocq-mcp: init at 0.2.1-unstable-2026-05-06; python3Packages.pytanque: init at 0.2.2
+Date: Mon, 18 May 2026 10:01:44 +0000
+Message-ID: <521507.closed.1779098504@nixpkgs.nixlore.dev>
+In-Reply-To: <521507@nixpkgs.nixlore.dev>
+References: <521507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521505#issuecomment-4476537222
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521507
+X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a revert from a bad tag, do not merge.
+Closed without merging.
