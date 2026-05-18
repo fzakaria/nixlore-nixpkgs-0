@@ -1,27 +1,19 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] siyuan: support darwin
-Date: Mon, 18 May 2026 13:18:31 +0000
-Message-ID: <521546.rc3259198692@nixpkgs.nixlore.dev>
-In-Reply-To: <521546.rc3258944491@nixpkgs.nixlore.dev>
-References: <521546@nixpkgs.nixlore.dev> <521546.rc3258944491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype: 0.6.6 -> 0.7.2
+Date: Mon, 18 May 2026 13:19:09 +0000
+Message-ID: <521514.r4310492967@nixpkgs.nixlore.dev>
+In-Reply-To: <521514@nixpkgs.nixlore.dev>
+References: <521514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521546#discussion_r3259198692
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521514#pullrequestreview-4310492967
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
-> @@ -114,26 +117,53 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ''
-> +  + lib.optionalString isDarwin ''
-> +    electronBuilderArgs+=(
-> +      -c.mac.identity=null
-> +      -c.mac.provisioningProfile=null
-> +      -c.mac.entitlements=null
-> +      -c.mac.entitlementsInherit=null
-> +      -c.mac.hardenedRuntime=false
+Approved.
 
-Yes it works, i set them all because these appeared in the `electron-builder-darwin.yml` before
+LGMT
+
+Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
