@@ -1,81 +1,80 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] poppler: 25.10.0 -> 26.06.0
-Date: Mon, 18 May 2026 18:30:21 +0000
-Message-ID: <521663.patch.16c279185693@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] scribus: 1.7.2 -> 1.7.3
+Date: Mon, 18 May 2026 18:30:22 +0000
+Message-ID: <521663.patch.9482fd756772@nixpkgs.nixlore.dev>
 In-Reply-To: <521663@nixpkgs.nixlore.dev>
 References: <521663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521663/commits/16c27918569370f5ceeb1ca2512f925a2298e2fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521663/commits/9482fd756772c8c9cc1b4c6844a73f2ed1e5f083
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: changelog: https://poppler.freedesktop.org/releases.html
+changelog: https://wiki.scribus.net/canvas/ChangeLog
 
-diff: diff: https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-25.10.0...poppler-26.06.0
+Co-authored-by: =?UTF-8?q?Robert=20Sch=C3=BCtz?= <nix@dotlambda.de>
 ---
- .../development/libraries/poppler/default.nix | 26 +++++++++++--------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ pkgs/by-name/sc/scribus/package.nix | 31 +++++++++++++++++++++++++++--
+ 1 file changed, 29 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 686d4a3715e3..0b1b6a76df2f 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -55,13 +55,13 @@ let
-     domain = "gitlab.freedesktop.org";
-     owner = "poppler";
-     repo = "test";
--    rev = "9d5011815a14c157ba25bb160187842fb81579a5";
--    hash = "sha256-sA5f235IJpzzzHqpwHM3zCZC2Yh0ztA6PZa84j/6tfY=";
-+    rev = "f0068e9c530017ad811d1f28b95f9b7f59264e37";
-+    hash = "sha256-Xf8duSh0r1o09b5BKB7mBvzrMfXYlzTuTOuK2ZCeItc=";
-   };
- in
+diff --git a/pkgs/by-name/sc/scribus/package.nix b/pkgs/by-name/sc/scribus/package.nix
+index ea6dbf56309e..d8a55eb8e7d3 100644
+--- a/pkgs/by-name/sc/scribus/package.nix
++++ b/pkgs/by-name/sc/scribus/package.nix
+@@ -3,6 +3,7 @@
+   cairo,
+   cmake,
+   cups,
++  fetchpatch,
+   fetchurl,
+   fontconfig,
+   freetype,
+@@ -39,11 +40,11 @@
  stdenv.mkDerivation (finalAttrs: {
-   pname = "poppler-${suffix}";
--  version = "25.10.0"; # beware: updates often break cups-filters build, check scribus too!
-+  version = "26.06.0"; # beware: updates often break cups-filters build, check scribus too!
+   pname = "scribus";
  
-   outputs = [
-     "out"
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.7.2";
++  version = "1.7.3";
  
    src = fetchurl {
-     url = "https://poppler.freedesktop.org/poppler-${finalAttrs.version}.tar.xz";
--    hash = "sha256-a16btk2rsVeHoU2xZ1KRx6+vk4dDjMk6T7f2rsTub+A=";
-+    hash = "sha256-TLTlo9yMte7HUciiPIuhn2H5be3AzQfSruawyOLPa6Q=";
+     url = "mirror://sourceforge/scribus/scribus-devel/scribus-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-nY4RzGusLNlsVTnvvXGSIv9/cOHBhZcogNn7MFHhONA=";
++    hash = "sha256-iC7lXKRJfALE4F8wrMaJ6h9IXC6AI8nrKT9RwsW+Bq0=";
    };
  
    nativeBuildInputs = [
-@@ -129,18 +129,22 @@ stdenv.mkDerivation (finalAttrs: {
-     (mkFlag qt5Support "QT5")
-     (mkFlag qt6Support "QT6")
-     (mkFlag gpgmeSupport "GPGME")
--  ]
--  ++ lib.optionals finalAttrs.finalPackage.doCheck [
--    "-DTESTDATADIR=${testData}"
-   ];
-   disallowedReferences = lib.optional finalAttrs.finalPackage.doCheck testData;
+@@ -96,6 +97,32 @@ stdenv.mkDerivation (finalAttrs: {
  
-   dontWrapQtApps = true;
+   cmakeFlags = [ (lib.cmakeBool "WANT_GRAPHICSMAGICK" true) ];
  
--  # Workaround #54606
--  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    sed -i -e '1i cmake_policy(SET CMP0025 NEW)' CMakeLists.txt
--  '';
-+  preConfigure =
-+    lib.optionalString finalAttrs.finalPackage.doCheck ''
-+      # The test data directory needs to be writable during the test phase.
-+      mkdir -p $TMPDIR/testdata
-+      cp -r --no-preserve=mode ${testData}/* $TMPDIR/testdata
-+      cmakeFlagsArray+=(-DTESTDATADIR=$TMPDIR/testdata)
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      # Workaround #54606
-+      sed -i -e '1i cmake_policy(SET CMP0025 NEW)' CMakeLists.txt
-+    '';
- 
-   # Work around gpgme trying to write to $HOME during qt5 and qt6 tests:
-   preCheck = lib.optionalString gpgmeSupport ''
++  patches = [
++    (fetchpatch {
++      name = "fix-build-with-poppler-26.05.0.patch";
++      url = "https://github.com/scribusproject/scribus/commit/14a287fc1db2a44abfe1743260554447b31b4adf.patch";
++      hash = "sha256-bhxnyL5zWVCjkfkW67CPykLW/uqDP+n3djnRKGMyhjw=";
++    })
++    (fetchpatch {
++      # required for the next patch to apply cleanly
++      url = "https://github.com/scribusproject/scribus/commit/3aed8aa40d01d1affd2b55b107b48878d4b06eab.patch";
++      includes = [ "scribus/plugins/import/pdf/importpdf.cpp" ];
++      hash = "sha256-tiGXGW8CnG0Tj5YaimngelvNvO3CCSa5eXc3bSKJD54=";
++    })
++    (fetchpatch {
++      name = "fix-build-with-poppler-26.06.0.patch";
++      url = "https://github.com/scribusproject/scribus/commit/2b9405a00a96a09e0183190ddc9f83d44963d4e0.patch";
++      hash = "sha256-4v+Ba+JODwNg4YLmwpFeBfIxk1j+RcZdtznPFeQ+H+w=";
++    })
++  ];
++
++  postPatch = ''
++    # revert non-whitespace changes made by the second patch, i.e.,
++    # https://github.com/scribusproject/scribus/commit/3aed8aa40d01d1affd2b55b107b48878d4b06eab
++    substituteInPlace scribus/plugins/import/pdf/importpdf.cpp \
++      --replace-fail 'QSizeF()' '"Custom"'
++  '';
++
+   preFixup = ''
+     qtWrapperArgs+=(
+       --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
