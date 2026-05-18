@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] spamassassin: skip the problematic test
-Date: Mon, 18 May 2026 06:30:34 +0000
-Message-ID: <521461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spamassassin: skip the problematic test
+Date: Mon, 18 May 2026 06:30:35 +0000
+Message-ID: <521461.patch.7ad7af81946d@nixpkgs.nixlore.dev>
+In-Reply-To: <521461@nixpkgs.nixlore.dev>
+References: <521461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521461/commits/7ad7af81946d55bfd3db14826c6521bf45924802
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #520375.
+https://github.com/NixOS/nixpkgs/issues/401737
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+It's been known for many months and we still
+keep suffering from random "outages" because of this.
+Tests where failure leads to no practical action don't make sense to run.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f2b3d3e63db63c0d9b3ea309aeb8f74874bd787f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521461
-base-commit: 5cf3deb70c8d91431d56683e7688a03967f1745f
+ pkgs/by-name/sp/spamassassin/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/sp/spamassassin/package.nix b/pkgs/by-name/sp/spamassassin/package.nix
+index e4f44f650320..0a2031455183 100644
+--- a/pkgs/by-name/sp/spamassassin/package.nix
++++ b/pkgs/by-name/sp/spamassassin/package.nix
+@@ -97,6 +97,9 @@ perlPackages.buildPerlPackage rec {
+     mkdir -p $HOME
+     mkdir t/log  # pre-create to avoid race conditions
+ 
++    #401737: Sometimes we get: Failed tests:  2, 4-5, 7-9
++    rm t/spamd_ssl.t
++
+     # https://bz.apache.org/SpamAssassin/show_bug.cgi?id=8068
+     checkFlagsArray+=(TEST_FILES='$(shell find t -name *.t -not -name spamd_ssl_accept_fail.t)')
+   '';
