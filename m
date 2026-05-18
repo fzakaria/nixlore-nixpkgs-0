@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "voidlily" <voidlily@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.trivial: save attrset lookups in highly used functions
-Date: Mon, 18 May 2026 02:40:15 +0000
-Message-ID: <520296.merged.1779072015@nixpkgs.nixlore.dev>
-In-Reply-To: <520296@nixpkgs.nixlore.dev>
-References: <520296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stakk: init at 1.17.1
+Date: Mon, 18 May 2026 04:10:15 +0000
+Message-ID: <520225.c4474238203@nixpkgs.nixlore.dev>
+In-Reply-To: <520225@nixpkgs.nixlore.dev>
+References: <520225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520296
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520225#issuecomment-4474238203
+X-GitHub-Login: voidlily
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd43f11bc59a55c7b070c6a92a1ca4e5c0a9d9ec.
+Question, since this is my first submission to nixpkgs: for rust packages is `fetchCrate` or `fetchFromGitHub` preferred?
