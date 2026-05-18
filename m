@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: roundcube: extra plugins aren't integrated properly
-Date: Sat, 16 May 2026 13:59:43 +0000
-Message-ID: <468713.closed.1778939983@nixpkgs.nixlore.dev>
-In-Reply-To: <468713@nixpkgs.nixlore.dev>
-References: <468713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20251101_a -> 20260501_a
+Date: Mon, 18 May 2026 19:53:08 +0000
+Message-ID: <468562.c4481475349@nixpkgs.nixlore.dev>
+In-Reply-To: <468562@nixpkgs.nixlore.dev>
+References: <468562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468713
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468562#issuecomment-4481475349
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've tested the latest update, and the Python support is back.
