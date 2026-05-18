@@ -1,37 +1,23 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "balintbarna" <balintbarna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.0
-Date: Mon, 18 May 2026 21:19:50 +0000
-Message-ID: <511890.c4482317135@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 21:53:41 +0000
+Message-ID: <511890.c4482599132@nixpkgs.nixlore.dev>
 In-Reply-To: <511890@nixpkgs.nixlore.dev>
 References: <511890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890#issuecomment-4482317135
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890#issuecomment-4482599132
+X-GitHub-Login: balintbarna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And this may be a little offtopic for this PR but it would be really nice to have the SSO plugin included: For example:
+> > Hi All @liberodark there is a new version now, 2026.5.0 maybe that fixes the issues with the package lock? Would you consider trying that version?
 > 
-> ```
->   ssoPlugin = fetchFromGitHub {
->     owner = "cryptpad";
->     repo = "sso";
->     rev = "0.5.1";
->     hash = "...";
->   };
-> ```
+> Hi,
 > 
-> In postinstall:
+> Im waiting for [cryptpad/cryptpad#2296](https://github.com/cryptpad/cryptpad/pull/2296) is not merge for now.
 > 
-> ```
->     mkdir -p "$out/lib/node_modules/cryptpad/lib/plugins/sso"
->     cp -R ${ssoPlugin}/. "$out/lib/node_modules/cryptpad/lib/plugins/sso/"
-> ```
+> Best Regards
 
-Hi,
-
-I think is good idea im go to check that.
-
-Best Regards
+Is it the same issue on 2026.5.0 as well?
