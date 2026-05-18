@@ -1,13 +1,13 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/network-interfaces: remove network-setup [v2]
-Date: Mon, 18 May 2026 07:28:26 +0000
-Message-ID: <515773.rc3257070934@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 07:33:11 +0000
+Message-ID: <515773.rc3257095519@nixpkgs.nixlore.dev>
 In-Reply-To: <515773.rc3242012879@nixpkgs.nixlore.dev>
 References: <515773@nixpkgs.nixlore.dev> <515773.rc3242012879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515773#discussion_r3257070934
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515773#discussion_r3257095519
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # unit is loaded in stage 2 but its device was already up by
 > +      # stage 1, systemd will not automatically start it.
 
-In about five days' time, the branch-off will take place, so it would be good to have a solution by then. IMHO, this is not critical enough to be included in 26.05, but I will leave that decision to you. If we can't reach an agreement, I propose taking a more conservative approach and reverting this for now.
+I don't think the current state is revert-worthy. The issue is merely that there are `wantedBy` reverse dependencies that are A) redundant, and B) not a proper solution even without the udev rule. So, harmless, but also just should not be there.
