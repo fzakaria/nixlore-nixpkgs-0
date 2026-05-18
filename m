@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Skaware spring 2026
-Date: Mon, 18 May 2026 16:24:59 +0000
-Message-ID: <521530.r4311923678@nixpkgs.nixlore.dev>
-In-Reply-To: <521530@nixpkgs.nixlore.dev>
-References: <521530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 26.04 -> 26.05
+Date: Mon, 18 May 2026 16:25:18 +0000
+Message-ID: <521517.r4311925404@nixpkgs.nixlore.dev>
+In-Reply-To: <521517@nixpkgs.nixlore.dev>
+References: <521517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521530#pullrequestreview-4311923678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521517#pullrequestreview-4311925404
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
