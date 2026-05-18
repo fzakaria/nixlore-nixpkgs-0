@@ -1,32 +1,24 @@
-From: "Jan Christoph Ebersbach" <jan-christoph.ebersbach@identinet.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sope: 5.12.7 -> 5.12.8
-Date: Mon, 18 May 2026 05:03:48 +0000
-Message-ID: <521439.patch.1d2c9a5af222@nixpkgs.nixlore.dev>
-In-Reply-To: <521439@nixpkgs.nixlore.dev>
-References: <521439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sogo: 5.12.7 -> 5.12.8
+Date: Mon, 18 May 2026 05:03:52 +0000
+Message-ID: <521440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521439/commits/1d2c9a5af222ed82bf3c5bfe90d0086e004473a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521440
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 241a0b3cbcd2f6c996365f043143f9968d43856d)
----
- pkgs/by-name/so/sope/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #519616.
 
-diff --git a/pkgs/by-name/so/sope/package.nix b/pkgs/by-name/so/sope/package.nix
-index 06f8c9fd1134..3ef83e1fe6ab 100644
---- a/pkgs/by-name/so/sope/package.nix
-+++ b/pkgs/by-name/so/sope/package.nix
-@@ -14,7 +14,7 @@
- 
- clangStdenv.mkDerivation rec {
-   pname = "sope";
--  version = "5.12.7";
-+  version = "5.12.8";
- 
-   src = fetchFromGitHub {
-     owner = "Alinto";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521440
+base-commit: 576db3c14fcd8dca11bd46517c3cf835c3f1c0bb
