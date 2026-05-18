@@ -1,17 +1,18 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.librt: fix cross compilation
-Date: Mon, 18 May 2026 14:32:24 +0000
-Message-ID: <521604.r4311078590@nixpkgs.nixlore.dev>
-In-Reply-To: <521604@nixpkgs.nixlore.dev>
-References: <521604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] util-linux: 2.42 -> 2.42.1
+Date: Mon, 18 May 2026 14:34:32 +0000
+Message-ID: <521603.c4478731868@nixpkgs.nixlore.dev>
+In-Reply-To: <521603@nixpkgs.nixlore.dev>
+References: <521603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521604#pullrequestreview-4311078590
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521603#issuecomment-4478731868
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 42313 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> Test contains invocation of `script` broken by util-linux regression
+> https://github.com/util-linux/util-linux/commit/70507ab9eaed10b8dd77b77d4ea25c11ee726bed
+
+Should be fixed by https://lore.kernel.org/util-linux/dryjs4vfzzysrhuxa4khf7frezdmouv6ys5nqsx7u46nvk4mg6@z4o37akcrh6y/T/#u
