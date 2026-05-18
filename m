@@ -1,10 +1,12 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "Igor Pashev" <pashev.igor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bash: Reset title bar only for interactive shells
-Date: Mon, 18 May 2026 19:41:12 +0000
-Message-ID: <521688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bash: Reset title bar only for interactive shells
+Date: Mon, 18 May 2026 19:41:13 +0000
+Message-ID: <521688.patch.4a1f040c8c95@nixpkgs.nixlore.dev>
+In-Reply-To: <521688@nixpkgs.nixlore.dev>
+References: <521688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521688/commits/4a1f040c8c95e9dfd8c5652b926a44993c230402
 X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,50 @@ Content-Transfer-Encoding: 8bit
 printf '\e]0;\a' breaks Vagrant,
 See https://github.com/NixOS/nixpkgs/issues/521679
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Igor Pashev <pashev.igor@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521688
-base-commit: 21e3b7b0899a2e9de6717f2b718dd8790ab715b0
+ nixos/modules/programs/bash/bash.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+index 526f89a00c6a..a3f87c2afbe4 100644
+--- a/nixos/modules/programs/bash/bash.nix
++++ b/nixos/modules/programs/bash/bash.nix
+@@ -107,16 +107,24 @@ in
+       };
+ 
+       logout = lib.mkOption {
++        default = "";
++        description = ''
++          Shell script code called during bash shell logout.
++        '';
++        type = lib.types.lines;
++      };
++
++      interactiveLogout = lib.mkOption {
+         # Reset the title bar when logging out.  This protects against a remote
+         # NixOS system clobbering your local terminal's title bar when you SSH
+         # into the remote NixOS system and then log out.
+         #
+         # For more details, see: https://superuser.com/a/339946
+         default = ''
+-          printf '\e]0;\a'
++          printf '\e]0;\a' >&2
+         '';
+         description = ''
+-          Shell script code called during login bash shell logout.
++          Shell script code called during interactive bash shell logout.
+         '';
+         type = lib.types.lines;
+       };
+@@ -211,6 +219,10 @@ in
+ 
+       ${cfg.logout}
+ 
++      if [ -n "$PS1" ]; then
++        ${cfg.interactiveLogout}
++      fi
++
+       # Read system-wide modifications.
+       if test -f /etc/bash_logout.local; then
+           . /etc/bash_logout.local
