@@ -1,27 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taisei: on darwin now!
-Date: Tue, 19 May 2026 13:00:44 +0000
-Message-ID: <521761.rc3266459548@nixpkgs.nixlore.dev>
-In-Reply-To: <521761.patch.ac6d3384c55f@nixpkgs.nixlore.dev>
-References: <521761@nixpkgs.nixlore.dev> <521761.patch.ac6d3384c55f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchlog: 1.257.0 -> 1.259.0
+Date: Tue, 19 May 2026 13:02:05 +0000
+Message-ID: <521929.merged.1779195725@nixpkgs.nixlore.dev>
+In-Reply-To: <521929@nixpkgs.nixlore.dev>
+References: <521929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#discussion_r3266459548
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521929
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-> @@ -63,30 +69,41 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    glslang
->    ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ spirv-cross ]
->    ++ lib.optional gamemodeSupport gamemode;
->  
-> +  # Forced to use builtin-sincos because the symbol isn't available otherwise
-> +  env.NIX_CFLAGS_COMPILE =
-> +    "-D_GNU_SOURCE" + lib.optionalString stdenv.hostPlatform.isDarwin " -Dsincos=__builtin_sincos";
-
-Why is `-D_GNU_SOURCE` needed for linux?
+Merged into master as 98b0d3a0b388871df5e2dbe28fc9364d358cec2c.
