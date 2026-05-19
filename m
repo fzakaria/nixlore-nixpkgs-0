@@ -1,19 +1,17 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anytype-cli: init at 0.3.1
-Date: Tue, 19 May 2026 11:05:55 +0000
-Message-ID: <516438.r4318318704@nixpkgs.nixlore.dev>
-In-Reply-To: <516438@nixpkgs.nixlore.dev>
-References: <516438@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Zero_Hydra_Failures?=
+Date: Tue, 19 May 2026 11:14:21 +0000
+Message-ID: <516381.c4487176990@nixpkgs.nixlore.dev>
+In-Reply-To: <516381@nixpkgs.nixlore.dev>
+References: <516381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516438#pullrequestreview-4318318704
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516381#issuecomment-4487176990
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks. It looks good to me. For updates, we will just have to coordinate with `anytype`.
-
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+https://discourse.nixos.org/t/nix-meetup-in-vienna-austria/34528/15
