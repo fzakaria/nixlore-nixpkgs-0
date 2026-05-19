@@ -1,90 +1,115 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] WIP: kidiff: init at 2.5.9
-Date: Tue, 19 May 2026 05:48:22 +0000
-Message-ID: <521824.patch.8abc3463bec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] WIP: kibot: init at 1.9.0
+Date: Tue, 19 May 2026 05:48:23 +0000
+Message-ID: <521824.patch.a5862f1290a7@nixpkgs.nixlore.dev>
 In-Reply-To: <521824@nixpkgs.nixlore.dev>
 References: <521824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521824/commits/8abc3463bec141cba6cc4268f1ca10348f6cdf57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521824/commits/a5862f1290a707af085f3088b15b3909691546bd
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kidiff/package.nix | 65 ++++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/ki/kidiff/package.nix
+ pkgs/by-name/ki/kibot/package.nix | 90 +++++++++++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+ create mode 100644 pkgs/by-name/ki/kibot/package.nix
 
-diff --git a/pkgs/by-name/ki/kidiff/package.nix b/pkgs/by-name/ki/kidiff/package.nix
+diff --git a/pkgs/by-name/ki/kibot/package.nix b/pkgs/by-name/ki/kibot/package.nix
 new file mode 100644
-index 000000000000..52f3b05a67b5
+index 000000000000..e8120ab061b5
 --- /dev/null
-+++ b/pkgs/by-name/ki/kidiff/package.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/by-name/ki/kibot/package.nix
+@@ -0,0 +1,90 @@
 +{
 +  lib,
 +  python3,
 +  fetchFromGitHub,
-+  imagemagick,
 +
-+  makeFontsConf,
-+  roboto,
-+  ghostscript,
++  gitMinimal,
++  kicad,
 +  librsvg,
++  ghostscript,
++  blender,
++  imagemagick,
++  pandoc,
++  texliveSmall,
++  xvfb-run,
++  zbar,
 +}:
 +python3.pkgs.buildPythonApplication (finalAttrs: {
-+  pname = "kidiff";
-+  version = "2.5.9";
++  pname = "kibot";
++  version = "1.9.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "INTI-CMNB";
-+    repo = "KiDiff";
++    repo = "KiBot";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tIK8VwTk07NpIsEAC/XdKq2jSto7lacbNZUuqw9lkaM=";
++    hash = "sha256-7pPusm+X10FMB5Ckety/EDnlhRxBGLczfOdPh72wATg=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace tests/utils/context.py \
-+      --replace-fail "COVERAGE_SCRIPT = 'python3-coverage'" "COVERAGE_SCRIPT = 'coverage3'" \
-+      --replace-fail "ae = int(res.stderr.decode())" "ae = int(res.stderr.decode().strip().split(' ')[0])"
++    substituteInPlace kibot/__main__.py \
++      --replace-fail "GS.kicad_share_path = '/usr/share/kicad'" "GS.kicad_share_path = '${kicad}'"
++
++    patchShebangs g*.sh
++    substituteInPlace g*.sh \
++      --replace-fail "pytest-3" "pytest"
 +  '';
 +
 +  build-system = [ python3.pkgs.setuptools ];
++
 +  dependencies = with python3.pkgs; [
-+    kiauto
 +    kicad
++    pyyaml
++    xlsxwriter
++    colorama
++    requests
++    qrcodegen
++    markdown2
++    lark
++    wxpython
++    lxml
 +  ];
 +
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytestCheckHook
-+    coverage
-+    imagemagick
-+    ghostscript
-+    kiauto
-+    kicad
++  nativeCheckInputs = [
++    python3.pkgs.pytest
++    python3.pkgs.coverage
++    gitMinimal
++    python3.pkgs.kiauto
++    python3.pkgs.kicad
 +    librsvg
++    ghostscript
++    blender
++    imagemagick
++    pandoc
++    texliveSmall
++    xvfb-run
++    zbar
 +  ];
-+  pytestFlags = [ "--test_dir=kidiff_tests" ];
 +
-+  preCheck = ''
++  checkPhase = ''
++    runHook preCheck
++
 +    export HOME=$TMPDIR
-+    export FONTCONFIG_FILE=${
-+      makeFontsConf {
-+        fontDirectories = [ roboto ];
-+      }
-+    }
++
++    xvfb-run ./g2.sh
++    xvfb-run ./g3.sh
++    xvfb-run ./g4.sh
++
++    runHook postCheck
 +  '';
 +
 +  meta = {
-+    description = "PDF file generator showing the diff between two KiCad PCB/SCH files";
-+    homepage = "https://github.com/INTI-CMNB/KiDiff";
-+    changelog = "https://github.com/INTI-CMNB/KiDiff/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl2Only;
++    description = "Tool for generating fabrication and documentation files for KiCad";
++    homepage = "https://github.com/INTI-CMNB/KiBot";
++    license = lib.licenses.agpl3Only;
 +    maintainers = [ lib.maintainers.ryand56 ];
++    mainProgram = "kibot";
 +  };
 +})
