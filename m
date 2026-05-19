@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvm-libs: 23.0.0 -> 23.1.0
-Date: Tue, 19 May 2026 18:27:21 +0000
-Message-ID: <522013.r4321934602@nixpkgs.nixlore.dev>
-In-Reply-To: <522013@nixpkgs.nixlore.dev>
-References: <522013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.62.0 -> 0.63.0
+Date: Tue, 19 May 2026 18:27:22 +0000
+Message-ID: <521957.c4490807612@nixpkgs.nixlore.dev>
+In-Reply-To: <521957@nixpkgs.nixlore.dev>
+References: <521957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522013#pullrequestreview-4321934602
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521957#issuecomment-4490807612
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
