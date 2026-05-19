@@ -1,36 +1,39 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 87/92] vimPlugins.vim-dirdiff: override license to bsd3
-Date: Tue, 19 May 2026 17:03:16 +0000
-Message-ID: <522003.patch.19dbf8f8b8a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 88/92] vimPlugins.vim-sile: override license to bsd0, cc0 and gpl2Plus
+Date: Tue, 19 May 2026 17:03:17 +0000
+Message-ID: <522003.patch.2859715681ec@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/19dbf8f8b8a610017abfb7a089856f2dfe17cbe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/2859715681ec886c3a7e01e0c10dde540490419e
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: ShadowRZ <shadowrz+nixpkgs@disroot.org>
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index a0beaa33c861..c520c8bc945b 100644
+index c520c8bc945b..306619efa5a6 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5120,6 +5120,12 @@ assertNoAdditions {
-     };
-   });
+@@ -5680,6 +5680,16 @@ assertNoAdditions {
+         };
+       });
  
-+  vim-dirdiff = super.vim-dirdiff.overrideAttrs (old: {
++  vim-sile = super.vim-sile.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.bsd3;
++      license = with lib.licenses; [
++        bsd0
++        cc0
++        gpl2Plus
++      ];
 +    };
 +  });
 +
-   vim-dirvish = super.vim-dirvish.overrideAttrs (old: {
+   vim-sleuth = super.vim-sleuth.overrideAttrs (old: {
      meta = old.meta // {
-       license = lib.licenses.gpl3Plus;
+       license = lib.licenses.vim;
