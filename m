@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.130.0 -> 0.131.0
-Date: Tue, 19 May 2026 21:37:53 +0000
-Message-ID: <521731.merged.1779226673@nixpkgs.nixlore.dev>
-In-Reply-To: <521731@nixpkgs.nixlore.dev>
-References: <521731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taisei: on darwin now!
+Date: Tue, 19 May 2026 21:38:15 +0000
+Message-ID: <521761.r4323412863@nixpkgs.nixlore.dev>
+In-Reply-To: <521761@nixpkgs.nixlore.dev>
+References: <521761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521731
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#pullrequestreview-4323412863
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caf7ebfa4b21931ed2da164a3f48fa111c2fe463.
+Please remove `hicolor-icon-theme` (it doesn't do anything here) and revert `b_lto` back to false.
+
+Also, `libogg` have to be moved to `buildInputs` since we need the header on the linux side too.
