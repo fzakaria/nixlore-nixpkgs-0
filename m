@@ -1,51 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mochi: 1.21.10 -> 1.21.11
-Date: Tue, 19 May 2026 20:50:37 +0000
-Message-ID: <522058.patch.16670a8c2a72@nixpkgs.nixlore.dev>
-In-Reply-To: <522058@nixpkgs.nixlore.dev>
-References: <522058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.moreorless: 0.5.0 -> 0.6.0
+Date: Tue, 19 May 2026 20:51:21 +0000
+Message-ID: <522059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522058/commits/16670a8c2a72b57b5fe57c19c1045a065090397e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522059
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mochi/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://github.com/thatch/moreorless/releases/tag/v0.6.0
 
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index 4f173c6b674f..7713b9687388 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -12,14 +12,14 @@
- 
- let
-   pname = "mochi";
--  version = "1.21.10";
-+  version = "1.21.11";
- 
-   linux = appimageTools.wrapType2 rec {
-     inherit pname version meta;
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}.AppImage";
--      hash = "sha256-yNgKbG5cJmCFpb3JnCevYZJXrdNJHoEPaUELLl10F00=";
-+      hash = "sha256-BJqExdJ8Li7tCEZ+2QBsrJ32OQoBsnngVjs3cXzrMv4=";
-     };
- 
-     appimageContents = appimageTools.extractType2 { inherit pname version src; };
-@@ -44,9 +44,9 @@ let
-       url = "https://download.mochi.cards/releases/Mochi-${version}${lib.optionalString stdenv.hostPlatform.isAarch64 "-arm64"}.dmg";
-       hash =
-         if stdenv.hostPlatform.isAarch64 then
--          "sha256-nnAL1w2ERAH02nm8OMtVIuVjMqSnLuiBLsxuBlQNlPI="
-+          "sha256-PNsCI93TKmvaGvHGu2fR6mvWvdbnhjsOro386fAiBaM="
-         else
--          "sha256-7Xt3wPqEH7PPOGtwGHKAWBIvpdkkZe9R12S0TnQuCuM=";
-+          "sha256-qe76TDQiIIH41FsEmT7fJUcFnf5WM2gXx9rrCZd7/6Y=";
-     };
- 
-     sourceRoot = ".";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522059
+base-commit: e9188e0072f22982a93bbdb2c69975b18a3c5cdb
