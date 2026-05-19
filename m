@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/92] vimPlugins.vim-watchdogs: override license to artistic1
-Date: Tue, 19 May 2026 17:03:12 +0000
-Message-ID: <522003.patch.02bfaa65d2db@nixpkgs.nixlore.dev>
+Subject: [PATCH 84/92] vimPlugins.last256: override license to mit
+Date: Tue, 19 May 2026 17:03:13 +0000
+Message-ID: <522003.patch.7004cffa3210@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/02bfaa65d2db9c4f17c2d89801c2885824283529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/7004cffa3210ee910fd8c0f137f034d7bed12a90
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: ShadowRZ <shadowrz+nixpkgs@disroot.org>
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index f5c699baee3e..1e165d91bb6d 100644
+index 1e165d91bb6d..e38385f771d4 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5837,6 +5837,13 @@ assertNoAdditions {
-     '';
-   };
+@@ -2051,6 +2051,12 @@ assertNoAdditions {
+     };
+   });
  
-+  vim-watchdogs = super.vim-watchdogs.overrideAttrs (old: {
++  last256 = super.last256.overrideAttrs (old: {
 +    meta = old.meta // {
-+      # Plugin file licenses it under Perl terms (artistic1).
-+      license = lib.licenses.artistic1;
++      license = lib.licenses.mit;
 +    };
 +  });
 +
-   vim-wordy = super.vim-wordy.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.mit;
+   lazy-lsp-nvim = super.lazy-lsp-nvim.overrideAttrs {
+     dependencies = [ self.nvim-lspconfig ];
+   };
