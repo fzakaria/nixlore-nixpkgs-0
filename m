@@ -1,61 +1,42 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lomiri.qtmir: Fix typo in comment, pull comments out of shell code
-Date: Tue, 19 May 2026 07:45:23 +0000
-Message-ID: <521850.patch.a392056e863c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lomiri.qtmir: Add Lomiri VM tests to passthru.tests
+Date: Tue, 19 May 2026 07:45:24 +0000
+Message-ID: <521850.patch.e59ae16417d0@nixpkgs.nixlore.dev>
 In-Reply-To: <521850@nixpkgs.nixlore.dev>
 References: <521850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521850/commits/a392056e863c1db6a27ce121cc0e5da4394072ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521850/commits/e59ae16417d05f65c1c571af627a51f00766cada
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typo fix causes rebuild, which is silly. Pull comments out of executed shell code to avoid that in the future.
+If passthru.tests were being run for reverse deps by default, this wouldn't be necessary. But they aren't. So make the connection between qtmir and Lomiri more explicit.
 ---
- .../lomiri/development/qtmir/default.nix      | 31 +++++++++++--------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+ pkgs/desktops/lomiri/development/qtmir/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/desktops/lomiri/development/qtmir/default.nix b/pkgs/desktops/lomiri/development/qtmir/default.nix
-index 4378dec63fef..6760cbbd9555 100644
+index 6760cbbd9555..4e816971ad54 100644
 --- a/pkgs/desktops/lomiri/development/qtmir/default.nix
 +++ b/pkgs/desktops/lomiri/development/qtmir/default.nix
-@@ -50,19 +50,24 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
++  nixosTests,
+   testers,
+   cmake,
+   cmake-extras,
+@@ -125,7 +126,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # Tests currently unavailable when building with Mir2
+   doCheck = false;
  
--  postPatch = ''
--    # 10s timeout for Mir startup is too tight for VM tests on weaker hardwre (aarch64)
--    substituteInPlace src/platforms/mirserver/qmirserver_p.cpp \
--      --replace-fail 'const int timeout = RUNNING_ON_VALGRIND ? 100 : 10' 'const int timeout = RUNNING_ON_VALGRIND ? 900 : 90' \
--      --replace-fail 'const int timeout = 10' 'const int timeout = 90'
--
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "\''${CMAKE_INSTALL_FULL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}" \
--      --replace-fail "\''${CMAKE_INSTALL_FULL_LIBDIR}/qt5/plugins/platforms" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtPluginPrefix}/platforms" \
--
--    substituteInPlace data/xwayland.qtmir.desktop \
--      --replace-fail '/usr/bin/Xwayland' 'Xwayland'
--  '';
-+  postPatch =
-+    # 10s timeout for Mir startup is too tight for VM tests on weaker hardware (aarch64)
-+    ''
-+      substituteInPlace src/platforms/mirserver/qmirserver_p.cpp \
-+        --replace-fail 'const int timeout = RUNNING_ON_VALGRIND ? 100 : 10' 'const int timeout = RUNNING_ON_VALGRIND ? 900 : 90' \
-+        --replace-fail 'const int timeout = 10' 'const int timeout = 90'
-+    ''
-+    # Fix where Qt plugins & QML modules should be installed to. We don't use "qt5" for Qt5.
-+    + ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail "\''${CMAKE_INSTALL_FULL_LIBDIR}/qt5/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}" \
-+        --replace-fail "\''${CMAKE_INSTALL_FULL_LIBDIR}/qt5/plugins/platforms" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtPluginPrefix}/platforms"
-+    ''
-+    # Look up Xwayland in environment
-+    + ''
-+      substituteInPlace data/xwayland.qtmir.desktop \
-+        --replace-fail '/usr/bin/Xwayland' 'Xwayland'
-+    '';
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru.tests = nixosTests.lomiri // {
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
  
-   strictDeps = true;
- 
+   meta = {
+     description = "QPA plugin to make Qt a Mir server";
