@@ -1,45 +1,40 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] perlPackages.CatalystPluginSession: 0.43 -> 0.44
-Date: Tue, 19 May 2026 10:47:27 +0000
-Message-ID: <521895.patch.368c9a3fdb8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-14 -> 1.0.0.61-unstable-2026-04-16
+Date: Tue, 19 May 2026 10:47:28 +0000
+Message-ID: <521895.patch.39e85acdf124@nixpkgs.nixlore.dev>
 In-Reply-To: <521895@nixpkgs.nixlore.dev>
 References: <521895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/368c9a3fdb8c0c12c65efff64a97b56e0418e662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/39e85acdf124866d7762fa57e848fa09f88acd6d
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 205133dc07d74d876248c61937e51daba08a7c9d)
+(cherry picked from commit 04ac3a4d827c2c707f5eda9cff5ebd9e1ea115d1)
 ---
- pkgs/top-level/perl-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/st/steam-devices-udev-rules/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d58e3ed08848..76dec0df365e 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -3955,10 +3955,10 @@ with self;
+diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
+index 8cbada2aa9ef..20a77335b614 100644
+--- a/pkgs/by-name/st/steam-devices-udev-rules/package.nix
++++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
+@@ -9,13 +9,13 @@
  
-   CatalystPluginSession = buildPerlPackage {
-     pname = "Catalyst-Plugin-Session";
--    version = "0.43";
-+    version = "0.44";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Plugin-Session-0.43.tar.gz";
--      hash = "sha256-Xn180rlbH8IkS8buuPRPg11gPqB/WjkRCIHbYJKLFMQ=";
-+      url = "mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Plugin-Session-0.44.tar.gz";
-+      hash = "sha256-CSyNgOA1D5Jdx2XycsDuKPmSMAsU9bhphBIgTmyFfEI=";
-     };
-     buildInputs = [
-       TestDeep
-@@ -3967,6 +3967,7 @@ with self;
-     ];
-     propagatedBuildInputs = [
-       CatalystRuntime
-+      CryptSysRandom
-       ObjectSignature
-     ];
-     meta = {
+ stdenvNoCC.mkDerivation {
+   pname = "steam-devices-udev-rules";
+-  version = "1.0.0.61-unstable-2025-10-18";
++  version = "1.0.0.61-unstable-2026-04-16";
+ 
+   src = fetchFromGitHub {
+     owner = "ValveSoftware";
+     repo = "steam-devices";
+-    rev = "4d7e6c1d8c54ec10fdb29daca679307ac5194825";
+-    hash = "sha256-KzDzZ03g1xil4G6yw67KGEHnWIWg6VZIkMy8n/kSgMs=";
++    rev = "39e7bd00f7a322e5165fd8f416b31d23daf6d385";
++    hash = "sha256-QjFyzSwqwzPz06Wcj7in91tlhaxgw0DydLgsjC+i6Lo=";
+   };
+ 
+   nativeBuildInputs = [
