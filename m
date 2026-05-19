@@ -1,27 +1,24 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taisei: on darwin now!
-Date: Tue, 19 May 2026 12:51:14 +0000
-Message-ID: <521761.rc3266396513@nixpkgs.nixlore.dev>
-In-Reply-To: <521761.patch.ac6d3384c55f@nixpkgs.nixlore.dev>
-References: <521761@nixpkgs.nixlore.dev> <521761.patch.ac6d3384c55f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] jackett: 0.24.1831 -> 0.24.1879
+Date: Tue, 19 May 2026 12:51:16 +0000
+Message-ID: <521930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#discussion_r3266396513
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-> @@ -63,30 +69,41 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (lib.mesonEnable "install_freedesktop" stdenv.hostPlatform.isLinux)
-> +    (lib.mesonEnable "install_macos_bundle" stdenv.hostPlatform.isDarwin)
-> +    (lib.mesonEnable "install_relocatable" stdenv.hostPlatform.isDarwin)
-> +    (lib.mesonEnable "shader_transpiler" stdenv.hostPlatform.isDarwin)
->      (lib.mesonEnable "shader_transpiler_dxbc" false)
->      (lib.mesonEnable "gamemode" gamemodeSupport)
->      (lib.mesonEnable "package_data" false)
-> -    (lib.mesonEnable "vfs_zip" false)
+Bot-based backport to `release-25.11`, triggered by a label in #521610.
 
-Removing this breaks the linux build, is there a reason to remove it?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521930
+base-commit: 1b5d2c8ec3f5d95f00689511d8553b751d932b85
