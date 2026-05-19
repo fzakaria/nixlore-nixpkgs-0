@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crossmacro-daemon: 1.1.0 -> 1.2.0-pre.1
-Date: Tue, 19 May 2026 15:55:19 +0000
-Message-ID: <521980.patch.9e1a5b4d4c83@nixpkgs.nixlore.dev>
-In-Reply-To: <521980@nixpkgs.nixlore.dev>
-References: <521980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update on 2026-05-19
+Date: Tue, 19 May 2026 15:56:03 +0000
+Message-ID: <521981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521980/commits/9e1a5b4d4c8349546d51b82b9084a36cc514989e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521981
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crossmacro-daemon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/cr/crossmacro-daemon/package.nix b/pkgs/by-name/cr/crossmacro-daemon/package.nix
-index f9b31c295935..c84576d6a4ed 100644
---- a/pkgs/by-name/cr/crossmacro-daemon/package.nix
-+++ b/pkgs/by-name/cr/crossmacro-daemon/package.nix
-@@ -14,13 +14,13 @@
- 
- buildDotnetModule rec {
-   pname = "crossmacro-daemon";
--  version = "1.1.0";
-+  version = "1.2.0-pre.1";
- 
-   src = fetchFromGitHub {
-     owner = "alper-han";
-     repo = "CrossMacro";
-     tag = "v${version}";
--    hash = "sha256-M+Mat8pYeUyzomuvDdHdTHbyquTBDqrHHObVixTM3is=";
-+    hash = "sha256-4ThIl5Gr9lM03b8QPJLjuKlKI/1VYz78GWsNFqcvdQs=";
-   };
- 
-   projectFile = "src/CrossMacro.Daemon/CrossMacro.Daemon.csproj";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521981
+base-commit: 8a3a8d8ed60085082c2a390bd33149c07e9e7ca4
