@@ -1,37 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.20.904 -> 2.20.905
-Date: Tue, 19 May 2026 17:52:10 +0000
-Message-ID: <521644.c4490508535@nixpkgs.nixlore.dev>
-In-Reply-To: <521644@nixpkgs.nixlore.dev>
-References: <521644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: mark license as agpl3Plus + unfree
+Date: Tue, 19 May 2026 17:53:17 +0000
+Message-ID: <521817.c4490519059@nixpkgs.nixlore.dev>
+In-Reply-To: <521817@nixpkgs.nixlore.dev>
+References: <521817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521644#issuecomment-4490508535
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521817#issuecomment-4490519059
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Does the package actually work for any NixOS users? https://discourse.nixos.org/t/bambu-studio-any-working-method/62272/28
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521644`
-Commit: `e930d6606292df44bee968f03792125ef206ea63`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- calendar-cli
-- errands
-- gtg
-- open-web-calendar
-- python313Packages.caldav
-- python313Packages.niquests
-- python313Packages.urllib3-future
-- python314Packages.caldav
-- python314Packages.niquests
-- python314Packages.urllib3-future
-- tests.home-assistant-components.caldav
+I'm working on this to try to make this package "functional" again. It may take some time since I have to dig in using GDB. I will try my best!
