@@ -1,12 +1,12 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_cvc5:_1.3.3_=E2=86=92_1.3.4?=
-Date: Tue, 19 May 2026 12:53:03 +0000
-Message-ID: <521819.rc3266408220@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 12:54:40 +0000
+Message-ID: <521819.rc3266418892@nixpkgs.nixlore.dev>
 In-Reply-To: <521819.rc3266333922@nixpkgs.nixlore.dev>
 References: <521819@nixpkgs.nixlore.dev> <521819.rc3266333922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521819#discussion_r3266408220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521819#discussion_r3266418892
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "1jf5lkn67q136ppfacw3lsry369v7mdr1rhidzjpbz18jfy9zl9q";
 > +    rev = "40bdec00e99f8ea1b96c3dac0a05eed11c541639";
 
-Of course. Sorry about that.
+Fixed.
