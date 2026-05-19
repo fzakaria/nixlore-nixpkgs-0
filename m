@@ -1,48 +1,34 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] coredns: 1.14.1 -> 1.14.2
-Date: Tue, 19 May 2026 15:27:32 +0000
-Message-ID: <521975.patch.1b3233fed8e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/coredns: update vendorHash
+Date: Tue, 19 May 2026 15:27:33 +0000
+Message-ID: <521975.patch.0c62b6197786@nixpkgs.nixlore.dev>
 In-Reply-To: <521975@nixpkgs.nixlore.dev>
 References: <521975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521975/commits/1b3233fed8e3b90cd935dfaad200a1660c248dd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521975/commits/0c62b6197786f76e809218c6c4c3514707dfac33
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a80c6030e49dd1d0a7c9d8ba583401708a7ad9ea)
----
- pkgs/by-name/co/coredns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Must be updated every time CoreDNS is updated
 
-diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
-index 3404096c5e4e..8fa46e05caa9 100644
---- a/pkgs/by-name/co/coredns/package.nix
-+++ b/pkgs/by-name/co/coredns/package.nix
-@@ -6,7 +6,7 @@
-   installShellFiles,
-   nixosTests,
-   externalPlugins ? [ ],
--  vendorHash ? "sha256-3cY4Nd2RX5OKnJaQ7StYDsyq27qE1VY4wGaY4wiDeFQ=",
-+  vendorHash ? "sha256-qodzzBee+4NeZ+XifMknFPayBcWDmbyYq1R6Xhuras0=",
- }:
- 
- let
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "coredns";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "coredns";
-     repo = "coredns";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WcRX2BCWIQ8e0FYCIAzCdexz+Nl+/kKicQkhEw2AVMs=";
-+    hash = "sha256-c0xXZnc0muXViPqMCJsD8TTGMbVCOKE49ElAHEPnKlw=";
-   };
- 
-   inherit vendorHash;
+(cherry picked from commit 676f0cc40c830b93fca9b013f7d90365d365ec0c)
+---
+ nixos/tests/coredns.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/coredns.nix b/nixos/tests/coredns.nix
+index 7f0c8dc8da3a..9be6e79c2048 100644
+--- a/nixos/tests/coredns.nix
++++ b/nixos/tests/coredns.nix
+@@ -28,7 +28,7 @@
+               position = "start-of-file";
+             }
+           ];
+-          vendorHash = "sha256-dNxHpXkiqz7B/JhZdxfZluIHFVXILlSm3XtB+v/EoMY=";
++          vendorHash = "sha256-MGgFbglyW/1CMhT1b83ETH70gRkz89s/Gp4seR2g7xI=";
+         };
+       };
+     };
