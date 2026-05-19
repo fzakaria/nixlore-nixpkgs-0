@@ -1,15 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
-Date: Tue, 19 May 2026 08:02:21 +0000
-Message-ID: <519313.c4485652892@nixpkgs.nixlore.dev>
-In-Reply-To: <519313@nixpkgs.nixlore.dev>
-References: <519313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zotero: Use release channel
+Date: Tue, 19 May 2026 08:10:56 +0000
+Message-ID: <519431.c4485717872@nixpkgs.nixlore.dev>
+In-Reply-To: <519431@nixpkgs.nixlore.dev>
+References: <519431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#issuecomment-4485652892
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519431#issuecomment-4485717872
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really have the capacity to review this at the moment unfortunately. You might find available reviewers on Matrix: https://wiki.nixos.org/wiki/Matrix
+After the failing part in the build.sh script is the unpacking of the macos zotero launcher. I guess without that step, nothing is at $out/Zotero.app/Contents/MacOS/zotero, which would be a breaking change.
+
+I still don't get the cause of this failure, maybe I can debug on a x86_64-darwin machine in some days.
