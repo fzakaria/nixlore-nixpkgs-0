@@ -1,43 +1,41 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] librewolf-unwrapped: 150.0.1-1 -> 150.0.2-1
-Date: Tue, 19 May 2026 10:47:22 +0000
-Message-ID: <521895.patch.7ac69cf5581b@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] pyfa: 2.66.2 -> 2.66.3
+Date: Tue, 19 May 2026 10:47:23 +0000
+Message-ID: <521895.patch.f8fd61946e18@nixpkgs.nixlore.dev>
 In-Reply-To: <521895@nixpkgs.nixlore.dev>
 References: <521895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/7ac69cf5581b44850193b1ac71ef6c5c8bd67678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/f8fd61946e1801ab9d463548489d547d666f3335
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://codeberg.org/librewolf/source/compare/150.0.1-1...150.0.2-1
-
-mfsa: https://www.mozilla.org/en-US/security/advisories/mfsa2026-40/
-(cherry picked from commit 054392b92a85b63e7cbec87659e0df24ea2e21b7)
+(cherry picked from commit ae26c656a8749b42bdb82a00e07f044ba07cdf99)
 ---
- pkgs/by-name/li/librewolf-unwrapped/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/py/pyfa/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index c4e33d934e6c..5016d5a46ca5 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "150.0.1-1",
-+  "packageVersion": "150.0.2-1",
-   "source": {
--    "rev": "150.0.1-1",
--    "hash": "sha256-9+NiNv6uAxdj3zFurH3dBDWk4SJxdgJaHAm67aOmJAk="
-+    "rev": "150.0.2-1",
-+    "hash": "sha256-eEdLG9hBTRH8UIoclGJaJ4rNcTDrXbeUWZPM+Y6WXTw="
-   },
-   "firefox": {
--    "version": "150.0.1",
--    "hash": "sha512-s3EOGzUAIxK/JI6CJoEDm3XsEZb40BTIiwN3ybBvNHgEaRUqmK2WdEClGkoMpFQYumI5Q4+GmuVkzILAI2RReQ=="
-+    "version": "150.0.2",
-+    "hash": "sha512-4i/Gb3+uub70A20KkK9MJ9q8RaPcWccpBTa/5Gx2JNcziNKbNqiZnjZAZfoxpfoWdZZjIimwr5vBuvQTX6KaTQ=="
-   }
- }
+diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+index cc3e732312ee..376b8c44bdc9 100644
+--- a/pkgs/by-name/py/pyfa/package.nix
++++ b/pkgs/by-name/py/pyfa/package.nix
+@@ -11,7 +11,7 @@
+   copyDesktopItems,
+ }:
+ let
+-  version = "2.66.2";
++  version = "2.66.3";
+ in
+ python3Packages.buildPythonApplication rec {
+   inherit version;
+@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "pyfa-org";
+     repo = "Pyfa";
+     tag = "v${version}";
+-    hash = "sha256-LXmmbgnm1CZzwNtNj0TEaKh3xN6np5SseE1hoP25Emc=";
++    hash = "sha256-EGYrEWB3YVVVNmc/KqtyLYbQPTcrv6+Piwqi347DB4c=";
+   };
+ 
+   desktopItems = [
