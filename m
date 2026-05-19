@@ -1,27 +1,27 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbit-manage: init module
-Date: Tue, 19 May 2026 19:31:33 +0000
-Message-ID: <495731.rc3269066391@nixpkgs.nixlore.dev>
-In-Reply-To: <495731.rc3268991171@nixpkgs.nixlore.dev>
-References: <495731@nixpkgs.nixlore.dev> <495731.rc3268991171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] various: use installFonts hook
+Date: Tue, 19 May 2026 20:19:24 +0000
+Message-ID: <495715.rc3269367235@nixpkgs.nixlore.dev>
+In-Reply-To: <495715.patch.6bc760717c87@nixpkgs.nixlore.dev>
+References: <495715@nixpkgs.nixlore.dev> <495715.patch.6bc760717c87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495731#discussion_r3269066391
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495715#discussion_r3269367235
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/qbit-manage.nix b/nixos/modules/services/torrent/qbit-manage.nix
-> @@ -0,0 +1,447 @@
+> diff --git a/pkgs/by-name/kh/khmeros/package.nix b/pkgs/by-name/kh/khmeros/package.nix
+> @@ -13,14 +14,7 @@ stdenvNoCC.mkDerivation rec {
 > [...]
-> +
-> +          cat = mkOption {
-> +            description = "A mapping of categories and their associated paths.";
-> +            type = attrsOf path;
-> +            example = lib.literalExpression ''
-> +              {
-> +                sonarr = "/donwloads/completed/sonarr";
-> +                radaarr = "/donwloads/completed/radaarr";
+> -    runHook preInstall
+> -
+> -    mkdir -p $out/share/fonts
+> -    cp *.ttf $out/share/fonts
+> -
+> -    runHook postInstall
+> -  '';
+> +  nativeBuildInputs = [ installFonts ];
 
-Thanks! Fixed it.
+this will have the same issue as #505414, please `rm -r __MACOSX` in preInstall
