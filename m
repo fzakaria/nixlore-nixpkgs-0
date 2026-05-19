@@ -1,15 +1,45 @@
 From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_052/100]_[Backport_release-25.11]_.github:_Bump_cachix/i?= =?utf-8?q?nstall-nix-action_from=E2=80=A6?=
-Date: Tue, 19 May 2026 10:47:10 +0000
-Message-ID: <521895.patch.b2bf837c806e@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] .github: Bump korthout/backport-action from 4.5.0 to 4.5.1
+Date: Tue, 19 May 2026 10:47:11 +0000
+Message-ID: <521895.patch.57e19356ef30@nixpkgs.nixlore.dev>
 In-Reply-To: <521895@nixpkgs.nixlore.dev>
 References: <521895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/b2bf837c806e969f9070e8bd44c8c47646b1a68b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/57e19356ef30676dfdf6d8faa6ca8788a20ae548
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b2bf837c806e969f9070e8bd44c8c47646b1a68b is a merge and has no patch of its own.]
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 4.5.0 to 4.5.1.
+- [Release notes](https://github.com/korthout/backport-action/releases)
+- [Commits](https://github.com/korthout/backport-action/compare/7c3f6cd5843cac11bc59a04a1b7699af93261670...bf97bcfb53d5250af8b9a15fab0f56158a63b224)
+
+---
+updated-dependencies:
+- dependency-name: korthout/backport-action
+  dependency-version: 4.5.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit 04e886c58681fc015667cf7e069b7ae311537be6)
+---
+ .github/workflows/backport.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 755d0d63ac8b..6d632cb0dadb 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -49,7 +49,7 @@ jobs:
+ 
+       - name: Create backport PRs
+         id: backport
+-        uses: korthout/backport-action@7c3f6cd5843cac11bc59a04a1b7699af93261670 # v4.5.0
++        uses: korthout/backport-action@bf97bcfb53d5250af8b9a15fab0f56158a63b224 # v4.5.1
+         with:
+           # Config README: https://github.com/korthout/backport-action#backport-action
+           add_author_as_reviewer: true
