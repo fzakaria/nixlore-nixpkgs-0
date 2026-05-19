@@ -1,27 +1,27 @@
-From: "rudesome" <rudesome@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] azure-pipelines-agent: init at v4.272.0
-Date: Mon, 18 May 2026 21:12:24 +0000
-Message-ID: <426308.c4482260405@nixpkgs.nixlore.dev>
-In-Reply-To: <426308@nixpkgs.nixlore.dev>
-References: <426308@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 12:28:57 +0000
+Message-ID: <426308.rc3266240478@nixpkgs.nixlore.dev>
+In-Reply-To: <426308.patch.25a901c9f63e@nixpkgs.nixlore.dev>
+References: <426308@nixpkgs.nixlore.dev> <426308.patch.25a901c9f63e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426308#issuecomment-4482260405
-X-GitHub-Login: rudesome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426308#discussion_r3266240478
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/az/azure-pipelines-agent/package.nix b/pkgs/by-name/az/azure-pipelines-agent/package.nix
+> @@ -0,0 +1,304 @@
+> [...]
+> +  nugetDeps = ./deps.json;
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  preCheck = ''
+> +    mkdir -p _layout/externals
+> +    ln -s ${nodejs_20} _layout/externals/node20_1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 426308`
-Commit: `6f496f6e93bb805138d5c69e8abd2f65a20ed329`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- azure-pipelines-agent
+Leaving this line in - as opposed to removing it like in the postinstall section - is intentional?
