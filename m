@@ -1,25 +1,24 @@
-From: "MegaManSec" <MegaManSec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
-Date: Tue, 19 May 2026 22:12:24 +0000
-Message-ID: <471466.c4492490236@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 22:16:46 +0000
+Message-ID: <471466.c4492518388@nixpkgs.nixlore.dev>
 In-Reply-To: <471466@nixpkgs.nixlore.dev>
 References: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#issuecomment-4492490236
-X-GitHub-Login: MegaManSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#issuecomment-4492518388
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Indeed, that config in our test is supposed to error out. 
+
 ```
-        server {
-                listen 0.0.0.0:80 ;
-                listen [::0]:80 ;
-                server_name !@$$(#*% ;
-                location ~@#*$*!) {
-                        proxy_pass ;;;;
-                }
+        specialisation.reloadWithErrorsSystem.configuration = {
+          services.nginx.package = pkgs.nginxMainline;
+          services.nginx.virtualHosts."!@$$(#*%".locations."~@#*$*!)".proxyPass = ";;;";
+        };
 ```
 
-As far as I'm aware, this is not a valid nginx config.
+It's funny that old gixy did not even bother with this.
