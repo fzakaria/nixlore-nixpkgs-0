@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moreorless: 0.5.0 -> 0.6.0
-Date: Tue, 19 May 2026 21:00:14 +0000
-Message-ID: <522059.c4492000106@nixpkgs.nixlore.dev>
-In-Reply-To: <522059@nixpkgs.nixlore.dev>
-References: <522059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.iocsearcher: 2.7.2 -> 2.8.3
+Date: Tue, 19 May 2026 21:00:18 +0000
+Message-ID: <522060.c4492000643@nixpkgs.nixlore.dev>
+In-Reply-To: <522060@nixpkgs.nixlore.dev>
+References: <522060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522059#issuecomment-4492000106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522060#issuecomment-4492000643
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 522059`
-Commit: `64177363b24aa566f1aba5278ab07125fa9f79c9`
+Command: `nixpkgs-review pr 522060`
+Commit: `ac80d8a04d6a3ebe5ad9af15de15e8c4a01ad832`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.moreorless
-- python313Packages.moreorless.dist
-- ufmt (python313Packages.ufmt)
-- ufmt.dist (python313Packages.ufmt.dist)
-- usort (python313Packages.usort)
-- usort.dist (python313Packages.usort.dist)
-- python314Packages.moreorless
-- python314Packages.moreorless.dist
-- python314Packages.ufmt
-- python314Packages.ufmt.dist
-- python314Packages.usort
-- python314Packages.usort.dist
+- iocsearcher (python313Packages.iocsearcher)
+- iocsearcher.dist (python313Packages.iocsearcher.dist)
+- python314Packages.iocsearcher
+- python314Packages.iocsearcher.dist
