@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scanservjs: package the backend with the frontend
-Date: Tue, 19 May 2026 15:42:35 +0000
-Message-ID: <492318.c4489469396@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 18:05:42 +0000
+Message-ID: <492318.c4490624871@nixpkgs.nixlore.dev>
 In-Reply-To: <492318@nixpkgs.nixlore.dev>
 References: <492318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492318#issuecomment-4489469396
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492318#issuecomment-4490624871
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6935
+Rebased the PR.
