@@ -1,19 +1,23 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taisei: on darwin now!
-Date: Tue, 19 May 2026 22:20:14 +0000
-Message-ID: <521761.r4323651704@nixpkgs.nixlore.dev>
-In-Reply-To: <521761@nixpkgs.nixlore.dev>
-References: <521761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.clickhouse-cityhash: relax cython upper bound
+Date: Tue, 19 May 2026 22:29:12 +0000
+Message-ID: <521866.r4323710941@nixpkgs.nixlore.dev>
+In-Reply-To: <521866@nixpkgs.nixlore.dev>
+References: <521866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#pullrequestreview-4323651704
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521866#pullrequestreview-4323710941
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM! ᗜˬᗜ
+- Diff LGTM
+- Verified that all of `python3{13,14}Packages.clickhouse-{cityhash,driver}` build on `x86_64-linux`
+- Completely optional, but I noticed that `meta.license` is incorrect (should be `mit` FWICT, see the [license text](https://github.com/xzkostyan/clickhouse-cityhash/blob/1.0.2.5/LICENSE) and [PyPI](https://pypi.org/project/clickhouse-cityhash/)). Mind fixing this as well?
 
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+Thanks!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
