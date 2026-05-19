@@ -1,35 +1,28 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] accurse: init at 0.1.0-unstable-2025-02-16
-Date: Tue, 19 May 2026 14:23:51 +0000
-Message-ID: <521933.rc3267047665@nixpkgs.nixlore.dev>
-In-Reply-To: <521933.patch.8943a0798fdc@nixpkgs.nixlore.dev>
-References: <521933@nixpkgs.nixlore.dev> <521933.patch.8943a0798fdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swtpm: 0.10.1 -> 0.10.1-unstable-2026-05-06
+Date: Tue, 19 May 2026 14:25:11 +0000
+Message-ID: <521941.rc3267057158@nixpkgs.nixlore.dev>
+In-Reply-To: <521941.rc3266857261@nixpkgs.nixlore.dev>
+References: <521941@nixpkgs.nixlore.dev> <521941.rc3266857261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521933#discussion_r3267047665
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521941#discussion_r3267057158
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/accurse/package.nix b/pkgs/by-name/ac/accurse/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/sw/swtpm/package.nix b/pkgs/by-name/sw/swtpm/package.nix
+> @@ -65,15 +63,17 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    hash = "sha256-l6IxoH0WgmD1NuOJAe8EIfxTUbuAUnPXWHPB4bpL5Ec=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    python3Packages.hatchling
-> +  ];
-> +
-> +  propagatedBuildInputs = [
+> +    gmp
+>      gnutls
+>    ]
+>    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> -    fuse
+> +    fuse3
+>      libseccomp
+>    ];
 
-you can use pyproject-like names for Python deps
-```suggestion
-  build-system = [
-    python3Packages.hatchling
-  ];
-
-  dependencies = [
-```
-regular Nixpkgs attrs can be used for non-Python deps
+As long as we have the alias in `all-packages.nix` and no written guidelines, no.
+And imo the logic in `all-packages.nix` makes sense. Afaiui there is never a scenario in which you would want the non-stub fuse on darwin, at which point having a global condition is better.
