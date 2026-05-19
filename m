@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamrecursion" <iamrecursion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-tools: 1.35.0 -> 1.36.0
-Date: Mon, 18 May 2026 13:55:24 +0000
-Message-ID: <513186.merged.1779112524@nixpkgs.nixlore.dev>
-In-Reply-To: <513186@nixpkgs.nixlore.dev>
-References: <513186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.26.6 -> 2.26.8
+Date: Tue, 19 May 2026 07:48:31 +0000
+Message-ID: <513116.c4485554905@nixpkgs.nixlore.dev>
+In-Reply-To: <513116@nixpkgs.nixlore.dev>
+References: <513116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513186
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513116#issuecomment-4485554905
+X-GitHub-Login: iamrecursion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 473fa20024b877c6242e8164126421136642e2df.
+Is this unblocked now that https://github.com/pypa/installer/issues/325 is merged, or is is still waiting on a release?
