@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-nextest: 0.9.133 -> 0.9.136
-Date: Tue, 19 May 2026 02:53:33 +0000
-Message-ID: <521792.patch.dd51d62f7e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <521792@nixpkgs.nixlore.dev>
-References: <521792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neverball: update to 1.7.0-alpha.3 and add Darwin support
+Date: Tue, 19 May 2026 03:08:53 +0000
+Message-ID: <521749.rc3263421807@nixpkgs.nixlore.dev>
+In-Reply-To: <521749.rc3263287976@nixpkgs.nixlore.dev>
+References: <521749@nixpkgs.nixlore.dev> <521749.rc3263287976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521792/commits/dd51d62f7e0c8ee9c94f182b53aaf180ba19fd67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#discussion_r3263421807
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-nextest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ne/neverball/package.nix b/pkgs/by-name/ne/neverball/package.nix
+> @@ -77,40 +79,62 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        makeWrapper $out/Applications/Never$game.app/Contents/MacOS/Never$game $out/bin/never$game
+> +        cp macosx/xcode/''${game}_items/Info.plist $out/Applications/Never$game.app/Contents/Info.plist
+> +        cp -r macosx/icons/never$game.icns macosx/xcode/''${game}_items/English.lproj $out/Applications/Never$game.app/Contents/Resources/
+> +      done
+> +    ''}
+> +
+> +    cp neverball $out/bin
+> +    cp neverputt $out/bin
 
-diff --git a/pkgs/by-name/ca/cargo-nextest/package.nix b/pkgs/by-name/ca/cargo-nextest/package.nix
-index 64464a140c27..a7b8832c6aaf 100644
---- a/pkgs/by-name/ca/cargo-nextest/package.nix
-+++ b/pkgs/by-name/ca/cargo-nextest/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-nextest";
--  version = "0.9.133";
-+  version = "0.9.136";
- 
-   src = fetchFromGitHub {
-     owner = "nextest-rs";
-     repo = "nextest";
-     tag = "cargo-nextest-${finalAttrs.version}";
--    hash = "sha256-D8n7wvO9/MCSmvTkT6rht5+Zx9mOA/g8pajAVDVKGg8=";
-+    hash = "sha256-SXpRSmCduZqF9HHvAd3NkgUtokZpxxu3f6IZEnLwA0g=";
-   };
- 
-   # FIXME: we don't support dtrace probe generation on macOS until we have a dtrace build: https://github.com/NixOS/nixpkgs/pull/392918
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./no-dtrace-macos.patch
-   ];
- 
--  cargoHash = "sha256-oftwiuKIGaxr44RnkMUAu/uSs47Sh5DqqDKZWRXhAN4=";
-+  cargoHash = "sha256-RWg1NcqlajN3GTOuMQ3WWWx5pa59YBZO3yKEm58qSu8=";
- 
-   cargoBuildFlags = [
-     "-p"
+No no I am a fan of that, it's the pattern I've copied for a lot of packages, as many rely on the .app structure for loading, so a symlink is often required. will fix
