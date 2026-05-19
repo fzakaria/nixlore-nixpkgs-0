@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/92] vimPlugins.litee-calltree-nvim: override license to mit
-Date: Tue, 19 May 2026 17:02:10 +0000
-Message-ID: <522003.patch.c5d95d363bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/92] vimPlugins.litee-filetree-nvim: override license to mit
+Date: Tue, 19 May 2026 17:02:11 +0000
+Message-ID: <522003.patch.8bca764646ad@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/c5d95d363bc38b8c827336aa1fef807f45450a67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/8bca764646ad2c345a25e1540a23ee2a3617f7f6
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index df64b3d6e071..a9527280da99 100644
+index a9527280da99..8936f137b149 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2279,9 +2279,12 @@ assertNoAdditions {
-     ];
-   };
+@@ -2286,9 +2286,12 @@ assertNoAdditions {
+     };
+   });
  
--  litee-calltree-nvim = super.litee-calltree-nvim.overrideAttrs {
-+  litee-calltree-nvim = super.litee-calltree-nvim.overrideAttrs (old: {
+-  litee-filetree-nvim = super.litee-filetree-nvim.overrideAttrs {
++  litee-filetree-nvim = super.litee-filetree-nvim.overrideAttrs (old: {
      dependencies = [ self.litee-nvim ];
 -  };
 +    meta = old.meta // {
@@ -33,5 +33,5 @@ index df64b3d6e071..a9527280da99 100644
 +    };
 +  });
  
-   litee-filetree-nvim = super.litee-filetree-nvim.overrideAttrs {
+   litee-symboltree-nvim = super.litee-symboltree-nvim.overrideAttrs {
      dependencies = [ self.litee-nvim ];
