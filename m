@@ -1,51 +1,31 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freedink: add macOS app bundles
-Date: Tue, 19 May 2026 20:37:06 +0000
-Message-ID: <522055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freedink: added philocalyst as maintainer
+Date: Tue, 19 May 2026 20:37:07 +0000
+Message-ID: <522055.patch.4b666dcdec75@nixpkgs.nixlore.dev>
+In-Reply-To: <522055@nixpkgs.nixlore.dev>
+References: <522055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522055/commits/4b666dcdec75073a2cb1a8708e71539bdab7bbf9
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- Got this bundling for darwin!
-- Some changes around how source files are fetched
-- Moved to a finalattrs pattern
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522055
-base-commit: ff620e7534deec1e52369117656cd29dd319bd67
+ pkgs/by-name/fr/freedink/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fr/freedink/package.nix b/pkgs/by-name/fr/freedink/package.nix
+index dcaaffc535d3..6aa6c5bd6bd7 100644
+--- a/pkgs/by-name/fr/freedink/package.nix
++++ b/pkgs/by-name/fr/freedink/package.nix
+@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://gnu.org/software/freedink/"; # Formerly http://www.freedink.org
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ iedame ];
++    maintainers = with lib.maintainers; [ iedame philocalyst ];
+     platforms = lib.platforms.all;
+     mainProgram = "freedink";
+     teams = [ lib.teams.gaming ];
