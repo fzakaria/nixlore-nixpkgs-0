@@ -1,50 +1,44 @@
-From: "ehamberg" <ehamberg@users.noreply.github.com>
+From: "Erlend Hamberg" <erlend@hamberg.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-pgrx: 0.17.0 -> 0.18.0
-Date: Tue, 19 May 2026 08:30:28 +0000
-Message-ID: <521862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-pgrx: 0.17.0 -> 0.18.0
+Date: Tue, 19 May 2026 08:30:29 +0000
+Message-ID: <521862.patch.3ed3a6889f2e@nixpkgs.nixlore.dev>
+In-Reply-To: <521862@nixpkgs.nixlore.dev>
+References: <521862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521862/commits/3ed3a6889f2ead94da7473bbcf50c0999abb7898
 X-GitHub-Login: ehamberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(The `checkFlags` change is just a rename of the failing environment-dependent test that was there from before.)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521862
-base-commit: 4aed5c158a295f68c45f8885229974049bbfc100
+ pkgs/development/tools/rust/cargo-pgrx/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-pgrx/default.nix b/pkgs/development/tools/rust/cargo-pgrx/default.nix
+index 3bbbfe263e65..0379bd23a3db 100644
+--- a/pkgs/development/tools/rust/cargo-pgrx/default.nix
++++ b/pkgs/development/tools/rust/cargo-pgrx/default.nix
+@@ -39,6 +39,8 @@ let
+ 
+       checkFlags = [
+         # requires pgrx to be properly initialized with cargo pgrx init
++        "--skip=object_utils::tests::parses_managed_postmasters"
++        # test name in versions < 0.18
+         "--skip=command::schema::tests::test_parse_managed_postmasters"
+       ];
+ 
+@@ -60,9 +62,9 @@ in
+   # Not to be used with buildPgrxExtension, where it should be pinned.
+   # When you make an extension use the latest version, *copy* this to a separate pinned attribute.
+   cargo-pgrx = generic {
+-    version = "0.17.0";
+-    hash = "sha256-Ld7m7ggxlf8FufpeiAE9qcu49X0SgX6XXHS6KIewGyA=";
+-    cargoHash = "sha256-hNj39YzJna8iZxnlrLz+uLduxaD+uvggQRM7ng3MN1k=";
++    version = "0.18.0";
++    hash = "sha256-sBezVDNnyqFQwvFm/CkhlY1zm7Ii2NQPeTfoUQu55e0=";
++    cargoHash = "sha256-/miOlhZ87fnKT1f+XVaWK4xAzHje8OGVlYl4iU0Sf34=";
+   };
+ }
+ // lib.mapAttrs (_: generic) (import ./pinned.nix)
