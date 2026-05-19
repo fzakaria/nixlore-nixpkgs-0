@@ -1,42 +1,38 @@
 From: "kaynetik" <aleksandar@nesovic.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tfenv: add findutils to runtime PATH
-Date: Tue, 19 May 2026 09:10:50 +0000
-Message-ID: <521878.patch.30fbbf1cce7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] tfenv: fix darwin ggrep lookup
+Date: Tue, 19 May 2026 09:10:51 +0000
+Message-ID: <521878.patch.d89708f0beb4@nixpkgs.nixlore.dev>
 In-Reply-To: <521878@nixpkgs.nixlore.dev>
 References: <521878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521878/commits/30fbbf1cce7e63ca14657816c8e9f0b3561dfbdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521878/commits/d89708f0beb416c79b1d3d8a118d5985db900e3c
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tfenv-use, tfenv-list and tfenv-version-name shell out to a literal
-\\find, which is missing from coreutils. On a clean Nix-only PATH this
-breaks `
-tfenv use <version>` on both Linux and Darwin.
+tfenv uses brew's gnugrep which is prefixed with g
 ---
- pkgs/by-name/tf/tfenv/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/tf/tfenv/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/tf/tfenv/package.nix b/pkgs/by-name/tf/tfenv/package.nix
-index f71b678ee0b3..a642d1d14d43 100644
+index a642d1d14d43..bc21572b82cf 100644
 --- a/pkgs/by-name/tf/tfenv/package.nix
 +++ b/pkgs/by-name/tf/tfenv/package.nix
-@@ -6,6 +6,7 @@
-   nix-update-script,
-   coreutils,
-   curl,
-+  findutils,
-   gawk,
-   gnugrep,
-   gnused,
-@@ -16,6 +17,7 @@ let
-   runtimePath = lib.makeBinPath [
-     coreutils
-     curl
-+    findutils
-     gawk
-     gnugrep
-     gnused
+@@ -55,10 +55,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   '';
+ 
+   postFixup = ''
++    mkdir -p $out/share/tfenv/bin-extra
++    ln -s ${lib.getExe gnugrep} $out/share/tfenv/bin-extra/ggrep
++
+     for f in $out/share/tfenv/bin/* $out/share/tfenv/libexec/*; do
+       [ -f "$f" ] || continue
+       wrapProgram "$f" \
+-        --prefix PATH : "${runtimePath}"
++        --prefix PATH : "${runtimePath}:$out/share/tfenv/bin-extra"
+     done
+ 
+     ln -s $out/share/tfenv/bin/tfenv $out/bin/tfenv
