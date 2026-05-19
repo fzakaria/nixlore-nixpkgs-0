@@ -1,17 +1,29 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qmake: Searches for qmlcachegen in the wrong directory
-Date: Mon, 18 May 2026 07:44:22 +0000
-Message-ID: <486645.c4475482599@nixpkgs.nixlore.dev>
-In-Reply-To: <486645@nixpkgs.nixlore.dev>
-References: <486645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
+Date: Tue, 19 May 2026 21:13:43 +0000
+Message-ID: <486972.rc3269666696@nixpkgs.nixlore.dev>
+In-Reply-To: <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
+References: <486972@nixpkgs.nixlore.dev> <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486645#issuecomment-4475482599
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#discussion_r3269666696
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok well I didn't get it to work on devenv but I did manage to use this to build a package
-Here's the [package](https://github.com/reakjra/omikuji/blob/ebc94dd60f53b48568cab45ee5c880b48a870aa6/packaging/nix/package/unwrapped.nix), it's a bit messy and could use some improvements and not sure if it'd be allowed in the nixpkgs but I'm using for a flake and it works
-at least we got a workaround until nixpkgs' qmake gets fixed
+> diff --git a/pkgs/by-name/tr/tracearr/package.nix b/pkgs/by-name/tr/tracearr/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    find -type f \( -name "*.d.ts" -o -name "*.map" \) -exec rm -rf {} +
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/{lib/tracearr,bin}
+> +    mkdir -p $out/lib/tracearr/apps
+
+```suggestion
+    mkdir -p $out/{lib/tracearr/apps,bin}
+```
