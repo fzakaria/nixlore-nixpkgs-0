@@ -1,62 +1,52 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "Louis Thevenet" <louis.tvnt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcat-unwrapped: 0.4.6 -> 0.6.1
-Date: Tue, 19 May 2026 19:52:49 +0000
-Message-ID: <522037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcat-unwrapped: 0.4.6 -> 0.6.1
+Date: Tue, 19 May 2026 19:52:50 +0000
+Message-ID: <522037.patch.aad09a362323@nixpkgs.nixlore.dev>
+In-Reply-To: <522037@nixpkgs.nixlore.dev>
+References: <522037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522037/commits/aad09a3623236c0bc34957ecaa721856d409481e
 X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Releases:
-- https://github.com/Skardyy/mcat/releases/tag/v0.5.0
-- https://github.com/Skardyy/mcat/releases/tag/v0.5.1
-- https://github.com/Skardyy/mcat/releases/tag/v0.5.2
-- https://github.com/Skardyy/mcat/releases/tag/v0.5.4
-- https://github.com/Skardyy/mcat/releases/tag/v0.5.5
-- https://github.com/Skardyy/mcat/releases/tag/v0.5.6
-- https://github.com/Skardyy/mcat/releases/tag/v0.6.0
-- https://github.com/Skardyy/mcat/releases/tag/v0.6.1
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522037
-base-commit: f1e53b5d79ae0e1bb3852d400fe0c7ffd2210a1c
+ pkgs/by-name/mc/mcat-unwrapped/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mc/mcat-unwrapped/package.nix b/pkgs/by-name/mc/mcat-unwrapped/package.nix
+index 88e8fe8701c2..44cb06c81bae 100644
+--- a/pkgs/by-name/mc/mcat-unwrapped/package.nix
++++ b/pkgs/by-name/mc/mcat-unwrapped/package.nix
+@@ -9,21 +9,26 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mcat-unwrapped";
+-  version = "0.4.6";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Skardyy";
+     repo = "mcat";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8NWWEV/1Kk3s/Ip6Mtt2uSX8lhsaVFmkldBG1qyCTrM=";
++    hash = "sha256-zedVMX3JV0jHSUzSY3x9Olimy4Y6GrNVGRSc6Eev9ow=";
+   };
+ 
+-  cargoHash = "sha256-VrJMM++giBJQt+8YBPu370AScLTOgaLZNiRP3wk9nt8=";
++  cargoHash = "sha256-szqXS2CRfHoCtt6Lq1DuVb199mIuf7HUPiN7fj5BGtc=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+   ];
+ 
++  checkFlags = [
++    # Requires network access: the test embeds a remote URL in the SVG.
++    "--skip=stdin_svg_output_is_image"
++  ];
++
+   postInstall =
+     let
+       mcat =
