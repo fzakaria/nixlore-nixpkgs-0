@@ -1,40 +1,51 @@
-From: "Tomas Rivera" <tomas.riveral@icloud.com>
+From: "ysnt-yes" <ysnt-yes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 92/92] vimPlugins.vim-tmux: override license to mit and publicDomain
-Date: Tue, 19 May 2026 17:03:21 +0000
-Message-ID: <522003.patch.0838a16c2102@nixpkgs.nixlore.dev>
-In-Reply-To: <522003@nixpkgs.nixlore.dev>
-References: <522003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] truenas-incus-ctl: init at 0.7.7
+Date: Tue, 19 May 2026 17:03:25 +0000
+Message-ID: <522004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/0838a16c210288f62f4b7905f57b4fb315d44a65
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522004
+X-GitHub-Login: ysnt-yes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: ShadowRZ <shadowrz+nixpkgs@disroot.org>
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+I added a new package (truenas-incus-ctl) which is needed by the truenas storage driver in incus. The driver needs a few packages, but this was the only one not already in nixpkgs. I have also added myself as a maintainer for this package build.
+[Here's their page for the program](https://github.com/truenas/truenas_incus_ctl/tree/master)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index be86f48036b2..f6c071d6d1fb 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5830,6 +5830,16 @@ assertNoAdditions {
-     };
-   });
- 
-+  vim-tmux = super.vim-tmux.overrideAttrs (old: {
-+    meta = old.meta // {
-+      # original code publicDomain, MIT after fork
-+      license = with lib.licenses; [
-+        mit
-+        publicDomain
-+      ];
-+    };
-+  });
-+
-   vim-tpipeline = super.vim-tpipeline.overrideAttrs {
-     # Requires global variable
-     nvimSkipModules = "tpipeline.main";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522004
+base-commit: a6047986c25ae1083fbce3736907a160b5a2f41b
