@@ -1,44 +1,29 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tfenv: fix darwin `ggrep` lookup and writable config dir
-Date: Tue, 19 May 2026 09:16:33 +0000
-Message-ID: <521878.c4486254916@nixpkgs.nixlore.dev>
-In-Reply-To: <521878@nixpkgs.nixlore.dev>
-References: <521878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygltf: 2.9.7 -> 3.0.0
+Date: Tue, 19 May 2026 09:17:34 +0000
+Message-ID: <521794.c4486263826@nixpkgs.nixlore.dev>
+In-Reply-To: <521794@nixpkgs.nixlore.dev>
+References: <521794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521878#issuecomment-4486254916
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521794#issuecomment-4486263826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nim65s wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 521878`
-Commit: [`cf6d39e9341ef744c419aceee65edf405349c9c6`](https://github.com/NixOS/nixpkgs/commit/cf6d39e9341ef744c419aceee65edf405349c9c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf6d39e9341ef744c419aceee65edf405349c9c6..pull/521878/head))
-Merge: [`c893201c70e783c4030f4ec0c7b5e8c8c53b4e70`](https://github.com/NixOS/nixpkgs/commit/c893201c70e783c4030f4ec0c7b5e8c8c53b4e70)
-
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/26087734206
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tfenv
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tfenv
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tfenv
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
