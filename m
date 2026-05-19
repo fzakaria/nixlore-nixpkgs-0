@@ -1,41 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vuls: 0.39.0 -> 0.39.1
-Date: Tue, 19 May 2026 21:05:42 +0000
-Message-ID: <522069.patch.00fbceb5dfd7@nixpkgs.nixlore.dev>
-In-Reply-To: <522069@nixpkgs.nixlore.dev>
-References: <522069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnatspec: 0.3.0 -> 0.3.3
+Date: Tue, 19 May 2026 21:08:44 +0000
+Message-ID: <522070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522069/commits/00fbceb5dfd7654d5daa152e38f3c5723f81b71e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522070
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/future-architect/vuls/compare/v0.39.0...v0.39.1
+Update to 0.3.3
 
-Changelog: https://github.com/future-architect/vuls/blob/refs/tags/v0.39.1/CHANGELOG.md
+Change repo to GitHub (which is linked from the previous sourceforge page)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
 ---
- pkgs/by-name/vu/vuls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vu/vuls/package.nix b/pkgs/by-name/vu/vuls/package.nix
-index 37b71918ab43..7adb085d543e 100644
---- a/pkgs/by-name/vu/vuls/package.nix
-+++ b/pkgs/by-name/vu/vuls/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vuls";
--  version = "0.39.0";
-+  version = "0.39.1";
- 
-   src = fetchFromGitHub {
-     owner = "future-architect";
-     repo = "vuls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pK8bW/1Bq8MCGBRBWt4u6DMFjUitWFbJNr9ekP54X6s=";
-+    hash = "sha256-SaQLxWhRgA/RDvfLp4r8r98CQEog5Uwh7WjnQC+Fj+k=";
-     fetchSubmodules = true;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/522070
+base-commit: 9278612b7a5ba4b87a5c22e60ef120c0e9e9afae
