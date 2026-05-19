@@ -1,27 +1,54 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neverball: update to 1.7.0-alpha.3 and add Darwin support
-Date: Tue, 19 May 2026 02:23:10 +0000
-Message-ID: <521749.rc3263291890@nixpkgs.nixlore.dev>
-In-Reply-To: <521749.patch.5aa6fab19ee0@nixpkgs.nixlore.dev>
-References: <521749@nixpkgs.nixlore.dev> <521749.patch.5aa6fab19ee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/gdm: update `gdm-greeter` user homes, add warning for pulseaudio
+Date: Tue, 19 May 2026 02:28:57 +0000
+Message-ID: <521789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#discussion_r3263291890
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521789
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neverball/package.nix b/pkgs/by-name/ne/neverball/package.nix
-> @@ -77,40 +79,62 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +            $out/share/icons/hicolor/''${size}x''${size}/apps/neverputt.png
-> +      done
-> +
-> +      install -Dm644 dist/neverball.appdata.xml $out/share/metainfo/neverball.metainfo.xml
-> +
-> +      install -Dm644 dist/neverball.6 $out/share/man/man6/neverball.6
-> +      install -Dm644 dist/neverputt.6 $out/share/man/man6/neverputt.6
-> +      install -Dm644 dist/mapc.1 $out/share/man/man1/mapc.1
+This fixes gdm not being able to save config changes made on the log-in screen, such as turning on accessibility options.
+`ibus-daemon` also currently coredumps multiple times when gdm starts because of the write protected home directory, which this PR also fixes.
+The previous workaround with the special pam env file is no longer needed; as was suggested in https://github.com/NixOS/nixpkgs/issues/458058#issuecomment-4442111721
 
-These probably make sense in the Darwin case too, not just Linux.
+There's more info in the commit messages too :)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521789
+base-commit: 66c032d2e29026209650da133ae6c99490b04d5d
