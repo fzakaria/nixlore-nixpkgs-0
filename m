@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tuwunel: added environmentFile option
-Date: Tue, 19 May 2026 13:44:46 +0000
-Message-ID: <521402.c4488369935@nixpkgs.nixlore.dev>
-In-Reply-To: <521402@nixpkgs.nixlore.dev>
-References: <521402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add nvenc library path
+Date: Tue, 19 May 2026 13:50:14 +0000
+Message-ID: <521343.c4488419743@nixpkgs.nixlore.dev>
+In-Reply-To: <521343@nixpkgs.nixlore.dev>
+References: <521343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521402#issuecomment-4488369935
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521343#issuecomment-4488419743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@FlameFlag wants to merge this PR.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6934
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: FlameFlag is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
