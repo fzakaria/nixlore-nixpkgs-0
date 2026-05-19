@@ -1,19 +1,26 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 8.2.5 -> 8.2.6
-Date: Tue, 19 May 2026 14:08:10 +0000
-Message-ID: <521893.r4319729566@nixpkgs.nixlore.dev>
-In-Reply-To: <521893@nixpkgs.nixlore.dev>
-References: <521893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exfat: migrate to fuse3, set meta.hompeage explicitly
+Date: Tue, 19 May 2026 14:08:43 +0000
+Message-ID: <521739.rc3266939666@nixpkgs.nixlore.dev>
+In-Reply-To: <521739.patch.d1ea4b3b2f92@nixpkgs.nixlore.dev>
+References: <521739@nixpkgs.nixlore.dev> <521739.patch.d1ea4b3b2f92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521893#pullrequestreview-4319729566
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521739#discussion_r3266939666
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ex/exfat/package.nix b/pkgs/by-name/ex/exfat/package.nix
+> @@ -14,15 +14,15 @@ stdenv.mkDerivation (finalAttrs: {
+>    src = fetchFromGitHub {
+>      owner = "relan";
+>      repo = "exfat";
+> -    rev = "v${finalAttrs.version}";
+> +    tag = "v${finalAttrs.version}";
+>      sha256 = "sha256-5m8fiItEOO6piR132Gxq6SHOPN1rAFTuTVE+UI0V00k=";
 
-Tested `isd`, works well.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+```suggestion
+    hash = "sha256-r1YGWfVdygJw+UgJUw81nWva1dMTEzxotFj7Co7qscg=";
+```
