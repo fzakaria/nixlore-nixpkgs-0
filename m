@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbspy: 0.46.0 -> 0.48.0
-Date: Tue, 19 May 2026 04:25:29 +0000
-Message-ID: <521812.patch.068b43a4eb72@nixpkgs.nixlore.dev>
-In-Reply-To: <521812@nixpkgs.nixlore.dev>
-References: <521812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] revert stale review removal
+Date: Tue, 19 May 2026 04:28:01 +0000
+Message-ID: <521723.c4484379322@nixpkgs.nixlore.dev>
+In-Reply-To: <521723@nixpkgs.nixlore.dev>
+References: <521723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521812/commits/068b43a4eb72468c7ec962d6ffc4416ee7cd0ff7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521723#issuecomment-4484379322
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rb/rbspy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@mdaniels5757, sorry, I thought #521625 was the fix for this team representative problem. Why are we still reverting?
 
-diff --git a/pkgs/by-name/rb/rbspy/package.nix b/pkgs/by-name/rb/rbspy/package.nix
-index cc238e1e181b..ce9b4ee80264 100644
---- a/pkgs/by-name/rb/rbspy/package.nix
-+++ b/pkgs/by-name/rb/rbspy/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rbspy";
--  version = "0.46.0";
-+  version = "0.48.0";
- 
-   src = fetchFromGitHub {
-     owner = "rbspy";
-     repo = "rbspy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TC/0Y/+4rUO+cvZttgJCmDym47bRWW3TvZhJ6MFU+7U=";
-+    hash = "sha256-OUbKCD+Q7eAK3Yf/qDGD472Xk6w+vN1GhpCSN7n3epE=";
-   };
- 
--  cargoHash = "sha256-dxloiguD1u/6khqeorBaozxdLnJiE7KL4/oU4uxJmIU=";
-+  cargoHash = "sha256-WZ3XDBx0mXw63X1DritVXjI7wB2BedZsVm2UUvcVThA=";
- 
-   doCheck = true;
- 
+https://github.com/NixOS/nixpkgs/pull/521625#issuecomment-4480852856 is a separate problem and has existed for a long time, even before the review revoke implementation. If I were to fix this now (by opening a PR), it would probably get merge conflicts when we re-apply the revoke stale reviewer commit(s), since it requires quite a similar structure.
