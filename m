@@ -1,22 +1,34 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "onatustun" <onatustun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] truenas-incus-ctl: init at 0.7.7
-Date: Tue, 19 May 2026 17:24:03 +0000
-Message-ID: <522004.rc3268252962@nixpkgs.nixlore.dev>
-In-Reply-To: <522004.patch.a4cd2792c62b@nixpkgs.nixlore.dev>
-References: <522004@nixpkgs.nixlore.dev> <522004.patch.a4cd2792c62b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprmon: 0.0.15 -> 0.0.17
+Date: Tue, 19 May 2026 17:25:56 +0000
+Message-ID: <522005.c4490306666@nixpkgs.nixlore.dev>
+In-Reply-To: <522005@nixpkgs.nixlore.dev>
+References: <522005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522004#discussion_r3268252962
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522005#issuecomment-4490306666
+X-GitHub-Login: onatustun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/truenas-incus-ctl/package.nix b/pkgs/by-name/tr/truenas-incus-ctl/package.nix
+## `nixpkgs-review` result
 
-File should be formatted using `nixfmt`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-You can format your changes using any of these methods
-- `nix-shell --run treefmt`
-- `nix develop --command treefmt`
-- `nix fmt`
+Command: `nixpkgs-review pr 522005`
+Commit: [`e7890a0c7a1fec0eb8a62dae581798a4633d0717`](https://github.com/NixOS/nixpkgs/commit/e7890a0c7a1fec0eb8a62dae581798a4633d0717) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7890a0c7a1fec0eb8a62dae581798a4633d0717..pull/522005/head))
+Merge: [`93654ea793b2e1ab835f8c3b6d56119e32792913`](https://github.com/NixOS/nixpkgs/commit/93654ea793b2e1ab835f8c3b6d56119e32792913)
+
+Logs: https://github.com/onatustun/nixpkgs-review-gha/actions/runs/26113315790
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprmon
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
