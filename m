@@ -1,46 +1,56 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.cmdstanpy: fix build with cmdstan 2.39.0
-Date: Tue, 19 May 2026 16:29:31 +0000
-Message-ID: <521990.patch.c71c2754ef6b@nixpkgs.nixlore.dev>
-In-Reply-To: <521990@nixpkgs.nixlore.dev>
-References: <521990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] default-crate-overrides: add zstd-sys and fuser
+Date: Tue, 19 May 2026 16:29:53 +0000
+Message-ID: <521992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521990/commits/c71c2754ef6b3667968fae930ae72a2f194370c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521992
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cmdstanpy/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+zstd-sys: set ZSTD_SYS_USE_PKG_CONFIG so build.rs probes the system
+libzstd via pkg-config instead of compiling the vendored C amalgamation
+from scratch in every consumer.
 
-diff --git a/pkgs/development/python-modules/cmdstanpy/default.nix b/pkgs/development/python-modules/cmdstanpy/default.nix
-index feda60658931..9a9f926df8fb 100644
---- a/pkgs/development/python-modules/cmdstanpy/default.nix
-+++ b/pkgs/development/python-modules/cmdstanpy/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   replaceVars,
-   cmdstan,
-   setuptools,
-@@ -30,6 +31,15 @@ buildPythonPackage (finalAttrs: {
-     (replaceVars ./use-nix-cmdstan-path.patch {
-       cmdstan = "${cmdstan}/opt/cmdstan";
-     })
-+    # Fix tests for cmdstan 2.39.0
-+    (fetchpatch {
-+      url = "https://github.com/stan-dev/cmdstanpy/commit/5ef72db67660b8fb0ea0ba25bef9667e88aafc5f.patch";
-+      hash = "sha256-BZcJiRAluItsfzvGJ2yJVDHuUp92AI19x7d06wRGzY4=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/stan-dev/cmdstanpy/commit/f08c69835d2d4a69c7e526d939757b8f609da8f6.patch";
-+      hash = "sha256-3o8d5h0eRkghav2vuG6eERf6u6GJSKEaqmnGhfBXbjk=";
-+    })
-   ];
- 
-   postPatch = ''
+fuser: with the default-on libfuse feature, build.rs discovers libfuse
+via pkg-config and has no vendored fallback, so it fails in the sandbox
+without pkg-config and fuse3 in scope.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521992
+base-commit: 8f037759f748b15a3aa3b140038a7ccff17989ad
