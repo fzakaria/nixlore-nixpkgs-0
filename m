@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-duco-client: 0.4.1 -> 0.6.2
-Date: Tue, 19 May 2026 21:21:28 +0000
-Message-ID: <521845.merged.1779225688@nixpkgs.nixlore.dev>
-In-Reply-To: <521845@nixpkgs.nixlore.dev>
-References: <521845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapid-photo-downloader: change homepage to correct URL
+Date: Tue, 19 May 2026 21:24:11 +0000
+Message-ID: <521563.merged.1779225851@nixpkgs.nixlore.dev>
+In-Reply-To: <521563@nixpkgs.nixlore.dev>
+References: <521563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521845
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521563
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68feaeb7b3562233ac371d6452f511aadc87b255.
+Merged into master as 031ba0582e07419dafcdfdf82c597011226d5dae.
