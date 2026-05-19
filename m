@@ -1,33 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-enter: unset HOSTNAME and NIX_REMOTE to not confuse system or use the ISOs nix daemon
-Date: Tue, 19 May 2026 23:00:26 +0000
-Message-ID: <522097.patch.5563d930fa96@nixpkgs.nixlore.dev>
-In-Reply-To: <522097@nixpkgs.nixlore.dev>
-References: <522097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: add more comments
+Date: Tue, 19 May 2026 23:01:46 +0000
+Message-ID: <522098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522097/commits/5563d930fa96ac6091c28db524e466816717bac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522098
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary when executing nixos-enter from the root user.
----
- pkgs/by-name/ni/nixos-enter/nixos-enter.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/ni/nixos-enter/nixos-enter.sh b/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
-index c57a7858110a..df9fc3681349 100755
---- a/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
-+++ b/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
-@@ -108,6 +108,8 @@ chroot_add_resolv_conf "$mountPoint" || echo "$0: failed to set up resolv.conf"
-     chroot "$mountPoint" "$system/sw/bin/systemd-tmpfiles" --create --remove -E 2> /dev/null || true
- )
- 
--unset TMPDIR
-+# HOSTNAME is unset to not accidentally build a nixos configuration named like the ISO.
-+# NIX_REMOTE is unset to not use the ISOs nix daemon by accident.
-+unset HOSTNAME NIX_REMOTE TMPDIR
- 
- exec chroot "$mountPoint" "${command[@]}"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522098
+base-commit: 0dd6d4220ce9324cee406230a72e36c50e78699b
