@@ -1,37 +1,35 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/92] vimPlugins.vimshell: override license to mit
-Date: Tue, 19 May 2026 17:03:02 +0000
-Message-ID: <522003.patch.3b40d5becf05@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/92] vimPlugins.vissort-vim: override license to vim
+Date: Tue, 19 May 2026 17:03:03 +0000
+Message-ID: <522003.patch.f309ce458824@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/3b40d5becf056813cfe43a9ccb343be258e333a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/f309ce458824ee279707dbf275ae74c9b17351cb
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index c5a63e6d6550..4c3346682b1d 100644
+index 4c3346682b1d..52fbc697856f 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5933,9 +5933,12 @@ assertNoAdditions {
+@@ -5965,6 +5965,12 @@ assertNoAdditions {
      };
    });
  
--  vimshell-vim = super.vimshell-vim.overrideAttrs {
-+  vimshell-vim = super.vimshell-vim.overrideAttrs (old: {
-     dependencies = [ self.vimproc-vim ];
--  };
++  vissort-vim = super.vissort-vim.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.mit;
++      license = lib.licenses.vim;
 +    };
 +  });
- 
-   vimtex = super.vimtex.overrideAttrs {
-     checkInputs = with self; [
++
+   vs-tasks-nvim = super.vs-tasks-nvim.overrideAttrs {
+     checkInputs = [
+       # Optional telescope integration
