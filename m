@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwatch: 0.3.19 -> 0.4.2
-Date: Tue, 19 May 2026 11:33:29 +0000
-Message-ID: <514788.closed.1779190409@nixpkgs.nixlore.dev>
-In-Reply-To: <514788@nixpkgs.nixlore.dev>
-References: <514788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Tue, 19 May 2026 11:51:26 +0000
+Message-ID: <514826.c4487438040@nixpkgs.nixlore.dev>
+In-Reply-To: <514826@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514788
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#issuecomment-4487438040
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6932
