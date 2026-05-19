@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygltf: 2.9.7 -> 3.0.0
-Date: Tue, 19 May 2026 09:17:34 +0000
-Message-ID: <521794.c4486263826@nixpkgs.nixlore.dev>
-In-Reply-To: <521794@nixpkgs.nixlore.dev>
-References: <521794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-05-14 -> 2026-05-16
+Date: Tue, 19 May 2026 09:17:41 +0000
+Message-ID: <521833.c4486264935@nixpkgs.nixlore.dev>
+In-Reply-To: <521833@nixpkgs.nixlore.dev>
+References: <521833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521794#issuecomment-4486263826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521833#issuecomment-4486264935
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nim65s wants to merge this PR.
+@applePrincess wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
+- :white_check_mark: applePrincess is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: applePrincess is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
