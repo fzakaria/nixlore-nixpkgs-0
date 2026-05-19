@@ -1,21 +1,32 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-execute-time:build from github source, fix build system
-Date: Tue, 19 May 2026 14:48:31 +0000
-Message-ID: <519888.c4488957250@nixpkgs.nixlore.dev>
-In-Reply-To: <519888@nixpkgs.nixlore.dev>
-References: <519888@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 14:54:26 +0000
+Message-ID: <519888.rc3267281442@nixpkgs.nixlore.dev>
+In-Reply-To: <519888.rc3244553341@nixpkgs.nixlore.dev>
+References: <519888@nixpkgs.nixlore.dev> <519888.rc3244553341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519888#issuecomment-4488957250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519888#discussion_r3267281442
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to work
-https://github.com/user-attachments/assets/bff42706-31ab-4e12-a8a3-91a782b49394
+> diff --git a/pkgs/development/python-modules/jupyterlab-execute-time/default.nix b/pkgs/development/python-modules/jupyterlab-execute-time/default.nix
+> @@ -11,26 +22,43 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  # jupyterlab is required to build from source but we use the pre-build package
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+> -      --replace-fail '"jupyterlab~=4.0.0"' ""
+> +      --replace-fail "jupyterlab~=4.0.0" "jupyterlab"
+> +    substituteInPlace pyproject.toml package.json \
+> +      --replace-fail 'jlpm' 'yarn'
 
-tested with
-```shell
-nix-shell -I nixpkgs=./. -p 'python3.withPackages (ps: with ps; [jupyter jupyterlab-execute-time ])' --run 'jupyter notebook'
+```suggestion
+
+    # jlpm is JupyterLab’s pinned version of yarn
+    substituteInPlace pyproject.toml package.json \
+      --replace-fail 'jlpm' 'yarn'
 ```
