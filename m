@@ -1,27 +1,40 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taisei: on darwin now!
-Date: Tue, 19 May 2026 14:03:59 +0000
-Message-ID: <521761.rc3266907210@nixpkgs.nixlore.dev>
-In-Reply-To: <521761.rc3266399959@nixpkgs.nixlore.dev>
-References: <521761@nixpkgs.nixlore.dev> <521761.rc3266399959@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cvc5:_1.3.3_=E2=86=92_1.3.4?=
+Date: Tue, 19 May 2026 14:05:34 +0000
+Message-ID: <521819.r4319708381@nixpkgs.nixlore.dev>
+In-Reply-To: <521819@nixpkgs.nixlore.dev>
+References: <521819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#discussion_r3266907210
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521819#pullrequestreview-4319708381
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-> @@ -63,30 +69,41 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  postInstall =
-> +    lib.optionalString gamemodeSupport ''
-> +      wrapProgram $out/bin/taisei \
-> +        --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ gamemode ]}
-> +    ''
-> +    + lib.optionalString stdenv.hostPlatform.isLinux ''
-> +      gtk-update-icon-cache "$out/share/icons/hicolor"
-> +    '';
+Approved.
 
-See above comment
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521819`
+Commit: `27487253285b7d23ab77fd7f9f9fb66e4b58829f`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- bitwuzla
+- cvc5
+- haskellPackages.crackNum
+- haskellPackages.grisette
+- haskellPackages.sbv
+- isabelle
+- isabelle-components.isabelle-linter
+- key
+- symfpu
+- tlaps
+
+Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
