@@ -1,44 +1,40 @@
-From: "Ronan-Alexandre Cherrueau" <RonanCherrueau@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aspellWithDicts: fix data-dir path
-Date: Tue, 19 May 2026 09:00:29 +0000
-Message-ID: <521876.patch.e7dd5593e843@nixpkgs.nixlore.dev>
-In-Reply-To: <521876@nixpkgs.nixlore.dev>
-References: <521876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataclass-factory: disable on python 3.14+
+Date: Tue, 19 May 2026 09:01:45 +0000
+Message-ID: <521865.c4486128405@nixpkgs.nixlore.dev>
+In-Reply-To: <521865@nixpkgs.nixlore.dev>
+References: <521865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521876/commits/e7dd5593e843446a1daea0b730ba71fa58733be7
-X-GitHub-Login: rcherrueau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521865#issuecomment-4486128405
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 52a23a9 the configuration `data-dir $out/share/aspell` was
-introduced to make sure that `aspell --lang=<LANG> create
-master ...` finds the LANG.dat file. However, the correct location
-for language data files is $out/lib/aspell.  This confusion also
-broke filter discovery as described in #476684.
+## `nixpkgs-review` result
 
-This commit fixes the location of language data files.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Note: `aspell --lang=<LANG> create master ...` will fail if the
-dictionary has not been installed in the environment via
-`aspellWithDicts (dict: [ dict.<LANG> ])` which is expected.
+Command: `nixpkgs-review pr 521865`
+Commit: [`3a74b374b58542a8421d12500e11cf5d9d599c8d`](https://github.com/NixOS/nixpkgs/commit/3a74b374b58542a8421d12500e11cf5d9d599c8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a74b374b58542a8421d12500e11cf5d9d599c8d..pull/521865/head))
+Merge: [`267ce28b5421359cc175bf6418fc2fda59b0bedd`](https://github.com/NixOS/nixpkgs/commit/267ce28b5421359cc175bf6418fc2fda59b0bedd)
 
-Fixes #476684
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26086794741
+
+
 ---
- pkgs/development/libraries/aspell/aspell-with-dicts.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/development/libraries/aspell/aspell-with-dicts.nix b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
-index 16afeade6cd9..eaec588d12a5 100644
---- a/pkgs/development/libraries/aspell/aspell-with-dicts.nix
-+++ b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
-@@ -30,7 +30,7 @@ buildEnv {
-     pushd "${aspell}/bin"
-     for prg in *; do
-       if [ -f "$prg" ]; then
--        makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" --set ASPELL_CONF "dict-dir $out/lib/aspell; data-dir $out/share/aspell"
-+        makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" --set ASPELL_CONF "dict-dir $out/lib/aspell; data-dir $out/lib/aspell"
-       fi
-     done
-     popd
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
