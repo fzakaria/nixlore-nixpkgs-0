@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.prometrix: 0.1.18-unstable-2024-04-30 -> 0.2.9-unstable-2026-03-01; krr: 1.7.1 -> 1.28.0
-Date: Tue, 19 May 2026 10:26:46 +0000
-Message-ID: <498992.c4486815470@nixpkgs.nixlore.dev>
-In-Reply-To: <498992@nixpkgs.nixlore.dev>
-References: <498992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlyoffice-desktopeditors: 9.1.0 -> 9.4.0
+Date: Tue, 19 May 2026 10:41:51 +0000
+Message-ID: <498961.c4486928717@nixpkgs.nixlore.dev>
+In-Reply-To: <498961@nixpkgs.nixlore.dev>
+References: <498961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498992#issuecomment-4486815470
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498961#issuecomment-4486928717
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+There were changes to  the License: https://github.com/ONLYOFFICE/DesktopEditors/compare/v9.3.1...v9.4.0
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6931
+It's still mainly AGPLv3 but supplemented by furhter conditions. Do we need to change anything in nixpkgs?
+
+@nh2 @GTrunSec
