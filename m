@@ -1,17 +1,19 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plezy: 2.0.0 -> 2.1.0
-Date: Tue, 19 May 2026 21:37:17 +0000
-Message-ID: <522050.r4323407152@nixpkgs.nixlore.dev>
-In-Reply-To: <522050@nixpkgs.nixlore.dev>
-References: <522050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vinyl-cache: 9.0.0 -> 9.0.1
+Date: Tue, 19 May 2026 22:23:02 +0000
+Message-ID: <522042.c4492563132@nixpkgs.nixlore.dev>
+In-Reply-To: <522042@nixpkgs.nixlore.dev>
+References: <522042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522050#pullrequestreview-4323407152
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522042#issuecomment-4492563132
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Regarding the added patch for the Makefile: If this gets merged, I need to go back to upstream regarding the expectations on statedirs:
+- `--with-statedir` pointing to an absolute top-level path breaking the install-data-local target
+- how strong the role of a statedir being on an TMPFS is, now that they are putting it back into /var/lib/vinyl-cache/vinyld again
 
-Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
+But for now, it is important to get this security patch release in without needing to break the module's stateDir *again*.
