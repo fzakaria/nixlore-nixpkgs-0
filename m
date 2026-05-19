@@ -1,13 +1,13 @@
-From: "epicrazzmatazz" <epicrazzmatazz@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/suricata: add support for NFQUEUE packet capture mode
-Date: Tue, 19 May 2026 21:06:07 +0000
-Message-ID: <519957.rc3269620745@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 21:16:21 +0000
+Message-ID: <519957.rc3269681430@nixpkgs.nixlore.dev>
 In-Reply-To: <519957.rc3269471119@nixpkgs.nixlore.dev>
 References: <519957@nixpkgs.nixlore.dev> <519957.rc3269471119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957#discussion_r3269620745
-X-GitHub-Login: epicrazzmatazz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957#discussion_r3269681430
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        with types;
 > +        nullOr (submodule {
 
-I was aiming to be consistent with the style of the other option definitions in settings.nix, which all have a `with types;` statement. Is it important to rewrite the other options' types to be consistent with the `types.nullOr` style?
+Yeah, we do unfortunately still have a lot of `with` statements in many places, but they really shouldn't be used in larger scopes like these, as they can make the code harder to understand (e.g. "where does this variable come from?"), both for humans and static analyzers / LSPs. The only valid use for them I can think of right now is the `meta.maintainers` list in a package definition...
