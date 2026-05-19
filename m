@@ -1,32 +1,50 @@
-From: "linusg" <linusg@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiesel: init at 0.2.0
-Date: Tue, 19 May 2026 08:16:06 +0000
-Message-ID: <521655.rc3264701709@nixpkgs.nixlore.dev>
-In-Reply-To: <521655.patch.98817ee929bd@nixpkgs.nixlore.dev>
-References: <521655@nixpkgs.nixlore.dev> <521655.patch.98817ee929bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fflas-ffpack, macaulay2: build with Accelerate on darwin
+Date: Tue, 19 May 2026 08:16:31 +0000
+Message-ID: <521859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521655#discussion_r3264701709
-X-GitHub-Login: linusg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521859
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kiesel/test.nix b/pkgs/by-name/ki/kiesel/test.nix
-> @@ -0,0 +1,12 @@
-> [...]
-> +runCommand "kiesel-test-run"
-> +  {
-> +    nativeBuildInputs = [ kiesel ];
-> +  }
-> +  ''
-> +    export NO_COLOR=1
-> +    GOT=$(kiesel -p -c 'Array(16).join("wat" - 1) + "Batman!"')
-> +    EXPECT='"NaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNBatman!"'
+Fixes https://github.com/NixOS/nixpkgs/pull/519802#discussion_r3264121395.
 
-nit:
+## Things done
 
-```suggestion
-    GOT=$(kiesel -p -c 'Array(16).join("wat" - 1) + " Batman!"')
-    EXPECT='"NaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaNNaN Batman!"'
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521859
+base-commit: 31aff50659ba56fd16df1d3a1a2185ff0eb72eb6
