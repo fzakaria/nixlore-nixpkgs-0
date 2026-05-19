@@ -1,61 +1,50 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314Packages.django-valkey: fix python version conditions in optional dependencies, cleanup; python314Packages.django-vcache: 1.0.0 -> 2.1.1; python314Packages.django-vtasks: 1.0.3 -> 2.1.1
-Date: Tue, 19 May 2026 21:46:17 +0000
-Message-ID: <522067.c4492323427@nixpkgs.nixlore.dev>
-In-Reply-To: <522067@nixpkgs.nixlore.dev>
-References: <522067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] obelisk: migrate to by-name, modernize derivation
+Date: Tue, 19 May 2026 21:47:22 +0000
+Message-ID: <522078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522067#issuecomment-4492323427
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522078
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR moves obelisk to pkgs/by-name/ob/obelisk/package.nix, updates it to the modern buildDunePackage (finalAttrs: { … }) style, and switches the fetcher to use tag and hash. The old menhir override in all-packages.nix is removed, with dependencies now scoped cleanly via with ocamlPackages; [ menhir ].
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 522067`
-Commit: [`8224df6cf2bdb3c8b355644fc9c199411ca4a868`](https://github.com/NixOS/nixpkgs/commit/8224df6cf2bdb3c8b355644fc9c199411ca4a868) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8224df6cf2bdb3c8b355644fc9c199411ca4a868..pull/522067/head))
-Merge: [`712984898436152eb1d94e1e568a430b35ddfd85`](https://github.com/NixOS/nixpkgs/commit/712984898436152eb1d94e1e568a430b35ddfd85)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/26126781867
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- glitchtip
-- python313Packages.django-vcache
-- python313Packages.django-vcache.dist
-- python314Packages.django-valkey
-- python314Packages.django-valkey.dist
-- python314Packages.django-vcache
-- python314Packages.django-vcache.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- glitchtip
-- python313Packages.django-vcache
-- python313Packages.django-vcache.dist
-- python314Packages.django-valkey
-- python314Packages.django-valkey.dist
-- python314Packages.django-vcache
-- python314Packages.django-vcache.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.django-vcache
-- python313Packages.django-vcache.dist
-- python314Packages.django-valkey
-- python314Packages.django-valkey.dist
-- python314Packages.django-vcache
-- python314Packages.django-vcache.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/522078
+base-commit: 97862508355a92d7c12958f32e18eb85742d3651
