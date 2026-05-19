@@ -1,15 +1,15 @@
-From: "dvaerum" <dvaerum@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cobang: add python dependency and update
-Date: Tue, 19 May 2026 16:10:10 +0000
-Message-ID: <521537.c4489701809@nixpkgs.nixlore.dev>
-In-Reply-To: <521537@nixpkgs.nixlore.dev>
-References: <521537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 3.0.47 -> 4.0.8
+Date: Tue, 19 May 2026 18:40:01 +0000
+Message-ID: <521532.r4322042286@nixpkgs.nixlore.dev>
+In-Reply-To: <521532@nixpkgs.nixlore.dev>
+References: <521532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521537#issuecomment-4489701809
-X-GitHub-Login: dvaerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521532#pullrequestreview-4322042286
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just assumed you added `typing-extensions` to make v2.5.2 work, or what?
+Can you please squash the commits? Thanks
