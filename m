@@ -1,25 +1,17 @@
 From: "d-r-a-b" <d-r-a-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] command-not-found: don't require lib.mkForce to set dbPath
-Date: Tue, 19 May 2026 15:47:43 +0000
-Message-ID: <517324.rc3267649740@nixpkgs.nixlore.dev>
-In-Reply-To: <517324.rc3267630683@nixpkgs.nixlore.dev>
-References: <517324@nixpkgs.nixlore.dev> <517324.rc3267630683@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 15:59:20 +0000
+Message-ID: <517324.c4489609838@nixpkgs.nixlore.dev>
+In-Reply-To: <517324@nixpkgs.nixlore.dev>
+References: <517324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#discussion_r3267649740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#issuecomment-4489609838
 X-GitHub-Login: d-r-a-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
-> @@ -33,7 +33,10 @@ in
->  
->      enable = lib.mkOption {
->        type = lib.types.bool;
-> -      default = false;
-> +      default = builtins.pathExists cfg.dbPath;
-> +      defaultText = lib.literalExpression ''
-> +        builtins.pathExists cfg.dbPath
+Alright, sorry this was a lot around a small change. I do think the PR is better for the review, and I learned about `default` and `defaultText`. Thanks for all the help guys!
 
-Yeah that makes perfect sense. Thanks again! I'll make the change.
+Confirmed that this builds on my machine, passes the basic `nix repl` test for functionality based on presence of `programs.sqlite`, appears in `man configuration.nix`.
