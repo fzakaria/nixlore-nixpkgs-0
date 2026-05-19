@@ -1,83 +1,70 @@
-From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beszel: fix check failures
-Date: Tue, 19 May 2026 21:40:09 +0000
-Message-ID: <522076.patch.2d4b9adc8939@nixpkgs.nixlore.dev>
-In-Reply-To: <522076@nixpkgs.nixlore.dev>
-References: <522076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foonathan-memory: add patch to fix build on Darwin
+Date: Tue, 19 May 2026 21:41:08 +0000
+Message-ID: <522077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522076/commits/2d4b9adc893964be600c558a8946b7eb339ae49d
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522077
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin doesn't support Nvidia and AMD GPU utilities, so such test should
-be skipped.
+Fix build failure on Darwin, see [Hydra](https://hydra.nixos.org/build/326975441).
 
-Co-authored-by: Sam Estep <sam@samestep.com>
-Assisted-by: Codex:gpt-5.5
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
+ZHF: #516381
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/be/beszel/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
 
-diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-index 2349cec610ab..d9246f259450 100644
---- a/pkgs/by-name/be/beszel/package.nix
-+++ b/pkgs/by-name/be/beszel/package.nix
-@@ -1,7 +1,9 @@
- {
-+  stdenv,
-   buildGo126Module,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   nix-update-script,
-   buildNpmPackage,
-   nixosTests,
-@@ -53,6 +55,15 @@ buildGo126Module (finalAttrs: {
- 
-   vendorHash = "sha256-TVpZbK9V9/GqpVFcjF7QGD5XJJHzRgjVXZOImHQTR1k=";
- 
-+  patches = [
-+    # https://github.com/NixOS/nixpkgs/pull/513197
-+    (fetchpatch {
-+      name = "fix-updater-after-system-manager-shutdown.patch";
-+      url = "https://github.com/henrygd/beszel/commit/c538d1de1cf3f4664a2d98086341884a217846e7.patch";
-+      hash = "sha256-voIT9b14pgfhnbJrqgoIbQtwZPU1JF0fblybjG9mzvM=";
-+    })
-+  ];
-+
-   preBuild = ''
-     mkdir -p internal/site/dist
-     cp -r ${finalAttrs.webui}/* internal/site/dist
-@@ -64,6 +75,19 @@ buildGo126Module (finalAttrs: {
-         "TestCollectorStartHelpers/nvtop_collector"
-         "TestApiRoutesAuthentication/GET_/update_-_shouldn't_exist_without_CHECK_UPDATES_env_var"
-         "TestConfigSyncWithTokens"
-+        # This subtest assumes enough host CPUs for an 8s CPU delta over 1s to stay below 100%.
-+        "TestServiceUpdateCPUPercent/subsequent_call_calculates_CPU_percentage"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+        "TestCollectorStartHelpers/nvidia-smi_collector"
-+        "TestCollectorStartHelpers/rocm-smi_collector"
-+        "TestCollectorStartHelpers/tegrastats_collector"
-+        "TestNewGPUManagerPriorityNvtopFallback"
-+        "TestNewGPUManagerPriorityMixedCollectors"
-+        "TestNewGPUManagerPriorityNvmlFallbackToNvidiaSmi"
-+        "TestNewGPUManagerConfiguredCollectorsMustStart"
-+        "TestNewGPUManagerConfiguredNvmlBypassesCapabilityGate"
-+        "TestNewGPUManagerJetsonIgnoresCollectorConfig"
-       ];
-     in
-     [
-@@ -76,6 +100,8 @@ buildGo126Module (finalAttrs: {
-     mv $out/bin/hub $out/bin/beszel-hub
-   '';
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru = {
-     updateScript = nix-update-script {
-       extraArgs = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `0685cdae959ab687cee78994ee0e42503195404c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fastdds
+- foonathan-memory
+- foonathan-memory.dev
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522077
+base-commit: b07d939cd072d7f6625f7fa76f56e014e71bef79
