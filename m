@@ -1,25 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] honk: drop
-Date: Tue, 19 May 2026 17:21:43 +0000
-Message-ID: <510538.rc3268238692@nixpkgs.nixlore.dev>
-In-Reply-To: <510538.rc3268188107@nixpkgs.nixlore.dev>
-References: <510538@nixpkgs.nixlore.dev> <510538.rc3268188107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openstacksdk: 4.10.0 -> 4.13.0
+Date: Tue, 19 May 2026 18:11:11 +0000
+Message-ID: <510143.rc3268530389@nixpkgs.nixlore.dev>
+In-Reply-To: <510143.patch.0dcff77cb7d5@nixpkgs.nixlore.dev>
+References: <510143@nixpkgs.nixlore.dev> <510143.patch.0dcff77cb7d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510538#discussion_r3268238692
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510143#discussion_r3268530389
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -1044,10 +1044,6 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
->    wrapper around Z-Wave JS to access it via a WebSocket. Available as
->    [services.zwave-js](#opt-services.zwave-js.enable).
->  
-> -- [Honk](https://humungus.tedunangst.com/r/honk), a complete ActivityPub server
-> -  with minimal setup and support costs. Available as
-> -  [services.honk](#opt-services.honk.enable).
-> -
+> diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
 
-You're right, fixed.
+requestsexceptions has been removed upstream
