@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-burn: better cudaCapability selection
-Date: Tue, 19 May 2026 08:09:04 +0000
-Message-ID: <516450.c4485703928@nixpkgs.nixlore.dev>
-In-Reply-To: <516450@nixpkgs.nixlore.dev>
-References: <516450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anytype-cli: init at 0.3.1
+Date: Tue, 19 May 2026 11:05:55 +0000
+Message-ID: <516438.r4318318704@nixpkgs.nixlore.dev>
+In-Reply-To: <516438@nixpkgs.nixlore.dev>
+References: <516438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516450#issuecomment-4485703928
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516438#pullrequestreview-4318318704
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the root of the problem just that GPU-burn doesn’t support building for multiple capabilities, so you’re forced to choose one? If so, I can take a look at patching it.
+Approved.
 
-Yes, that's basically the issue.
+Thanks. It looks good to me. For updates, we will just have to coordinate with `anytype`.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
