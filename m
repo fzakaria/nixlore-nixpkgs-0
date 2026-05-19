@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcap: 0.6.11 -> 0.9.0
-Date: Tue, 19 May 2026 21:02:05 +0000
-Message-ID: <521678.merged.1779224525@nixpkgs.nixlore.dev>
-In-Reply-To: <521678@nixpkgs.nixlore.dev>
-References: <521678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.denon-rs232: 4.1.0 -> 4.2.0
+Date: Tue, 19 May 2026 21:20:12 +0000
+Message-ID: <521844.merged.1779225612@nixpkgs.nixlore.dev>
+In-Reply-To: <521844@nixpkgs.nixlore.dev>
+References: <521844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521678
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521844
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6679a218b69d8e3d7852fe59fd18bc066f05c1f.
+Merged into master as f4556a7513f71453b46e6dce9ea0211e604a8944.
