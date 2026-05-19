@@ -1,100 +1,50 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "bglgwyng" <bglgwyng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ultrastardx: now working on darwin
-Date: Tue, 19 May 2026 14:35:26 +0000
-Message-ID: <521960.patch.73164ed021c5@nixpkgs.nixlore.dev>
-In-Reply-To: <521960@nixpkgs.nixlore.dev>
-References: <521960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tree-sitter: fix webUISupport build for 0.26.x
+Date: Tue, 19 May 2026 14:38:24 +0000
+Message-ID: <521961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960/commits/73164ed021c5ff29a5e7d60171fd2f92a6b55ffa
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521961
+X-GitHub-Login: bglgwyng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ul/ultrastardx/package.nix | 47 +++++++++++++++++++------
- 1 file changed, 37 insertions(+), 10 deletions(-)
+In tree-sitter 0.26, the loader was relocated from cli/loader/ to crates/loader/, and the emcc invocation moved into the xtask. build-wasm helper at crates/xtask/src/build_wasm.rs. Update the `substituteInPlace` target in `postPatch` accordingly so webUISupport builds again.
 
-diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
-index 62faa1801652..fbd5f1777a9c 100644
---- a/pkgs/by-name/ul/ultrastardx/package.nix
-+++ b/pkgs/by-name/ul/ultrastardx/package.nix
-@@ -36,12 +36,13 @@ let
-     sqlite
-     lua
-     zlib
-+    ffmpeg
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     libx11
-     libGLU
-     libGL
--    ffmpeg
-   ];
--
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ultrastardx";
-@@ -58,19 +59,44 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     autoreconfHook
-   ];
-+
-   buildInputs = [
-     fpc
-     libpng
-   ]
-   ++ sharedLibs;
- 
--  preBuild =
--    let
--      items = lib.concatMapStringsSep " " (x: "-rpath ${lib.getLib x}/lib") sharedLibs;
--    in
--    ''
--      export NIX_LDFLAGS="$NIX_LDFLAGS ${items}"
--    '';
-+  env = {
-+    NIX_LDFLAGS = lib.concatMapStringsSep " " (x: "-rpath ${lib.getLib x}/lib") sharedLibs;
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    MACOSX_DEPLOYMENT_TARGET = "10.13";
-+  };
-+
-+  # fpc's fpc.cfg hardcodes -FD/Applications/Xcode.app/.../usr/bin to find `as`/`ld`,
-+  # which is unreachable in the build sandbox and has no sysroot.
-+  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    export PFLAGS_EXTRA="-FD${lib.getBin stdenv.cc.bintools}/bin -XR$SDKROOT $PFLAGS_EXTRA"
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    make macos-app
-+    mkdir -p "$out/Applications" "$out/bin"
-+    cp -R UltraStarDeluxe.app "$out/Applications/"
-+    ln -s "$out/Applications/UltraStarDeluxe.app/Contents/MacOS/ultrastardx" \
-+          "$out/bin/ultrastardx"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    make install
-+    install -Dm644 dists/ultrastardx.desktop \
-+      "$out/share/applications/ultrastardx.desktop"
-+  ''
-+  + ''
-+    runHook postInstall
-+  '';
- 
-   # dlopened libgcc requires the rpath not to be shrunk
-   dontPatchELF = true;
-@@ -82,7 +108,8 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [
-       diogotcorreia
-+      philocalyst
-     ];
--    platforms = lib.platforms.linux;
-+    platforms = with lib.platforms; linux ++ darwin ++ windows;
-   };
- })
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Closes #493699
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521961
+base-commit: 72716064d26cc7b78d2a8639e552d5e54ccd36d4
