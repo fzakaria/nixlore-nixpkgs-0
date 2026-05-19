@@ -1,15 +1,19 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: init at 1.0.0
-Date: Tue, 19 May 2026 21:09:33 +0000
-Message-ID: <522045.c4492066750@nixpkgs.nixlore.dev>
-In-Reply-To: <522045@nixpkgs.nixlore.dev>
-References: <522045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lancedb: 0.30.2 -> 0.32.0
+Date: Tue, 19 May 2026 21:10:13 +0000
+Message-ID: <521956.r4323214772@nixpkgs.nixlore.dev>
+In-Reply-To: <521956@nixpkgs.nixlore.dev>
+References: <521956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522045#issuecomment-4492066750
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521956#pullrequestreview-4323214772
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can add me as a maintainer. BTW I believe deprecating a package and adding a new one requires separate commits.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
