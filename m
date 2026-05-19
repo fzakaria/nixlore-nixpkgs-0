@@ -1,17 +1,15 @@
-From: "zwartemees" <zwartemees@users.noreply.github.com>
+From: "MichailiK" <MichailiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] accurse: init at 0.1.0-unstable-2025-02-16
-Date: Tue, 19 May 2026 18:55:06 +0000
-Message-ID: <521933.c4491026601@nixpkgs.nixlore.dev>
-In-Reply-To: <521933@nixpkgs.nixlore.dev>
-References: <521933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/fonts: add Noto CJK to default fonts
+Date: Tue, 19 May 2026 18:57:55 +0000
+Message-ID: <521738.c4491049255@nixpkgs.nixlore.dev>
+In-Reply-To: <521738@nixpkgs.nixlore.dev>
+References: <521738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521933#issuecomment-4491026601
-X-GitHub-Login: zwartemees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521738#issuecomment-4491049255
+X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Thanks for the fast response! Sorry for the mess. I'm still getting the hang of rebasing. 
-It should be good now. I hope
+For posterity, if this gets merged & closes #504486, I will likely make a separate issue (& hopefully a PR before 26.11's branch-off) that implements the language-based fontconfig variant selection for Noto CJK that's also present in in Fedora & openSUSE (see https://github.com/NixOS/nixpkgs/issues/504486#issuecomment-4184710565 for info/context)
