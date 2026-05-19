@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "eana" <eana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: mark license as agpl3Plus + unfree
-Date: Tue, 19 May 2026 16:09:07 +0000
-Message-ID: <521817.c4489692788@nixpkgs.nixlore.dev>
-In-Reply-To: <521817@nixpkgs.nixlore.dev>
-References: <521817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mhalo: init at 0-unstable-2024-09-14
+Date: Tue, 19 May 2026 16:12:51 +0000
+Message-ID: <521851.c4489724586@nixpkgs.nixlore.dev>
+In-Reply-To: <521851@nixpkgs.nixlore.dev>
+References: <521851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521817#issuecomment-4489692788
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521851#issuecomment-4489724586
+X-GitHub-Login: eana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, login problem is deeper than it looked, I tried to fix it once but It never worked. (https://github.com/NixOS/nixpkgs/issues/498307)
+Thank you for the feedback! I've squashed the two commits into one and dropped the `maintainers: add eana` commit from this branch. The maintainer entry is now handled exclusively in #521861. Same change applied to #521843, the upnpclient PR.
