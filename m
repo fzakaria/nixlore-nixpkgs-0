@@ -1,15 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capacities: 1.59.1 -> 1.64.6
-Date: Tue, 19 May 2026 20:27:01 +0000
-Message-ID: <521696.c4491755204@nixpkgs.nixlore.dev>
-In-Reply-To: <521696@nixpkgs.nixlore.dev>
-References: <521696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: 0.29.1 -> 0.30.0
+Date: Tue, 19 May 2026 20:28:21 +0000
+Message-ID: <521737.merged.1779222501@nixpkgs.nixlore.dev>
+In-Reply-To: <521737@nixpkgs.nixlore.dev>
+References: <521737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521696#issuecomment-4491755204
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521737
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds https://capacities.io/download-app, under "Linux - x64"
+Merged into master as e9188e0072f22982a93bbdb2c69975b18a3c5cdb.
