@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oslo-context: 6.3.0 -> 6.5.0
-Date: Tue, 19 May 2026 23:53:57 +0000
-Message-ID: <522105.patch.929106f36ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <522105@nixpkgs.nixlore.dev>
-References: <522105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 4.1.0 -> 4.2.1
+Date: Tue, 19 May 2026 23:54:06 +0000
+Message-ID: <522090.c4493184172@nixpkgs.nixlore.dev>
+In-Reply-To: <522090@nixpkgs.nixlore.dev>
+References: <522090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522105/commits/929106f36ebfad9c18248407e631e2996dde9360
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522090#issuecomment-4493184172
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-context/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/oslo-context/default.nix b/pkgs/development/python-modules/oslo-context/default.nix
-index ba19805082a9..1ac3689b2f6a 100644
---- a/pkgs/development/python-modules/oslo-context/default.nix
-+++ b/pkgs/development/python-modules/oslo-context/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-context";
--  version = "6.3.0";
-+  version = "6.5.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "oslo_context";
--    hash = "sha256-5QT43wLFzOf8mE+Gf736qh1NS5uIl44pH25cuJ31o+A=";
-+    hash = "sha256-fh+wPGqXFnlZ832TAwAVTg7oN+zbhXmMK76IeLVsqq8=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522090`
+Commit: `7b90aa313307f157f5b324ca6062bd7ab1ff1dca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sqlfluff
+- sqlfluff.dist
