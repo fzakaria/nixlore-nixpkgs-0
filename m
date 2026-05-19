@@ -1,28 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: add nvenc library path
-Date: Tue, 19 May 2026 13:50:14 +0000
-Message-ID: <521343.c4488419743@nixpkgs.nixlore.dev>
-In-Reply-To: <521343@nixpkgs.nixlore.dev>
-References: <521343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetchMinimal: allow downstream overrides
+Date: Tue, 19 May 2026 13:54:07 +0000
+Message-ID: <521148.c4488461956@nixpkgs.nixlore.dev>
+In-Reply-To: <521148@nixpkgs.nixlore.dev>
+References: <521148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521343#issuecomment-4488419743
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521148#issuecomment-4488461956
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FlameFlag wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: FlameFlag is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 521148`
+Commit: [`267e84e08b2e1eefaa9f796db1a9b3a8a0bcd279`](https://github.com/NixOS/nixpkgs/commit/267e84e08b2e1eefaa9f796db1a9b3a8a0bcd279) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/267e84e08b2e1eefaa9f796db1a9b3a8a0bcd279..pull/521148/head))
+Merge: [`8a02dcf497f89a5c4c156525db75b419d9bc9654`](https://github.com/NixOS/nixpkgs/commit/8a02dcf497f89a5c4c156525db75b419d9bc9654)
+
+Logs: https://github.com/ShadowRZ/nixpkgs-review-gha/actions/runs/26101576437
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
