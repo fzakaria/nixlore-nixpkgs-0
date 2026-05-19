@@ -1,15 +1,45 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_068/100]_[Backport_release-25.11]_librewolf-unwrapped:_1?= =?utf-8?q?50.0.1-1_->_150.0.2-1_=E2=80=A6?=
-Date: Tue, 19 May 2026 10:47:26 +0000
-Message-ID: <521895.patch.70b3fec1977b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] perlPackages.CatalystPluginSession: 0.43 -> 0.44
+Date: Tue, 19 May 2026 10:47:27 +0000
+Message-ID: <521895.patch.368c9a3fdb8c@nixpkgs.nixlore.dev>
 In-Reply-To: <521895@nixpkgs.nixlore.dev>
 References: <521895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/70b3fec1977b6b8438a1a1207a55169569a80cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/368c9a3fdb8c0c12c65efff64a97b56e0418e662
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 70b3fec1977b6b8438a1a1207a55169569a80cbe is a merge and has no patch of its own.]
+(cherry picked from commit 205133dc07d74d876248c61937e51daba08a7c9d)
+---
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d58e3ed08848..76dec0df365e 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -3955,10 +3955,10 @@ with self;
+ 
+   CatalystPluginSession = buildPerlPackage {
+     pname = "Catalyst-Plugin-Session";
+-    version = "0.43";
++    version = "0.44";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Plugin-Session-0.43.tar.gz";
+-      hash = "sha256-Xn180rlbH8IkS8buuPRPg11gPqB/WjkRCIHbYJKLFMQ=";
++      url = "mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Plugin-Session-0.44.tar.gz";
++      hash = "sha256-CSyNgOA1D5Jdx2XycsDuKPmSMAsU9bhphBIgTmyFfEI=";
+     };
+     buildInputs = [
+       TestDeep
+@@ -3967,6 +3967,7 @@ with self;
+     ];
+     propagatedBuildInputs = [
+       CatalystRuntime
++      CryptSysRandom
+       ObjectSignature
+     ];
+     meta = {
