@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/92] vimPlugins.vim-merginal: override license to vim
-Date: Tue, 19 May 2026 17:02:43 +0000
-Message-ID: <522003.patch.83bd698316e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/92] vimPlugins.vim-niceblock: override license to mit
+Date: Tue, 19 May 2026 17:02:44 +0000
+Message-ID: <522003.patch.62fa4468e8df@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/83bd698316e4f61a067c3fe51457b600192c2d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/62fa4468e8dfa391834758eb09d6e03f75a39d01
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index fe8a841e8468..9345193aadbc 100644
+index 9345193aadbc..d6f3c0ced74f 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5446,6 +5446,12 @@ assertNoAdditions {
-     passthru.python3Dependencies = [ python3.pkgs.mwclient ];
-   };
+@@ -5462,6 +5462,12 @@ assertNoAdditions {
+     };
+   });
  
-+  vim-merginal = super.vim-merginal.overrideAttrs (old: {
++  vim-niceblock = super.vim-niceblock.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.vim;
++      license = lib.licenses.mit;
 +    };
 +  });
 +
-   vim-metamath = super.vim-metamath.overrideAttrs {
-     preInstall = "cd vim";
-   };
+   vim-obsession = super.vim-obsession.overrideAttrs (old: {
+     meta = old.meta // {
+       license = lib.licenses.vim;
