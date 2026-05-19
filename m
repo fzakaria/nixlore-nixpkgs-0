@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: add nvenc library path
-Date: Tue, 19 May 2026 13:36:34 +0000
-Message-ID: <521343.c4488300446@nixpkgs.nixlore.dev>
-In-Reply-To: <521343@nixpkgs.nixlore.dev>
-References: <521343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tuwunel: added environmentFile option
+Date: Tue, 19 May 2026 13:44:46 +0000
+Message-ID: <521402.c4488369935@nixpkgs.nixlore.dev>
+In-Reply-To: <521402@nixpkgs.nixlore.dev>
+References: <521402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521343#issuecomment-4488300446
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521402#issuecomment-4488369935
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6934
