@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/92] vimPlugins.vim-twiggy: override license to vim
-Date: Tue, 19 May 2026 17:02:58 +0000
-Message-ID: <522003.patch.fd7fdb5d60cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/92] vimPlugins.vim-visualstar: override license to zlib
+Date: Tue, 19 May 2026 17:02:59 +0000
+Message-ID: <522003.patch.957df4c1fd55@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/fd7fdb5d60cb2435e3d4e8b0161c3061318c42ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/957df4c1fd55a572953c64810813a4747accf2d8
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 1d7b9f5edd3f..810daa485053 100644
+index 810daa485053..07d4a62048c9 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5758,6 +5758,12 @@ assertNoAdditions {
-     nvimSkipModules = "tpipeline.main";
-   };
+@@ -5789,6 +5789,12 @@ assertNoAdditions {
+     };
+   });
  
-+  vim-twiggy = super.vim-twiggy.overrideAttrs (old: {
++  vim-visualstar = super.vim-visualstar.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.vim;
++      license = lib.licenses.zlib;
 +    };
 +  });
 +
-   vim-ultest = super.vim-ultest.overrideAttrs {
-     # NOTE: vim-ultest is no longer maintained.
-     # If using Neovim, you can switch to using neotest (https://github.com/nvim-neotest/neotest) instead.
+   vim-waikiki = super.vim-waikiki.overrideAttrs (old: {
+     meta = old.meta // {
+       # README-only CC-BY-SA-4.0 notice; GitHub detection missed it.
