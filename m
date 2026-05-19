@@ -1,61 +1,18 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8188eus-aircrack: switch to gglluukk's fork
-Date: Tue, 19 May 2026 11:11:26 +0000
-Message-ID: <521901.patch.55a1797a8e91@nixpkgs.nixlore.dev>
-In-Reply-To: <521901@nixpkgs.nixlore.dev>
-References: <521901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.2.0389 -> 9.2.0500
+Date: Tue, 19 May 2026 11:13:58 +0000
+Message-ID: <521900.r4318365142@nixpkgs.nixlore.dev>
+In-Reply-To: <521900@nixpkgs.nixlore.dev>
+References: <521900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521901/commits/55a1797a8e9177f3eb410af063063703e6a5c1f5
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521900#pullrequestreview-4318365142
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/rtl8188eus-aircrack/default.nix       | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-index c1f1cbcf6454..98cbbfb295de 100644
---- a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-+++ b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-@@ -8,20 +8,20 @@
- 
- stdenv.mkDerivation {
-   pname = "rtl8188eus-aircrack";
--  version = "${kernel.version}-unstable-2024-09-18";
-+  version = "${kernel.version}-unstable-2026-06-22";
- 
-   src = fetchFromGitHub {
--    owner = "aircrack-ng";
-+    owner = "gglluukk";
-     repo = "rtl8188eus";
--    rev = "f969c544ab6100da3d80a5709e077f920f2df698";
--    sha256 = "sha256-uwO2nDDff4t0PZw3mLWmUPOHHftDgoaBaWMXQKHQunI=";
-+    rev = "cbeae98cb423378dfd5e5efb63290fe43a6ed965";
-+    hash = "sha256-wiWG0ndtQML/h88alNyQOX64krpJOf56HyB8LW5dYbA=";
-   };
- 
-   prePatch = ''
-     substituteInPlace ./Makefile \
--      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
--      --replace /sbin/depmod \# \
--      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+      --replace-fail /lib/modules/ "${kernel.dev}/lib/modules/" \
-+      --replace-fail /sbin/depmod \# \
-+      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-   '';
- 
-   hardeningDisable = [ "pic" ];
-@@ -36,9 +36,8 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "RealTek RTL8188eus WiFi driver with monitor mode & frame injection support";
--    homepage = "https://github.com/aircrack-ng/rtl8188eus";
-+    homepage = "https://github.com/gglluukk/rtl8188eus";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ moni ];
--    broken = kernel.kernelAtLeast "6.17";
-   };
- }
+The PR's base branch is set to `master`, and this PR causes 509 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
