@@ -1,15 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: 2.5.2 -> 2.7.1
-Date: Tue, 19 May 2026 13:29:50 +0000
-Message-ID: <500609.c4488238387@nixpkgs.nixlore.dev>
-In-Reply-To: <500609@nixpkgs.nixlore.dev>
-References: <500609@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_pihole-ftl-setup:_lists_fail_to_add_=E2=80=94_type_sent_in_?= =?utf-8?q?JSON_body_instead_of_query_parameter?=
+Date: Tue, 19 May 2026 22:03:27 +0000
+Message-ID: <500852.closed.1779228207@nixpkgs.nixlore.dev>
+In-Reply-To: <500852@nixpkgs.nixlore.dev>
+References: <500852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500609#issuecomment-4488238387
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream [clarified](https://github.com/Nitrokey/nitrokey-sdk-py/issues/124#issuecomment-4487976571) that we should still wait with the update and that they intend to release a stable nitrokey-sdk-py in the next weeks.
+Closed.
