@@ -1,27 +1,19 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zizmor: 1.25.0 -> 1.25.2
-Date: Tue, 19 May 2026 23:30:34 +0000
-Message-ID: <522093.c4493053050@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 23:30:35 +0000
+Message-ID: <522093.r4324062886@nixpkgs.nixlore.dev>
 In-Reply-To: <522093@nixpkgs.nixlore.dev>
 References: <522093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522093#issuecomment-4493053050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522093#pullrequestreview-4324062886
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 522093`
-Commit: `252af25577de7632562db87a6213325341854da2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zizmor
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
