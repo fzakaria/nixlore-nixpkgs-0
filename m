@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gajim: 2.4.5 -> 2.4.6
-Date: Tue, 19 May 2026 13:03:11 +0000
-Message-ID: <521936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gajim: 2.4.5 -> 2.4.6
+Date: Tue, 19 May 2026 13:03:12 +0000
+Message-ID: <521936.patch.b880c4194d84@nixpkgs.nixlore.dev>
+In-Reply-To: <521936@nixpkgs.nixlore.dev>
+References: <521936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521936/commits/b880c4194d845e15da3ed832915b27f8e5600357
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #519674.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bb74ff468b8bc239ea4469035dd58111ec207824)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521936
-base-commit: 18a44412771c417c9415b7ec532ffaf8669c1f7f
+ .../networking/instant-messengers/gajim/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index e1762331b7ec..8203b9d6f618 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -43,14 +43,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gajim";
+-  version = "2.4.5";
++  version = "2.4.6";
+ 
+   src = fetchFromGitLab {
+     domain = "dev.gajim.org";
+     owner = "gajim";
+     repo = "gajim";
+     tag = version;
+-    hash = "sha256-5daPMlC2Ejfi5UXsRLaLWwEZHHEC0szbfkqavIisoUQ=";
++    hash = "sha256-QHfJ52uMDlE/rqqy7y2JIQLMOPaTp7eh4DEsPLBx6p8=";
+   };
+ 
+   format = "pyproject";
