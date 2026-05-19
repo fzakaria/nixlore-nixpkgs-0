@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/92] vimPlugins.vim-tabpagecd: override license to mit
-Date: Tue, 19 May 2026 17:02:53 +0000
-Message-ID: <522003.patch.f2104cf035fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/92] vimPlugins.vim-textobj-comment: override license to vim
+Date: Tue, 19 May 2026 17:02:54 +0000
+Message-ID: <522003.patch.4a2a31be6b28@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/f2104cf035fd1f0c11ec43dfdab2ddabe106b57c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/4a2a31be6b2840a67dcbe50c412c894a6b76ed1c
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 86a631da2ca1..856c43a48d60 100644
+index 856c43a48d60..8c30fb9eafda 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5700,6 +5700,12 @@ assertNoAdditions {
-   vim-tabby = super.vim-tabby.overrideAttrs {
-   };
+@@ -5712,6 +5712,12 @@ assertNoAdditions {
+     };
+   });
  
-+  vim-tabpagecd = super.vim-tabpagecd.overrideAttrs (old: {
++  vim-textobj-comment = super.vim-textobj-comment.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.mit;
++      license = lib.licenses.vim;
 +    };
 +  });
 +
-   vim-tbone = super.vim-tbone.overrideAttrs (old: {
+   vim-textobj-entire = super.vim-textobj-entire.overrideAttrs (old: {
+     dependencies = [ self.vim-textobj-user ];
      meta = old.meta // {
-       license = lib.licenses.vim;
