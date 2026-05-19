@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxcnc: module init
-Date: Tue, 19 May 2026 21:18:40 +0000
-Message-ID: <513364.c4492131991@nixpkgs.nixlore.dev>
-In-Reply-To: <513364@nixpkgs.nixlore.dev>
-References: <513364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beszel: fix testing compilation and darwin issues
+Date: Tue, 19 May 2026 21:41:14 +0000
+Message-ID: <513197.c4492290877@nixpkgs.nixlore.dev>
+In-Reply-To: <513197@nixpkgs.nixlore.dev>
+References: <513197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-4492131991
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513197#issuecomment-4492290877
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on master again. Change release notes to 26.11, I'm quite sure that this won't land in 26.05 ...
+I made some modifications in #522076 to try to fix the remaining issues.
