@@ -1,51 +1,45 @@
-From: "Bernardo Meurer" <beme@anthropic.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] default-crate-overrides: libsqlite3-sys: link system sqlite via pkg-config
-Date: Tue, 19 May 2026 16:29:29 +0000
-Message-ID: <521991.patch.07ee1360bb36@nixpkgs.nixlore.dev>
-In-Reply-To: <521991@nixpkgs.nixlore.dev>
-References: <521991@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cmdstan: 2.38.0 -> 2.39.0
+Date: Tue, 19 May 2026 16:29:30 +0000
+Message-ID: <521990.patch.d3af6793909e@nixpkgs.nixlore.dev>
+In-Reply-To: <521990@nixpkgs.nixlore.dev>
+References: <521990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521991/commits/07ee1360bb36a736cb345bca488ed5ea623796c1
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521990/commits/d3af6793909e84c96722df4586b38b6690601a21
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libsqlite3-sys override adds pkg-config and sqlite to the build,
-but never sets LIBSQLITE3_SYS_USE_PKG_CONFIG. libsqlite3-sys's build.rs
-only routes through pkg-config (build_linked) when that env var is set;
-otherwise the `bundled` Cargo feature wins and build.rs compiles the
-vendored SQLite C amalgamation, ignoring the system sqlite that this
-override goes to the trouble of providing.
-
-This matters in practice because sqlx's `sqlite` feature chain
-(sqlite -> sqlx-sqlite/bundled -> libsqlite3-sys/bundled) hard-enables
-`bundled`, so for the large class of sqlx-on-sqlite users the existing
-override was a silent no-op: pkg-config and sqlite were added to the
-closure but never consulted.
-
-Setting the env var is safe even with `bundled` resolved at the Cargo
-level. The transitive `bundled_bindings` feature only copies precompiled
-Rust bindings from the crate source (no bindgen, no C compilation), and
-those bindings are compatible with any system libsqlite3 at least as new
-as the crate's bundled copy -- which nixpkgs' sqlite is.
-
-Mirrors the existing libgit2-sys override, which already sets the
-analogous LIBGIT2_SYS_USE_PKG_CONFIG.
 ---
- pkgs/build-support/rust/default-crate-overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/cm/cmdstan/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index c28fe180c3e2..e05bf32c35db 100644
---- a/pkgs/build-support/rust/default-crate-overrides.nix
-+++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -220,6 +220,7 @@
+diff --git a/pkgs/by-name/cm/cmdstan/package.nix b/pkgs/by-name/cm/cmdstan/package.nix
+index d490a39095c6..a8195d92855d 100644
+--- a/pkgs/by-name/cm/cmdstan/package.nix
++++ b/pkgs/by-name/cm/cmdstan/package.nix
+@@ -12,19 +12,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cmdstan";
+-  version = "2.38.0";
++  version = "2.39.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stan-dev";
+     repo = "cmdstan";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-4Mx4LvXW2lYOSSOgNT0f+unry6mBobgGTDLwtiypHBU=";
++    hash = "sha256-7vGEqIJOFWeESq4xL2z2ZjNaVWEqqzPmGT6tpWBzrU0=";
    };
  
-   libsqlite3-sys = attrs: {
-+    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ sqlite ];
-   };
+   postPatch = ''
+     substituteInPlace stan/lib/stan_math/make/libraries \
+-      --replace "/usr/bin/env bash" "bash"
++      --replace-fail "/usr/bin/env bash" "bash"
+   '';
+ 
+   nativeBuildInputs = [
