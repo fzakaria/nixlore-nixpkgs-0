@@ -1,24 +1,29 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "JohnMolotov" <JohnMolotov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] yarn-berry: 4.13.0 -> 4.14.1
-Date: Tue, 19 May 2026 21:03:57 +0000
-Message-ID: <513745.c4492027419@nixpkgs.nixlore.dev>
-In-Reply-To: <513745@nixpkgs.nixlore.dev>
-References: <513745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
+Date: Tue, 19 May 2026 21:37:34 +0000
+Message-ID: <513841.rc3269806308@nixpkgs.nixlore.dev>
+In-Reply-To: <513841.rc3231073633@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev> <513841.rc3231073633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745#issuecomment-4492027419
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3269806308
+X-GitHub-Login: JohnMolotov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to me that
-- setting `__metadata.version = 9` in yarn.lock is necessary at bare minimum
-  - this could be done e.g. in src.postFetch like this:
-    `sed -i '/__metadata/{n;s/version: 8$/version: 9/;}' $out/yarn.lock`
-    (makes things easier for update scripts calling `yarn-berry-fetcher prefetch`)
-- unsetting yarnPath in .yarnrc.yml may not be necessary, at least it causes no error with the above change in my testing. Doing this with a static patch causes breakage in my case, because upstream changed the yarn version (still <4.14 though)
-- enableScripts can be set via env YARN_ENABLE_SCRIPTS instead
-- approvedGitRepositories cannot, but should cause obvious errors for packages that would actually need it
+> diff --git a/pkgs/by-name/fa/fastflowlm/package.nix b/pkgs/by-name/fa/fastflowlm/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    # Create symlink for xclbins that flm expects in bin/
+> +    ln -sf ../share/flm/xclbins $out/bin/xclbins
+> +  '';
+> +
+> +  meta = {
+> +    description = "High-performance LLM inference engine for AMD Ryzen AI NPUs";
+> +    homepage = "https://github.com/FastFlowLM/FastFlowLM";
+> +    license = lib.licenses.mit;
 
-So this could be done in a less breaking way. I don't know if a follow up PR would be sensible, but in any case I think the maintainers of all affected packages should be notified to check if any update scripts were broken.
+"I'm not quite sure what NPU kernels mean in this context or how they're part of the repo or the package." - the NPU is effectively a limited FPGA embedded in the CPU, the kernels describe how that FPGA should be initialized. One could probably consider it as similar to microcode, but much lower level, and loaded at runtime.
+
+If there's another pull for the same package I could probably close this in favor of that. Mind linking to it?
