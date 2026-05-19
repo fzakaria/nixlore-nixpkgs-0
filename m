@@ -1,22 +1,30 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
-Date: Sun, 17 May 2026 14:46:17 +0000
-Message-ID: <432111.r4305594812@nixpkgs.nixlore.dev>
-In-Reply-To: <432111@nixpkgs.nixlore.dev>
-References: <432111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.osrf-pycommon: init at 2.1.7
+Date: Tue, 19 May 2026 18:49:48 +0000
+Message-ID: <432464.c4490984176@nixpkgs.nixlore.dev>
+In-Reply-To: <432464@nixpkgs.nixlore.dev>
+References: <432464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#pullrequestreview-4305594812
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432464#issuecomment-4490984176
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 42 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 24485fd65ce5e3a7a7c4b4f2e7a8462077f5f999 24f6fdabf44c1c6f3ea699026bc584f51d1dae7e
-  git push --force-with-lease
-  ```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 432464`
+Commit: `55a5425fc4f9e59a52a852b06561f2823769ff92`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.osrf-pycommon
+- python313Packages.osrf-pycommon.dist
+- python314Packages.osrf-pycommon
+- python314Packages.osrf-pycommon.dist
