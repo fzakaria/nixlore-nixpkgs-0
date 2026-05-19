@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 85/92] vimPlugins.ncm2-utlisnips: override license to mit
-Date: Tue, 19 May 2026 17:03:14 +0000
-Message-ID: <522003.patch.7fb46206887e@nixpkgs.nixlore.dev>
+Subject: [PATCH 86/92] vimPlugins.vim-protobuf: override license to bsd3
+Date: Tue, 19 May 2026 17:03:15 +0000
+Message-ID: <522003.patch.587b8ec0f72d@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/7fb46206887e6e5250129f0f0ee19cbab74125ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/587b8ec0f72d448dde51ecf57e378dab3366335e
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: ShadowRZ <shadowrz+nixpkgs@disroot.org>
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index e38385f771d4..fefe4daea471 100644
+index fefe4daea471..a0beaa33c861 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2667,9 +2667,12 @@ assertNoAdditions {
-     dependencies = [ self.neco-syntax ];
-   };
+@@ -5592,6 +5592,12 @@ assertNoAdditions {
+     };
+   });
  
--  ncm2-ultisnips = super.ncm2-ultisnips.overrideAttrs {
-+  ncm2-ultisnips = super.ncm2-ultisnips.overrideAttrs (old: {
-     dependencies = [ self.ultisnips ];
--  };
++  vim-protobuf = super.vim-protobuf.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.mit;
++      license = lib.licenses.bsd3;
 +    };
 +  });
- 
-   neco-ghc = super.neco-ghc.overrideAttrs (old: {
++
+   vim-ps1 = super.vim-ps1.overrideAttrs (old: {
      meta = old.meta // {
+       license = lib.licenses.asl20;
