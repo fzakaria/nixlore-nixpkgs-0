@@ -2,16 +2,26 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmuxPlugins = {tmux-sm, t-smart-tmux-session-manager}: init at 0-unstable-2026-05-14
 Date: Tue, 19 May 2026 12:20:23 +0000
-Message-ID: <520073.r4318784020@nixpkgs.nixlore.dev>
-In-Reply-To: <520073@nixpkgs.nixlore.dev>
-References: <520073@nixpkgs.nixlore.dev>
+Message-ID: <520073.rc3266185206@nixpkgs.nixlore.dev>
+In-Reply-To: <520073.patch.c08873b7bd31@nixpkgs.nixlore.dev>
+References: <520073@nixpkgs.nixlore.dev> <520073.patch.c08873b7bd31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520073#pullrequestreview-4318784020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520073#discussion_r3266185206
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -1056,6 +1056,49 @@ in
+> [...]
+> +            findutils
+> +            coreutils
+> +          ]
+> +        }
+> +    '';
+> +    meta = {
+> +      homepage = "https://github.com/vimlinuz/tmux-sm";
+> +      description = "Fuzzy terminal popup to manage tmux sessions using `fzf`.";
 
-Copilot reviewed 1 out of 1 changed files in this pull request and generated 1 comment.
+`meta.description` must not end with a period (per pkgs/README.md meta attribute guidelines). Please drop the trailing `.` from this description string.
