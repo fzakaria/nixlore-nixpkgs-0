@@ -1,15 +1,27 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shattered-pixel-dungeon: add Darwin support
-Date: Tue, 19 May 2026 20:12:01 +0000
-Message-ID: <521772.c4491633407@nixpkgs.nixlore.dev>
-In-Reply-To: <521772@nixpkgs.nixlore.dev>
-References: <521772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
+Date: Tue, 19 May 2026 20:14:25 +0000
+Message-ID: <521906.c4491652087@nixpkgs.nixlore.dev>
+In-Reply-To: <521906@nixpkgs.nixlore.dev>
+References: <521906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521772#issuecomment-4491633407
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906#issuecomment-4491652087
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz Hope you don't take offense to the gentrification of your perl code! Wanted to remove the extra input
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521906`
+Commit: `9672041e168ea7e431074220bb71920ddbe4106d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sunshine
