@@ -1,38 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.recurring-ical-events: 3.8.2 -> 3.9.0
-Date: Tue, 19 May 2026 17:37:27 +0000
-Message-ID: <521641.c4490390034@nixpkgs.nixlore.dev>
-In-Reply-To: <521641@nixpkgs.nixlore.dev>
-References: <521641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcap: 0.6.11 -> 0.9.0
+Date: Tue, 19 May 2026 17:37:56 +0000
+Message-ID: <521678.c4490393641@nixpkgs.nixlore.dev>
+In-Reply-To: <521678@nixpkgs.nixlore.dev>
+References: <521678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521641#issuecomment-4490390034
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521678#issuecomment-4490393641
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> superseeds #454929
+> 
+> Why did you close it? Not working as expected?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+i saw that there already is an PR that i didn't see when I checked before starting with this one (name didn't start with netcap so I missed it while looking at search results).
 
-Command: `nixpkgs-review pr 521641`
-Commit: `c05b5b2d3de109d487dcb191843e687f79b03ec3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- calendar-cli
-- errands
-- gtg
-- ical2orgpy
-- open-web-calendar
-- python313Packages.caldav
-- python313Packages.icalendar-searcher
-- python313Packages.recurring-ical-events
-- python314Packages.caldav
-- python314Packages.icalendar-searcher
-- python314Packages.recurring-ical-events
-- tests.home-assistant-components.caldav
+Seems the other one is stale. For my use this PR works - so I'll reopen it. Please let me know if you prefer to go with older one - then i'll close.
