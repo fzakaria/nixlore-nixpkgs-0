@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/92] vimPlugins.todo-txt-vim: override license to vim
-Date: Tue, 19 May 2026 17:02:30 +0000
-Message-ID: <522003.patch.a26b51d0b5bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/92] vimPlugins.verilog_systemverilog-vim: override license to vim
+Date: Tue, 19 May 2026 17:02:31 +0000
+Message-ID: <522003.patch.837a718f7477@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/a26b51d0b5bff897fe01282bd7f8ab46c40b8bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/837a718f7477240e5c7658cc1ac333dab9462b4d
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 383600b0f73f..86e6a5166168 100644
+index 86e6a5166168..1ee006f25334 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -4674,6 +4674,12 @@ assertNoAdditions {
-     ];
-   };
+@@ -4831,6 +4831,12 @@ assertNoAdditions {
+     };
+   });
  
-+  todo-txt-vim = super.todo-txt-vim.overrideAttrs (old: {
++  verilog_systemverilog-vim = super.verilog_systemverilog-vim.overrideAttrs (old: {
 +    meta = old.meta // {
 +      license = lib.licenses.vim;
 +    };
 +  });
 +
-   tokyonight-nvim = super.tokyonight-nvim.overrideAttrs {
-     checkInputs = [ self.fzf-lua ];
-     nvimSkipModules = [
+   vim-abolish = super.vim-abolish.overrideAttrs (old: {
+     meta = old.meta // {
+       license = lib.licenses.vim;
