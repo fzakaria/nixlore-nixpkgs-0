@@ -1,86 +1,492 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 6.6.0 -> 7.0.4
-Date: Tue, 19 May 2026 10:01:05 +0000
-Message-ID: <521798.c4486627945@nixpkgs.nixlore.dev>
-In-Reply-To: <521798@nixpkgs.nixlore.dev>
-References: <521798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgrx: 0.17.0 -> 0.18.0
+Date: Tue, 19 May 2026 10:04:41 +0000
+Message-ID: <521862.c4486653560@nixpkgs.nixlore.dev>
+In-Reply-To: <521862@nixpkgs.nixlore.dev>
+References: <521862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521798#issuecomment-4486627945
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521862#issuecomment-4486653560
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#521798](https://github.com/NixOS/nixpkgs/pull/521798)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 521798 -a chhoto-url.tests`
-Commit: [`5f05f9384e1fbde5df3008721a8ae299e41e4008`](https://github.com/NixOS/nixpkgs/commit/5f05f9384e1fbde5df3008721a8ae299e41e4008) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f05f9384e1fbde5df3008721a8ae299e41e4008..pull/521798/head))
-Merge: [`1baba3dc6b20f6e368015dcc062b01d1990e843f`](https://github.com/NixOS/nixpkgs/commit/1baba3dc6b20f6e368015dcc062b01d1990e843f)
+Command: `nixpkgs-review pr 521862`
+Commit: `945fdab78bf5921752ff92dac6bcc87a4d5d95c1`
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/26089775246
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-521798-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/ms3w78i645ggfwkbkfcg3a8v8dn0rqjc-chhoto-url-7.0.4 \
-  /nix/store/yn3q1hgri4idxfpgyrzdz1b9rd5gpfbf-vm-test-run-chhoto-url
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-521798-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/a39jbsf646jm3810zpjh6nf3sqj8xn2r-chhoto-url-7.0.4
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-521798-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/k0hybacx2izfjk4kadglqv18xb4qvkrz-chhoto-url-7.0.4
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 36 packages failed to build:
 
-- chhoto-url
-- chhoto-url.tests.chhoto-url
+- cargo-pgrx_0_12_6
+- cargo-pgrx_0_16_0
+- cargo-pgrx_0_16_1
+- cargo-pgrx_0_17_0
+- postgresql14Packages.anonymizer
+- postgresql14Packages.pg_graphql
+- postgresql14Packages.pgvectorscale
+- postgresql14Packages.pgx_ulid
+- postgresql14Packages.vectorchord
+- postgresql15Packages.anonymizer
+- postgresql15Packages.pg_graphql
+- postgresql15Packages.pg_search
+- postgresql15Packages.pgvectorscale
+- postgresql15Packages.pgx_ulid
+- postgresql15Packages.timescaledb_toolkit
+- postgresql15Packages.vectorchord
+- postgresql16Packages.anonymizer
+- postgresql16Packages.pg_graphql
+- postgresql16Packages.pg_search
+- postgresql16Packages.pgvectorscale
+- postgresql16Packages.pgx_ulid
+- postgresql16Packages.timescaledb_toolkit
+- postgresql16Packages.vectorchord
+- postgresqlPackages.anonymizer (postgresql17Packages.anonymizer)
+- postgresqlPackages.pg_graphql (postgresql17Packages.pg_graphql)
+- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
+- postgresqlPackages.pgvectorscale (postgresql17Packages.pgvectorscale)
+- postgresqlPackages.pgx_ulid (postgresql17Packages.pgx_ulid)
+- postgresqlPackages.timescaledb_toolkit (postgresql17Packages.timescaledb_toolkit)
+- postgresqlPackages.vectorchord (postgresql17Packages.vectorchord)
+- postgresql18Packages.anonymizer
+- postgresql18Packages.pg_graphql
+- postgresql18Packages.pg_search
+- postgresql18Packages.pgvectorscale
+- postgresql18Packages.pgx_ulid
+- postgresql18Packages.vectorchord
+
+  :white_check_mark: 1 package built:
+
+- cargo-pgrx
 
 ---
 ### `aarch64-linux`
 
+  :x: 36 packages failed to build:
+
+- cargo-pgrx_0_12_6
+- cargo-pgrx_0_16_0
+- cargo-pgrx_0_16_1
+- cargo-pgrx_0_17_0
+- postgresql14Packages.anonymizer
+- postgresql14Packages.pg_graphql
+- postgresql14Packages.pgvectorscale
+- postgresql14Packages.pgx_ulid
+- postgresql14Packages.vectorchord
+- postgresql15Packages.anonymizer
+- postgresql15Packages.pg_graphql
+- postgresql15Packages.pg_search
+- postgresql15Packages.pgvectorscale
+- postgresql15Packages.pgx_ulid
+- postgresql15Packages.timescaledb_toolkit
+- postgresql15Packages.vectorchord
+- postgresql16Packages.anonymizer
+- postgresql16Packages.pg_graphql
+- postgresql16Packages.pg_search
+- postgresql16Packages.pgvectorscale
+- postgresql16Packages.pgx_ulid
+- postgresql16Packages.timescaledb_toolkit
+- postgresql16Packages.vectorchord
+- postgresqlPackages.anonymizer (postgresql17Packages.anonymizer)
+- postgresqlPackages.pg_graphql (postgresql17Packages.pg_graphql)
+- postgresqlPackages.pg_search (postgresql17Packages.pg_search)
+- postgresqlPackages.pgvectorscale (postgresql17Packages.pgvectorscale)
+- postgresqlPackages.pgx_ulid (postgresql17Packages.pgx_ulid)
+- postgresqlPackages.timescaledb_toolkit (postgresql17Packages.timescaledb_toolkit)
+- postgresqlPackages.vectorchord (postgresql17Packages.vectorchord)
+- postgresql18Packages.anonymizer
+- postgresql18Packages.pg_graphql
+- postgresql18Packages.pg_search
+- postgresql18Packages.pgvectorscale
+- postgresql18Packages.pgx_ulid
+- postgresql18Packages.vectorchord
+
   :white_check_mark: 1 package built:
 
-- chhoto-url
-
-  :grey_question: 1 package not supported by the current system:
-
-- chhoto-url.tests.chhoto-url
+- cargo-pgrx
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- cargo-pgrx_0_12_6
+- cargo-pgrx_0_16_0
+- cargo-pgrx_0_16_1
+- cargo-pgrx_0_17_0
 
   :white_check_mark: 1 package built:
 
-- chhoto-url
+- cargo-pgrx
 
-  :grey_question: 1 package not supported by the current system:
+---
+### `aarch64-darwin`
 
-- chhoto-url.tests.chhoto-url
+  :x: 4 packages failed to build:
+
+- cargo-pgrx_0_12_6
+- cargo-pgrx_0_16_0
+- cargo-pgrx_0_16_1
+- cargo-pgrx_0_17_0
+
+  :white_check_mark: 1 package built:
+
+- cargo-pgrx
+
+---
+
+Error logs: `x86_64-linux`
+
+cargo-pgrx_0_12_6
+<pre>test command::schema::tests::test_parse_managed_postmasters ... FAILED
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4785) panicked at src/command/schema.rs:624:40:
+called `Result::unwrap()` on an `Err` value: /build/tmp.qkOQFDRdi1/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /build/cargo-pgrx-0.12.6-vendor/source-registry-0/pgrx-pg-config-0.12.6/src/lib.rs:536:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_16_0
+<pre>test command::schema::tests::test_parse_universal_binary_slice ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (6756) panicked at src/command/schema.rs:663:40:
+called `Result::unwrap()` on an `Err` value: /build/tmp.oYkzLQMvjo/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /build/cargo-pgrx-0.16.0-vendor/source-registry-0/pgrx-pg-config-0.16.0/src/lib.rs:584:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_16_1
+<pre>test command::schema::tests::test_parse_universal_binary_slice ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (6294) panicked at src/command/schema.rs:663:40:
+called `Result::unwrap()` on an `Err` value: /build/tmp.bapbL828fJ/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /build/cargo-pgrx-0.16.1-vendor/source-registry-0/pgrx-pg-config-0.16.1/src/lib.rs:584:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_17_0
+<pre>test command::schema::tests::test_parse_managed_postmasters ... FAILED
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (6294) panicked at src/command/schema.rs:586:40:
+called `Result::unwrap()` on an `Err` value: /build/tmp.TYZRd6KNBn/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /build/cargo-pgrx-0.17.0-vendor/source-registry-0/pgrx-pg-config-0.17.0/src/lib.rs:596:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+---
+
+Error logs: `aarch64-linux`
+
+cargo-pgrx_0_12_6
+<pre>test command::schema::tests::test_parse_universal_binary_slice ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4755) panicked at src/command/schema.rs:624:40:
+called `Result::unwrap()` on an `Err` value: /build/tmp.lQXI6FOl0j/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /build/cargo-pgrx-0.12.6-vendor/source-registry-0/pgrx-pg-config-0.12.6/src/lib.rs:536:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_16_0
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (6713) panicked at src/command/schema.rs:663:40:
+called `Result::unwrap()` on an `Err` value: /build/tmp.Pe8pvAc1uK/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /build/cargo-pgrx-0.16.0-vendor/source-registry-0/pgrx-pg-config-0.16.0/src/lib.rs:584:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_16_1
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (6237) panicked at src/command/schema.rs:663:40:
+called `Result::unwrap()` on an `Err` value: /build/tmp.G87YXGtVlx/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /build/cargo-pgrx-0.16.1-vendor/source-registry-0/pgrx-pg-config-0.16.1/src/lib.rs:584:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_17_0
+<pre>test command::schema::tests::test_parse_universal_binary_slice ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (6237) panicked at src/command/schema.rs:586:40:
+called `Result::unwrap()` on an `Err` value: /build/tmp.M1POIQQGJU/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /build/cargo-pgrx-0.17.0-vendor/source-registry-0/pgrx-pg-config-0.17.0/src/lib.rs:596:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+---
+
+Error logs: `x86_64-darwin`
+
+cargo-pgrx_0_12_6
+<pre>test command::schema::tests::test_parse_managed_postmasters ... FAILED
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4726496) panicked at src/command/schema.rs:624:40:
+called `Result::unwrap()` on an `Err` value: /nix/var/nix/builds/nix-42353-1356059365/tmp.XtNo7J8gMq/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /nix/var/nix/builds/nix-42353-1356059365/cargo-pgrx-0.12.6-vendor/source-registry-0/pgrx-pg-config-0.12.6/src/lib.rs:536:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_16_0
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4727254) panicked at src/command/schema.rs:663:40:
+called `Result::unwrap()` on an `Err` value: /nix/var/nix/builds/nix-42337-1504873394/tmp.1dTGGD1WOR/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /nix/var/nix/builds/nix-42337-1504873394/cargo-pgrx-0.16.0-vendor/source-registry-0/pgrx-pg-config-0.16.0/src/lib.rs:584:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_16_1
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4725959) panicked at src/command/schema.rs:663:40:
+called `Result::unwrap()` on an `Err` value: /nix/var/nix/builds/nix-42335-888258945/tmp.SMoZUvURwW/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /nix/var/nix/builds/nix-42335-888258945/cargo-pgrx-0.16.1-vendor/source-registry-0/pgrx-pg-config-0.16.1/src/lib.rs:584:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_17_0
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4727352) panicked at src/command/schema.rs:586:40:
+called `Result::unwrap()` on an `Err` value: /nix/var/nix/builds/nix-42352-1907905002/tmp.Leu7AabXgE/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /nix/var/nix/builds/nix-42352-1907905002/cargo-pgrx-0.17.0-vendor/source-registry-0/pgrx-pg-config-0.17.0/src/lib.rs:596:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+---
+
+Error logs: `aarch64-darwin`
+
+cargo-pgrx_0_12_6
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4668429) panicked at src/command/schema.rs:624:40:
+called `Result::unwrap()` on an `Err` value: /nix/var/nix/builds/nix-42306-1567137317/tmp.b4zTiLrG93/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /nix/var/nix/builds/nix-42306-1567137317/cargo-pgrx-0.12.6-vendor/source-registry-0/pgrx-pg-config-0.12.6/src/lib.rs:536:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_16_0
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4671373) panicked at src/command/schema.rs:663:40:
+called `Result::unwrap()` on an `Err` value: /nix/var/nix/builds/nix-42303-3118540219/tmp.AU2AOt7b6U/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /nix/var/nix/builds/nix-42303-3118540219/cargo-pgrx-0.16.0-vendor/source-registry-0/pgrx-pg-config-0.16.0/src/lib.rs:584:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_16_1
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4685525) panicked at src/command/schema.rs:663:40:
+called `Result::unwrap()` on an `Err` value: /nix/var/nix/builds/nix-42330-477261849/tmp.SRAR2IUBw6/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /nix/var/nix/builds/nix-42330-477261849/cargo-pgrx-0.16.1-vendor/source-registry-0/pgrx-pg-config-0.16.1/src/lib.rs:584:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
+
+cargo-pgrx_0_17_0
+<pre>test command::schema::tests::test_slice_unknown_architecture ... ok
+
+failures:
+
+---- command::schema::tests::test_parse_managed_postmasters stdout ----
+
+thread &#x27;command::schema::tests::test_parse_managed_postmasters&#x27; (4657660) panicked at src/command/schema.rs:586:40:
+called `Result::unwrap()` on an `Err` value: /nix/var/nix/builds/nix-42300-659904820/tmp.bG3xpTBatq/config.toml not found.  Have you run `cargo pgrx init` yet?
+
+Location:
+    /nix/var/nix/builds/nix-42300-659904820/cargo-pgrx-0.17.0-vendor/source-registry-0/pgrx-pg-config-0.17.0/src/lib.rs:596:32
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    command::schema::tests::test_parse_managed_postmasters
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin cargo-pgrx`</pre>
