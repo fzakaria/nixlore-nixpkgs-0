@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plandex,plandex-server: remove unmaintained packages
-Date: Tue, 19 May 2026 10:36:10 +0000
-Message-ID: <521394.merged.1779186970@nixpkgs.nixlore.dev>
-In-Reply-To: <521394@nixpkgs.nixlore.dev>
-References: <521394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode: 1.15.3 -> 1.15.5
+Date: Tue, 19 May 2026 10:36:15 +0000
+Message-ID: <521356.c4486887207@nixpkgs.nixlore.dev>
+In-Reply-To: <521356@nixpkgs.nixlore.dev>
+References: <521356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521394
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521356#issuecomment-4486887207
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f5d2e68f8d0bf3009894e864f41f2579010bd10.
+CC @ulrikstrid
