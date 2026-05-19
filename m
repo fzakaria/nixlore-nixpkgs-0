@@ -1,118 +1,24 @@
-From: "Matt Michie" <mmichie@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chevron: init at 0.5.1
-Date: Tue, 19 May 2026 19:24:49 +0000
-Message-ID: <522033.patch.bff67a6f16b1@nixpkgs.nixlore.dev>
-In-Reply-To: <522033@nixpkgs.nixlore.dev>
-References: <522033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] memcached: 1.6.39 -> 1.6.40
+Date: Tue, 19 May 2026 19:30:55 +0000
+Message-ID: <522034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522033/commits/bff67a6f16b1ba3ecb66ebf80f3e5853550e2fcb
-X-GitHub-Login: mmichie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522034
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast, configurable powerline prompt segments and tmux window titles
-for zsh, bash, and fish. Single-binary CLI rendering path, git status,
-and tmux titles using libgit2.
+Bot-based backport to `staging-25.11`, triggered by a label in #472062.
 
-Built with `buildNoDefaultFeatures = true` plus the `banner` and
-`weather` features so the system libgit2 is linked instead of the
-vendored copy that ships in chevron's default feature set.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Also adds mmichie to maintainers.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Assisted-by: Claude Code:claude-opus-4.7
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- maintainers/maintainer-list.nix     |  5 +++
- pkgs/by-name/ch/chevron/package.nix | 65 +++++++++++++++++++++++++++++
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/ch/chevron/package.nix
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3242041cde63..329ac84ca8f8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18349,6 +18349,11 @@
-     githubId = 2597803;
-     name = "Matthias Meschede";
-   };
-+  mmichie = {
-+    github = "mmichie";
-+    githubId = 12953;
-+    name = "Matt Michie";
-+  };
-   mmilata = {
-     email = "martin@martinmilata.cz";
-     github = "mmilata";
-diff --git a/pkgs/by-name/ch/chevron/package.nix b/pkgs/by-name/ch/chevron/package.nix
-new file mode 100644
-index 000000000000..7deabec83375
---- /dev/null
-+++ b/pkgs/by-name/ch/chevron/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libgit2,
-+  openssl,
-+  stdenv,
-+  apple-sdk_15,
-+  libiconv,
-+  nix-update-script,
-+  testers,
-+  chevron,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "chevron";
-+  version = "0.5.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "shiprock";
-+    repo = "chevron";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+2vf/OIAClDilqIkkTXcwmi8UDYIK+sMqC0ZHNOnlUA=";
-+  };
-+
-+  cargoHash = "sha256-0MElTChJ3agjj97cJWwS87Zch5yhpItCOku/6g6PbUw=";
-+
-+  # Link the system libgit2 rather than the vendored copy chevron's
-+  # default features pull in.
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-+    "banner"
-+    "weather"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libgit2
-+    openssl
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk_15
-+    libiconv
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion { package = chevron; };
-+  };
-+
-+  meta = {
-+    description = "Configurable powerline prompt segments and tmux window titles for zsh, bash, and fish";
-+    homepage = "https://github.com/shiprock/chevron";
-+    changelog = "https://github.com/shiprock/chevron/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mmichie ];
-+    mainProgram = "chevron";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/522034
+base-commit: 1eab645e09a4b09e3984879014e29b6feefe5e77
