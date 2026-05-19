@@ -1,40 +1,48 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btest: 0.6.2 -> 0.6.3
-Date: Tue, 19 May 2026 18:09:12 +0000
-Message-ID: <522018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btest: 0.6.2 -> 0.6.3
+Date: Tue, 19 May 2026 18:09:13 +0000
+Message-ID: <522018.patch.a18b66a60974@nixpkgs.nixlore.dev>
+In-Reply-To: <522018@nixpkgs.nixlore.dev>
+References: <522018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522018/commits/a18b66a60974362512dcabca558ca57ad152dc91
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updat to 0.6.3
-
-remove outdated substitution
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522018
-base-commit: 62df32eeb9bf4f349009bdaecfc3f397d6422335
+ pkgs/by-name/bt/btest/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/bt/btest/package.nix b/pkgs/by-name/bt/btest/package.nix
+index 48d73cd7f887..3dcead47475b 100644
+--- a/pkgs/by-name/bt/btest/package.nix
++++ b/pkgs/by-name/bt/btest/package.nix
+@@ -10,22 +10,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "btest";
+-  version = "0.6.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "manawenuz";
+     repo = "btest-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ltePF8HX46FDbdyq30u19FNVpIwPxhOo8AgNvKRzKHE=";
++    hash = "sha256-bS70knj5xUMj0zCoKUJLJDXMPOErH+yoyISlhbyhFIU=";
+   };
+ 
+-  cargoHash = "sha256-8AO7eTzZMzvNWcls3VXP0kPun/D5gsA1ih0FOqZ57R0=";
+-
+-  postPatch = ''
+-    # https://github.com/manawenuz/btest-rs/pull/1
+-    substituteInPlace Cargo.toml \
+-      --replace-fail "0.6.0" "${finalAttrs.version}"
+-  '';
++  cargoHash = "sha256-ydHr+4yKCzWbznwF6oWjn8S0dTkJqbV01j4p3ksT+60=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
