@@ -1,35 +1,40 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/92] vimPlugins.readline-vim: override license to vim
-Date: Tue, 19 May 2026 17:02:24 +0000
-Message-ID: <522003.patch.977ca5dbf037@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/92] vimPlugins.vim-snipmate: override license to mit
+Date: Tue, 19 May 2026 17:02:25 +0000
+Message-ID: <522003.patch.5faa6c918fb8@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/977ca5dbf037cbfdf64a423aee3d2d1fea6c299a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/5faa6c918fb85a19b6950443d6ad6a8960f56165
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 493de1de1988..aaf41b8bae49 100644
+index aaf41b8bae49..6d19db4b12e5 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -4004,6 +4004,12 @@ assertNoAdditions {
+@@ -5490,12 +5490,15 @@ assertNoAdditions {
      };
    });
  
-+  readline-vim = super.readline-vim.overrideAttrs (old: {
+-  vim-snipmate = super.vim-snipmate.overrideAttrs {
++  vim-snipmate = super.vim-snipmate.overrideAttrs (old: {
+     dependencies = with self; [
+       vim-addon-mw-utils
+       tlib_vim
+     ];
+-  };
 +    meta = old.meta // {
-+      license = lib.licenses.vim;
++      license = lib.licenses.mit;
 +    };
 +  });
-+
-   Recover-vim = super.Recover-vim.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.vim;
+ 
+   vim-speeddating = super.vim-speeddating.overrideAttrs (old: {
+     dependencies = [ self.vim-repeat ];
