@@ -1,52 +1,24 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-procps: 0.0.1-unstable-2026-05-13 -> 0.0.1-unstable-2026-05-17
-Date: Tue, 19 May 2026 21:50:37 +0000
-Message-ID: <522081.patch.b73dbe0a2cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <522081@nixpkgs.nixlore.dev>
-References: <522081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: 148.0.7778.167 -> 148.0.7778.178
+Date: Tue, 19 May 2026 21:50:51 +0000
+Message-ID: <522082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522081/commits/b73dbe0a2cd5c659d77dacd1ba15e3020f1d4845
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522082
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-procps/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #522071.
 
-diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
-index c04b5e21d987..cfc9f4725ee7 100644
---- a/pkgs/by-name/uu/uutils-procps/package.nix
-+++ b/pkgs/by-name/uu/uutils-procps/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-procps";
--  version = "0.0.1-unstable-2026-05-13";
-+  version = "0.0.1-unstable-2026-05-17";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "procps";
--    rev = "c0b901770156504d1a2021794d5375b7f35a2112";
--    hash = "sha256-1aB/xFZaB9mvjYsHud0wajpdXKVKFLIFfeb9vpJebFQ=";
-+    rev = "d688aee40781bcefb669979cfe858761c4fab240";
-+    hash = "sha256-z40wxe2iDArGdEqKiDm2a459DmWFF/vIO7zvwKxeuFo=";
-   };
- 
--  cargoHash = "sha256-fv7bgnbuhE2XKxb7ZKL2Vjt+mmrdqK6bSVKRBdTgoRE=";
-+  cargoHash = "sha256-uPq4IoVBb9qRYxD8nBLWpu62kdJpEc/XjlnvUzlzoR8=";
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
-@@ -49,6 +49,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=test_pgrep::test_pidfile"
-     # pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
-     "--skip=test_pgrep::test_pool_workqueue_release"
-+    # can't fetch user info in sandbox
-+    "--skip=test_w::test_option_short"
-   ];
- 
-   passthru.updateScript = nix-update-script {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522082
+base-commit: f58ee5f04eb76292db7ad4b36bd5e30bc8a702c9
