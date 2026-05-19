@@ -1,48 +1,65 @@
-From: "cedric-star" <cedric-star@users.noreply.github.com>
+From: "cedric-star" <cdrc.wnsch@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ap-visual-sorting: init at 1.0.0
-Date: Tue, 19 May 2026 15:05:32 +0000
-Message-ID: <521973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ap-visual-sorting: init at 1.0.0
+Date: Tue, 19 May 2026 15:05:33 +0000
+Message-ID: <521973.patch.b9423ddd625e@nixpkgs.nixlore.dev>
+In-Reply-To: <521973@nixpkgs.nixlore.dev>
+References: <521973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521973/commits/b9423ddd625e2e7c695a2c92c4578a533eeafa01
 X-GitHub-Login: cedric-star
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521973
-base-commit: 34af33b6345f3cbc524424808db12aaae0d530a6
+ pkgs/by-name/ap/ap-visual-sorting/package.nix | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/ap/ap-visual-sorting/package.nix
+
+diff --git a/pkgs/by-name/ap/ap-visual-sorting/package.nix b/pkgs/by-name/ap/ap-visual-sorting/package.nix
+new file mode 100644
+index 000000000000..353f8c376bb9
+--- /dev/null
++++ b/pkgs/by-name/ap/ap-visual-sorting/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  raylib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ap-visual-sorting";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "cedric-star";
++    repo = "ap-visual-sorting";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-SPUfhQD4i04W3Om/qhcDGSs0/0qzv5EyijU43EovyZo="; # placeholder
++  };
++
++  buildInputs = [ raylib ];
++
++  # Falls dein Makefile kein PREFIX/DESTDIR unterstützt:
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp MySorter $out/bin/ap-visual-sorting
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Visualize sorting algorithms written in C";
++    homepage = "https://github.com/cedric-star/ap-visual-sorting";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ]; # deinen GitHub-Namen hier, nach PR
++    mainProgram = "ap-visual-sorting";
++    platforms = lib.platforms.linux; # raylib hat Einschränkungen
++  };
++})
+\ No newline at end of file
