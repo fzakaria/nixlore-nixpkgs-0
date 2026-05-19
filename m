@@ -1,31 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openclaw: 2026.5.7 -> 2026.5.12
-Date: Tue, 19 May 2026 19:45:29 +0000
-Message-ID: <521248.c4491429031@nixpkgs.nixlore.dev>
-In-Reply-To: <521248@nixpkgs.nixlore.dev>
-References: <521248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] x265: fix i686 build
+Date: Tue, 19 May 2026 20:40:25 +0000
+Message-ID: <521388.c4491856674@nixpkgs.nixlore.dev>
+In-Reply-To: <521388@nixpkgs.nixlore.dev>
+References: <521388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248#issuecomment-4491429031
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521388#issuecomment-4491856674
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@trofi tested locally and seems good, but just waiting for your signoff on this, or let me know if I should just go ahead and send it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521248`
-Commit: `a679006f7e71e6e6d9403c503e6645d9076b13de`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- openclaw
-- pnpm-fixup-state-db
-- rolldown
-- tests.pnpm.pnpm-fixup-state-db
-- tests.pnpm.pnpm_11
+Btw, how did you notice this failure on staging? Is there a hydra staging jobset I'm not aware of, or are you locally checking staging for regressions? Also, are you specifically testing the i686 set, or is there some multilib depender of this package (perhaps steam?)?
