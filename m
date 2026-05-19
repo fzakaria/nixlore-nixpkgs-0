@@ -1,40 +1,92 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "blaobla" <blaobla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dataclass-factory: disable on python 3.14+
-Date: Tue, 19 May 2026 09:01:45 +0000
-Message-ID: <521865.c4486128405@nixpkgs.nixlore.dev>
-In-Reply-To: <521865@nixpkgs.nixlore.dev>
-References: <521865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/hysteria: init
+Date: Tue, 19 May 2026 09:07:19 +0000
+Message-ID: <521877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521865#issuecomment-4486128405
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521877
+X-GitHub-Login: blaobla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ✅] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 521865`
-Commit: [`3a74b374b58542a8421d12500e11cf5d9d599c8d`](https://github.com/NixOS/nixpkgs/commit/3a74b374b58542a8421d12500e11cf5d9d599c8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a74b374b58542a8421d12500e11cf5d9d599c8d..pull/521865/head))
-Merge: [`267ce28b5421359cc175bf6418fc2fda59b0bedd`](https://github.com/NixOS/nixpkgs/commit/267ce28b5421359cc175bf6418fc2fda59b0bedd)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26086794741
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
+## Description
+
+Add a new NixOS module for [Hysteria](https://github.com/apernet/hysteria), a powerful, lightning-fast proxy protocol.
+
+## Features
+
+- Systemd service management with proper hardening
+- Dedicated system user/group for security
+- Optional firewall port opening
+- Support for custom configuration file
+- TCP port 443 for ACME certificate verification
+- UDP port for Hysteria service (configurable)
+
+## Configuration example
+
+### hysteria.nix
+```nix
+services.hysteria = {
+  enable = true;
+  configFile = "./hysteria/config.yaml";
+  port = 8443;
+  openFirewall = true;
+};
+```
+### ./hysteria/config.yaml
+```yaml
+# listen: :8443 
+
+acme:
+  domains:
+    - your.domain.net 
+  email: your@email.com 
+  type: tls  # add this to apply acme by 443 port 
+
+auth:
+  type: password
+  password: Se7RAuFZ8Lzg 
+
+masquerade: 
+  type: proxy
+  proxy:
+    url: https://news.ycombinator.com/ 
+    rewriteHost: true
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/521877
+base-commit: 91083d997e37889a9780e0d63cc2b6e6f8c2f423
