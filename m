@@ -1,146 +1,65 @@
-From: "onatustun" <git@onatustun.com>
+From: "mmichie" <mmichie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bambuddy: init at 0.2.4.8
-Date: Tue, 19 May 2026 19:23:29 +0000
-Message-ID: <522032.patch.3df801383da4@nixpkgs.nixlore.dev>
-In-Reply-To: <522032@nixpkgs.nixlore.dev>
-References: <522032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chevron: init at 0.5.1
+Date: Tue, 19 May 2026 19:24:48 +0000
+Message-ID: <522033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522032/commits/3df801383da49249f6236e613a18de41ac1d2b11
-X-GitHub-Login: onatustun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522033
+X-GitHub-Login: mmichie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bambuddy/package.nix | 121 +++++++++++++++++++++++++++
- 1 file changed, 121 insertions(+)
- create mode 100644 pkgs/by-name/ba/bambuddy/package.nix
+Initial packaging of [chevron](https://github.com/shiprock/chevron) v0.5.1 ([crates.io](https://crates.io/crates/chevron/0.5.1)).
 
-diff --git a/pkgs/by-name/ba/bambuddy/package.nix b/pkgs/by-name/ba/bambuddy/package.nix
-new file mode 100644
-index 000000000000..f18e9781c66f
---- /dev/null
-+++ b/pkgs/by-name/ba/bambuddy/package.nix
-@@ -0,0 +1,121 @@
-+{
-+  fetchFromGitHub,
-+  buildNpmPackage,
-+  python3,
-+  stdenv,
-+  makeWrapper,
-+  lib,
-+  ffmpeg,
-+}:
-+let
-+  version = "0.2.4.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "maziggy";
-+    repo = "bambuddy";
-+    tag = "v${version}";
-+    hash = "sha256-6qeIidvi62NUok7I9UQ8DblT0/Wscju4FMnVuPXzMdM=";
-+  };
-+
-+  frontend = buildNpmPackage {
-+    pname = "bambuddy-frontend";
-+    inherit version src;
-+
-+    sourceRoot = "${src.name}/frontend";
-+    npmDepsHash = "sha256-/22FkXus5f3wYivyadZWU6ZKPYFLF8xA8mkVGxvdXm0=";
-+
-+    preBuild = "chmod -R u+w ../static";
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -r ../static/. $out/
-+
-+      runHook postInstall
-+    '';
-+  };
-+
-+  # https://github.com/maziggy/bambuddy/blob/main/requirements.txt
-+  python = python3.withPackages (
-+    ps: with ps; [
-+      aiofiles
-+      aioftp
-+      aiosqlite
-+      asyncpg
-+      asyncssh
-+      bcrypt
-+      cryptography
-+      curl-cffi
-+      defusedxml
-+      fastapi
-+      fast-simplification
-+      greenlet
-+      httpx
-+      ldap3
-+      lxml
-+      matplotlib
-+      networkx
-+      numpy
-+      opencv4
-+      openpyxl
-+      paho-mqtt
-+      passlib
-+      pillow
-+      psutil
-+      pydantic
-+      pydantic-settings
-+      pyftpdlib
-+      pyjwt
-+      pyopenssl
-+      pyotp
-+      python-multipart
-+      pywebpush
-+      qrcode
-+      reportlab
-+      sqlalchemy
-+      trimesh
-+      uvicorn
-+      websockets
-+    ]
-+  );
-+in
-+stdenv.mkDerivation {
-+  pname = "bambuddy";
-+  inherit version src;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/bambuddy
-+    cp -r . $out/lib/bambuddy/
-+
-+    rm -rf $out/lib/bambuddy/static
-+    ln -s ${frontend} $out/lib/bambuddy/static
-+
-+    mkdir -p $out/bin
-+
-+    makeWrapper ${lib.getExe' python "uvicorn"} $out/bin/bambuddy \
-+      --chdir "$out/lib/bambuddy" \
-+      --prefix PYTHONPATH : "$out/lib/bambuddy" \
-+      --prefix PATH : ${ffmpeg}/bin \
-+      --add-flags "backend.app.main:app"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Self-hosted command center for Bambu Lab";
-+    homepage = "https://bambuddy.cool/";
-+    changelog = "https://github.com/maziggy/bambuddy/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ onatustun ];
-+    mainProgram = "bambuddy";
-+    platforms = with lib.platforms; linux ++ darwin;
-+  };
-+}
+Chevron is a fast, single-binary CLI that renders powerline-styled terminal segments for shell prompts (zsh, bash, fish via `chevron init <shell>`, or as Starship custom modules) and tmux window titles. It uses libgit2 directly via the `git2` crate rather than shelling out to git so prompts redraw in sub-millisecond time. Subcommands include `path`, `git`, `tmux-title`, `prompt`, `init`, `health`, and `weather`.
+
+Built from the v0.5.1 release tag via `fetchFromGitHub`; full unit + integration test suite (283 lib + 42 CLI tests) runs and passes during `cargoCheckHook` on both tested platforms below. The package uses `buildNoDefaultFeatures = true` plus the `banner` and `weather` features so the system `libgit2` is linked instead of the vendored copy that ships in chevron's default feature set — matches the nixpkgs convention used by `cargo-release`, `debase`, and other git2-using Rust packages. Upstream (which I author) added the `vendored-libgit2` feature gate in 0.5.1 specifically so distro packagers can opt out cleanly.
+
+## `nixpkgs-review` result
+```
+Commit: 5b17b005643fbe8e3206dcc680904709d23137a0
+
+aarch64-darwin
+  1 package built:
+    - chevron
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux (native on a separate Ubuntu host; binary dynamically links nixpkgs libgit2 1.9.3)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin (binary dynamically links nixpkgs libgit2 1.9.3)
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests` (`testers.testVersion`).
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+## Automation/AI disclosure
+
+Per the [automation/AI policy]: the packaging scaffolding (`package.nix`, maintainer entry) and this PR body were drafted with Claude Code (Claude Opus 4.7) under my review. I'm the upstream author of chevron itself, built `nix-build -A chevron` on aarch64-darwin and a native build on x86_64-linux (Ubuntu, fresh clone of this branch), ran `nixpkgs-review rev HEAD` against a clean nixpkgs checkout (report above), verified `./result/bin/chevron` runs correctly and links the nixpkgs libgit2 (not vendored) on both platforms, and reviewed the final diff. The commit carries the required `Assisted-by: Claude Code:claude-opus-4.7` trailer.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522033
+base-commit: 89bd4efcc1560dd8ee8e4562f3cf768b23be8513
