@@ -1,15 +1,25 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] furmark: 2.3.0.0 -> 2.10.2
-Date: Mon, 18 May 2026 23:35:55 +0000
-Message-ID: <518580.c4483149852@nixpkgs.nixlore.dev>
-In-Reply-To: <518580@nixpkgs.nixlore.dev>
-References: <518580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geph, gephgui-wry: support aarch64 and darwin
+Date: Tue, 19 May 2026 00:29:06 +0000
+Message-ID: <518718.rc3262968101@nixpkgs.nixlore.dev>
+In-Reply-To: <518718.patch.4fb22c47351a@nixpkgs.nixlore.dev>
+References: <518718@nixpkgs.nixlore.dev> <518718.patch.4fb22c47351a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518580#issuecomment-4483149852
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518718#discussion_r3262968101
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it works fine on GNOME + RX7800XT 😕, tried both VK/GL and with/out fullscreen.
+> diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
+> @@ -74,9 +81,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "--skip=tests::test_blind_sign"
+>      "--skip=tests::test_generate_secret_key"
+>      "--skip=tests::ping_pong"
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    "--skip=tests::test_successful_ping"
+> +    "--skip=tests::test_failed_ping"
+
+Add a comment here on why these are disabled.
