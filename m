@@ -1,50 +1,45 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plezy: 2.0.0 -> 2.1.0
-Date: Tue, 19 May 2026 20:24:09 +0000
-Message-ID: <522050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plezy: fix update script
+Date: Tue, 19 May 2026 20:24:10 +0000
+Message-ID: <522050.patch.0c0b64265744@nixpkgs.nixlore.dev>
+In-Reply-To: <522050@nixpkgs.nixlore.dev>
+References: <522050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522050/commits/0c0b642657446a026cbf4823030066ac448ee75b
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/edde746/plezy/releases/tag/2.1.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522050
-base-commit: 13333858f0b8f652ed1d4127336faa4ed0da6c11
+ pkgs/by-name/pl/plezy/replace-sentry-fork.patch | 2 +-
+ pkgs/by-name/pl/plezy/update.sh                 | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pl/plezy/replace-sentry-fork.patch b/pkgs/by-name/pl/plezy/replace-sentry-fork.patch
+index 7ea9482ccebf..36931c997186 100644
+--- a/pkgs/by-name/pl/plezy/replace-sentry-fork.patch
++++ b/pkgs/by-name/pl/plezy/replace-sentry-fork.patch
+@@ -3,7 +3,7 @@
+ @@ -56,11 +56,7 @@
+      git:
+        url: https://github.com/edde746/background_downloader
+-       ref: 1f42690
++       ref: 4c965996210e408465e3c8b66e63ab4a659a62f9
+ -  sentry_flutter:
+ -    git:
+ -      url: https://github.com/edde746/sentry-dart
+diff --git a/pkgs/by-name/pl/plezy/update.sh b/pkgs/by-name/pl/plezy/update.sh
+index c7734d7b5353..4b9cb35c7572 100755
+--- a/pkgs/by-name/pl/plezy/update.sh
++++ b/pkgs/by-name/pl/plezy/update.sh
+@@ -35,7 +35,7 @@ patch -d "$workdir" -p1 < "$ROOT/replace-sentry-fork.patch"
+ 
+ export PUB_CACHE="$workdir/.pub-cache"
+ flutter --no-version-check config --no-analytics >/dev/null
+-flutter --no-version-check pub --directory "$workdir" get
++(cd "$workdir" && flutter --no-version-check pub get)
+ 
+ yq eval --output-format=json --prettyPrint "$workdir/pubspec.lock" > "$ROOT/pubspec.lock.json"
+ 
