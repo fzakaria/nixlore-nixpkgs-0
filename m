@@ -1,15 +1,23 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: init at 1.0.0
-Date: Tue, 19 May 2026 20:38:50 +0000
-Message-ID: <522045.c4491844334@nixpkgs.nixlore.dev>
-In-Reply-To: <522045@nixpkgs.nixlore.dev>
-References: <522045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chevron: init at 0.5.1
+Date: Tue, 19 May 2026 20:46:03 +0000
+Message-ID: <522033.c4491899114@nixpkgs.nixlore.dev>
+In-Reply-To: <522033@nixpkgs.nixlore.dev>
+References: <522033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522045#issuecomment-4491844334
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522033#issuecomment-4491899114
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Atm, I don't have an interest in being a maintainer for antigravity-cli (I wasn't much of an active one for gemini either), but wishing best of times to anyone else!
+This seems to not be in line with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), specifically [pkgs/Quick Start to Adding a Package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package):
+
+> - Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
+
+and
+
+> - How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. 
+
+seeing as upstream is primarily developed by you, has no stars, has no issues/pull requests from users and is only 3 months old. Of course, given that you've packaged a flake, anyone can still use the program even without it being in nixpkgs.
