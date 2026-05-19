@@ -1,15 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] helium: init at 0.12.3.1
-Date: Tue, 19 May 2026 09:19:10 +0000
-Message-ID: <521873.c4486277284@nixpkgs.nixlore.dev>
-In-Reply-To: <521873@nixpkgs.nixlore.dev>
-References: <521873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cvxpy: 1.8.2 -> 1.9.0
+Date: Tue, 19 May 2026 09:19:26 +0000
+Message-ID: <521848.merged.1779182366@nixpkgs.nixlore.dev>
+In-Reply-To: <521848@nixpkgs.nixlore.dev>
+References: <521848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521873#issuecomment-4486277284
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521848
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/498572
+Merged into master as 7befee7cef802d5443a80ed26e3eca894a475d88.
