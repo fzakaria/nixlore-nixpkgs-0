@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541pp: 0.21.0 -> 0.21.1
-Date: Tue, 19 May 2026 14:17:24 +0000
-Message-ID: <521955.patch.397d6f55a8ae@nixpkgs.nixlore.dev>
-In-Reply-To: <521955@nixpkgs.nixlore.dev>
-References: <521955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wesnoth: simplified wrapping
+Date: Tue, 19 May 2026 14:19:49 +0000
+Message-ID: <521733.c4488694640@nixpkgs.nixlore.dev>
+In-Reply-To: <521733@nixpkgs.nixlore.dev>
+References: <521733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521955/commits/397d6f55a8ae983d4be263e922eeb6331f2a4a6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521733#issuecomment-4488694640
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open62541pp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Your original PR wouldn't even have evaluated, as was pointed out by mdaniels already, which made me highly doubtful you tested it before opening the PR.
 
-diff --git a/pkgs/by-name/op/open62541pp/package.nix b/pkgs/by-name/op/open62541pp/package.nix
-index d69e992e0064..2da4c9641eba 100644
---- a/pkgs/by-name/op/open62541pp/package.nix
-+++ b/pkgs/by-name/op/open62541pp/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541pp";
--  version = "0.21.0";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "open62541pp";
-     repo = "open62541pp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mxrAJjOwRZ85zy6zE0P4z+ToTK3goRZv0xKimUjA69M=";
-+    hash = "sha256-BYRPHkRG2b/k1vVyOIRK1UH7MRxEpui5YTPfdO3Wx+Y=";
-   };
- 
-   cmakeFlags = [
+I have now built the PR, and indeed, the binary wrapper appears sufficient as it does not change the argv0 path by default and thus allows app bundle detection.
+A symlink does not work, as argv0 points to the symlink location (which was the reason we went with the `open` script originally).
+
+I wonder if this generally applies for all Cocoa app bundle lookup functions, if so there are a few other places where we can replace similar scripts with a binary wrapper instead. Nice catch, and I apologize for my allegations.
