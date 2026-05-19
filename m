@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] furmark: 2.3.0.0 -> 2.10.2
-Date: Tue, 19 May 2026 11:05:59 +0000
-Message-ID: <518580.merged.1779188759@nixpkgs.nixlore.dev>
-In-Reply-To: <518580@nixpkgs.nixlore.dev>
-References: <518580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lpd8editor: 0.0.16 -> 0.0.18
+Date: Tue, 19 May 2026 13:23:28 +0000
+Message-ID: <518695.r4319335178@nixpkgs.nixlore.dev>
+In-Reply-To: <518695@nixpkgs.nixlore.dev>
+References: <518695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518580
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518695#pullrequestreview-4319335178
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 489e18c60c1f2b26014b652abac918910c19cd5f.
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
