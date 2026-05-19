@@ -1,16 +1,15 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysdl3: allow update script to update docfiles
-Date: Mon, 18 May 2026 23:50:52 +0000
-Message-ID: <516273.c4483225800@nixpkgs.nixlore.dev>
-In-Reply-To: <516273@nixpkgs.nixlore.dev>
-References: <516273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.21.0 -> 7.22.0
+Date: Tue, 19 May 2026 00:53:01 +0000
+Message-ID: <516149.c4483514087@nixpkgs.nixlore.dev>
+In-Reply-To: <516149@nixpkgs.nixlore.dev>
+References: <516149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516273#issuecomment-4483225800
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516149#issuecomment-4483514087
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a commit to update the currently out-of-date dochashes, separate for now because it makes testing the bot a bit easier.
-I can merge it into the `allow update script to update docfiles` commit later if desired.
+Resolved conflict and posted here: https://github.com/NixOS/nixpkgs/pull/521776
