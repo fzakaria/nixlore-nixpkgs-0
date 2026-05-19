@@ -1,40 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: add more comments
-Date: Tue, 19 May 2026 23:01:47 +0000
-Message-ID: <522098.patch.a2e0ad9430bb@nixpkgs.nixlore.dev>
-In-Reply-To: <522098@nixpkgs.nixlore.dev>
-References: <522098@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos-enter:_unset_HOSTNAME_and_NIX=5FREMOTE_to?= =?utf-8?q?_not_confuse_system_or_u=E2=80=A6?=
+Date: Tue, 19 May 2026 23:05:28 +0000
+Message-ID: <522097.r4323942090@nixpkgs.nixlore.dev>
+In-Reply-To: <522097@nixpkgs.nixlore.dev>
+References: <522097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522098/commits/a2e0ad9430bbb6ecb823b998a3572e19b848f07a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522097#pullrequestreview-4323942090
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podman/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index 09457c55c8a7..9090f58fae0d 100644
---- a/pkgs/by-name/po/podman/package.nix
-+++ b/pkgs/by-name/po/podman/package.nix
-@@ -181,12 +181,12 @@ buildGoModule (finalAttrs: {
-           gvproxy
-         ]
-         ++ lib.optionals stdenv.hostPlatform.isLinux [
--          aardvark-dns
-+          aardvark-dns # dns
-           catatonit # added here for the pause image and also set in `containersConf` for `init_path`
--          netavark
--          passt
--          conmon
--          crun
-+          netavark # networking
-+          passt # rootless networking
-+          conmon # runtime monitor
-+          crun # runtime
-         ]
-         ++ extraRuntimes;
-     };
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
