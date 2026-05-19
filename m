@@ -1,15 +1,15 @@
 From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alvr: add patch to make alvr work with steam bubblewrap
-Date: Tue, 19 May 2026 15:08:26 +0000
-Message-ID: <508409.c4489145089@nixpkgs.nixlore.dev>
-In-Reply-To: <508409@nixpkgs.nixlore.dev>
-References: <508409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alvr: use ffmpeg_6 with patches from alvr source
+Date: Tue, 19 May 2026 15:09:16 +0000
+Message-ID: <508407.c4489152412@nixpkgs.nixlore.dev>
+In-Reply-To: <508407@nixpkgs.nixlore.dev>
+References: <508407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508409#issuecomment-4489145089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508407#issuecomment-4489152412
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 can you please re-review this?
+Can we get this merged, until ALVR cuts a stable release with ffmpeg8?
