@@ -1,23 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] revert stale review removal
-Date: Tue, 19 May 2026 08:22:33 +0000
-Message-ID: <521723.c4485805459@nixpkgs.nixlore.dev>
-In-Reply-To: <521723@nixpkgs.nixlore.dev>
-References: <521723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.51 -> 0.0.52
+Date: Tue, 19 May 2026 08:23:11 +0000
+Message-ID: <521857.c4485810055@nixpkgs.nixlore.dev>
+In-Reply-To: <521857@nixpkgs.nixlore.dev>
+References: <521857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521723#issuecomment-4485805459
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521857#issuecomment-4485810055
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't take it personally, it's not a value judgement.
+## `nixpkgs-review` result
 
-Yep, I'm completely fine with reverting. I'm just asking because I'm not very familiar with the procedure.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Any fix can be based on a re-apply or a rework, as appropriate. No need for conflicts.
-> 
-> If team re-requests truly are a separate long standing issue, and there are no other issues identified, then we could also consider a re-apply without a fix, which would conflict _if_ a fix was developed without this applied.
+Command: `nixpkgs-review pr 521857`
+Commit: `e2463734b17bf4bfba993fb4a2bd671f4987d3ed`
 
-Right, in the meantime I'll take my time diagnosing the team re-request problem. Thanks for reverting this to reduce the blast radius.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandbox-runtime
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandbox-runtime
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sandbox-runtime
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sandbox-runtime
