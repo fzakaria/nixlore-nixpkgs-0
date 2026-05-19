@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.mkTclDerivation: enable stubs by default
-Date: Sat, 16 May 2026 17:26:02 +0000
-Message-ID: <497492.c4467603617@nixpkgs.nixlore.dev>
-In-Reply-To: <497492@nixpkgs.nixlore.dev>
-References: <497492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] maven: 3.9.12 -> 3.9.16
+Date: Tue, 19 May 2026 07:32:53 +0000
+Message-ID: <497416.r4316737164@nixpkgs.nixlore.dev>
+In-Reply-To: <497416@nixpkgs.nixlore.dev>
+References: <497416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497492#issuecomment-4467603617
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416#pullrequestreview-4316737164
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My reasoning was that most configure scripts (autotools and TEA in particular) ignore unknown arguments, and in the other case one can set `addTclConfigureFlags = false` (since by default other arguments are added as well)
+Approved.
+
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
