@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gguf: 9101 -> 9222
-Date: Tue, 19 May 2026 09:18:51 +0000
-Message-ID: <521881.patch.d795c3c57435@nixpkgs.nixlore.dev>
-In-Reply-To: <521881@nixpkgs.nixlore.dev>
-References: <521881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] helium: init at 0.12.3.1
+Date: Tue, 19 May 2026 09:19:10 +0000
+Message-ID: <521873.c4486277284@nixpkgs.nixlore.dev>
+In-Reply-To: <521873@nixpkgs.nixlore.dev>
+References: <521873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521881/commits/d795c3c57435dd3071c97a1c607bd53c0a527b66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521873#issuecomment-4486277284
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gguf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gguf/default.nix b/pkgs/development/python-modules/gguf/default.nix
-index 8a3fcd81928e..d4a4e30e0bf6 100644
---- a/pkgs/development/python-modules/gguf/default.nix
-+++ b/pkgs/development/python-modules/gguf/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gguf";
--  version = "9101";
-+  version = "9222";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-dQ0KsUsiTYJXtWuU16yTbHiyWCspw5WofQVjvrY2OVc=";
-+    hash = "sha256-LIGtXaO53Y3Ze0x6uevb2vzcKHbyj2o/8ZHvyZ22uo4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/gguf-py";
+Duplicate of https://github.com/NixOS/nixpkgs/pull/498572
