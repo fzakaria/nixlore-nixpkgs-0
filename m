@@ -1,71 +1,26 @@
-From: "Maevi" <me@maevi.net>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subunit: 1.4.5 -> 1.4.6
-Date: Tue, 19 May 2026 12:09:27 +0000
-Message-ID: <521913.patch.9f677545c91d@nixpkgs.nixlore.dev>
-In-Reply-To: <521913@nixpkgs.nixlore.dev>
-References: <521913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: use `installFonts` hook
+Date: Tue, 19 May 2026 12:10:18 +0000
+Message-ID: <521778.c4487571036@nixpkgs.nixlore.dev>
+In-Reply-To: <521778@nixpkgs.nixlore.dev>
+References: <521778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521913/commits/9f677545c91d129167101cd48c0f28b5954c1671
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521778#issuecomment-4487571036
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/subunit/package.nix                 |  4 ++--
- pkgs/development/python-modules/subunit/default.nix | 10 ++++++----
- 2 files changed, 8 insertions(+), 6 deletions(-)
+> ```
+> ├── +++ result-remote/share
+> │ │   --- result-local/share/fonts
+> │ ├── +++ result-remote/share/fonts
+> │ │ ├── file list
+> │ │ │ @@ -1,2 +1 @@
+> │ │ │ -TTF
+> │ │ │ -woff2
+> │ │ │ +truetype
+> ```
 
-diff --git a/pkgs/by-name/su/subunit/package.nix b/pkgs/by-name/su/subunit/package.nix
-index 4d5a762858e1..73c6735484e3 100644
---- a/pkgs/by-name/su/subunit/package.nix
-+++ b/pkgs/by-name/su/subunit/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "subunit";
--  version = "1.4.5";
-+  version = "1.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "testing-cabal";
-     repo = "subunit";
-     tag = finalAttrs.version;
--    hash = "sha256-yM5mlYV7KyPRzPhnbDYBFLn4uiwxFFEotX2r6KcKAwA=";
-+    hash = "sha256-vV/mmVruUH2siyOZOYiEQhjFgQ+xyS1EEbx5SS3Y5tA=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/python-modules/subunit/default.nix b/pkgs/development/python-modules/subunit/default.nix
-index 5c72895951c4..810b053d2b00 100644
---- a/pkgs/development/python-modules/subunit/default.nix
-+++ b/pkgs/development/python-modules/subunit/default.nix
-@@ -11,6 +11,7 @@
-   hypothesis,
-   iso8601,
-   pytestCheckHook,
-+  pyyaml,
-   setuptools,
-   testscenarios,
-   testtools,
-@@ -50,14 +51,15 @@ buildPythonPackage {
-     hypothesis
-     fixtures
-     pytestCheckHook
-+    pyyaml
-   ];
- 
--  enabledTestPaths = [ "python/subunit" ];
-+  enabledTestPaths = [ "python/tests" ];
- 
-   disabledTestPaths = [
-     # these tests require testtools and don't work with pytest
--    "python/subunit/tests/test_output_filter.py"
--    "python/subunit/tests/test_test_protocol.py"
--    "python/subunit/tests/test_test_protocol2.py"
-+    "python/tests/test_output_filter.py"
-+    "python/tests/test_test_protocol.py"
-+    "python/tests/test_test_protocol2.py"
-   ];
- }
+If you dont mind, can I ask what tool you used to generate this?
