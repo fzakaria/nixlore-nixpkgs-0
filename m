@@ -1,19 +1,15 @@
-From: "nwjsmith" <nwjsmith@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.17.3 -> 0.17.4
-Date: Tue, 19 May 2026 13:05:15 +0000
-Message-ID: <521806.r4319174893@nixpkgs.nixlore.dev>
-In-Reply-To: <521806@nixpkgs.nixlore.dev>
-References: <521806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.donut-shellcode: clear executable-stack flag
+Date: Tue, 19 May 2026 13:05:47 +0000
+Message-ID: <521863.c4488031049@nixpkgs.nixlore.dev>
+In-Reply-To: <521863@nixpkgs.nixlore.dev>
+References: <521863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521806#pullrequestreview-4319174893
-X-GitHub-Login: nwjsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521863#issuecomment-4488031049
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
+To make it work on `aarch64-linux` it needs a patch. I got it working, but the patch is too invasive, so I'll just leave it as an `x86_64-linux` fix instead.
