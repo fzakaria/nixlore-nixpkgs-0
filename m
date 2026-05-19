@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.robotframework-seleniumlibrary: 6.8.0 -> 6.9.0
-Date: Tue, 19 May 2026 18:27:49 +0000
-Message-ID: <521664.merged.1779215269@nixpkgs.nixlore.dev>
-In-Reply-To: <521664@nixpkgs.nixlore.dev>
-References: <521664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misconfig-mapper: 1.16.0 -> 1.17.0
+Date: Tue, 19 May 2026 18:27:53 +0000
+Message-ID: <521948.r4321938703@nixpkgs.nixlore.dev>
+In-Reply-To: <521948@nixpkgs.nixlore.dev>
+References: <521948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521664
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521948#pullrequestreview-4321938703
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a77604a3ce5580ed9388d49c8bc92e224ba6e1eb.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
