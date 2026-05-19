@@ -1,27 +1,27 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] veloren: fixed to support darwin
-Date: Tue, 19 May 2026 20:50:24 +0000
-Message-ID: <521756.rc3269537524@nixpkgs.nixlore.dev>
-In-Reply-To: <521756.rc3269480119@nixpkgs.nixlore.dev>
-References: <521756@nixpkgs.nixlore.dev> <521756.rc3269480119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
+Date: Tue, 19 May 2026 20:57:58 +0000
+Message-ID: <521906.rc3269579413@nixpkgs.nixlore.dev>
+In-Reply-To: <521906.patch.391d69d88051@nixpkgs.nixlore.dev>
+References: <521906@nixpkgs.nixlore.dev> <521906.patch.391d69d88051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521756#discussion_r3269537524
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906#discussion_r3269579413
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
-> @@ -45,29 +51,34 @@ rustPlatform.buildRustPackage {
+> diff --git a/pkgs/by-name/su/sunshine/package.nix b/pkgs/by-name/su/sunshine/package.nix
+> @@ -60,24 +63,48 @@
 > [...]
->      # Force vek to build in unstable mode
-> -    cat <<'EOF' | tee "$cargoDepsCopy"/*/vek-*/build.rs
-> -    fn main() {
-> -      println!("cargo:rustc-check-cfg=cfg(nightly)");
-> -      println!("cargo:rustc-cfg=nightly");
-> -    }
-> -    EOF
-> +    printf 'fn main() {\n  println!("cargo:rustc-check-cfg=cfg(nightly)");\n  println!("cargo:rustc-cfg=nightly");\n}\n' \
+>    stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+> +
+> +  # Upstream's cmake fetches a pre-built ffmpeg from LizardByte/build-deps at
+> +  # configure time. We can't do network I/O during the build, so fetch it via
+> +  # a fixed-output derivation and point cmake at it via FFMPEG_PREPARED_BINARIES.
+> +  # The tag must match the commit of the third-party/build-deps submodule pinned
+> +  # in the Sunshine release.
+> +  buildDepsTag = "v2026.516.30821";
 
-Are we okay with having this as a global configuration? I.E `CARGO_BUILD_RUSTFLAGS = "--cfg nightly --check-cfg=cfg(nightly)";`? Because I just dislike heredocs (brittle).
+Can't we use our ffmpeg?
