@@ -1,47 +1,21 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/suricata: add support for NFQUEUE packet capture mode
-Date: Tue, 19 May 2026 14:48:09 +0000
-Message-ID: <519957.c4488953875@nixpkgs.nixlore.dev>
-In-Reply-To: <519957@nixpkgs.nixlore.dev>
-References: <519957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-execute-time:build from github source, fix build system
+Date: Tue, 19 May 2026 14:48:31 +0000
+Message-ID: <519888.c4488957250@nixpkgs.nixlore.dev>
+In-Reply-To: <519888@nixpkgs.nixlore.dev>
+References: <519888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957#issuecomment-4488953875
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519888#issuecomment-4488957250
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+seems to work
+https://github.com/user-attachments/assets/bff42706-31ab-4e12-a8a3-91a782b49394
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 519957`
-Commit: [`dc8dc24032339f518293df59b23f9a9f3948290a`](https://github.com/NixOS/nixpkgs/commit/dc8dc24032339f518293df59b23f9a9f3948290a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc8dc24032339f518293df59b23f9a9f3948290a..pull/519957/head))
-Merge: [`f2ede6187dc1f6bbf9970c8d7a0487a8f7ecc92e`](https://github.com/NixOS/nixpkgs/commit/f2ede6187dc1f6bbf9970c8d7a0487a8f7ecc92e)
-
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26104720164
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+tested with
+```shell
+nix-shell -I nixpkgs=./. -p 'python3.withPackages (ps: with ps; [jupyter jupyterlab-execute-time ])' --run 'jupyter notebook'
+```
