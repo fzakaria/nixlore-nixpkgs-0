@@ -1,19 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.limnoria: 2026.5.8 -> 2026.12.4
-Date: Tue, 19 May 2026 23:41:31 +0000
-Message-ID: <520584.r4324103586@nixpkgs.nixlore.dev>
-In-Reply-To: <520584@nixpkgs.nixlore.dev>
-References: <520584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlivePackages.l3build: inject path to system texmf.cnf
+Date: Tue, 19 May 2026 23:52:51 +0000
+Message-ID: <521018.merged.1779234771@nixpkgs.nixlore.dev>
+In-Reply-To: <521018@nixpkgs.nixlore.dev>
+References: <521018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520584#pullrequestreview-4324103586
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521018
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Merged into master as 5a6d82aa43a9d2baf8974f516f2e42d7eacb8a8c.
