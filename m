@@ -1,50 +1,106 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] obelisk: migrate to by-name, modernize derivation
-Date: Tue, 19 May 2026 21:47:22 +0000
-Message-ID: <522078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] obelisk: migrate to by-name
+Date: Tue, 19 May 2026 21:47:23 +0000
+Message-ID: <522078.patch.fbf4cf257269@nixpkgs.nixlore.dev>
+In-Reply-To: <522078@nixpkgs.nixlore.dev>
+References: <522078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522078/commits/fbf4cf2572696c9ddf55751a44009ec415a2ba25
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR moves obelisk to pkgs/by-name/ob/obelisk/package.nix, updates it to the modern buildDunePackage (finalAttrs: { … }) style, and switches the fetcher to use tag and hash. The old menhir override in all-packages.nix is removed, with dependencies now scoped cleanly via with ocamlPackages; [ menhir ].
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522078
-base-commit: 97862508355a92d7c12958f32e18eb85742d3651
+ pkgs/by-name/ob/obelisk/package.nix           | 29 ++++++++++++++++++
+ .../tools/ocaml/obelisk/default.nix           | 30 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 29 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/ob/obelisk/package.nix
+ delete mode 100644 pkgs/development/tools/ocaml/obelisk/default.nix
+
+diff --git a/pkgs/by-name/ob/obelisk/package.nix b/pkgs/by-name/ob/obelisk/package.nix
+new file mode 100644
+index 000000000000..5b1d2fb1d24d
+--- /dev/null
++++ b/pkgs/by-name/ob/obelisk/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  fetchFromGitHub,
++  ocamlPackages,
++}:
++
++ocamlPackages.buildDunePackage rec {
++  pname = "obelisk";
++  version = "0.8.1";
++  src = fetchFromGitHub {
++    owner = "Lelio-Brun";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-JJ8k9/6awKZH87T9Ut8x/hlshiUI6sy2fZtY6x2dIIk=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = with ocamlPackages; [ menhir ];
++  buildInputs = with ocamlPackages; [ re ];
++
++  meta = {
++    description = "Simple tool which produces pretty-printed output from a Menhir parser file (.mly)";
++    mainProgram = "obelisk";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++    homepage = "https://github.com/Lelio-Brun/Obelisk";
++  };
++}
+diff --git a/pkgs/development/tools/ocaml/obelisk/default.nix b/pkgs/development/tools/ocaml/obelisk/default.nix
+deleted file mode 100644
+index 7a24d014a733..000000000000
+--- a/pkgs/development/tools/ocaml/obelisk/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  ocamlPackages,
+-  menhir,
+-}:
+-
+-ocamlPackages.buildDunePackage rec {
+-  pname = "obelisk";
+-  version = "0.8.1";
+-  src = fetchFromGitHub {
+-    owner = "Lelio-Brun";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-JJ8k9/6awKZH87T9Ut8x/hlshiUI6sy2fZtY6x2dIIk=";
+-  };
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [ menhir ];
+-  buildInputs = with ocamlPackages; [ re ];
+-
+-  meta = {
+-    description = "Simple tool which produces pretty-printed output from a Menhir parser file (.mly)";
+-    mainProgram = "obelisk";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.vbgl ];
+-    homepage = "https://github.com/Lelio-Brun/Obelisk";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5e551257992..4390e97a9eef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5750,8 +5750,6 @@ with pkgs;
+     sdk = true;
+   };
+ 
+-  obelisk = callPackage ../development/tools/ocaml/obelisk { menhir = ocamlPackages.menhir; };
+-
+   openai = with python3Packages; toPythonApplication openai;
+ 
+   openai-whisper = with python3.pkgs; toPythonApplication openai-whisper;
