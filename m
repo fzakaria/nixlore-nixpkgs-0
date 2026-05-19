@@ -1,15 +1,15 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbit-manage: init module
-Date: Mon, 18 May 2026 19:08:29 +0000
-Message-ID: <495731.c4481034370@nixpkgs.nixlore.dev>
-In-Reply-To: <495731@nixpkgs.nixlore.dev>
-References: <495731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 5.2.1 -> 5.4.1
+Date: Tue, 19 May 2026 03:38:22 +0000
+Message-ID: <495652.c4484184258@nixpkgs.nixlore.dev>
+In-Reply-To: <495652@nixpkgs.nixlore.dev>
+References: <495652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495731#issuecomment-4481034370
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495652#issuecomment-4484184258
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched back to using preStart and install since tmpfiles wasn't copying new changes when the file already existed. There doesn't seem to be a way to solve this with tmpfiles when reading through tmpfiles.d(5)
+Looks like this was already merged in https://github.com/NixOS/nixpkgs/pull/487781
