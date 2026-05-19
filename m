@@ -1,41 +1,33 @@
-From: "Terry Garcia" <terry@terryg.org>
+From: "Michael Roitzsch" <reactorcontrol@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] simplex-chat-desktop: add libnotify as a dependency
-Date: Tue, 19 May 2026 10:47:01 +0000
-Message-ID: <521895.patch.8e34acbb5d76@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] ollama: fix build on darwin
+Date: Tue, 19 May 2026 10:47:02 +0000
+Message-ID: <521895.patch.1b7b2be632b7@nixpkgs.nixlore.dev>
 In-Reply-To: <521895@nixpkgs.nixlore.dev>
 References: <521895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/8e34acbb5d7616dfe3e691f0c2912a57f7c553a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/1b7b2be632b7967f8431061349896e7ae13c698d
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without libnotify available in the AppImage's FHS environment, the app,
-on some systems, falls back to rendering its own in-window pop-ups
-instead of dispatching notifications via the system's
-org.freedesktop.Notifications service. Desktop environments like
-KDE Plasma ship their own notification server but do not pull in
-libnotify, leaving users with the fallback.
+remove test that fails due to sandboxing
 
-Resolves #479493
-
-(cherry picked from commit 0230dea7a732d61429db8c7b8c3ad76a9f8fe30e)
+(cherry picked from commit dd2c634af75c4d3a1252ccbd594164741316f652)
 ---
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ol/ollama/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 6ef16071d7a8..008c17992d87 100644
---- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
-+++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -33,6 +33,8 @@ in
- appimageTools.wrapType2 {
-   inherit pname version src;
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index e6bd8d35ebe9..734daa1a3611 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -209,6 +209,7 @@ goBuild (finalAttrs: {
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     rm ml/backend/ggml/ggml_test.go
+     rm ml/nn/pooling/pooling_test.go
++    rm model/models/nemotronh/model_omni_test.go
+   '';
  
-+  extraPkgs = pkgs: [ pkgs.libnotify ];
-+
-   extraBwrapArgs = [
-     "--setenv _JAVA_AWT_WM_NONREPARENTING 1"
-   ];
+   overrideModAttrs = (
