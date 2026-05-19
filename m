@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taisei: on darwin now!
-Date: Tue, 19 May 2026 21:28:25 +0000
-Message-ID: <521761.c4492202443@nixpkgs.nixlore.dev>
-In-Reply-To: <521761@nixpkgs.nixlore.dev>
-References: <521761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marimo: 0.21.1 -> 0.23.6
+Date: Tue, 19 May 2026 21:37:20 +0000
+Message-ID: <521675.merged.1779226640@nixpkgs.nixlore.dev>
+In-Reply-To: <521675@nixpkgs.nixlore.dev>
+References: <521675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#issuecomment-4492202443
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521675
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 The CI failing seems to be internal
+Merged into master as 0507f5b664ad7e6654300c8f98b0e47f5780b0f2.
