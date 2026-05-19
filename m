@@ -1,52 +1,44 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] flightgear: flightgear: 2024.1.5 -> 2024.1.6-rc1; modernization
-Date: Tue, 19 May 2026 20:29:41 +0000
-Message-ID: <522052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] simgear: 2024.1.5 -> 2024.1.6-rc1
+Date: Tue, 19 May 2026 20:29:42 +0000
+Message-ID: <522052.patch.91583234636b@nixpkgs.nixlore.dev>
+In-Reply-To: <522052@nixpkgs.nixlore.dev>
+References: <522052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522052/commits/91583234636bdea204b12339945e138cbc0fabf4
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- Bumped things to their latest versions (Flightgear seems to be on life-support so these little changes are nice to have while its in this state)
-- Moved to latest nixpkgs patterns, for minimal let blocks and no rec
-- Also holds changes to simgear
-- Apologies if the diffs are annoying to read here the structure changes make it difficult
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522052
-base-commit: a6209e3d627170b4b855d96bb9f4a97f5ea14418
+ pkgs/by-name/si/simgear/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/si/simgear/package.nix b/pkgs/by-name/si/simgear/package.nix
+index c7c0682e52fb..3ad9309f076f 100644
+--- a/pkgs/by-name/si/simgear/package.nix
++++ b/pkgs/by-name/si/simgear/package.nix
+@@ -27,18 +27,16 @@
+   curl,
+   c-ares,
+ }:
+-let
+-  version = "2024.1.5";
+-in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "simgear";
+-  inherit version;
++  version = "2024.1.6-rc1";
+ 
+   src = fetchFromGitLab {
+     owner = "flightgear";
+     repo = "simgear";
+     tag = finalAttrs.version;
+-    hash = "sha256-WONlVdfDWIcoj/UfcFA4Vw5edlgr0vlT/fjIPDti7fk=";
++    hash = "sha256-uj8yVJNjAsrO0ydL5xMVtRRqx+5mXZ60qrPW2BAHl0g=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
