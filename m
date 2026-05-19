@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rar2fs fails to build with fuse3
-Date: Tue, 19 May 2026 11:51:14 +0000
-Message-ID: <521908.c4487436731@nixpkgs.nixlore.dev>
-In-Reply-To: <521908@nixpkgs.nixlore.dev>
-References: <521908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebels-in-the-sky: 1.6.0 -> 1.6.1
+Date: Tue, 19 May 2026 11:52:29 +0000
+Message-ID: <521616.merged.1779191549@nixpkgs.nixlore.dev>
+In-Reply-To: <521616@nixpkgs.nixlore.dev>
+References: <521616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521908#issuecomment-4487436731
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521616
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it okay if rar2fs is dropped?
-
-Fine with me.
+Merged into master as 48c5bcd29e6d56cbe74d3170e6975be0a15e85ff.
