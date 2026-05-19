@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.censys: disable test_*_help on python 3.14+
-Date: Tue, 19 May 2026 18:34:32 +0000
-Message-ID: <521867.merged.1779215672@nixpkgs.nixlore.dev>
-In-Reply-To: <521867@nixpkgs.nixlore.dev>
-References: <521867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] accurse: init at 0.1.0-unstable-2025-02-16
+Date: Tue, 19 May 2026 18:37:15 +0000
+Message-ID: <521933.c4490883952@nixpkgs.nixlore.dev>
+In-Reply-To: <521933@nixpkgs.nixlore.dev>
+References: <521933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521867
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521933#issuecomment-4490883952
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fcf4df85e8bdaeb6d593b8dfe5e3135c30d39cb.
+now squash all package-related commits into one, they're not worth keeping
+
+may `git rebase -i` be with you :vulcan_salute:
