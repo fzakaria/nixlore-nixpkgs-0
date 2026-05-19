@@ -1,40 +1,23 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "MrSn0wy" <MrSn0wy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetchMinimal: allow downstream overrides
-Date: Tue, 19 May 2026 13:54:07 +0000
-Message-ID: <521148.c4488461956@nixpkgs.nixlore.dev>
-In-Reply-To: <521148@nixpkgs.nixlore.dev>
-References: <521148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: build and bundle lrclib-solver
+Date: Tue, 19 May 2026 14:11:29 +0000
+Message-ID: <521432.c4488617075@nixpkgs.nixlore.dev>
+In-Reply-To: <521432@nixpkgs.nixlore.dev>
+References: <521432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521148#issuecomment-4488461956
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432#issuecomment-4488617075
+X-GitHub-Login: MrSn0wy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @MrSn0wy I would appreciate it if you could test this with lyrics you wanted to upload at some point, if possible
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 521148`
-Commit: [`267e84e08b2e1eefaa9f796db1a9b3a8a0bcd279`](https://github.com/NixOS/nixpkgs/commit/267e84e08b2e1eefaa9f796db1a9b3a8a0bcd279) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/267e84e08b2e1eefaa9f796db1a9b3a8a0bcd279..pull/521148/head))
-Merge: [`8a02dcf497f89a5c4c156525db75b419d9bc9654`](https://github.com/NixOS/nixpkgs/commit/8a02dcf497f89a5c4c156525db75b419d9bc9654)
-
-Logs: https://github.com/ShadowRZ/nixpkgs-review-gha/actions/runs/26101576437
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Heya! Thanks for the ping, I tried uploading a lyric and it seems like it worked!
+```
+[ INFO  ] [  t_main  ] LRCLIB upload: step 1 (of 3) complete
+[ INFO  ] [  t_main  ] LRCLIB upload: step 2 (of 3) complete
+[ INFO  ] [  t_main  ] LRCLIB upload: step 3 (of 3) complete
+```
+I don't see it show up on the website yet, but it didn't give any errors so I think that it just takes a bit of time :P
