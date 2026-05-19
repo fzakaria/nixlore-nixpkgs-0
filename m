@@ -1,19 +1,15 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tasks-org: init at 15.14.2
-Date: Tue, 19 May 2026 14:46:05 +0000
-Message-ID: <518221.c4488933904@nixpkgs.nixlore.dev>
-In-Reply-To: <518221@nixpkgs.nixlore.dev>
-References: <518221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-feature-combinations: init at 0.0.52
+Date: Tue, 19 May 2026 16:26:38 +0000
+Message-ID: <518134.c4489834461@nixpkgs.nixlore.dev>
+In-Reply-To: <518134@nixpkgs.nixlore.dev>
+References: <518134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221#issuecomment-4488933904
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518134#issuecomment-4489834461
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not practical afaict, depends on android sdk and conveyor
-
-android studio and similar pkgs seem to use prebuilt
-
-desktop target is an alpha sidecar to an Android app
+@matthiasbeyer you seem to be [the maintainer of many `cargo-*` packages](https://search.nixos.org/packages?buckets={%22package_attr_set%22:[],%22package_license_set%22:[],%22package_maintainers_set%22:[%22Matthias+Beyer%22],%22package_teams_set%22:[],%22package_platforms%22:[]}&channel=unstable&query=cargo-#show=cargo-ui), you may be interested in this one
