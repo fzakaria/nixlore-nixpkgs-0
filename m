@@ -1,35 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/92] vimPlugins.zeavim-vim: override license to publicDomain
-Date: Tue, 19 May 2026 17:03:07 +0000
-Message-ID: <522003.patch.c3690cce4edc@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/92] vimPlugins.fastfold: override license to wtfpl
+Date: Tue, 19 May 2026 17:03:08 +0000
+Message-ID: <522003.patch.adcd15eba673@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/c3690cce4edce4ad36194d8489787fcf7ab0efc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/adcd15eba673001e679fc49b0257b967e79ac8dc
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 40cd7df32cf6..a9b032eae9ff 100644
+index a9b032eae9ff..638b164839f7 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -6115,6 +6115,12 @@ assertNoAdditions {
-     };
-   });
+@@ -1434,6 +1434,13 @@ assertNoAdditions {
+     dependencies = [ self.nui-nvim ];
+   };
  
-+  zeavim-vim = super.zeavim-vim.overrideAttrs (old: {
++  fastfold = super.fastfold.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.publicDomain;
++      # This plugin is under the license "Rien à Branler", which is a French translation of the WTFPL license.
++      license = lib.licenses.wtfpl;
 +    };
 +  });
 +
-   zenbones-nvim = super.zenbones-nvim.overrideAttrs {
-     checkInputs = with self; [
-       # Optional lush-nvim integration
+   faust-nvim = super.faust-nvim.overrideAttrs {
+     dependencies = with self; [
+       luasnip
