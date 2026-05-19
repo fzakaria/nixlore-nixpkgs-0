@@ -1,217 +1,247 @@
 From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: meshtasticd
-Date: Tue, 19 May 2026 14:11:37 +0000
-Message-ID: <521952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subunit: 1.4.5 -> 1.4.6
+Date: Tue, 19 May 2026 14:13:09 +0000
+Message-ID: <521913.c4488632649@nixpkgs.nixlore.dev>
+In-Reply-To: <521913@nixpkgs.nixlore.dev>
+References: <521913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521913#issuecomment-4488632649
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+`meshtasticd` fails to build even on master: #521952
 
-- Unstable (26.05)
+## `nixpkgs-review` result
 
-### Steps to reproduce
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`nix-build -A meshtasticd` on latest master
+Command: `nixpkgs-review pr 521913`
+Commit: `9f677545c91d129167101cd48c0f28b5954c1671`
 
-### Can Hydra reproduce this build failure?
+---
+### `x86_64-linux`
 
-Yes, Hydra can reproduce this build failure.
+  :x: 1 package failed to build:
 
-### Link to Hydra build job
+- meshtasticd
 
-https://hydra.nixos.org/build/329066261
+  :white_check_mark: 202 packages built:
 
-### Relevant log output
-```console
-Using udevCheckHook
-Using versionCheckHook
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/q6l5imdwmgbv8wcka8rbgnyw91rr5zpy-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-********************************************************************************
-If you like [36mPlatformIO[0m, please:
-- [36mstar[0m it on GitHub > [36mhttps://github.com/platformio/platformio-core[0m
-- [36mfollow[0m us on LinkedIn to stay up-to-date on the latest project news > [36mhttps://www.linkedin.com/company/platformio/[0m
-- [36mtry[0m PlatformIO IDE for embedded development > [36mhttps://platformio.org/platformio-ide[0m
-********************************************************************************
+- barbicanclient (python313Packages.python-barbicanclient)
+- barbicanclient.dist (python313Packages.python-barbicanclient.dist)
+- bashate
+- bashate.dist
+- glanceclient (python313Packages.python-glanceclient)
+- glanceclient.dist (python313Packages.python-glanceclient.dist)
+- heatclient (python313Packages.python-heatclient)
+- heatclient.dist (python313Packages.python-heatclient.dist)
+- html5validator
+- html5validator.dist
+- ironicclient (python313Packages.python-ironicclient)
+- ironicclient.dist (python313Packages.python-ironicclient.dist)
+- jenkins-job-builder (python313Packages.jenkins-job-builder)
+- jenkins-job-builder.dist (python313Packages.jenkins-job-builder.dist)
+- kolla
+- kolla.dist
+- magnumclient (python313Packages.python-magnumclient)
+- magnumclient.dist (python313Packages.python-magnumclient.dist)
+- manilaclient (python313Packages.python-manilaclient)
+- manilaclient.dist (python313Packages.python-manilaclient.dist)
+- mistralclient (python313Packages.python-mistralclient)
+- mistralclient.dist (python313Packages.python-mistralclient.dist)
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python313Packages.python-openstackclient.dist)
+- orcania
+- python313Packages.hacking
+- python313Packages.hacking.dist
+- python313Packages.keystoneauth1
+- python313Packages.keystoneauth1.dist
+- python313Packages.openstacksdk
+- python313Packages.openstacksdk.dist
+- python313Packages.openstacksdk.man
+- python313Packages.os-client-config
+- python313Packages.os-client-config.dist
+- python313Packages.osc-lib
+- python313Packages.osc-lib.dist
+- python313Packages.osc-placement
+- python313Packages.osc-placement.dist
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-concurrency.dist
+- python313Packages.oslo-config
+- python313Packages.oslo-config.dist
+- python313Packages.oslo-context
+- python313Packages.oslo-context.dist
+- python313Packages.oslo-db
+- python313Packages.oslo-db.dist
+- python313Packages.oslo-i18n
+- python313Packages.oslo-i18n.dist
+- python313Packages.oslo-log
+- python313Packages.oslo-log.dist
+- python313Packages.oslo-metrics
+- python313Packages.oslo-metrics.dist
+- python313Packages.oslo-serialization
+- python313Packages.oslo-serialization.dist
+- python313Packages.oslo-utils
+- python313Packages.oslo-utils.dist
+- python313Packages.oslotest
+- python313Packages.oslotest.dist
+- python313Packages.osprofiler
+- python313Packages.osprofiler.dist
+- python313Packages.pyghmi
+- python313Packages.pyghmi.dist
+- python313Packages.python-aodhclient
+- python313Packages.python-aodhclient.dist
+- python313Packages.python-cinderclient
+- python313Packages.python-cinderclient.dist
+- python313Packages.python-designateclient
+- python313Packages.python-designateclient.dist
+- python313Packages.python-jenkins
+- python313Packages.python-jenkins.dist
+- python313Packages.python-keystoneclient
+- python313Packages.python-keystoneclient.dist
+- python313Packages.python-novaclient
+- python313Packages.python-novaclient.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- python313Packages.python-otcextensions
+- python313Packages.python-otcextensions.dist
+- swiftclient (python313Packages.python-swiftclient)
+- swiftclient.dist (python313Packages.python-swiftclient.dist)
+- troveclient (python313Packages.python-troveclient)
+- troveclient.dist (python313Packages.python-troveclient.dist)
+- watcherclient (python313Packages.python-watcherclient)
+- watcherclient.dist (python313Packages.python-watcherclient.dist)
+- python313Packages.python-zaqarclient
+- python313Packages.python-zaqarclient.dist
+- zunclient (python313Packages.python-zunclient)
+- zunclient.dist (python313Packages.python-zunclient.dist)
+- python313Packages.reno
+- python313Packages.reno.dist
+- python313Packages.stestr
+- python313Packages.stestr.dist
+- python313Packages.stestrCheckHook
+- python313Packages.subunit
+- python313Packages.subunit.dist
+- python313Packages.tempest
+- python313Packages.tempest.dist
+- python313Packages.testrepository
+- python313Packages.testrepository.dist
+- python314Packages.hacking
+- python314Packages.hacking.dist
+- python314Packages.jenkins-job-builder
+- python314Packages.jenkins-job-builder.dist
+- python314Packages.keystoneauth1
+- python314Packages.keystoneauth1.dist
+- python314Packages.openstacksdk
+- python314Packages.openstacksdk.dist
+- python314Packages.openstacksdk.man
+- python314Packages.os-client-config
+- python314Packages.os-client-config.dist
+- python314Packages.osc-lib
+- python314Packages.osc-lib.dist
+- python314Packages.osc-placement
+- python314Packages.osc-placement.dist
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-concurrency.dist
+- python314Packages.oslo-config
+- python314Packages.oslo-config.dist
+- python314Packages.oslo-context
+- python314Packages.oslo-context.dist
+- python314Packages.oslo-db
+- python314Packages.oslo-db.dist
+- python314Packages.oslo-i18n
+- python314Packages.oslo-i18n.dist
+- python314Packages.oslo-log
+- python314Packages.oslo-log.dist
+- python314Packages.oslo-metrics
+- python314Packages.oslo-metrics.dist
+- python314Packages.oslo-serialization
+- python314Packages.oslo-serialization.dist
+- python314Packages.oslo-utils
+- python314Packages.oslo-utils.dist
+- python314Packages.oslotest
+- python314Packages.oslotest.dist
+- python314Packages.osprofiler
+- python314Packages.osprofiler.dist
+- python314Packages.pyghmi
+- python314Packages.pyghmi.dist
+- python314Packages.python-aodhclient
+- python314Packages.python-aodhclient.dist
+- python314Packages.python-barbicanclient
+- python314Packages.python-barbicanclient.dist
+- python314Packages.python-cinderclient
+- python314Packages.python-cinderclient.dist
+- python314Packages.python-designateclient
+- python314Packages.python-designateclient.dist
+- python314Packages.python-glanceclient
+- python314Packages.python-glanceclient.dist
+- python314Packages.python-heatclient
+- python314Packages.python-heatclient.dist
+- python314Packages.python-ironicclient
+- python314Packages.python-ironicclient.dist
+- python314Packages.python-jenkins
+- python314Packages.python-jenkins.dist
+- python314Packages.python-keystoneclient
+- python314Packages.python-keystoneclient.dist
+- python314Packages.python-magnumclient
+- python314Packages.python-magnumclient.dist
+- python314Packages.python-manilaclient
+- python314Packages.python-manilaclient.dist
+- python314Packages.python-mistralclient
+- python314Packages.python-mistralclient.dist
+- python314Packages.python-neutronclient
+- python314Packages.python-neutronclient.dist
+- python314Packages.python-novaclient
+- python314Packages.python-novaclient.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+- python314Packages.python-openstackclient
+- python314Packages.python-openstackclient.dist
+- python314Packages.python-otcextensions
+- python314Packages.python-otcextensions.dist
+- python314Packages.python-swiftclient
+- python314Packages.python-swiftclient.dist
+- python314Packages.python-troveclient
+- python314Packages.python-troveclient.dist
+- python314Packages.python-watcherclient
+- python314Packages.python-watcherclient.dist
+- python314Packages.python-zaqarclient
+- python314Packages.python-zaqarclient.dist
+- python314Packages.python-zunclient
+- python314Packages.python-zunclient.dist
+- python314Packages.reno
+- python314Packages.reno.dist
+- python314Packages.stestr
+- python314Packages.stestr.dist
+- python314Packages.stestrCheckHook
+- python314Packages.subunit
+- python314Packages.subunit.dist
+- python314Packages.tempest
+- python314Packages.tempest.dist
+- python314Packages.testrepository
+- python314Packages.testrepository.dist
+- reno
+- reno.dist
+- subunit
+- ulfius
+- yder
 
-Processing [36m[1mnative-tft[0m (board: cross_platform; platform: 
-https://github.com/meshtastic/platform-native/archive/f566d364204416cdbf298e349213f7d551f793d9.zip; framework: arduino)
-[1m--------------------------------------------------------------------------------[0m
-Library Manager: Installing [36mhttps://github.com/meshtastic/ArduinoThread/archive/b841b0415721f1341ea41cccfb4adccfaf951567.zip[0m
-Library Manager: [31mError: Please read https://bit.ly/package-manager-ioerror[0m
-[31mConnectionError: Traceback (most recent call last):
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/connection.py", line 204, in _new_conn
-    sock = connection.create_connection(
-        (self._dns_host, self.port),
-    ...<2 lines>...
-        socket_options=self.socket_options,
-    )
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
-    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
-               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/0r6k8xa2kgqyp3r4v2w7yrb80ma2iawm-python3-3.13.12/lib/python3.13/socket.py", line 977, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -3] Temporary failure in name resolution
+---
 
-The above exception was the direct cause of the following exception:
+Error logs: `x86_64-linux`
 
-Traceback (most recent call last):
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/connectionpool.py", line 787, in urlopen
-    response = self._make_request(
-        conn,
-    ...<10 lines>...
-        **response_kw,
-    )
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/connectionpool.py", line 488, in _make_request
-    raise new_e
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/connectionpool.py", line 464, in _make_request
-    self._validate_conn(conn)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
-    conn.connect()
-    ~~~~~~~~~~~~^^
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/connection.py", line 759, in connect
-    self.sock = sock = self._new_conn()
-                       ~~~~~~~~~~~~~~^^
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/connection.py", line 211, in _new_conn
-    raise NameResolutionError(self.host, self, e) from e
-urllib3.exceptions.NameResolutionError: HTTPSConnection(host='github.com', port=443): Failed to resolve 'github.com' ([Errno -3] Temporary failure in name resolution)
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/nix/store/fc8jd38a9lyk1pn464lpl8kp258rxwsl-python3.13-requests-2.33.1/lib/python3.13/site-packages/requests/adapters.py", line 645, in send
-    resp = conn.urlopen(
-        method=request.method,
-    ...<9 lines>...
-        chunked=chunked,
-    )
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/connectionpool.py", line 841, in urlopen
-    retries = retries.increment(
-        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
-    )
-  File "/nix/store/m3b3zqvq696wzmrn0w1ddba5zyz3p4ab-python3.13-urllib3-2.6.3/lib/python3.13/site-packages/urllib3/util/retry.py", line 535, in increment
-    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /meshtastic/ArduinoThread/archive/b841b0415721f1341ea41cccfb4adccfaf951567.zip (Caused by NameResolutionError("HTTPSConnection(host='github.com', port=443): Failed to resolve 'github.com' ([Errno -3] Temporary failure in name resolution)"))
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/__main__.py", line 103, in main
-    cli()  # pylint: disable=no-value-for-parameter
-    ~~~^^
-  File "/nix/store/77p6rnrhbc14aaw7iwf6d7vxl89qa9kj-python3.13-click-8.3.1/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
-    return self.main(*args, **kwargs)
-           ~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/nix/store/77p6rnrhbc14aaw7iwf6d7vxl89qa9kj-python3.13-click-8.3.1/lib/python3.13/site-packages/click/core.py", line 1406, in main
-    rv = self.invoke(ctx)
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/cli.py", line 85, in invoke
-    return super().invoke(ctx)
-           ~~~~~~~~~~~~~~^^^^^
-  File "/nix/store/77p6rnrhbc14aaw7iwf6d7vxl89qa9kj-python3.13-click-8.3.1/lib/python3.13/site-packages/click/core.py", line 1873, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "/nix/store/77p6rnrhbc14aaw7iwf6d7vxl89qa9kj-python3.13-click-8.3.1/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/77p6rnrhbc14aaw7iwf6d7vxl89qa9kj-python3.13-click-8.3.1/lib/python3.13/site-packages/click/core.py", line 824, in invoke
-    return callback(*args, **kwargs)
-  File "/nix/store/77p6rnrhbc14aaw7iwf6d7vxl89qa9kj-python3.13-click-8.3.1/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
-    return f(get_current_context(), *args, **kwargs)
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/run/cli.py", line 147, in cli
-    process_env(
-    ~~~~~~~~~~~^
-        ctx,
-        ^^^^
-    ...<9 lines>...
-        verbose,
-        ^^^^^^^^
-    )
-    ^
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/run/cli.py", line 210, in process_env
-    ).process()
-      ~~~~~~~^^
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/run/processor.py", line 81, in process
-    install_project_env_dependencies(
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        self.name,
-        ^^^^^^^^^^
-    ...<3 lines>...
-        },
-        ^^
-    )
-    ^
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/package/commands/install.py", line 133, in install_project_env_dependencies
-    _install_project_env_libraries(project_env, options),
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/package/commands/install.py", line 253, in _install_project_env_libraries
-    env_lm.install(
-    ~~~~~~~~~~~~~~^
-        spec,
-        ^^^^^
-        skip_dependencies=options.get("skip_dependencies"),
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        force=options.get("force"),
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/package/manager/_install.py", line 47, in install
-    pkg = self._install(spec, skip_dependencies=skip_dependencies, force=force)
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/package/manager/_install.py", line 97, in _install
-    pkg = self.install_from_uri(spec.uri, spec)
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/package/manager/_install.py", line 189, in install_from_uri
-    dl_path = self.download(uri, checksum)
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/package/manager/_download.py", line 88, in download
-    raise exc
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/package/manager/_download.py", line 69, in download
-    fd = FileDownloader(url)
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/package/download.py", line 33, in __init__
-    self._http_response = self._http_session.get(
-                          ~~~~~~~~~~~~~~~~~~~~~~^
-        url,
-        ^^^^
-        stream=True,
-        ^^^^^^^^^^^^
-    )
-    ^
-  File "/nix/store/fc8jd38a9lyk1pn464lpl8kp258rxwsl-python3.13-requests-2.33.1/lib/python3.13/site-packages/requests/sessions.py", line 605, in get
-    return self.request("GET", url, **kwargs)
-           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/hhs1fd17andkvwimlgq0ji8rirnlvr48-platformio-6.1.19/lib/python3.13/site-packages/platformio/http.py", line 64, in request
-    return super().request(
-           ~~~~~~~~~~~~~~~^
-        method,
-        ^^^^^^^
-    ...<6 lines>...
-        **kwargs
-        ^^^^^^^^
-    )
-    ^
-  File "/nix/store/fc8jd38a9lyk1pn464lpl8kp258rxwsl-python3.13-requests-2.33.1/lib/python3.13/site-packages/requests/sessions.py", line 592, in request
-    resp = self.send(prep, **send_kwargs)
-  File "/nix/store/fc8jd38a9lyk1pn464lpl8kp258rxwsl-python3.13-requests-2.33.1/lib/python3.13/site-packages/requests/sessions.py", line 706, in send
-    r = adapter.send(request, **kwargs)
-  File "/nix/store/fc8jd38a9lyk1pn464lpl8kp258rxwsl-python3.13-requests-2.33.1/lib/python3.13/site-packages/requests/adapters.py", line 678, in send
+meshtasticd
+<pre>    r = adapter.send(request, **kwargs)
+  File &quot;/nix/store/fc8jd38a9lyk1pn464lpl8kp258rxwsl-python3.13-requests-2.33.1/lib/python3.13/site-packages/requests/adapters.py&quot;, line 678, in send
     raise ConnectionError(e, request=request)
-requests.exceptions.ConnectionError: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /meshtastic/ArduinoThread/archive/b841b0415721f1341ea41cccfb4adccfaf951567.zip (Caused by NameResolutionError("HTTPSConnection(host='github.com', port=443): Failed to resolve 'github.com' ([Errno -3] Temporary failure in name resolution)"))
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host=&#x27;github.com&#x27;, port=443): Max retries exceeded with url: /meshtastic/ArduinoThread/archive/b841b0415721f1341ea41cccfb4adccfaf951567.zip (Caused by NameResolutionError(&quot;HTTPSConnection(host=&#x27;github.com&#x27;, port=443): Failed to resolve &#x27;github.com&#x27; ([Errno -3] Temporary failure in name resolution)&quot;))
 
 ============================================================
 
@@ -227,41 +257,4 @@ An unexpected error occurred. Further steps:
   https://github.com/platformio/platformio-core/issues
 
 ============================================================
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.69-hardened1, NixOS, 26.05 (Yarara), 26.05.20260324.46db2e0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.3`
- - nixpkgs: `/nix/store/fvb3fhm8c193i6692v5223bxpa5w2nv7-source`
-
-### Notify maintainers
-
-@drupol
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/521952
+</pre>
