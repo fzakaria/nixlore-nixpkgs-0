@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/92] vimPlugins.timestamp-vim: override license to publicDomain
-Date: Tue, 19 May 2026 17:02:29 +0000
-Message-ID: <522003.patch.29699948ed07@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/92] vimPlugins.todo-txt-vim: override license to vim
+Date: Tue, 19 May 2026 17:02:30 +0000
+Message-ID: <522003.patch.a26b51d0b5bf@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/29699948ed071df6f1d4131fdb75e6e610d24d21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/a26b51d0b5bff897fe01282bd7f8ab46c40b8bfa
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index c6233509e2c3..383600b0f73f 100644
+index 383600b0f73f..86e6a5166168 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -4644,6 +4644,12 @@ assertNoAdditions {
-     dependencies = [ self.nvzone-volt ];
+@@ -4674,6 +4674,12 @@ assertNoAdditions {
+     ];
    };
  
-+  timestamp-vim = super.timestamp-vim.overrideAttrs (old: {
++  todo-txt-vim = super.todo-txt-vim.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.publicDomain;
++      license = lib.licenses.vim;
 +    };
 +  });
 +
-   tinted-vim = super.tinted-vim.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.mit;
+   tokyonight-nvim = super.tokyonight-nvim.overrideAttrs {
+     checkInputs = [ self.fzf-lua ];
+     nvimSkipModules = [
