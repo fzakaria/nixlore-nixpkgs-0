@@ -1,57 +1,50 @@
 From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] restic: implement fileBackup contract provider
-Date: Tue, 19 May 2026 20:35:45 +0000
-Message-ID: <522054.patch.951f1b208b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] borgbackup: implement fileBackup contract provider
+Date: Tue, 19 May 2026 20:35:46 +0000
+Message-ID: <522054.patch.f8ea94f21622@nixpkgs.nixlore.dev>
 In-Reply-To: <522054@nixpkgs.nixlore.dev>
 References: <522054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522054/commits/951f1b208b90f60078974e439074bdb77435f85d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522054/commits/f8ea94f216221ac615ed4170877b8f87448bed92
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/restic.nix    | 191 +++++++++++++++++---
- nixos/tests/contracts/default.nix           |   1 +
- nixos/tests/contracts/fileBackup/restic.nix |  34 ++++
- 3 files changed, 201 insertions(+), 25 deletions(-)
- create mode 100644 nixos/tests/contracts/fileBackup/restic.nix
+ nixos/modules/services/backup/borgbackup.nix  | 146 +++++++++++++++++-
+ nixos/tests/contracts/default.nix             |   1 +
+ .../tests/contracts/fileBackup/borgbackup.nix |   5 +-
+ 3 files changed, 141 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index b7d6424fe424..342e337566a1 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -8,6 +8,78 @@
- let
-   # Type for a valid systemd unit option. Needed for correctly passing "timerConfig" to "systemd.timers"
-   inherit (utils.systemdUtils.unitOptions) unitOption;
-+
-+  mkScript =
-+    name: backup:
-+    let
-+      extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
-+      resticCmd = "${lib.getExe backup.package}${extraOptions}";
-+    in
-+    pkgs.writeShellScriptBin "restic-${name}" ''
-+      set -a  # automatically export variables
-+      ${lib.optionalString (backup.environmentFile != null) "source ${backup.environmentFile}"}
-+      # set same environment variables as the systemd service
-+      ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
-+        (lib.filterAttrs (n: v: v != null && n != "PATH"))
-+        (lib.mapAttrs (_: v: "${v}"))
-+        lib.toShellVars
-+      ]}
-+      PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
-+
-+      exec ${resticCmd} "$@"
-+    '';
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index 59581daeb721..1d2f80ad2ba1 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -220,10 +220,9 @@ let
+           )}
+       '';
+ 
+-  # Returns a singleton list, due to usage of lib.optional
+   mkBorgWrapper =
+     name: cfg:
+-    lib.optional (cfg.wrapper != "" && cfg.wrapper != null) (mkWrapperDrv {
++    mkWrapperDrv {
+       original = lib.getExe config.services.borgbackup.package;
+       name = cfg.wrapper;
+       set = {
+@@ -232,7 +231,58 @@ let
+       // (mkPassEnv cfg)
+       // cfg.environment;
+       extraArgs = cfg.extraArgs or null;
+-    });
++    };
 +
 +  mkBackupContractScript =
 +    name: backup:
 +    let
-+      script = mkScript name backup;
++      script = mkBorgWrapper name backup;
 +    in
 +    # I chose to base the contract script on the existing script
 +    # to avoid duplicating the environment variables logic.
@@ -59,7 +52,7 @@ index b7d6424fe424..342e337566a1 100644
 +    # because it already handled giving the source directories.
 +    # I prioritized a small diff size.
 +    pkgs.writeShellApplication {
-+      name = "restic-${name}";
++      name = "borgbackup-${name}";
 +      text = ''
 +        usage() {
 +          echo "$0 snapshots"
@@ -79,96 +72,65 @@ index b7d6424fe424..342e337566a1 100644
 +
 +          echo "Will restore snapshot '$snapshot'"
 +
-+          exec ${lib.getExe script} restore "$snapshot" --target /
++          (cd / && exec ${script}/bin/borg-job-${name} extract "::$snapshot")
 +        elif [ "$1" = "backup" ]; then
 +          shift
 +
-+          systemctl start --wait restic-backups-${name}
++          systemctl start --wait borgbackup-job-${name}
 +        elif [ "$1" = "snapshots" ]; then
 +          shift
 +
-+          ${lib.getExe script} snapshots --json \
-+            | ${pkgs.jq}/bin/jq '.[].id'
++          ${script}/bin/borg-job-${name} list --short
 +        elif [ "$1" = "exec" ]; then
 +          shift
 +
-+          exec ${lib.getExe script} "$@"
++          exec ${script}/bin/borg-job-${name} "$@"
 +        else
 +          usage
 +          exit 1
 +        fi
 +      '';
 +    };
- in
- {
-   options.services.restic.backups = lib.mkOption {
-@@ -16,7 +88,7 @@ in
-     '';
-     type = lib.types.attrsOf (
-       lib.types.submodule (
--        { name, ... }:
-+        { name, config, ... }:
-         {
-           options = {
-             passwordFile = lib.mkOption {
-@@ -134,12 +206,19 @@ in
-               # This is nullable for legacy reasons only. We should consider making it a pure listOf
-               # after some time has passed since this comment was added.
-               type = lib.types.nullOr (lib.types.listOf lib.types.str);
--              default = [ ];
+ 
+   # Paths listed in ReadWritePaths must exist before service is started
+   mkTmpfiles =
+@@ -423,7 +473,11 @@ in
+ 
+             paths = lib.mkOption {
+               type = with lib.types; nullOr (coercedTo str lib.singleton (listOf str));
+-              default = null;
 +              default =
 +                if config.fileBackupContract == null then
-+                  [ ]
++                  null
 +                else
 +                  config.fileBackupContract.input.sourceDirectories;
                description = ''
-                 Which paths to backup, in addition to ones specified via
-                 `dynamicFilesFrom`.  If null or an empty array and
-                 `dynamicFilesFrom` is also null, no backup command will be run.
-                  This can be used to create a prune-only job.
-+
-+                If using the `fileBackupContract`, this option is set through
-+                the `sourceDirectories` option of the contract.
+                 Path(s) to back up.
+                 Mutually exclusive with {option}`dumpCommand`.
+@@ -518,7 +572,8 @@ in
+                 User or group need read permission
+                 for the specified {option}`paths`.
                '';
-               example = [
-                 "/var/lib/postgresql"
-@@ -164,7 +243,8 @@ in
- 
-             exclude = lib.mkOption {
-               type = lib.types.listOf lib.types.str;
--              default = [ ];
-+              default =
-+                if config.fileBackupContract == null then [ ] else config.fileBackupContract.input.excludePatterns;
-               description = ''
-                 Patterns to exclude when backing up. See
-                 https://restic.readthedocs.io/en/latest/040_backup.html#excluding-files for
-@@ -197,9 +277,13 @@ in
- 
-             user = lib.mkOption {
-               type = lib.types.str;
 -              default = "root";
 +              default =
 +                if config.fileBackupContract == null then "root" else config.fileBackupContract.input.user;
-               description = ''
-                 As which user the backup should run.
-+
-+                If using the `fileBackupContract`, this option is set through
-+                the `user` option of the contract.
-               '';
-               example = "postgresql";
              };
-@@ -254,7 +338,7 @@ in
  
-             runCheck = lib.mkOption {
-               type = lib.types.bool;
--              default = builtins.length config.services.restic.backups.${name}.checkOpts > 0;
-+              default = builtins.length config.checkOpts > 0;
-               defaultText = lib.literalExpression "builtins.length config.services.backups.${name}.checkOpts > 0";
-               description = "Whether to run the `check` command with the provided `checkOpts` options.";
-               example = true;
-@@ -318,6 +402,79 @@ in
+             group = lib.mkOption {
+@@ -603,7 +658,9 @@ in
+                 Can not be set when {option}`createCommand` is set to
+                 `import-tar`.
                '';
-               example = 0.1;
+-              default = [ ];
++              default = lib.optionals (config.fileBackupContract == null) (
++                map (n: "sh:**/${n}") config.fileBackupContract.input.excludePatterns
++              );
+               example = [
+                 "/home/*/.cache"
+                 "/nix"
+@@ -830,6 +887,79 @@ in
+               default = [ ];
+               example = [ "--cleanup-commits" ];
              };
 +
 +            fileBackupContract = lib.mkOption {
@@ -246,90 +208,43 @@ index b7d6424fe424..342e337566a1 100644
            };
          }
        )
-@@ -500,6 +657,7 @@ in
-         }
-       )
-     ) config.services.restic.backups;
-+
-     systemd.timers = lib.mapAttrs' (
-       name: backup:
-       lib.nameValuePair "restic-backups-${name}" {
-@@ -510,25 +668,8 @@ in
-     ) (lib.filterAttrs (_: backup: backup.timerConfig != null) config.services.restic.backups);
- 
-     # generate wrapper scripts, as described in the createWrapper option
--    environment.systemPackages = lib.mapAttrsToList (
--      name: backup:
--      let
--        extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
--        resticCmd = "${lib.getExe backup.package}${extraOptions}";
--      in
--      pkgs.writeShellScriptBin "restic-${name}" ''
--        set -a  # automatically export variables
--        ${lib.optionalString (backup.environmentFile != null) "source ${backup.environmentFile}"}
--        # set same environment variables as the systemd service
--        ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
--          (lib.filterAttrs (n: v: v != null && n != "PATH"))
--          (lib.mapAttrs (_: v: "${v}"))
--          lib.toShellVars
--        ]}
--        PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
--
--        exec ${resticCmd} "$@"
--      ''
--    ) (lib.filterAttrs (_: v: v.createWrapper) config.services.restic.backups);
-+    environment.systemPackages = (
-+      lib.mapAttrsToList mkScript (lib.filterAttrs (_: v: v.createWrapper) config.services.restic.backups)
-+    );
-   };
+@@ -961,7 +1091,9 @@ in
+       environment.systemPackages = [
+         config.services.borgbackup.package
+       ]
+-      ++ (lib.flatten (lib.mapAttrsToList mkBorgWrapper jobs));
++      ++ (lib.mapAttrsToList mkBorgWrapper (
++        lib.filterAttrs (_: cfg: cfg.wrapper != "" && cfg.wrapper != null) jobs
++      ));
+     }
+   );
  }
 diff --git a/nixos/tests/contracts/default.nix b/nixos/tests/contracts/default.nix
-index a0cb17be1ac8..976e5d674c34 100644
+index 976e5d674c34..358d9d95ac03 100644
 --- a/nixos/tests/contracts/default.nix
 +++ b/nixos/tests/contracts/default.nix
-@@ -10,4 +10,5 @@
+@@ -10,5 +10,6 @@
  
         <contract name>-<provider name> = runTest ./<contract name>/<provider name>.nix
    */
-+  fileBackup-restic = runTest ./fileBackup/restic.nix;
++  fileBackup-borgbackup = runTest ./fileBackup/borgbackup.nix;
+   fileBackup-restic = runTest ./fileBackup/restic.nix;
  }
-diff --git a/nixos/tests/contracts/fileBackup/restic.nix b/nixos/tests/contracts/fileBackup/restic.nix
-new file mode 100644
-index 000000000000..a9a58dd45a21
---- /dev/null
-+++ b/nixos/tests/contracts/fileBackup/restic.nix
-@@ -0,0 +1,34 @@
-+args@{ lib, pkgs, ... }:
-+let
-+  genericTest = import ./genericTest.nix args;
-+in
-+genericTest {
-+  providerName = "restic";
-+  maintainers = [ lib.maintainers.ibizaman ];
-+
-+  providerRoot = [
-+    "services"
-+    "restic"
-+    "backups"
-+    "mytest"
-+    "fileBackupContract"
-+  ];
-+
-+  imports = [
-+    ../../../modules/services/backup/restic.nix
-+    (
-+      { config, ... }:
-+      {
-+        systemd.tmpfiles.rules = [
-+          "d /opt/repos/mytest 0750 ${config.test.input.user} root - -"
-+        ];
-+
-+        services.restic.backups.mytest = {
-+          initialize = true;
-+          passwordFile = "${pkgs.writeText "passphrase" "mypassphrase"}";
-+          repository = "/opt/repos/mytest";
-+        };
-+      }
-+    )
-+  ];
-+}
+diff --git a/nixos/tests/contracts/fileBackup/borgbackup.nix b/nixos/tests/contracts/fileBackup/borgbackup.nix
+index 4c892075e1fd..8b2be6764090 100644
+--- a/nixos/tests/contracts/fileBackup/borgbackup.nix
++++ b/nixos/tests/contracts/fileBackup/borgbackup.nix
+@@ -19,12 +19,9 @@ genericTest {
+     (
+       { config, ... }:
+       {
+-        # systemd.tmpfiles.rules = [
+-        #   "d /opt/repos/mytest 0750 ${config.test.input.user} root - -"
+-        # ];
+-
+         services.borgbackup.jobs.mytest = {
+           doInit = true;
++          encryption.mode = "repokey";
+           encryption.passphrase = "${pkgs.writeText "passphrase" "mypassphrase"}";
+           repo = "/opt/repos/mytest";
+         };
