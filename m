@@ -1,13 +1,13 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snagboot: 2.4 -> 2.6.1
-Date: Tue, 19 May 2026 19:15:31 +0000
-Message-ID: <520699.rc3268962258@nixpkgs.nixlore.dev>
-In-Reply-To: <520699.patch.a2ebff14f417@nixpkgs.nixlore.dev>
-References: <520699@nixpkgs.nixlore.dev> <520699.patch.a2ebff14f417@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 19:30:16 +0000
+Message-ID: <520699.rc3269058584@nixpkgs.nixlore.dev>
+In-Reply-To: <520699.rc3268962258@nixpkgs.nixlore.dev>
+References: <520699@nixpkgs.nixlore.dev> <520699.rc3268962258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520699#discussion_r3268962258
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520699#discussion_r3269058584
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    build-system = with python3Packages; [
 
-Having `kivy` in in `optional-dependencies` doesn't work and causes the `snagfactory` binary to not work. Adding it it to `dependencies` fixes this issue.
+Good catch — folded into the original commit: `kivy` is now in `dependencies` and `optional-dependencies` was removed. Verified `snagfactory --help` works. Thanks!
