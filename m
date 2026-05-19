@@ -1,26 +1,17 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-symbols: use `installFonts` hook
-Date: Tue, 19 May 2026 12:10:18 +0000
-Message-ID: <521778.c4487571036@nixpkgs.nixlore.dev>
-In-Reply-To: <521778@nixpkgs.nixlore.dev>
-References: <521778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 148.0.3967.54 -> 148.0.3967.70
+Date: Tue, 19 May 2026 12:11:02 +0000
+Message-ID: <521801.r4318722306@nixpkgs.nixlore.dev>
+In-Reply-To: <521801@nixpkgs.nixlore.dev>
+References: <521801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521778#issuecomment-4487571036
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521801#pullrequestreview-4318722306
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> ├── +++ result-remote/share
-> │ │   --- result-local/share/fonts
-> │ ├── +++ result-remote/share/fonts
-> │ │ ├── file list
-> │ │ │ @@ -1,2 +1 @@
-> │ │ │ -TTF
-> │ │ │ -woff2
-> │ │ │ +truetype
-> ```
+Approved.
 
-If you dont mind, can I ask what tool you used to generate this?
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
