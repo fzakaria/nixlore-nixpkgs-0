@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jackett: 0.24.1831 -> 0.24.1879
-Date: Tue, 19 May 2026 13:51:08 +0000
-Message-ID: <521930.c4488429236@nixpkgs.nixlore.dev>
-In-Reply-To: <521930@nixpkgs.nixlore.dev>
-References: <521930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taisei: on darwin now!
+Date: Tue, 19 May 2026 13:52:43 +0000
+Message-ID: <521761.rc3266827716@nixpkgs.nixlore.dev>
+In-Reply-To: <521761.rc3266459548@nixpkgs.nixlore.dev>
+References: <521761@nixpkgs.nixlore.dev> <521761.rc3266459548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521930#issuecomment-4488429236
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#discussion_r3266827716
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre wants to merge this PR.
+> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
+> @@ -63,30 +69,41 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    glslang
+>    ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [ spirv-cross ]
+>    ++ lib.optional gamemodeSupport gamemode;
+>  
+> +  # Forced to use builtin-sincos because the symbol isn't available otherwise
+> +  env.NIX_CFLAGS_COMPILE =
+> +    "-D_GNU_SOURCE" + lib.optionalString stdenv.hostPlatform.isDarwin " -Dsincos=__builtin_sincos";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-25.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+GNU_SOURCE was the other thing I read about that *should* have resolved the errors, it's in there because I assumed it was the simpler fix for Linux. You're saying it's not needed?
