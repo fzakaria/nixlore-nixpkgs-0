@@ -1,28 +1,22 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/suricata: add support for NFQUEUE packet capture mode
-Date: Tue, 19 May 2026 20:38:00 +0000
-Message-ID: <519957.rc3269471119@nixpkgs.nixlore.dev>
-In-Reply-To: <519957.patch.0be008b7aa14@nixpkgs.nixlore.dev>
-References: <519957@nixpkgs.nixlore.dev> <519957.patch.0be008b7aa14@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/niri: don't restart niri.service on switch
+Date: Tue, 19 May 2026 20:40:47 +0000
+Message-ID: <519740.c4491859618@nixpkgs.nixlore.dev>
+In-Reply-To: <519740@nixpkgs.nixlore.dev>
+References: <519740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957#discussion_r3269471119
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519740#issuecomment-4491859618
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/suricata/settings.nix b/nixos/modules/services/networking/suricata/settings.nix
-> @@ -513,6 +513,69 @@ in
->        '';
->      };
->  
-> +    # set defaults according to upstream suricata.yaml.in
-> +    "nfq" = mkOption {
-> +      type =
-> +        with types;
-> +        nullOr (submodule {
+> For my part, to make it work properly, I had to add this
+> ```nix
+> systemd.user.services.niri.stopIfChanged = false;
+> ```
 
-```suggestion
-        types.nullOr (types.submodule {
-```
+That's weird, because that option should be a no-op for units with `restartIfChanged = false`, which includes niri with this PR applied.
+
+I'm on mobile though, so I didn't double check the switch-to-configuration implementation. If what you say is true, then that would probably mean that there is a bug somewhere in s-t-c.
