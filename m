@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pandoc-include: 1.4.3 -> 1.4.4
-Date: Tue, 19 May 2026 12:25:48 +0000
-Message-ID: <521917.patch.5f119984b8c1@nixpkgs.nixlore.dev>
-In-Reply-To: <521917@nixpkgs.nixlore.dev>
-References: <521917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rar2fs: drop
+Date: Tue, 19 May 2026 12:26:01 +0000
+Message-ID: <521915.rc3266219437@nixpkgs.nixlore.dev>
+In-Reply-To: <521915.rc3266202730@nixpkgs.nixlore.dev>
+References: <521915@nixpkgs.nixlore.dev> <521915.rc3266202730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521917/commits/5f119984b8c13fae4d89bac03a3fed6e10603e3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521915#discussion_r3266219437
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pandoc-include/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1832,6 +1825,7 @@ mapAliases {
+>    railway-travel = throw "'railway-travel' has been renamed to/replaced by 'diebahn'"; # Converted to throw 2025-10-27
+>    rambox-pro = throw "'rambox-pro' has been renamed to/replaced by 'rambox'"; # Converted to throw 2025-10-27
+>    rapidjson-unstable = throw "'rapidjson-unstable' has been renamed to/replaced by 'rapidjson'"; # Converted to throw 2025-10-27
+> +  rar2fs = throw "'rar2fs' has been removed as it is unmaintained, and depends on the unmaintained fuse2 library"; # Added 2026-15-19
 
-diff --git a/pkgs/tools/misc/pandoc-include/default.nix b/pkgs/tools/misc/pandoc-include/default.nix
-index d915a587f787..ee39ddd10259 100644
---- a/pkgs/tools/misc/pandoc-include/default.nix
-+++ b/pkgs/tools/misc/pandoc-include/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonApplication rec {
-   pname = "pandoc-include";
--  version = "1.4.3";
-+  version = "1.4.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "DCsunset";
-     repo = "pandoc-include";
-     tag = "v${version}";
--    hash = "sha256-8ldIywvCExnbMNs9m7iLwM1HrTRHl7j4t3JQuBt0Z7U=";
-+    hash = "sha256-M0frQGg2nHbgY53ejMdbXKLJjXQgx8aNUVxeDDIHdp4=";
-   };
- 
-   build-system = [
+but that month is my favorite :(
