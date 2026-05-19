@@ -1,812 +1,448 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixpkgs-plugin-update: improve tag fallback handling
-Date: Tue, 19 May 2026 16:36:08 +0000
-Message-ID: <521998.patch.cfca47c969a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixpkgs-plugin-update: avoid duplicate submodule checks
+Date: Tue, 19 May 2026 16:36:09 +0000
+Message-ID: <521998.patch.5a88a05f90e5@nixpkgs.nixlore.dev>
 In-Reply-To: <521998@nixpkgs.nixlore.dev>
 References: <521998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521998/commits/cfca47c969a4eb45e9b425d555da0440e37dee42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521998/commits/5a88a05f90e5a6469669833c46e5a325b0dc3575
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fall back to the existing tag feed/git path when GitHub GraphQL returns an empty refs page, instead of treating the transient empty API result as authoritative no-tags state.
-
-Accept SemVer build metadata in normalized release tags, e.g. v1.0.0+build.
-
-Add regression coverage for malformed GraphQL payloads, noisy tag ordering, SemVer tag variants, redirects, cache fixtures, and GitHub prefetch dispatch.
 ---
- .../src/nixpkgs_plugin_update/__init__.py     |  42 ++-
- .../tests/test_github.py                      | 252 +++++++++++----
- .../nixpkgs-plugin-update/tests/test_tags.py  |  57 ++--
- .../tests/test_targets.py                     | 297 ++++++++++++++----
- 4 files changed, 494 insertions(+), 154 deletions(-)
+ .../src/nixpkgs_plugin_update/__init__.py     |  13 +-
+ .../nixpkgs-plugin-update/tests/helpers.py    |  57 ++++
+ .../tests/test_targets.py                     | 258 ++++++++++++++++--
+ 3 files changed, 293 insertions(+), 35 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-index ac1944ef35e1..a42ba867ee2c 100644
+index a42ba867ee2c..6afe8aed52e3 100644
 --- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
 +++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-@@ -40,7 +40,7 @@ AUTO_BRANCH = ""
- VERSION_DATE_PATTERN = re.compile(r"(\d{4}-\d{2}-\d{2})$")
- VERSION_TAG_PATTERN = re.compile(r"^(.+?)-unstable-")
- NON_RELEASE_TAG_PREFIXES = ("pre-",)
--RELEASE_VERSION_PATTERN = re.compile(r"^[^\d]*(\d[\w.@-]*)$")
-+RELEASE_VERSION_PATTERN = re.compile(r"^[^\d]*(\d[\w.@+-]*)$")
+@@ -237,7 +237,7 @@ class Repo:
+         loaded = json.loads(data)
+         return loaded
  
- LOG_LEVELS = {
-     logging.getLevelName(level): level
-@@ -127,8 +127,18 @@ def select_latest_tag(
+-    def prefetch(self, ref: str) -> str:
++    def prefetch(self, ref: str, has_submodules: bool | None = None) -> str:
+         log.info("Prefetching %s", self.uri)
+         loaded = self._prefetch(ref)
+         return loaded["sha256"]
+@@ -459,8 +459,11 @@ class RepoGitHub(Repo):
+             new_repo = RepoGitHub(owner=new_owner, repo=new_name, branch=self._branch)
+             self.redirect = new_repo
  
- def first_release_tag(tags: list[str]) -> str | None:
-     for tag in tags:
--        if normalize_release_version(tag) is not None:
--            return tag
-+        normalized_tag = normalize_release_version(tag)
-+        if normalized_tag is None:
-+            continue
+-    def prefetch(self, commit: str) -> str:
+-        if self.has_submodules():
++    def prefetch(self, commit: str, has_submodules: bool | None = None) -> str:
++        if has_submodules is None:
++            has_submodules = self.has_submodules()
 +
-+        try:
-+            version = parse_version(normalized_tag)
-+            if version.is_prerelease or version.is_devrelease:
-+                continue
-+        except InvalidVersion:
-+            pass
-+
-+        return tag
- 
-     return None
- 
-@@ -419,7 +429,7 @@ class RepoGitHub(Repo):
- 
-             recent_tags = [node["name"] for node in repo["refs"]["nodes"]]
-             if not recent_tags:
--                return None
-+                return self._get_latest_tag_from_fallbacks()
- 
-             latest_tag = first_release_tag(recent_tags)
-             return latest_tag if latest_tag is not None else recent_tags[0]
-@@ -634,6 +644,29 @@ def make_unstable_version(date: datetime, last_tag: str | None) -> str:
-     return f"{tag_part}-unstable-{date_str}"
- 
- 
-+def newer_version_tag(first_tag: str | None, second_tag: str | None) -> str | None:
-+    if first_tag is None:
-+        return second_tag
-+    if second_tag is None:
-+        return first_tag
-+
-+    first_version = normalize_release_version(first_tag)
-+    second_version = normalize_release_version(second_tag)
-+    if first_version is None:
-+        return second_tag
-+    if second_version is None:
-+        return first_tag
-+
-+    try:
-+        return (
-+            first_tag
-+            if parse_version(first_version) >= parse_version(second_version)
-+            else second_tag
-+        )
-+    except InvalidVersion:
-+        return first_tag if first_version >= second_version else second_tag
-+
-+
- def get_commit_target(
-     repo: Repo,
-     branch: str,
-@@ -673,6 +706,7 @@ def select_plugin_target(
-             and current_plugin.tag is None
-             and current_plugin.date.date() > release_date.date()
-         ):
-+            latest_tag = newer_version_tag(current_plugin.last_tag, latest_tag)
-             return get_commit_target(plugin_desc.repo, "HEAD", latest_tag)
- 
-     return release_commit, release_date, release_version, latest_tag
-diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_github.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_github.py
-index 889bcdf025ff..caa5e642df1d 100644
---- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_github.py
-+++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_github.py
-@@ -14,6 +14,14 @@ from helpers import (
- )
- 
- 
-+def assert_git_tags_called_once(git_tags: Mock, repo: update.RepoGitHub) -> None:
-+    git_tags.assert_called_once_with(
-+        ["git", "ls-remote", "--tags", "--refs", repo.uri],
-+        stderr=subprocess.STDOUT,
-+        timeout=10,
-+    )
-+
-+
- def test_github_execute_graphql_sends_expected_request(
-     monkeypatch: pytest.MonkeyPatch,
- ) -> None:
-@@ -103,6 +111,7 @@ def test_github_get_latest_tag_sends_real_graphql_tag_query(
-     request, _timeout = requests[0]
-     payload = json.loads(request.data or b"{}")
-     assert 'refs(refPrefix: "refs/tags/", first: 20' in payload["query"]
-+    assert "direction: DESC" in payload["query"]
-     assert "TAG_COMMIT_DATE" in payload["query"]
-     assert "name" in payload["query"]
- 
-@@ -112,18 +121,128 @@ def test_github_get_latest_tag_falls_back_on_rate_limit(
- ) -> None:
-     repo = update.RepoGitHub("owner", "repo", "")
-     repo.token = "token"
--    monkeypatch.setattr(
--        repo,
--        "_execute_graphql",
--        Mock(return_value={"errors": [{"type": "RATE_LIMIT"}]}),
--    )
--    monkeypatch.setattr(
--        repo,
--        "_get_latest_tag_from_fallbacks",
--        Mock(return_value="v1.0.0"),
-+    calls: list[tuple[str, object]] = []
-+    graphql = Mock(
-+        side_effect=lambda query, variables: (
-+            calls.append(("graphql", variables)) or {"errors": [{"type": "RATE_LIMIT"}]}
-+        )
++        if has_submodules:
+             sha256 = super().prefetch(commit)
+         else:
+             sha256 = self.prefetch_github(commit)
+@@ -1208,9 +1211,9 @@ def prefetch_plugin(
+     has_submodules = p.repo.has_submodules()
+     log.debug(f"prefetch {p.name}")
+     sha256 = (
+-        p.repo.prefetch(f"{GIT_TAGS_PREFIX}{source_tag}")
++        p.repo.prefetch(f"{GIT_TAGS_PREFIX}{source_tag}", has_submodules=has_submodules)
+         if source_tag
+-        else p.repo.prefetch(commit)
++        else p.repo.prefetch(commit, has_submodules=has_submodules)
      )
-+    fallback = Mock(side_effect=lambda: calls.append(("fallback", None)) or "v1.0.0")
-+    monkeypatch.setattr(repo, "_execute_graphql", graphql)
-+    monkeypatch.setattr(repo, "_get_latest_tag_from_fallbacks", fallback)
+     license_spdx_id = (
+         current_plugin.license
+diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/helpers.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/helpers.py
+index 4eaad9113444..3e5f1afd3075 100644
+--- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/helpers.py
++++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/helpers.py
+@@ -1,11 +1,16 @@
+ import io
+ import json
++from collections.abc import Sequence
+ from datetime import datetime
  
-     assert repo.get_latest_tag() == "v1.0.0"
-+    assert calls == [
-+        ("graphql", {"owner": "owner", "name": "repo"}),
-+        ("fallback", None),
-+    ]
-+    graphql.assert_called_once()
-+    fallback.assert_called_once_with()
++import urllib.request
 +
+ import nixpkgs_plugin_update as update
+ 
+ 
+ GITHUB_REPO_URL = "https://github.com/owner/repo"
++GITHUB_LICENSE_URL = "https://api.github.com/repos/owner/repo/license"
++GITHUB_TAGS_ATOM_URL = f"{GITHUB_REPO_URL}/tags.atom"
+ 
+ 
+ class JsonResponse(io.BytesIO):
+@@ -36,6 +41,37 @@ class BinaryResponse(io.BytesIO):
+     def geturl(self) -> str:
+         return self.url
+ 
 +
-+@pytest.mark.parametrize(
-+    "graphql_response",
-+    [
-+        {"data": {"repository": None}},
-+        {"data": {"repository": {"refs": None}}},
-+        {"data": {"repository": {"refs": {}}}},
-+        {"data": {"repository": {"refs": {"nodes": []}}}},
-+        {"data": {"repository": {"refs": {"nodes": [{"missing": "name"}]}}}},
-+        {"errors": [{"message": "backend temporarily unavailable"}]},
-+    ],
-+)
-+def test_github_get_latest_tag_falls_back_on_realistic_bad_graphql_payloads(
-+    monkeypatch: pytest.MonkeyPatch, graphql_response: dict[str, object]
-+) -> None:
-+    repo = update.RepoGitHub("owner", "repo", "")
-+    repo.token = "token"
-+    calls: list[tuple[str, object]] = []
-+    graphql = Mock(
-+        side_effect=lambda query, variables: (
-+            calls.append(("graphql", variables)) or graphql_response
-+        )
++def atom_feed(*tags: str) -> bytes:
++    entries = "\n".join(
++        f'      <entry><link href="{GITHUB_REPO_URL}/releases/tag/{tag}" /></entry>'
++        for tag in tags
 +    )
-+    fallback = Mock(side_effect=lambda: calls.append(("fallback", None)) or "v1.2.3")
-+    monkeypatch.setattr(repo, "_execute_graphql", graphql)
-+    monkeypatch.setattr(repo, "_get_latest_tag_from_fallbacks", fallback)
-+
-+    assert repo.get_latest_tag() == "v1.2.3"
-+    assert calls == [
-+        ("graphql", {"owner": "owner", "name": "repo"}),
-+        ("fallback", None),
-+    ]
-+    graphql.assert_called_once()
-+    fallback.assert_called_once_with()
++    return f"""<?xml version="1.0" encoding="utf-8"?>
++    <feed xmlns="http://www.w3.org/2005/Atom">
++{entries}
++    </feed>
++    """.encode()
 +
 +
-+@pytest.mark.parametrize(
-+    (
-+        "graphql_result",
-+        "atom_result",
-+        "expected_tag",
-+        "expect_git_fallback",
-+    ),
-+    [
-+        pytest.param(
-+            graphql_tags(),
-+            atom_feed("nightly", "v2.0.0"),
-+            "v2.0.0",
-+            False,
-+            id="empty-graphql-uses-atom",
-+        ),
-+        pytest.param(
-+            {"errors": [{"message": "backend unavailable"}]},
-+            b"<feed",
-+            "v2.0.0",
-+            True,
-+            id="bad-graphql-and-atom-use-git",
-+        ),
-+        pytest.param(
-+            urllib.error.URLError("offline"),
-+            atom_feed("v1.2.3"),
-+            "v1.2.3",
-+            False,
-+            id="graphql-transport-error-uses-atom",
-+        ),
-+    ],
-+)
-+def test_github_get_latest_tag_fallback_call_order(
-+    monkeypatch: pytest.MonkeyPatch,
-+    graphql_result: dict[str, object] | urllib.error.URLError,
-+    atom_result: bytes,
-+    expected_tag: str,
-+    expect_git_fallback: bool,
-+) -> None:
-+    repo = update.RepoGitHub("owner", "repo", "")
-+    repo.token = "token"
-+    calls: list[str] = []
-+    git_tags = Mock(return_value=git_ls_remote_tags("v1.9.0", "v2.0.0"))
-+
-+    def fake_urlopen(
-+        request: urllib.request.Request, timeout: int
-+    ) -> JsonResponse | BinaryResponse:
-+        calls.append(request.full_url)
-+        assert timeout == 10
-+        if request.full_url == "https://api.github.com/graphql":
-+            if isinstance(graphql_result, urllib.error.URLError):
-+                raise graphql_result
-+            return JsonResponse(graphql_result)
-+        if request.full_url == GITHUB_TAGS_ATOM_URL:
-+            return BinaryResponse(atom_result)
-+        raise AssertionError(f"unexpected request: {request.full_url}")
-+
-+    monkeypatch.setattr(update.urllib.request, "urlopen", fake_urlopen)
-+    monkeypatch.setattr(update.subprocess, "check_output", git_tags)
-+
-+    assert repo.get_latest_tag() == expected_tag
-+    assert calls == [
-+        "https://api.github.com/graphql",
-+        GITHUB_TAGS_ATOM_URL,
-+    ]
-+    if expect_git_fallback:
-+        assert_git_tags_called_once(git_tags, repo)
-+    else:
-+        git_tags.assert_not_called()
- 
- 
- def test_github_get_latest_tag_raises_on_bad_auth(
-@@ -143,23 +262,14 @@ def test_github_get_latest_tag_raises_on_bad_auth(
- 
- def test_github_recent_tags_parses_atom_feed(monkeypatch: pytest.MonkeyPatch) -> None:
-     repo = update.RepoGitHub("owner", "repo", "")
--    xml = b"""<?xml version="1.0" encoding="utf-8"?>
--    <feed xmlns="http://www.w3.org/2005/Atom">
--      <entry>
--        <link href="https://github.com/owner/repo/releases/tag/nightly" />
--      </entry>
--      <entry>
--        <link href="https://github.com/owner/repo/releases/tag/v1.2.3" />
--      </entry>
--    </feed>
--    """
--    monkeypatch.setattr(
--        update.urllib.request,
--        "urlopen",
--        Mock(return_value=BinaryResponse(xml)),
--    )
-+    urlopen = Mock(return_value=BinaryResponse(atom_feed("nightly", "v1.2.3")))
-+    monkeypatch.setattr(update.urllib.request, "urlopen", urlopen)
- 
-     assert repo._get_recent_tags_from_atom() == ["nightly", "v1.2.3"]
-+    request = urlopen.call_args.args[0]
-+    assert isinstance(request, urllib.request.Request)
-+    assert request.full_url == GITHUB_TAGS_ATOM_URL
-+    assert urlopen.call_args.kwargs == {"timeout": 10}
- 
- 
- def test_github_recent_tags_ignores_incomplete_atom_entries(
-@@ -192,55 +302,80 @@ def test_github_fallback_tag_feed_selects_first_release(
-     monkeypatch: pytest.MonkeyPatch,
- ) -> None:
-     repo = update.RepoGitHub("owner", "repo", "")
--    monkeypatch.setattr(
--        repo,
--        "_get_recent_tags_from_atom",
--        Mock(return_value=["nightly", "v1.2.0", "v1.3.0"]),
--    )
-+    atom = Mock(return_value=["v1.2.0-rc1", "nightly", "v1.2.0", "v1.3.0"])
-+    git_tags = Mock()
-+    monkeypatch.setattr(repo, "_get_recent_tags_from_atom", atom)
-+    monkeypatch.setattr(update.subprocess, "check_output", git_tags)
- 
-     assert repo._get_latest_tag_from_fallbacks() == "v1.2.0"
-+    atom.assert_called_once_with()
-+    git_tags.assert_not_called()
++def git_ls_remote_tags(*tags: str) -> bytes:
++    return "".join(
++        f"{index:040x}\trefs/tags/{tag}\n" for index, tag in enumerate(tags)
++    ).encode()
 +
 +
-+def test_github_fallback_tag_feed_retries_atom_before_git(
-+    monkeypatch: pytest.MonkeyPatch,
-+) -> None:
-+    repo = update.RepoGitHub("owner", "repo", "")
-+    urlopen = Mock(side_effect=urllib.error.URLError("offline"))
-+    sleep = Mock()
-+    git_tags = Mock(return_value=git_ls_remote_tags("v1.9.0", "v2.0.0"))
-+    monkeypatch.setattr(update.urllib.request, "urlopen", urlopen)
-+    monkeypatch.setattr(update.time, "sleep", sleep)
-+    monkeypatch.setattr(update.subprocess, "check_output", git_tags)
++def graphql_tags(*tags: str) -> dict[str, object]:
++    return {
++        "data": {
++            "repository": {
++                "refs": {
++                    "nodes": [{"name": tag} for tag in tags],
++                },
++            },
++        },
++    }
 +
-+    assert repo._get_latest_tag_from_fallbacks() == "v2.0.0"
-+    assert urlopen.call_count == 4
-+    assert [call.args[0].full_url for call in urlopen.call_args_list] == [
-+        GITHUB_TAGS_ATOM_URL,
-+        GITHUB_TAGS_ATOM_URL,
-+        GITHUB_TAGS_ATOM_URL,
-+        GITHUB_TAGS_ATOM_URL,
-+    ]
-+    assert [call.kwargs for call in urlopen.call_args_list] == [
-+        {"timeout": 10},
-+        {"timeout": 10},
-+        {"timeout": 10},
-+        {"timeout": 10},
-+    ]
-+    assert [call.args[0] for call in sleep.call_args_list] == [3, 6, 12]
-+    assert_git_tags_called_once(git_tags, repo)
++
+ class FakeRepo:
+     def __init__(
+         self,
+@@ -115,6 +151,27 @@ class FakeCache:
+     def __bool__(self) -> bool:
+         return True
  
- 
- def test_github_fallback_tag_feed_uses_git_tags_when_atom_is_malformed(
-     monkeypatch: pytest.MonkeyPatch,
- ) -> None:
-     repo = update.RepoGitHub("owner", "repo", "")
--    monkeypatch.setattr(
--        repo,
--        "_get_recent_tags_from_atom",
--        Mock(side_effect=update.ET.ParseError("bad xml")),
--    )
--    monkeypatch.setattr(
--        update.subprocess,
--        "check_output",
--        Mock(
--            return_value=(
--                b"0000000000000000000000000000000000000000\trefs/tags/nightly\n"
--                b"1111111111111111111111111111111111111111\trefs/tags/v1.2.0\n"
--                b"2222222222222222222222222222222222222222\trefs/tags/v1.3.0\n"
--            )
--        ),
-+    atom = Mock(side_effect=update.ET.ParseError("bad xml"))
-+    git_tags = Mock(
-+        return_value=git_ls_remote_tags(
-+            "v1.9.9",
-+            "nightly",
-+            "v1.10.0-rc1",
-+            "sign-test",
-+            "v1.10.0",
-+            "v1.2.0",
++
++class BoundaryRecorder:
++    def __init__(self) -> None:
++        self.calls: list[tuple[str, object, object]] = []
++
++    def record_urlopen(
++        self,
++        request: urllib.request.Request,
++        timeout: int,
++    ) -> None:
++        headers = dict(request.header_items())
++        self.calls.append(
++            ("urlopen", request.full_url, {"timeout": timeout, **headers})
 +        )
-     )
-+    monkeypatch.setattr(repo, "_get_recent_tags_from_atom", atom)
-+    monkeypatch.setattr(update.subprocess, "check_output", git_tags)
- 
--    assert repo._get_latest_tag_from_fallbacks() == "v1.3.0"
-+    assert repo._get_latest_tag_from_fallbacks() == "v1.10.0"
-+    atom.assert_called_once_with()
-+    assert_git_tags_called_once(git_tags, repo)
- 
- 
- def test_github_fallback_tag_feed_returns_none_when_all_sources_fail(
-     monkeypatch: pytest.MonkeyPatch,
- ) -> None:
-     repo = update.RepoGitHub("owner", "repo", "")
--    monkeypatch.setattr(
--        repo,
--        "_get_recent_tags_from_atom",
--        Mock(side_effect=urllib.error.URLError("offline")),
--    )
--    monkeypatch.setattr(
--        update.subprocess,
--        "check_output",
--        Mock(side_effect=subprocess.CalledProcessError(1, ["git", "ls-remote"])),
--    )
-+    atom = Mock(side_effect=urllib.error.URLError("offline"))
-+    git_tags = Mock(side_effect=subprocess.CalledProcessError(1, ["git", "ls-remote"]))
-+    monkeypatch.setattr(repo, "_get_recent_tags_from_atom", atom)
-+    monkeypatch.setattr(update.subprocess, "check_output", git_tags)
- 
-     assert repo._get_latest_tag_from_fallbacks() is None
-+    atom.assert_called_once_with()
-+    assert_git_tags_called_once(git_tags, repo)
- 
- 
- def test_github_latest_commit_parses_atom_feed(monkeypatch: pytest.MonkeyPatch) -> None:
-@@ -253,11 +388,8 @@ def test_github_latest_commit_parses_atom_feed(monkeypatch: pytest.MonkeyPatch)
-       </entry>
-     </feed>
-     """
--    monkeypatch.setattr(
--        update.urllib.request,
--        "urlopen",
--        Mock(return_value=BinaryResponse(xml)),
--    )
-+    urlopen = Mock(return_value=BinaryResponse(xml))
-+    monkeypatch.setattr(update.urllib.request, "urlopen", urlopen)
- 
-     assert repo.latest_commit() == (
-         "abcdef123456",
-diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_tags.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_tags.py
-index 69ad72552589..2e221e51b718 100644
---- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_tags.py
-+++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_tags.py
-@@ -14,6 +14,9 @@ import nixpkgs_plugin_update as update
-         ("v0.10.x", "0.10.x"),
-         ("ver.4.2", "4.2"),
-         ("vim7.4", "7.4"),
-+        ("release-2024.10", "2024.10"),
-+        ("v1.0.0+build", "1.0.0+build"),
-+        ("v1.0.0-post1", "1.0.0-post1"),
-     ],
- )
- def test_normalize_release_version_accepts_real_world_tags(
-@@ -39,36 +42,21 @@ def test_normalize_release_version_rejects_non_release_tags(tag: str) -> None:
-                 "nightly",
-                 "sign-test",
-             ],
--            update.normalize_release_version,
--        )
--        == "yocto-5.3.3"
--    )
--
--
--def test_select_latest_tag_handles_real_release_candidate_noise() -> None:
--    assert (
--        update.select_latest_tag(
--            [
--                "v0.10.0-dev",
--                "v0.10.0-rc1",
--                "v0.10.0",
--                "pre-nvim-0.10",
--                "nightly",
--            ],
--            update.normalize_release_version,
--        )
--        == "v0.10.0"
--    )
--
--
--def test_select_latest_tag_keeps_date_release_tags_comparable() -> None:
--    assert (
--        update.select_latest_tag(
--            ["2025-07-10", "2025-07-09", "2024-12-31", "stable"],
--            update.normalize_release_version,
--        )
--        == "2025-07-10"
--    )
-+            "yocto-5.3.3",
-+        ),
-+        (
-+            ["v0.10.0-dev", "v0.10.0-rc1", "v0.10.0", "pre-nvim-0.10", "nightly"],
-+            "v0.10.0",
-+        ),
-+        (["v1.9.9", "v1.10.0-rc1", "nightly", "v1.10.0", "v1.2.0"], "v1.10.0"),
-+        (["v1.0.0", "v1.0.0+build", "v1.0.0-post1", "stable"], "v1.0.0-post1"),
-+        (["2025-07-10", "2025-07-09", "2024-12-31", "stable"], "2025-07-10"),
-+    ],
-+)
-+def test_select_latest_tag_prefers_best_release_version(
-+    tags: list[str], expected: str
-+) -> None:
-+    assert update.select_latest_tag(tags, update.normalize_release_version) == expected
- 
- 
- def test_select_latest_tag_falls_back_to_max_invalid_tag() -> None:
-@@ -77,3 +65,12 @@ def test_select_latest_tag_falls_back_to_max_invalid_tag() -> None:
- 
- def test_first_release_tag_uses_api_recency_order() -> None:
-     assert update.first_release_tag(["nightly", "v1.2.0", "v1.3.0"]) == "v1.2.0"
++
++    def record_check_output(
++        self, cmd: Sequence[str], kwargs: dict[str, object]
++    ) -> None:
++        self.calls.append(("check_output", tuple(cmd), dict(kwargs)))
 +
 +
-+def test_first_release_tag_skips_prerelease_noise() -> None:
-+    assert (
-+        update.first_release_tag(
-+            ["v0.10.0-dev", "v0.10.0-rc1", "nightly", "v0.10.0"]
-+        )
-+        == "v0.10.0"
-+    )
+ def plugin_desc(repo: FakeRepo, branch: str = update.AUTO_BRANCH) -> update.PluginDesc:
+     return update.PluginDesc(repo=repo, branch=branch, alias=None)
+ 
 diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_targets.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_targets.py
-index 452484d81567..73cc30dacec4 100644
+index 73cc30dacec4..876b7d49fcf3 100644
 --- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_targets.py
 +++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/tests/test_targets.py
-@@ -1,3 +1,4 @@
-+import json
+@@ -1,4 +1,5 @@
+ import json
++import urllib.error
  from datetime import datetime, timezone
  from pathlib import Path
  from unittest.mock import Mock
-@@ -17,66 +18,66 @@ def tag_ref(tag: str) -> str:
-     return f"{update.GIT_TAGS_PREFIX}{tag}"
+@@ -6,12 +7,27 @@ from unittest.mock import Mock
+ import pytest
+ 
+ import nixpkgs_plugin_update as update
+-from helpers import FakeCache, FakeRepo, plugin, plugin_desc
++from helpers import (
++    BinaryResponse,
++    BoundaryRecorder,
++    FakeCache,
++    FakeRepo,
++    GITHUB_LICENSE_URL,
++    GITHUB_REPO_URL,
++    GITHUB_TAGS_ATOM_URL,
++    JsonResponse,
++    atom_feed,
++    plugin,
++    plugin_desc,
++)
  
  
--def test_auto_branch_without_current_plugin_prefers_release() -> None:
--    repo = FakeRepo(
--        latest_tag="v1.1.0",
--        refs={tag_ref("v1.1.0"): ("commit-release", RELEASE_DATE)},
--    )
--
--    assert update.select_plugin_target(plugin_desc(repo), None, "v1.1.0") == (
--        "commit-release",
--        RELEASE_DATE,
--        "1.1.0",
--        "v1.1.0",
--    )
--
--
--def test_commit_tracked_plugin_newer_than_release_stays_on_commit() -> None:
--    repo = FakeRepo(
--        latest_commit=("commit-head", HEAD_DATE),
--        refs={tag_ref("v1.1.0"): ("commit-release", RELEASE_DATE)},
--    )
--    current = plugin(
--        version="1.0.0-unstable-2024-01-20",
--        date=datetime(2024, 1, 20, tzinfo=timezone.utc),
--    )
--
--    assert update.select_plugin_target(plugin_desc(repo), current, "v1.1.0") == (
--        "commit-head",
--        HEAD_DATE,
--        "1.1.0-unstable-2024-02-01",
--        None,
--    )
+ RELEASE_DATE = datetime(2024, 1, 15, tzinfo=timezone.utc)
+ HEAD_DATE = datetime(2024, 2, 1, tzinfo=timezone.utc)
+ BOUNDARY_DATE = datetime(2024, 5, 6, tzinfo=timezone.utc)
++GITHUB_REPO_GIT_URL = f"{GITHUB_REPO_URL}/"
++GITHUB_SUBMODULES_URL = f"{GITHUB_REPO_URL}/blob/HEAD/.gitmodules"
++GITHUB_TAG_TREE_URL = f"{GITHUB_REPO_URL}/tree/refs%2Ftags%2Fv1.2.3"
+ 
+ 
+ def tag_ref(tag: str) -> str:
+@@ -240,8 +256,10 @@ def test_cache_hit_fetches_license_once_when_cache_and_current_plugin_lack_it()
+ 
+ 
+ def test_prefetch_plugin_reuses_current_license_before_fetching_license() -> None:
+-    head_date = datetime(2024, 2, 1, tzinfo=timezone.utc)
+-    repo = FakeRepo(latest_commit=("commit-head", head_date))
++    head_date = HEAD_DATE
++    repo = FakeRepo(
++        latest_commit=("commit-head", head_date),
++    )
+     current = plugin(license="Apache-2.0")
+ 
+     fetched, _redirect = update.prefetch_plugin(
+@@ -249,12 +267,8 @@ def test_prefetch_plugin_reuses_current_license_before_fetching_license() -> Non
+     )
+ 
+     assert fetched.license == "Apache-2.0"
++    assert repo.prefetch_call_details == [("commit-head", False)]
+     assert repo.license_calls == 0
+-    assert repo.prefetch_calls == ["commit-head"]
+-    assert repo.prefetch_call_details == [("commit-head", None)]
+-    assert repo.get_latest_tag_calls == 1
 -    assert repo.latest_commit_calls == 1
--    assert repo.resolve_ref_calls == [tag_ref("v1.1.0")]
--
--
--def test_commit_tracked_plugin_equal_to_release_switches_to_release() -> None:
--    repo = FakeRepo(
--        refs={tag_ref("v1.1.0"): ("commit-release", RELEASE_DATE)},
--    )
--    current = plugin(
--        version="1.0.0-unstable-2024-01-15",
--        date=RELEASE_DATE,
--    )
--
--    assert update.select_plugin_target(plugin_desc(repo), current, "v1.1.0") == (
--        "commit-release",
--        RELEASE_DATE,
--        "1.1.0",
--        "v1.1.0",
--    )
--
--
--def test_no_usable_release_falls_back_to_latest_commit() -> None:
--    repo = FakeRepo(latest_commit=("commit-head", HEAD_DATE))
--
--    assert update.select_plugin_target(plugin_desc(repo), None, "prerelease") == (
--        "commit-head",
--        HEAD_DATE,
--        "0-unstable-2024-02-01",
--        None,
--    )
+-    assert repo.has_submodules_calls == 1
+ 
+ 
+ def test_prefetch_plugin_cache_miss_fetches_selected_tag_ref() -> None:
+@@ -274,7 +288,7 @@ def test_prefetch_plugin_cache_miss_fetches_selected_tag_ref() -> None:
+     assert fetched.has_submodules is True
+     assert fetched.sha256 == "sha256-prefetched"
+     assert fetched.license == "Apache-2.0"
+-    assert repo.prefetch_call_details == [(tag_ref("v1.1.0"), None)]
++    assert repo.prefetch_call_details == [(tag_ref("v1.1.0"), True)]
+     assert repo.license_calls == 1
+ 
+ 
+@@ -291,10 +305,7 @@ def test_prefetch_stores_fetched_plugin_in_cache() -> None:
+     assert redirect is None
+     assert result.license == "MIT"
+     assert cache[update.target_cache_key(repo.uri, "commit-head", None)] is result
+-    assert repo.get_latest_tag_calls == 1
+-    assert repo.latest_commit_calls == 1
+-    assert repo.has_submodules_calls == 1
+-    assert repo.prefetch_call_details == [("commit-head", None)]
++    assert repo.prefetch_call_details == [("commit-head", False)]
+     assert repo.license_calls == 1
+ 
+ 
+@@ -319,10 +330,8 @@ def test_prefetch_uses_current_plugin_metadata_and_real_cache(
+     assert result.version == "0-unstable-2024-02-01"
+     assert result.license == "Apache-2.0"
+     assert cache[update.target_cache_key(repo.uri, "commit-head", None)] is result
+-    assert repo.get_latest_tag_calls == 1
+-    assert repo.latest_commit_calls == 1
+-    assert repo.has_submodules_calls == 1
+-    assert repo.prefetch_call_details == [("commit-head", None)]
++    assert repo.prefetch_call_details == [("commit-head", False)]
++    assert repo.license_calls == 0
+ 
+ 
+ def test_get_update_counts_prefetches_and_stores_cache_once(
+@@ -548,16 +557,98 @@ def test_cache_load_reads_realistic_tag_and_commit_entries(
+     )
+ 
+ 
+-def test_prefetch_plugin_uses_real_github_repo_commit_path(
 +@pytest.mark.parametrize(
 +    (
-+        "repo",
-+        "current",
-+        "latest_tag",
-+        "expected",
++        "has_submodules",
++        "license_spdx_id",
++        "expected_sha256",
++        "expected_prefetch_cmd",
 +    ),
 +    [
 +        (
-+            FakeRepo(refs={tag_ref("v1.1.0"): ("commit-release", RELEASE_DATE)}),
-+            None,
-+            "v1.1.0",
-+            ("commit-release", RELEASE_DATE, "1.1.0", "v1.1.0"),
++            False,
++            "MIT",
++            "sha256-github",
++            (
++                "nix-prefetch-github",
++                "owner",
++                "repo",
++                "--rev",
++                tag_ref("v1.2.3"),
++                "--json",
++            ),
 +        ),
 +        (
-+            FakeRepo(
-+                latest_commit=("commit-head", HEAD_DATE),
-+                refs={tag_ref("v1.1.0"): ("commit-release", RELEASE_DATE)},
++            True,
++            "Apache-2.0",
++            "sha256-git",
++            (
++                "nix-prefetch-git",
++                "--quiet",
++                "--fetch-submodules",
++                GITHUB_REPO_GIT_URL,
++                tag_ref("v1.2.3"),
 +            ),
-+            plugin(
-+                version="1.0.0-unstable-2024-01-20",
-+                date=datetime(2024, 1, 20, tzinfo=timezone.utc),
-+            ),
-+            "v1.1.0",
-+            ("commit-head", HEAD_DATE, "1.1.0-unstable-2024-02-01", None),
-+        ),
-+        (
-+            FakeRepo(
-+                latest_commit=("commit-head", HEAD_DATE),
-+                refs={tag_ref("v1.3.1"): ("commit-release", RELEASE_DATE)},
-+            ),
-+            plugin(
-+                version="1.4-rc1-unstable-2024-01-20",
-+                date=datetime(2024, 1, 20, tzinfo=timezone.utc),
-+                last_tag="1.4-rc1",
-+            ),
-+            "v1.3.1",
-+            ("commit-head", HEAD_DATE, "1.4-rc1-unstable-2024-02-01", None),
-+        ),
-+        (
-+            FakeRepo(refs={tag_ref("v1.1.0"): ("commit-release", RELEASE_DATE)}),
-+            plugin(version="1.0.0-unstable-2024-01-15", date=RELEASE_DATE),
-+            "v1.1.0",
-+            ("commit-release", RELEASE_DATE, "1.1.0", "v1.1.0"),
-+        ),
-+        (
-+            FakeRepo(latest_commit=("commit-head", HEAD_DATE)),
-+            None,
-+            "prerelease",
-+            ("commit-head", HEAD_DATE, "0-unstable-2024-02-01", None),
 +        ),
 +    ],
 +)
-+def test_auto_branch_selects_expected_target(
-+    repo: FakeRepo,
-+    current: update.Plugin | None,
-+    latest_tag: str,
-+    expected: tuple[str, datetime, str, str | None],
-+) -> None:
-+    assert update.select_plugin_target(plugin_desc(repo), current, latest_tag) == expected
- 
- 
- def test_explicit_branch_bypasses_release_heuristic() -> None:
-@@ -91,6 +92,90 @@ def test_explicit_branch_bypasses_release_heuristic() -> None:
-     )
- 
- 
-+def test_get_current_plugins_handles_realistic_mixed_eval_output(
-+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-+) -> None:
-+    monkeypatch.setattr(
-+        update,
-+        "run_nix_expr",
-+        Mock(
-+            return_value={
-+                "friendly-name": {
-+                    "pname": "actual.nvim",
-+                    "version": "2.4.0",
-+                    "homePage": "https://github.com/owner/actual.nvim",
-+                    "checksum": {
++def test_prefetch_plugin_real_github_cache_miss_counts_boundary_calls(
+     monkeypatch: pytest.MonkeyPatch,
++    has_submodules: bool,
++    license_spdx_id: str,
++    expected_sha256: str,
++    expected_prefetch_cmd: tuple[str, ...],
+ ) -> None:
+-    head_date = BOUNDARY_DATE
+     repo = update.RepoGitHub("owner", "repo", "")
+-    monkeypatch.setattr(repo, "get_latest_tag", Mock(return_value=None))
+-    monkeypatch.setattr(repo, "latest_commit", Mock(return_value=("commit-head", head_date)))
+-    monkeypatch.setattr(repo, "has_submodules", Mock(return_value=False))
+-    monkeypatch.setattr(repo, "prefetch_github", Mock(return_value="sha256-github"))
+-    monkeypatch.setattr(repo, "get_license_spdx_id", Mock(return_value="MIT"))
++    repo.token = ""
++    recorder = BoundaryRecorder()
++
++    def fake_urlopen(request, timeout: int):  # type: ignore[no-untyped-def]
++        recorder.record_urlopen(request, timeout)
++        assert timeout == 10
++        if request.full_url == GITHUB_TAGS_ATOM_URL:
++            return BinaryResponse(atom_feed("v1.2.3"), request.full_url)
++        if request.full_url == GITHUB_TAG_TREE_URL:
++            return BinaryResponse(url=request.full_url)
++        if request.full_url == GITHUB_SUBMODULES_URL:
++            if not has_submodules:
++                raise urllib.error.HTTPError(request.full_url, 404, "", {}, None)
++            return BinaryResponse(url=request.full_url)
++        if request.full_url == GITHUB_LICENSE_URL:
++            return JsonResponse({"license": {"spdx_id": license_spdx_id}})
++        raise AssertionError(f"unexpected request: {request.full_url}")
++
++    def fake_check_output(cmd, **kwargs):  # type: ignore[no-untyped-def]
++        recorder.record_check_output(cmd, kwargs)
++        if tuple(cmd) == (
++            "nix-prefetch-git",
++            "--quiet",
++            GITHUB_REPO_GIT_URL,
++            tag_ref("v1.2.3"),
++        ):
++            assert kwargs == {}
++            return json.dumps(
++                {
++                    "rev": "release-commit",
++                    "date": "2024-05-06T00:00:00+0000",
++                    "sha256": "sha256-resolve-only",
++                }
++            ).encode()
++        if tuple(cmd) == expected_prefetch_cmd:
++            assert kwargs == {}
++            if has_submodules:
++                return json.dumps(
++                    {
 +                        "rev": "release-commit",
-+                        "submodules": False,
-+                        "sha256": "sha256-release",
-+                        "tag": "v2.4.0",
-+                    },
-+                    "license": "Apache-2.0",
-+                },
-+                "unstable-plugin": {
-+                    "pname": "unstable-plugin",
-+                    "version": "1.9.0-unstable-2024-05-06",
-+                    "homePage": "https://github.com/owner/unstable-plugin",
-+                    "checksum": {
-+                        "rev": "unstable-commit",
-+                        "submodules": True,
-+                        "sha256": "sha256-unstable",
-+                    },
-+                },
-+            }
-+        ),
-+    )
-+    editor = update.Editor("vim", tmp_path, "unused")
++                        "date": "2024-05-06T00:00:00+0000",
++                        "sha256": expected_sha256,
++                    }
++                ).encode()
++            return json.dumps({"hash": expected_sha256}).encode()
++        raise AssertionError(f"unexpected subprocess call: {cmd!r}")
 +
-+    plugins = editor.get_current_plugins(update.FetchConfig(1, "token"), str(tmp_path))
-+
-+    tagged_desc, tagged = plugins[0]
-+    unstable_desc, unstable = plugins[1]
-+    assert tagged_desc.name == "friendly-name"
-+    assert tagged_desc.branch == update.AUTO_BRANCH
-+    assert tagged_desc.repo.name == "actual.nvim"
-+    assert tagged_desc.repo.token == "token"
-+    assert tagged.name == "actual.nvim"
-+    assert tagged.tag == "v2.4.0"
-+    assert tagged.date is None
-+    assert tagged.last_tag is None
-+    assert tagged.license == "Apache-2.0"
-+    assert unstable_desc.name == "unstable-plugin"
-+    assert unstable_desc.branch == update.AUTO_BRANCH
-+    assert unstable.tag is None
-+    assert unstable.date == datetime(2024, 5, 6)
-+    assert unstable.last_tag == "1.9.0"
-+    assert unstable.has_submodules is True
-+    assert unstable.license is None
-+
-+
-+def test_get_current_plugins_rejects_unparseable_unstable_version(
-+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-+) -> None:
-+    monkeypatch.setattr(
-+        update,
-+        "run_nix_expr",
-+        Mock(
-+            return_value={
-+                "bad-plugin": {
-+                    "pname": "bad-plugin",
-+                    "version": "unstable",
-+                    "homePage": "https://github.com/owner/bad-plugin",
-+                    "checksum": {
-+                        "rev": "abcdef",
-+                        "submodules": False,
-+                        "sha256": "sha256-example",
-+                    },
-+                },
-+            }
-+        ),
-+    )
-+    editor = update.Editor("vim", tmp_path, "unused")
-+
-+    with pytest.raises(ValueError, match="Cannot parse unstable version"):
-+        editor.get_current_plugins(update.FetchConfig(1, ""), str(tmp_path))
-+
-+
- def test_cache_keys_include_repo_and_selected_ref() -> None:
-     current = plugin(tag="v1.2.3")
-     assert (
-@@ -402,6 +487,98 @@ def test_cache_store_load_round_trips_plugins(
-     )
++    monkeypatch.setattr(update.urllib.request, "urlopen", fake_urlopen)
++    monkeypatch.setattr(update.subprocess, "check_output", fake_check_output)
  
- 
-+def test_cache_load_reads_realistic_tag_and_commit_entries(
-+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-+) -> None:
-+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
-+    cache_file_name = "nixpkgs-plugin-update-test-cache.json"
-+    cache_file = tmp_path / cache_file_name
-+    cache_file.write_text(
-+        json.dumps(
-+            {
-+                "https://github.com/owner/release@refs/tags/v2.4.0": {
-+                    "name": "release",
-+                    "commit": "release-commit",
-+                    "has_submodules": False,
-+                    "sha256": "sha256-release",
-+                    "version": "2.4.0",
-+                    "last_tag": None,
-+                    "tag": "v2.4.0",
-+                    "license": "Apache-2.0",
-+                },
-+                "https://github.com/owner/nightly@commit-head": {
-+                    "name": "nightly",
-+                    "commit": "commit-head",
-+                    "has_submodules": True,
-+                    "sha256": "sha256-nightly",
-+                    "version": "1.9.0-unstable-2024-05-06",
-+                    "last_tag": "v1.9.0",
-+                    "tag": None,
-+                    "license": None,
-+                },
-+            }
-+        )
-+    )
-+
-+    cache = update.Cache([], cache_file_name)
-+
-+    release = cache["https://github.com/owner/release@refs/tags/v2.4.0"]
-+    nightly = cache["https://github.com/owner/nightly@commit-head"]
-+    assert release == plugin(
-+        name="release",
+     fetched, redirect = update.prefetch_plugin(
+         update.PluginDesc(repo, update.AUTO_BRANCH, None),
+@@ -567,16 +658,123 @@ def test_prefetch_plugin_uses_real_github_repo_commit_path(
+     assert redirect is None
+     assert fetched == plugin(
+         name="repo",
+-        commit="commit-head",
 +        commit="release-commit",
-+        has_submodules=False,
-+        sha256="sha256-release",
-+        version="2.4.0",
-+        date=None,
-+        last_tag=None,
-+        tag="v2.4.0",
-+        license="Apache-2.0",
++        has_submodules=has_submodules,
++        sha256=expected_sha256,
++        version="1.2.3",
++        date=BOUNDARY_DATE,
++        last_tag="v1.2.3",
++        tag="v1.2.3",
++        license=license_spdx_id,
 +    )
-+    assert nightly == plugin(
-+        name="nightly",
-+        commit="commit-head",
-+        has_submodules=True,
-+        sha256="sha256-nightly",
-+        version="1.9.0-unstable-2024-05-06",
-+        date=None,
-+        last_tag="v1.9.0",
-+        tag=None,
-+        license=None,
++    urlopen_calls = [call for call in recorder.calls if call[0] == "urlopen"]
++    check_output_calls = [call for call in recorder.calls if call[0] == "check_output"]
++    resolve_cmd = (
++        "nix-prefetch-git",
++        "--quiet",
++        GITHUB_REPO_GIT_URL,
++        tag_ref("v1.2.3"),
 +    )
 +
++    assert urlopen_calls.count(("urlopen", GITHUB_TAGS_ATOM_URL, {"timeout": 10})) == 1
++    assert urlopen_calls.count(("urlopen", GITHUB_TAG_TREE_URL, {"timeout": 10})) == 1
++    assert (
++        urlopen_calls.count(("urlopen", GITHUB_SUBMODULES_URL, {"timeout": 10})) == 1
++    )
++    assert urlopen_calls.count(("urlopen", GITHUB_LICENSE_URL, {"timeout": 10})) == 1
++    assert check_output_calls == [
++        ("check_output", resolve_cmd, {}),
++        ("check_output", expected_prefetch_cmd, {}),
++    ]
 +
-+def test_prefetch_plugin_uses_real_github_repo_commit_path(
++
++@pytest.mark.parametrize(
++    (
++        "latest_tag",
++        "resolved",
++        "expected_commit",
++        "expected_version",
++        "expected_tag",
++        "expected_prefetch_ref",
++    ),
++    [
++        (
++            None,
++            None,
++            "commit-head",
++            "0-unstable-2024-05-06",
++            None,
++            "commit-head",
++        ),
++        (
++            "v1.2.3",
++            ("release-commit", BOUNDARY_DATE),
++            "release-commit",
++            "1.2.3",
++            "v1.2.3",
++            tag_ref("v1.2.3"),
++        ),
++    ],
++)
++def test_prefetch_plugin_uses_real_github_repo_path_without_duplicate_submodule_check(
 +    monkeypatch: pytest.MonkeyPatch,
++    latest_tag: str | None,
++    resolved: tuple[str, datetime] | None,
++    expected_commit: str,
++    expected_version: str,
++    expected_tag: str | None,
++    expected_prefetch_ref: str,
 +) -> None:
-+    head_date = BOUNDARY_DATE
 +    repo = update.RepoGitHub("owner", "repo", "")
-+    monkeypatch.setattr(repo, "get_latest_tag", Mock(return_value=None))
-+    monkeypatch.setattr(repo, "latest_commit", Mock(return_value=("commit-head", head_date)))
-+    monkeypatch.setattr(repo, "has_submodules", Mock(return_value=False))
-+    monkeypatch.setattr(repo, "prefetch_github", Mock(return_value="sha256-github"))
-+    monkeypatch.setattr(repo, "get_license_spdx_id", Mock(return_value="MIT"))
++    get_latest_tag = Mock(
++        return_value=latest_tag
++    )
++    latest_commit = Mock(side_effect=AssertionError("unexpected latest_commit"))
++    if latest_tag is None:
++        latest_commit = Mock(return_value=("commit-head", BOUNDARY_DATE))
++    resolve_ref = Mock(
++        return_value=resolved
++    )
++    has_submodules = Mock(return_value=False)
++    prefetch_github = Mock(return_value="sha256-github")
++    base_prefetch = Mock(side_effect=AssertionError("unexpected git prefetch"))
++    get_license_spdx_id = Mock(return_value="MIT")
++    monkeypatch.setattr(repo, "get_latest_tag", get_latest_tag)
++    monkeypatch.setattr(repo, "latest_commit", latest_commit)
++    monkeypatch.setattr(repo, "resolve_ref", resolve_ref)
++    monkeypatch.setattr(repo, "has_submodules", has_submodules)
++    monkeypatch.setattr(repo, "prefetch_github", prefetch_github)
++    monkeypatch.setattr(update.Repo, "prefetch", base_prefetch)
++    monkeypatch.setattr(repo, "get_license_spdx_id", get_license_spdx_id)
 +
 +    fetched, redirect = update.prefetch_plugin(
 +        update.PluginDesc(repo, update.AUTO_BRANCH, None),
@@ -816,18 +452,31 @@ index 452484d81567..73cc30dacec4 100644
 +    assert redirect is None
 +    assert fetched == plugin(
 +        name="repo",
-+        commit="commit-head",
-+        has_submodules=False,
-+        sha256="sha256-github",
-+        version="0-unstable-2024-05-06",
-+        date=head_date,
-+        last_tag=None,
-+        tag=None,
-+        license="MIT",
-+    )
-+    repo.prefetch_github.assert_called_once_with("commit-head")
-+
-+
++        commit=expected_commit,
+         has_submodules=False,
+         sha256="sha256-github",
+-        version="0-unstable-2024-05-06",
+-        date=head_date,
+-        last_tag=None,
+-        tag=None,
++        version=expected_version,
++        date=BOUNDARY_DATE,
++        last_tag=latest_tag,
++        tag=expected_tag,
+         license="MIT",
+     )
+-    repo.prefetch_github.assert_called_once_with("commit-head")
++    get_latest_tag.assert_called_once_with()
++    if latest_tag is None:
++        latest_commit.assert_called_once_with()
++        resolve_ref.assert_not_called()
++    else:
++        latest_commit.assert_not_called()
++        resolve_ref.assert_called_once_with(tag_ref("v1.2.3"))
++    has_submodules.assert_called_once_with()
++    prefetch_github.assert_called_once_with(expected_prefetch_ref)
++    base_prefetch.assert_not_called()
++    get_license_spdx_id.assert_called_once_with()
+ 
+ 
  def test_check_results_rewrites_redirected_plugin_name() -> None:
-     old_desc = plugin_desc(FakeRepo(name="old-repo"))
-     redirect = FakeRepo(name="new-repo", uri="https://example.com/owner/new-repo")
