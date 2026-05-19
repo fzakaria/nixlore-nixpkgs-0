@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sasmodels: 1.0.12 -> 1.1.0b1
-Date: Tue, 19 May 2026 13:57:37 +0000
-Message-ID: <521950.patch.b4b63013929f@nixpkgs.nixlore.dev>
-In-Reply-To: <521950@nixpkgs.nixlore.dev>
-References: <521950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.narwhals: fix build
+Date: Tue, 19 May 2026 13:58:23 +0000
+Message-ID: <521951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521950/commits/b4b63013929ffe997bca3dd719fc5ab83a64352c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521951
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sasmodels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+narwhals does not build on staging-next: a test checking for a specific error message fails, because that error message has changed (likely triggered by the polars upgrade to 1.40.1).
 
-diff --git a/pkgs/development/python-modules/sasmodels/default.nix b/pkgs/development/python-modules/sasmodels/default.nix
-index 7518db80c662..caf2045fa0f4 100644
---- a/pkgs/development/python-modules/sasmodels/default.nix
-+++ b/pkgs/development/python-modules/sasmodels/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "sasmodels";
--  version = "1.0.12";
-+  version = "1.1.0b1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SasView";
-     repo = "sasmodels";
-     tag = "v${version}";
--    hash = "sha256-2AeFYFyK3jgJB/t4wMiHyKuKBD7CVLKl6cRSeICO+zQ=";
-+    hash = "sha256-J+S4pCT5Ru8gXKkfLc/OeK+9frO1HSH9rx+OpNiuzBY=";
-   };
- 
-   postPatch = ''
+Apply upstream's fix, and apply two previous test fixes to get that last commit to apply. The other two commits update warnings ignored by the tests.
+
+This makes the tests pass, but I have not further tested the result. Bumping narwhals to at least 2.20.0 may be a better fix.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  (tested by building a `python3.withPackages` with this and running the example from upstream's readme)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521951
+base-commit: 42e06c80753e0896587ca5ed84d79b2d472bda14
