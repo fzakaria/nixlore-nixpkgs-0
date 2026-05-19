@@ -1,13 +1,13 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] honk: drop
-Date: Tue, 19 May 2026 17:12:54 +0000
-Message-ID: <510538.rc3268188107@nixpkgs.nixlore.dev>
-In-Reply-To: <510538.patch.1dd8cb059a5d@nixpkgs.nixlore.dev>
-References: <510538@nixpkgs.nixlore.dev> <510538.patch.1dd8cb059a5d@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 17:21:43 +0000
+Message-ID: <510538.rc3268238692@nixpkgs.nixlore.dev>
+In-Reply-To: <510538.rc3268188107@nixpkgs.nixlore.dev>
+References: <510538@nixpkgs.nixlore.dev> <510538.rc3268188107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510538#discussion_r3268188107
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510538#discussion_r3268238692
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -  [services.honk](#opt-services.honk.enable).
 > -
 
-Let's revert this change, we shouldn't remove old release entries
+You're right, fixed.
