@@ -1,12 +1,12 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openclaw: 2026.5.7 -> 2026.5.12
-Date: Tue, 19 May 2026 15:26:53 +0000
-Message-ID: <521248.c4489323866@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 15:36:15 +0000
+Message-ID: <521248.c4489411221@nixpkgs.nixlore.dev>
 In-Reply-To: <521248@nixpkgs.nixlore.dev>
 References: <521248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248#issuecomment-4489323866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248#issuecomment-4489411221
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,15 +20,12 @@ Command: `nixpkgs-review pr 521248`
 Commit: `7d546706cd04c0b43a4da05b04dff03548049378`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 5 packages built:
 
 - openclaw
-- tests.pnpm.pnpm_11
-
-  :white_check_mark: 3 packages built:
-
 - pnpm-fixup-state-db
 - rolldown
 - tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm_11
