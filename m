@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-14 -> 1.0.0.61-unstable-2026-04-16
-Date: Tue, 19 May 2026 10:47:28 +0000
-Message-ID: <521895.patch.39e85acdf124@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] php82: 8.2.30 -> 8.2.31
+Date: Tue, 19 May 2026 10:47:29 +0000
+Message-ID: <521895.patch.460ae3cbd32a@nixpkgs.nixlore.dev>
 In-Reply-To: <521895@nixpkgs.nixlore.dev>
 References: <521895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/39e85acdf124866d7762fa57e848fa09f88acd6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521895/commits/460ae3cbd32aec3dfeaae3aede88e55afbaffab0
 X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04ac3a4d827c2c707f5eda9cff5ebd9e1ea115d1)
----
- pkgs/by-name/st/steam-devices-udev-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.2.31
 
-diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-index 8cbada2aa9ef..20a77335b614 100644
---- a/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-+++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "steam-devices-udev-rules";
--  version = "1.0.0.61-unstable-2025-10-18";
-+  version = "1.0.0.61-unstable-2026-04-16";
- 
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "steam-devices";
--    rev = "4d7e6c1d8c54ec10fdb29daca679307ac5194825";
--    hash = "sha256-KzDzZ03g1xil4G6yw67KGEHnWIWg6VZIkMy8n/kSgMs=";
-+    rev = "39e7bd00f7a322e5165fd8f416b31d23daf6d385";
-+    hash = "sha256-QjFyzSwqwzPz06Wcj7in91tlhaxgw0DydLgsjC+i6Lo=";
+Fixes: CVE-2026-6735, CVE-2026-7259, CVE-2025-14179, CVE-2026-6722,
+       CVE-2026-7261, CVE-2026-7262, CVE-2026-7568, CVE-2026-7258
+(cherry picked from commit d18aee9ca8e4e84d0068f6b9adeaa8b3e1333daf)
+---
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 1ba5fb6976fb..48fbdf49da00 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -69,8 +69,8 @@ let
+ in
+ {
+   php82 = mkPhp {
+-    version = "8.2.30";
+-    hash = "sha256-EEggtsj8lZ3eSzNCE19CvavyRuhpGKFjgaF9hEfIZvo=";
++    version = "8.2.31";
++    hash = "sha256-lIGD+gTPJhybk2PAL0KJd7nd+MC/3/jo4fuoFu1XCAM=";
    };
- 
-   nativeBuildInputs = [
+   php83 = mkPhp {
+     version = "8.3.30";
