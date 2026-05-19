@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taisei: on darwin now!
-Date: Tue, 19 May 2026 20:59:18 +0000
-Message-ID: <521761.rc3269586134@nixpkgs.nixlore.dev>
-In-Reply-To: <521761.patch.ac6d3384c55f@nixpkgs.nixlore.dev>
-References: <521761@nixpkgs.nixlore.dev> <521761.patch.ac6d3384c55f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcap: 0.6.11 -> 0.9.0
+Date: Tue, 19 May 2026 21:02:05 +0000
+Message-ID: <521678.merged.1779224525@nixpkgs.nixlore.dev>
+In-Reply-To: <521678@nixpkgs.nixlore.dev>
+References: <521678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#discussion_r3269586134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521678
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-> @@ -49,12 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
->      python3Packages.zstandard
->      shaderc
->      makeWrapper
-> +    gtk3
-
-Why do we need gtk3 here?
+Merged into master as d6679a218b69d8e3d7852fe59fd18bc066f05c1f.
