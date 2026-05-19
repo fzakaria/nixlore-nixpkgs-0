@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gci: 0.13.7 -> 0.14.0
-Date: Tue, 19 May 2026 00:40:16 +0000
-Message-ID: <517238.merged.1779151216@nixpkgs.nixlore.dev>
-In-Reply-To: <517238@nixpkgs.nixlore.dev>
-References: <517238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] command-not-found: don't require lib.mkForce to set dbPath
+Date: Tue, 19 May 2026 03:02:58 +0000
+Message-ID: <517324.rc3263405874@nixpkgs.nixlore.dev>
+In-Reply-To: <517324.patch.213f12982d75@nixpkgs.nixlore.dev>
+References: <517324@nixpkgs.nixlore.dev> <517324.patch.213f12982d75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517238
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#discussion_r3263405874
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd22aef9a1086727679202fd59139faf4e85f2e3.
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+
+```suggestion
+      default = pkgs.path + "/programs.sqlite";
+      defaultText = lib.literalExpression ''
+        pkgs.path + "/programs.sqlite"
+      '';
+      description = ''
+```
+Wouldn't this be better? Same goes for `enable` option.
