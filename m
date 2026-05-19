@@ -1,61 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyorthanc: migrate to finalAttrs
-Date: Tue, 19 May 2026 06:58:29 +0000
-Message-ID: <521834.patch.58072fd90c87@nixpkgs.nixlore.dev>
-In-Reply-To: <521834@nixpkgs.nixlore.dev>
-References: <521834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zombies: init at 0-unstable-2006-03-07
+Date: Tue, 19 May 2026 07:00:04 +0000
+Message-ID: <521835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521834/commits/58072fd90c873d7202e570f6c1c606de15a650d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521835
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyorthanc/default.nix            | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Part of https://github.com/NixOS/nixpkgs/issues/380688
 
-diff --git a/pkgs/development/python-modules/pyorthanc/default.nix b/pkgs/development/python-modules/pyorthanc/default.nix
-index 6ebe186094c0..fa5c6af59e15 100644
---- a/pkgs/development/python-modules/pyorthanc/default.nix
-+++ b/pkgs/development/python-modules/pyorthanc/default.nix
-@@ -7,24 +7,21 @@
-   pydicom,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyorthanc";
-   version = "1.23.0";
--
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gacou54";
-     repo = "pyorthanc";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-L1vIU6oDZ95lFt2w/TYFpHdmHmDE2XPn10XdEUIlxRQ=";
-   };
- 
-   build-system = [ poetry-core ];
- 
--  pythonRelaxDeps = [
--    "pydicom"
--  ];
-+  pythonRelaxDeps = [ "pydicom" ];
- 
-   dependencies = [
-     httpx
-@@ -38,8 +35,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python library that wraps the Orthanc REST API";
-     homepage = "https://github.com/gacou54/pyorthanc";
--    changelog = "https://github.com/gacou54/pyorthanc/releases/tag/${src.tag}";
-+    changelog = "https://github.com/gacou54/pyorthanc/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
--}
-+})
+Adds a package of [Zombies!](https://distractionandnonsense.com/zombies/) which is a single-file roguelike written in Common Lisp.
+
+- License: Zombie Public license(permissive joke license , equivalent to public domain)
+- No dependency beyond clisp
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521835
+base-commit: f63696258acefca57e4f8318bf7102d9a08e04db
