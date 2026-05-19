@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atril: 1.28.3 -> 1.28.4
-Date: Tue, 19 May 2026 08:20:45 +0000
-Message-ID: <521860.patch.581dee9e2cb6@nixpkgs.nixlore.dev>
-In-Reply-To: <521860@nixpkgs.nixlore.dev>
-References: <521860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] revert stale review removal
+Date: Tue, 19 May 2026 08:22:33 +0000
+Message-ID: <521723.c4485805459@nixpkgs.nixlore.dev>
+In-Reply-To: <521723@nixpkgs.nixlore.dev>
+References: <521723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521860/commits/581dee9e2cb6a7dcacbf2a82519cd3ecf6000624
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521723#issuecomment-4485805459
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atril/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Don't take it personally, it's not a value judgement.
 
-diff --git a/pkgs/by-name/at/atril/package.nix b/pkgs/by-name/at/atril/package.nix
-index a49be99b9381..fbb6fcf4f974 100644
---- a/pkgs/by-name/at/atril/package.nix
-+++ b/pkgs/by-name/at/atril/package.nix
-@@ -33,14 +33,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "atril";
--  version = "1.28.3";
-+  version = "1.28.4";
- 
-   src = fetchFromGitHub {
-     owner = "mate-desktop";
-     repo = "atril";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-y+J/goOl5ol3j0ySLkyQSndS8zc+dOKhyrPv0FmVkZg=";
-+    hash = "sha256-0BrD897SRf26A4Z1wdizfwoVEEQ7c7EEhAV4vmkBc8E=";
-   };
- 
-   nativeBuildInputs = [
+Yep, I'm completely fine with reverting. I'm just asking because I'm not very familiar with the procedure.
+
+> Any fix can be based on a re-apply or a rework, as appropriate. No need for conflicts.
+> 
+> If team re-requests truly are a separate long standing issue, and there are no other issues identified, then we could also consider a re-apply without a fix, which would conflict _if_ a fix was developed without this applied.
+
+Right, in the meantime I'll take my time diagnosing the team re-request problem. Thanks for reverting this to reduce the blast radius.
