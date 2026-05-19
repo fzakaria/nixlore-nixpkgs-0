@@ -1,26 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macaulay2: add darwin support
-Date: Tue, 19 May 2026 13:10:21 +0000
-Message-ID: <519802.rc3266523386@nixpkgs.nixlore.dev>
-In-Reply-To: <519802.rc3263482969@nixpkgs.nixlore.dev>
-References: <519802@nixpkgs.nixlore.dev> <519802.rc3263482969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dedupe-pylbfgs: fix tests
+Date: Tue, 19 May 2026 14:40:36 +0000
+Message-ID: <519894.merged.1779201636@nixpkgs.nixlore.dev>
+In-Reply-To: <519894@nixpkgs.nixlore.dev>
+References: <519894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519802#discussion_r3266523386
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519894
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
-> @@ -181,8 +195,17 @@ stdenv.mkDerivation (finalAttrs: {
->      "MakeDocumentation=false"
->    ];
->  
-> +  env.LDFLAGS = lib.concatStringsSep " " (
-> +    lib.optionals stdenv.hostPlatform.isDarwin [
-> +      "-lblas"
-
-> It turns out that `-lblas` was required by `fflas-ffpack` if it was built with BLAS, while we can (and should) actually build everything with Accelerate.framework instead. I've opened #521859 for that.
-
-Once that is merged, will we be good to remove the `env.LDFLAGS` bit?
+Merged into master as d80701331c40b29cf44a41b8877816551ec00f7f.
