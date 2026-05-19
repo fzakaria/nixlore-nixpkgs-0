@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-16 -> 1.0.0.61-unstable-2026-06-11
-Date: Tue, 19 May 2026 05:11:47 +0000
-Message-ID: <521818.patch.2d5d2d913f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <521818@nixpkgs.nixlore.dev>
-References: <521818@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cvc5:_1.3.3_=E2=86=92_1.3.4?=
+Date: Tue, 19 May 2026 05:17:56 +0000
+Message-ID: <521819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521818/commits/2d5d2d913f1c39ae25b28dad083d4c84449d6ee7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521819
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steam-devices-udev-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+symfpu: 0-unstable-2019-05-17 → 1.2.0-unstable-2026-05-13
 
-diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-index b84491ff06d7..1528acb4cd4c 100644
---- a/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-+++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "steam-devices-udev-rules";
--  version = "1.0.0.61-unstable-2026-04-16";
-+  version = "1.0.0.61-unstable-2026-06-11";
- 
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "steam-devices";
--    rev = "39e7bd00f7a322e5165fd8f416b31d23daf6d385";
--    hash = "sha256-QjFyzSwqwzPz06Wcj7in91tlhaxgw0DydLgsjC+i6Lo=";
-+    rev = "bbf6cf03104aed5f73ac2798bdb09dc63ea3adf8";
-+    hash = "sha256-22blCo0NpPE39BevFsj/Xtz2K59eyPW1xjhJMXAoR/k=";
-   };
- 
-   nativeBuildInputs = [
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521819
+base-commit: ae1ba738622f8ff60a760f82cbc9e05493f477fc
