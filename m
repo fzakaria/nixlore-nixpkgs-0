@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 6.6.0 -> 7.0.4
-Date: Tue, 19 May 2026 03:30:40 +0000
-Message-ID: <521798.patch.5f05f9384e1f@nixpkgs.nixlore.dev>
-In-Reply-To: <521798@nixpkgs.nixlore.dev>
-References: <521798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statix: 0-unstable-2026-05-09 -> 0-unstable-2026-05-14
+Date: Tue, 19 May 2026 03:33:31 +0000
+Message-ID: <521730.c4484166117@nixpkgs.nixlore.dev>
+In-Reply-To: <521730@nixpkgs.nixlore.dev>
+References: <521730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521798/commits/5f05f9384e1fbde5df3008721a8ae299e41e4008
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521730#issuecomment-4484166117
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@mightyiam wants to merge this PR.
 
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index 97d633ad6797..9df908763dcd 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "6.6.0";
-+  version = "7.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-IJ7KUYUdLkaE8XP53SjSORzQYR7HiNoNgafktutnHzo=";
-+    hash = "sha256-ntI2jWV1kS8ojbkhLaZhxkjK5ZNYOp9MIbzHpnCyEu0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/actix";
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "./resources/" "${placeholder "out"}/share/chhoto-url/resources/"
-   '';
- 
--  cargoHash = "sha256-PZHynhVBqMqpUD/COro3F3nvaolSC3Eq9z/tUdXpQoA=";
-+  cargoHash = "sha256-tkPMlJqkQzFYItPPYW5kqLiymlNZPkwj0j/2Zj4Ysc8=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: mightyiam is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mightyiam is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
