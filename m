@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wheelwizard: 2.4.4 -> 2.4.5
-Date: Tue, 19 May 2026 06:17:25 +0000
-Message-ID: <521827.patch.afd398000cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <521827@nixpkgs.nixlore.dev>
-References: <521827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wesnoth: simplified wrapping
+Date: Tue, 19 May 2026 06:17:48 +0000
+Message-ID: <521733.rc3264079205@nixpkgs.nixlore.dev>
+In-Reply-To: <521733.rc3264032174@nixpkgs.nixlore.dev>
+References: <521733@nixpkgs.nixlore.dev> <521733.rc3264032174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521827/commits/afd398000cdc15c3e9c75e35d55937a09a0bb53e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521733#discussion_r3264079205
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/wheelwizard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
+> @@ -110,25 +111,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      # Symlinking the game binary is unsifficient as it would be unable to
+>      # find the bundle resources
+> -    cat << EOF > "$out/bin/wesnoth${suffix}"
+> -    #!${stdenvNoCC.shell}
+> -    open -na "$app_bundle" --args "\$@"
+> -    EOF
+> -    chmod +x "$out/bin/wesnoth${suffix}"
+> +    makeBinaryWrapper "$app_bundle/Contents/MacOS/wesnoth${suffix}" "$out/bin/wesnoth${suffix}"
 
-diff --git a/pkgs/by-name/wh/wheelwizard/package.nix b/pkgs/by-name/wh/wheelwizard/package.nix
-index 2e450dc8d850..da7ed7932bc8 100644
---- a/pkgs/by-name/wh/wheelwizard/package.nix
-+++ b/pkgs/by-name/wh/wheelwizard/package.nix
-@@ -14,13 +14,13 @@
- }:
- buildDotnetModule rec {
-   pname = "wheelwizard";
--  version = "2.4.4";
-+  version = "2.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "TeamWheelWizard";
-     repo = "WheelWizard";
-     tag = version;
--    hash = "sha256-uuEAJPV3P9SRs77nDC9nR3XtnGJreD+H1Xweyx4tU2s=";
-+    hash = "sha256-/85ts++S+A7XEgjCjcqJPWk2NBrvOyQ3+hq7lbSEN0g=";
-   };
-   postPatch = ''
-     rm .config/dotnet-tools.json
+The binary wrapper could theoretically be made to work by wrapping open instead. Note that in this case the arguments must be as before, e.g.:
+
+```
+makeBinaryWrapper open "$out/bin/wesnoth${suffix}" --add-flag "-na" --add-flag "$app_bundle" --add-flag "--args"
+```
+
+I haven't tested this though, and it doesn't provide much value due to the limited use case of the convenience script.
