@@ -1,48 +1,50 @@
-From: "zi3m5f" <113244000+zi3m5f@users.noreply.github.com>
+From: "onatustun" <onatustun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sambaFull: fix samba-tool missing cryptography module
-Date: Tue, 19 May 2026 19:22:09 +0000
-Message-ID: <522031.patch.a59124a4b0d5@nixpkgs.nixlore.dev>
-In-Reply-To: <522031@nixpkgs.nixlore.dev>
-References: <522031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bambuddy: init at 0.2.4.8
+Date: Tue, 19 May 2026 19:23:28 +0000
+Message-ID: <522032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522031/commits/a59124a4b0d5c8a4eb07da90f10187768d0091f3
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522032
+X-GitHub-Login: onatustun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-samba-tool depends on cryptography python module so add it to pythonPath
-if enableDomainController and also check with versionSambaTool test.
----
- pkgs/servers/samba/4.x.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+https://bambuddy.cool/
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 031109d4ef7c..9cb2a95d33a0 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -279,6 +279,9 @@ stdenv.mkDerivation (finalAttrs: {
-     python3Packages.dnspython
-     python3Packages.markdown
-     tdb
-+  ]
-+  ++ lib.optionals enableDomainController [
-+    python3Packages.cryptography
-   ];
- 
-   strictDeps = true;
-@@ -342,6 +345,13 @@ stdenv.mkDerivation (finalAttrs: {
-       command = "${finalAttrs.finalPackage}/bin/smbd -V";
-       package = finalAttrs.finalPackage;
-     };
-+  }
-+  // lib.optionalAttrs enableDomainController {
-+    versionSambaTool = testers.testVersion {
-+      command = "${lib.getExe' finalAttrs.finalPackage "samba-tool"} --version";
-+      package = finalAttrs.finalPackage;
-+      version = finalAttrs.version;
-+    };
-   };
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522032
+base-commit: 679979b66f7fe9c6f3bc0d783228fd4eb75c0948
