@@ -1,15 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autobrr: 1.78.0 -> 1.79.0
-Date: Tue, 19 May 2026 21:39:11 +0000
-Message-ID: <521805.merged.1779226751@nixpkgs.nixlore.dev>
-In-Reply-To: <521805@nixpkgs.nixlore.dev>
-References: <521805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyorthanc: 1.22.1 -> 1.23.0
+Date: Tue, 19 May 2026 21:41:27 +0000
+Message-ID: <521834.c4492292104@nixpkgs.nixlore.dev>
+In-Reply-To: <521834@nixpkgs.nixlore.dev>
+References: <521834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521805
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521834#issuecomment-4492292104
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b446736be742ba2031bfcfa7d60f648bfa881c4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521834`
+Commit: `58072fd90c873d7202e570f6c1c606de15a650d7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pyorthanc
+- python313Packages.pyorthanc.dist
+- python314Packages.pyorthanc
+- python314Packages.pyorthanc.dist
