@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/92] vimPlugins.vim-pony: override license to vim
-Date: Tue, 19 May 2026 17:02:48 +0000
-Message-ID: <522003.patch.a163063ad83d@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/92] vimPlugins.vim-prettyprint: override license to zlib
+Date: Tue, 19 May 2026 17:02:49 +0000
+Message-ID: <522003.patch.3a2483f38372@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/a163063ad83d96834de95e89478fc99eae4a1880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/3a2483f38372a81e167f1621e1a196b19e4eec2f
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 846db5211251..1a7088edf69d 100644
+index 1a7088edf69d..ecc9ae4a5695 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5536,6 +5536,12 @@ assertNoAdditions {
-     dependencies = [ self.denops-vim ];
-   };
+@@ -5542,6 +5542,12 @@ assertNoAdditions {
+     };
+   });
  
-+  vim-pony = super.vim-pony.overrideAttrs (old: {
++  vim-prettyprint = super.vim-prettyprint.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.vim;
++      license = lib.licenses.zlib;
 +    };
 +  });
 +
