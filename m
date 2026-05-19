@@ -1,48 +1,15 @@
-From: "William Weiskopf" <william@weiskopf.me>
+From: "DArtagan" <DArtagan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbz: wrap pactl and pw-metadata into PATH
-Date: Tue, 19 May 2026 19:58:41 +0000
-Message-ID: <522039.patch.feafc3f8466f@nixpkgs.nixlore.dev>
-In-Reply-To: <522039@nixpkgs.nixlore.dev>
-References: <522039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbz: wrap pactl and pw-metadata into PATH
+Date: Tue, 19 May 2026 19:59:32 +0000
+Message-ID: <522036.c4491537552@nixpkgs.nixlore.dev>
+In-Reply-To: <522036@nixpkgs.nixlore.dev>
+References: <522036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522039/commits/feafc3f8466f71ffa37e39b7f6aaa5f89dfb4956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522036#issuecomment-4491537552
 X-GitHub-Login: DArtagan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qbz uses pactl for PipeWire device enumeration and sink routing, and
-pw-metadata for bit-perfect sample rate queries. Without these on PATH,
-audio playback fails with "Failed to run pactl: No such file or directory".
----
- pkgs/by-name/qb/qbz/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
-index 0673a979afe8..cee5db53ac2a 100644
---- a/pkgs/by-name/qb/qbz/package.nix
-+++ b/pkgs/by-name/qb/qbz/package.nix
-@@ -14,7 +14,9 @@
-   nodejs,
-   npmHooks,
-   openssl,
-+  pipewire, # pw-metadata for bit-perfect sample rate queries
-   pkg-config,
-+  pulseaudio, # pactl for PipeWire device enumeration and sink routing
-   rustPlatform,
-   webkitgtk_4_1,
-   wrapGAppsHook3,
-@@ -66,6 +68,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postInstall = ''
-     gappsWrapperArgs+=(
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          pulseaudio
-+          pipewire
-+        ]
-+      }
-       --prefix LD_LIBRARY_PATH : ${
-         lib.makeLibraryPath [
-           libappindicator
+Apologies, PR got corrupted by an orphaned force push and some branch shenanigans. Reopening fresh.
