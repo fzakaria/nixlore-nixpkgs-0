@@ -1,15 +1,42 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: Joplin: Path traversal in OneNote importer allows overwriting arbitrary files
+Subject: [PATCH 1/2] python3Packages.aiodns: 4.0.0 -> 4.0.3
 Date: Tue, 19 May 2026 14:15:39 +0000
-Message-ID: <521887.closed.1779200139@nixpkgs.nixlore.dev>
-In-Reply-To: <521887@nixpkgs.nixlore.dev>
-References: <521887@nixpkgs.nixlore.dev>
+Message-ID: <521953.patch.78f51bc5bcc5@nixpkgs.nixlore.dev>
+In-Reply-To: <521953@nixpkgs.nixlore.dev>
+References: <521953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521887
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521953/commits/78f51bc5bcc5037966c06d952debc2e3c05f65ba
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/saghul/aiodns/releases/tag/v4.0.1
+https://github.com/saghul/aiodns/releases/tag/v4.0.2
+https://github.com/saghul/aiodns/releases/tag/v4.0.3
+---
+ pkgs/development/python-modules/aiodns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
+index 54b67a88be19..1a147d54fa04 100644
+--- a/pkgs/development/python-modules/aiodns/default.nix
++++ b/pkgs/development/python-modules/aiodns/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiodns";
+-  version = "4.0.0";
++  version = "4.0.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "saghul";
+     repo = "aiodns";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/iYkhzN01+NaUfMXaM39IvlEKfoKc29+f0S4y0y3GG8=";
++    hash = "sha256-a26n8n/nxq/LxgPCQJNFjU4yVSCL7YK1lBkiDdVDo2w=";
+   };
+ 
+   build-system = [ setuptools ];
