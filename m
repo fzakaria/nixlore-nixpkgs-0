@@ -1,15 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djmount: drop
-Date: Tue, 19 May 2026 15:46:19 +0000
-Message-ID: <521894.merged.1779205579@nixpkgs.nixlore.dev>
-In-Reply-To: <521894@nixpkgs.nixlore.dev>
-References: <521894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taisei: on darwin now!
+Date: Tue, 19 May 2026 15:49:43 +0000
+Message-ID: <521761.rc3267662248@nixpkgs.nixlore.dev>
+In-Reply-To: <521761.rc3266436226@nixpkgs.nixlore.dev>
+References: <521761@nixpkgs.nixlore.dev> <521761.rc3266436226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521894
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#discussion_r3267662248
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a3a8d8ed60085082c2a390bd33149c07e9e7ca4.
+> diff --git a/pkgs/by-name/op/opusfile/package.nix b/pkgs/by-name/op/opusfile/package.nix
+> @@ -20,9 +20,11 @@ stdenv.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [
+>      openssl
+> +  ];
+> +  propagatedBuildInputs = [
+>      libogg
+
+oh! is propagated just for convenience?
