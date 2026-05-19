@@ -1,17 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "joinemm" <joinemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.130.0 -> 0.131.0
-Date: Tue, 19 May 2026 10:28:20 +0000
-Message-ID: <521731.r4318077734@nixpkgs.nixlore.dev>
-In-Reply-To: <521731@nixpkgs.nixlore.dev>
-References: <521731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 1.6.3 -> 1.6.5
+Date: Tue, 19 May 2026 10:32:22 +0000
+Message-ID: <521891.c4486857781@nixpkgs.nixlore.dev>
+In-Reply-To: <521891@nixpkgs.nixlore.dev>
+References: <521891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521731#pullrequestreview-4318077734
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521891#issuecomment-4486857781
+X-GitHub-Login: joinemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+oh, so it seems. I just couldn't find any merged pr that did the update, my bad :)
