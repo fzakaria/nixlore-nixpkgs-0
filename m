@@ -1,13 +1,13 @@
-From: "d-r-a-b" <d-r-a-b@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] command-not-found: don't require lib.mkForce to set dbPath
-Date: Tue, 19 May 2026 15:12:36 +0000
-Message-ID: <517324.rc3267411897@nixpkgs.nixlore.dev>
-In-Reply-To: <517324.rc3267397019@nixpkgs.nixlore.dev>
-References: <517324@nixpkgs.nixlore.dev> <517324.rc3267397019@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 15:12:57 +0000
+Message-ID: <517324.rc3267414336@nixpkgs.nixlore.dev>
+In-Reply-To: <517324.patch.213f12982d75@nixpkgs.nixlore.dev>
+References: <517324@nixpkgs.nixlore.dev> <517324.patch.213f12982d75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#discussion_r3267411897
-X-GitHub-Login: d-r-a-b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#discussion_r3267414336
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,9 @@ Content-Transfer-Encoding: 8bit
 >        type = lib.types.bool;
 > -      default = false;
 > +      default = lib.mkDefault (builtins.pathExists cfg.dbPath);
+> +      defaultText = lib.literalExpression ''
+> +        lib.mkDefault (builtins.pathExists cfg.dbPath)
 
-my bad, yeah, let me fix that now
+```suggestion
+        builtins.pathExists config.programs.command-not-found.dbPath
+```
