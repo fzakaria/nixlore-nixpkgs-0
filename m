@@ -1,93 +1,84 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asccli: 1.4.0 -> 1.5.0
-Date: Tue, 19 May 2026 11:41:57 +0000
-Message-ID: <521868.c4487371279@nixpkgs.nixlore.dev>
-In-Reply-To: <521868@nixpkgs.nixlore.dev>
-References: <521868@nixpkgs.nixlore.dev>
+Subject: Build failure: python313Packages.pymc
+Date: Tue, 19 May 2026 11:44:00 +0000
+Message-ID: <521907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521868#issuecomment-4487371279
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521907
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 521868`
-Commit: [`6212403c0e8aa4d79d16c98992dee787bfe58419`](https://github.com/NixOS/nixpkgs/commit/6212403c0e8aa4d79d16c98992dee787bfe58419) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6212403c0e8aa4d79d16c98992dee787bfe58419..pull/521868/head))
-Merge: [`66669ce69b8dee883e899be84b6c6250ec66e072`](https://github.com/NixOS/nixpkgs/commit/66669ce69b8dee883e899be84b6c6250ec66e072)
+### Steps to reproduce
 
-Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/26093258033
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-521868-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/x0dzb07bk7rjdsw5dq97lfsx50gi378v-asccli-1.5.0
+There seems to be a hash mismatch of the source code which can be reproduced by running:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-521868-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/cf8yc1ssi377p8pj8y7h8d1wb56hdlxg-asccli-1.5.0
+$ nix-build '<nixpkgs>' -A python313Packages.pymc.src
 ```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-521868-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/a8yb6zhmn26ch4kapazyd52dfi2ar3x1-asccli-1.5.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-521868-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/rn7fdgy9z4i5z30nqgbfqgbbrx5wrq10-asccli-1.5.0
-```
----
-### `x86_64-linux`
+### Can Hydra reproduce this build failure?
 
-  :white_check_mark: 1 package built:
+Hydra doesn’t try to build the package.
 
-- asccli
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+this derivation will be built:
+  /nix/store/a94yi5ygq8x2jp8jllvrkbbgajkgjcyx-source.drv
+building '/nix/store/a94yi5ygq8x2jp8jllvrkbbgajkgjcyx-source.drv'...
+
+trying https://github.com/pymc-devs/pymc/archive/refs/tags/v5.26.1.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0
+100  6.59M   0  6.59M   0      0  1.98M      0           00:03          2.07M
+unpacking source archive /build/download.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/a94yi5ygq8x2jp8jllvrkbbgajkgjcyx-source.drv':
+         specified: sha256-j1v8MzAFfOmkN7pDcF91dS5Xprls8qfTQHWdaFUO4GU=
+            got:    sha256-IPrmY1L176tuQO32U8m0NKecRNXWWmgFxIOavZgZDgQ=
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.6, NixOS, 25.11 (Xantusia), 25.11.10830.d7a713c0b7e4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.5`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/hgdvk97xaahxgmxjb3h8svx9zrmn508c-nixos-25.11/nixos`
+
+### Notify maintainers
+
+@nidabdella @ferrine
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- asccli
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- asccli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- asccli
+GitHub: https://github.com/NixOS/nixpkgs/issues/521907
