@@ -1,45 +1,27 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] openscenegraph-flightgear: expand meta
-Date: Tue, 19 May 2026 20:29:48 +0000
-Message-ID: <522052.patch.e054533024ca@nixpkgs.nixlore.dev>
-In-Reply-To: <522052@nixpkgs.nixlore.dev>
-References: <522052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: 2.0.0 -> 2.1.0
+Date: Tue, 19 May 2026 20:30:19 +0000
+Message-ID: <522050.c4491781287@nixpkgs.nixlore.dev>
+In-Reply-To: <522050@nixpkgs.nixlore.dev>
+References: <522050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522052/commits/e054533024ca8c4b0353d16328671dd320620192
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522050#issuecomment-4491781287
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fl/flightgear/openscenegraph-flightgear.nix      | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flightgear/openscenegraph-flightgear.nix b/pkgs/by-name/fl/flightgear/openscenegraph-flightgear.nix
-index b8f3579f758f..655fa0ed57d9 100644
---- a/pkgs/by-name/fl/flightgear/openscenegraph-flightgear.nix
-+++ b/pkgs/by-name/fl/flightgear/openscenegraph-flightgear.nix
-@@ -83,13 +83,19 @@ stdenv.mkDerivation {
-   ++ lib.optional stdenv.hostPlatform.isDarwin (lib.cmakeFeature "OSG_WINDOWING_SYSTEM" "Cocoa");
- 
-   meta = {
--    description = "3D graphics toolkit";
--    homepage = "http://www.openscenegraph.org/";
-+    description = "3D graphics toolkit (FlightGear fork)";
-+    homepage = "https://gitlab.com/flightgear/openscenegraph";
-+    changelog = "https://gitlab.com/flightgear/openscenegraph/-/commits/release/2024-build";
-     maintainers = with lib.maintainers; [
-       aanderse
-       raskin
-     ];
-     platforms = with lib.platforms; linux ++ darwin;
--    license = "OpenSceneGraph Public License - free LGPL-based license";
-+
-+    # This is a fork of openscenegraph, mirrored licenses
-+    license = with lib.licenses; [
-+      lgpl21Only
-+      wxWindowsException31
-+    ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522050`
+Commit: `c8842f01d8f642fbaf8557e461666ad023377150`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plezy
