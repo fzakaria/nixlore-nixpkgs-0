@@ -1,89 +1,90 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] WIP: python3Packages.kiauto: init at 2.3.7
-Date: Tue, 19 May 2026 05:48:21 +0000
-Message-ID: <521824.patch.c87aaa98c448@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] WIP: kidiff: init at 2.5.9
+Date: Tue, 19 May 2026 05:48:22 +0000
+Message-ID: <521824.patch.8abc3463bec1@nixpkgs.nixlore.dev>
 In-Reply-To: <521824@nixpkgs.nixlore.dev>
 References: <521824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521824/commits/c87aaa98c448d4565fcab6cdc4c6bed2c5d14509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521824/commits/8abc3463bec141cba6cc4268f1ca10348f6cdf57
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kiauto/default.nix         | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/kiauto/default.nix
+ pkgs/by-name/ki/kidiff/package.nix | 65 ++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/ki/kidiff/package.nix
 
-diff --git a/pkgs/development/python-modules/kiauto/default.nix b/pkgs/development/python-modules/kiauto/default.nix
+diff --git a/pkgs/by-name/ki/kidiff/package.nix b/pkgs/by-name/ki/kidiff/package.nix
 new file mode 100644
-index 000000000000..dffb4ca455d4
+index 000000000000..52f3b05a67b5
 --- /dev/null
-+++ b/pkgs/development/python-modules/kiauto/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/ki/kidiff/package.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3,
 +  fetchFromGitHub,
++  imagemagick,
 +
-+  setuptools,
-+
-+  xvfbwrapper,
-+  psutil,
-+
-+  kicadFull,
-+  kicad,
++  makeFontsConf,
++  roboto,
++  ghostscript,
++  librsvg,
 +}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "kiauto";
-+  version = "2.3.7";
++python3.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "kidiff";
++  version = "2.5.9";
 +  pyproject = true;
++
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "INTI-CMNB";
-+    repo = "KiAuto";
++    repo = "KiDiff";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6USOb5iKjVKF6SOMVe5/TJoZHAUylCG0i5OjX88vZyU=";
++    hash = "sha256-tIK8VwTk07NpIsEAC/XdKq2jSto7lacbNZUuqw9lkaM=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace kiauto/misc.py \
-+      --replace-fail "KICAD_SHARE = '/usr/share/kicad/'" "KICAD_SHARE = '${kicadFull}'"
++    substituteInPlace tests/utils/context.py \
++      --replace-fail "COVERAGE_SCRIPT = 'python3-coverage'" "COVERAGE_SCRIPT = 'coverage3'" \
++      --replace-fail "ae = int(res.stderr.decode())" "ae = int(res.stderr.decode().strip().split(' ')[0])"
 +  '';
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    xvfbwrapper
-+    psutil
++  build-system = [ python3.pkgs.setuptools ];
++  dependencies = with python3.pkgs; [
++    kiauto
 +    kicad
 +  ];
 +
-+  pythonImportsCheck = [ "kiauto" ];
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++    coverage
++    imagemagick
++    ghostscript
++    kiauto
++    kicad
++    librsvg
++  ];
++  pytestFlags = [ "--test_dir=kidiff_tests" ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++    export FONTCONFIG_FILE=${
++      makeFontsConf {
++        fontDirectories = [ roboto ];
++      }
++    }
++  '';
 +
 +  meta = {
-+    description = "KiCad automation scripts library";
-+    homepage = "https://github.com/INTI-CMNB/KiAuto";
-+    changelog = "https://github.com/INTI-CMNB/KiAuto/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
++    description = "PDF file generator showing the diff between two KiCad PCB/SCH files";
++    homepage = "https://github.com/INTI-CMNB/KiDiff";
++    changelog = "https://github.com/INTI-CMNB/KiDiff/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.gpl2Only;
 +    maintainers = [ lib.maintainers.ryand56 ];
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75a1ff10b2df..ad3211e2e773 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8393,6 +8393,10 @@ self: super: with self; {
- 
-   khanaa = callPackage ../development/python-modules/khanaa { };
- 
-+  kiauto = callPackage ../development/python-modules/kiauto {
-+    kicadFull = pkgs.kicad;
-+  };
-+
-   kicad = toPythonModule (pkgs.kicad.override { python3 = python; }).src;
- 
-   kicad-python = callPackage ../development/python-modules/kicad-python { };
