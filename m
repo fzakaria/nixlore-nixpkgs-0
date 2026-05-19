@@ -1,15 +1,19 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] openimageio: 3.1.12.0 -> 3.1.13.1
-Date: Tue, 19 May 2026 15:02:56 +0000
-Message-ID: <521871.c4489096807@nixpkgs.nixlore.dev>
-In-Reply-To: <521871@nixpkgs.nixlore.dev>
-References: <521871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wesnoth: simplified wrapping
+Date: Tue, 19 May 2026 15:05:16 +0000
+Message-ID: <521733.c4489117606@nixpkgs.nixlore.dev>
+In-Reply-To: <521733@nixpkgs.nixlore.dev>
+References: <521733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521871#issuecomment-4489096807
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521733#issuecomment-4489117606
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@niklaskorz If you're doubtful, just say so. I would have provided the same proof, but without the angst.
+
+The only issue was the confidence you acted with.
+
+Thanks for reviewing!
