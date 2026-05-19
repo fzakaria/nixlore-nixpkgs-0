@@ -1,35 +1,40 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/92] vimPlugins.vim-visualstar: override license to zlib
-Date: Tue, 19 May 2026 17:02:59 +0000
-Message-ID: <522003.patch.957df4c1fd55@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/92] vimPlugins.vim-yapf: override license to mit
+Date: Tue, 19 May 2026 17:03:00 +0000
+Message-ID: <522003.patch.ff849b47d753@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/957df4c1fd55a572953c64810813a4747accf2d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/ff849b47d753608bdc6d81c007f03d4e3951e168
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 810daa485053..07d4a62048c9 100644
+index 07d4a62048c9..6240efb00442 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5789,6 +5789,12 @@ assertNoAdditions {
-     };
-   });
+@@ -5830,12 +5830,15 @@ assertNoAdditions {
+     buildInputs = [ xkb-switch ];
+   };
  
-+  vim-visualstar = super.vim-visualstar.overrideAttrs (old: {
+-  vim-yapf = super.vim-yapf.overrideAttrs {
++  vim-yapf = super.vim-yapf.overrideAttrs (old: {
+     buildPhase = ''
+       substituteInPlace ftplugin/python_yapf.vim \
+         --replace-fail '"yapf"' '"${python3.pkgs.yapf}/bin/yapf"'
+     '';
+-  };
 +    meta = old.meta // {
-+      license = lib.licenses.zlib;
++      license = lib.licenses.mit;
 +    };
 +  });
-+
-   vim-waikiki = super.vim-waikiki.overrideAttrs (old: {
-     meta = old.meta // {
-       # README-only CC-BY-SA-4.0 notice; GitHub detection missed it.
+ 
+   vim-zettel = super.vim-zettel.overrideAttrs {
+     dependencies = with self; [
