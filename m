@@ -1,19 +1,15 @@
-From: "gquetel" <gquetel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlflow{,-server}: fix server startup and missing UI
-Date: Tue, 19 May 2026 14:32:32 +0000
-Message-ID: <519345.c4488809666@nixpkgs.nixlore.dev>
-In-Reply-To: <519345@nixpkgs.nixlore.dev>
-References: <519345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bayespy: fix test_message_to_parent with numpy 2.4
+Date: Tue, 19 May 2026 15:12:39 +0000
+Message-ID: <519271.merged.1779203559@nixpkgs.nixlore.dev>
+In-Reply-To: <519271@nixpkgs.nixlore.dev>
+References: <519271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519345#issuecomment-4488809666
-X-GitHub-Login: gquetel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519271
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for the review :)  Your comments should be addressed, tell me if anything needs to be adjusted.
-
-Since I submitted this PR, #517275  integrated mlflow-skinny and mlflow-tracing into nixpkgs. They inherit  from mlflow and use `sourceRoot` to build. Because mlflow still requires the wheel to actually run the server, these two can't use `sourceRoot` anymore. I also moved their build toward wheels. 
-
-And sure, I'd be happy to maintain this package :)
+Merged into master as 2d672a5a7d32a133a84bc82306fed19d899fe169.
