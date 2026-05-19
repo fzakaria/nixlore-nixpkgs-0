@@ -1,60 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pythonkuma: 0.5.0 -> 0.5.1
-Date: Mon, 18 May 2026 22:18:03 +0000
-Message-ID: <515365.c4482724774@nixpkgs.nixlore.dev>
-In-Reply-To: <515365@nixpkgs.nixlore.dev>
-References: <515365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/etc-overlay: replace `pkgs.move-mount-beneath` with `mount`, move-mount-beneath: drop
+Date: Tue, 19 May 2026 08:31:27 +0000
+Message-ID: <515304.r4317142994@nixpkgs.nixlore.dev>
+In-Reply-To: <515304@nixpkgs.nixlore.dev>
+References: <515304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515365#issuecomment-4482724774
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515304#pullrequestreview-4317142994
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 515365`
-Commit: `8fc768544ca0710428750e89106b36035b7e4adb`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.home-assistant-components.uptime_kuma
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pythonkuma
-- python313Packages.pythonkuma.dist
-- python314Packages.pythonkuma
-- python314Packages.pythonkuma.dist
-
----
-
-Error logs: `x86_64-linux`
-
-tests.home-assistant-components.uptime_kuma
-<pre>2026-05-18 22:17:56.560 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1488 Registered new sensor.uptime_kuma entity: sensor.monitor_1_tags
-2026-05-18 22:17:56.561 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1488 Registered new sensor.uptime_kuma entity: sensor.monitor_2_tags
-2026-05-18 22:17:56.561 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1488 Registered new sensor.uptime_kuma entity: sensor.monitor_3_tags
-=============================== warnings summary ===============================
-homeassistant/runner.py:176
-  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
-    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
-
-tests/conftest.py:156
-  /build/source/tests/conftest.py:156: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot failed. 19 snapshots passed. 55 snapshots unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/uptime_kuma/test_sensor.py::test_setup - AssertionError: assert [+ received] == [- snapshot]
-=================== 1 failed, 37 passed, 2 warnings in 1.50s ===================</pre>
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
