@@ -1,10 +1,12 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <beme@anthropic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrate: remap crate source root to /<crateName>-<version>
-Date: Tue, 19 May 2026 16:31:46 +0000
-Message-ID: <521994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrate: remap crate source root to /<crateName>-<version>
+Date: Tue, 19 May 2026 16:31:47 +0000
+Message-ID: <521994.patch.a53ede53dc8f@nixpkgs.nixlore.dev>
+In-Reply-To: <521994@nixpkgs.nixlore.dev>
+References: <521994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521994/commits/a53ede53dc8f3e9299c6a8db9344bfa01da7c1f3
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -54,40 +56,53 @@ This is safe with respect to the original remap's purpose:
 Users who depend on the old `/source/...` prefix can restore it via
 `extraRustcOpts`, which is appended after these flags and therefore
 wins under last-match-wins.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521994
-base-commit: 8f037759f748b15a3aa3b140038a7ccff17989ad
+ .../rust/build-rust-crate/build-crate.nix         | 15 +++++++++++++++
+ .../rust/build-rust-crate/default.nix             |  1 +
+ 2 files changed, 16 insertions(+)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+index d5b7166207fa..4a337ddc2218 100644
+--- a/pkgs/build-support/rust/build-rust-crate/build-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
+@@ -9,6 +9,7 @@
+ 
+ {
+   crateName,
++  version,
+   dependencies,
+   crateFeatures,
+   crateRenames,
+@@ -32,6 +33,20 @@ let
+     (if release then "-C opt-level=3" else "-C debuginfo=2")
+     "-C codegen-units=${toString codegenUnits}"
+     "--remap-path-prefix=$NIX_BUILD_TOP=/"
++    # Map the unpacked source root to a stable, crate-identifying path.
++    # Sources from fetchCrate unpack to $NIX_BUILD_TOP/<crateName>-<version>,
++    # so the prefix above already yields /<crateName>-<version>/src/... and
++    # this remap is a no-op for them. Sources supplied via a custom `src`
++    # (lib.fileset.toSource, lib.cleanSource, a flake's `self`) all unpack to
++    # a fixed basename like `source`, so without this every such crate
++    # collapses to /source/src/... — losing crate identity in panic
++    # backtraces, file!() expansions, debuginfo, and coverage maps. rustc
++    # applies remaps last-match-wins, so this more-specific prefix wins
++    # for everything under the source root (including OUT_DIR, which
++    # configure-crate.nix places at $sourceRoot/target/build/); the
++    # broader $NIX_BUILD_TOP remap above remains as a fallback for any
++    # path that happens to fall outside $sourceRoot.
++    "--remap-path-prefix=$NIX_BUILD_TOP/$sourceRoot=/${crateName}-${version}"
+     # When the rust-src component is present (common with rust-overlay
+     # toolchains), rustc unvirtualises libstd source paths. Panic
+     # locations from monomorphised generic std code then embed the
+diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
+index af1ec421da9b..799d8daec8b8 100644
+--- a/pkgs/build-support/rust/build-rust-crate/default.nix
++++ b/pkgs/build-support/rust/build-rust-crate/default.nix
+@@ -543,6 +543,7 @@ lib.makeOverridable
+         buildPhase = buildCrate {
+           inherit
+             crateName
++            version
+             dependencies
+             crateFeatures
+             crateRenames
