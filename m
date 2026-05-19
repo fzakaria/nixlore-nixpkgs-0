@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.nbxmpp: 7.1.0 -> 7.2.0
-Date: Tue, 19 May 2026 13:01:15 +0000
-Message-ID: <521434.merged.1779195675@nixpkgs.nixlore.dev>
-In-Reply-To: <521434@nixpkgs.nixlore.dev>
-References: <521434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskopen: 1.1.5 -> 2.0.3
+Date: Tue, 19 May 2026 13:08:12 +0000
+Message-ID: <521152.merged.1779196092@nixpkgs.nixlore.dev>
+In-Reply-To: <521152@nixpkgs.nixlore.dev>
+References: <521152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521434
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521152
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 18a44412771c417c9415b7ec532ffaf8669c1f7f.
+Merged into master as 13a12fb004ee38358e5cd7af14b1de65802d59b7.
