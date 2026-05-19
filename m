@@ -1,33 +1,38 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wesnoth: simplified wrapping
-Date: Tue, 19 May 2026 06:17:48 +0000
-Message-ID: <521733.rc3264079205@nixpkgs.nixlore.dev>
-In-Reply-To: <521733.rc3264032174@nixpkgs.nixlore.dev>
-References: <521733@nixpkgs.nixlore.dev> <521733.rc3264032174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stackblur-go: 1.1.0 -> 1.1.1
+Date: Tue, 19 May 2026 06:24:05 +0000
+Message-ID: <521828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521733#discussion_r3264079205
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521828
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
-> @@ -110,25 +111,24 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # Symlinking the game binary is unsifficient as it would be unable to
->      # find the bundle resources
-> -    cat << EOF > "$out/bin/wesnoth${suffix}"
-> -    #!${stdenvNoCC.shell}
-> -    open -na "$app_bundle" --args "\$@"
-> -    EOF
-> -    chmod +x "$out/bin/wesnoth${suffix}"
-> +    makeBinaryWrapper "$app_bundle/Contents/MacOS/wesnoth${suffix}" "$out/bin/wesnoth${suffix}"
+update to 1.1.1
 
-The binary wrapper could theoretically be made to work by wrapping open instead. Note that in this case the arguments must be as before, e.g.:
+## Things done
 
-```
-makeBinaryWrapper open "$out/bin/wesnoth${suffix}" --add-flag "-na" --add-flag "$app_bundle" --add-flag "--args"
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-I haven't tested this though, and it doesn't provide much value due to the limited use case of the convenience script.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521828
+base-commit: 21e3b7b0899a2e9de6717f2b718dd8790ab715b0
