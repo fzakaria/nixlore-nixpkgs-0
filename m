@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krep: 2.3.0 -> 2.4.0
-Date: Tue, 19 May 2026 17:35:43 +0000
-Message-ID: <522009.patch.917338ba10d7@nixpkgs.nixlore.dev>
-In-Reply-To: <522009@nixpkgs.nixlore.dev>
-References: <522009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] truenas-incus-ctl: init at 0.7.7
+Date: Tue, 19 May 2026 17:38:52 +0000
+Message-ID: <522004.rc3268336724@nixpkgs.nixlore.dev>
+In-Reply-To: <522004.patch.a4cd2792c62b@nixpkgs.nixlore.dev>
+References: <522004@nixpkgs.nixlore.dev> <522004.patch.a4cd2792c62b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522009/commits/917338ba10d718d37c5a82638a9eab967786e76f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522004#discussion_r3268336724
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/krep/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tr/truenas-incus-ctl/package.nix b/pkgs/by-name/tr/truenas-incus-ctl/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  version
+> +  ;
+> +  src = fetchFromGitHub {
+> +    inherit hash;
+> +    owner = "truenas";
+> +    repo = "truenas_incus_ctl";
+> +    rev = "v${version}";
+> +  };
 
-diff --git a/pkgs/by-name/kr/krep/package.nix b/pkgs/by-name/kr/krep/package.nix
-index 345dc7d647aa..2405b731ce7e 100644
---- a/pkgs/by-name/kr/krep/package.nix
-+++ b/pkgs/by-name/kr/krep/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "krep";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "davidesantangelo";
-     repo = "krep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6TJT0YjaTuNPTJP7GdpaLVRGyaL1im5nnqFP+4vtssg=";
-+    hash = "sha256-LeL5vNDtpFREW+xQx9EFTP2MCd9Qfmn+HHvLDC7tsrM=";
-   };
- 
-   makeFlags = [
+```suggestion
+buildGoModule (finalAttrs: {
+  pname = "truenas-incus-ctl";
+  version = "0.7.7";
+  
+  src = fetchFromGitHub {
+    owner = "truenas";
+    repo = "truenas_incus_ctl";
+    rev = "v${version}";
+    hash = "sha256-F9bTh++yt6heYmkjYSOGXsIyS4s5yIIBS4F44JmIhwc=";
+  };
+  
+  vendorHash = "sha256-4mm28T6nWTe3UvwGJ1S7s09ZSRZjm6TGcTD13vazUa4=";
+```
+
+I don't think this `let in` `inherit` pattern is beneficial.
+We should just declare the options directly
