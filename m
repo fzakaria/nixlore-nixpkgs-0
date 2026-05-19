@@ -1,43 +1,51 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.11.14 -> 0.11.15
-Date: Tue, 19 May 2026 00:56:25 +0000
-Message-ID: <521777.patch.488ba20e42fa@nixpkgs.nixlore.dev>
-In-Reply-To: <521777@nixpkgs.nixlore.dev>
-References: <521777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine-full: 12.2.0 -> 12.3.0
+Date: Tue, 19 May 2026 00:57:40 +0000
+Message-ID: <521712.c4483532697@nixpkgs.nixlore.dev>
+In-Reply-To: <521712@nixpkgs.nixlore.dev>
+References: <521712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521777/commits/488ba20e42faffbde1262b7f0c8282e608fb75ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521712#issuecomment-4483532697
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index e436ce13932a..dca877c6060e 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.11.14";
-+  version = "0.11.15";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-CcR7lT9Gwx6AyCQDgtf0mjcFMvisLcZZttY4bA1QBz0=";
-+    hash = "sha256-Nwf7DSxXG5F515LW19q+2VpXtdVLUWx2sMQr35lvsgk=";
-   };
- 
--  cargoHash = "sha256-f+CTTbMnSmOEGqc93bcQJ2xsxk7GQq1xnIybg+/fM1s=";
-+  cargoHash = "sha256-PWkDAl6jkpZBz19mz4ZQmiA/RvgFC0KOftXQtZ0SFdk=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521712 -p limine -p limine.passthru.tests`
+Commit: [`c7089ae00b13b11347c307a69e4df9c0ecba4af1`](https://github.com/NixOS/nixpkgs/commit/c7089ae00b13b11347c307a69e4df9c0ecba4af1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7089ae00b13b11347c307a69e4df9c0ecba4af1..pull/521712/head))
+Merge: [`f9ffd6b8e2b1d165fc328aa7c639af2849937542`](https://github.com/NixOS/nixpkgs/commit/f9ffd6b8e2b1d165fc328aa7c639af2849937542)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/26069324506
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- limine
+- limine.passthru.tests.bios
+- limine.passthru.tests.checksum
+- limine.passthru.tests.distroName
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.distroName
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+  :white_check_mark: 1 package built:
+
+- limine
