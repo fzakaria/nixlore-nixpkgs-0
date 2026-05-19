@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vim: 9.2.0389 -> 9.2.0500
-Date: Tue, 19 May 2026 11:31:08 +0000
-Message-ID: <521900.closed.1779190268@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 11:31:10 +0000
+Message-ID: <521900.reopened.1779190270@nixpkgs.nixlore.dev>
 In-Reply-To: <521900@nixpkgs.nixlore.dev>
 References: <521900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
