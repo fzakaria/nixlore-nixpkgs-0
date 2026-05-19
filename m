@@ -1,31 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsncd: 1.5.2 -> .1.5.2
-Date: Tue, 19 May 2026 02:39:52 +0000
-Message-ID: <521790.patch.0dc3150c94f8@nixpkgs.nixlore.dev>
-In-Reply-To: <521790@nixpkgs.nixlore.dev>
-References: <521790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flare: add Darwin support
+Date: Tue, 19 May 2026 02:44:15 +0000
+Message-ID: <521791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521790/commits/0dc3150c94f8e7b8a539f2974c234a96a74de5c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521791
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ns/nsncd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+removed broken field after local machine test
 
-diff --git a/pkgs/by-name/ns/nsncd/package.nix b/pkgs/by-name/ns/nsncd/package.nix
-index 76a044ea6c39..c182989a9e3a 100644
---- a/pkgs/by-name/ns/nsncd/package.nix
-+++ b/pkgs/by-name/ns/nsncd/package.nix
-@@ -8,7 +8,7 @@
- }:
- 
- let
--  version = "1.5.2";
-+  version = ".1.5.2";
- in
- 
- rustPlatform.buildRustPackage {
+## Things done
+- Did some work into reducing duplication of things like versioning as it was getting to me
+- Did a lot of work to provide a .app bundle on darwin because that's really helpful!
+- Added auto-update infrastructure
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521791
+base-commit: e13b5a4314888907a05fe561b82401c3a897b39b
