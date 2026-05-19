@@ -1,24 +1,15 @@
-From: "MichailiK" <MichailiK@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/fonts: add Noto CJK to default fonts
-Date: Tue, 19 May 2026 19:11:40 +0000
-Message-ID: <521738.rc3268938828@nixpkgs.nixlore.dev>
-In-Reply-To: <521738.patch.27cae711e77c@nixpkgs.nixlore.dev>
-References: <521738@nixpkgs.nixlore.dev> <521738.patch.27cae711e77c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: fix build on darwin
+Date: Tue, 19 May 2026 19:15:07 +0000
+Message-ID: <521648.merged.1779218107@nixpkgs.nixlore.dev>
+In-Reply-To: <521648@nixpkgs.nixlore.dev>
+References: <521648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521738#discussion_r3268938828
-X-GitHub-Login: MichailiK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521648
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/fonts/packages.nix b/nixos/modules/config/fonts/packages.nix
-> @@ -46,7 +46,8 @@ in
->          freefont_ttf
->          gyre-fonts # TrueType substitutes for standard PostScript fonts
->          liberation_ttf
-> -        unifont
-
-I would nudge against removing Unifont. There might be a few people who use Unifont in their documents (LibreOffice, GIMP, etc.) whose documents will break if it were removed.
-
-The default fontconfig prioritizes Noto CJK, so programs searching for any font with CJK glyphs will find Noto CJK first.
+Merged into master as 89bd4efcc1560dd8ee8e4562f3cf768b23be8513.
