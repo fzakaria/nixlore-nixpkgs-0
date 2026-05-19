@@ -1,30 +1,50 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taisei: on darwin now!
-Date: Tue, 19 May 2026 15:15:43 +0000
-Message-ID: <521761.rc3267433552@nixpkgs.nixlore.dev>
-In-Reply-To: <521761.rc3266496593@nixpkgs.nixlore.dev>
-References: <521761@nixpkgs.nixlore.dev> <521761.rc3266496593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.codecarbon: 3.2.6 -> 3.2.7
+Date: Tue, 19 May 2026 15:17:25 +0000
+Message-ID: <521937.c4489228545@nixpkgs.nixlore.dev>
+In-Reply-To: <521937@nixpkgs.nixlore.dev>
+References: <521937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#discussion_r3267433552
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521937#issuecomment-4489228545
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-> @@ -63,30 +69,41 @@ stdenv.mkDerivation (finalAttrs: {
->      zstd
->      opusfile
->      openssl
-> -    spirv-cross
-> +    hicolor-icon-theme
-> +    libzip
->      mimalloc
-> +    glslang
+## `nixpkgs-review` result
 
-I meant moving it inside the lib.optionals like so (I should have been clearer, sorry):
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`lib.optionals stdenv.hostPlatform.isDarwin [ glslang spirv-cross ]`
+Command: `nixpkgs-review pr 521937`
+Commit: `0e21d58e9deb3a3f82f0f59ad5de72dc2e52ae65`
 
-As to not needlessly bundle `glslang` with the `x86_64-linux` build if we don't end up using it.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.codecarbon
+- python313Packages.pytorch-bench
+- python314Packages.codecarbon
+- python314Packages.pytorch-bench
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.codecarbon
+- python313Packages.pytorch-bench
+- python314Packages.codecarbon
+- python314Packages.pytorch-bench
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.codecarbon
+- python313Packages.pytorch-bench
+- python314Packages.codecarbon
+- python314Packages.pytorch-bench
