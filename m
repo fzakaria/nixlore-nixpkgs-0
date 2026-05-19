@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/92] vimPlugins.vim-emoji: override license to mit
-Date: Tue, 19 May 2026 17:02:33 +0000
-Message-ID: <522003.patch.9ea141de0a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/92] vimPlugins.vim-erlang-compiler: override license to vim
+Date: Tue, 19 May 2026 17:02:34 +0000
+Message-ID: <522003.patch.c16bac423799@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/9ea141de0a8ab669c37bff96afc45de8b4e0e238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/c16bac4237999cda6fe80bf67fdce4b0dc680142
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index ad567de62700..adf11fda2925 100644
+index adf11fda2925..035ed1bef01c 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5144,6 +5144,12 @@ assertNoAdditions {
+@@ -5156,6 +5156,12 @@ assertNoAdditions {
      };
    });
  
-+  vim-emoji = super.vim-emoji.overrideAttrs (old: {
++  vim-erlang-compiler = super.vim-erlang-compiler.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.mit;
++      license = lib.licenses.vim;
 +    };
 +  });
 +
-   vim-endwise = super.vim-endwise.overrideAttrs (old: {
+   vim-erlang-omnicomplete = super.vim-erlang-omnicomplete.overrideAttrs (old: {
      meta = old.meta // {
        license = lib.licenses.vim;
