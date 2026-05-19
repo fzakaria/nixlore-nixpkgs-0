@@ -1,27 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taisei: on darwin now!
-Date: Tue, 19 May 2026 12:51:48 +0000
-Message-ID: <521761.rc3266399959@nixpkgs.nixlore.dev>
-In-Reply-To: <521761.patch.ac6d3384c55f@nixpkgs.nixlore.dev>
-References: <521761@nixpkgs.nixlore.dev> <521761.patch.ac6d3384c55f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cvc5:_1.3.3_=E2=86=92_1.3.4?=
+Date: Tue, 19 May 2026 12:53:03 +0000
+Message-ID: <521819.rc3266408220@nixpkgs.nixlore.dev>
+In-Reply-To: <521819.rc3266333922@nixpkgs.nixlore.dev>
+References: <521819@nixpkgs.nixlore.dev> <521819.rc3266333922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#discussion_r3266399959
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521819#discussion_r3266408220
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-> @@ -63,30 +69,41 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/sy/symfpu/package.nix b/pkgs/by-name/sy/symfpu/package.nix
+> @@ -8,13 +8,18 @@
 > [...]
-> +  postInstall =
-> +    lib.optionalString gamemodeSupport ''
-> +      wrapProgram $out/bin/taisei \
-> +        --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ gamemode ]}
-> +    ''
-> +    + lib.optionalString stdenv.hostPlatform.isLinux ''
-> +      gtk-update-icon-cache "$out/share/icons/hicolor"
-> +    '';
+> +  version = "1.2.0-unstable-2026-05-13";
+>  
+>    src = fetchFromGitHub {
+>      owner = "martin-cs";
+>      repo = "symfpu";
+> -    rev = "8fbe139bf0071cbe0758d2f6690a546c69ff0053";
+> -    sha256 = "1jf5lkn67q136ppfacw3lsry369v7mdr1rhidzjpbz18jfy9zl9q";
+> +    rev = "40bdec00e99f8ea1b96c3dac0a05eed11c541639";
 
-This also breaks the linux build, why is it needed?
+Of course. Sorry about that.
