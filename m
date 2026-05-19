@@ -1,49 +1,51 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incorrect Documentation: What happens during a system switch?
-Date: Tue, 19 May 2026 07:57:46 +0000
-Message-ID: <521855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apm-cli: init at 0.15.0
+Date: Tue, 19 May 2026 07:59:46 +0000
+Message-ID: <521837.c4485634414@nixpkgs.nixlore.dev>
+In-Reply-To: <521837@nixpkgs.nixlore.dev>
+References: <521837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521855
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521837#issuecomment-4485634414
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the problem
+## `nixpkgs-review` result
 
-The system switch documentation mentions that during a system switch `daemon-reexec` and `reset-failed` are run, but I don't think this is actually the case (at least, I couldn't find where that would happen):
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/NixOS/nixpkgs/blob/3949ecf26e13e380ace3ce127b8c908bd8862ec5/nixos/doc/manual/development/what-happens-during-a-system-switch.chapter.md#L36-L37
+Command: `nixpkgs-review pr 521837`
+Commit: [`f0f9324adf2180ce91b46a493f6d408f818aac30`](https://github.com/NixOS/nixpkgs/commit/f0f9324adf2180ce91b46a493f6d408f818aac30) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0f9324adf2180ce91b46a493f6d408f818aac30..pull/521837/head))
+Merge: [`3f696d5dad03bba632924499ddcfb689eec35eca`](https://github.com/NixOS/nixpkgs/commit/3f696d5dad03bba632924499ddcfb689eec35eca)
 
-### Proposed solution
-
-```markdown
-Update the documentation to match real behavior
-```
-
-### Notify maintainers
-
-
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26083900278
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals.
-- [x] I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+documentation%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- apm-cli
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/521855
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
