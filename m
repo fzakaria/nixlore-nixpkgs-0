@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nqptp: 1.2.7 -> 1.2.8
-Date: Tue, 19 May 2026 13:02:22 +0000
-Message-ID: <521921.merged.1779195742@nixpkgs.nixlore.dev>
-In-Reply-To: <521921@nixpkgs.nixlore.dev>
-References: <521921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gajim: 2.4.5 -> 2.4.6
+Date: Tue, 19 May 2026 13:03:11 +0000
+Message-ID: <521936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521921
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8a6714c1bf7e3b53df001722eda504c681318b4.
+Bot-based backport to `release-25.11`, triggered by a label in #519674.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/521936
+base-commit: 18a44412771c417c9415b7ec532ffaf8669c1f7f
