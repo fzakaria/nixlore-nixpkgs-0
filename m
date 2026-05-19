@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pg_duckdb: init at 1.1.1
-Date: Tue, 19 May 2026 08:50:43 +0000
-Message-ID: <520706.merged.1779180643@nixpkgs.nixlore.dev>
-In-Reply-To: <520706@nixpkgs.nixlore.dev>
-References: <520706@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tailscale: 1.98.0 (including 1.98.1) breaks MagicDNS on Linux; update to 1.98.2
+Date: Tue, 19 May 2026 09:09:27 +0000
+Message-ID: <520715.c4486190500@nixpkgs.nixlore.dev>
+In-Reply-To: <520715@nixpkgs.nixlore.dev>
+References: <520715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520706
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520715#issuecomment-4486190500
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f04d3629e8772518f1005264b1a43a755fbcaaee.
+[tailscale: 1.98.1 -> 1.98.2 #520720](https://github.com/NixOS/nixpkgs/pull/520720)
