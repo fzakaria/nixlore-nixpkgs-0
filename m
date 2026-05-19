@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ringing-lib: 0-unstable-2025-07-16 -> 0-unstable-2026-05-12
-Date: Sat, 16 May 2026 18:05:00 +0000
-Message-ID: <479650.merged.1778954700@nixpkgs.nixlore.dev>
-In-Reply-To: <479650@nixpkgs.nixlore.dev>
-References: <479650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: 4.20.3 -> 4.21.3
+Date: Tue, 19 May 2026 10:42:35 +0000
+Message-ID: <479642.closed.1779187355@nixpkgs.nixlore.dev>
+In-Reply-To: <479642@nixpkgs.nixlore.dev>
+References: <479642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479650
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479642
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ed02a62b3f34f9fb07bcb033fc164dd8486ef29.
+Closed without merging.
