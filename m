@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] memcached: 1.6.41 -> 1.6.42
-Date: Tue, 19 May 2026 19:24:01 +0000
-Message-ID: <521927.closed.1779218641@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 19:24:03 +0000
+Message-ID: <521927.reopened.1779218643@nixpkgs.nixlore.dev>
 In-Reply-To: <521927@nixpkgs.nixlore.dev>
 References: <521927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
