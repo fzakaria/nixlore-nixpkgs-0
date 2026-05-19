@@ -1,15 +1,51 @@
-From: "nic11" <nic11@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Joplin: Path traversal in OneNote importer allows overwriting arbitrary files
-Date: Tue, 19 May 2026 14:33:15 +0000
-Message-ID: <521887.c4488815665@nixpkgs.nixlore.dev>
-In-Reply-To: <521887@nixpkgs.nixlore.dev>
-References: <521887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open62541pp: 0.21.0 -> 0.21.1
+Date: Tue, 19 May 2026 14:36:35 +0000
+Message-ID: <521955.c4488844350@nixpkgs.nixlore.dev>
+In-Reply-To: <521955@nixpkgs.nixlore.dev>
+References: <521955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521887#issuecomment-4488815665
-X-GitHub-Login: nic11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521955#issuecomment-4488844350
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the current version in nixos-unstable is 3.5.13, which is >=3.5.7 that's patched. Figured I'd post this because I ran into the issue
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521955`
+Commit: [`397d6f55a8ae983d4be263e922eeb6331f2a4a6f`](https://github.com/NixOS/nixpkgs/commit/397d6f55a8ae983d4be263e922eeb6331f2a4a6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/397d6f55a8ae983d4be263e922eeb6331f2a4a6f..pull/521955/head))
+Merge: [`fecf6e47efb348240c8351bc5979c8aa2c4bec14`](https://github.com/NixOS/nixpkgs/commit/fecf6e47efb348240c8351bc5979c8aa2c4bec14)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/26103796924
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- open62541pp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- open62541pp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- open62541pp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- open62541pp
