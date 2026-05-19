@@ -1,13 +1,13 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] macaulay2: add darwin support
-Date: Tue, 19 May 2026 03:32:06 +0000
-Message-ID: <519802.rc3263482969@nixpkgs.nixlore.dev>
-In-Reply-To: <519802.patch.3f09f048f14d@nixpkgs.nixlore.dev>
-References: <519802@nixpkgs.nixlore.dev> <519802.patch.3f09f048f14d@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 04:12:38 +0000
+Message-ID: <519802.rc3263587388@nixpkgs.nixlore.dev>
+In-Reply-To: <519802.rc3263482969@nixpkgs.nixlore.dev>
+References: <519802@nixpkgs.nixlore.dev> <519802.rc3263482969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519802#discussion_r3263482969
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519802#discussion_r3263587388
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    lib.optionals stdenv.hostPlatform.isDarwin [
 > +      "-lblas"
 
-Sorry I wasn't around to look at this earlier. What was the issue adding this line resolves?
+It [looks like](https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/26034787715/job/76529874495#step:6:22257) the darwin builds can't find `blas` on their own (whereas the linux builds [can](https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/26034787715/job/76529874451#step:6:2502)).
