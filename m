@@ -1,12 +1,12 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/92] vimPlugins.lsp-rooter-nvim: override license to wtfpl
-Date: Tue, 19 May 2026 17:02:14 +0000
-Message-ID: <522003.patch.5d4f4c065838@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/92] vimPlugins.mark-radar-nvim: override license to mit
+Date: Tue, 19 May 2026 17:02:15 +0000
+Message-ID: <522003.patch.8d887b6a5bda@nixpkgs.nixlore.dev>
 In-Reply-To: <522003@nixpkgs.nixlore.dev>
 References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/5d4f4c065838b12876dd6276ce4835ba4b770b16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003/commits/8d887b6a5bda0ad016fad36c9398cc1c54f17346
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index f7e4d5091485..537f51fd8221 100644
+index 537f51fd8221..12991e18ecc2 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2344,6 +2344,12 @@ assertNoAdditions {
-     };
-   });
+@@ -2421,6 +2421,12 @@ assertNoAdditions {
+     dependencies = [ self.plenary-nvim ];
+   };
  
-+  lsp-rooter-nvim = super.lsp-rooter-nvim.overrideAttrs (old: {
++  mark-radar-nvim = super.mark-radar-nvim.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.wtfpl;
++      license = lib.licenses.mit;
 +    };
 +  });
 +
-   lsp_extensions-nvim = super.lsp_extensions-nvim.overrideAttrs {
-     dependencies = [ self.plenary-nvim ];
-   };
+   markdoc-nvim = super.markdoc-nvim.overrideAttrs {
+     dependencies = with self; [
+       nvim-treesitter-parsers.markdown
