@@ -1,12 +1,12 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wesnoth: simplified wrapping
-Date: Tue, 19 May 2026 16:36:20 +0000
-Message-ID: <521733.rc3267957204@nixpkgs.nixlore.dev>
+Date: Tue, 19 May 2026 16:42:35 +0000
+Message-ID: <521733.rc3267997456@nixpkgs.nixlore.dev>
 In-Reply-To: <521733.rc3267025339@nixpkgs.nixlore.dev>
 References: <521733@nixpkgs.nixlore.dev> <521733.rc3267025339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521733#discussion_r3267957204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521733#discussion_r3267997456
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      cp -r Resources/SDLMain.nib "$app_contents/Resources/"
 > +      install -m0644 Resources/{container-migration.plist,icon.icns} "$app_contents/Resources"
 
-It's at the very least unrelated to the pull request. We don't have a formatter for inline shell scripts but I'd prefer keeping it as is.
+On second thought, I personally don't have a high opinion on this either. It could be a separate shell script formatting commit as before if you prefer.
