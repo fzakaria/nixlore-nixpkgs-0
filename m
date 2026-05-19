@@ -1,29 +1,42 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rawpy: 0.26.1 -> 0.27.0
-Date: Tue, 19 May 2026 08:40:32 +0000
-Message-ID: <521586.rc3264856694@nixpkgs.nixlore.dev>
-In-Reply-To: <521586.rc3262476391@nixpkgs.nixlore.dev>
-References: <521586@nixpkgs.nixlore.dev> <521586.rc3262476391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] threema-desktop: 1.2.49 -> 1.2.50
+Date: Tue, 19 May 2026 08:40:46 +0000
+Message-ID: <521617.c4485958223@nixpkgs.nixlore.dev>
+In-Reply-To: <521617@nixpkgs.nixlore.dev>
+References: <521617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521586#discussion_r3264856694
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521617#issuecomment-4485958223
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rawpy/default.nix b/pkgs/development/python-modules/rawpy/default.nix
-> @@ -56,6 +56,11 @@ buildPythonPackage (finalAttrs: {
->      RAWPY_USE_SYSTEM_LIBRAW = 1;
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail '"cmake",' ""
-> +  '';
-> +
+## `nixpkgs-review` result
 
-This is needed because the build fails  without it, stating that `cmake` is missing.
-If we add `cmake` to `build-system` instead, it takes over the configurePhase and fails with `CMake Error: The source directory "/build/source" does not appear to contain CMakeLists.txt`. We can prevent this with `dontUseCmakeConfigure = true`. At that point `cmake` doesn't do anything.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I slightly prefer my current solution, as it doesn't pull in `cmake` when we don't need it. However I can change it to adding `cmake` to `build-system` and setting `dontUseCmakeConfigure = true` if you think that would be better.
+Command: `nixpkgs-review pr 521617`
+Commit: [`40b9d0aad9ace1dc2cf74858f0d6cd3fbdfe5cf0`](https://github.com/NixOS/nixpkgs/commit/40b9d0aad9ace1dc2cf74858f0d6cd3fbdfe5cf0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40b9d0aad9ace1dc2cf74858f0d6cd3fbdfe5cf0..pull/521617/head))
+Merge: [`49b07f4432c7178f8a442591db4594bff5f31513`](https://github.com/NixOS/nixpkgs/commit/49b07f4432c7178f8a442591db4594bff5f31513)
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26042438593
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- threema-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
