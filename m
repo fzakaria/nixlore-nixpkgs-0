@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ejsonkms: 0.3.1 -> 0.3.3
-Date: Tue, 19 May 2026 18:47:52 +0000
-Message-ID: <522026.patch.238876cd9f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <522026@nixpkgs.nixlore.dev>
-References: <522026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.98 -> 3.1.99
+Date: Tue, 19 May 2026 18:49:31 +0000
+Message-ID: <522024.c4490981917@nixpkgs.nixlore.dev>
+In-Reply-To: <522024@nixpkgs.nixlore.dev>
+References: <522024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522026/commits/238876cd9f6bdd48710a0cb2139607f473affd54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522024#issuecomment-4490981917
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ej/ejsonkms/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ej/ejsonkms/package.nix b/pkgs/by-name/ej/ejsonkms/package.nix
-index eeae5dc9de4d..7254ce48fe99 100644
---- a/pkgs/by-name/ej/ejsonkms/package.nix
-+++ b/pkgs/by-name/ej/ejsonkms/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ejsonkms";
--  version = "0.3.1";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "envato";
-     repo = "ejsonkms";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-AvOHsmcubKZH9uMwE/iwlC4ORAc9ie0H3Nyq2n+CDCs=";
-+    hash = "sha256-PoFRKnh9XMXOPn2kj9UCzO0ahom+c4bSvxszNQ941L0=";
-   };
- 
--  vendorHash = "sha256-6C/hZwqB6yqFjfDe+KQAY+ja41v/FVaEmPEUXb0FZTA=";
-+  vendorHash = "sha256-GHLS5fQo65vS0uEo0xTC9oiznmwW27wvu7TYl0BjqR4=";
- 
-   ldflags = [
-     "-X main.version=v${finalAttrs.version}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522024`
+Commit: `fc29383f1f132567dce4aa188926eae3f719fee8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+- python314Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python.dist
