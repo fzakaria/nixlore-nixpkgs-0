@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 5.20.0 -> 5.20.1
-Date: Tue, 19 May 2026 21:42:50 +0000
-Message-ID: <521943.c4492301732@nixpkgs.nixlore.dev>
-In-Reply-To: <521943@nixpkgs.nixlore.dev>
-References: <521943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyorthanc: 1.22.1 -> 1.23.0
+Date: Tue, 19 May 2026 21:44:29 +0000
+Message-ID: <521834.r4323446071@nixpkgs.nixlore.dev>
+In-Reply-To: <521834@nixpkgs.nixlore.dev>
+References: <521834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521943#issuecomment-4492301732
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521834#pullrequestreview-4323446071
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM !
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
