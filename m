@@ -1,31 +1,27 @@
-From: "cedric-star" <cdrc.wnsch@gmail.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ap-visual-sorting: fix hash with fmt
-Date: Tue, 19 May 2026 15:05:36 +0000
-Message-ID: <521973.patch.94eb253a2c57@nixpkgs.nixlore.dev>
-In-Reply-To: <521973@nixpkgs.nixlore.dev>
-References: <521973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.54.0 -> 2.56.0
+Date: Tue, 19 May 2026 15:08:51 +0000
+Message-ID: <521971.c4489148831@nixpkgs.nixlore.dev>
+In-Reply-To: <521971@nixpkgs.nixlore.dev>
+References: <521971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521973/commits/94eb253a2c575856cc9f74f3313416df6fe09418
-X-GitHub-Login: cedric-star
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521971#issuecomment-4489148831
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/ap-visual-sorting/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/ap-visual-sorting/package.nix b/pkgs/by-name/ap/ap-visual-sorting/package.nix
-index c1ec83eeec7b..fa54a609669f 100644
---- a/pkgs/by-name/ap/ap-visual-sorting/package.nix
-+++ b/pkgs/by-name/ap/ap-visual-sorting/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "cedric-star";
-     repo = "ap-visual-sorting";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-SPUfhQD4i04W3Om/qhcDGSs0/0qzv5EyijU43EovyZo="; 
-+    hash = "sha256-SPUfhQD4i04W3Om/qhcDGSs0/0qzv5EyijU43EovyZo=";
-   };
- 
-   __structuredAttrs = true; # NPV-166
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521971`
+Commit: `781da64bb43f92d9fc5b5c22415bd61611927509`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scaleway-cli
