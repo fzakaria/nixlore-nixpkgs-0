@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ultralytics: 8.4.48 -> 8.4.51
-Date: Tue, 19 May 2026 02:20:26 +0000
-Message-ID: <521788.patch.60500b6331ad@nixpkgs.nixlore.dev>
-In-Reply-To: <521788@nixpkgs.nixlore.dev>
-References: <521788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neverball: update to 1.7.0-alpha.3 and add Darwin support
+Date: Tue, 19 May 2026 02:21:57 +0000
+Message-ID: <521749.rc3263287976@nixpkgs.nixlore.dev>
+In-Reply-To: <521749.patch.5aa6fab19ee0@nixpkgs.nixlore.dev>
+References: <521749@nixpkgs.nixlore.dev> <521749.patch.5aa6fab19ee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521788/commits/60500b6331ad4ab3aeecc4fb2538179cd053daa5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#discussion_r3263287976
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ultralytics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/neverball/package.nix b/pkgs/by-name/ne/neverball/package.nix
+> @@ -77,40 +79,62 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        makeWrapper $out/Applications/Never$game.app/Contents/MacOS/Never$game $out/bin/never$game
+> +        cp macosx/xcode/''${game}_items/Info.plist $out/Applications/Never$game.app/Contents/Info.plist
+> +        cp -r macosx/icons/never$game.icns macosx/xcode/''${game}_items/English.lproj $out/Applications/Never$game.app/Contents/Resources/
+> +      done
+> +    ''}
+> +
+> +    cp neverball $out/bin
+> +    cp neverputt $out/bin
 
-diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
-index ff79714c1304..1c7ff6bfe8df 100644
---- a/pkgs/development/python-modules/ultralytics/default.nix
-+++ b/pkgs/development/python-modules/ultralytics/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ultralytics";
--  version = "8.4.48";
-+  version = "8.4.51";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ultralytics";
-     repo = "ultralytics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FNZSZylsx/du/3h2cq/246ZQVvuroEvPta6nokdyXQ4=";
-+    hash = "sha256-vaedx45NlFi2RbrQj16M0bAWuSz+ZlVL8Ivykp54mQU=";
-   };
- 
-   build-system = [ setuptools ];
+These overwrite the wrappers created on line 91 in the Darwin case. I had done it that way (real executables in the bundle, wrappers in `bin`) to try and make sure the games showed up with the correct icons in the Dock even when started from the command line, but I don't know whether that was worth it or not. Either way, either this or the wrapper line needs to come out for Darwin.
