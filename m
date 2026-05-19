@@ -1,23 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: remove fuse2
-Date: Tue, 19 May 2026 14:32:04 +0000
-Message-ID: <521729.rc3267110670@nixpkgs.nixlore.dev>
-In-Reply-To: <521729.rc3265714300@nixpkgs.nixlore.dev>
-References: <521729@nixpkgs.nixlore.dev> <521729.rc3265714300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djmount: drop
+Date: Tue, 19 May 2026 14:32:20 +0000
+Message-ID: <521894.r4319941398@nixpkgs.nixlore.dev>
+In-Reply-To: <521894@nixpkgs.nixlore.dev>
+References: <521894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521729#discussion_r3267110670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521894#pullrequestreview-4319941398
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rc/rclone/package.nix b/pkgs/by-name/rc/rclone/package.nix
-> @@ -41,10 +40,10 @@ buildGoModule (finalAttrs: {
->    ];
->  
->    buildInputs = lib.optional enableCmount (
-> -    if stdenv.hostPlatform.isDarwin then macfuse-stubs else fuse
-> +    if stdenv.hostPlatform.isDarwin then macfuse-stubs else fuse3
+Approved.
 
-Or maybe we just use fuse3 here?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
