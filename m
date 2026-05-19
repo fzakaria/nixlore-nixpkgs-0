@@ -1,27 +1,22 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins = {tmux-sm, t-smart-tmux-session-manager}: init at 0-unstable-2026-05-14
-Date: Tue, 19 May 2026 12:20:23 +0000
-Message-ID: <520073.rc3266185206@nixpkgs.nixlore.dev>
-In-Reply-To: <520073.patch.c08873b7bd31@nixpkgs.nixlore.dev>
-References: <520073@nixpkgs.nixlore.dev> <520073.patch.c08873b7bd31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.11] warpgate: 0.18.0 -> 0.23.4
+Date: Tue, 19 May 2026 13:00:57 +0000
+Message-ID: <520399.r4319141017@nixpkgs.nixlore.dev>
+In-Reply-To: <520399@nixpkgs.nixlore.dev>
+References: <520399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520073#discussion_r3266185206
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520399#pullrequestreview-4319141017
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -1056,6 +1056,49 @@ in
-> [...]
-> +            findutils
-> +            coreutils
-> +          ]
-> +        }
-> +    '';
-> +    meta = {
-> +      homepage = "https://github.com/vimlinuz/tmux-sm";
-> +      description = "Fuzzy terminal popup to manage tmux sessions using `fzf`.";
+Changes requested.
 
-`meta.description` must not end with a period (per pkgs/README.md meta attribute guidelines). Please drop the trailing `.` from this description string.
+Hey @alemonmk 👋 
+
+Could you please backport the individual commits?
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
+https://github.com/NixOS/nixpkgs/pull/520399#issuecomment-4459820425
