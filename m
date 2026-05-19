@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsign: 0.9.6 -> 1.0.4
-Date: Tue, 19 May 2026 08:02:36 +0000
-Message-ID: <519811.c4485654688@nixpkgs.nixlore.dev>
-In-Reply-To: <519811@nixpkgs.nixlore.dev>
-References: <519811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macaulay2: add darwin support
+Date: Tue, 19 May 2026 08:20:14 +0000
+Message-ID: <519802.rc3264724150@nixpkgs.nixlore.dev>
+In-Reply-To: <519802.rc3263482969@nixpkgs.nixlore.dev>
+References: <519802@nixpkgs.nixlore.dev> <519802.rc3263482969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519811#issuecomment-4485654688
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519802#discussion_r3264724150
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
+> @@ -181,8 +195,17 @@ stdenv.mkDerivation (finalAttrs: {
+>      "MakeDocumentation=false"
+>    ];
+>  
+> +  env.LDFLAGS = lib.concatStringsSep " " (
+> +    lib.optionals stdenv.hostPlatform.isDarwin [
+> +      "-lblas"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6929
+It turns out that `-lblas` was required by `fflas-ffpack` if it was built with BLAS, while we can (and should) actually build everything with Accelerate.framework instead. I've opened #521859 for that.
