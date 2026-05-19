@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasmavantage: init at 0.30
-Date: Tue, 19 May 2026 11:08:04 +0000
-Message-ID: <521436.c4487134523@nixpkgs.nixlore.dev>
-In-Reply-To: <521436@nixpkgs.nixlore.dev>
-References: <521436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode: 1.15.3 -> 1.15.5
+Date: Tue, 19 May 2026 11:18:46 +0000
+Message-ID: <521356.r4318393980@nixpkgs.nixlore.dev>
+In-Reply-To: <521356@nixpkgs.nixlore.dev>
+References: <521356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521436#issuecomment-4487134523
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521356#pullrequestreview-4318393980
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the package name should be `plasmavantage` instead of `plasma-vantage`? I don't see any mention of the latter upstream.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
