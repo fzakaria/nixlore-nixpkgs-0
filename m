@@ -1,48 +1,102 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apm-cli: init at 0.15.0
-Date: Tue, 19 May 2026 07:00:56 +0000
-Message-ID: <521837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apm-cli: init at 0.15.0
+Date: Tue, 19 May 2026 07:00:57 +0000
+Message-ID: <521837.patch.a2ac6622e2a9@nixpkgs.nixlore.dev>
+In-Reply-To: <521837@nixpkgs.nixlore.dev>
+References: <521837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521837/commits/a2ac6622e2a9cde9d1f5b74bbabaeca02ae6e043
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/521837
-base-commit: dd5da3c1aed7220a40b4da76ef4bded72e13652b
+ pkgs/by-name/ap/apm-cli/package.nix | 77 +++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/ap/apm-cli/package.nix
+
+diff --git a/pkgs/by-name/ap/apm-cli/package.nix b/pkgs/by-name/ap/apm-cli/package.nix
+new file mode 100644
+index 000000000000..d7bb92755741
+--- /dev/null
++++ b/pkgs/by-name/ap/apm-cli/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "apm-cli";
++  version = "0.15.0";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "apm";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xKY1ESX683uFqfiLqAK2ALpO+2NYs6ecqa4S639c1+k=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"llm-github-models>=0.1.0",' ""
++  '';
++
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
++    click
++    colorama
++    filelock
++    gitpython
++    llm
++    # Not in nixpkgs and the game is not worth the candle for this package.
++    # llm-github-models
++    python-frontmatter
++    pyyaml
++    requests
++    rich
++    rich-click
++    ruamel-yaml
++    toml
++    tomli
++    watchdog
++  ];
++
++  optional-dependencies = with python3Packages; {
++    build = [
++      pyinstaller
++    ];
++    dev = [
++      jsonschema
++      mypy
++      pylint
++      pytest
++      pytest-cov
++      pytest-split
++      pytest-xdist
++      ruff
++    ];
++  };
++
++  pythonImportsCheck = [
++    "apm_cli"
++  ];
++
++  meta = {
++    description = "Agent Package Manager";
++    homepage = "https://github.com/microsoft/apm";
++    changelog = "https://github.com/microsoft/apm/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "apm-cli";
++  };
++})
