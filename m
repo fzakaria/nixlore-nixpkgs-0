@@ -1,31 +1,17 @@
-From: "Yohann Boniface" <edhyjox@gmail.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] crossplane: set __structuredAttrs
-Date: Wed, 20 May 2026 19:54:52 +0000
-Message-ID: <522354.patch.3d4036773fb2@nixpkgs.nixlore.dev>
-In-Reply-To: <522354@nixpkgs.nixlore.dev>
-References: <522354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulldown-cmark: 0.13.3 -> 0.13.4
+Date: Wed, 20 May 2026 19:55:02 +0000
+Message-ID: <522201.r4331776989@nixpkgs.nixlore.dev>
+In-Reply-To: <522201@nixpkgs.nixlore.dev>
+References: <522201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522354/commits/3d4036773fb20369229ebc79129564db44020a9c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522201#pullrequestreview-4331776989
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
----
- pkgs/development/python-modules/crossplane/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/crossplane/default.nix b/pkgs/development/python-modules/crossplane/default.nix
-index e1cdbee5a46f..7593ca417249 100644
---- a/pkgs/development/python-modules/crossplane/default.nix
-+++ b/pkgs/development/python-modules/crossplane/default.nix
-@@ -10,6 +10,7 @@ buildPythonPackage (finalAttrs: {
-   pname = "crossplane";
-   version = "0.5.8";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "nginxinc";
+Reviewed-by: CobaltCause <CobaltCause@users.noreply.github.com>
