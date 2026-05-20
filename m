@@ -1,35 +1,116 @@
 From: "Romain Delhommais" <romain@delhommais.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add luuumine
-Date: Wed, 20 May 2026 22:54:58 +0000
-Message-ID: <522410.patch.b29223b723b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wealthfolio-server: init at 3.5.2
+Date: Wed, 20 May 2026 22:54:59 +0000
+Message-ID: <522410.patch.dc4c196c3512@nixpkgs.nixlore.dev>
 In-Reply-To: <522410@nixpkgs.nixlore.dev>
 References: <522410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410/commits/b29223b723b4794280404f44752da12c017bfa8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410/commits/dc4c196c3512a893d3324ed827248b567094823f
 X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../by-name/we/wealthfolio-server/package.nix | 91 +++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/we/wealthfolio-server/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 70c41ee05e2b..75b924e79319 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16408,6 +16408,12 @@
-     githubId = 115777584;
-     name = "Lutz Berger";
-   };
-+  luuumine = {
-+    email = "nix@luuumine.com";
-+    github = "luuumine";
-+    githubId = 55056797;
-+    name = "Romain Delhommais";
-+  };
-   lux = {
-     email = "lux@lux.name";
-     github = "luxzeitlos";
+diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
+new file mode 100644
+index 000000000000..e274bed4af0a
+--- /dev/null
++++ b/pkgs/by-name/we/wealthfolio-server/package.nix
+@@ -0,0 +1,91 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  fetchPnpmDeps,
++  stdenv,
++  pnpm_10,
++  pnpmConfigHook,
++  nodejs,
++  makeWrapper,
++}:
++
++rustPlatform.buildRustPackage (
++  finalAttrs:
++  let
++    frontendPname = "wealthfolio-frontend";
++
++    frontend = stdenv.mkDerivation {
++      pname = frontendPname;
++      inherit (finalAttrs) version src;
++
++      __structuredAttrs = true;
++      strictDeps = true;
++
++      pnpmDeps = fetchPnpmDeps {
++        pname = frontendPname;
++        inherit (finalAttrs) version src;
++
++        pnpm = pnpm_10;
++        fetcherVersion = 3;
++        hash = "sha256-Pt8eDb7tCTM1YD/7I8Ot9+fNzsvpcPfhWsniRD5OjcU=";
++      };
++
++      nativeBuildInputs = [
++        nodejs
++        pnpm_10
++        pnpmConfigHook
++      ];
++
++      buildPhase = ''
++        export BUILD_TARGET=web
++        pnpm --filter frontend... build
++      '';
++
++      installPhase = ''
++        mkdir -p $out
++        cp -R dist/* $out/
++      '';
++
++      inherit (finalAttrs) meta;
++    };
++  in
++  {
++    __structuredAttrs = true;
++
++    pname = "wealthfolio-server";
++    version = "3.5.2";
++
++    src = fetchFromGitHub {
++      owner = "wealthfolio";
++      repo = "wealthfolio";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-WU87VmnbzUno1CmIVwBLYjmTZybM4qSuRmBH/2n/Tfo=";
++    };
++
++    cargoRoot = ".";
++    buildAndTestSubdir = "apps/server";
++    cargoHash = "sha256-KoS2EouZ0Uf3cijUUOpwYBYEjEB5VxIArU1CuCji2+I=";
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    postInstall = ''
++      mkdir -p $out/share/wealthfolio/dist
++
++      cp -R ${frontend}/* $out/share/wealthfolio/dist/
++
++      wrapProgram $out/bin/wealthfolio-server \
++        --set WF_STATIC_DIR "$out/share/wealthfolio/dist"
++    '';
++
++    meta = {
++      description = "Self-hosted web app for Wealthfolio";
++      homepage = "https://wealthfolio.app/";
++      changelog = "https://github.com/wealthfolio/wealthfolio/tag/${finalAttrs.src.tag}";
++      mainProgram = "wealthfolio-server";
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [ luuumine ];
++      platforms = lib.platforms.linux;
++    };
++  }
++)
