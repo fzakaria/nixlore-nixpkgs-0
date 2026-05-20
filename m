@@ -1,63 +1,122 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bambu-studio: make this package functional/usable again (various fixes)
-Date: Wed, 20 May 2026 07:18:53 +0000
-Message-ID: <522161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bambu-studio: fix various issues
+Date: Wed, 20 May 2026 07:18:54 +0000
+Message-ID: <522161.patch.751b80c68ced@nixpkgs.nixlore.dev>
+In-Reply-To: <522161@nixpkgs.nixlore.dev>
+References: <522161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522161/commits/751b80c68ced726bca1abf56dd16ef844d8e58a0
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes various issues regarding bambustudio (which is currently in a broken, unusable state). As a maintainer of this package who recently joined before any of these issues were created, I didn't get pinged, so I didn't even know these issues existed. But I've reviewed all of the fixable issues and bundled them into this PR. If there is any breakage feels free to ping me, I will jump right in.
-
-Fixes #440951
-Fixes #498307
-Fixes #498311 (Via opt in option called `withNvidiaGLWorkaround`)
-
-The cloud login issue was such a pain. Without GDB I would never have known how to fix it (dual-loaded `libstdc++`). 😆
-
-Tested (should be stable for people who actually want to use this package):
-- viewport functional
-- completed auth flow and state persisted
-- no crashes
-
-Related: https://github.com/NixOS/nixpkgs/pull/521817#issuecomment-4489406343 / https://discourse.nixos.org/t/bambu-studio-any-working-method/62272
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- https://github.com/NixOS/nixpkgs/issues/440951
+- https://github.com/NixOS/nixpkgs/issues/498307
+- https://github.com/NixOS/nixpkgs/issues/498311
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522161
-base-commit: c212c6fd981551f622e2beac0e1c388da4ada061
+ pkgs/by-name/ba/bambu-studio/package.nix | 35 ++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bambu-studio/package.nix b/pkgs/by-name/ba/bambu-studio/package.nix
+index de869f8f2f52..06055c2555cf 100644
+--- a/pkgs/by-name/ba/bambu-studio/package.nix
++++ b/pkgs/by-name/ba/bambu-studio/package.nix
+@@ -8,6 +8,7 @@
+   pkg-config,
+   wrapGAppsHook3,
+   boost183,
++  cacert,
+   cereal,
+   cgal_5,
+   curl,
+@@ -15,7 +16,6 @@
+   eigen,
+   expat,
+   ffmpeg,
+-  gcc-unwrapped,
+   glew,
+   glfw,
+   glib,
+@@ -26,7 +26,10 @@
+   gtk3,
+   hicolor-icon-theme,
+   libpng,
++  libsecret,
++  makeFontsConf,
+   mpfr,
++  nanum,
+   nlopt,
+   opencascade-occt_7_6,
+   openvdb,
+@@ -39,6 +42,9 @@
+   wxwidgets_3_1,
+   libx11,
+   withSystemd ? stdenv.hostPlatform.isLinux,
++  # 3D viewport blank on NVIDIA proprietary GL; routes through Mesa + zink.
++  # https://github.com/NixOS/nixpkgs/issues/498311
++  withNvidiaGLWorkaround ? false,
+ }:
+ let
+   wxGTK' =
+@@ -48,11 +54,17 @@ let
+       withWebKit = true;
+     }).overrideAttrs
+       (old: {
++        buildInputs = old.buildInputs ++ [ libsecret ];
+         configureFlags = old.configureFlags ++ [
+           # Disable noisy debug dialogs
+           "--enable-debug=no"
++          "--enable-secretstore"
+         ];
+       });
++
++  fontsConf = makeFontsConf { fontDirectories = [ nanum ]; };
++
++  caBundle = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bambu-studio";
+@@ -82,7 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
+     eigen
+     expat
+     ffmpeg
+-    gcc-unwrapped
+     glew
+     glfw
+     glib
+@@ -95,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk3
+     hicolor-icon-theme
+     libpng
++    libsecret
+     mpfr
+     nlopt
+     opencascade-occt_7_6
+@@ -178,6 +190,25 @@ stdenv.mkDerivation (finalAttrs: {
+       # Fixes intermittent crash
+       # The upstream setup links in glew statically
+       --prefix LD_PRELOAD : "${glew.out}/lib/libGLEW.so"
++
++      # plugin libcurl + main HTTPS need explicit CA bundle.
++      # https://github.com/NixOS/nixpkgs/issues/498307
++      --set-default SSL_CERT_FILE ${caBundle}
++      --set-default CURL_CA_BUNDLE ${caBundle}
++
++      # WebKit OAuth callback fails with DMA-BUF compositing.
++      # https://github.com/NixOS/nixpkgs/issues/498307
++      --set WEBKIT_DISABLE_COMPOSITING_MODE 1
++      --set WEBKIT_DISABLE_DMABUF_RENDERER 1
++
++      --set FONTCONFIG_FILE "${fontsConf}"
++
++      ${lib.optionalString withNvidiaGLWorkaround ''
++        --set __GLX_VENDOR_LIBRARY_NAME mesa
++        --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json
++        --set MESA_LOADER_DRIVER_OVERRIDE zink
++        --set GALLIUM_DRIVER zink
++      ''}
+     )
+   '';
+ 
