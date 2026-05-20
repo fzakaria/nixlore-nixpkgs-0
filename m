@@ -1,50 +1,41 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ardour: 9.4 -> 9.5
-Date: Wed, 20 May 2026 05:02:39 +0000
-Message-ID: <522143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ardour: 9.4 -> 9.5
+Date: Wed, 20 May 2026 05:02:40 +0000
+Message-ID: <522143.patch.9e753adc3eca@nixpkgs.nixlore.dev>
+In-Reply-To: <522143@nixpkgs.nixlore.dev>
+References: <522143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522143/commits/9e753adc3eca168db88a1eb9f86f92c228d4dfd3
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://git.ardour.org/ardour/ardour/compare/9.4...9.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522143
-base-commit: e72912dc31edae89f04a12982c684f9652c95348
+ pkgs/by-name/ar/ardour/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ar/ardour/package.nix b/pkgs/by-name/ar/ardour/package.nix
+index 1fffe8b5aa3a..465a96fd882d 100644
+--- a/pkgs/by-name/ar/ardour/package.nix
++++ b/pkgs/by-name/ar/ardour/package.nix
+@@ -73,14 +73,14 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "ardour";
+-    version = "9.4";
++    version = "9.5";
+ 
+     # We can't use `fetchFromGitea` here, as attempting to fetch release archives from git.ardour.org
+     # result in an empty archive. See https://tracker.ardour.org/view.php?id=7328 for more info.
+     src = fetchgit {
+       url = "git://git.ardour.org/ardour/ardour.git";
+-      rev = finalAttrs.version;
+-      hash = "sha256-/obRWtluM60OWcr93Ci40tjJMbnBvNqF3tWRO7uCrv8=";
++      tag = finalAttrs.version;
++      hash = "sha256-Jaq1jgiGMmLeIw66RIXfZJxc+HCho2eGl5uEqAlNk6w=";
+     };
+ 
+     bundledContent = fetchzip {
