@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: on darwin
-Date: Wed, 20 May 2026 18:01:57 +0000
-Message-ID: <521960.c4501166279@nixpkgs.nixlore.dev>
-In-Reply-To: <521960@nixpkgs.nixlore.dev>
-References: <521960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/92] vimPlugins.{BufOnly-vim, caw-vim, colorizer, Colour-Sampler-Pack, ...}: override license
+Date: Wed, 20 May 2026 18:19:57 +0000
+Message-ID: <522003.c4501344039@nixpkgs.nixlore.dev>
+In-Reply-To: <522003@nixpkgs.nixlore.dev>
+References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#issuecomment-4501166279
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003#issuecomment-4501344039
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/39dcf00433b5570bad46bb11ee8d67f752a578cf/pkgs/README.md?plain=1#L640-L648
+I just handled all the plugins with multiple licenses
