@@ -1,50 +1,65 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spec-kit: 0.0.90 -> 0.8.12
-Date: Wed, 20 May 2026 21:15:13 +0000
-Message-ID: <522387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spec-kit: 0.0.90 -> 0.8.12
+Date: Wed, 20 May 2026 21:15:14 +0000
+Message-ID: <522387.patch.d2d20b6aeb28@nixpkgs.nixlore.dev>
+In-Reply-To: <522387@nixpkgs.nixlore.dev>
+References: <522387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522387/commits/d2d20b6aeb28f52e04017f421da0c66e11aa72be
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version: https://github.com/github/spec-kit/releases/tag/v0.8.12
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522387
-base-commit: 2428c9cedfc1b74c5c926574bfbd4a3880f0b1f5
+ pkgs/by-name/sp/spec-kit/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spec-kit/package.nix b/pkgs/by-name/sp/spec-kit/package.nix
+index 1c3d33667716..7b888df56925 100644
+--- a/pkgs/by-name/sp/spec-kit/package.nix
++++ b/pkgs/by-name/sp/spec-kit/package.nix
+@@ -2,18 +2,19 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
++  versionCheckHook,
+   nix-update-script,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "spec-kit";
+-  version = "0.0.90";
++  version = "0.8.12";
+ 
+   src = fetchFromGitHub {
+     owner = "github";
+     repo = "spec-kit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ulAii6//DT9uqLxYk6qmX6dwWWjhuARbBmjH5u1YGGM=";
++    hash = "sha256-jQ2Mp6Ya1Bs/SYbmSEK3LoNtqjeHtJCgn3a7RMmokW8=";
+   };
+ 
+   pyproject = true;
+@@ -31,6 +32,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       platformdirs
+       readchar
+       truststore
++      json5
++      pyyaml
++      packaging
++      pathspec
+     ]
+     ++ httpx.optional-dependencies.socks;
+ 
+@@ -38,6 +43,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "specify_cli"
+   ];
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
