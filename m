@@ -1,39 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gcsfs: remove optional-dependencies.gcsfuse
-Date: Wed, 20 May 2026 19:15:39 +0000
-Message-ID: <522342.patch.a400a3cd422e@nixpkgs.nixlore.dev>
-In-Reply-To: <522342@nixpkgs.nixlore.dev>
-References: <522342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fpsample: init at 1.0.2
+Date: Wed, 20 May 2026 19:16:00 +0000
+Message-ID: <522339.c4501792184@nixpkgs.nixlore.dev>
+In-Reply-To: <522339@nixpkgs.nixlore.dev>
+References: <522339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522342/commits/a400a3cd422ee462ae38ec2e19e28f841bcacc55
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522339#issuecomment-4501792184
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It requires fusepy which depends on fuse2 and is thus being removed.
----
- pkgs/development/python-modules/gcsfs/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gcsfs/default.nix b/pkgs/development/python-modules/gcsfs/default.nix
-index 1a81e2556ec7..acf2fa113b6c 100644
---- a/pkgs/development/python-modules/gcsfs/default.nix
-+++ b/pkgs/development/python-modules/gcsfs/default.nix
-@@ -17,7 +17,6 @@
-   requests,
- 
-   # optional-dependencies
--  fusepy,
-   crcmod,
- }:
- 
-@@ -50,7 +49,6 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   optional-dependencies = {
--    gcsfuse = [ fusepy ];
-     crc = [ crcmod ];
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522339`
+Commit: `b10123ec76061e5032358d461bec2750c9692613`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.fpsample
+- python314Packages.fpsample
