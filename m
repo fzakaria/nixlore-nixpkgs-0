@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spades: fix build with gcc 15
-Date: Wed, 20 May 2026 10:17:43 +0000
-Message-ID: <520341.merged.1779272263@nixpkgs.nixlore.dev>
-In-Reply-To: <520341@nixpkgs.nixlore.dev>
-References: <520341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard: 0.14.0-unstable-2026-01-19 -> 0.16.2
+Date: Wed, 20 May 2026 11:50:32 +0000
+Message-ID: <520197.c4498074980@nixpkgs.nixlore.dev>
+In-Reply-To: <520197@nixpkgs.nixlore.dev>
+References: <520197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520197#issuecomment-4498074980
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5958b01da9009a6a8a5a16b8b6bb947b7821bf28.
+It's there now.
