@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memcached: 1.6.40 -> 1.6.41
-Date: Tue, 19 May 2026 20:12:09 +0000
-Message-ID: <497548.c4491634478@nixpkgs.nixlore.dev>
-In-Reply-To: <497548@nixpkgs.nixlore.dev>
-References: <497548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wal-g: version update and major refactoring to allow handling of other databases
+Date: Wed, 20 May 2026 20:10:54 +0000
+Message-ID: <497414.rc3276866699@nixpkgs.nixlore.dev>
+In-Reply-To: <497414.patch.c0a5becb87dd@nixpkgs.nixlore.dev>
+References: <497414@nixpkgs.nixlore.dev> <497414.patch.c0a5becb87dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497548#issuecomment-4491634478
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497414#discussion_r3276866699
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/wa/wal-g-pg/package.nix b/pkgs/by-name/wa/wal-g-pg/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +      '';
+> +
+> +      meta = {
+> +        homepage = "https://github.com/wal-g/wal-g";
+> +        license = lib.licenses.asl20;
+> +        description = "Archival restoration tool for MySQL";
+> +        mainProgram = "wal-g-mysql";
+> +        maintainers = [ ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-25.11
-git worktree add -d .worktree/backport-497548-to-staging-25.11 origin/staging-25.11
-cd .worktree/backport-497548-to-staging-25.11
-git switch --create backport-497548-to-staging-25.11
-git cherry-pick -x 822c7dfb3d9472fff98732cf9187132cd243513b
-```
+Do you want to maintain this package?
