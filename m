@@ -1,15 +1,17 @@
 From: "kulczwoj" <kulczwoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pixinsight: 1.9.3-20250402 -> 1.9.4-20260522
-Date: Wed, 20 May 2026 09:01:01 +0000
-Message-ID: <522180.r4326797495@nixpkgs.nixlore.dev>
+Date: Wed, 20 May 2026 09:02:25 +0000
+Message-ID: <522180.r4326857303@nixpkgs.nixlore.dev>
 In-Reply-To: <522180@nixpkgs.nixlore.dev>
 References: <522180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522180#pullrequestreview-4326797495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522180#pullrequestreview-4326857303
 X-GitHub-Login: kulczwoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: kulczwoj <kulczwoj@users.noreply.github.com>
