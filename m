@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: use universal node package
-Date: Wed, 20 May 2026 15:27:06 +0000
-Message-ID: <511768.merged.1779290826@nixpkgs.nixlore.dev>
-In-Reply-To: <511768@nixpkgs.nixlore.dev>
-References: <511768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvetui: init at 1.3.2
+Date: Wed, 20 May 2026 19:27:47 +0000
+Message-ID: <511843.merged.1779305267@nixpkgs.nixlore.dev>
+In-Reply-To: <511843@nixpkgs.nixlore.dev>
+References: <511843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511843
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c830f80119a89ef87655b8b0b3f2d976e8dc4909.
+Merged into master as 6ffa24d2e320a9f7162f7243bae726a77a0522af.
