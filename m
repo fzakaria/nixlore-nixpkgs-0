@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiviewer-for-f1: 2.7.1 -> 2.7.3
-Date: Wed, 20 May 2026 17:14:06 +0000
-Message-ID: <519193.merged.1779297246@nixpkgs.nixlore.dev>
-In-Reply-To: <519193@nixpkgs.nixlore.dev>
-References: <519193@nixpkgs.nixlore.dev>
+Subject: Re: Wagtail: Improper permission handling when copying pages
+Date: Wed, 20 May 2026 20:45:57 +0000
+Message-ID: <519386.closed.1779309957@nixpkgs.nixlore.dev>
+In-Reply-To: <519386@nixpkgs.nixlore.dev>
+References: <519386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519386
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b03db5c130038061c10d54a1bdcfb409b2995437.
+Closed.
