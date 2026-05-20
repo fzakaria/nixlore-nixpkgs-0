@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.genshi: 0.7.10 -> 0.7.11
-Date: Wed, 20 May 2026 10:15:28 +0000
-Message-ID: <522199.patch.368979be4e14@nixpkgs.nixlore.dev>
-In-Reply-To: <522199@nixpkgs.nixlore.dev>
-References: <522199@nixpkgs.nixlore.dev>
+Subject: Re: krita: dealing with PyQt6 6.11
+Date: Wed, 20 May 2026 10:17:39 +0000
+Message-ID: <522183.c4497298731@nixpkgs.nixlore.dev>
+In-Reply-To: <522183@nixpkgs.nixlore.dev>
+References: <522183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522199/commits/368979be4e14f541bb468b7586ada910760103ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522183#issuecomment-4497298731
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/genshi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/genshi/default.nix b/pkgs/development/python-modules/genshi/default.nix
-index 1dee12d5bb70..21780208d0bc 100644
---- a/pkgs/development/python-modules/genshi/default.nix
-+++ b/pkgs/development/python-modules/genshi/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "genshi";
--  version = "0.7.10";
-+  version = "0.7.11";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-hbDbETYlMU8PRPP+bvDrJWTWw03S7lZ3tJXRUUK7SXM=";
-+    hash = "sha256-gsT5u/SwO+UWKiTW2OT9v+PtJgLT68v1BaMzUKN53Lc=";
-   };
- 
-   build-system = [ setuptools ];
+1. I've read the context of that commit archlinux is patching, it's to solve pyqt5/pyqt6 conflict, which won't be issue for nix so we don't need it
+2. I can confirm just patching `set(abi_version "13.0")` -> `set(abi_version "13.8")` on staging-next builds a krita that's working for me. Would you like to create a PR for that?
+3. Not sure why krita is crashing on your machine, I would guess maybe you have some corrupted krita config in your home folder but it's hard to tell without seeing krita log
