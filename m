@@ -1,15 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] import-npm-lock: fixes to correctly package Git dependencies
-Date: Wed, 20 May 2026 15:16:45 +0000
-Message-ID: <522083.c4499835345@nixpkgs.nixlore.dev>
-In-Reply-To: <522083@nixpkgs.nixlore.dev>
-References: <522083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beszel: fix Darwin build
+Date: Wed, 20 May 2026 15:24:08 +0000
+Message-ID: <522076.rc3275131199@nixpkgs.nixlore.dev>
+In-Reply-To: <522076.patch.2d4b9adc8939@nixpkgs.nixlore.dev>
+References: <522076@nixpkgs.nixlore.dev> <522076.patch.2d4b9adc8939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522083#issuecomment-4499835345
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522076#discussion_r3275131199
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't have time to look at this (and I'd like to before merging) till next week, but thanks in advance!
+> diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
+> @@ -53,7 +55,13 @@ buildGo126Module (finalAttrs: {
+> [...]
+>  
+> -  tags = [ "testing" ];
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-updater-after-system-manager-shutdown.patch";
+> +      url = "https://github.com/henrygd/beszel/commit/c538d1de1cf3f4664a2d98086341884a217846e7.patch";
+> +      hash = "sha256-voIT9b14pgfhnbJrqgoIbQtwZPU1JF0fblybjG9mzvM=";
+> +    })
+
+Maybe add a comment with the link to a PR/issue, so we know when to remove the patch
