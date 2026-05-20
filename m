@@ -1,17 +1,15 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-05-20
-Date: Wed, 20 May 2026 06:06:35 +0000
-Message-ID: <521976.r4325605588@nixpkgs.nixlore.dev>
-In-Reply-To: <521976@nixpkgs.nixlore.dev>
-References: <521976@nixpkgs.nixlore.dev>
+Subject: Re: llfuse breaks with fuse3
+Date: Wed, 20 May 2026 06:16:34 +0000
+Message-ID: <522000.c4495147159@nixpkgs.nixlore.dev>
+In-Reply-To: <522000@nixpkgs.nixlore.dev>
+References: <522000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521976#pullrequestreview-4325605588
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522000#issuecomment-4495147159
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+I'll test
