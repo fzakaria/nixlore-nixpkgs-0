@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btest: 0.6.2 -> 0.6.3
-Date: Wed, 20 May 2026 18:01:32 +0000
-Message-ID: <522018.merged.1779300092@nixpkgs.nixlore.dev>
-In-Reply-To: <522018@nixpkgs.nixlore.dev>
-References: <522018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: on darwin
+Date: Wed, 20 May 2026 18:01:57 +0000
+Message-ID: <521960.c4501166279@nixpkgs.nixlore.dev>
+In-Reply-To: <521960@nixpkgs.nixlore.dev>
+References: <521960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#issuecomment-4501166279
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 069ded4ba296a378de866a43a72bd4d1273cf2b5.
+https://github.com/NixOS/nixpkgs/blob/39dcf00433b5570bad46bb11ee8d67f752a578cf/pkgs/README.md?plain=1#L640-L648
