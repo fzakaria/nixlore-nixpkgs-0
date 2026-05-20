@@ -1,16 +1,24 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update supabase py 2.33.0
-Date: Wed, 20 May 2026 22:11:49 +0000
-Message-ID: <522393.c4503051641@nixpkgs.nixlore.dev>
-In-Reply-To: <522393@nixpkgs.nixlore.dev>
-References: <522393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openbao: 2.5.3 -> 2.5.4
+Date: Wed, 20 May 2026 22:12:12 +0000
+Message-ID: <522402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522393#issuecomment-4503051641
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~the exegol error will be patch by https://github.com/NixOS/nixpkgs/pull/522399~~
-solved
+Bot-based backport to `release-25.11`, triggered by a label in #522303.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522402
+base-commit: 9ddb156aede49852684edd44c891ea5b1d8227b2
