@@ -1,26 +1,42 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity: rename to antigravity-ide; 1.23.2 -> 2.1.1
-Date: Wed, 20 May 2026 09:32:08 +0000
-Message-ID: <522168.rc3272775618@nixpkgs.nixlore.dev>
-In-Reply-To: <522168.patch.9e3794090106@nixpkgs.nixlore.dev>
-References: <522168@nixpkgs.nixlore.dev> <522168.patch.9e3794090106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.429.0 -> 2026.518.0
+Date: Wed, 20 May 2026 09:32:33 +0000
+Message-ID: <522174.c4496781851@nixpkgs.nixlore.dev>
+In-Reply-To: <522174@nixpkgs.nixlore.dev>
+References: <522174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522168#discussion_r3272775618
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522174#issuecomment-4496781851
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10509,8 +10509,11 @@ with pkgs;
->    vscodium-fhs = vscodium.fhs;
->    vscodium-fhsWithPackages = vscodium.fhsWithPackages;
->  
-> -  antigravity-fhs = antigravity.fhs;
-> -  antigravity-fhsWithPackages = antigravity.fhsWithPackages;
-> +  antigravity-ide-fhs = antigravity-ide.fhs.overrideAttrs (_: {
-> +    strictDeps = true;
-> +    __structuredAttrs = true;
+## `nixpkgs-review` result
 
-why is that
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522174`
+Commit: [`de220291ac0fea17a9bc5c8ad07d5edff8fd7d92`](https://github.com/NixOS/nixpkgs/commit/de220291ac0fea17a9bc5c8ad07d5edff8fd7d92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de220291ac0fea17a9bc5c8ad07d5edff8fd7d92..pull/522174/head))
+Merge: [`f8783d9a07a2e1ebec17337ed369ed2b59091178`](https://github.com/NixOS/nixpkgs/commit/f8783d9a07a2e1ebec17337ed369ed2b59091178)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/26153806025
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- osu-lazer-bin
