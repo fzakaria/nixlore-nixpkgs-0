@@ -1,60 +1,144 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osu-lazer{,-bin}: 2026.429.0 -> 2026.518.0
-Date: Wed, 20 May 2026 08:15:13 +0000
-Message-ID: <522174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] factor: add hello-world test
+Date: Wed, 20 May 2026 08:15:14 +0000
+Message-ID: <522173.patch.aab43c51c765@nixpkgs.nixlore.dev>
+In-Reply-To: <522173@nixpkgs.nixlore.dev>
+References: <522173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522174
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522173/commits/aab43c51c7654a09b26457e72386dfe80abb7b4d
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/ppy/osu/releases/tag/2026.518.0-lazer
-
-Changelog: https://osu.ppy.sh/home/changelog/lazer/2026.518.0
-
-Closes https://github.com/NixOS/nixpkgs/issues/522051
-
-> From https://github.com/NixOS/nixpkgs/issues/522051: Uses SDL3 on linux by default now, might need some more changes other than just running the update script. Can be turned off using OSU_SDL3=0 as per note in the changelog.
-
-Thanks @cggjaicf, this is good to know (I should switch to reading the forum changelogs rather than the GitHub releases as that stopped including more technical changes there).
-
-I think we can stick to upstream's default by not setting a default `OSU_SDL3`. We are only setting `SDL_VIDEODRIVER` to `wayland` currently. This update works well for me on X11 AMD GPU, but testing reports on different setups would be welcome from everyone.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522174
-base-commit: 28c7da6f4cc6685fd7b70b59913496dba4df437c
+ .../factor-lang/test/hello-world/default.nix  | 33 +++++++++++++++++++
+ .../test/hello-world/extra/hello/author.txt   |  1 +
+ .../test/hello-world/extra/hello/hello.factor | 16 +++++++++
+ .../compilers/factor-lang/wrapper.nix         |  7 ++++
+ pkgs/top-level/factor-packages.nix            |  7 +++-
+ 5 files changed, 63 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/factor-lang/test/hello-world/default.nix
+ create mode 100644 pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/author.txt
+ create mode 100644 pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor
+
+diff --git a/pkgs/development/compilers/factor-lang/test/hello-world/default.nix b/pkgs/development/compilers/factor-lang/test/hello-world/default.nix
+new file mode 100644
+index 000000000000..fe9d047af18b
+--- /dev/null
++++ b/pkgs/development/compilers/factor-lang/test/hello-world/default.nix
+@@ -0,0 +1,33 @@
++# Builds a basic hello-world Factor application using buildFactorApplication &
++# verifies source-to-binary that the resulting app prints "Hello, $NAME"
++# depending on `--name` flag.
++{
++  lib,
++  runCommandLocal,
++  buildFactorApplication,
++}:
++
++let
++  app = buildFactorApplication {
++    pname = "hello";
++    version = "test";
++    src = ./extra;
++    vocabName = "hello";
++
++    doInstallCheck = true;
++    installCheckPhase = "";
++  };
++in
++runCommandLocal "assert-factor-hello-world"
++  {
++    env.expected = "Hello, Nixpkgs";
++  }
++  ''
++    echo "App path: ${app}" >&2
++    output="$(${lib.getExe app} --name "Nixpkgs")"
++    if [ "$output" != "$expected" ]; then
++      echo "FAIL: expected “$expected”; got “$output”" >&2
++      exit 1
++    fi
++    touch "$out"
++  ''
+diff --git a/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/author.txt b/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/author.txt
+new file mode 100644
+index 000000000000..95fc5a77b470
+--- /dev/null
++++ b/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/author.txt
+@@ -0,0 +1 @@
++toastal
+diff --git a/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor b/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor
+new file mode 100644
+index 000000000000..e0296734ca11
+--- /dev/null
++++ b/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor
+@@ -0,0 +1,16 @@
++! SPDX-License-Identifier: 0BSD
++USING: command-line combinators io kernel namespaces sequences ;
++
++IN: hello
++
++: greet ( name -- )
++    "Hello, " prepend print ;
++
++: main ( -- )
++    command-line get {
++        { [ dup empty? ] [ drop "world" ] }
++        { [ dup first "--name" = not ] [ drop "world" ] }
++        [ second ]
++    } cond greet ;
++
++MAIN: main
+diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
+index 5f8e4ff37020..5c4c4a9b1548 100644
+--- a/pkgs/development/compilers/factor-lang/wrapper.nix
++++ b/pkgs/development/compilers/factor-lang/wrapper.nix
+@@ -2,6 +2,8 @@
+   lib,
+   stdenv,
+   makeWrapper,
++  runCommandLocal,
++  buildFactorApplication,
+   buildEnv,
+   copyDesktopItems,
+   makeDesktopItem,
+@@ -220,6 +222,11 @@ stdenv.mkDerivation (finalAttrs: {
+       extraVocabs
+       vocabTree
+       ;
++    tests = {
++      hello-world = import ./test/hello-world {
++        inherit lib runCommandLocal buildFactorApplication;
++      };
++    };
+   };
+ 
+   meta = factor-unwrapped.meta // {
+diff --git a/pkgs/top-level/factor-packages.nix b/pkgs/top-level/factor-packages.nix
+index 1da43653ba35..fb5b44468553 100644
+--- a/pkgs/top-level/factor-packages.nix
++++ b/pkgs/top-level/factor-packages.nix
+@@ -20,15 +20,20 @@ let
+ 
+       inherit factor-unwrapped;
+ 
+-      factor-lang = callPackage ../development/compilers/factor-lang/wrapper.nix { };
++      factor-lang = callPackage ../development/compilers/factor-lang/wrapper.nix {
++        inherit (self) buildFactorApplication;
++      };
+       factor-no-gui = callPackage ../development/compilers/factor-lang/wrapper.nix {
++        inherit (self) buildFactorApplication;
+         guiSupport = false;
+       };
+       factor-minimal = callPackage ../development/compilers/factor-lang/wrapper.nix {
++        inherit (self) buildFactorApplication;
+         enableDefaults = false;
+         guiSupport = false;
+       };
+       factor-minimal-gui = callPackage ../development/compilers/factor-lang/wrapper.nix {
++        inherit (self) buildFactorApplication;
+         enableDefaults = false;
+       };
+ 
