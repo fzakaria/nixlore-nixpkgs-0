@@ -1,60 +1,27 @@
-From: "SJ-Fang23" <SJ-Fang23@users.noreply.github.com>
+From: "DzmingLi" <DzmingLi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vscodium_1.112.01907_=E2=86=92_1.116.02821?=
-Date: Wed, 20 May 2026 03:15:05 +0000
-Message-ID: <522134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wemeet: fix camera crash on Wayland
+Date: Wed, 20 May 2026 03:18:13 +0000
+Message-ID: <522135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522134
-X-GitHub-Login: SJ-Fang23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522135
+X-GitHub-Login: DzmingLi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Summary
 
-- Unstable (26.05)
+- add a small LD_PRELOAD shim for the WeMeet libxcast.so camera renderer
+- force only libxcast.so EGL display selection to use the X11 platform in Wayland sessions
+- keep Qt, QtWebEngine, and other EGL callers on their normal paths
 
-### Package name
+This fixes the camera crash reported in #421983. The crash is triggered by the WeMeet camera rendering path on Wayland: libxcast.so uses X11 native windows while eglGetDisplay(NULL) can select the Wayland EGL platform, so EGL later receives an X11 window through the wrong platform path.
 
-vscodium
+After this fix, WeMeet should no longer crash when the camera is enabled. There is still a separate remaining Wayland limitation where the local self-preview may not show the users own camera feed inside WeMeet, but the camera is actually opened: remote participants can see the video and recordings include it.
 
-### Upstream version
-
-1.116.02821
-
-### Nixpkgs version
-
-1.112.01907
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@bobby285271 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Closes #421983
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/522134
+GitHub: https://github.com/NixOS/nixpkgs/pull/522135
+base-commit: f4bd517832390f33de64df92237cf214bcff1a7f
