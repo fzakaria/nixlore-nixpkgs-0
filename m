@@ -1,15 +1,19 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] casacore,casacpp: fix build on darwin
-Date: Wed, 20 May 2026 02:01:49 +0000
-Message-ID: <522111.c4493850431@nixpkgs.nixlore.dev>
-In-Reply-To: <522111@nixpkgs.nixlore.dev>
-References: <522111@nixpkgs.nixlore.dev>
+Subject: gemini-cli EOL
+Date: Wed, 20 May 2026 02:10:10 +0000
+Message-ID: <522119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522111#issuecomment-4493850431
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522119
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rats. how do we look at the complete log for that casacpp build?
+Reference: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/  
+Hard to believe that last Saturday they just held a meetup to promote gemini-cli in Shanghai.
+
+cc @pedrobrantes @xiaoxiangmoe @FlameFlag @taranarmo @caverav
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/522119
