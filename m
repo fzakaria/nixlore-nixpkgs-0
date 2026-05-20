@@ -1,19 +1,28 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.12.5 -> 5.13.8
-Date: Wed, 20 May 2026 23:44:12 +0000
-Message-ID: <521932.r4332945040@nixpkgs.nixlore.dev>
-In-Reply-To: <521932@nixpkgs.nixlore.dev>
-References: <521932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtg-tools: fix runtime issues
+Date: Wed, 20 May 2026 23:47:04 +0000
+Message-ID: <521884.c4503556355@nixpkgs.nixlore.dev>
+In-Reply-To: <521884@nixpkgs.nixlore.dev>
+References: <521884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521932#pullrequestreview-4332945040
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521884#issuecomment-4503556355
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I made this change locally but didn't have time to PR it, thank you!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: js6pak <js6pak@users.noreply.github.com>
+Command: `nixpkgs-review pr 521884`
+Commit: `09e457603eca4a3450f92a89cd7e60dffe14b971`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hap-py
+- rtg-tools
