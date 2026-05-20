@@ -1,50 +1,46 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dehinter: migrate to pyproject
-Date: Wed, 20 May 2026 20:55:51 +0000
-Message-ID: <522376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dehinter: migrate to pyproject
+Date: Wed, 20 May 2026 20:55:52 +0000
+Message-ID: <522376.patch.e4a7e36932ea@nixpkgs.nixlore.dev>
+In-Reply-To: <522376@nixpkgs.nixlore.dev>
+References: <522376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522376/commits/e4a7e36932eadf0cba01cb0919738544b168fd5e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/515974
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522376
-base-commit: 2a50a589f4cb9fa3e824a5a040b0d8f3859abf82
+ pkgs/development/python-modules/dehinter/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/dehinter/default.nix b/pkgs/development/python-modules/dehinter/default.nix
+index 21eba3ec6309..221c4e226d12 100644
+--- a/pkgs/development/python-modules/dehinter/default.nix
++++ b/pkgs/development/python-modules/dehinter/default.nix
+@@ -4,12 +4,13 @@
+   fetchFromGitHub,
+   fonttools,
+   pytestCheckHook,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dehinter";
+   version = "4.0.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   # PyPI source tarballs omit tests, fetch from Github instead
+   src = fetchFromGitHub {
+@@ -19,6 +20,8 @@ buildPythonPackage rec {
+     hash = "sha256-l988SW6OWKXzJK0WGAJZR/QDFvgnSir+5TwMMvFcOxg=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   propagatedBuildInputs = [ fonttools ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
