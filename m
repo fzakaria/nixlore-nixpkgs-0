@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c3c: 0.8.0 -> 0.8.0_3
-Date: Wed, 20 May 2026 20:14:56 +0000
-Message-ID: <522362.patch.c5a2d1a20aed@nixpkgs.nixlore.dev>
-In-Reply-To: <522362@nixpkgs.nixlore.dev>
-References: <522362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: Default to plugins enabled
+Date: Wed, 20 May 2026 20:15:20 +0000
+Message-ID: <522300.rc3276893681@nixpkgs.nixlore.dev>
+In-Reply-To: <522300.patch.cf416b91bdd0@nixpkgs.nixlore.dev>
+References: <522300@nixpkgs.nixlore.dev> <522300.patch.cf416b91bdd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522362/commits/c5a2d1a20aed906e9ab84c66f823302f579c4743
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522300#discussion_r3276893681
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c3/c3c/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -90,12 +90,9 @@ in
+>  
+>              Plugins = {
+>                Enabled = mkOption {
+> -                default = (builtins.length cfg.plugins) != 0;
+> -                defaultText = literalExpression "builtins.length \"\${config.services.navidrome.plugins != 0}\"";
 
-diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
-index 507d348c8a8f..5d0c86ebf857 100644
---- a/pkgs/by-name/c3/c3c/package.nix
-+++ b/pkgs/by-name/c3/c3c/package.nix
-@@ -19,13 +19,13 @@ in
- llvmPackages.stdenv.mkDerivation (finalAttrs: {
- 
-   pname = "c3c${optionalString debug "-debug"}";
--  version = "0.8.0";
-+  version = "0.8.0_3";
- 
-   src = fetchFromGitHub {
-     owner = "c3lang";
-     repo = "c3c";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dsg1pPkFiZKuwoT/XGu4ommH54jFXvGMVddi1bmxfnE=";
-+    hash = "sha256-7RqRnExQNnB4eM2LSLWdvHrDA7tJbiF6pzKGPRDgqHs=";
-   };
- 
-   cmakeBuildType = if debug then "Debug" else "Release";
+This default text was wrong anyway, it would've rendered as:
+```nix
+builtins.length "${config.services.navidrome.plugins != 0}"
+```
+
+To describe the actual default, it should've been:
+```nix
+literalExpression "builtins.length (config.${opts.plugins}) != 0"
+```
+
+(Assuming `opts = options.services.navidrome` is defined next to `cfg`)
+
+Also using `length != 0` is generally inefficient; it's usually better to do `!= []` as this avoids walking the entire list to compute its length.
