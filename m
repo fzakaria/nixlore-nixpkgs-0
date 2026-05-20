@@ -1,17 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/systemd-xdg-autostart: init
-Date: Wed, 20 May 2026 19:46:38 +0000
-Message-ID: <522341.c4502045256@nixpkgs.nixlore.dev>
-In-Reply-To: <522341@nixpkgs.nixlore.dev>
-References: <522341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.3.16 -> 0.3.18
+Date: Wed, 20 May 2026 19:47:56 +0000
+Message-ID: <522258.c4502057537@nixpkgs.nixlore.dev>
+In-Reply-To: <522258@nixpkgs.nixlore.dev>
+References: <522258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522341#issuecomment-4502045256
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522258#issuecomment-4502057537
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test failing for the merge commit is expected because there was a regression in systemd in the latest staging cycle. This was discussed in the staging and NixOS systemd matrix rooms.
-
-The failure for `aarch64-linux` is because GHA only supports running NixOS tests on `x86_64-linux` :grin:
+@NixOS/nixpkgs-merge-bot LGTM
