@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.26.56 -> 0.26.59
+Subject: [PATCH 1/1] libjson-rpc-cpp: fix build with jsoncpp 1.9.7
 Date: Wed, 20 May 2026 15:55:11 +0000
-Message-ID: <522109.c4500196468@nixpkgs.nixlore.dev>
-In-Reply-To: <522109@nixpkgs.nixlore.dev>
-References: <522109@nixpkgs.nixlore.dev>
+Message-ID: <522286.patch.dcfb5bae7942@nixpkgs.nixlore.dev>
+In-Reply-To: <522286@nixpkgs.nixlore.dev>
+References: <522286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522109#issuecomment-4500196468
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522286/commits/dcfb5bae7942f87511f0f091289fd8aac41469d9
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ok-nick wants to merge this PR.
+---
+ pkgs/by-name/li/libjson-rpc-cpp/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ok-nick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ok-nick is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/li/libjson-rpc-cpp/package.nix b/pkgs/by-name/li/libjson-rpc-cpp/package.nix
+index b522c1a08cf1..004e35dc39de 100644
+--- a/pkgs/by-name/li/libjson-rpc-cpp/package.nix
++++ b/pkgs/by-name/li/libjson-rpc-cpp/package.nix
+@@ -54,6 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace CMakeLists.txt \
+       --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)" \
+       --replace-fail "cmake_policy(SET CMP0042 OLD)" ""
++
++    # jsoncpp 1.9.7 dropped char const*/String const& overloads in favor of std::string_view.
++    substituteInPlace cmake/CMakeCompilerSettings.cmake \
++      --replace-fail "-std=c++11" "-std=c++17"
+   '';
+ 
+   preConfigure = ''
