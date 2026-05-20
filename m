@@ -1,15 +1,17 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.5.6 -> 2026.5.12
-Date: Wed, 20 May 2026 09:53:10 +0000
-Message-ID: <522153.c4497018630@nixpkgs.nixlore.dev>
-In-Reply-To: <522153@nixpkgs.nixlore.dev>
-References: <522153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livepeer: move env variable into env for structuredAttrs
+Date: Wed, 20 May 2026 09:56:56 +0000
+Message-ID: <522182.r4327298999@nixpkgs.nixlore.dev>
+In-Reply-To: <522182@nixpkgs.nixlore.dev>
+References: <522182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522153#issuecomment-4497018630
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522182#pullrequestreview-4327298999
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: tbutter <tbutter@users.noreply.github.com>
