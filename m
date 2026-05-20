@@ -1,50 +1,626 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro: move to pkgs/by-name
-Date: Wed, 20 May 2026 15:56:48 +0000
-Message-ID: <522287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro: move to pkgs/by-name
+Date: Wed, 20 May 2026 15:56:49 +0000
+Message-ID: <522287.patch.0f4053d3a873@nixpkgs.nixlore.dev>
+In-Reply-To: <522287@nixpkgs.nixlore.dev>
+References: <522287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522287/commits/0f4053d3a873eb742c0e5f72c0ebe88a9097828f
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to allow other users to merge `libretro` packages via `@NixOS/nixpkgs-merge-bot`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522287
-base-commit: c17fe1085985685ab04930b9905f830c0169a707
+ .../applications/emulators/libretro/README.md |  40 ----
+ .../emulators/libretro/cores/atari800.nix     |  25 --
+ .../emulators/libretro/cores/beetle-gba.nix   |  24 --
+ .../emulators/libretro/cores/beetle-lynx.nix  |  24 --
+ .../emulators/libretro/cores/beetle-ngp.nix   |  24 --
+ .../libretro/cores/beetle-pce-fast.nix        |  24 --
+ .../emulators/libretro/cores/beetle-pce.nix   |  24 --
+ .../emulators/libretro/cores/beetle-pcfx.nix  |  24 --
+ .../emulators/libretro/cores/beetle-psx.nix   |  38 ---
+ .../libretro/cores/beetle-saturn.nix          |  28 ---
+ .../libretro/cores/beetle-supafaust.nix       |  24 --
+ .../libretro/cores/beetle-supergrafx.nix      |  24 --
+ .../emulators/libretro/cores/beetle-vb.nix    |  24 --
+ .../emulators/libretro/cores/beetle-wswan.nix |  24 --
+ .../emulators/libretro/cores/blastem.nix      |  23 --
+ .../emulators/libretro/cores/bluemsx.nix      |  22 --
+ .../emulators/libretro/cores/bsnes-hd.nix     |  39 ----
+ .../libretro/cores/bsnes-mercury.nix          |  26 ---
+ .../emulators/libretro/cores/bsnes.nix        |  24 --
+ .../emulators/libretro/cores/citra.nix        |  66 ------
+ .../emulators/libretro/cores/desmume.nix      |  40 ----
+ .../emulators/libretro/cores/desmume2015.nix  |  40 ----
+ .../emulators/libretro/cores/dolphin.nix      |  91 --------
+ .../emulators/libretro/cores/dosbox-pure.nix  |  25 --
+ .../emulators/libretro/cores/dosbox.nix       |  24 --
+ .../emulators/libretro/cores/easyrpg.nix      |  88 -------
+ .../emulators/libretro/cores/eightyone.nix    |  22 --
+ .../emulators/libretro/cores/fbalpha2012.nix  |  48 ----
+ .../emulators/libretro/cores/fbneo.nix        |  25 --
+ .../emulators/libretro/cores/fceumm.nix       |  22 --
+ .../emulators/libretro/cores/flycast.nix      |  38 ---
+ .../emulators/libretro/cores/fmsx.nix         |  24 --
+ .../emulators/libretro/cores/freeintv.nix     |  24 --
+ .../emulators/libretro/cores/fuse.nix         |  22 --
+ .../emulators/libretro/cores/gambatte.nix     |  22 --
+ .../libretro/cores/genesis-plus-gx.nix        |  22 --
+ .../emulators/libretro/cores/gpsp.nix         |  24 --
+ .../emulators/libretro/cores/gw.nix           |  24 --
+ .../emulators/libretro/cores/handy.nix        |  24 --
+ .../emulators/libretro/cores/hatari.nix       |  28 ---
+ .../emulators/libretro/cores/mame.nix         |  39 ----
+ .../emulators/libretro/cores/mame2000.nix     |  27 ---
+ .../libretro/cores/mame2003-plus.nix          |  25 --
+ .../emulators/libretro/cores/mame2003.nix     |  28 ---
+ .../emulators/libretro/cores/mame2010.nix     |  32 ---
+ .../emulators/libretro/cores/mame2015.nix     |  32 ---
+ .../emulators/libretro/cores/mame2016.nix     |  45 ----
+ .../emulators/libretro/cores/melonds.nix      |  30 ---
+ .../emulators/libretro/cores/melondsds.nix    | 109 ---------
+ .../emulators/libretro/cores/mesen-s.nix      |  26 ---
+ .../emulators/libretro/cores/mesen.nix        |  25 --
+ .../emulators/libretro/cores/meteor.nix       |  25 --
+ .../emulators/libretro/cores/mgba.nix         |  22 --
+ .../emulators/libretro/cores/mrboom.nix       |  26 ---
+ .../emulators/libretro/cores/mupen64plus.nix  |  67 ------
+ .../emulators/libretro/cores/neocd.nix        |  24 --
+ .../emulators/libretro/cores/nestopia.nix     |  25 --
+ .../emulators/libretro/cores/np2kai.nix       |  37 ---
+ .../emulators/libretro/cores/nxengine.nix     |  24 --
+ .../emulators/libretro/cores/o2em.nix         |  24 --
+ .../emulators/libretro/cores/opera.nix        |  26 ---
+ .../emulators/libretro/cores/parallel-n64.nix |  56 -----
+ .../libretro/cores/patches/citra-gcc-15.patch |  13 --
+ .../cores/patches/mame2015-python311.patch    |  61 -----
+ .../cores/patches/mame2016-python311.patch    |  74 ------
+ .../cores/patches/melondsds-noslirpcopy.patch |  17 --
+ .../cores/patches/parallel-n64-gcc15.patch    |  62 -----
+ .../emulators/libretro/cores/pcsx-rearmed.nix |  24 --
+ .../emulators/libretro/cores/pcsx2.nix        |  62 -----
+ .../emulators/libretro/cores/picodrive.nix    |  25 --
+ .../emulators/libretro/cores/play.nix         |  53 -----
+ .../emulators/libretro/cores/ppsspp.nix       |  59 -----
+ .../emulators/libretro/cores/prboom.nix       |  24 --
+ .../emulators/libretro/cores/prosystem.nix    |  24 --
+ .../emulators/libretro/cores/puae.nix         |  24 --
+ .../emulators/libretro/cores/puae2021.nix     |  28 ---
+ .../emulators/libretro/cores/quicknes.nix     |  24 --
+ .../emulators/libretro/cores/same_cdi.nix     |  59 -----
+ .../emulators/libretro/cores/sameboy.nix      |  31 ---
+ .../emulators/libretro/cores/scummvm.nix      |  66 ------
+ .../emulators/libretro/cores/smsplus-gx.nix   |  22 --
+ .../emulators/libretro/cores/snes9x.nix       |  25 --
+ .../emulators/libretro/cores/snes9x2002.nix   |  24 --
+ .../emulators/libretro/cores/snes9x2005.nix   |  26 ---
+ .../emulators/libretro/cores/snes9x2010.nix   |  24 --
+ .../emulators/libretro/cores/stella.nix       |  26 ---
+ .../emulators/libretro/cores/stella2014.nix   |  24 --
+ .../emulators/libretro/cores/swanstation.nix  |  29 ---
+ .../emulators/libretro/cores/tgbdual.nix      |  24 --
+ .../emulators/libretro/cores/thepowdertoy.nix |  42 ----
+ .../emulators/libretro/cores/tic80.nix        |  55 -----
+ .../libretro/cores/twenty-fortyeight.nix      |  22 --
+ .../emulators/libretro/cores/vba-m.nix        |  25 --
+ .../emulators/libretro/cores/vba-next.nix     |  22 --
+ .../emulators/libretro/cores/vecx.nix         |  29 ---
+ .../emulators/libretro/cores/vice.nix         |  29 ---
+ .../libretro/cores/virtualjaguar.nix          |  24 --
+ .../emulators/libretro/cores/yabause.nix      |  28 ---
+ .../emulators/libretro/default.nix            | 219 ------------------
+ .../emulators/libretro/mkLibretroCore.nix     | 101 --------
+ pkgs/by-name/li/libretroPackages/README.md    |  40 ++++
+ .../li/libretroPackages/cores/atari800.nix    |  25 ++
+ .../li/libretroPackages/cores/beetle-gba.nix  |  24 ++
+ .../li/libretroPackages/cores/beetle-lynx.nix |  24 ++
+ .../li/libretroPackages/cores/beetle-ngp.nix  |  24 ++
+ .../cores/beetle-pce-fast.nix                 |  24 ++
+ .../li/libretroPackages/cores/beetle-pce.nix  |  24 ++
+ .../li/libretroPackages/cores/beetle-pcfx.nix |  24 ++
+ .../li/libretroPackages/cores/beetle-psx.nix  |  38 +++
+ .../libretroPackages/cores/beetle-saturn.nix  |  28 +++
+ .../cores/beetle-supafaust.nix                |  24 ++
+ .../cores/beetle-supergrafx.nix               |  24 ++
+ .../li/libretroPackages/cores/beetle-vb.nix   |  24 ++
+ .../libretroPackages/cores/beetle-wswan.nix   |  24 ++
+ .../li/libretroPackages/cores/blastem.nix     |  23 ++
+ .../li/libretroPackages/cores/bluemsx.nix     |  22 ++
+ .../li/libretroPackages/cores/bsnes-hd.nix    |  39 ++++
+ .../libretroPackages/cores/bsnes-mercury.nix  |  26 +++
+ .../li/libretroPackages/cores/bsnes.nix       |  24 ++
+ .../li/libretroPackages/cores/citra.nix       |  66 ++++++
+ .../li/libretroPackages/cores/desmume.nix     |  40 ++++
+ .../li/libretroPackages/cores/desmume2015.nix |  40 ++++
+ .../li/libretroPackages/cores/dolphin.nix     |  91 ++++++++
+ .../li/libretroPackages/cores/dosbox-pure.nix |  25 ++
+ .../li/libretroPackages/cores/dosbox.nix      |  24 ++
+ .../li/libretroPackages/cores/easyrpg.nix     |  88 +++++++
+ .../li/libretroPackages/cores/eightyone.nix   |  22 ++
+ .../li/libretroPackages/cores/fbalpha2012.nix |  48 ++++
+ .../li/libretroPackages/cores/fbneo.nix       |  25 ++
+ .../li/libretroPackages/cores/fceumm.nix      |  22 ++
+ .../li/libretroPackages/cores/flycast.nix     |  38 +++
+ .../li/libretroPackages/cores/fmsx.nix        |  24 ++
+ .../li/libretroPackages/cores/freeintv.nix    |  24 ++
+ .../li/libretroPackages/cores/fuse.nix        |  22 ++
+ .../li/libretroPackages/cores/gambatte.nix    |  22 ++
+ .../cores/genesis-plus-gx.nix                 |  22 ++
+ .../li/libretroPackages/cores/gpsp.nix        |  24 ++
+ pkgs/by-name/li/libretroPackages/cores/gw.nix |  24 ++
+ .../li/libretroPackages/cores/handy.nix       |  24 ++
+ .../li/libretroPackages/cores/hatari.nix      |  28 +++
+ .../li/libretroPackages/cores/mame.nix        |  39 ++++
+ .../li/libretroPackages/cores/mame2000.nix    |  27 +++
+ .../libretroPackages/cores/mame2003-plus.nix  |  25 ++
+ .../li/libretroPackages/cores/mame2003.nix    |  28 +++
+ .../li/libretroPackages/cores/mame2010.nix    |  32 +++
+ .../li/libretroPackages/cores/mame2015.nix    |  32 +++
+ .../li/libretroPackages/cores/mame2016.nix    |  45 ++++
+ .../li/libretroPackages/cores/melonds.nix     |  30 +++
+ .../li/libretroPackages/cores/melondsds.nix   | 109 +++++++++
+ .../li/libretroPackages/cores/mesen-s.nix     |  26 +++
+ .../li/libretroPackages/cores/mesen.nix       |  25 ++
+ .../li/libretroPackages/cores/meteor.nix      |  25 ++
+ .../li/libretroPackages/cores/mgba.nix        |  22 ++
+ .../li/libretroPackages/cores/mrboom.nix      |  26 +++
+ .../li/libretroPackages/cores/mupen64plus.nix |  67 ++++++
+ .../li/libretroPackages/cores/neocd.nix       |  24 ++
+ .../li/libretroPackages/cores/nestopia.nix    |  25 ++
+ .../li/libretroPackages/cores/np2kai.nix      |  37 +++
+ .../li/libretroPackages/cores/nxengine.nix    |  24 ++
+ .../li/libretroPackages/cores/o2em.nix        |  24 ++
+ .../li/libretroPackages/cores/opera.nix       |  26 +++
+ .../libretroPackages/cores/parallel-n64.nix   |  56 +++++
+ .../cores/patches/citra-gcc-15.patch          |  13 ++
+ .../cores/patches/mame2015-python311.patch    |  61 +++++
+ .../cores/patches/mame2016-python311.patch    |  74 ++++++
+ .../cores/patches/melondsds-noslirpcopy.patch |  17 ++
+ .../cores/patches/parallel-n64-gcc15.patch    |  62 +++++
+ .../libretroPackages/cores/pcsx-rearmed.nix   |  24 ++
+ .../li/libretroPackages/cores/pcsx2.nix       |  62 +++++
+ .../li/libretroPackages/cores/picodrive.nix   |  25 ++
+ .../li/libretroPackages/cores/play.nix        |  53 +++++
+ .../li/libretroPackages/cores/ppsspp.nix      |  59 +++++
+ .../li/libretroPackages/cores/prboom.nix      |  24 ++
+ .../li/libretroPackages/cores/prosystem.nix   |  24 ++
+ .../li/libretroPackages/cores/puae.nix        |  24 ++
+ .../li/libretroPackages/cores/puae2021.nix    |  28 +++
+ .../li/libretroPackages/cores/quicknes.nix    |  24 ++
+ .../li/libretroPackages/cores/same_cdi.nix    |  59 +++++
+ .../li/libretroPackages/cores/sameboy.nix     |  31 +++
+ .../li/libretroPackages/cores/scummvm.nix     |  66 ++++++
+ .../li/libretroPackages/cores/smsplus-gx.nix  |  22 ++
+ .../li/libretroPackages/cores/snes9x.nix      |  25 ++
+ .../li/libretroPackages/cores/snes9x2002.nix  |  24 ++
+ .../li/libretroPackages/cores/snes9x2005.nix  |  26 +++
+ .../li/libretroPackages/cores/snes9x2010.nix  |  24 ++
+ .../li/libretroPackages/cores/stella.nix      |  26 +++
+ .../li/libretroPackages/cores/stella2014.nix  |  24 ++
+ .../li/libretroPackages/cores/swanstation.nix |  29 +++
+ .../li/libretroPackages/cores/tgbdual.nix     |  24 ++
+ .../libretroPackages/cores/thepowdertoy.nix   |  42 ++++
+ .../li/libretroPackages/cores/tic80.nix       |  55 +++++
+ .../cores/twenty-fortyeight.nix               |  22 ++
+ .../li/libretroPackages/cores/vba-m.nix       |  25 ++
+ .../li/libretroPackages/cores/vba-next.nix    |  22 ++
+ .../li/libretroPackages/cores/vecx.nix        |  29 +++
+ .../li/libretroPackages/cores/vice.nix        |  29 +++
+ .../libretroPackages/cores/virtualjaguar.nix  |  24 ++
+ .../li/libretroPackages/cores/yabause.nix     |  28 +++
+ .../li/libretroPackages/mkLibretroCore.nix    | 101 ++++++++
+ pkgs/by-name/li/libretroPackages/package.nix  |  28 +++
+ pkgs/by-name/li/libretroPackages/packages.nix | 219 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +-
+ 202 files changed, 3601 insertions(+), 3573 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/libretro/README.md
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/atari800.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-gba.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-lynx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-ngp.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-pce.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-pcfx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-psx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-saturn.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-supafaust.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-supergrafx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-vb.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/beetle-wswan.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/blastem.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/bluemsx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/bsnes-hd.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/bsnes-mercury.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/bsnes.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/citra.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/desmume.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/desmume2015.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/dolphin.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/dosbox.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/easyrpg.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/eightyone.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/fbalpha2012.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/fbneo.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/fceumm.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/flycast.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/fmsx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/freeintv.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/fuse.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/gambatte.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/gpsp.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/gw.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/handy.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/hatari.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mame.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mame2000.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mame2003.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mame2010.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mame2015.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mame2016.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/melonds.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/melondsds.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mesen-s.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mesen.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/meteor.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mgba.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mrboom.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/mupen64plus.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/neocd.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/nestopia.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/np2kai.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/nxengine.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/o2em.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/opera.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/parallel-n64.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/patches/citra-gcc-15.patch
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/patches/mame2015-python311.patch
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/patches/mame2016-python311.patch
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/patches/melondsds-noslirpcopy.patch
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/patches/parallel-n64-gcc15.patch
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/pcsx2.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/picodrive.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/play.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/ppsspp.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/prboom.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/prosystem.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/puae.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/puae2021.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/quicknes.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/same_cdi.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/sameboy.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/scummvm.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/smsplus-gx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/snes9x.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/snes9x2002.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/snes9x2005.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/snes9x2010.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/stella.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/stella2014.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/swanstation.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/tgbdual.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/thepowdertoy.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/tic80.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/twenty-fortyeight.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/vba-m.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/vba-next.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/vecx.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/vice.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/virtualjaguar.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/cores/yabause.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/default.nix
+ delete mode 100644 pkgs/applications/emulators/libretro/mkLibretroCore.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/README.md
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/atari800.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-gba.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-lynx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-ngp.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-pce-fast.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-pcfx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-psx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-supafaust.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-supergrafx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-vb.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/beetle-wswan.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/blastem.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/bluemsx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/bsnes-hd.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/bsnes-mercury.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/bsnes.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/citra.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/desmume.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/desmume2015.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/dolphin.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/dosbox-pure.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/dosbox.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/easyrpg.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/eightyone.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/fbalpha2012.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/fbneo.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/fceumm.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/flycast.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/fmsx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/freeintv.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/fuse.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/gambatte.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/genesis-plus-gx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/gpsp.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/gw.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/handy.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/hatari.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mame.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mame2000.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mame2003-plus.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mame2003.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mame2010.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mame2015.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mame2016.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/melonds.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/melondsds.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mesen-s.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mesen.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/meteor.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mgba.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mrboom.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/mupen64plus.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/neocd.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/nestopia.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/np2kai.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/nxengine.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/o2em.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/opera.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/parallel-n64.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/patches/citra-gcc-15.patch
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/patches/mame2015-python311.patch
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/patches/mame2016-python311.patch
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/patches/melondsds-noslirpcopy.patch
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/patches/parallel-n64-gcc15.patch
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/picodrive.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/play.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/ppsspp.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/prboom.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/prosystem.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/puae.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/puae2021.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/quicknes.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/same_cdi.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/sameboy.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/scummvm.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/smsplus-gx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/snes9x.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/snes9x2002.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/snes9x2005.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/snes9x2010.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/stella.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/stella2014.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/swanstation.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/tgbdual.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/thepowdertoy.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/tic80.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/twenty-fortyeight.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/vba-m.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/vba-next.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/vecx.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/vice.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/virtualjaguar.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/yabause.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/mkLibretroCore.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/package.nix
+ create mode 100644 pkgs/by-name/li/libretroPackages/packages.nix
+
+[nixlore: this patch is 265348 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/emulators/libretro/README.md b/pkgs/applications/emulators/libretro/README.md
+diff --git a/pkgs/applications/emulators/libretro/cores/atari800.nix b/pkgs/applications/emulators/libretro/cores/atari800.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-gba.nix b/pkgs/applications/emulators/libretro/cores/beetle-gba.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-lynx.nix b/pkgs/applications/emulators/libretro/cores/beetle-lynx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-ngp.nix b/pkgs/applications/emulators/libretro/cores/beetle-ngp.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix b/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-pce.nix b/pkgs/applications/emulators/libretro/cores/beetle-pce.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-pcfx.nix b/pkgs/applications/emulators/libretro/cores/beetle-pcfx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-saturn.nix b/pkgs/applications/emulators/libretro/cores/beetle-saturn.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-supafaust.nix b/pkgs/applications/emulators/libretro/cores/beetle-supafaust.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-supergrafx.nix b/pkgs/applications/emulators/libretro/cores/beetle-supergrafx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-vb.nix b/pkgs/applications/emulators/libretro/cores/beetle-vb.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/beetle-wswan.nix b/pkgs/applications/emulators/libretro/cores/beetle-wswan.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/blastem.nix b/pkgs/applications/emulators/libretro/cores/blastem.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/bluemsx.nix b/pkgs/applications/emulators/libretro/cores/bluemsx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/bsnes-hd.nix b/pkgs/applications/emulators/libretro/cores/bsnes-hd.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/bsnes-mercury.nix b/pkgs/applications/emulators/libretro/cores/bsnes-mercury.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/bsnes.nix b/pkgs/applications/emulators/libretro/cores/bsnes.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/citra.nix b/pkgs/applications/emulators/libretro/cores/citra.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/desmume.nix b/pkgs/applications/emulators/libretro/cores/desmume.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/desmume2015.nix b/pkgs/applications/emulators/libretro/cores/desmume2015.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/dolphin.nix b/pkgs/applications/emulators/libretro/cores/dolphin.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix b/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/dosbox.nix b/pkgs/applications/emulators/libretro/cores/dosbox.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/easyrpg.nix b/pkgs/applications/emulators/libretro/cores/easyrpg.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/eightyone.nix b/pkgs/applications/emulators/libretro/cores/eightyone.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/fbalpha2012.nix b/pkgs/applications/emulators/libretro/cores/fbalpha2012.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/fbneo.nix b/pkgs/applications/emulators/libretro/cores/fbneo.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/fceumm.nix b/pkgs/applications/emulators/libretro/cores/fceumm.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/fmsx.nix b/pkgs/applications/emulators/libretro/cores/fmsx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/freeintv.nix b/pkgs/applications/emulators/libretro/cores/freeintv.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/fuse.nix b/pkgs/applications/emulators/libretro/cores/fuse.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/gambatte.nix b/pkgs/applications/emulators/libretro/cores/gambatte.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix b/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/gpsp.nix b/pkgs/applications/emulators/libretro/cores/gpsp.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/gw.nix b/pkgs/applications/emulators/libretro/cores/gw.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/handy.nix b/pkgs/applications/emulators/libretro/cores/handy.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/hatari.nix b/pkgs/applications/emulators/libretro/cores/hatari.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mame.nix b/pkgs/applications/emulators/libretro/cores/mame.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mame2000.nix b/pkgs/applications/emulators/libretro/cores/mame2000.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix b/pkgs/applications/emulators/libretro/cores/mame2003-plus.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mame2003.nix b/pkgs/applications/emulators/libretro/cores/mame2003.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mame2010.nix b/pkgs/applications/emulators/libretro/cores/mame2010.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mame2015.nix b/pkgs/applications/emulators/libretro/cores/mame2015.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mame2016.nix b/pkgs/applications/emulators/libretro/cores/mame2016.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/melonds.nix b/pkgs/applications/emulators/libretro/cores/melonds.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/melondsds.nix b/pkgs/applications/emulators/libretro/cores/melondsds.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mesen-s.nix b/pkgs/applications/emulators/libretro/cores/mesen-s.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mesen.nix b/pkgs/applications/emulators/libretro/cores/mesen.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/meteor.nix b/pkgs/applications/emulators/libretro/cores/meteor.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mgba.nix b/pkgs/applications/emulators/libretro/cores/mgba.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mrboom.nix b/pkgs/applications/emulators/libretro/cores/mrboom.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/mupen64plus.nix b/pkgs/applications/emulators/libretro/cores/mupen64plus.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/neocd.nix b/pkgs/applications/emulators/libretro/cores/neocd.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/nestopia.nix b/pkgs/applications/emulators/libretro/cores/nestopia.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/np2kai.nix b/pkgs/applications/emulators/libretro/cores/np2kai.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/nxengine.nix b/pkgs/applications/emulators/libretro/cores/nxengine.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/o2em.nix b/pkgs/applications/emulators/libretro/cores/o2em.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/opera.nix b/pkgs/applications/emulators/libretro/cores/opera.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/parallel-n64.nix b/pkgs/applications/emulators/libretro/cores/parallel-n64.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/patches/citra-gcc-15.patch b/pkgs/applications/emulators/libretro/cores/patches/citra-gcc-15.patch
+diff --git a/pkgs/applications/emulators/libretro/cores/patches/mame2015-python311.patch b/pkgs/applications/emulators/libretro/cores/patches/mame2015-python311.patch
+diff --git a/pkgs/applications/emulators/libretro/cores/patches/mame2016-python311.patch b/pkgs/applications/emulators/libretro/cores/patches/mame2016-python311.patch
+diff --git a/pkgs/applications/emulators/libretro/cores/patches/melondsds-noslirpcopy.patch b/pkgs/applications/emulators/libretro/cores/patches/melondsds-noslirpcopy.patch
+diff --git a/pkgs/applications/emulators/libretro/cores/patches/parallel-n64-gcc15.patch b/pkgs/applications/emulators/libretro/cores/patches/parallel-n64-gcc15.patch
+diff --git a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/pcsx2.nix b/pkgs/applications/emulators/libretro/cores/pcsx2.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/picodrive.nix b/pkgs/applications/emulators/libretro/cores/picodrive.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/play.nix b/pkgs/applications/emulators/libretro/cores/play.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/ppsspp.nix b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/prboom.nix b/pkgs/applications/emulators/libretro/cores/prboom.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/prosystem.nix b/pkgs/applications/emulators/libretro/cores/prosystem.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/puae.nix b/pkgs/applications/emulators/libretro/cores/puae.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/puae2021.nix b/pkgs/applications/emulators/libretro/cores/puae2021.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/quicknes.nix b/pkgs/applications/emulators/libretro/cores/quicknes.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/same_cdi.nix b/pkgs/applications/emulators/libretro/cores/same_cdi.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/sameboy.nix b/pkgs/applications/emulators/libretro/cores/sameboy.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/scummvm.nix b/pkgs/applications/emulators/libretro/cores/scummvm.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/smsplus-gx.nix b/pkgs/applications/emulators/libretro/cores/smsplus-gx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/snes9x.nix b/pkgs/applications/emulators/libretro/cores/snes9x.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/snes9x2002.nix b/pkgs/applications/emulators/libretro/cores/snes9x2002.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/snes9x2005.nix b/pkgs/applications/emulators/libretro/cores/snes9x2005.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/stella.nix b/pkgs/applications/emulators/libretro/cores/stella.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/stella2014.nix b/pkgs/applications/emulators/libretro/cores/stella2014.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/swanstation.nix b/pkgs/applications/emulators/libretro/cores/swanstation.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/tgbdual.nix b/pkgs/applications/emulators/libretro/cores/tgbdual.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/thepowdertoy.nix b/pkgs/applications/emulators/libretro/cores/thepowdertoy.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/tic80.nix b/pkgs/applications/emulators/libretro/cores/tic80.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/twenty-fortyeight.nix b/pkgs/applications/emulators/libretro/cores/twenty-fortyeight.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/vba-m.nix b/pkgs/applications/emulators/libretro/cores/vba-m.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/vba-next.nix b/pkgs/applications/emulators/libretro/cores/vba-next.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/vecx.nix b/pkgs/applications/emulators/libretro/cores/vecx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/vice.nix b/pkgs/applications/emulators/libretro/cores/vice.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix b/pkgs/applications/emulators/libretro/cores/virtualjaguar.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/yabause.nix b/pkgs/applications/emulators/libretro/cores/yabause.nix
+diff --git a/pkgs/applications/emulators/libretro/default.nix b/pkgs/applications/emulators/libretro/default.nix
+diff --git a/pkgs/applications/emulators/libretro/mkLibretroCore.nix b/pkgs/applications/emulators/libretro/mkLibretroCore.nix
+diff --git a/pkgs/by-name/li/libretroPackages/README.md b/pkgs/by-name/li/libretroPackages/README.md
+diff --git a/pkgs/by-name/li/libretroPackages/cores/atari800.nix b/pkgs/by-name/li/libretroPackages/cores/atari800.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-gba.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-gba.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-lynx.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-lynx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-ngp.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-ngp.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-pce-fast.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-pce-fast.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-pcfx.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-pcfx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-psx.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-psx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-saturn.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-supafaust.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-supafaust.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-supergrafx.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-supergrafx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-vb.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-vb.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-wswan.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-wswan.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/blastem.nix b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/bluemsx.nix b/pkgs/by-name/li/libretroPackages/cores/bluemsx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/bsnes-hd.nix b/pkgs/by-name/li/libretroPackages/cores/bsnes-hd.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/bsnes-mercury.nix b/pkgs/by-name/li/libretroPackages/cores/bsnes-mercury.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/bsnes.nix b/pkgs/by-name/li/libretroPackages/cores/bsnes.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/citra.nix b/pkgs/by-name/li/libretroPackages/cores/citra.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/desmume.nix b/pkgs/by-name/li/libretroPackages/cores/desmume.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/desmume2015.nix b/pkgs/by-name/li/libretroPackages/cores/desmume2015.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/dolphin.nix b/pkgs/by-name/li/libretroPackages/cores/dolphin.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/dosbox-pure.nix b/pkgs/by-name/li/libretroPackages/cores/dosbox-pure.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/dosbox.nix b/pkgs/by-name/li/libretroPackages/cores/dosbox.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/easyrpg.nix b/pkgs/by-name/li/libretroPackages/cores/easyrpg.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/eightyone.nix b/pkgs/by-name/li/libretroPackages/cores/eightyone.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/fbalpha2012.nix b/pkgs/by-name/li/libretroPackages/cores/fbalpha2012.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/fbneo.nix b/pkgs/by-name/li/libretroPackages/cores/fbneo.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/fceumm.nix b/pkgs/by-name/li/libretroPackages/cores/fceumm.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/flycast.nix b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/fmsx.nix b/pkgs/by-name/li/libretroPackages/cores/fmsx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/freeintv.nix b/pkgs/by-name/li/libretroPackages/cores/freeintv.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/fuse.nix b/pkgs/by-name/li/libretroPackages/cores/fuse.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/gambatte.nix b/pkgs/by-name/li/libretroPackages/cores/gambatte.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/genesis-plus-gx.nix b/pkgs/by-name/li/libretroPackages/cores/genesis-plus-gx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/gpsp.nix b/pkgs/by-name/li/libretroPackages/cores/gpsp.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/gw.nix b/pkgs/by-name/li/libretroPackages/cores/gw.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/handy.nix b/pkgs/by-name/li/libretroPackages/cores/handy.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/hatari.nix b/pkgs/by-name/li/libretroPackages/cores/hatari.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mame.nix b/pkgs/by-name/li/libretroPackages/cores/mame.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mame2000.nix b/pkgs/by-name/li/libretroPackages/cores/mame2000.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mame2003-plus.nix b/pkgs/by-name/li/libretroPackages/cores/mame2003-plus.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mame2003.nix b/pkgs/by-name/li/libretroPackages/cores/mame2003.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mame2010.nix b/pkgs/by-name/li/libretroPackages/cores/mame2010.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mame2015.nix b/pkgs/by-name/li/libretroPackages/cores/mame2015.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mame2016.nix b/pkgs/by-name/li/libretroPackages/cores/mame2016.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/melonds.nix b/pkgs/by-name/li/libretroPackages/cores/melonds.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/melondsds.nix b/pkgs/by-name/li/libretroPackages/cores/melondsds.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mesen-s.nix b/pkgs/by-name/li/libretroPackages/cores/mesen-s.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mesen.nix b/pkgs/by-name/li/libretroPackages/cores/mesen.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/meteor.nix b/pkgs/by-name/li/libretroPackages/cores/meteor.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mgba.nix b/pkgs/by-name/li/libretroPackages/cores/mgba.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mrboom.nix b/pkgs/by-name/li/libretroPackages/cores/mrboom.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/mupen64plus.nix b/pkgs/by-name/li/libretroPackages/cores/mupen64plus.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/neocd.nix b/pkgs/by-name/li/libretroPackages/cores/neocd.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/np2kai.nix b/pkgs/by-name/li/libretroPackages/cores/np2kai.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/nxengine.nix b/pkgs/by-name/li/libretroPackages/cores/nxengine.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/o2em.nix b/pkgs/by-name/li/libretroPackages/cores/o2em.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/opera.nix b/pkgs/by-name/li/libretroPackages/cores/opera.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/parallel-n64.nix b/pkgs/by-name/li/libretroPackages/cores/parallel-n64.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/patches/citra-gcc-15.patch b/pkgs/by-name/li/libretroPackages/cores/patches/citra-gcc-15.patch
+diff --git a/pkgs/by-name/li/libretroPackages/cores/patches/mame2015-python311.patch b/pkgs/by-name/li/libretroPackages/cores/patches/mame2015-python311.patch
+diff --git a/pkgs/by-name/li/libretroPackages/cores/patches/mame2016-python311.patch b/pkgs/by-name/li/libretroPackages/cores/patches/mame2016-python311.patch
+diff --git a/pkgs/by-name/li/libretroPackages/cores/patches/melondsds-noslirpcopy.patch b/pkgs/by-name/li/libretroPackages/cores/patches/melondsds-noslirpcopy.patch
+diff --git a/pkgs/by-name/li/libretroPackages/cores/patches/parallel-n64-gcc15.patch b/pkgs/by-name/li/libretroPackages/cores/patches/parallel-n64-gcc15.patch
+diff --git a/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix b/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix b/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/picodrive.nix b/pkgs/by-name/li/libretroPackages/cores/picodrive.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/play.nix b/pkgs/by-name/li/libretroPackages/cores/play.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/ppsspp.nix b/pkgs/by-name/li/libretroPackages/cores/ppsspp.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/prboom.nix b/pkgs/by-name/li/libretroPackages/cores/prboom.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/prosystem.nix b/pkgs/by-name/li/libretroPackages/cores/prosystem.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/puae.nix b/pkgs/by-name/li/libretroPackages/cores/puae.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/puae2021.nix b/pkgs/by-name/li/libretroPackages/cores/puae2021.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/quicknes.nix b/pkgs/by-name/li/libretroPackages/cores/quicknes.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/same_cdi.nix b/pkgs/by-name/li/libretroPackages/cores/same_cdi.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/sameboy.nix b/pkgs/by-name/li/libretroPackages/cores/sameboy.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/scummvm.nix b/pkgs/by-name/li/libretroPackages/cores/scummvm.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/smsplus-gx.nix b/pkgs/by-name/li/libretroPackages/cores/smsplus-gx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/snes9x.nix b/pkgs/by-name/li/libretroPackages/cores/snes9x.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/snes9x2002.nix b/pkgs/by-name/li/libretroPackages/cores/snes9x2002.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/snes9x2005.nix b/pkgs/by-name/li/libretroPackages/cores/snes9x2005.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/snes9x2010.nix b/pkgs/by-name/li/libretroPackages/cores/snes9x2010.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/stella.nix b/pkgs/by-name/li/libretroPackages/cores/stella.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/stella2014.nix b/pkgs/by-name/li/libretroPackages/cores/stella2014.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/swanstation.nix b/pkgs/by-name/li/libretroPackages/cores/swanstation.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/tgbdual.nix b/pkgs/by-name/li/libretroPackages/cores/tgbdual.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/thepowdertoy.nix b/pkgs/by-name/li/libretroPackages/cores/thepowdertoy.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/tic80.nix b/pkgs/by-name/li/libretroPackages/cores/tic80.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/twenty-fortyeight.nix b/pkgs/by-name/li/libretroPackages/cores/twenty-fortyeight.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/vba-m.nix b/pkgs/by-name/li/libretroPackages/cores/vba-m.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/vba-next.nix b/pkgs/by-name/li/libretroPackages/cores/vba-next.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/vecx.nix b/pkgs/by-name/li/libretroPackages/cores/vecx.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/vice.nix b/pkgs/by-name/li/libretroPackages/cores/vice.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/virtualjaguar.nix b/pkgs/by-name/li/libretroPackages/cores/virtualjaguar.nix
+diff --git a/pkgs/by-name/li/libretroPackages/cores/yabause.nix b/pkgs/by-name/li/libretroPackages/cores/yabause.nix
+diff --git a/pkgs/by-name/li/libretroPackages/mkLibretroCore.nix b/pkgs/by-name/li/libretroPackages/mkLibretroCore.nix
+diff --git a/pkgs/by-name/li/libretroPackages/package.nix b/pkgs/by-name/li/libretroPackages/package.nix
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0f4053d3a873eb742c0e5f72c0ebe88a9097828f.patch
