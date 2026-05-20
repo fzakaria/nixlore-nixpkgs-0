@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sssd: 2.12.0 -> 2.13.0
-Date: Wed, 20 May 2026 12:21:38 +0000
-Message-ID: <522211.c4498331830@nixpkgs.nixlore.dev>
-In-Reply-To: <522211@nixpkgs.nixlore.dev>
-References: <522211@nixpkgs.nixlore.dev>
+Subject: Re: rust-analyzer: excessive memory usage on Windows WSL2 with large Cargo workspaces
+Date: Wed, 20 May 2026 12:22:09 +0000
+Message-ID: <522209.c4498335440@nixpkgs.nixlore.dev>
+In-Reply-To: <522209@nixpkgs.nixlore.dev>
+References: <522209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522211#issuecomment-4498331830
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522209#issuecomment-4498335440
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark did you cherry-pick the original commit using the `-x` flag?
+Are you sure rustup's and nixpkgs's rust-analyzers are the same version? It might be an upstream issue
