@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frama-c: 31.0 -> 32.1
-Date: Wed, 20 May 2026 09:58:26 +0000
-Message-ID: <512924.merged.1779271106@nixpkgs.nixlore.dev>
-In-Reply-To: <512924@nixpkgs.nixlore.dev>
-References: <512924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: fix build in Darwin sandbox
+Date: Wed, 20 May 2026 10:55:20 +0000
+Message-ID: <512854.merged.1779274520@nixpkgs.nixlore.dev>
+In-Reply-To: <512854@nixpkgs.nixlore.dev>
+References: <512854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512924
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512854
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f16c957bcbeacd46f3a50104bbe6dcebecd51322.
+Merged into master as 47a7c9fb441721d6c241175f2a62c03feffc3543.
