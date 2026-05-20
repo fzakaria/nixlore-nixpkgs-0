@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire: 1.14.6 -> 1.15.0
-Date: Wed, 20 May 2026 22:32:45 +0000
-Message-ID: <522406.patch.7a33dc20af90@nixpkgs.nixlore.dev>
-In-Reply-To: <522406@nixpkgs.nixlore.dev>
-References: <522406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arnis: 2.7.0 -> 2.8.0
+Date: Wed, 20 May 2026 22:33:08 +0000
+Message-ID: <522164.c4503186938@nixpkgs.nixlore.dev>
+In-Reply-To: <522164@nixpkgs.nixlore.dev>
+References: <522164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522406/commits/7a33dc20af90417dc0d055c3e53c837112f3e5b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522164#issuecomment-4503186938
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spire/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
-index 879ec20d4d30..61622afeb917 100644
---- a/pkgs/by-name/sp/spire/package.nix
-+++ b/pkgs/by-name/sp/spire/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spire";
--  version = "1.14.6";
-+  version = "1.15.0";
- 
-   outputs = [
-     "out"
-@@ -21,12 +21,12 @@ buildGoModule (finalAttrs: {
-     owner = "spiffe";
-     repo = "spire";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-3NboIbLRxs4yPjQUKdK7B+Rhl08SxEDPuj5N8lWd1gA=";
-+    sha256 = "sha256-mOYPVvumMIXgfJGQeStU62DlBOIwI0Sav5cQonU28r0=";
-   };
- 
-   # Needed for github.co/google/go-tpm-tools/simulator  which contains non-go files that `go mod vendor` strips
-   proxyVendor = true;
--  vendorHash = "sha256-Ajoxxpf6oWW6jioMTgeyaIszVhp4j7E2+msE0nhfKpk=";
-+  vendorHash = "sha256-F9M7Tvo/yF1QVnjB7Gp3mbZc7159Dx7wgttjstkA/1w=";
- 
-   buildInputs = [ openssl ];
- 
+@NixOS/nixpkgs-merge-bot merge
