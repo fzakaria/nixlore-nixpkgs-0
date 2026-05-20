@@ -1,15 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "demic-dev" <demic-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpantom-lsp: init at 0.7.0
-Date: Wed, 20 May 2026 15:12:35 +0000
-Message-ID: <504192.c4499798946@nixpkgs.nixlore.dev>
-In-Reply-To: <504192@nixpkgs.nixlore.dev>
-References: <504192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add documentation for fetcher `fetchMavenArtifact`
+Date: Wed, 20 May 2026 16:50:32 +0000
+Message-ID: <504117.rc3275658536@nixpkgs.nixlore.dev>
+In-Reply-To: <504117.rc3144116735@nixpkgs.nixlore.dev>
+References: <504117@nixpkgs.nixlore.dev> <504117.rc3144116735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504192#issuecomment-4499798946
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504117#discussion_r3275658536
+X-GitHub-Login: demic-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nanoyaki Rust 1.95 has just been merged into master. Feel free to create a new PR to update this package and ask me for a review.
+> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+> @@ -1027,3 +1027,39 @@ fetchItchIo {
+> [...]
+>  }
+>  ```
+> +
+> +## `fetchMavenArtifact` {#fetchmavenartifact}
+> +
+> +`fetchMavenArtifact` is a fetcher for downloading Artifacts from the [Maven project](https://maven.apache.org/). It accepts the following arguments:
+> +
+> +- `groupId`;
+
+fixed :)
