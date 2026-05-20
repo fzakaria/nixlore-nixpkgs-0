@@ -1,15 +1,36 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-05-12 -> 0-unstable-2026-05-19
-Date: Wed, 20 May 2026 19:13:40 +0000
-Message-ID: <522332.merged.1779304420@nixpkgs.nixlore.dev>
-In-Reply-To: <522332@nixpkgs.nixlore.dev>
-References: <522332@nixpkgs.nixlore.dev>
+Subject: fusepy removal
+Date: Wed, 20 May 2026 19:13:41 +0000
+Message-ID: <522340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522332
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522340
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7da67670cbcb85b86154fc90670a027dc2a80bb4.
+`pythonPackages.fusepy` depends on fuse2, which is being dropped in #521536. It is unmaintained, but has a few consumers in nixpkgs. 
+
+cc @nbren12 @fabaff @devplayer0 @DavHau @mt-caret @aciceri @shelvacu @robbinch @timschumi 
+
+One of the packages you maintain depends on `fusepy`. Could you check for me whether it can be updated to depend on something else (maybe `mfusepy`), or whether you're okay with dropping it? 
+
+ $`rg fusepy -l `
+```
+pkgs/by-name/mt/mtkclient/package.nix
+pkgs/by-name/gi/gitfs/package.nix
+pkgs/development/python-modules/acme-tiny/default.nix
+pkgs/by-name/co/copyparty/package.nix
+pkgs/by-name/mp/mpy-utils/package.nix
+pkgs/development/python-modules/gcsfs/default.nix
+pkgs/development/python-modules/qemu/default.nix
+pkgs/development/python-modules/fsspec/default.nix
+pkgs/by-name/dp/dpt-rp1-py/package.nix
+pkgs/development/python-modules/htmllistparse/default.nix
+pkgs/development/python-modules/dissect-target/default.nix
+```
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/522340
