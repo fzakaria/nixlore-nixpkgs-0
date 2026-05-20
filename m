@@ -1,54 +1,35 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/tests/systemd-xdg-autostart: init
-Date: Wed, 20 May 2026 19:13:54 +0000
-Message-ID: <522341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add limwa
+Date: Wed, 20 May 2026 19:13:55 +0000
+Message-ID: <522341.patch.5fa8d2b942da@nixpkgs.nixlore.dev>
+In-Reply-To: <522341@nixpkgs.nixlore.dev>
+References: <522341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522341/commits/5fa8d2b942dac619e2247aee183b5e04e9c261ad
 X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds 4 new tests to prevent future regressions in systemd's xdg autostart functionalities.
-
-### AI policy
-
-Codex GPT-5.4 was used to understand how to use systemd to execute desktop entries in `etc/xdg/autostart` without requiring a graphical session. It pointed me to [nixos/modules/services/x11/desktop-managers/none.nix](https://github.com/NixOS/nixpkgs/blob/5acfd691d8e5d7216624f0681ba1ea057051c2cc/nixos/modules/services/x11/desktop-managers/none.nix) and `users.users.alice.linger`. The relevant commit has the appropriate `Assisted-by` trailer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522341
-base-commit: 4e33aec68c7daf0446a21e3116bc1a9745ffdf03
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 115673728d0b..0a968242af37 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15828,6 +15828,12 @@
+     githubId = 36448130;
+     name = "Michael Brantley";
+   };
++  limwa = {
++    name = "André Lima";
++    github = "limwa";
++    githubId = 13498603;
++    email = "me@limwa.pt";
++  };
+   linbreux = {
+     email = "linbreux@gmail.com";
+     github = "linbreux";
