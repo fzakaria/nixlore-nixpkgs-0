@@ -1,144 +1,50 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] factor: add hello-world test
+Subject: [PATCH 1/2] osu-lazer-bin: 2026.429.0 -> 2026.518.0
 Date: Wed, 20 May 2026 08:15:14 +0000
-Message-ID: <522173.patch.aab43c51c765@nixpkgs.nixlore.dev>
-In-Reply-To: <522173@nixpkgs.nixlore.dev>
-References: <522173@nixpkgs.nixlore.dev>
+Message-ID: <522174.patch.a864bb644115@nixpkgs.nixlore.dev>
+In-Reply-To: <522174@nixpkgs.nixlore.dev>
+References: <522174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522173/commits/aab43c51c7654a09b26457e72386dfe80abb7b4d
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522174/commits/a864bb64411501f7cc08457d9da7012737c4b3e7
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../factor-lang/test/hello-world/default.nix  | 33 +++++++++++++++++++
- .../test/hello-world/extra/hello/author.txt   |  1 +
- .../test/hello-world/extra/hello/hello.factor | 16 +++++++++
- .../compilers/factor-lang/wrapper.nix         |  7 ++++
- pkgs/top-level/factor-packages.nix            |  7 +++-
- 5 files changed, 63 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/factor-lang/test/hello-world/default.nix
- create mode 100644 pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/author.txt
- create mode 100644 pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor
+ pkgs/by-name/os/osu-lazer-bin/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/factor-lang/test/hello-world/default.nix b/pkgs/development/compilers/factor-lang/test/hello-world/default.nix
-new file mode 100644
-index 000000000000..fe9d047af18b
---- /dev/null
-+++ b/pkgs/development/compilers/factor-lang/test/hello-world/default.nix
-@@ -0,0 +1,33 @@
-+# Builds a basic hello-world Factor application using buildFactorApplication &
-+# verifies source-to-binary that the resulting app prints "Hello, $NAME"
-+# depending on `--name` flag.
-+{
-+  lib,
-+  runCommandLocal,
-+  buildFactorApplication,
-+}:
-+
-+let
-+  app = buildFactorApplication {
-+    pname = "hello";
-+    version = "test";
-+    src = ./extra;
-+    vocabName = "hello";
-+
-+    doInstallCheck = true;
-+    installCheckPhase = "";
-+  };
-+in
-+runCommandLocal "assert-factor-hello-world"
-+  {
-+    env.expected = "Hello, Nixpkgs";
-+  }
-+  ''
-+    echo "App path: ${app}" >&2
-+    output="$(${lib.getExe app} --name "Nixpkgs")"
-+    if [ "$output" != "$expected" ]; then
-+      echo "FAIL: expected “$expected”; got “$output”" >&2
-+      exit 1
-+    fi
-+    touch "$out"
-+  ''
-diff --git a/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/author.txt b/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/author.txt
-new file mode 100644
-index 000000000000..95fc5a77b470
---- /dev/null
-+++ b/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/author.txt
-@@ -0,0 +1 @@
-+toastal
-diff --git a/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor b/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor
-new file mode 100644
-index 000000000000..e0296734ca11
---- /dev/null
-+++ b/pkgs/development/compilers/factor-lang/test/hello-world/extra/hello/hello.factor
-@@ -0,0 +1,16 @@
-+! SPDX-License-Identifier: 0BSD
-+USING: command-line combinators io kernel namespaces sequences ;
-+
-+IN: hello
-+
-+: greet ( name -- )
-+    "Hello, " prepend print ;
-+
-+: main ( -- )
-+    command-line get {
-+        { [ dup empty? ] [ drop "world" ] }
-+        { [ dup first "--name" = not ] [ drop "world" ] }
-+        [ second ]
-+    } cond greet ;
-+
-+MAIN: main
-diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
-index 5f8e4ff37020..5c4c4a9b1548 100644
---- a/pkgs/development/compilers/factor-lang/wrapper.nix
-+++ b/pkgs/development/compilers/factor-lang/wrapper.nix
-@@ -2,6 +2,8 @@
-   lib,
-   stdenv,
-   makeWrapper,
-+  runCommandLocal,
-+  buildFactorApplication,
-   buildEnv,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -220,6 +222,11 @@ stdenv.mkDerivation (finalAttrs: {
-       extraVocabs
-       vocabTree
-       ;
-+    tests = {
-+      hello-world = import ./test/hello-world {
-+        inherit lib runCommandLocal buildFactorApplication;
-+      };
-+    };
-   };
+diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+index 52156f30229a..698b6d0e71c1 100644
+--- a/pkgs/by-name/os/osu-lazer-bin/package.nix
++++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
+@@ -10,23 +10,23 @@
  
-   meta = factor-unwrapped.meta // {
-diff --git a/pkgs/top-level/factor-packages.nix b/pkgs/top-level/factor-packages.nix
-index 1da43653ba35..fb5b44468553 100644
---- a/pkgs/top-level/factor-packages.nix
-+++ b/pkgs/top-level/factor-packages.nix
-@@ -20,15 +20,20 @@ let
+ let
+   pname = "osu-lazer-bin";
+-  version = "2026.429.0";
++  version = "2026.518.0";
  
-       inherit factor-unwrapped;
- 
--      factor-lang = callPackage ../development/compilers/factor-lang/wrapper.nix { };
-+      factor-lang = callPackage ../development/compilers/factor-lang/wrapper.nix {
-+        inherit (self) buildFactorApplication;
-+      };
-       factor-no-gui = callPackage ../development/compilers/factor-lang/wrapper.nix {
-+        inherit (self) buildFactorApplication;
-         guiSupport = false;
+   src =
+     {
+       aarch64-darwin = fetchzip {
+         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
+-        hash = "sha256-So87dCg3exApEEnzj0tMi30+OFHhcPHlb3M2uwEyZgU=";
++        hash = "sha256-T/uoriXCXfK+HnLqMZ3xQ79qmlT5rVaoeEi5Wgu1Oc4=";
+         stripRoot = false;
        };
-       factor-minimal = callPackage ../development/compilers/factor-lang/wrapper.nix {
-+        inherit (self) buildFactorApplication;
-         enableDefaults = false;
-         guiSupport = false;
+       x86_64-darwin = fetchzip {
+         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Intel.zip";
+-        hash = "sha256-n2XkyzBsgiY65yrd5Jd0zvByaJ0EZ3C4URTb2Z6n5Fc=";
++        hash = "sha256-G/l2WSgl7GcIMHmb86K4qzryMirebe5dmnMrsSlYNfY=";
+         stripRoot = false;
        };
-       factor-minimal-gui = callPackage ../development/compilers/factor-lang/wrapper.nix {
-+        inherit (self) buildFactorApplication;
-         enableDefaults = false;
+       x86_64-linux = fetchurl {
+         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
+-        hash = "sha256-3yBDCMffgWQKmBHETYl7IrvT5BOE6vN+sH8dGg+w//s=";
++        hash = "sha256-4LLNjrKEBS77LIbq+O6Xpxj6CvufGDApNqs61HN2JmA=";
        };
- 
+     }
+     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
