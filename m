@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyquil: disable on python 3.13+
-Date: Wed, 20 May 2026 18:05:00 +0000
-Message-ID: <521590.merged.1779300300@nixpkgs.nixlore.dev>
-In-Reply-To: <521590@nixpkgs.nixlore.dev>
-References: <521590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipp-usb: fix cross
+Date: Wed, 20 May 2026 19:07:17 +0000
+Message-ID: <521939.r4331451796@nixpkgs.nixlore.dev>
+In-Reply-To: <521939@nixpkgs.nixlore.dev>
+References: <521939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521590
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521939#pullrequestreview-4331451796
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47aa72ea48f889e89872e33ec02aef97c4d89ce9.
+Approved.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
