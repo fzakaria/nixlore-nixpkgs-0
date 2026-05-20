@@ -1,56 +1,28 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 148.0.7778.167 -> 148.0.7778.178
-Date: Wed, 20 May 2026 12:44:54 +0000
-Message-ID: <522203.r4328557199@nixpkgs.nixlore.dev>
-In-Reply-To: <522203@nixpkgs.nixlore.dev>
-References: <522203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 150.0.3-1 -> 151.0.1-2
+Date: Wed, 20 May 2026 12:48:27 +0000
+Message-ID: <522154.c4498543063@nixpkgs.nixlore.dev>
+In-Reply-To: <522154@nixpkgs.nixlore.dev>
+References: <522154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522203#pullrequestreview-4328557199
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522154#issuecomment-4498543063
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 522203 --additional-package nixosTests.chromium --skip-package sharedown --skip-package sitespeed-io`
-Commit: `eb0e96b84bbf7a2d9b869cbf34742314c6f7aec6`
+Command: `nixpkgs-review pr 522154`
+Commit: `94c4560aa29ca56bc0262c90dfa2384c879c8c7a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 test built:
+  :white_check_mark: 2 packages built:
 
-- nixosTests.chromium
-
-  :white_check_mark: 22 packages built:
-
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- decktape
-- fast-cli (nodePackages.fast-cli)
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- nodePackages_latest.fast-cli
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- single-file-cli
-- undetected-chromedriver
-- vhs
-- wayback
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+- librewolf-unwrapped
+- librewolf-unwrapped.debug
