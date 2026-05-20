@@ -1,17 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "HeroBrine1st" <HeroBrine1st@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] threadcat: init at 0.1.2
-Date: Wed, 20 May 2026 18:56:23 +0000
-Message-ID: <513405.r4331190157@nixpkgs.nixlore.dev>
-In-Reply-To: <513405@nixpkgs.nixlore.dev>
-References: <513405@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.idea-oss: Generic icon for running app
+Date: Wed, 20 May 2026 19:34:14 +0000
+Message-ID: <513296.c4501937665@nixpkgs.nixlore.dev>
+In-Reply-To: <513296@nixpkgs.nixlore.dev>
+References: <513296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513405#pullrequestreview-4331190157
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513296#issuecomment-4501937665
+X-GitHub-Login: HeroBrine1st
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Verified that converting a Mastodon thread to Markdown works
-- Verified that the update script correctly updates from 0.1.1 to 0.1.2
-- I'm a bit worried about the vendored aws-lc, but there doesn't seem to be an easy way to de-vendor it.
+This is the fix I use. No idea why it works, I completely forgot :P 
+
+```nix
+pkgs.jetbrains.idea-oss.overrideAttrs(old: let
+  desktopItem = old.desktopItem.override(old: {
+    startupWMClass = assert old.startupWMClass == "jetbrains-idea-ce"; "jetbrains-idea";
+  });
+in {
+  installPhase = builtins.replaceStrings ["item=${old.desktopItem}"] ["item=${desktopItem}"] old.installPhase;
+});
+```
+
+It *will* conflict with proprietary idea distribution. Needs a change inside IDEA itself to avoid that and I clearly recall I failed to find wmclass source in source code, and matches in output paths aren't related to that
