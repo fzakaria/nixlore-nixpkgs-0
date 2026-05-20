@@ -1,36 +1,17 @@
-From: "Alexandre Badez" <alexandre.badez@airbus.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gemini-cli: deprecated
-Date: Wed, 20 May 2026 13:13:33 +0000
-Message-ID: <522229.patch.3bb387b3b759@nixpkgs.nixlore.dev>
-In-Reply-To: <522229@nixpkgs.nixlore.dev>
-References: <522229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-stage-control-headless: init at 1.30.3
+Date: Wed, 20 May 2026 13:13:42 +0000
+Message-ID: <522225.c4498752577@nixpkgs.nixlore.dev>
+In-Reply-To: <522225@nixpkgs.nixlore.dev>
+References: <522225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522229/commits/3bb387b3b759799fe61c1af45247cdb3bd21f9a5
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522225#issuecomment-4498752577
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 6018b6f928fb..91efae805c4a 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -108,11 +108,11 @@ buildNpmPackage (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "AI agent that brings the power of Gemini directly into your terminal";
-+    description = "(deprecated) AI agent that brings the power of Gemini directly into your terminal";
-     homepage = "https://github.com/google-gemini/gemini-cli";
-     license = lib.licenses.asl20;
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
--    knownVulnerabilities = [ "gemini-cli will be deprecated and removed in a future release." ];
-+    knownVulnerabilities = [ "gemini-cli is deprecated as of 2026-06-18" ];
-     maintainers = with lib.maintainers; [
-       brantes
-       xiaoxiangmoe
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6941
