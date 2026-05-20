@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiodns: 4.0.0 -> 4.0.3; python3Packages.xmltodict: 1.0.2 -> 1.0.4
-Date: Wed, 20 May 2026 07:41:00 +0000
-Message-ID: <521953.c4495823245@nixpkgs.nixlore.dev>
-In-Reply-To: <521953@nixpkgs.nixlore.dev>
-References: <521953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicle-node: 1.8.0 -> 1.9.0; radicle-node-unstable: 1.9.0-rc.3 -> 1.9.0
+Date: Wed, 20 May 2026 08:06:02 +0000
+Message-ID: <521635.r4326409465@nixpkgs.nixlore.dev>
+In-Reply-To: <521635@nixpkgs.nixlore.dev>
+References: <521635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521953#issuecomment-4495823245
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521635#pullrequestreview-4326409465
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #522166
+Approved.
+
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
