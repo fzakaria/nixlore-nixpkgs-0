@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd-operator-mcp: 0.48.0 -> 0.50.0
-Date: Wed, 20 May 2026 19:07:18 +0000
-Message-ID: <522338.patch.eadab7eb4ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <522338@nixpkgs.nixlore.dev>
-References: <522338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.oxygen-icons: 6.1.0 -> 6.2.0
+Date: Wed, 20 May 2026 19:09:37 +0000
+Message-ID: <522236.merged.1779304177@nixpkgs.nixlore.dev>
+In-Reply-To: <522236@nixpkgs.nixlore.dev>
+References: <522236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522338/commits/eadab7eb4ed8aeb24e59bf12e2bc07d32a68ee80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522236
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxcd-operator-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix b/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-index a1634e6ec18e..2cfcd09beb1d 100644
---- a/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-+++ b/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-@@ -9,16 +9,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "fluxcd-operator-mcp";
--  version = "0.48.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "controlplaneio-fluxcd";
-     repo = "fluxcd-operator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ggx38aF9o7dMFcQxYbx5hSXCE2oRRTgvUvXCAJJN6V8=";
-+    hash = "sha256-4FIsad3/57KtyTVQE0T4jhQGEvuEw9/ZFWsriLyc6Ok=";
-   };
- 
--  vendorHash = "sha256-xG4mJQfww/pMIg9zK2XpDw7XGCLHvJPXLvBspdSRAcg=";
-+  vendorHash = "sha256-DxXTepwTjgc+Xy3MAIFcYZ/XZZ3zGgyStmXN2/BqM74=";
- 
-   ldflags = [
-     "-s"
+Merged into master as 12fe81d9e5645edead468b55a1e7c3468ebb1d47.
