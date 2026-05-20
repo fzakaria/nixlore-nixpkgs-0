@@ -1,17 +1,51 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: dealing with PyQt6 6.11
-Date: Wed, 20 May 2026 10:17:39 +0000
-Message-ID: <522183.c4497298731@nixpkgs.nixlore.dev>
-In-Reply-To: <522183@nixpkgs.nixlore.dev>
-References: <522183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaak: 2025.6.1 -> 2026.3.1
+Date: Wed, 20 May 2026 10:22:35 +0000
+Message-ID: <522200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522183#issuecomment-4497298731
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522200
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. I've read the context of that commit archlinux is patching, it's to solve pyqt5/pyqt6 conflict, which won't be issue for nix so we don't need it
-2. I can confirm just patching `set(abi_version "13.0")` -> `set(abi_version "13.8")` on staging-next builds a krita that's working for me. Would you like to create a PR for that?
-3. Not sure why krita is crashing on your machine, I would guess maybe you have some corrupted krita config in your home folder but it's hard to tell without seeing krita log
+https://github.com/mountain-loop/yaak/releases/tag/v2026.3.1
+https://github.com/mountain-loop/yaak/compare/v2025.6.1...v2026.3.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522200
+base-commit: 5958b01da9009a6a8a5a16b8b6bb947b7821bf28
