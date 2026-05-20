@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rucio: 39.4.2 -> 40.3.0
-Date: Wed, 20 May 2026 13:10:58 +0000
-Message-ID: <522228.patch.cc01a0629033@nixpkgs.nixlore.dev>
-In-Reply-To: <522228@nixpkgs.nixlore.dev>
-References: <522228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-stage-control-headless: init at 1.30.3
+Date: Wed, 20 May 2026 13:13:16 +0000
+Message-ID: <522225.c4498748743@nixpkgs.nixlore.dev>
+In-Reply-To: <522225@nixpkgs.nixlore.dev>
+References: <522225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522228/commits/cc01a06290339c73c643e092784d76051759fcdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522225#issuecomment-4498748743
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rucio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rucio/default.nix b/pkgs/development/python-modules/rucio/default.nix
-index 8385c8a03ce8..5d6ca8cd696e 100644
---- a/pkgs/development/python-modules/rucio/default.nix
-+++ b/pkgs/development/python-modules/rucio/default.nix
-@@ -40,13 +40,13 @@
- }:
- 
- let
--  version = "39.4.2";
-+  version = "40.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "rucio";
-     repo = "rucio";
-     tag = version;
--    hash = "sha256-xLOSdpkBjku3AehH6n9+hT1HM5QCwr1Sh7KEQRHr7jg=";
-+    hash = "sha256-HJE4isk+1eOyfIzjVKg888CxW/JuKFGtTbjZNEfodt4=";
-   };
- in
- buildPythonPackage {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522225`
+Commit: [`47d1fefe522600e22c411f430b7a4732a06129f9`](https://github.com/NixOS/nixpkgs/commit/47d1fefe522600e22c411f430b7a4732a06129f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47d1fefe522600e22c411f430b7a4732a06129f9..pull/522225/head))
+Merge: [`73fc76b5900819f684303ce4a70921c68442abd5`](https://github.com/NixOS/nixpkgs/commit/73fc76b5900819f684303ce4a70921c68442abd5)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/26163796291
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- open-stage-control-headless
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- open-stage-control-headless
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- open-stage-control-headless
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- open-stage-control-headless
