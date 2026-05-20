@@ -1,27 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bambu-studio: make this package functional/usable again (various fixes)
-Date: Wed, 20 May 2026 12:53:32 +0000
-Message-ID: <522161.c4498585321@nixpkgs.nixlore.dev>
-In-Reply-To: <522161@nixpkgs.nixlore.dev>
-References: <522161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity: rename to antigravity-ide; 1.23.2 -> 2.1.1
+Date: Wed, 20 May 2026 12:55:31 +0000
+Message-ID: <522168.r4328636874@nixpkgs.nixlore.dev>
+In-Reply-To: <522168@nixpkgs.nixlore.dev>
+References: <522168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522161#issuecomment-4498585321
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522168#pullrequestreview-4328636874
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522161`
-Commit: `0fb1e5d791c54fdf7b376b5571eb3381647e8ae7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bambu-studio
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
