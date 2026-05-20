@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Various: remove chewblacka as maintainer
-Date: Wed, 20 May 2026 13:36:20 +0000
-Message-ID: <522210.c4498942561@nixpkgs.nixlore.dev>
-In-Reply-To: <522210@nixpkgs.nixlore.dev>
-References: <522210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_26: 26.1.0 -> 26.2.0
+Date: Wed, 20 May 2026 13:36:22 +0000
+Message-ID: <522227.c4498942727@nixpkgs.nixlore.dev>
+In-Reply-To: <522227@nixpkgs.nixlore.dev>
+References: <522227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522210#issuecomment-4498942561
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522227#issuecomment-4498942727
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-522210-to-release-25.11 origin/release-25.11
-cd .worktree/backport-522210-to-release-25.11
-git switch --create backport-522210-to-release-25.11
-git cherry-pick -x ea6f36a5fed600ea50747ea53a9b2293fcc03ec8 fcadc158615858219c02d1fbfe393e155f19d0dc
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522227 --package nodejs_26`
+Commit: `02434fc1517f28de00cdc9570d8d8c80d3464a01`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nodejs_26
