@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtorrent-rakshasa: 0.16.11 -> 0.16.13
-Date: Wed, 20 May 2026 02:38:33 +0000
-Message-ID: <522128.patch.b81cffc96ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtorrent: 0.16.11 -> 0.16.13
+Date: Wed, 20 May 2026 02:38:34 +0000
+Message-ID: <522128.patch.f9dc47ee6187@nixpkgs.nixlore.dev>
 In-Reply-To: <522128@nixpkgs.nixlore.dev>
 References: <522128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522128/commits/b81cffc96ec602ee5c004394de9cd5241d2473a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522128/commits/f9dc47ee618759ec823ba199d15fb4fac3960f5e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/rakshasa/rtorrent/compare/v0.16.11...v0.16.13
 ---
- pkgs/by-name/li/libtorrent-rakshasa/package.nix | 4 ++--
+ pkgs/by-name/rt/rtorrent/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtorrent-rakshasa/package.nix b/pkgs/by-name/li/libtorrent-rakshasa/package.nix
-index e38f49a34d3b..6a771d39158e 100644
---- a/pkgs/by-name/li/libtorrent-rakshasa/package.nix
-+++ b/pkgs/by-name/li/libtorrent-rakshasa/package.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
+index 567d82e67a7c..aea9c2a1def6 100644
+--- a/pkgs/by-name/rt/rtorrent/package.nix
++++ b/pkgs/by-name/rt/rtorrent/package.nix
+@@ -23,7 +23,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libtorrent-rakshasa";
+   pname = "rtorrent";
 -  version = "0.16.11";
 +  version = "0.16.13";
  
    __structuredAttrs = true;
  
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "rakshasa";
-     repo = "libtorrent";
+     repo = "rtorrent";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-T8Td2bQlO21ieXdJ+oZ4GytJiGxb9AcgBsygl8yMrpI=";
-+    hash = "sha256-PRVSH2kOzQhmUSdueDSB9stLwCtbITisuvpysrw4M+I=";
+-    hash = "sha256-OEIJMBj1UfIOpR1w8c8ztKWJVD5hKxiJaxweF7mBRNM=";
++    hash = "sha256-QvABQKKH/4KUbG6mSkvfcqMpX552nAKp1vZerin2sLA=";
    };
  
-   strictDeps = true;
+   outputs = [
