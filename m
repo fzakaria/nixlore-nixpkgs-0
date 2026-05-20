@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: m32edit
-Date: Wed, 20 May 2026 11:08:48 +0000
-Message-ID: <521002.closed.1779275328@nixpkgs.nixlore.dev>
-In-Reply-To: <521002@nixpkgs.nixlore.dev>
-References: <521002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.smpclient: 6.0.0 -> 7.0.1
+Date: Wed, 20 May 2026 12:45:18 +0000
+Message-ID: <520696.c4498519036@nixpkgs.nixlore.dev>
+In-Reply-To: <520696@nixpkgs.nixlore.dev>
+References: <520696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521002
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520696#issuecomment-4498519036
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@JPHutchins, please review.
