@@ -1,76 +1,47 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ralphex: init at 1.3.2
-Date: Wed, 20 May 2026 14:46:31 +0000
-Message-ID: <522260.patch.2d9ed0930114@nixpkgs.nixlore.dev>
-In-Reply-To: <522260@nixpkgs.nixlore.dev>
-References: <522260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netboxPlugins.netbox-qrcode: 0.0.20 -> 0.0.21 and configure nix-update-script to ignore broken release .0.0.14
+Date: Wed, 20 May 2026 14:47:03 +0000
+Message-ID: <522256.c4499568679@nixpkgs.nixlore.dev>
+In-Reply-To: <522256@nixpkgs.nixlore.dev>
+References: <522256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522260/commits/2d9ed09301147ac8a5093a19cb27eff77b601cd2
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522256#issuecomment-4499568679
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ralphex/package.nix | 51 +++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ra/ralphex/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/ralphex/package.nix b/pkgs/by-name/ra/ralphex/package.nix
-new file mode 100644
-index 000000000000..02db0fb8a887
---- /dev/null
-+++ b/pkgs/by-name/ra/ralphex/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  git,
-+  installShellFiles,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "ralphex";
-+  version = "1.3.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "umputun";
-+    repo = "ralphex";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4+U2m6dPH4u5RCt1eIeR1PMU90hDD13mmu+2bXnF7D0=";
-+  };
-+
-+  vendorHash = null;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.revision=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeCheckInputs = [
-+    git
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  postInstall = ''
-+    installShellCompletion completions/*
-+  '';
-+
-+  meta = {
-+    description = "Extended Ralph loop for autonomous AI-driven plan execution";
-+    homepage = "https://ralphex.com/";
-+    license = lib.licenses.mit;
-+    mainProgram = "ralphex";
-+    maintainers = [ lib.maintainers.sikmir ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522256`
+Commit: [`4723a82f0af670158f1da3d6247ef8ad692afbc6`](https://github.com/NixOS/nixpkgs/commit/4723a82f0af670158f1da3d6247ef8ad692afbc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4723a82f0af670158f1da3d6247ef8ad692afbc6..pull/522256/head))
+Merge: [`7df5ded0baebade2949ba8f3455f5d34482c0ce8`](https://github.com/NixOS/nixpkgs/commit/7df5ded0baebade2949ba8f3455f5d34482c0ce8)
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26169891658
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
+- python314Packages.netbox-qrcode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
+- python314Packages.netbox-qrcode
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
