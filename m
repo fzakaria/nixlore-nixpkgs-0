@@ -1,30 +1,21 @@
-From: "macbucheron1" <nathandeprat@hotmail.fr>
+From: "nmatavka" <nmatavka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exegol: relax requests
-Date: Wed, 20 May 2026 22:06:14 +0000
-Message-ID: <522399.patch.f305896212c0@nixpkgs.nixlore.dev>
-In-Reply-To: <522399@nixpkgs.nixlore.dev>
-References: <522399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: publish nix packaging for 7.0
+Date: Wed, 20 May 2026 22:10:31 +0000
+Message-ID: <522400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522399/commits/f305896212c00a825b498a8196e8fb1abb8aa69c
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522400
+X-GitHub-Login: nmatavka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exegol/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Prepared by the local WireShare Linux rollout orchestrator.
 
-diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
-index fa6a966b59be..a58b67efd9b2 100644
---- a/pkgs/by-name/ex/exegol/package.nix
-+++ b/pkgs/by-name/ex/exegol/package.nix
-@@ -24,6 +24,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "requests"
-     "rich"
-     "supabase"
-+    "cryptography"
-   ];
- 
-   dependencies =
+- Target: `nix`
+- Unit: `nix`
+- Submission mode: `github_pr`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522400
+base-commit: 07700a890da3eaf57033bc408937e8955ca1c393
