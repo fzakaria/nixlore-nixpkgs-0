@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiodns: 4.0.0 -> 4.0.3; python3Packages.xmltodict: 1.0.2 -> 1.0.4
-Date: Wed, 20 May 2026 05:28:25 +0000
-Message-ID: <521953.c4494806936@nixpkgs.nixlore.dev>
-In-Reply-To: <521953@nixpkgs.nixlore.dev>
-References: <521953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wesnoth: simplified wrapping
+Date: Wed, 20 May 2026 05:44:00 +0000
+Message-ID: <521733.rc3271471334@nixpkgs.nixlore.dev>
+In-Reply-To: <521733.rc3269857562@nixpkgs.nixlore.dev>
+References: <521733@nixpkgs.nixlore.dev> <521733.rc3269857562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521953#issuecomment-4494806936
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521733#discussion_r3271471334
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it's unpleasantly big for current `staging-next` as well, given that we have almost all binaries now and 26.05 is upcoming?
+> diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
+> @@ -78,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    cmakeFlags = [
+> -    "-DENABLE_SYSTEM_LUA=ON"
+> +    (lib.cmakeBool "ENABLE_SYSTEM_LUA" true)
+
+Makes sense, thx!
