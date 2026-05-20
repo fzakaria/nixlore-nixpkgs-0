@@ -1,83 +1,80 @@
 From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dbgpu: init at 2025.12
-Date: Wed, 20 May 2026 21:11:34 +0000
-Message-ID: <522384.patch.c48ddafb964c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] whichllm: init at 0.5.7
+Date: Wed, 20 May 2026 21:11:35 +0000
+Message-ID: <522384.patch.68be53ef08b8@nixpkgs.nixlore.dev>
 In-Reply-To: <522384@nixpkgs.nixlore.dev>
 References: <522384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522384/commits/c48ddafb964cdd623545314f589ac3e1023f8225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522384/commits/68be53ef08b8358cf768d26e854ec97dd9a98fe8
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dbgpu/default.nix          | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbgpu/default.nix
+ pkgs/by-name/wh/whichllm/package.nix | 55 ++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/wh/whichllm/package.nix
 
-diff --git a/pkgs/development/python-modules/dbgpu/default.nix b/pkgs/development/python-modules/dbgpu/default.nix
+diff --git a/pkgs/by-name/wh/whichllm/package.nix b/pkgs/by-name/wh/whichllm/package.nix
 new file mode 100644
-index 000000000000..ee31a2e407a3
+index 000000000000..8bdf145dd472
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbgpu/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/wh/whichllm/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  setuptools,
-+
-+  click,
-+  pydantic,
-+
-+  thefuzz,
++  python3Packages,
++  fetchFromGitHub,
++  versionCheckHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "dbgpu";
-+  version = "2025.12";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "whichllm";
++  version = "0.5.7";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-1KL9w2/1/yrzfo/Yo+B0CrKvc8xeD9oZn9/z1vFob04=";
++  src = fetchFromGitHub {
++    owner = "Andyyyy64";
++    repo = "whichllm";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UvhCSC9tKpdgXFCMGn0HWM0kuHhXSauEr/ys/9PUIRs=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = with python3Packages; [ hatchling ];
 +
-+  dependencies = [
-+    click
-+    pydantic
++  dependencies =
++    with python3Packages;
++    [
++      dbgpu
++      httpx
++      nvidia-ml-py
++      psutil
++      rich
++      typer
++    ]
++    ++ python3Packages.dbgpu.optional-dependencies.fuzz;
++
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
++
++  disabledTests = [
++    # require network access
++    "test_plan_no_model_found_shows_error"
++    "test_snippet_no_model_found"
 +  ];
 +
-+  optional-dependencies = {
-+    fuzz = [ thefuzz ];
-+  };
++  nativeInstallCheckInputs = [ versionCheckHook ];
 +
-+  pythonImportsCheck = [ "dbgpu" ];
++  pythonImportsCheck = [ "whichllm" ];
 +
 +  meta = {
-+    description = "A small, easy-to-use open source database of over 2000 GPUs with architecture, manufacturing, API support and performance details";
-+    homepage = "https://github.com/painebenjamin/dbgpu";
++    description = "Find the local LLM that actually runs and performs best on your hardware. Ranked by real, recency-aware benchmarks, not parameter count. One command, run it instantly";
++    homepage = "https://github.com/Andyyyy64/whichllm";
++    changelog = "https://github.com/Andyyyy64/whichllm/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ jaredmontoya ];
-+    mainProgram = "dbgpu";
++    mainProgram = "whichllm";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cdd6de621e08..ed5a2863f454 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3712,6 +3712,8 @@ self: super: with self; {
- 
-   dbglib = callPackage ../development/python-modules/dbglib { };
- 
-+  dbgpu = callPackage ../development/python-modules/dbgpu { };
-+
-   dbt-adapters = callPackage ../development/python-modules/dbt-adapters { };
- 
-   dbt-bigquery = callPackage ../development/python-modules/dbt-bigquery { };
