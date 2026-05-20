@@ -1,16 +1,28 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Wed, 20 May 2026 23:55:47 +0000
-Message-ID: <519117.c4503591815@nixpkgs.nixlore.dev>
-In-Reply-To: <519117@nixpkgs.nixlore.dev>
-References: <519117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tivars: 0.9.2 -> 1.1.1
+Date: Wed, 20 May 2026 23:59:52 +0000
+Message-ID: <519311.c4503609460@nixpkgs.nixlore.dev>
+In-Reply-To: <519311@nixpkgs.nixlore.dev>
+References: <519311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#issuecomment-4503591815
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519311#issuecomment-4503609460
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is in fact a duplicate of #369574, which is complete, but I just don't have enough motivation to find a committer to poke them about it. I cherry-picked `mesonBuildType`/`strictDeps`/`__structuredAttrs` from here which seem nice to have, kinda annoying they are not set by default.
-The remaining differences are that my PR has a more lightweight binary wrapper and a split nixos module, which in my personal preference is cleaner.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519311`
+Commit: `970d2cbcfcdc077b381a7b395b351ec73452b5d1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tivars
+- python314Packages.tivars
