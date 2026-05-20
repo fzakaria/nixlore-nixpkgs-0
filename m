@@ -1,17 +1,15 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-kadmin-rs: 0.7.0 -> 0.7.2
-Date: Tue, 19 May 2026 13:50:32 +0000
-Message-ID: <518744.r4319571953@nixpkgs.nixlore.dev>
-In-Reply-To: <518744@nixpkgs.nixlore.dev>
-References: <518744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyhanko-cli: 0.3.1 -> 0.4.0
+Date: Wed, 20 May 2026 09:09:39 +0000
+Message-ID: <518739.closed.1779268179@nixpkgs.nixlore.dev>
+In-Reply-To: <518739@nixpkgs.nixlore.dev>
+References: <518739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518744#pullrequestreview-4319571953
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518739
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rissson <rissson@users.noreply.github.com>
+Closed without merging.
