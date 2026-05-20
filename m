@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] siyuan: support darwin
-Date: Wed, 20 May 2026 08:08:02 +0000
-Message-ID: <521546.rc3272238194@nixpkgs.nixlore.dev>
-In-Reply-To: <521546.patch.062581ebdc8c@nixpkgs.nixlore.dev>
-References: <521546@nixpkgs.nixlore.dev> <521546.patch.062581ebdc8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 3.0.47 -> 4.0.8
+Date: Wed, 20 May 2026 08:12:04 +0000
+Message-ID: <521532.c4496081164@nixpkgs.nixlore.dev>
+In-Reply-To: <521532@nixpkgs.nixlore.dev>
+References: <521532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521546#discussion_r3272238194
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521532#issuecomment-4496081164
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
-> @@ -114,26 +115,42 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      runHook preInstall
-> +  ''
-> +  + lib.optionalString isDarwin ''
-> +    mkdir -p $out/Applications $out/bin
-> +
-> +    cp -R build/mac*/*.app $out/Applications/SiYuan.app
->  
-> +    ln -s "$out/Applications/SiYuan.app/Contents/MacOS/SiYuan" "$out/bin/siyuan"
+> Can you please squash the commits? Thanks
 
-Does `$out/bin/siyuan` work on your Darwin machine?
+Done !
