@@ -1,27 +1,19 @@
-From: "JohnMolotov" <JohnMolotov@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
-Date: Tue, 19 May 2026 21:54:54 +0000
-Message-ID: <513841.rc3269881486@nixpkgs.nixlore.dev>
-In-Reply-To: <513841.rc3262386844@nixpkgs.nixlore.dev>
-References: <513841@nixpkgs.nixlore.dev> <513841.rc3262386844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lilex: use installFonts
+Date: Wed, 20 May 2026 10:55:33 +0000
+Message-ID: <513590.r4327737474@nixpkgs.nixlore.dev>
+In-Reply-To: <513590@nixpkgs.nixlore.dev>
+References: <513590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3269881486
-X-GitHub-Login: JohnMolotov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513590#pullrequestreview-4327737474
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tokenizers-cpp/package.nix b/pkgs/by-name/to/tokenizers-cpp/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    inherit tokenizers-c;
-> +  };
-> +
-> +  meta = {
-> +    description = "C++ wrapper for Hugging Face tokenizers with cross-platform support";
-> +    homepage = "https://github.com/mlc-ai/tokenizers-cpp";
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ ];
-
-While I think the tool is cool and I want it to be available on Nix, I'm not exactly interested enough in it to know when there's new versions and keep it up to date. Also I've had a previous pull request (for a different package) get stuck in limbo, which included adding myself to maintainers/maintainer-list.nix, which could make things messy.
+Fails for me (now):
+```
+ERROR: installFonts: Consider adding "webfont" to outputs to install woff/woff2 files.
+ERROR: installFonts: Alternatively, set dontInstallWebfonts to silence this.
+```
