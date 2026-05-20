@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wvhulle" <wvhulle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.osrf-pycommon: init at 2.1.7
-Date: Tue, 19 May 2026 18:55:11 +0000
-Message-ID: <432464.merged.1779216911@nixpkgs.nixlore.dev>
-In-Reply-To: <432464@nixpkgs.nixlore.dev>
-References: <432464@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.pam.services: fprintd fingerprint authentication fails after suspend/resume due to stale PAM sessions in screen locker
+Date: Wed, 20 May 2026 17:09:54 +0000
+Message-ID: <432276.c4500769303@nixpkgs.nixlore.dev>
+In-Reply-To: <432276@nixpkgs.nixlore.dev>
+References: <432276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432464
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432276#issuecomment-4500769303
+X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 640b16517b7fd32cbfe52b55b2e32719e7d5a5ac.
+Yes power down hook is easiest. Ultimately fprint Pam needs to patched upstream but it's hard to get things upstreamed there these days. It's a c bug.
