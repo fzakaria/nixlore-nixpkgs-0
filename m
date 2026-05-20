@@ -1,118 +1,86 @@
 From: "Alexander Bantyev" <balsoft@balsoft.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv.mkDerivation: add attributePositionInformation
-Date: Wed, 20 May 2026 14:41:36 +0000
-Message-ID: <522257.patch.60e7043a9a00@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ci/eval/compare: use attributePositionInformation
+Date: Wed, 20 May 2026 14:41:37 +0000
+Message-ID: <522257.patch.bef416a1b6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <522257@nixpkgs.nixlore.dev>
 References: <522257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522257/commits/60e7043a9a0032db19e6af903f989b10d920dd62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522257/commits/bef416a1b6ae4d1b64bf76c5c6d252a712eb6a66
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new attribute, attributePositionInformation, to all derivation
-attributes produced by mkDerivation.
-
-This attribute contains structured information about set positions of
-all attributes passed as an argument to mkDerivation.
-
-This is useful because mkDerivation modifies or simply inherits some
-attributes from its argument, thus breaking builtins.unsafeGetAttrPos.
+Use the new attributePositionInformation instead of
+meta.maintainersPosition and meta.teamsPosition.
 ---
- doc/redirects.json                      |  3 +++
- doc/release-notes/rl-2611.section.md    |  3 +++
- doc/stdenv/stdenv.chapter.md            | 15 +++++++++++++++
- pkgs/stdenv/generic/make-derivation.nix | 17 +++++++++++++++++
- 4 files changed, 38 insertions(+)
+ ci/eval/compare/maintainers.nix         | 13 ++++++++-----
+ ci/eval/compare/test.nix                |  2 +-
+ pkgs/stdenv/generic/check-meta.nix      |  1 +
+ pkgs/stdenv/generic/make-derivation.nix |  2 +-
+ 4 files changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 21e7d9a68d31..1eab1d27e405 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -406,6 +406,9 @@
-   "sec-allow-insecure": [
-     "index.html#sec-allow-insecure"
-   ],
-+  "sec-attribute-position-information": [
-+    "index.html#sec-attribute-position-information"
-+  ],
-   "sec-build-helper-extendMkDerivation": [
-     "index.html#sec-build-helper-extendMkDerivation"
-   ],
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 5e674df1f8da..e55710e6a0f0 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -45,6 +45,9 @@
-   Package-URLs allow reliably identifying and locating software packages.
-   Maintainers of derivations using the adapted fetchers should rely on the `drv.src.meta.identifiers.v1.purl` default identifier and can enhance their `drv.meta.identifiers.v1.purls` list once they would like to have additional identifiers.
-   Maintainers using `fetchurl` for `drv.src` are urged to adapt their `drv.meta.identifiers.purlParts` for proper identification.
-+- `mkDerivation` now adds an `attributePositionInformation` attribute to
-+  all derivations it procudes, providing a way for downstream tooling to obtain
-+  derivation position information.
+diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+index a471aa769ff2..f648c92691fd 100644
+--- a/ci/eval/compare/maintainers.nix
++++ b/ci/eval/compare/maintainers.nix
+@@ -54,12 +54,15 @@ let
+     drv:
+     (lib.unique (
+       map (pos: lib.removePrefix nixpkgsRoot pos.file) (
++        let
++          info = drv.attributePositionInformation;
++        in
+         lib.filter (x: x != null) [
+-          (drv.meta.maintainersPosition or null)
+-          (drv.meta.teamsPosition or null)
+-          (lib.unsafeGetAttrPos "src" drv)
+-          (lib.unsafeGetAttrPos "pname" drv)
+-          (lib.unsafeGetAttrPos "version" drv)
++          (info.meta.maintainers.__pos or null)
++          (info.meta.teams.__pos or null)
++          (info.src.__pos or null)
++          (info.pname.__pos or null)
++          (info.version.__pos or null)
+         ]
+         ++ lib.optionals (drv ? meta.position) [
+           # Use ".meta.position" for cases when most of the package is
+diff --git a/ci/eval/compare/test.nix b/ci/eval/compare/test.nix
+index 1b4c6f15bede..705fc143692d 100644
+--- a/ci/eval/compare/test.nix
++++ b/ci/eval/compare/test.nix
+@@ -19,7 +19,7 @@ let
+       (lib.imap0 (i: p: {
+         path = p;
+         update = _: {
+-          meta.maintainersPosition.file = lib.concatStringsSep "/" p;
++          attributePositionInformation.meta.maintainers.__pos.file = lib.concatStringsSep "/" p;
+           meta.nonTeamMaintainers = [ { githubId = i; } ];
+           meta.teams =
+             if githubTeams then [ { githubId = i + 100; } ] else [ { members = [ { githubId = i + 100; } ]; } ];
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 70c009c3e83a..a3542504e673 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -389,6 +389,7 @@ let
+       isGutenprint = bool;
  
- ## Nixpkgs Library {#sec-nixpkgs-release-26.11-lib}
+       # Used for the original location of the maintainer and team attributes to assist with pings.
++      # Deprecated, use `attributePositionInformation.meta.{maintainers,teams}.__pos`
+       maintainersPosition = any;
+       teamsPosition = any;
  
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index afcc6cf807c1..b5cba23ffd80 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -588,6 +588,21 @@ Unlike the `pkg` binding in the above example, the `finalAttrs` parameter always
- 
- See also the section about [`passthru.tests`](#var-passthru-tests).
- 
-+### Attribute position information {#sec-attribute-position-information}
-+
-+Since `mkDerivation` modifies various attributes passed to it, a naive `builtins.unsafeGetAttrPos` call on any of its output attributes would be useless.
-+As such, an `attributePositionInformation` attribute is passed along with the derivation attrs, containing information about original locations of attributes.
-+This is intended for CI and tooling like [nixpkgs-vet](https://github.com/nixos/nixpkgs-vet).
-+
-+The structure of the attribute mirrors the structure of `mkDerivation` arguments, except each argument becomes and attrset containing a `__pos` argument, the format of which matches the output of `builtins.unsafeGetAttrPos`.
-+Arguments which were originally attrsets (e.g. `meta`, `passthru`) are recursed into according to the algorithm above.
-+
-+For example:
-+
-+* `package.attributePositionInformation.patches.__pos` contains the position where the `patches` were originally defined
-+* `package.attributePositionInformation.meta.__pos` contains the position where the `meta` was originally defined
-+* `package.attributePositionInformation.meta.maintainers.__pos` contains the position where `meta.maintianers` was originally defined.
-+
- ## Phases {#sec-stdenv-phases}
- 
- `stdenv.mkDerivation` sets the Nix [derivation](https://nixos.org/manual/nix/stable/expressions/derivations.html#derivations)'s builder to a script that loads the stdenv `setup.sh` bash library and calls `genericBuild`. Most packaging functions rely on this default builder.
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 89d413931c1b..16444075f896 100644
+index 16444075f896..bbb78d3c0016 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -37,6 +37,7 @@ let
-     mapAttrs
-     mapNullable
-     optional
-+    optionalAttrs
-     optionalString
-     optionals
-     remove
-@@ -1062,6 +1063,22 @@ let
- 
-         inherit passthru overrideAttrs;
-         inherit meta;
-+
-+        # Pass through attribute position information for our input attrs.
-+        # The reason this is here and not in meta is to avoid polluting `nix-env --meta` even more.
-+        attributePositionInformation =
-+          let
-+            process =
-+              a:
-+              mapAttrs (
-+                name: value:
-+                {
-+                  __pos = builtins.unsafeGetAttrPos name a;
-+                }
-+                // optionalAttrs (isAttrs value) (value.attributePositionInformation or (process value))
-+              ) a;
-+          in
-+          attrs.attributePositionInformation or (process attrs);
-       }
-       //
-         # Pass through extra attributes that are not inputs, but
+@@ -1073,7 +1073,7 @@ let
+               mapAttrs (
+                 name: value:
+                 {
+-                  __pos = builtins.unsafeGetAttrPos name a;
++                  __pos = unsafeGetAttrPos name a;
+                 }
+                 // optionalAttrs (isAttrs value) (value.attributePositionInformation or (process value))
+               ) a;
