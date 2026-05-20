@@ -1,17 +1,21 @@
-From: "cggjaicf" <cggjaicf@users.noreply.github.com>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.429.0 -> 2026.518.0
-Date: Wed, 20 May 2026 13:34:56 +0000
-Message-ID: <522174.r4328961756@nixpkgs.nixlore.dev>
-In-Reply-To: <522174@nixpkgs.nixlore.dev>
-References: <522174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfel-llm: 1.0.5 -> 1.3.6
+Date: Wed, 20 May 2026 13:34:57 +0000
+Message-ID: <522235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522174#pullrequestreview-4328961756
-X-GitHub-Login: cggjaicf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522235
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bumps apfel-llm to 1.3.6.
 
-Reviewed-by: cggjaicf <cggjaicf@users.noreply.github.com>
+Release: https://github.com/Arthur-Ficial/apfel/releases/tag/v1.3.6
+
+This PR was opened automatically by `scripts/publish-nixpkgs-bump.sh` as a step of the apfel release flow. The package's `passthru.updateScript` (`nix-update-script`) would produce the same diff.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522235
+base-commit: a68753e2b50444250a8d34a574acc677f2eab11a
