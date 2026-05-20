@@ -1,55 +1,29 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beszel-agent: fix GPU monitoring
-Date: Wed, 20 May 2026 22:38:57 +0000
-Message-ID: <522405.c4503215664@nixpkgs.nixlore.dev>
-In-Reply-To: <522405@nixpkgs.nixlore.dev>
-References: <522405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arnis: 2.7.0 -> 2.8.0
+Date: Wed, 20 May 2026 22:44:50 +0000
+Message-ID: <522164.c4503244665@nixpkgs.nixlore.dev>
+In-Reply-To: <522164@nixpkgs.nixlore.dev>
+References: <522164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522405#issuecomment-4503215664
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522164#issuecomment-4503244665
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nartsisss wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/koibtw/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nartsisss is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 522405 -a beszel`
-Commit: [`5e45ba13519823c48a5dfa9766e4b81db90bbf80`](https://github.com/NixOS/nixpkgs/commit/5e45ba13519823c48a5dfa9766e4b81db90bbf80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e45ba13519823c48a5dfa9766e4b81db90bbf80..pull/522405/head))
-Merge: [`03f5c124b6bb85582d501629e2aea07a2de58151`](https://github.com/NixOS/nixpkgs/commit/03f5c124b6bb85582d501629e2aea07a2de58151)
-
-Logs: https://github.com/koibtw/nixpkgs-review-gha/actions/runs/26193873480
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- beszel
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- beszel
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
