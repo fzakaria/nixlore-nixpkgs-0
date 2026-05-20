@@ -1,40 +1,58 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqld: 0.24.32 -> 0.24.33
-Date: Wed, 20 May 2026 05:38:21 +0000
-Message-ID: <522146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqld: 0.24.32 -> 0.24.33
+Date: Wed, 20 May 2026 05:38:22 +0000
+Message-ID: <522146.patch.2b6d3b8127d5@nixpkgs.nixlore.dev>
+In-Reply-To: <522146@nixpkgs.nixlore.dev>
+References: <522146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522146/commits/2b6d3b8127d5b19693bc13fd931115f531d1750a
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.24.33
-
-remove outdated patch
-
-## Things done
-
-- Built on platform:
-  - [] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522146
-base-commit: 06ec919c834ba8dfc1c4c1d7961dec3a4a6be977
+ pkgs/by-name/sq/sqld/package.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/sq/sqld/package.nix b/pkgs/by-name/sq/sqld/package.nix
+index c2c9761e418e..815a222044a1 100644
+--- a/pkgs/by-name/sq/sqld/package.nix
++++ b/pkgs/by-name/sq/sqld/package.nix
+@@ -16,31 +16,23 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sqld";
+-  version = "0.24.32";
++  version = "0.24.33";
+ 
+   src = fetchFromGitHub {
+     owner = "tursodatabase";
+     repo = "libsql";
+     tag = "libsql-server-v${finalAttrs.version}";
+-    hash = "sha256-CiTJ9jLANBrncz/O/0k2/UI/qGCTGWLZuLQdncunlX8";
++    hash = "sha256-ufpYZdw/96QIQ43ex4FTA/aulouZPDkbmSt7X4YnEzo=";
+   };
+ 
+-  patches = [
+-    # https://github.com/tursodatabase/libsql/pull/1981
+-    # A CMakeLists.txt broke builds by forcing the '-msse4.2' and '-maes' x86-specific compile flags,
+-    # when compiling with Clang, regardless of the host platform's architecture.
+-    (fetchpatch {
+-      url = "https://github.com/tursodatabase/libsql/commit/5ce88e8cf9476ea64453bf1532d75c8faf037aad.patch";
+-      hash = "sha256-5M6XNp0EpCZMZb7NC7TBGBVdZLkC74vwqEnVTCZ7n5U=";
+-    })
+-  ];
++  patches = [ ];
+ 
+   cargoBuildFlags = [
+     "--bin"
+     "sqld"
+   ];
+ 
+-  cargoHash = "sha256-4Ma/17t+EmmjiYICBLhJifQez0dnwtjhlkmoQrAIG+s";
++  cargoHash = "sha256-n2STJfX1sEeSbr3v9xst3S7UgLrUIdqfokqlHLWCVzY=";
+ 
+   nativeBuildInputs = [
+     cmake
