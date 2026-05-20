@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {python3Packages.py-,}arwen: init at 0.0.5-unstable-2026-04-07
-Date: Wed, 20 May 2026 07:08:01 +0000
-Message-ID: <521621.r4325978512@nixpkgs.nixlore.dev>
-In-Reply-To: <521621@nixpkgs.nixlore.dev>
-References: <521621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abracadabra: 4.0.1 -> 4.1.1
+Date: Wed, 20 May 2026 07:18:48 +0000
+Message-ID: <521809.merged.1779261528@nixpkgs.nixlore.dev>
+In-Reply-To: <521809@nixpkgs.nixlore.dev>
+References: <521809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521621#pullrequestreview-4325978512
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521809
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Thanks Fedi.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Merged into master as c212c6fd981551f622e2beac0e1c388da4ada061.
