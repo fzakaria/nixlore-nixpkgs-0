@@ -1,58 +1,46 @@
-From: "nanoyaki" <hanakretzer@nanoyaki.space>
+From: "retif" <retif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpantom-lsp: 0.7.0 -> 0.8.0
-Date: Wed, 20 May 2026 17:48:44 +0000
-Message-ID: <522312.patch.ff87e3e2fdf9@nixpkgs.nixlore.dev>
-In-Reply-To: <522312@nixpkgs.nixlore.dev>
-References: <522312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.opentelemetry-util-http: add opentelemetry-semantic-conventions to dependencies
+Date: Wed, 20 May 2026 17:48:53 +0000
+Message-ID: <522313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522312/commits/ff87e3e2fdf92299f50d848ad0287dbc535d1725
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522313
+X-GitHub-Login: retif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpantom-lsp/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The module `opentelemetry.util.http` imports `opentelemetry.semconv.trace.SpanAttributes` at module-load time ([upstream source](https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/util/opentelemetry-util-http/src/opentelemetry/util/http/__init__.py)), so `pythonImportsCheck = [ "opentelemetry.util.http" ]` fails at install-check time when `opentelemetry-semantic-conventions` is missing from the runtime environment:
 
-diff --git a/pkgs/by-name/ph/phpantom-lsp/package.nix b/pkgs/by-name/ph/phpantom-lsp/package.nix
-index d3196b088358..3958930ba315 100644
---- a/pkgs/by-name/ph/phpantom-lsp/package.nix
-+++ b/pkgs/by-name/ph/phpantom-lsp/package.nix
-@@ -11,14 +11,14 @@ let
-   stubsSrc = fetchFromGitHub {
-     owner = "JetBrains";
-     repo = "phpstorm-stubs";
--    rev = "3327932472f512d2eb9e122b19702b335083fd9d";
--    hash = "sha256-WN5DAvaw4FfHBl2AqSo1OcEthUm3lOpikdB78qy3cyY=";
-+    rev = "517b9ad1adaf2c5453c00ec2fbb02d192a4a9b6c";
-+    hash = "sha256-IDWAuy301avfTF/E7Mby2JQQtIr/gnN5flZ3uctUpus=";
-   };
- in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "phpantom-lsp";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   __structuredAttrs = true;
- 
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "AJenbo";
-     repo = "phpantom_lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-ZmtOdoxXkwn2IDg7RyQ9KG0RNz5mrGDMcESfcOSR3Ig=";
-+    hash = "sha256-00NAiPm3qqxyS1u1GPpJlgnBlUjDx9VmjK6oOwH8kcU=";
-   };
- 
-   postPatch = ''
-@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       > stubs/jetbrains/phpstorm-stubs/.commit
-   '';
- 
--  cargoHash = "sha256-pXP4qItYgmUXVx9XwMdS6WLVc5lP7P4VX9+0TbhYrUc=";
-+  cargoHash = "sha256-FyMI8Kb3QUD8Jui9k7vayMcQC+KWL8sZi3A05NPbXsg=";
- 
-   checkFlags = [
-     "--test"
+```
+python3.13-opentelemetry-util-http>     from opentelemetry.semconv.trace import SpanAttributes
+python3.13-opentelemetry-util-http> ModuleNotFoundError: No module named 'opentelemetry.semconv'
+error: builder failed with exit code 1.
+```
+
+The bug is masked on architectures with broad `cache.nixos.org` coverage — the pre-built derivation is pulled directly and `pythonImportsCheckPhase` never runs locally — but cold-builds on `aarch64-linux` hit it deterministically. Encountered while building a `chromadb`-based OCI image on a Woodpecker arm64 worker (which has no cache hit), forced into a non-trivial workaround in the consumer flake.
+
+Add `opentelemetry-semantic-conventions` as a `dependencies` so the package builds from source on any architecture.
+
+###### Description of changes
+
+Adds the missing `opentelemetry-semantic-conventions` Python dependency to `opentelemetry-util-http`. One-attribute change (`dependencies = [ opentelemetry-semantic-conventions ];`) plus the corresponding function-argument addition. No behaviour change for users who were already pulling the binary cache.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For new packages please note who the package maintainer is, if applicable (no maintainer change here)
+- [x] (If applicable) Validated `pythonImportsCheck` succeeds against the change
+- [x] Tested execution of all binary files added to `$out/bin`: N/A (Python library, no binaries)
+
+Tested locally via `nix build .#python3Packages.opentelemetry-util-http` on `aarch64-linux` — passes after this change; fails without it.
+
+###### Add a :+1: reaction to [pull requests you find important](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522313
+base-commit: ac100c70b076a00becbedb2e8977d556f5ea1783
