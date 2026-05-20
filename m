@@ -1,23 +1,49 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Usu171" <Usu171@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] casacore,casacpp: fix build on darwin
-Date: Wed, 20 May 2026 05:46:38 +0000
-Message-ID: <522111.c4494911449@nixpkgs.nixlore.dev>
-In-Reply-To: <522111@nixpkgs.nixlore.dev>
-References: <522111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iqmol: init at 3.2.2
+Date: Wed, 20 May 2026 05:48:10 +0000
+Message-ID: <522147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522111#issuecomment-4494911449
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522147
+X-GitHub-Login: Usu171
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can see it here:
-https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/26135153360/job/76868662391
+[iqmol](https://github.com/nutjunkie/IQmol3) is a molecular builder and visualization package
+## Things done
 
-After digging a little, I found two errors:
-```text
-error: call to implicitly-deleted copy constructor of 'std::unique_ptr<vi::VisibilityIterator2>'
-error: object of type 'std::unique_ptr<vi::VisibilityIterator2>' cannot be assigned because its copy assignment operator is implicitly deleted
-```
-The `casacpp` failure doesn’t seem to be caused directly by `casacore`. The actual errors appear to be in CASA’s `Vi2DataProvider.h`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522147
+base-commit: 06ec919c834ba8dfc1c4c1d7961dec3a4a6be977
