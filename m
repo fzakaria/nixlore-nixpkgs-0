@@ -1,50 +1,35 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nodejs: re-introduce `nodejs.src`"
-Date: Wed, 20 May 2026 12:55:47 +0000
-Message-ID: <522226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nodejs: re-introduce `nodejs.src`"
+Date: Wed, 20 May 2026 12:55:48 +0000
+Message-ID: <522226.patch.2318abaa0baf@nixpkgs.nixlore.dev>
+In-Reply-To: <522226@nixpkgs.nixlore.dev>
+References: <522226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522226/commits/2318abaa0baf8fb9db893bee05ba627773b4545b
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refs: https://github.com/NixOS/nixpkgs/pull/501357#issuecomment-4325091913
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit 9e26436f7e5e7a328dd169f8898f2747dee79031.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522226
-base-commit: cdd93936e4e519e7a360b3cc80a3dc06dffcb485
+ pkgs/development/web/nodejs/symlink.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/symlink.nix b/pkgs/development/web/nodejs/symlink.nix
+index 538ac2311946..d2b0e6e19151 100644
+--- a/pkgs/development/web/nodejs/symlink.nix
++++ b/pkgs/development/web/nodejs/symlink.nix
+@@ -5,10 +5,7 @@
+ }:
+ (symlinkJoin {
+   pname = "nodejs";
+-  inherit (nodejs-slim) version meta;
+-  passthru = nodejs-slim.passthru // {
+-    inherit (nodejs-slim) src;
+-  };
++  inherit (nodejs-slim) version passthru meta;
+   paths = [
+     nodejs-slim
+     nodejs-slim.npm
