@@ -1,20 +1,47 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/92] vimPlugins.{BufOnly-vim, caw-vim, colorizer, Colour-Sampler-Pack, ...}: override license
-Date: Wed, 20 May 2026 14:25:20 +0000
-Message-ID: <522003.c4499376351@nixpkgs.nixlore.dev>
-In-Reply-To: <522003@nixpkgs.nixlore.dev>
-References: <522003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-05-20
+Date: Wed, 20 May 2026 14:39:01 +0000
+Message-ID: <521976.c4499498789@nixpkgs.nixlore.dev>
+In-Reply-To: <521976@nixpkgs.nixlore.dev>
+References: <521976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003#issuecomment-4499376351
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521976#issuecomment-4499498789
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * `clang_complete`, `csapprox`, `vim-dirdiff`, `vim-protobuf`: Looks like [`BSD-3-Clause`](https://spdx.org/licenses/BSD-3-Clause.html)?
+## `nixpkgs-review` result
 
-[clang_complete](https://github.com/xavierd/clang_complete/blob/master/doc/clang_complete.txt) does have a bsd3 license but has part of code "which are covered by the LLVM license". I do know if that means it is covered by the LLVM exception or LLVM's license which is asl20 + LLVM exception.
-[csapprox](https://github.com/godlygeek/csapprox/blob/master/plugin/CSApprox.vim) is really similar to bsd3, but does is worded different sometimes (ex: third clause). Does it still counts as bsd3?
-You are correct about [vim-dirdiff](https://github.com/will133/vim-dirdiff/blob/master/doc/dirdiff.txt)
-[vim-protobuf](https://github.com/uarun/vim-protobuf/blob/master/syntax/proto.vim) does have a bsd3 license. I only realize now the google copyright was for the protocole and not the plugin itself.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521976`
+Commit: `b5b147f037b7e5394606e473c0b745364d6a8c31`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- yaziPlugins.clipboard
+- yaziPlugins.mediainfo
+- yaziPlugins.bypass
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- yaziPlugins.bypass
+- yaziPlugins.clipboard
+- yaziPlugins.mediainfo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- yaziPlugins.mediainfo
+- yaziPlugins.bypass
+- yaziPlugins.clipboard
