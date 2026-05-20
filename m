@@ -1,37 +1,21 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pods: 2.3.0 -> 3.0.0
-Date: Wed, 20 May 2026 13:45:41 +0000
-Message-ID: <522233.c4499028665@nixpkgs.nixlore.dev>
-In-Reply-To: <522233@nixpkgs.nixlore.dev>
-References: <522233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfel-llm: 1.0.5 -> 1.3.7
+Date: Wed, 20 May 2026 13:45:48 +0000
+Message-ID: <522242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522233#issuecomment-4499028665
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522242
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bumps apfel-llm to 1.3.7.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Release: https://github.com/Arthur-Ficial/apfel/releases/tag/v1.3.7
 
-Command: `nixpkgs-review pr 522233`
-Commit: [`a5980c0e5331ffd4ada5785001019a66c1052ff3`](https://github.com/NixOS/nixpkgs/commit/a5980c0e5331ffd4ada5785001019a66c1052ff3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5980c0e5331ffd4ada5785001019a66c1052ff3..pull/522233/head))
-Merge: [`a275119dbac9ff977597ef1d05896685c4211fad`](https://github.com/NixOS/nixpkgs/commit/a275119dbac9ff977597ef1d05896685c4211fad)
-
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/26165741525
+This PR was opened automatically by `scripts/publish-nixpkgs-bump.sh` as a step of the apfel release flow. The package's `passthru.updateScript` (`nix-update-script`) would produce the same diff.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pods
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pods
+GitHub: https://github.com/NixOS/nixpkgs/pull/522242
+base-commit: 15e1e71ab15dbedd4ba1077b95f8985c18231f1a
