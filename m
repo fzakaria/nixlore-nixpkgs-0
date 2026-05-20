@@ -1,19 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.429.0 -> 2026.518.0
-Date: Wed, 20 May 2026 09:32:35 +0000
-Message-ID: <522174.r4327100847@nixpkgs.nixlore.dev>
-In-Reply-To: <522174@nixpkgs.nixlore.dev>
-References: <522174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity: rename to antigravity-ide; 1.23.2 -> 2.1.1
+Date: Wed, 20 May 2026 09:32:36 +0000
+Message-ID: <522168.r4327096890@nixpkgs.nixlore.dev>
+In-Reply-To: <522168@nixpkgs.nixlore.dev>
+References: <522168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522174#pullrequestreview-4327100847
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522168#pullrequestreview-4327096890
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+didnt build/run, reviewed the diff alone
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Reviewed-by: Zaczero <Zaczero@users.noreply.github.com>
