@@ -1,59 +1,22 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.143 -> 2.1.145
-Date: Wed, 20 May 2026 07:10:43 +0000
-Message-ID: <522158.c4495567831@nixpkgs.nixlore.dev>
-In-Reply-To: <522158@nixpkgs.nixlore.dev>
-References: <522158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome2.gtksourceview: drop
+Date: Wed, 20 May 2026 07:11:07 +0000
+Message-ID: <522127.rc3271902029@nixpkgs.nixlore.dev>
+In-Reply-To: <522127.patch.9ac26881e4c9@nixpkgs.nixlore.dev>
+References: <522127@nixpkgs.nixlore.dev> <522127.patch.9ac26881e4c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522158#issuecomment-4495567831
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522127#discussion_r3271902029
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
+> @@ -67,7 +66,6 @@ stdenv.mkDerivation {
+>    buildInputs = [
+>      gtk2
+>      libgnomecanvas
+> -    gtksourceview
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 522158`
-Commit: [`03ca38e29ee9321fe84711f749c3f0c1ad0436bf`](https://github.com/NixOS/nixpkgs/commit/03ca38e29ee9321fe84711f749c3f0c1ad0436bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03ca38e29ee9321fe84711f749c3f0c1ad0436bf..pull/522158/head))
-Merge: [`f5514388c695790812596856b21b69032610497f`](https://github.com/NixOS/nixpkgs/commit/f5514388c695790812596856b21b69032610497f)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/26146873217
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+This change is wrong: it breaks the package…
