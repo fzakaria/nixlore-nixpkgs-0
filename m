@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jay: 1.12.0 -> 1.13.0
-Date: Wed, 20 May 2026 11:53:14 +0000
-Message-ID: <519295.closed.1779277994@nixpkgs.nixlore.dev>
+Date: Wed, 20 May 2026 11:53:16 +0000
+Message-ID: <519295.reopened.1779277996@nixpkgs.nixlore.dev>
 In-Reply-To: <519295@nixpkgs.nixlore.dev>
 References: <519295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
