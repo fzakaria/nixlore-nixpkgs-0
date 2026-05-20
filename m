@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf: 34.1 -> 35.0
-Date: Wed, 20 May 2026 23:29:17 +0000
-Message-ID: <522100.merged.1779319757@nixpkgs.nixlore.dev>
-In-Reply-To: <522100@nixpkgs.nixlore.dev>
-References: <522100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbox: fix openbox specific autostart mechanism
+Date: Wed, 20 May 2026 23:33:45 +0000
+Message-ID: <522103.merged.1779320025@nixpkgs.nixlore.dev>
+In-Reply-To: <522103@nixpkgs.nixlore.dev>
+References: <522103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522100
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522103
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 199460a31bbe45b8d8f82327e1580456dbe39283.
+Merged into master as afabda3b0f1cce90dac7c4331ff5e7123aa537f0.
