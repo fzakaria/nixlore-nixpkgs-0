@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxslt: fixup cmake so it can properly find lib outputs
-Date: Wed, 20 May 2026 13:31:20 +0000
-Message-ID: <513315.c4498899572@nixpkgs.nixlore.dev>
-In-Reply-To: <513315@nixpkgs.nixlore.dev>
-References: <513315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2026.3.2 -> 2026.4.3
+Date: Wed, 20 May 2026 18:22:21 +0000
+Message-ID: <513500.r4331120525@nixpkgs.nixlore.dev>
+In-Reply-To: <513500@nixpkgs.nixlore.dev>
+References: <513500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513315#issuecomment-4498899572
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513500#pullrequestreview-4331120525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar how about you... are you able to take a look? :bowing_man:
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
