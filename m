@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cbrxyz" <cbrxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.chardet: 5.2.0 -> 6.0.0.post1
-Date: Wed, 20 May 2026 20:42:03 +0000
-Message-ID: <522321.c4502472271@nixpkgs.nixlore.dev>
-In-Reply-To: <522321@nixpkgs.nixlore.dev>
-References: <522321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.126.0 -> 3.127.0
+Date: Wed, 20 May 2026 20:43:00 +0000
+Message-ID: <522337.c4502478230@nixpkgs.nixlore.dev>
+In-Reply-To: <522337@nixpkgs.nixlore.dev>
+References: <522337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522321#issuecomment-4502472271
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522337#issuecomment-4502478230
+X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This breaks python3.pkgs.httpx.
-
-I'm not sure what you want me to do with this PR.
+@NixOS/nixpkgs-merge-bot merge
