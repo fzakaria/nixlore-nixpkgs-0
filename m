@@ -1,41 +1,53 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-7_0: 7.0.32 -> 7.0.34
-Date: Wed, 20 May 2026 21:45:07 +0000
-Message-ID: <522394.patch.c43511484e07@nixpkgs.nixlore.dev>
-In-Reply-To: <522394@nixpkgs.nixlore.dev>
-References: <522394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] macaulay2: change issue, add note
+Date: Wed, 20 May 2026 21:45:26 +0000
+Message-ID: <522395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522394/commits/c43511484e072ffc6f171fc1e080fa5e3f0c2f36
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522395
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/#7.0.34-changelog
+## Things done
+The configure script for Macaulay2 takes an `--issue` tag that is useful for identifying certain characteristics during the build and in the `M2` shell (via `version#issue`).  I had this as `nixos` (from the first build), but `Nix` is a more accurate descriptor (especially if Nix exceptions need to be carved out in upstream in the future).
 
-Fixes: CVE-2026-8053
-Fixes: CVE-2026-8199
-Fixes: CVE-2026-8200
-Fixes: CVE-2026-8201
-Fixes: CVE-2026-8202
-(cherry picked from commit 054666879ee08787e67beb9dbbafb82ca950b495)
+I also added a note that a specific fix can be removed shortly in `v1.26.06` (see upstream [#4334](https://github.com/Macaulay2/M2/pull/4334)).
+
+In summary, no major changes, but a couple of small ones.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/servers/nosql/mongodb/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
-index de1fc7d8e3ec..ce62a058ec82 100644
---- a/pkgs/servers/nosql/mongodb/7.0.nix
-+++ b/pkgs/servers/nosql/mongodb/7.0.nix
-@@ -21,8 +21,8 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "7.0.32";
--  hash = "sha256-1jK7MhYF+61sa5jAqPpJwmYcXebIZgk/8gFn0037I+E=";
-+  version = "7.0.34";
-+  hash = "sha256-T6TvgDf8LfOb/Licf1Z4mTxPrRjUypU9ytw9DthqGfM=";
-   patches = [
-     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
-     # NameError: name 'SConsToolingMetrics' is not defined:
+GitHub: https://github.com/NixOS/nixpkgs/pull/522395
+base-commit: bf44bfebf51e32bf3ec48d14932190e7f6566651
