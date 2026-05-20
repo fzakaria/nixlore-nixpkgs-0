@@ -1,67 +1,17 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: 7.1.0 -> 8.0.1
-Date: Wed, 20 May 2026 14:02:58 +0000
-Message-ID: <513991.c4499183253@nixpkgs.nixlore.dev>
-In-Reply-To: <513991@nixpkgs.nixlore.dev>
-References: <513991@nixpkgs.nixlore.dev>
+Subject: Re: apparmor: non-absolute PAM modulePath "pam_nologin.so" is unsupported
+Date: Wed, 20 May 2026 14:06:13 +0000
+Message-ID: <513970.c4499211645@nixpkgs.nixlore.dev>
+In-Reply-To: <513970@nixpkgs.nixlore.dev>
+References: <513970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513991#issuecomment-4499183253
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513970#issuecomment-4499211645
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> But I'd want to make sure those paths are valid modules in the PAM package.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 513991`
-Commit: [`f12145ed0c553da1fc255471112092ccae52a9d2`](https://github.com/NixOS/nixpkgs/commit/f12145ed0c553da1fc255471112092ccae52a9d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f12145ed0c553da1fc255471112092ccae52a9d2..pull/513991/head))
-Merge: [`e7db13bd772782757906c9a37ec6e56ae1047f76`](https://github.com/NixOS/nixpkgs/commit/e7db13bd772782757906c9a37ec6e56ae1047f76)
-
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/26166953352
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- hurl
-- nixpkgs-manual
-- vimPlugins.hurl
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- hurl
-- nixpkgs-manual
-- vimPlugins.hurl
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- hurl
-- nixpkgs-manual
-- vimPlugins.hurl
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- hurl
-- nixpkgs-manual
-- vimPlugins.hurl
+Doing so before using the paths in other nixos options (such as apparmor) is impossible without IFD, though we could in theory put a check derivation similar to how we already test udev rules before installation. That does however introduce more complexity, for now i'll fix ly and plasma. I am willing to explore more bespoke validation for pam rules though.
