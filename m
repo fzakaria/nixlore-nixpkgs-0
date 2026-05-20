@@ -1,234 +1,143 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nvidia-cutlass-dsl[-libs-base]: init at 4.5.0
-Date: Wed, 20 May 2026 12:17:39 +0000
-Message-ID: <522219.patch.1a4f8bb9de66@nixpkgs.nixlore.dev>
-In-Reply-To: <522219@nixpkgs.nixlore.dev>
-References: <522219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrootd: 5.9.1 -> 6.0.2
+Date: Wed, 20 May 2026 12:19:38 +0000
+Message-ID: <522198.c4498316203@nixpkgs.nixlore.dev>
+In-Reply-To: <522198@nixpkgs.nixlore.dev>
+References: <522198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522219/commits/1a4f8bb9de66d6a9242210d6adab69c8408557ee
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522198#issuecomment-4498316203
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nvidia-cutlass-dsl-libs-base/default.nix  | 101 ++++++++++++++++++
- .../nvidia-cutlass-dsl-libs-base/prefetch.sh  |  29 +++++
- .../nvidia-cutlass-dsl/default.nix            |  45 ++++++++
- pkgs/top-level/python-packages.nix            |   6 ++
- 4 files changed, 181 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/default.nix
- create mode 100755 pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/prefetch.sh
- create mode 100644 pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/default.nix b/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/default.nix
-new file mode 100644
-index 000000000000..cd5c4659f1ac
---- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/default.nix
-@@ -0,0 +1,101 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchPypi,
-+  python,
-+
-+  # nativeBuildInputs
-+  autoAddDriverRunpath,
-+  autoPatchelfHook,
-+
-+  # dependencies
-+  cuda-bindings,
-+  numpy,
-+  typing-extensions,
-+}:
-+
-+let
-+  platform =
-+    {
-+      x86_64-linux = "manylinux_2_28_x86_64";
-+      aarch64-linux = "manylinux_2_28_aarch64";
-+    }
-+    .${stdenv.hostPlatform.system}
-+      or (throw "nvidia-cutlass-dsl-libs-base is not supported on ${stdenv.hostPlatform.system}");
-+
-+  pyShortVersion = "cp${builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
-+
-+  hashes = {
-+    x86_64-linux = {
-+      cp311 = "sha256-kReQDLpT08Iajay6a789bl8mnkJ6UmwyD7RHB6DVc2M=";
-+      cp312 = "sha256-Fe9qWRk2Z+Zjk070hz+MytN0Vem3w8QZwwchE7iu32E=";
-+      cp313 = "sha256-5Z2n2J5eT4UUxlMIQ/kQ+dhzTYBC3KoHnJ2cUGPrNRQ=";
-+      cp314 = "sha256-EsKffB8fgoUQkro4aSZNr6+wNSKMDZgnqNsIuIT7gMo=";
-+    };
-+    aarch64-linux = {
-+      cp311 = "sha256-y7VVqVxwEeSzyjKL5AcpnHfSiWYK2+oi7VFdRAbmlJw=";
-+      cp312 = "sha256-0qPEEih+NW++SP6fhF1tM8013qXiDX5PYowglXlnys0=";
-+      cp313 = "sha256-OVvXfPZCru8xExNFPmWC8RyTV6S4H+Yg6j2szR/Mq5s=";
-+      cp314 = "sha256-IW7uaqgQfTVWn5RRtmsDo8UxZ4QdGvm2MLlm742Wbhk=";
-+    };
-+  };
-+in
-+buildPythonPackage (finalAttrs: {
-+  pname = "nvidia-cutlass-dsl-libs-base";
-+  version = "4.5.2";
-+  format = "wheel";
-+
-+  src = fetchPypi {
-+    pname = "nvidia_cutlass_dsl_libs_base";
-+    inherit (finalAttrs) version;
-+    format = "wheel";
-+    inherit platform;
-+    dist = pyShortVersion;
-+    python = pyShortVersion;
-+    abi = pyShortVersion;
-+    hash =
-+      hashes.${stdenv.hostPlatform.system}.${pyShortVersion}
-+        or (throw "No hash specified for '${stdenv.hostPlatform.system}.${pyShortVersion}'");
-+  };
-+
-+  pythonRemoveDeps = [
-+    # Only cuda-bindings is needed
-+    "cuda-python"
-+  ];
-+  dependencies = [
-+    cuda-bindings
-+    numpy
-+    typing-extensions
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoAddDriverRunpath
-+    autoPatchelfHook
-+  ];
-+
-+  autoPatchelfIgnoreMissingDeps = [
-+    # libmlir_cuda_runtime.so links libcuda.so.1
-+    # autoAddDriverRunpath bakes the driver path into the runpath; tell autoPatchelfHook not to fail
-+    # on it.
-+    "libcuda.so.1"
-+  ];
-+
-+  # This wheel ships the `cutlass` module via `nvidia_cutlass_dsl.pth`.
-+  # Python only processes `.pth` files in dirs that `site.py` registers as site-packages, not in
-+  # PYTHONPATH entries so pythonImportsCheck (which uses PYTHONPATH) can't see `cutlass`.
-+  dontUsePythonImportsCheck = true;
-+
-+  # No tests in the Pypi archive
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Bundled MLIR/CUDA runtime libraries and Python sources for the NVIDIA CUTLASS DSL";
-+    homepage = "https://github.com/NVIDIA/cutlass";
-+    changelog = "https://github.com/NVIDIA/cutlass/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfreeRedistributable; # NVIDIA Proprietary
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/prefetch.sh b/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/prefetch.sh
-new file mode 100755
-index 000000000000..ce0200c446c2
---- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/prefetch.sh
-@@ -0,0 +1,29 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i sh -p jq
-+
-+pname="nvidia-cutlass-dsl-libs-base"
-+outfile="${pname}-hashes.nix"
-+# Clear file
-+rm -f $outfile
-+
-+prefetch() {
-+  package_attr="python${1}Packages.${pname}"
-+  echo "Fetching hash for $package_attr on $2"
-+
-+  expr="(import <nixpkgs> { system = \"$2\"; }).$package_attr.src.url"
-+  url=$(NIX_PATH=.. nix-instantiate --eval -E "$expr" | jq -r)
-+
-+  sha256=$(nix-prefetch-url "$url")
-+  hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$sha256")
-+
-+  echo -e "  cp${1} = \"${hash}\";" >>$outfile
-+  echo
-+}
-+
-+for system in "x86_64-linux" "aarch64-linux"; do
-+  echo "${system} = {" >>$outfile
-+  for python_version in "311" "312" "313" "314"; do
-+    prefetch "$python_version" "$system"
-+  done
-+  echo "};" >>$outfile
-+done
-diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix b/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
-new file mode 100644
-index 000000000000..59f4cd405157
---- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # dependencies
-+  nvidia-cutlass-dsl-libs-base,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "nvidia-cutlass-dsl";
-+  inherit (nvidia-cutlass-dsl-libs-base) version;
-+  format = "wheel";
-+
-+  # Universal metadata-only wheel that just pulls in `nvidia-cutlass-dsl-libs-base`
-+  # (which actually ships the Python code and the bundled MLIR/CUDA runtime libs).
-+  src = fetchPypi {
-+    pname = "nvidia_cutlass_dsl";
-+    inherit (finalAttrs) version;
-+    format = "wheel";
-+    python = "py3";
-+    dist = "py3";
-+    hash = "sha256-aO0bY8p0quh5VQEtqd/X/arkcTKdACiyKbhBxxksz1I=";
-+  };
-+
-+  dependencies = [
-+    nvidia-cutlass-dsl-libs-base
-+  ];
-+
-+  # The `cutlass` module is provided by `nvidia-cutlass-dsl-libs-base` via a `.pth` file.
-+  # pythonImportsCheck uses PYTHONPATH, which Python's site.py doesn't scan for `.pth` files.
-+  dontUsePythonImportsCheck = true;
-+
-+  # No tests in the Pypi archive
-+  doCheck = false;
-+
-+  meta = {
-+    description = "NVIDIA CUTLASS Python DSL";
-+    homepage = "https://github.com/NVIDIA/cutlass";
-+    changelog = "https://github.com/NVIDIA/cutlass/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.unfreeRedistributable; # NVIDIA Proprietary
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 03ef1a894184..ab9c91f5b506 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11453,6 +11453,12 @@ self: super: with self; {
- 
-   nvidia-cutlass = callPackage ../development/python-modules/nvidia-cutlass { };
- 
-+  nvidia-cutlass-dsl = callPackage ../development/python-modules/nvidia-cutlass-dsl { };
-+
-+  nvidia-cutlass-dsl-libs-base =
-+    callPackage ../development/python-modules/nvidia-cutlass-dsl-libs-base
-+      { };
-+
-   nvidia-dlprof-pytorch-nvtx =
-     callPackage ../development/python-modules/nvidia-dlprof-pytorch-nvtx
-       { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522198 -p xrootd -p python312Packages.xrootd -p python313Packages.xrootd -p python314Packages.xrootd -p gfal2 -p gfal2-util -a xrootd.tests -a gfal2.tests -a gfal2-util.tests`
+Commit: [`a9325bb417b208580605804c9015f08838452024`](https://github.com/NixOS/nixpkgs/commit/a9325bb417b208580605804c9015f08838452024) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9325bb417b208580605804c9015f08838452024..pull/522198/head))
+Merge: [`e953b9cc7e63e37ec9549348ff3d7423edef52d7`](https://github.com/NixOS/nixpkgs/commit/e953b9cc7e63e37ec9549348ff3d7423edef52d7)
+
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/26160866185
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- gfal2
+- gfal2-util
+- gfal2-util.dist (gfal2-util.dist.dist)
+- gfal2-util.tests.test-copy-dir-xrootd
+- gfal2-util.tests.test-copy-file-xrootd
+- gfal2-util.tests.test-ls-dir-xrootd
+- gfal2.tests.gfal2-dcap
+- gfal2.tests.gfal2-file
+- gfal2.tests.gfal2-http
+- gfal2.tests.gfal2-minimal
+- gfal2.tests.gfal2-mock
+- gfal2.tests.gfal2-sftp
+- gfal2.tests.gfal2-xrootd
+- python312Packages.xrootd
+- python312Packages.xrootd.dist (python312Packages.xrootd.dist.dist)
+- python313Packages.xrootd
+- python313Packages.xrootd.dist (python313Packages.xrootd.dist.dist)
+- python314Packages.xrootd
+- python314Packages.xrootd.dist (python314Packages.xrootd.dist.dist)
+- xrootd
+- xrootd.bin (xrootd.bin.bin, xrootd.bin.dev, xrootd.bin.etc, xrootd.bin.man)
+- xrootd.dev (xrootd.dev.bin, xrootd.dev.dev, xrootd.dev.etc, xrootd.dev.man)
+- xrootd.etc (xrootd.etc.bin, xrootd.etc.dev, xrootd.etc.etc, xrootd.etc.man)
+- xrootd.man (xrootd.man.bin, xrootd.man.dev, xrootd.man.etc, xrootd.man.man)
+- xrootd.tests.test-xrdcp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- gfal2
+- gfal2-util
+- gfal2-util.dist (gfal2-util.dist.dist)
+- gfal2-util.tests.test-copy-dir-xrootd
+- gfal2-util.tests.test-copy-file-xrootd
+- gfal2-util.tests.test-ls-dir-xrootd
+- gfal2.tests.gfal2-dcap
+- gfal2.tests.gfal2-file
+- gfal2.tests.gfal2-http
+- gfal2.tests.gfal2-minimal
+- gfal2.tests.gfal2-mock
+- gfal2.tests.gfal2-sftp
+- gfal2.tests.gfal2-xrootd
+- python312Packages.xrootd
+- python312Packages.xrootd.dist (python312Packages.xrootd.dist.dist)
+- python313Packages.xrootd
+- python313Packages.xrootd.dist (python313Packages.xrootd.dist.dist)
+- python314Packages.xrootd
+- python314Packages.xrootd.dist (python314Packages.xrootd.dist.dist)
+- xrootd
+- xrootd.bin (xrootd.bin.bin, xrootd.bin.dev, xrootd.bin.etc, xrootd.bin.man)
+- xrootd.dev (xrootd.dev.bin, xrootd.dev.dev, xrootd.dev.etc, xrootd.dev.man)
+- xrootd.etc (xrootd.etc.bin, xrootd.etc.dev, xrootd.etc.etc, xrootd.etc.man)
+- xrootd.man (xrootd.man.bin, xrootd.man.dev, xrootd.man.etc, xrootd.man.man)
+- xrootd.tests.test-xrdcp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 23 packages built:
+
+- gfal2
+- gfal2-util
+- gfal2-util.dist (gfal2-util.dist.dist)
+- gfal2-util.tests.test-copy-dir-xrootd
+- gfal2-util.tests.test-copy-file-xrootd
+- gfal2-util.tests.test-ls-dir-xrootd
+- gfal2.tests.gfal2-file
+- gfal2.tests.gfal2-http
+- gfal2.tests.gfal2-minimal
+- gfal2.tests.gfal2-sftp
+- gfal2.tests.gfal2-xrootd
+- python312Packages.xrootd
+- python312Packages.xrootd.dist (python312Packages.xrootd.dist.dist)
+- python313Packages.xrootd
+- python313Packages.xrootd.dist (python313Packages.xrootd.dist.dist)
+- python314Packages.xrootd
+- python314Packages.xrootd.dist (python314Packages.xrootd.dist.dist)
+- xrootd
+- xrootd.bin (xrootd.bin.bin, xrootd.bin.dev, xrootd.bin.etc, xrootd.bin.man)
+- xrootd.dev (xrootd.dev.bin, xrootd.dev.dev, xrootd.dev.etc, xrootd.dev.man)
+- xrootd.etc (xrootd.etc.bin, xrootd.etc.dev, xrootd.etc.etc, xrootd.etc.man)
+- xrootd.man (xrootd.man.bin, xrootd.man.dev, xrootd.man.etc, xrootd.man.man)
+- xrootd.tests.test-xrdcp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 23 packages built:
+
+- gfal2
+- gfal2-util
+- gfal2-util.dist (gfal2-util.dist.dist)
+- gfal2-util.tests.test-copy-dir-xrootd
+- gfal2-util.tests.test-copy-file-xrootd
+- gfal2-util.tests.test-ls-dir-xrootd
+- gfal2.tests.gfal2-file
+- gfal2.tests.gfal2-http
+- gfal2.tests.gfal2-minimal
+- gfal2.tests.gfal2-sftp
+- gfal2.tests.gfal2-xrootd
+- python312Packages.xrootd
+- python312Packages.xrootd.dist (python312Packages.xrootd.dist.dist)
+- python313Packages.xrootd
+- python313Packages.xrootd.dist (python313Packages.xrootd.dist.dist)
+- python314Packages.xrootd
+- python314Packages.xrootd.dist (python314Packages.xrootd.dist.dist)
+- xrootd
+- xrootd.bin (xrootd.bin.bin, xrootd.bin.dev, xrootd.bin.etc, xrootd.bin.man)
+- xrootd.dev (xrootd.dev.bin, xrootd.dev.dev, xrootd.dev.etc, xrootd.dev.man)
+- xrootd.etc (xrootd.etc.bin, xrootd.etc.dev, xrootd.etc.etc, xrootd.etc.man)
+- xrootd.man (xrootd.man.bin, xrootd.man.dev, xrootd.man.etc, xrootd.man.man)
+- xrootd.tests.test-xrdcp
