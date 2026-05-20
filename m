@@ -1,31 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype-cli: 0.3.1 -> 0.3.2
-Date: Wed, 20 May 2026 20:52:06 +0000
-Message-ID: <522375.patch.949ab1ae4e86@nixpkgs.nixlore.dev>
-In-Reply-To: <522375@nixpkgs.nixlore.dev>
-References: <522375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: Default to plugins enabled
+Date: Wed, 20 May 2026 20:54:33 +0000
+Message-ID: <522300.rc3277113000@nixpkgs.nixlore.dev>
+In-Reply-To: <522300.rc3276893681@nixpkgs.nixlore.dev>
+References: <522300@nixpkgs.nixlore.dev> <522300.rc3276893681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522375/commits/949ab1ae4e8646de09e799a0cb7e47b788dfacce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522300#discussion_r3277113000
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anytype-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -90,12 +90,9 @@ in
+>  
+>              Plugins = {
+>                Enabled = mkOption {
+> -                default = (builtins.length cfg.plugins) != 0;
+> -                defaultText = literalExpression "builtins.length \"\${config.services.navidrome.plugins != 0}\"";
 
-diff --git a/pkgs/by-name/an/anytype-cli/package.nix b/pkgs/by-name/an/anytype-cli/package.nix
-index 527f651eca3a..1c7b8b4e8722 100644
---- a/pkgs/by-name/an/anytype-cli/package.nix
-+++ b/pkgs/by-name/an/anytype-cli/package.nix
-@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "anytype-cli";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "anyproto";
+> Also using length != 0 is generally inefficient; it's usually better to do != [] as this avoids walking the entire list to compute its length.
+
+Oh that's great info. The `!= []` would short-circut because there were no things to lazy-evaluate to generate the list vs length would require us rendering the entire array (sorry my describing language isn't great I'm still learning)?
