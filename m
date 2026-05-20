@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fauna-shell: fix build
-Date: Wed, 20 May 2026 15:24:06 +0000
-Message-ID: <522268.c4499905970@nixpkgs.nixlore.dev>
-In-Reply-To: <522268@nixpkgs.nixlore.dev>
-References: <522268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaw: fix build with gcc 15
+Date: Wed, 20 May 2026 15:24:16 +0000
+Message-ID: <522270.c4499907603@nixpkgs.nixlore.dev>
+In-Reply-To: <522270@nixpkgs.nixlore.dev>
+References: <522270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522268#issuecomment-4499905970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522270#issuecomment-4499907603
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 522268`
-Commit: [`8b3e7a03b4f2def9256f1d7dae2d845135200c8c`](https://github.com/NixOS/nixpkgs/commit/8b3e7a03b4f2def9256f1d7dae2d845135200c8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b3e7a03b4f2def9256f1d7dae2d845135200c8c..pull/522268/head))
-Merge: [`32d7f8d550b61d3f11be016a370ed628c22d868f`](https://github.com/NixOS/nixpkgs/commit/32d7f8d550b61d3f11be016a370ed628c22d868f)
+Command: `nixpkgs-review pr 522270`
+Commit: [`c470399a628169b35f77bf5aaa247bff02e668d1`](https://github.com/NixOS/nixpkgs/commit/c470399a628169b35f77bf5aaa247bff02e668d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c470399a628169b35f77bf5aaa247bff02e668d1..pull/522270/head))
+Merge: [`e7493724a3d59f3e6bf08a4bf861467fc80efe01`](https://github.com/NixOS/nixpkgs/commit/e7493724a3d59f3e6bf08a4bf861467fc80efe01)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26171770846
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26171840698
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- fauna-shell
+- gaw
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- fauna-shell
+- gaw
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fauna-shell
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fauna-shell
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
