@@ -1,73 +1,124 @@
 From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gamescope-kbm: init at 0-unstable-2026-03-11
-Date: Wed, 20 May 2026 19:46:02 +0000
-Message-ID: <522351.patch.f0bf4bbba319@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] partydeck: init at 0.8.6
+Date: Wed, 20 May 2026 19:46:03 +0000
+Message-ID: <522351.patch.38fb863dc759@nixpkgs.nixlore.dev>
 In-Reply-To: <522351@nixpkgs.nixlore.dev>
 References: <522351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522351/commits/f0bf4bbba319adec0256c2f2606bba851184136c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522351/commits/38fb863dc75982308a31e9cd9d066ec294717507
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/gamescope-kbm/package.nix | 48 +++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/ga/gamescope-kbm/package.nix
+ pkgs/by-name/pa/partydeck/package.nix | 99 +++++++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/pa/partydeck/package.nix
 
-diff --git a/pkgs/by-name/ga/gamescope-kbm/package.nix b/pkgs/by-name/ga/gamescope-kbm/package.nix
+diff --git a/pkgs/by-name/pa/partydeck/package.nix b/pkgs/by-name/pa/partydeck/package.nix
 new file mode 100644
-index 000000000000..d4952e9b21a6
+index 000000000000..81c3dfbb819b
 --- /dev/null
-+++ b/pkgs/by-name/ga/gamescope-kbm/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/pa/partydeck/package.nix
+@@ -0,0 +1,99 @@
 +{
 +  lib,
++  stdenv,
++  rustPlatform,
 +  fetchFromGitHub,
-+  gamescope,
++  makeBinaryWrapper,
++  pkg-config,
++
++  bubblewrap,
++  fontconfig,
++  fuse-overlayfs,
++  gamescope-kbm,
++  libGL,
++  libx11,
++  libxcursor,
++  libxi,
++  libxkbcommon,
++  libxrandr,
++  openssl,
++  umu-launcher,
++  util-linux,
++  wayland,
++  xdg-utils,
 +}:
 +
-+gamescope.overrideAttrs (
-+  _finalAttrs: previousAttrs: {
-+    pname = "gamescope-kbm";
-+    version = "0-unstable-2026-03-11";
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "partydeck";
++  version = "0.8.6";
 +
-+    __structuredAttrs = true;
++  src = fetchFromGitHub {
++    owner = "partydeck";
++    repo = "partydeck";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BLgaQxmnLaKWo/RFOCpdjwfoYnyHXxoJy1ImJU/8ceI=";
++  };
 +
-+    # This fork is pinned to a PartyDeck commit and does not follow
-+    # ValveSoftware/gamescope releases.
-+    # nixpkgs-update: no auto update
-+    src = fetchFromGitHub {
-+      owner = "partydeck";
-+      repo = "gamescope";
-+      rev = "074c4f6f6f07d473af995717cc647e43efef741c";
-+      fetchSubmodules = true;
-+      hash = "sha256-IHxM1j2HMf5hC2GjTq4fI3qs3ev/AFwP2CPcyF6203o=";
-+    };
++  cargoHash = "sha256-pPbMKyp3e3umhVwZ7Aj3T9RUPPTdZlGYgWUjUdy2YB8=";
 +
-+    mesonFlags = previousAttrs.mesonFlags ++ [
-+      (lib.mesonOption "benchmark" "disabled")
-+      (lib.mesonOption "input_emulation" "disabled")
-+    ];
++  __structuredAttrs = true;
 +
-+    # Reuse upstream gamescope fixups, but apply them to the renamed binary.
-+    postInstall = ''
-+      mv $out/bin/gamescope $out/bin/gamescope-kbm
-+    ''
-+    +
-+      builtins.replaceStrings [ "$out/bin/gamescope" ] [ "$out/bin/gamescope-kbm" ]
-+        previousAttrs.postInstall;
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    pkg-config
++  ];
 +
-+    # Do not inherit gamescope's update script for ValveSoftware/gamescope.
-+    passthru = { };
++  buildInputs = [
++    fontconfig
++    libGL
++    libx11
++    libxcursor
++    libxi
++    libxkbcommon
++    libxrandr
++    openssl
++    wayland
++  ];
 +
-+    meta = previousAttrs.meta // {
-+      description = "Gamescope fork with keyboard and mouse device filtering support";
-+      homepage = "https://github.com/partydeck/gamescope";
-+      mainProgram = "gamescope-kbm";
-+      maintainers = [ lib.maintainers.imalison ];
-+    };
-+  }
-+)
++  runtimePath = [
++    bubblewrap
++    fuse-overlayfs
++    gamescope-kbm
++    umu-launcher
++    util-linux
++    xdg-utils
++  ];
++
++  prePatch = ''
++    substituteInPlace Cargo.toml \
++      --replace-fail 'version = "0.8.5"' 'version = "${finalAttrs.version}"'
++  '';
++
++  postPatch = ''
++    substituteInPlace src/paths.rs \
++      --replace-fail 'PathBuf::from("/usr/share/partydeck")' \
++                     'PathBuf::from("${placeholder "out"}/share/partydeck")'
++  '';
++
++  postInstall = ''
++    install -Dm644 res/*.js -t $out/share/partydeck
++    install -Dm644 res/*.png -t $out/share/partydeck
++    install -Dm755 res/GamingModeLauncher.sh -t $out/share/partydeck
++  '';
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram $out/bin/partydeck \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}:/run/opengl-driver/lib" \
++      --prefix PATH : "${lib.makeBinPath finalAttrs.runtimePath}"
++  '';
++
++  meta = {
++    description = "Split-screen game launcher for Linux and SteamOS";
++    homepage = "https://github.com/partydeck/partydeck";
++    changelog = "https://github.com/partydeck/partydeck/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    mainProgram = "partydeck";
++    maintainers = [ lib.maintainers.imalison ];
++    platforms = lib.platforms.linux;
++  };
++})
