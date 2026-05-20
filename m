@@ -1,42 +1,69 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.microsoft-kiota-http: 1.9.8 -> 1.10.1
-Date: Wed, 20 May 2026 15:52:04 +0000
-Message-ID: <522284.patch.42eebab03359@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.msgraph-core: 1.3.8 -> 1.4.0
+Date: Wed, 20 May 2026 15:52:05 +0000
+Message-ID: <522284.patch.108197f00575@nixpkgs.nixlore.dev>
 In-Reply-To: <522284@nixpkgs.nixlore.dev>
 References: <522284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522284/commits/42eebab033594952f61a1a45c414c62858820705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522284/commits/108197f00575caab706d6e0a837b461985fd2e67
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/kiota-python/compare/microsoft-kiota-http-v1.9.8...microsoft-kiota-http-v1.10.1
+Diff: https://github.com/microsoftgraph/msgraph-sdk-python-core/compare/v1.3.8...v1.4.0
 
-Changelog: https://github.com/microsoft/kiota-python/releases/tag/microsoft-kiota-http-v1.10.1
+Changelog: https://github.com/microsoftgraph/msgraph-sdk-python-core/releases/tag/v1.4.0
 ---
- .../python-modules/microsoft-kiota-http/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/msgraph-core/default.nix         | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-http/default.nix b/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-index 38fe247a90b0..f56933afa011 100644
---- a/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/msgraph-core/default.nix b/pkgs/development/python-modules/msgraph-core/default.nix
+index 505fe1d374d4..58ad118486c1 100644
+--- a/pkgs/development/python-modules/msgraph-core/default.nix
++++ b/pkgs/development/python-modules/msgraph-core/default.nix
+@@ -10,20 +10,20 @@
+   microsoft-kiota-http,
+   microsoft-kiota-serialization-json,
+   azure-identity,
++  pytest-asyncio,
+   pytestCheckHook,
+-  responses,
+ }:
  
  buildPythonPackage rec {
-   pname = "microsoft-kiota-http";
--  version = "1.9.8";
-+  version = "1.10.1";
+   pname = "msgraph-core";
+-  version = "1.3.8";
++  version = "1.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-http-v${version}";
--    hash = "sha256-05/I06p3zBc/Kb7H8dMEbUxFr0dOXSSBuIyEGZ4twhA=";
-+    hash = "sha256-KBCjVNZDPMh0wxWm8UVLsrfl2AYp3rKMjAT5c8F7+64=";
+     owner = "microsoftgraph";
+     repo = "msgraph-sdk-python-core";
+     tag = "v${version}";
+-    hash = "sha256-6M1C2Y0jYec/yKjigtbaaZiEL23csQAFtuUVMTlaiXk=";
++    hash = "sha256-1fgLW6tpaDMOIaAU92ty9JYx/bZxDs4VjNPDCPIze/A=";
    };
  
-   sourceRoot = "${src.name}/packages/http/httpx/";
+   build-system = [ setuptools ];
+@@ -39,18 +39,13 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     azure-identity
+     microsoft-kiota-serialization-json
++    pytest-asyncio
+     pytestCheckHook
+     python-dotenv
+-    responses
+   ];
+ 
+   pythonImportsCheck = [ "msgraph_core" ];
+ 
+-  disabledTestPaths = [
+-    # client_id should be the id of a Microsoft Entra application
+-    "tests/tasks/test_page_iterator.py"
+-  ];
+-
+   meta = {
+     description = "Core component of the Microsoft Graph Python SDK";
+     homepage = "https://github.com/microsoftgraph/msgraph-sdk-python-core";
