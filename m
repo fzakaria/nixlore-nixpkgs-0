@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tuya-device-handlers: 0.0.18 -> 0.0.20
-Date: Wed, 20 May 2026 06:36:13 +0000
-Message-ID: <522155.patch.1c295ed97204@nixpkgs.nixlore.dev>
-In-Reply-To: <522155@nixpkgs.nixlore.dev>
-References: <522155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x32edit, m32edit: fix source URLs after upstream website migration
+Date: Wed, 20 May 2026 06:38:15 +0000
+Message-ID: <522141.c4495332874@nixpkgs.nixlore.dev>
+In-Reply-To: <522141@nixpkgs.nixlore.dev>
+References: <522141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522155/commits/1c295ed97204aa967ce0a3a64f6eb3f739ec26b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522141#issuecomment-4495332874
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tuya-device-handlers/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@magnetophon wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/tuya-device-handlers/default.nix b/pkgs/development/python-modules/tuya-device-handlers/default.nix
-index 574b447b9341..2a984a7eef8c 100644
---- a/pkgs/development/python-modules/tuya-device-handlers/default.nix
-+++ b/pkgs/development/python-modules/tuya-device-handlers/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tuya-device-handlers";
--  version = "0.0.18";
-+  version = "0.0.20";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "tuya-device-handlers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZzK6IV6AF+5+oOW9ADM/zgwFTmKNT2CzaEuXXK2hyVo=";
-+    hash = "sha256-GGhDFmzMc0KqjaDEJijldwN6te29qhFEnz7jD4XWDQM=";
-   };
- 
-   build-system = [ poetry-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
