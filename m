@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ollama: 0.6.1 -> 0.6.2
-Date: Tue, 19 May 2026 23:09:24 +0000
-Message-ID: <517750.merged.1779232164@nixpkgs.nixlore.dev>
-In-Reply-To: <517750@nixpkgs.nixlore.dev>
-References: <517750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-05-08
+Date: Wed, 20 May 2026 06:08:38 +0000
+Message-ID: <517946.c4495064625@nixpkgs.nixlore.dev>
+In-Reply-To: <517946@nixpkgs.nixlore.dev>
+References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517750
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946#issuecomment-4495064625
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d342f0d62ea57eae06fb45cb09710b8423795d11.
+- [x] `python3Packages.weasyprint` fails some tests now, repeatedly
+  https://hydra.nixos.org/build/328866826/nixlog/3/tail
+  maintainers: @DutchGerman @friedow
+  This update doesn't seem to help: https://github.com/NixOS/nixpkgs/pull/494076
+  
+  https://github.com/NixOS/nixpkgs/pull/522184
