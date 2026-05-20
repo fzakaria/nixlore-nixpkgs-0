@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.179 -> 4.191
-Date: Wed, 20 May 2026 07:35:57 +0000
-Message-ID: <522165.patch.7c81c94b1b9d@nixpkgs.nixlore.dev>
-In-Reply-To: <522165@nixpkgs.nixlore.dev>
-References: <522165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] python3Packages.aiodns: 4.0.0 -> 4.0.3; python3Packages.xmltodict: 1.0.2 -> 1.0.4
+Date: Wed, 20 May 2026 07:40:58 +0000
+Message-ID: <522166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522165/commits/7c81c94b1b9d895ea5c2632d8ddfd2412f7e460e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svtplay-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #521953.
 
-diff --git a/pkgs/by-name/sv/svtplay-dl/package.nix b/pkgs/by-name/sv/svtplay-dl/package.nix
-index 20249e794ce1..844a6d6901dc 100644
---- a/pkgs/by-name/sv/svtplay-dl/package.nix
-+++ b/pkgs/by-name/sv/svtplay-dl/package.nix
-@@ -22,7 +22,7 @@ let
-     requests-mock
-     ;
- 
--  version = "4.179";
-+  version = "4.191";
- 
- in
- 
-@@ -35,7 +35,7 @@ buildPythonApplication {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     tag = version;
--    hash = "sha256-xh0SJyZo6fk2beYh/bxS/5ahg5zsRwwo52nB/PnanbE=";
-+    hash = "sha256-BOgCJeEUUTt1BoyalBbzgmTS2EaAgFpzhKtWvjBC+VI=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522166
+base-commit: 88622b646ec0bec0d71fd7a066e1cfb290df6eef
