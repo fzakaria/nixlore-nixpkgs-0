@@ -1,50 +1,45 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netboxPlugins.netbox-qrcode: 0.0.20 -> 0.0.21 and configure nix-update-script to ignore broken release .0.0.14
-Date: Wed, 20 May 2026 14:40:11 +0000
-Message-ID: <522256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netboxPlugins.netbox-qrcode: configure nix-update-script to ignore broken release .0.0.14
+Date: Wed, 20 May 2026 14:40:12 +0000
+Message-ID: <522256.patch.cdbaba823ac4@nixpkgs.nixlore.dev>
+In-Reply-To: <522256@nixpkgs.nixlore.dev>
+References: <522256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522256/commits/cdbaba823ac46c5035c95ed4852cc439b69bca92
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/netbox-community/netbox-qrcode/issues/136
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522256
-base-commit: 64f5a79fc09c1d842c21ea6bca17cc13bedf9685
+ .../ne/netbox_4_5/plugins/netbox-qrcode/package.nix      | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix
+index 24932bcc2a64..7266fd42f2e1 100644
+--- a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix
++++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix
+@@ -15,6 +15,8 @@
+   django,
+   netaddr,
+   netbox,
++
++  nix-update-script,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -49,6 +51,13 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "netbox_qrcode" ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v(\\d+\\.\\d+\\.\\d+)$"
++    ];
++  };
++
+   meta = {
+     description = "Netbox plugin for generate QR codes for objects: Rack, Device, Cable";
+     homepage = "https://github.com/netbox-community/netbox-qrcode";
