@@ -1,37 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protobuf_34: 34.1 -> 34.2
-Date: Wed, 20 May 2026 23:35:02 +0000
-Message-ID: <522421.patch.5dc0e319f9b9@nixpkgs.nixlore.dev>
-In-Reply-To: <522421@nixpkgs.nixlore.dev>
-References: <522421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 2.0.1 -> 2.0.3
+Date: Wed, 20 May 2026 23:38:03 +0000
+Message-ID: <522415.merged.1779320283@nixpkgs.nixlore.dev>
+In-Reply-To: <522415@nixpkgs.nixlore.dev>
+References: <522415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522421/commits/5dc0e319f9b90fdd54a556974c860a484ccf9d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522415
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/protocolbuffers/protobuf/compare/v34.1...v34.2
-
-Changelog:
-https://github.com/protocolbuffers/protobuf/releases/tag/v34.2
----
- pkgs/development/libraries/protobuf/34.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/protobuf/34.nix b/pkgs/development/libraries/protobuf/34.nix
-index ec10fc8824d8..9962256b0d83 100644
---- a/pkgs/development/libraries/protobuf/34.nix
-+++ b/pkgs/development/libraries/protobuf/34.nix
-@@ -2,8 +2,8 @@
- 
- callPackage ./generic.nix (
-   {
--    version = "34.1";
--    hash = "sha256-PaIVJ8NtgnrqowbKLkX+uprsQjuxDch9AUxX4YBBNh4=";
-+    version = "34.2";
-+    hash = "sha256-5YZ8Q9uy7MDnLRmLkkEuqp0k6eJRvs/nPfyo33cJLgs=";
-   }
-   // args
- )
+Merged into master as 56be33d4e4b6d899b20246db69e661c91d08252a.
