@@ -1,27 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_26: 26.1.0 -> 26.2.0
-Date: Wed, 20 May 2026 13:35:27 +0000
-Message-ID: <522227.c4498935317@nixpkgs.nixlore.dev>
-In-Reply-To: <522227@nixpkgs.nixlore.dev>
-References: <522227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Various: remove chewblacka as maintainer
+Date: Wed, 20 May 2026 13:35:38 +0000
+Message-ID: <522210.merged.1779284138@nixpkgs.nixlore.dev>
+In-Reply-To: <522210@nixpkgs.nixlore.dev>
+References: <522210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522227#issuecomment-4498935317
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522210
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522227 --package nodejs`
-Commit: `02434fc1517f28de00cdc9570d8d8c80d3464a01`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nodejs
+Merged into master as 1d778303c9da03a9eb1292c5370ac4cd4cd48a3e.
