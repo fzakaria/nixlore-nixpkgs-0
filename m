@@ -1,27 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assaultcube: add Darwin support
-Date: Wed, 20 May 2026 22:57:01 +0000
-Message-ID: <522057.rc3277654787@nixpkgs.nixlore.dev>
-In-Reply-To: <522057.rc3277155966@nixpkgs.nixlore.dev>
-References: <522057@nixpkgs.nixlore.dev> <522057.rc3277155966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf: 34.1 -> 35.0
+Date: Wed, 20 May 2026 23:29:17 +0000
+Message-ID: <522100.merged.1779319757@nixpkgs.nixlore.dev>
+In-Reply-To: <522100@nixpkgs.nixlore.dev>
+References: <522100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522057#discussion_r3277654787
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522100
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/assaultcube/package.nix b/pkgs/by-name/as/assaultcube/package.nix
-> @@ -80,28 +103,26 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -      makeWrapper $out/bin/ac_client $out/bin/assaultcube \
-> -        --chdir "$out/share/games/assaultcube" --add-flags "--home=\$HOME/.assaultcube/v1.2next --init"
-> -    fi
-> +    makeWrapper $out/bin/ac_client $out/bin/assaultcube \
-> +      --chdir "$out/share/games/assaultcube" \
-> +      --add-flags "--home=\$HOME/.assaultcube/v1.2next --init"
->  
-> -    if (test -e source/src/ac_server) then
-
-Got it, I'll look into it!
+Merged into staging as 199460a31bbe45b8d8f82327e1580456dbe39283.
