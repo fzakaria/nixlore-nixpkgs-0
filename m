@@ -1,143 +1,54 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xrootd: 5.9.1 -> 6.0.2
-Date: Wed, 20 May 2026 12:19:38 +0000
-Message-ID: <522198.c4498316203@nixpkgs.nixlore.dev>
-In-Reply-To: <522198@nixpkgs.nixlore.dev>
-References: <522198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bambu-studio: make this package functional/usable again (various fixes)
+Date: Wed, 20 May 2026 12:21:16 +0000
+Message-ID: <522161.c4498328786@nixpkgs.nixlore.dev>
+In-Reply-To: <522161@nixpkgs.nixlore.dev>
+References: <522161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522198#issuecomment-4498316203
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522161#issuecomment-4498328786
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 522198 -p xrootd -p python312Packages.xrootd -p python313Packages.xrootd -p python314Packages.xrootd -p gfal2 -p gfal2-util -a xrootd.tests -a gfal2.tests -a gfal2-util.tests`
-Commit: [`a9325bb417b208580605804c9015f08838452024`](https://github.com/NixOS/nixpkgs/commit/a9325bb417b208580605804c9015f08838452024) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9325bb417b208580605804c9015f08838452024..pull/522198/head))
-Merge: [`e953b9cc7e63e37ec9549348ff3d7423edef52d7`](https://github.com/NixOS/nixpkgs/commit/e953b9cc7e63e37ec9549348ff3d7423edef52d7)
-
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/26160866185
+Command: `nixpkgs-review pr 522161`
+Commit: `0fb1e5d791c54fdf7b376b5571eb3381647e8ae7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 25 packages built:
+  :x: 2 packages failed to build:
 
-- gfal2
-- gfal2-util
-- gfal2-util.dist (gfal2-util.dist.dist)
-- gfal2-util.tests.test-copy-dir-xrootd
-- gfal2-util.tests.test-copy-file-xrootd
-- gfal2-util.tests.test-ls-dir-xrootd
-- gfal2.tests.gfal2-dcap
-- gfal2.tests.gfal2-file
-- gfal2.tests.gfal2-http
-- gfal2.tests.gfal2-minimal
-- gfal2.tests.gfal2-mock
-- gfal2.tests.gfal2-sftp
-- gfal2.tests.gfal2-xrootd
-- python312Packages.xrootd
-- python312Packages.xrootd.dist (python312Packages.xrootd.dist.dist)
-- python313Packages.xrootd
-- python313Packages.xrootd.dist (python313Packages.xrootd.dist.dist)
-- python314Packages.xrootd
-- python314Packages.xrootd.dist (python314Packages.xrootd.dist.dist)
-- xrootd
-- xrootd.bin (xrootd.bin.bin, xrootd.bin.dev, xrootd.bin.etc, xrootd.bin.man)
-- xrootd.dev (xrootd.dev.bin, xrootd.dev.dev, xrootd.dev.etc, xrootd.dev.man)
-- xrootd.etc (xrootd.etc.bin, xrootd.etc.dev, xrootd.etc.etc, xrootd.etc.man)
-- xrootd.man (xrootd.man.bin, xrootd.man.dev, xrootd.man.etc, xrootd.man.man)
-- xrootd.tests.test-xrdcp
+- bambu-studio
+- bambu-studio.debug
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 25 packages built:
+Error logs: `x86_64-linux`
 
-- gfal2
-- gfal2-util
-- gfal2-util.dist (gfal2-util.dist.dist)
-- gfal2-util.tests.test-copy-dir-xrootd
-- gfal2-util.tests.test-copy-file-xrootd
-- gfal2-util.tests.test-ls-dir-xrootd
-- gfal2.tests.gfal2-dcap
-- gfal2.tests.gfal2-file
-- gfal2.tests.gfal2-http
-- gfal2.tests.gfal2-minimal
-- gfal2.tests.gfal2-mock
-- gfal2.tests.gfal2-sftp
-- gfal2.tests.gfal2-xrootd
-- python312Packages.xrootd
-- python312Packages.xrootd.dist (python312Packages.xrootd.dist.dist)
-- python313Packages.xrootd
-- python313Packages.xrootd.dist (python313Packages.xrootd.dist.dist)
-- python314Packages.xrootd
-- python314Packages.xrootd.dist (python314Packages.xrootd.dist.dist)
-- xrootd
-- xrootd.bin (xrootd.bin.bin, xrootd.bin.dev, xrootd.bin.etc, xrootd.bin.man)
-- xrootd.dev (xrootd.dev.bin, xrootd.dev.dev, xrootd.dev.etc, xrootd.dev.man)
-- xrootd.etc (xrootd.etc.bin, xrootd.etc.dev, xrootd.etc.etc, xrootd.etc.man)
-- xrootd.man (xrootd.man.bin, xrootd.man.dev, xrootd.man.etc, xrootd.man.man)
-- xrootd.tests.test-xrdcp
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 23 packages built:
-
-- gfal2
-- gfal2-util
-- gfal2-util.dist (gfal2-util.dist.dist)
-- gfal2-util.tests.test-copy-dir-xrootd
-- gfal2-util.tests.test-copy-file-xrootd
-- gfal2-util.tests.test-ls-dir-xrootd
-- gfal2.tests.gfal2-file
-- gfal2.tests.gfal2-http
-- gfal2.tests.gfal2-minimal
-- gfal2.tests.gfal2-sftp
-- gfal2.tests.gfal2-xrootd
-- python312Packages.xrootd
-- python312Packages.xrootd.dist (python312Packages.xrootd.dist.dist)
-- python313Packages.xrootd
-- python313Packages.xrootd.dist (python313Packages.xrootd.dist.dist)
-- python314Packages.xrootd
-- python314Packages.xrootd.dist (python314Packages.xrootd.dist.dist)
-- xrootd
-- xrootd.bin (xrootd.bin.bin, xrootd.bin.dev, xrootd.bin.etc, xrootd.bin.man)
-- xrootd.dev (xrootd.dev.bin, xrootd.dev.dev, xrootd.dev.etc, xrootd.dev.man)
-- xrootd.etc (xrootd.etc.bin, xrootd.etc.dev, xrootd.etc.etc, xrootd.etc.man)
-- xrootd.man (xrootd.man.bin, xrootd.man.dev, xrootd.man.etc, xrootd.man.man)
-- xrootd.tests.test-xrdcp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 23 packages built:
-
-- gfal2
-- gfal2-util
-- gfal2-util.dist (gfal2-util.dist.dist)
-- gfal2-util.tests.test-copy-dir-xrootd
-- gfal2-util.tests.test-copy-file-xrootd
-- gfal2-util.tests.test-ls-dir-xrootd
-- gfal2.tests.gfal2-file
-- gfal2.tests.gfal2-http
-- gfal2.tests.gfal2-minimal
-- gfal2.tests.gfal2-sftp
-- gfal2.tests.gfal2-xrootd
-- python312Packages.xrootd
-- python312Packages.xrootd.dist (python312Packages.xrootd.dist.dist)
-- python313Packages.xrootd
-- python313Packages.xrootd.dist (python313Packages.xrootd.dist.dist)
-- python314Packages.xrootd
-- python314Packages.xrootd.dist (python314Packages.xrootd.dist.dist)
-- xrootd
-- xrootd.bin (xrootd.bin.bin, xrootd.bin.dev, xrootd.bin.etc, xrootd.bin.man)
-- xrootd.dev (xrootd.dev.bin, xrootd.dev.dev, xrootd.dev.etc, xrootd.dev.man)
-- xrootd.etc (xrootd.etc.bin, xrootd.etc.dev, xrootd.etc.etc, xrootd.etc.man)
-- xrootd.man (xrootd.man.bin, xrootd.man.dev, xrootd.man.etc, xrootd.man.man)
-- xrootd.tests.test-xrdcp
+bambu-studio
+<pre>In copy constructor &#x27;boost::tuples::cons&lt;HT, TT&gt;::cons(const boost::tuples::cons&lt;HT, TT&gt;&amp;) [with HT = CGAL::Point_3&lt;CGAL::Epick&gt;; TT = boost::tuples::cons&lt;double, boost::tuples::cons&lt;CGAL::Sign, boost::tuples::null_type&gt; &gt;]&#x27;,
+    inlined from &#x27;boost::tuples::tuple&lt;CGAL::Point_3&lt;CGAL::Epick&gt;, double, CGAL::Sign, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type&gt;::tuple(boost::tuples::tuple&lt;CGAL::Point_3&lt;CGAL::Epick&gt;, double, CGAL::Sign, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type&gt;&amp;&amp;)&#x27; at /nix/store/rrqidcq72c8k62sdh9jn42d1jgjm5ji1-boost-1.83.0-dev/include/boost/tuple/detail/tuple_basic.hpp:479:7,
+    inlined from &#x27;CGAL::SphereC3&lt;CGAL::Epick&gt;::SphereC3(CGAL::SphereC3&lt;CGAL::Epick&gt;&amp;&amp;)&#x27; at /nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Cartesian/Sphere_3.h:28:7,
+    inlined from &#x27;CGAL::Sphere_3&lt;CGAL::Epick&gt;::Sphere_3(CGAL::Sphere_3&lt;CGAL::Epick&gt;&amp;&amp;)&#x27; at /nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Sphere_3.h:31:7,
+    inlined from &#x27;constexpr std::pair&lt;_T1, _T2&gt;::pair(_U1&amp;&amp;, _U2&amp;&amp;) [with _U1 = CGAL::Sphere_3&lt;CGAL::Epick&gt;; _U2 = bool; typename std::enable_if&lt;(std::_PCC&lt;true, _T1, _T2&gt;::_MoveConstructiblePair&lt;_U1, _U2&gt;() &amp;&amp; std::_PCC&lt;true, _T1, _T2&gt;::_ImplicitlyMoveConvertiblePair&lt;_U1, _U2&gt;()), bool&gt;::type &lt;anonymous&gt; = true; _T1 = CGAL::Sphere_3&lt;CGAL::Epick&gt;; _T2 = bool]&#x27; at /nix/store/sanx9fg8mry8mq92zhlm5qvb83qlxrlx-gcc-15.2.0/include/c++/15.2.0/bits/stl_pair.h:902:4,
+    inlined from &#x27;constexpr std::pair&lt;typename std::__strip_reference_wrapper&lt;typename std::decay&lt;_Tp&gt;::type&gt;::__type, typename std::__strip_reference_wrapper&lt;typename std::decay&lt;_Tp2&gt;::type&gt;::__type&gt; std::make_pair(_T1&amp;&amp;, _T2&amp;&amp;) [with _T1 = CGAL::Sphere_3&lt;CGAL::Epick&gt;; _T2 = bool]&#x27; at /nix/store/sanx9fg8mry8mq92zhlm5qvb83qlxrlx-gcc-15.2.0/include/c++/15.2.0/bits/stl_pair.h:1169:72,
+    inlined from &#x27;std::pair&lt;CGAL::Sphere_3&lt;CGAL::Epick&gt;, bool&gt; CGAL::Epic_converter&lt;IK&gt;::operator()(const typename IK::Sphere_3&amp;) const [with IK = CGAL::Simple_cartesian&lt;CGAL::Interval_nt&lt;false&gt; &gt;]&#x27; at /nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Epic_converter.h:331:44,
+    inlined from &#x27;CGAL::Static_filtered_predicate&lt;AK, FP, EpicP&gt;::result_type CGAL::Static_filtered_predicate&lt;AK, FP, EpicP&gt;::operator()(const A1&amp;, const A2&amp;) const [with A1 = CGAL::Sphere_3&lt;CGAL::Epeck&gt;; A2 = CGAL::Bbox_3; AK = CGAL::Simple_cartesian&lt;CGAL::Interval_nt&lt;false&gt; &gt;; FP = CGAL::Filtered_predicate&lt;CGAL::CommonKernelFunctors::Do_intersect_3&lt;CGAL::Simple_cartesian&lt;__gmp_expr&lt;__mpq_struct [1], __mpq_struct [1]&gt; &gt; &gt;, CGAL::CommonKernelFunctors::Do_intersect_3&lt;CGAL::Simple_cartesian&lt;CGAL::Interval_nt&lt;false&gt; &gt; &gt;, CGAL::Exact_converter&lt;CGAL::Epeck, CGAL::Simple_cartesian&lt;__gmp_expr&lt;__mpq_struct [1], __mpq_struct [1]&gt; &gt; &gt;, CGAL::Approx_converter&lt;CGAL::Epeck, CGAL::Simple_cartesian&lt;CGAL::Interval_nt&lt;false&gt; &gt; &gt;, true&gt;; EpicP = CGAL::internal::Static_filters_predicates::Do_intersect_3&lt;CGAL::Filtered_kernel_base&lt;CGAL::Type_equality_wrapper&lt;CGAL::Cartesian_base_no_ref_count&lt;double, CGAL::Epick&gt;, CGAL::Epick&gt; &gt;, CGAL::internal::Static_filters&lt;CGAL::Filtered_kernel_base&lt;CGAL::Type_equality_wrapper&lt;CGAL::Cartesian_base_no_ref_count&lt;double, CGAL::Epick&gt;, CGAL::Epick&gt; &gt; &gt; &gt;]&#x27; at /nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Static_filtered_predicate.h:44:10,
+    inlined from &#x27;CGAL::Comparison_result CGAL::AABB_traits&lt;GeomTraits, AABBPrimitive, BboxMap&gt;::Compare_distance::operator()(const Point&amp;, const CGAL::AABB_traits&lt;GeomTraits, AABBPrimitive, BboxMap&gt;::Bounding_box&amp;, const Point&amp;, CGAL::Tag_false) const [with GeomTraits = CGAL::Epeck; AABBPrimitive = CGAL::AABB_triangle_primitive&lt;CGAL::Epeck, __gnu_cxx::__normal_iterator&lt;CGAL::Triangle_3&lt;CGAL::Epeck&gt;*, std::vector&lt;CGAL::Triangle_3&lt;CGAL::Epeck&gt; &gt; &gt; &gt;; BboxMap = CGAL::Default]&#x27; at /nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/AABB_traits.h:420:11:
+/nix/store/rrqidcq72c8k62sdh9jn42d1jgjm5ji1-boost-1.83.0-dev/include/boost/tuple/detail/tuple_basic.hpp:314:27: warning: &#x27;&lt;unnamed&gt;.CGAL::Sphere_3&lt;CGAL::Epick&gt;::&lt;unnamed&gt;.CGAL::SphereC3&lt;CGAL::Epick&gt;::base.boost::tuples::tuple&lt;CGAL::Point_3&lt;CGAL::Epick&gt;, double, CGAL::Sign, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type&gt;::&lt;unnamed&gt;.boost::tuples::cons&lt;CGAL::Point_3&lt;CGAL::Epick&gt;, boost::tuples::cons&lt;double, boost::tuples::cons&lt;CGAL::Sign, boost::tuples::null_type&gt; &gt; &gt;::head&#x27; may be used uninitialized [-Wmaybe-uninitialized]
+  314 |   cons( const cons&amp; u ) : head(u.head), tail(u.tail) {}
+      |                           ^~~~~~~~~~~~
+In file included from /nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Static_filtered_predicate.h:15,
+                 from /nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Lazy_kernel.h:18,
+                 from /nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Exact_predicates_exact_constructions_kernel.h:27:
+/nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Epic_converter.h: In function &#x27;CGAL::Comparison_result CGAL::AABB_traits&lt;GeomTraits, AABBPrimitive, BboxMap&gt;::Compare_distance::operator()(const Point&amp;, const CGAL::AABB_traits&lt;GeomTraits, AABBPrimitive, BboxMap&gt;::Bounding_box&amp;, const Point&amp;, CGAL::Tag_false) const [with GeomTraits = CGAL::Epeck; AABBPrimitive = CGAL::AABB_triangle_primitive&lt;CGAL::Epeck, __gnu_cxx::__normal_iterator&lt;CGAL::Triangle_3&lt;CGAL::Epeck&gt;*, std::vector&lt;CGAL::Triangle_3&lt;CGAL::Epeck&gt; &gt; &gt; &gt;; BboxMap = CGAL::Default]&#x27;:
+/nix/store/2f2v3gb2ai0vc5gqiiqf8s8h9p5a0iab-cgal-5.6.3/include/CGAL/Epic_converter.h:331:27: note: &#x27;&lt;anonymous&gt;&#x27; declared here
+  331 |     return std::make_pair(Sphere_3(), false);
+      |                           ^~~~~~~~~~
+ninja: build stopped: subcommand failed.</pre>
