@@ -1,112 +1,210 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python313Packages.pipx
-Date: Wed, 20 May 2026 17:36:47 +0000
-Message-ID: <522307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmux: 3.6a -> 3.7
+Date: Wed, 20 May 2026 17:37:09 +0000
+Message-ID: <522296.c4500960396@nixpkgs.nixlore.dev>
+In-Reply-To: <522296@nixpkgs.nixlore.dev>
+References: <522296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522307
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522296#issuecomment-4500960396
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 522296`
+Commit: [`7623d780d7e4735b244070d933449ad7ff86a70d`](https://github.com/NixOS/nixpkgs/commit/7623d780d7e4735b244070d933449ad7ff86a70d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7623d780d7e4735b244070d933449ad7ff86a70d..pull/522296/head))
+Merge: [`5d5a23b2876ace792ee6452230be50b9134791c0`](https://github.com/NixOS/nixpkgs/commit/5d5a23b2876ace792ee6452230be50b9134791c0)
 
-try and build current version of  the package
-Build will fail in check stage
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/26176906047
 
-Hydra lookup is timing out.
+---
+### `x86_64-linux`
 
-### Can Hydra reproduce this build failure?
+  :white_check_mark: 30 packages built:
 
-Please select the Hydra Status.
+- airgeddon
+- arsenal
+- arsenal.dist
+- byobu
+- clerk
+- germinal
+- hollywood
+- hostmux
+- overmind
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- python314Packages.libtmux
+- python314Packages.libtmux.dist
+- python314Packages.presenterm-export
+- python314Packages.presenterm-export.dist
+- skim
+- skim.man
+- skim.vim
+- tmpi
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- tmuxp
+- tmuxp.dist
+- vimPlugins.skim
+- wemux
 
-### Link to Hydra build job
+---
+### `aarch64-linux`
 
-_No response_
+  :white_check_mark: 30 packages built:
 
-### Relevant log output
-```console
-564     def test_parse_specifier_for_metadata(package_spec_in, package_or_url_correct, valid_spec, monkeypatch, root):
-565         monkeypatch.chdir(root)
-566         if valid_spec:
-567             package_or_url = parse_specifier_for_metadata(package_spec_in)
-568 >           assert package_or_url == package_or_url_correct
-569 E           AssertionError: assert 'my-project[c...myproject.git' == 'my-project[c...myproject.git'
-570 E
-571 E             - my-project[cli]@ git+ssh://git@bitbucket.org/my-company/myproject.git
-572 E             + my-project[cli] @ git+ssh://git@bitbucket.org/my-company/myproject.git
-573 E             ?                +
-574
-575 tests/test_package_specifier.py:118: AssertionError
-576 ----------------------------- Captured stderr call -----------------------------
-577 pipx >(_parsed_package_to_package_or_url:119): ⚠  Ignoring environment markers (python_version < "3.8") in package
-578     specification. Use pipx options to specify this type of information.
-579 pipx >(_parsed_package_to_package_or_url:139): cleaned package spec: my-project[cli] @ git+ssh://git@bitbucket.org/my-company/myproject.git
-580 ------------------------------ Captured log call -------------------------------
-581 WARNING  pipx.package_specifier:package_specifier.py:119 ⚠  Ignoring environment markers (python_version < "3.8") in package
-582     specification. Use pipx options to specify this type of information.
-583 INFO     pipx.package_specifier:package_specifier.py:139 cleaned package spec: my-project[cli] @ git+ssh://git@bitbucket.org/my-company/myproject.git
-584 =========================== short test summary info ============================
-585 SKIPPED [2] tests/test_interpreter.py:23: Looks for Python.exe
-586 SKIPPED [2] tests/test_interpreter.py:41: Looks for Python.exe
-587 SKIPPED [2] tests/test_interpreter.py:59: Looks for Python.exe
-588 FAILED tests/test_package_specifier.py::test_fix_package_name[nox@https://github.com/ambv/black/archive/18.9b0.zip-black-black@ https://github.com/ambv/b>
-589 FAILED tests/test_package_specifier.py::test_fix_package_name[nox[extra]@https://github.com/ambv/black/archive/18.9b0.zip-black-black[extra]@ https://git>
-590 FAILED tests/test_package_specifier.py::test_parse_specifier_for_metadata[nox@git+https://github.com/cs01/nox.git@5ea70723e9e6-nox@ git+https://github.co>
-591 FAILED tests/test_package_specifier.py::test_parse_specifier_for_metadata[black@https://github.com/ambv/black/archive/18.9b0.zip-black@ https://github.co>
-592 FAILED tests/test_package_specifier.py::test_parse_specifier_for_metadata[black @ https://github.com/ambv/black/archive/18.9b0.zip-black@ https://github.>
-593 FAILED tests/test_package_specifier.py::test_parse_specifier_for_metadata[black[extra] @ https://github.com/ambv/black/archive/18.9b0.zip-black[extra]@ h>
-594 FAILED tests/test_package_specifier.py::test_parse_specifier_for_metadata[my-project[cli] @ git+ssh://git@bitbucket.org/my-company/myproject.git ; python>
-595 =========== 7 failed, 78 passed, 6 skipped, 265 deselected in 11.09s ===========
-```
-### Additional context
+- airgeddon
+- arsenal
+- arsenal.dist
+- byobu
+- clerk
+- germinal
+- hollywood
+- hostmux
+- overmind
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- python314Packages.libtmux
+- python314Packages.libtmux.dist
+- python314Packages.presenterm-export
+- python314Packages.presenterm-export.dist
+- skim
+- skim.man
+- skim.vim
+- tmpi
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- tmuxp
+- tmuxp.dist
+- vimPlugins.skim
+- wemux
 
-some of the tests of the package seem to fail
+---
+### `x86_64-darwin` (sandbox = relaxed)
 
-### System metadata
+  :white_check_mark: 26 packages built:
 
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.9, NixOS, 26.05 (Yarara), 26.05.20260520.d99b013`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.2
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/julia/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/julia/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/julia/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/julia/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/julia/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/dkg15fqgldf1fl0asczs6fkh6yp72fxl-lix-2.94.2/share`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/store/4rg99msfmkk9gppakagpgkzcixwg7yxq-source`
+- arsenal
+- arsenal.dist
+- byobu
+- germinal
+- hostmux
+- overmind
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- python314Packages.libtmux
+- python314Packages.libtmux.dist
+- python314Packages.presenterm-export
+- python314Packages.presenterm-export.dist
+- skim
+- skim.man
+- skim.vim
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- tmuxp
+- tmuxp.dist
+- vimPlugins.skim
+- wemux
 
-### Notify maintainers
+---
+### `aarch64-darwin` (sandbox = relaxed)
 
-@yshym
+  :x: 12 packages failed to build:
+
+- arsenal
+- arsenal.dist
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- python314Packages.libtmux
+- python314Packages.libtmux.dist
+- python314Packages.presenterm-export
+- python314Packages.presenterm-export.dist
+- tmuxp
+- tmuxp.dist
+
+  :white_check_mark: 14 packages built:
+
+- byobu
+- germinal
+- hostmux
+- overmind
+- skim
+- skim.man
+- skim.vim
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- vimPlugins.skim
+- wemux
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-darwin`
 
-### I assert that this issue is relevant for Nixpkgs
+python313Packages.libtmux
+<pre>        window     = Window(@2 2:window_with_environment, Session($1 libtmux_yxa3eiwn))
+_____________ test_new_window_with_environment[multiple_env_vars] ______________
+tests/test_session.py:343: in test_new_window_with_environment
+    assert pane.capture_pane()[-2] == v
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   IndexError: list index out of range
+        env        = &#x27;/nix/store/y0ha8v4gh5vnwwmp2r0msfbdlvgwv2np-coreutils-9.11/bin/env&#x27;
+        environment = {&#x27;ENV_VAR_1&#x27;: &#x27;window_1&#x27;, &#x27;ENV_VAR_2&#x27;: &#x27;window_2&#x27;}
+        k          = &#x27;ENV_VAR_1&#x27;
+        pane       = Pane(%2 Window(@2 2:window_with_environment, Session($1 libtmux_xb31fa9i)))
+        session    = Session($1 libtmux_xb31fa9i)
+        test_id    = &#x27;multiple_env_vars&#x27;
+        v          = &#x27;window_1&#x27;
+        window     = Window(@2 2:window_with_environment, Session($1 libtmux_xb31fa9i))
+=========================== short test summary info ============================
+FAILED tests/test_pane.py::test_capture_pane - AssertionError: assert &#x27;&#x27; == &#x27;$&#x27;
+FAILED tests/test_pane.py::test_capture_pane_end - AssertionError: assert &#x27;&#x27; == &#x27;$&#x27;
+FAILED tests/test_session.py::test_new_window_with_environment[single_env_var] - AssertionError: assert &#x27;$ window&#x27; == &#x27;window&#x27;
+FAILED tests/test_session.py::test_new_window_with_environment[multiple_env_vars] - IndexError: list index out of range
+======= 4 failed, 618 passed, 3 deselected, 8 rerun in 67.31s (0:01:07) ========</pre>
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/522307
+python314Packages.libtmux
+<pre>        window     = Window(@2 2:window_with_environment, Session($1 libtmux_vd4ngfum))
+_____________ test_new_window_with_environment[multiple_env_vars] ______________
+tests/test_session.py:343: in test_new_window_with_environment
+    assert pane.capture_pane()[-2] == v
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   IndexError: list index out of range
+        env        = &#x27;/nix/store/y0ha8v4gh5vnwwmp2r0msfbdlvgwv2np-coreutils-9.11/bin/env&#x27;
+        environment = {&#x27;ENV_VAR_1&#x27;: &#x27;window_1&#x27;, &#x27;ENV_VAR_2&#x27;: &#x27;window_2&#x27;}
+        k          = &#x27;ENV_VAR_1&#x27;
+        pane       = Pane(%2 Window(@2 2:window_with_environment, Session($1 libtmux_ak4j7o93)))
+        session    = Session($1 libtmux_ak4j7o93)
+        test_id    = &#x27;multiple_env_vars&#x27;
+        v          = &#x27;window_1&#x27;
+        window     = Window(@2 2:window_with_environment, Session($1 libtmux_ak4j7o93))
+=========================== short test summary info ============================
+FAILED tests/test_pane.py::test_capture_pane - AssertionError: assert &#x27;&#x27; == &#x27;$&#x27;
+FAILED tests/test_pane.py::test_capture_pane_end - AssertionError: assert &#x27;&#x27; == &#x27;$&#x27;
+FAILED tests/test_session.py::test_new_window_with_environment[single_env_var] - AssertionError: assert &#x27;$ window&#x27; == &#x27;window&#x27;
+FAILED tests/test_session.py::test_new_window_with_environment[multiple_env_vars] - IndexError: list index out of range
+======= 4 failed, 618 passed, 3 deselected, 8 rerun in 70.46s (0:01:10) ========</pre>
