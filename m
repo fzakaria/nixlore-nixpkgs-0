@@ -1,15 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.29.3 -> 1.29.4
-Date: Wed, 20 May 2026 18:25:40 +0000
-Message-ID: <522323.c4501398337@nixpkgs.nixlore.dev>
-In-Reply-To: <522323@nixpkgs.nixlore.dev>
-References: <522323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpantom-lsp: 0.7.0 -> 0.8.0
+Date: Wed, 20 May 2026 18:28:20 +0000
+Message-ID: <522312.c4501424117@nixpkgs.nixlore.dev>
+In-Reply-To: <522312@nixpkgs.nixlore.dev>
+References: <522312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522323#issuecomment-4501398337
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522312#issuecomment-4501424117
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+We don't want to backport this to the staging-26.05 branch. If this PR is not merged before the branchoff (Sunday) we can instead backport to release-26.05 when it exists
