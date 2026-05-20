@@ -1,17 +1,17 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: dealing with PyQt6 6.11
-Date: Wed, 20 May 2026 09:48:56 +0000
-Message-ID: <522183.c4496967868@nixpkgs.nixlore.dev>
-In-Reply-To: <522183@nixpkgs.nixlore.dev>
-References: <522183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.5.6 -> 2026.5.12
+Date: Wed, 20 May 2026 09:53:00 +0000
+Message-ID: <522153.r4327267113@nixpkgs.nixlore.dev>
+In-Reply-To: <522153@nixpkgs.nixlore.dev>
+References: <522153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522183#issuecomment-4496967868
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522153#pullrequestreview-4327267113
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay let me compile and check if `nix run github:NixOS/nixpkgs/staging-next#krita` works for me or not.
+Approved.
 
-If it doesn't work, I will check if https://invent.kde.org/graphics/krita/-/commit/f6d70406.patch helps (found in arch linux PKGBUILD)
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
