@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: 2.9.6 -> 2.10.0
-Date: Wed, 20 May 2026 01:30:53 +0000
-Message-ID: <521899.merged.1779240653@nixpkgs.nixlore.dev>
-In-Reply-To: <521899@nixpkgs.nixlore.dev>
-References: <521899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-opnsense-exporter: 0.0.14 -> 0.0.15
+Date: Wed, 20 May 2026 02:24:49 +0000
+Message-ID: <521829.r4324763856@nixpkgs.nixlore.dev>
+In-Reply-To: <521829@nixpkgs.nixlore.dev>
+References: <521829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521899
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521829#pullrequestreview-4324763856
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a16c3a23c9594ee22f5d64346fd09144262939c6.
+Approved.
+
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
