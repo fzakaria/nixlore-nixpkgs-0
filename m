@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/merge: disallow committers from using merge bot
-Date: Sat, 16 May 2026 00:30:15 +0000
-Message-ID: <464170.closed.1778891415@nixpkgs.nixlore.dev>
-In-Reply-To: <464170@nixpkgs.nixlore.dev>
-References: <464170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhanko: 0.31.0 -> 0.32.0
+Date: Wed, 20 May 2026 07:23:41 +0000
+Message-ID: <464443.closed.1779261821@nixpkgs.nixlore.dev>
+In-Reply-To: <464443@nixpkgs.nixlore.dev>
+References: <464443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464170
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464443
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
