@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: bun segfaults in wsl2
-Date: Wed, 20 May 2026 22:43:14 +0000
-Message-ID: <520383.c4503236609@nixpkgs.nixlore.dev>
-In-Reply-To: <520383@nixpkgs.nixlore.dev>
-References: <520383@nixpkgs.nixlore.dev>
+Subject: Re: inkscape: save as does not work
+Date: Wed, 20 May 2026 22:46:46 +0000
+Message-ID: <520290.c4503256568@nixpkgs.nixlore.dev>
+In-Reply-To: <520290@nixpkgs.nixlore.dev>
+References: <520290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520383#issuecomment-4503236609
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520290#issuecomment-4503256568
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin is also good:
-
-https://github.com/user-attachments/assets/442076f5-784a-4767-b534-2a654508597c
-
-https://github.com/user-attachments/assets/239cb989-0391-4581-ab4f-d114019d707a
+That's how it's formatted when copied from https://search.nixos.org/.
