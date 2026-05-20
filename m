@@ -1,56 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.renault-api: 0.5.8 -> 0.5.9
-Date: Wed, 20 May 2026 16:39:08 +0000
-Message-ID: <522206.c4500549284@nixpkgs.nixlore.dev>
-In-Reply-To: <522206@nixpkgs.nixlore.dev>
-References: <522206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 1.2.6 -> 1.3.5
+Date: Wed, 20 May 2026 16:43:38 +0000
+Message-ID: <522294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522206#issuecomment-4500549284
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522294
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- https://github.com/zed-industries/zed/releases/tag/v1.2.7
+- https://github.com/zed-industries/zed/releases/tag/v1.3.5
 
-Command: `nixpkgs-review pr 522206`
-Commit: `bc514d5137a51c3eef856e488ce9f872e333824e`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. (Currently running: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/26176658689)
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.home-assistant-components.renault
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.renault-api
-- python314Packages.renault-api
-
----
-
-tests.home-assistant-components.renault
-<pre>tests/components/renault/test_number.py .........                        [ 65%]
-tests/components/renault/test_select.py ......                           [ 71%]
-tests/components/renault/test_sensor.py ..................               [ 88%]
-tests/components/renault/test_services.py ............                   [100%]
-
-=============================== warnings summary ===============================
-homeassistant/runner.py:176
-  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
-    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
-
-tests/conftest.py:156
-  /build/source/tests/conftest.py:156: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-400 snapshots passed. 12 snapshots unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-======================= 104 passed, 2 warnings in 4.16s ========================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/522294
+base-commit: 23948bc5bed5b6c234e19806b7dd9cfbe356161e
