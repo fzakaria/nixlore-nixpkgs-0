@@ -1,15 +1,19 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "erooke" <erooke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome2.gtksourceview: fix Darwin build
-Date: Wed, 20 May 2026 02:31:25 +0000
-Message-ID: <521903.c4493987124@nixpkgs.nixlore.dev>
-In-Reply-To: <521903@nixpkgs.nixlore.dev>
-References: <521903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytask: 0.5.8 -> 0.6.0
+Date: Wed, 20 May 2026 02:56:41 +0000
+Message-ID: <521576.r4324853527@nixpkgs.nixlore.dev>
+In-Reply-To: <521576@nixpkgs.nixlore.dev>
+References: <521576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521903#issuecomment-4493987124
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521576#pullrequestreview-4324853527
+X-GitHub-Login: erooke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 sounds good: #522127
+Approved.
+
+Lgtm
+
+Reviewed-by: erooke <erooke@users.noreply.github.com>
