@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: mark broken on darwin
-Date: Wed, 20 May 2026 07:53:20 +0000
-Message-ID: <520984.merged.1779263600@nixpkgs.nixlore.dev>
-In-Reply-To: <520984@nixpkgs.nixlore.dev>
-References: <520984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipit: drop
+Date: Wed, 20 May 2026 07:57:04 +0000
+Message-ID: <520970.merged.1779263824@nixpkgs.nixlore.dev>
+In-Reply-To: <520970@nixpkgs.nixlore.dev>
+References: <520970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520970
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 998d169a05972f6c84cd25d744552d470d02f4c6.
+Merged into master as dd210a2cd3458ef305d0f81622309f23931eb2f6.
