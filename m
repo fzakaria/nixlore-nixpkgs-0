@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] debian-devscripts: Add missing dependencies
-Date: Wed, 20 May 2026 05:58:09 +0000
-Message-ID: <511906.c4494984487@nixpkgs.nixlore.dev>
-In-Reply-To: <511906@nixpkgs.nixlore.dev>
-References: <511906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] veila: init at 0.4.0
+Date: Wed, 20 May 2026 12:54:29 +0000
+Message-ID: <511803.c4498592758@nixpkgs.nixlore.dev>
+In-Reply-To: <511803@nixpkgs.nixlore.dev>
+References: <511803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511906#issuecomment-4494984487
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511803#issuecomment-4498592758
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah no, we can't do that for the same reason.  I somehow missed that the MR hasn't been merged yet.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6940
