@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.chardet: 5.2.0 -> 6.0.0.post1
-Date: Wed, 20 May 2026 21:25:08 +0000
-Message-ID: <522321.c4502767362@nixpkgs.nixlore.dev>
-In-Reply-To: <522321@nixpkgs.nixlore.dev>
-References: <522321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.5.3 -> 2.5.4
+Date: Wed, 20 May 2026 21:25:23 +0000
+Message-ID: <522303.r4332358840@nixpkgs.nixlore.dev>
+In-Reply-To: <522303@nixpkgs.nixlore.dev>
+References: <522303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522321#issuecomment-4502767362
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522303#pullrequestreview-4332358840
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ahhh, here comes the sloppy rewrite.
+Approved.
 
-No, the rewrite starts with v7.
+Reviewed-by: brianmay <brianmay@users.noreply.github.com>
