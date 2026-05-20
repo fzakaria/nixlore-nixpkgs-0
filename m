@@ -1,53 +1,56 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ggz_base_libs: fix build with gcc 15
-Date: Wed, 20 May 2026 15:16:06 +0000
-Message-ID: <522271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ggz_base_libs: fix build with gcc 15
+Date: Wed, 20 May 2026 15:16:07 +0000
+Message-ID: <522271.patch.dc021bba670c@nixpkgs.nixlore.dev>
+In-Reply-To: <522271@nixpkgs.nixlore.dev>
+References: <522271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522271/commits/dc021bba670c4be2143cb22c6f50709e3a856668
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/326977461)](https://hydra.nixos.org/build/326977461)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522271
-base-commit: 2a8a552c756d6996e383762a655a883fc0bd7921
+ pkgs/by-name/gg/ggz_base_libs/package.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gg/ggz_base_libs/package.nix b/pkgs/by-name/gg/ggz_base_libs/package.nix
+index c786301280d5..3defb98d7796 100644
+--- a/pkgs/by-name/gg/ggz_base_libs/package.nix
++++ b/pkgs/by-name/gg/ggz_base_libs/package.nix
+@@ -14,9 +14,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://mirrors.ibiblio.org/pub/mirrors/ggzgamingzone/ggz/snapshots/ggz-base-libs-snapshot-${finalAttrs.version}.tar.gz";
+-    sha256 = "1cw1vg0fbj36zyggnzidx9cbjwfc1yr4zqmsipxnvns7xa2awbdk";
++    hash = "sha256-sy2uhOpH2237jbriT7IPzHG5WOotfvue/2bI5cDbgbM=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace configure \
++      --replace-fail "/usr/local/ssl/include" "${openssl.dev}/include" \
++      --replace-fail "/usr/local/ssl/lib" "${lib.getLib openssl}/lib"
++  '';
++
+   nativeBuildInputs = [ intltool ];
+   buildInputs = [
+     openssl
+@@ -24,11 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+     libgcrypt
+   ];
+ 
+-  patchPhase = ''
+-    substituteInPlace configure \
+-      --replace "/usr/local/ssl/include" "${openssl.dev}/include" \
+-      --replace "/usr/local/ssl/lib" "${lib.getLib openssl}/lib"
+-  '';
++  # gcc 15 errors on incompatible-pointer-types (ggz_tls_openssl.c OPENSSL_sk_* casts) and implicit-function-declaration (configure C99 VLA probe).
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=incompatible-pointer-types"
++    "-Wno-error=implicit-function-declaration"
++  ];
+ 
+   configureFlags = [
+     "--with-tls"
