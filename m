@@ -1,19 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL_compat: rename to it's real name, remove underscore, remove capitals
-Date: Wed, 20 May 2026 10:38:09 +0000
-Message-ID: <522006.c4497488906@nixpkgs.nixlore.dev>
-In-Reply-To: <522006@nixpkgs.nixlore.dev>
-References: <522006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/92] vimPlugins.{BufOnly-vim, caw-vim, colorizer, Colour-Sampler-Pack, ...}: override license
+Date: Wed, 20 May 2026 11:09:30 +0000
+Message-ID: <522003.c4497735539@nixpkgs.nixlore.dev>
+In-Reply-To: <522003@nixpkgs.nixlore.dev>
+References: <522003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522006#issuecomment-4497488906
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003#issuecomment-4497735539
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to be honest, i don't quite see the need to rush. We can't merge this before branch-off anymore, unless the alias is non-warning in 26.05 (i.e. the alias is in `all-packages.nix`).
+> It seems that nixpkgs hasn't a version od bsd-3-clause. It does have a modified version. (i used this command to check `nix eval nixpkgs#lib.licenses --apply 'ls: builtins.attrValues ls' --json | jq -r '.[].shortName' | sort -u | fzf`)
 
-The only concern i would have is potential merge conflicts on backports from master to 26.05, which would be alleviated by an alias in `all-packages.nix` until branch-off (and then a warning alias on unstable). I am not sure whether we are actually allowed to put new alias entries into `all-packages.nix` though.
+`BSD-3-Clause` SPDX License ID corresponds to `lib.licenses.bsd3`:
 
-Also fyi, CI is failing currently
+https://github.com/NixOS/nixpkgs/blob/6a7a7fd161fe3f27a9a80b5bdca50ea032f44b2d/lib/licenses/licenses.nix#L251-L254
