@@ -1,15 +1,53 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "igorcafe" <igorcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppsspp: 1.20.3 -> 1.20.4
-Date: Wed, 20 May 2026 14:39:10 +0000
-Message-ID: <520915.merged.1779287950@nixpkgs.nixlore.dev>
-In-Reply-To: <520915@nixpkgs.nixlore.dev>
-References: <520915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ryubing-canary: init at 1.3.309
+Date: Wed, 20 May 2026 14:44:51 +0000
+Message-ID: <520808.c4499549895@nixpkgs.nixlore.dev>
+In-Reply-To: <520808@nixpkgs.nixlore.dev>
+References: <520808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520915
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520808#issuecomment-4499549895
+X-GitHub-Login: igorcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22dcc7e4821c231607aacd682b035f29fabc2f8f.
+Build is failing here
+
+```shell
+$ nix run github:nixos/nixpkgs/pull/520808/head#ryubing-canary
+```
+
+```
+error: Cannot build '/nix/store/1872fmi37bfp5kd1md6n315hrxsrf6v8-ryubing-canary-1.3.287.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287
+       Last 25 log lines:
+       >   Ryujinx.Horizon.Generators -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       >   Ryujinx.Graphics.Vulkan -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       >   Spv.Generator -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       >   Ryujinx.UI.LocaleGenerator -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       >   Ryujinx.Horizon.Common -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       >   Ryujinx.Horizon -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       >   Ryujinx.Horizon.Kernel.Generators -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       >   Ryujinx.HLE.Generators -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       >   Ryujinx.SDL3.Common -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
+       > Finished dotnetInstallHook
+       > Running phase: gappsWrapperArgsHook
+       > Running phase: dropIconThemeCache
+       > Running phase: dotnetFixupPhase
+       >
+       > Builder called die: makeWrapper doesn't understand the arg --set SDL_VIDEODRIVER x11
+       > Backtrace:
+       > 195 makeShellWrapper /nix/store/rrzkvxiy2pa3v4bm5n6y6hlx9m731bmc-make-shell-wrapper-hook/nix-support/setup-hook
+       > 39 makeWrapper /nix/store/rrzkvxiy2pa3v4bm5n6y6hlx9m731bmc-make-shell-wrapper-hook/nix-support/setup-hook
+       > 286 wrapDotnetProgram /nix/store/in32gkyx8angdkbw1b0ycnpm8q8jvfil-dotnet-hook/nix-support/setup-hook
+       > 311 dotnetFixupPhase /nix/store/in32gkyx8angdkbw1b0ycnpm8q8jvfil-dotnet-hook/nix-support/setup-hook
+       > 1765 runPhase /nix/store/74ma22y9kdxjvvrrgz3q1dqnm8r4d99d-stdenv-linux/setup
+       > 1820 genericBuild /nix/store/74ma22y9kdxjvvrrgz3q1dqnm8r4d99d-stdenv-linux/setup
+       > 1 source /nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh
+       > 3 main /nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh
+```
+
+[ryubing-canary.log](https://github.com/user-attachments/files/28063375/ryubing-canary.log)
