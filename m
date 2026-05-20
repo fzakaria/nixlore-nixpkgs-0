@@ -1,31 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: only link initrd when enabled
-Date: Wed, 20 May 2026 00:18:37 +0000
-Message-ID: <517546.c4493327765@nixpkgs.nixlore.dev>
-In-Reply-To: <517546@nixpkgs.nixlore.dev>
-References: <517546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/kernel: support empty-string values via `lib.kernel.freeform ""`
+Date: Wed, 20 May 2026 03:09:00 +0000
+Message-ID: <517382.rc3270996709@nixpkgs.nixlore.dev>
+In-Reply-To: <517382.rc3259996384@nixpkgs.nixlore.dev>
+References: <517382@nixpkgs.nixlore.dev> <517382.rc3259996384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517546#issuecomment-4493327765
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517382#discussion_r3270996709
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure there needs to be much more semantics than: if a specific value for an initrd is set, copy it, always.
+> diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
+> @@ -131,6 +141,33 @@ sub runConfig {
+> [...]
+> +    my @lines = <$in>;
+> +    close $in;
+> +    my %seen;
+> +    for my $line (@lines) {
+> +        if ($line =~ /^(?:# )?CONFIG_([A-Za-z0-9_]+)\b/ && exists $emptyStringAnswers{$1}) {
+> +            $line = "CONFIG_$1=\"\"\n";
+> +            $seen{$1} = 1;
+> +        }
 
-So I'm thinking broadly:
-
- - Move the `initrdPath` value out of the `let ... in` bind as its own option.
- - The value can be set by any builder that sets the initrd.
- - The in-tree builders set that option, naturally enabling it.
- - Copying the initrd can then happen when the value is set, wherever the value comes from.
-
-Unless I'm missing something...
-
-
-... though with that said, I'm not thinking about the `config.system.build.initialRamdisk`/`initrdFile` options, and *those* are basically the main issue: it's what I described as a poorly defined interface.
-
-For consumers of that interface, as long as the option defining the `initrdPath` configures it, it should be fine. But anyone *setting* those values might be in for a breakage.
-
-I don't know what the state of the `systemd.build` bag of values is, with regard to making the values well-defined. Maybe it makes sense to make those the interface for the initrd file, rather than a new option. Otherwise, whatever is done *probably* should ensure that they are properly warning for deprecation/erroring with instruction to use the new interface.
+Pushed a fixup that does that. `make config` now writes the sentinel into `.config` for us, and a single `s/\Q$emptyStringSentinel\E//g` pass over `.config` and `include/config/auto.conf` strips it. Dropped the per-entry rewrite and the `%emptyStringAnswers` bookkeeping.
