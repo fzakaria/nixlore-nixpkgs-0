@@ -1,27 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: on darwin
-Date: Wed, 20 May 2026 22:01:29 +0000
-Message-ID: <521960.rc3277448264@nixpkgs.nixlore.dev>
-In-Reply-To: <521960.patch.73164ed021c5@nixpkgs.nixlore.dev>
-References: <521960@nixpkgs.nixlore.dev> <521960.patch.73164ed021c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Contracts for file backups
+Date: Wed, 20 May 2026 22:23:35 +0000
+Message-ID: <522054.rc3277536881@nixpkgs.nixlore.dev>
+In-Reply-To: <522054.rc3277368600@nixpkgs.nixlore.dev>
+References: <522054@nixpkgs.nixlore.dev> <522054.rc3277368600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#discussion_r3277448264
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522054#discussion_r3277536881
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
-> @@ -54,25 +57,61 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -423,7 +473,11 @@ in
 > [...]
-> -    let
-> -      items = lib.concatMapStringsSep " " (x: "-rpath ${lib.getLib x}/lib") sharedLibs;
-> -    in
-> -    ''
-> -      export NIX_LDFLAGS="$NIX_LDFLAGS ${items}"
-> -    '';
-> +  preConfigure = lib.optionalString stdenv.isDarwin ''
-> +    # Homebrew is not available in the Nix sandbox; strip it so the configure
+>              paths = lib.mkOption {
+>                type = with lib.types; nullOr (coercedTo str lib.singleton (listOf str));
+> -              default = null;
+> +              default =
+> +                if config.fileBackupContract == null then
+> +                  null
+> +                else
+> +                  config.fileBackupContract.input.sourceDirectories;
 
-I'm a bit confused by this part. This is a nixpkgs build and PATH is controlled. Why would we end up with homebrew in there at all?
+in the falsy case the suggestion returns empty list rather than null, which as per the declared type i'm not sure is intended here
