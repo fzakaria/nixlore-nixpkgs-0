@@ -1,60 +1,46 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-auditable: add nix-update-script
-Date: Wed, 20 May 2026 19:43:44 +0000
-Message-ID: <522350.patch.5cd317d2dab4@nixpkgs.nixlore.dev>
-In-Reply-To: <522350@nixpkgs.nixlore.dev>
-References: <522350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.2.6 -> 1.3.5
+Date: Wed, 20 May 2026 19:44:21 +0000
+Message-ID: <522294.c4502026523@nixpkgs.nixlore.dev>
+In-Reply-To: <522294@nixpkgs.nixlore.dev>
+References: <522294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522350/commits/5cd317d2dab4c51471a8603f55ad3728eea811e1
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522294#issuecomment-4502026523
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-auditable/builder.nix | 5 ++++-
- pkgs/by-name/ca/cargo-auditable/package.nix | 2 ++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-auditable/builder.nix b/pkgs/by-name/ca/cargo-auditable/builder.nix
-index 0fa045556116..da652a61fcad 100644
---- a/pkgs/by-name/ca/cargo-auditable/builder.nix
-+++ b/pkgs/by-name/ca/cargo-auditable/builder.nix
-@@ -16,6 +16,7 @@ lib.extendMkDerivation {
-       auditable ? true,
-       hash ? "",
-       cargoHash ? "",
-+      passthru ? { },
-       ...
-     }:
-     {
-@@ -47,7 +48,9 @@ lib.extendMkDerivation {
-         installManPage cargo-auditable/cargo-auditable.1
-       '';
- 
--      passthru.bootstrap = auditable-bootstrap;
-+      passthru = passthru // {
-+        bootstrap = auditable-bootstrap;
-+      };
- 
-       meta = {
-         description = "Tool to make production Rust binaries auditable";
-diff --git a/pkgs/by-name/ca/cargo-auditable/package.nix b/pkgs/by-name/ca/cargo-auditable/package.nix
-index 371169459144..064df430d374 100644
---- a/pkgs/by-name/ca/cargo-auditable/package.nix
-+++ b/pkgs/by-name/ca/cargo-auditable/package.nix
-@@ -2,6 +2,7 @@
-   buildPackages,
-   callPackage,
-   makeRustPlatform,
-+  nix-update-script,
- }:
- let
-   # Need to use the build platform rustc and Cargo so that
-@@ -32,4 +33,5 @@ in
- auditableBuilder {
-   inherit version hash cargoHash;
-   auditable = true;
-+  passthru.updateScript = nix-update-script { };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522294`
+Commit: [`e784b4e8e81c3892c3af81e41ff94f2caa972b5b`](https://github.com/NixOS/nixpkgs/commit/e784b4e8e81c3892c3af81e41ff94f2caa972b5b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e784b4e8e81c3892c3af81e41ff94f2caa972b5b..pull/522294/head))
+Merge: [`cf530c9e562e45878420b1ec0e1e3ddc285daa84`](https://github.com/NixOS/nixpkgs/commit/cf530c9e562e45878420b1ec0e1e3ddc285daa84)
+
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/26176658689
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zed-editor
