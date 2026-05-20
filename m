@@ -1,54 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.chardet: use finalAttrs
-Date: Wed, 20 May 2026 18:06:37 +0000
-Message-ID: <522321.patch.9dfc99b8d876@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.httpx: skip tests broken by chardet v6
+Date: Wed, 20 May 2026 18:06:38 +0000
+Message-ID: <522321.patch.1e0590976310@nixpkgs.nixlore.dev>
 In-Reply-To: <522321@nixpkgs.nixlore.dev>
 References: <522321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522321/commits/9dfc99b8d876daacfb34786a0af0ebcd3097e2c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522321/commits/1e0590976310901b97d40324705d71746d9b63bd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chardet/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/httpx/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/chardet/default.nix b/pkgs/development/python-modules/chardet/default.nix
-index 7e0b2344d250..1e6bf432037e 100644
---- a/pkgs/development/python-modules/chardet/default.nix
-+++ b/pkgs/development/python-modules/chardet/default.nix
-@@ -10,7 +10,7 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index 2b146d05b658..a5e66abfcd68 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -96,6 +96,10 @@ buildPythonPackage rec {
+     "test_sync_proxy_close"
+     # ResourceWarning: Async generator 'httpx._content.ByteStream.__aiter__' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up as soon as you're done using it.
+     "test_write_timeout" # trio variant
++    # chardet v6 recognizes the wrong encoding
++    "test_client_decode_text_using_autodetect"
++    "test_client_decode_text_using_explicit_encoding"
++    "test_response_decode_text_using_autodetect"
+   ];
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "chardet";
-   version = "6.0.0.post1";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "chardet";
-     repo = "chardet";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-7G998L4VRvNiGBBNAxPJB27lI2DtL1lTteowUH2NBDk=";
-   };
- 
-@@ -42,11 +42,11 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "chardet" ];
- 
-   meta = {
--    changelog = "https://github.com/chardet/chardet/releases/tag/${src.tag}";
-+    changelog = "https://github.com/chardet/chardet/releases/tag/${finalAttrs.src.tag}";
-     description = "Universal encoding detector";
-     mainProgram = "chardetect";
-     homepage = "https://github.com/chardet/chardet";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = [ ];
-   };
--}
-+})
+   disabledTestPaths = [ "tests/test_main.py" ];
