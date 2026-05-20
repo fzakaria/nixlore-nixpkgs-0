@@ -1,53 +1,47 @@
-From: "igorcafe" <igorcafe@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ryubing-canary: init at 1.3.309
-Date: Wed, 20 May 2026 14:44:51 +0000
-Message-ID: <520808.c4499549895@nixpkgs.nixlore.dev>
-In-Reply-To: <520808@nixpkgs.nixlore.dev>
-References: <520808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] display-managers: use absolute PAM module paths
+Date: Wed, 20 May 2026 15:15:06 +0000
+Message-ID: <520695.r4329802804@nixpkgs.nixlore.dev>
+In-Reply-To: <520695@nixpkgs.nixlore.dev>
+References: <520695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520808#issuecomment-4499549895
-X-GitHub-Login: igorcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520695#pullrequestreview-4329802804
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build is failing here
+Approved.
 
-```shell
-$ nix run github:nixos/nixpkgs/pull/520808/head#ryubing-canary
+I arrived at the same patch in https://github.com/NixOS/nixpkgs/pull/522263 after debugging #513970. Sadly this PR did not mention that issue, so i didn't see it before opening mine...
+
+Tested the nixos tests with:
+```diff
+diff --git a/nixos/tests/ly.nix b/nixos/tests/ly.nix
+index 2d9303308001..74a3e43a0161 100644
+--- a/nixos/tests/ly.nix
++++ b/nixos/tests/ly.nix
+@@ -3,6 +3,7 @@
+ let
+   machineBase = {
+     imports = [ ./common/user-account.nix ];
++    security.apparmor.enable = true;
+     services.displayManager.ly = {
+       enable = true;
+       settings = {
+diff --git a/nixos/tests/plasma6.nix b/nixos/tests/plasma6.nix
+index 330dea78edcf..d535f50a4fdc 100644
+--- a/nixos/tests/plasma6.nix
++++ b/nixos/tests/plasma6.nix
+@@ -13,6 +13,7 @@
+       imports = [ ./common/user-account.nix ];
+       services.xserver.enable = true;
+       services.displayManager.plasma-login-manager.enable = true;
++      security.apparmor.enable = true;
+       # FIXME: this should be testing Wayland
+       services.displayManager.defaultSession = "plasmax11";
+       services.desktopManager.plasma6.enable = true;
 ```
 
-```
-error: Cannot build '/nix/store/1872fmi37bfp5kd1md6n315hrxsrf6v8-ryubing-canary-1.3.287.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287
-       Last 25 log lines:
-       >   Ryujinx.Horizon.Generators -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       >   Ryujinx.Graphics.Vulkan -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       >   Spv.Generator -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       >   Ryujinx.UI.LocaleGenerator -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       >   Ryujinx.Horizon.Common -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       >   Ryujinx.Horizon -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       >   Ryujinx.Horizon.Kernel.Generators -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       >   Ryujinx.HLE.Generators -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       >   Ryujinx.SDL3.Common -> /nix/store/r3zbycjlg957l9hs3jgmn2kqkh90cydh-ryubing-canary-1.3.287/lib/ryubing-canary/
-       > Finished dotnetInstallHook
-       > Running phase: gappsWrapperArgsHook
-       > Running phase: dropIconThemeCache
-       > Running phase: dotnetFixupPhase
-       >
-       > Builder called die: makeWrapper doesn't understand the arg --set SDL_VIDEODRIVER x11
-       > Backtrace:
-       > 195 makeShellWrapper /nix/store/rrzkvxiy2pa3v4bm5n6y6hlx9m731bmc-make-shell-wrapper-hook/nix-support/setup-hook
-       > 39 makeWrapper /nix/store/rrzkvxiy2pa3v4bm5n6y6hlx9m731bmc-make-shell-wrapper-hook/nix-support/setup-hook
-       > 286 wrapDotnetProgram /nix/store/in32gkyx8angdkbw1b0ycnpm8q8jvfil-dotnet-hook/nix-support/setup-hook
-       > 311 dotnetFixupPhase /nix/store/in32gkyx8angdkbw1b0ycnpm8q8jvfil-dotnet-hook/nix-support/setup-hook
-       > 1765 runPhase /nix/store/74ma22y9kdxjvvrrgz3q1dqnm8r4d99d-stdenv-linux/setup
-       > 1820 genericBuild /nix/store/74ma22y9kdxjvvrrgz3q1dqnm8r4d99d-stdenv-linux/setup
-       > 1 source /nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh
-       > 3 main /nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh
-```
-
-[ryubing-canary.log](https://github.com/user-attachments/files/28063375/ryubing-canary.log)
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
