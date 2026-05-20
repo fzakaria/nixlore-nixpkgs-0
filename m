@@ -1,50 +1,52 @@
-From: "Ori" <meow@ori.cat>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidromePlugins.audiomuseai: init at 8
-Date: Wed, 20 May 2026 12:04:05 +0000
-Message-ID: <522214.patch.fe2e008b8812@nixpkgs.nixlore.dev>
-In-Reply-To: <522214@nixpkgs.nixlore.dev>
-References: <522214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-cluster: init at 2.6.3-unstable-2026-03-26
+Date: Wed, 20 May 2026 12:04:30 +0000
+Message-ID: <522208.c4498196317@nixpkgs.nixlore.dev>
+In-Reply-To: <522208@nixpkgs.nixlore.dev>
+References: <522208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522214/commits/fe2e008b8812c1bfa935b3ead94b2a6dee3b01b4
-X-GitHub-Login: Valerie9686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522208#issuecomment-4498196317
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../navidrome/plugins/audiomuseai/package.nix | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix b/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
-new file mode 100644
-index 000000000000..31bf49bff008
---- /dev/null
-+++ b/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  pkgs,
-+  buildNavidromePlugin,
-+}:
-+buildNavidromePlugin rec {
-+  pname = "audiomuseai";
-+  version = "8";
-+
-+  src = pkgs.fetchFromGitHub {
-+    owner = "NeptuneHub";
-+    repo = "AudioMuse-AI-NV-plugin";
-+    tag = "v${version}";
-+    hash = "sha256-WyobjyadD9IcY6mFYhCmuQgLbnoHpDoiLfINNfKmQM8=";
-+  };
-+
-+  vendorHash = "sha256-mXes+doBSa5kcfHp1cuzTz30wnyyPN7NLC0iOSL8FDo=";
-+
-+  meta = {
-+    description = "Navidrome plugin that integrates core AudioMuse-AI features into the Navidrome frontend.";
-+    homepage = "https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin";
-+    license = lib.licenses.agpl3Only;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522208`
+Commit: `42105ea921dc357ed6ea1dd4d63aa93680e15038`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.torch-cluster
+- python314Packages.torch-cluster
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.torch-cluster
+- python314Packages.torch-cluster
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.torch-cluster
+- python314Packages.torch-cluster
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.torch-cluster
+- python314Packages.torch-cluster
