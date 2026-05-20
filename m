@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netron: 8.8.2 -> 9.0.8
-Date: Wed, 20 May 2026 05:59:37 +0000
-Message-ID: <522149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netron: 8.8.2 -> 9.0.8
+Date: Wed, 20 May 2026 05:59:38 +0000
+Message-ID: <522149.patch.f8bd1063a31e@nixpkgs.nixlore.dev>
+In-Reply-To: <522149@nixpkgs.nixlore.dev>
+References: <522149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522149/commits/f8bd1063a31ed207972d422e5a9c214010dcff74
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Includes a bump to Electon 42.
 See #521305.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522149
-base-commit: 06ec919c834ba8dfc1c4c1d7961dec3a4a6be977
+ pkgs/by-name/ne/netron/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netron/package.nix b/pkgs/by-name/ne/netron/package.nix
+index 2b4ae77e6b9f..c8b3f3552b3d 100644
+--- a/pkgs/by-name/ne/netron/package.nix
++++ b/pkgs/by-name/ne/netron/package.nix
+@@ -2,30 +2,30 @@
+   lib,
+   stdenv,
+   buildNpmPackage,
+-  electron_39,
++  electron_42,
+   fetchFromGitHub,
+   jq,
+   makeDesktopItem,
+ }:
+ 
+ let
+-  electron = electron_39;
++  electron = electron_42;
+   description = "Visualizer for neural network, deep learning and machine learning models";
+   icon = "netron";
+ 
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "netron";
+-  version = "8.8.2";
++  version = "9.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "lutzroeder";
+     repo = "netron";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DeI82vixVJwAfYYUOTTZCeRTYvmkAutuQQm1fCdj8fs=";
++    hash = "sha256-vWzifB8A0VzzSkPVrcFtrR/tLBeFh1n+xwefhNo4PDQ=";
+   };
+ 
+-  npmDepsHash = "sha256-HyqfrkO9Cbo6KVY1QuA4i6od6M7ZQaIfkUWA2P/bvfI=";
++  npmDepsHash = "sha256-3Vaoym7o3sTmEHTNTG90i/NgdJ2x+skJ1slpp0dmv64=";
+ 
+   nativeBuildInputs = [ jq ];
+ 
