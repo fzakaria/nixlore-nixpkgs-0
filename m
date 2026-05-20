@@ -1,42 +1,45 @@
-From: "mfukuba" <mfukuba@users.noreply.github.com>
+From: "mfukuba" <12195032+mfukuba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby_4_0: 4.0.4 -> 4.0.5
-Date: Wed, 20 May 2026 01:33:10 +0000
-Message-ID: <522117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_4_0: 4.0.4 -> 4.0.5
+Date: Wed, 20 May 2026 01:33:11 +0000
+Message-ID: <522117.patch.0c01f5234388@nixpkgs.nixlore.dev>
+In-Reply-To: <522117@nixpkgs.nixlore.dev>
+References: <522117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522117/commits/0c01f5234388af0723f7c5226447c43a28a1ae62
 X-GitHub-Login: mfukuba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Ruby 4.0 to 4.0.5.
-
 Release notes: https://github.com/ruby/ruby/releases/tag/v4.0.5
-
-This release includes a fix for CVE-2026-46727:
-https://www.ruby-lang.org/en/news/2026/05/20/getaddrinfo-cve-2026-46727/
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests
-  - [ ] Package tests
-  - [ ] lib/tests
-- [ ] Ran `nixpkgs-review`
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits CONTRIBUTING.md and relevant READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522117
-base-commit: 06ec919c834ba8dfc1c4c1d7961dec3a4a6be977
+ pkgs/development/interpreters/ruby/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 797dbf854657..e6eae5b7f7d2 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -181,10 +181,6 @@ let
+             // lib.optionalAttrs docSupport {
+               # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
+               NROFF = "${groff}/bin/nroff";
+-            }
+-            // lib.optionalAttrs (docSupport && ver.majMin == "4.0") {
+-              # RDoc parses referenced source files with the locale encoding.
+-              LANG = "C.UTF-8";
+             };
+ 
+           enableParallelBuilding = true;
+@@ -415,8 +411,8 @@ in
+   };
+ 
+   ruby_4_0 = generic {
+-    version = rubyVersion "4" "0" "4" "";
+-    hash = "sha256-819u36Pauz9yP50M8ZBsZRKud/TkEqseaMxukdIw+oA=";
++    version = rubyVersion "4" "0" "5" "";
++    hash = "sha256-fWFJB5pj+K4dMmyfplxgGbotwxVerns5FZgXkRyIlY4=";
+     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
+   };
+ 
