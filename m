@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapacitor: use structuredAttrs instead of passAsFile
-Date: Sun, 17 May 2026 13:36:23 +0000
-Message-ID: <498510.merged.1779024983@nixpkgs.nixlore.dev>
-In-Reply-To: <498510@nixpkgs.nixlore.dev>
-References: <498510@nixpkgs.nixlore.dev>
+Subject: Re: bambu-studio: cannot login
+Date: Wed, 20 May 2026 07:20:39 +0000
+Message-ID: <498307.c4495639406@nixpkgs.nixlore.dev>
+In-Reply-To: <498307@nixpkgs.nixlore.dev>
+References: <498307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498510
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498307#issuecomment-4495639406
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eed396283e25ba7a6b42d138a9677384d25aacfd.
+Hi everyone, I got it fixed in #522161. Thanks for reporting! (Sorry the fix came so late. I didn't see it because I joined as a maintainer after this issue was created, so I didn't get pinged.)
