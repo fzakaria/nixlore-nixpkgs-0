@@ -1,50 +1,31 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] osu-lazer-bin: 2026.429.0 -> 2026.518.0
-Date: Wed, 20 May 2026 08:15:14 +0000
-Message-ID: <522174.patch.a864bb644115@nixpkgs.nixlore.dev>
-In-Reply-To: <522174@nixpkgs.nixlore.dev>
-References: <522174@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/6]_factor:_capitalize_=E2=80=9CUsage=E2=80=9D_as_is_cu?= =?utf-8?q?stomary?=
+Date: Wed, 20 May 2026 08:15:15 +0000
+Message-ID: <522173.patch.9c848b1aba6e@nixpkgs.nixlore.dev>
+In-Reply-To: <522173@nixpkgs.nixlore.dev>
+References: <522173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522174/commits/a864bb64411501f7cc08457d9da7012737c4b3e7
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522173/commits/9c848b1aba6eb7965af4f20257364263e1d75b03
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/osu-lazer-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../development/compilers/factor-lang/mk-factor-application.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index 52156f30229a..698b6d0e71c1 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,23 +10,23 @@
+diff --git a/pkgs/development/compilers/factor-lang/mk-factor-application.nix b/pkgs/development/compilers/factor-lang/mk-factor-application.nix
+index 2b694d68ecdd..fd05e241e9e5 100644
+--- a/pkgs/development/compilers/factor-lang/mk-factor-application.nix
++++ b/pkgs/development/compilers/factor-lang/mk-factor-application.nix
+@@ -54,7 +54,7 @@ in
+               first2 deploy-vocab
+           ] [
+               drop
+-              "usage: deploy-me <PATH-TO-VOCAB> <TARGET-DIR>" print
++              "Usage: deploy-me <PATH-TO-VOCAB> <TARGET-DIR>" print
+               nl
+           ] if ;
  
- let
-   pname = "osu-lazer-bin";
--  version = "2026.429.0";
-+  version = "2026.518.0";
- 
-   src =
-     {
-       aarch64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
--        hash = "sha256-So87dCg3exApEEnzj0tMi30+OFHhcPHlb3M2uwEyZgU=";
-+        hash = "sha256-T/uoriXCXfK+HnLqMZ3xQ79qmlT5rVaoeEi5Wgu1Oc4=";
-         stripRoot = false;
-       };
-       x86_64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Intel.zip";
--        hash = "sha256-n2XkyzBsgiY65yrd5Jd0zvByaJ0EZ3C4URTb2Z6n5Fc=";
-+        hash = "sha256-G/l2WSgl7GcIMHmb86K4qzryMirebe5dmnMrsSlYNfY=";
-         stripRoot = false;
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
--        hash = "sha256-3yBDCMffgWQKmBHETYl7IrvT5BOE6vN+sH8dGg+w//s=";
-+        hash = "sha256-4LLNjrKEBS77LIbq+O6Xpxj6CvufGDApNqs61HN2JmA=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
