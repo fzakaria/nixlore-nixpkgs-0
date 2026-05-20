@@ -1,30 +1,33 @@
-From: "Alexandre Badez" <alexandre.badez@airbus.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gemini-cli: add warning
+Subject: [PATCH 1/1] mmtui: fix meta.changelog
 Date: Wed, 20 May 2026 13:13:32 +0000
-Message-ID: <522229.patch.4e12afb3b84d@nixpkgs.nixlore.dev>
-In-Reply-To: <522229@nixpkgs.nixlore.dev>
-References: <522229@nixpkgs.nixlore.dev>
+Message-ID: <522230.patch.b098cf1de447@nixpkgs.nixlore.dev>
+In-Reply-To: <522230@nixpkgs.nixlore.dev>
+References: <522230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522229/commits/4e12afb3b84d4f943df8e9a42672d3ef9fd12ced
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522230/commits/b098cf1de447df250acb5c3bdc266f2416d256f3
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Oversight in #477099
+Part of #514132
 ---
- pkgs/by-name/ge/gemini-cli/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/mm/mmtui/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index a9e4fff504e9..6018b6f928fb 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -112,6 +112,7 @@ buildNpmPackage (finalAttrs: {
-     homepage = "https://github.com/google-gemini/gemini-cli";
-     license = lib.licenses.asl20;
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+    knownVulnerabilities = [ "gemini-cli will be deprecated and removed in a future release." ];
-     maintainers = with lib.maintainers; [
-       brantes
-       xiaoxiangmoe
+diff --git a/pkgs/by-name/mm/mmtui/package.nix b/pkgs/by-name/mm/mmtui/package.nix
+index fd3f75b155f5..28a89d192656 100644
+--- a/pkgs/by-name/mm/mmtui/package.nix
++++ b/pkgs/by-name/mm/mmtui/package.nix
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/SL-RU/mmtui/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/SL-RU/mmtui/releases/tag/mmt-v${finalAttrs.version}";
+     description = "TUI disk mount manager for TUI file managers";
+     homepage = "https://github.com/SL-RU/mmtui";
+     license = lib.licenses.mit;
