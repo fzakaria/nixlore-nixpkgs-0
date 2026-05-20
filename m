@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.67.0 -> 1.74.0
-Date: Wed, 20 May 2026 15:17:05 +0000
-Message-ID: <515940.closed.1779290225@nixpkgs.nixlore.dev>
+Date: Wed, 20 May 2026 15:17:08 +0000
+Message-ID: <515940.reopened.1779290228@nixpkgs.nixlore.dev>
 In-Reply-To: <515940@nixpkgs.nixlore.dev>
 References: <515940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
