@@ -1,17 +1,24 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpantom-lsp: 0.7.0 -> 0.8.0
-Date: Wed, 20 May 2026 19:02:26 +0000
-Message-ID: <522312.c4501695870@nixpkgs.nixlore.dev>
-In-Reply-To: <522312@nixpkgs.nixlore.dev>
-References: <522312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro: move to pkgs/by-name
+Date: Wed, 20 May 2026 19:02:36 +0000
+Message-ID: <522287.c4501697143@nixpkgs.nixlore.dev>
+In-Reply-To: <522287@nixpkgs.nixlore.dev>
+References: <522287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522312#issuecomment-4501695870
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522287#issuecomment-4501697143
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We don't want to backport this to the staging-26.05 branch. If this PR is not merged before the branchoff (Sunday) we can instead backport to release-26.05 when it exists
+Kind of strange, but seems to work. `pkgs/by-name` isn't really setup for package sets. 
 
-Oh, I see. Sorry! Thank you for the review :)
+`tclPackages` is in a by-name structure: https://github.com/NixOS/nixpkgs/blob/dfbf2b08e34cf2a7de7a9af39041e87a588d13cc/pkgs/top-level/tcl-packages.nix but outside of `by-name`.
+
+Then there are issues about `by-name` package sets:
+#432625
+#482537 
+
+
+But this is about moving a package set to `by-name` without the package set itself by a `by-name` structure. I wonder if the bot will even be able to handle that?
