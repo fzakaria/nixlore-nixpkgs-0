@@ -1,19 +1,33 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeekstd: 0.4.3 -> 0.4.5
-Date: Wed, 20 May 2026 08:06:56 +0000
-Message-ID: <522072.r4326417089@nixpkgs.nixlore.dev>
-In-Reply-To: <522072@nixpkgs.nixlore.dev>
-References: <522072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 1.25.0 -> 1.25.2
+Date: Wed, 20 May 2026 09:17:04 +0000
+Message-ID: <522093.r4326964886@nixpkgs.nixlore.dev>
+In-Reply-To: <522093@nixpkgs.nixlore.dev>
+References: <522093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522072#pullrequestreview-4326417089
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522093#pullrequestreview-4326964886
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for this
+Approved.
 
-However, please make two separate commits, one for updating the package and one for adding the update script.
+Looking good.
 
-Otherwise LGTM
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522093`
+Commit: `252af25577de7632562db87a6213325341854da2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zizmor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
