@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kn: 1.20.0 -> 1.22.0
-Date: Wed, 13 May 2026 20:50:03 +0000
-Message-ID: <484924.merged.1778705403@nixpkgs.nixlore.dev>
-In-Reply-To: <484924@nixpkgs.nixlore.dev>
-References: <484924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tayga: 0.9.5 -> 0.9.6
+Date: Wed, 20 May 2026 21:59:46 +0000
+Message-ID: <484615.r4332554680@nixpkgs.nixlore.dev>
+In-Reply-To: <484615@nixpkgs.nixlore.dev>
+References: <484615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484924
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484615#pullrequestreview-4332554680
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa2b908e23a40cdba42aa8016f885a563a3de8c1.
+Approved.
+
+diff: https://github.com/apalrd/tayga/compare/0.9.5...0.9.6
+
+Changes LGTM, did some small testing. Thanks for fixing the `nixosTests` and cleanup.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
