@@ -1,17 +1,15 @@
-From: "noblepayne" <noblepayne@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: m32edit
-Date: Wed, 20 May 2026 04:42:06 +0000
-Message-ID: <521002.c4494580037@nixpkgs.nixlore.dev>
-In-Reply-To: <521002@nixpkgs.nixlore.dev>
-References: <521002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipit: drop
+Date: Wed, 20 May 2026 07:51:42 +0000
+Message-ID: <520970.c4495904490@nixpkgs.nixlore.dev>
+In-Reply-To: <520970@nixpkgs.nixlore.dev>
+References: <520970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521002#issuecomment-4494580037
-X-GitHub-Login: noblepayne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520970#issuecomment-4495904490
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we may be on the other side of a website migration. Source URLs changed from `cdn.mediavalet.com` to `cdn-media.empowertribe.com` with new GUID paths. Homepages moved from `/product?modelCode=P0xxx` to `/en/products/P0xxx`.
-
-Opened #522141  with the new paths.
+That one has an unresolved merge conflict, though. Merging this one.
