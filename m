@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arnis: 2.7.0 -> 2.8.0
-Date: Wed, 20 May 2026 07:31:45 +0000
-Message-ID: <522164.patch.1fe4997213e0@nixpkgs.nixlore.dev>
-In-Reply-To: <522164@nixpkgs.nixlore.dev>
-References: <522164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spotipyfree: 1.5.0 -> 1.5.1
+Date: Wed, 20 May 2026 07:35:05 +0000
+Message-ID: <522148.c4495766084@nixpkgs.nixlore.dev>
+In-Reply-To: <522148@nixpkgs.nixlore.dev>
+References: <522148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522164/commits/1fe4997213e0979d4e9d1b2b0f5cc38afeae9e3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522148#issuecomment-4495766084
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arnis/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arnis/package.nix b/pkgs/by-name/ar/arnis/package.nix
-index 7641b3342691..71ce5b416a5e 100644
---- a/pkgs/by-name/ar/arnis/package.nix
-+++ b/pkgs/by-name/ar/arnis/package.nix
-@@ -12,16 +12,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arnis";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "louis-e";
-     repo = "arnis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7Fh/jhKVNeAlJn2PATEMkPROhsyUYTtUp+Dv0FXoIfs=";
-+    hash = "sha256-hNVECK6+I3ML/knsBdvEx2Uz1w4jXHynanlQfgrM9oM=";
-   };
- 
--  cargoHash = "sha256-ZKr+BBcn6vKq3JuLkHqaVHM6Ug7BfUUTEmnePs7RKyc=";
-+  cargoHash = "sha256-Kff+76lZ6hsSbssYhrupmE2xAt1gwia8sMZR15ReqgU=";
- 
-   nativeBuildInputs = [
-     cargo-tauri.hook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522148`
+Commit: `6294aa92a579638da805e4a2beb5965dc4b647fe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.spotipyfree
+- python314Packages.spotipyfree
+- spotdl
