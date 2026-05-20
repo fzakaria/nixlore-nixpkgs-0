@@ -1,23 +1,67 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apparmor: non-absolute PAM modulePath "pam_nologin.so" is unsupported
-Date: Wed, 20 May 2026 13:56:51 +0000
-Message-ID: <513970.c4499128080@nixpkgs.nixlore.dev>
-In-Reply-To: <513970@nixpkgs.nixlore.dev>
-References: <513970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hurl: 7.1.0 -> 8.0.1
+Date: Wed, 20 May 2026 14:02:58 +0000
+Message-ID: <513991.c4499183253@nixpkgs.nixlore.dev>
+In-Reply-To: <513991@nixpkgs.nixlore.dev>
+References: <513991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513970#issuecomment-4499128080
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513991#issuecomment-4499183253
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the best way to resolve this? Just fix the modules for ly and plasma-login-manager?
+## `nixpkgs-review` result
 
-Yes!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> Do we also put an assertion in the module path option to force absolute paths?
+Command: `nixpkgs-review pr 513991`
+Commit: [`f12145ed0c553da1fc255471112092ccae52a9d2`](https://github.com/NixOS/nixpkgs/commit/f12145ed0c553da1fc255471112092ccae52a9d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f12145ed0c553da1fc255471112092ccae52a9d2..pull/513991/head))
+Merge: [`e7db13bd772782757906c9a37ec6e56ae1047f76`](https://github.com/NixOS/nixpkgs/commit/e7db13bd772782757906c9a37ec6e56ae1047f76)
 
-Interesting idea! Maybe? Beware the substack/include rules.
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/26166953352
 
-Maybe we alternatively give up on requiring configs to set absolute paths, and instead auto-resolve non-absolute paths internally? But I'd want to make sure those paths are valid modules in the PAM package.
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- hurl
+- nixpkgs-manual
+- vimPlugins.hurl
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- hurl
+- nixpkgs-manual
+- vimPlugins.hurl
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- hurl
+- nixpkgs-manual
+- vimPlugins.hurl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- hurl
+- nixpkgs-manual
+- vimPlugins.hurl
