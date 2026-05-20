@@ -1,29 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.90.0 -> 4.93.0
-Date: Wed, 20 May 2026 23:50:25 +0000
-Message-ID: <522188.c4503570775@nixpkgs.nixlore.dev>
-In-Reply-To: <522188@nixpkgs.nixlore.dev>
-References: <522188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard-wayland: 0.14.0-unstable-2026-01-19 -> 0.16.2-unstable-2026-05-10
+Date: Wed, 20 May 2026 23:52:44 +0000
+Message-ID: <522403.c4503579793@nixpkgs.nixlore.dev>
+In-Reply-To: <522403@nixpkgs.nixlore.dev>
+References: <522403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522188#issuecomment-4503570775
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522403#issuecomment-4503579793
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryand56 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 522403`
+Commit: [`37d40707cc20dca9086cc53d88d345a3a94dc4ec`](https://github.com/NixOS/nixpkgs/commit/37d40707cc20dca9086cc53d88d345a3a94dc4ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37d40707cc20dca9086cc53d88d345a3a94dc4ec..pull/522403/head))
+Merge: [`f2f448c9e18ff86c74cf3976f76a3138850c075f`](https://github.com/NixOS/nixpkgs/commit/f2f448c9e18ff86c74cf3976f76a3138850c075f)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/26196154213
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ringboard
+- ringboard-wayland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ringboard
+- ringboard-wayland
