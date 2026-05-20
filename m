@@ -1,30 +1,53 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
-Date: Wed, 20 May 2026 08:48:34 +0000
-Message-ID: <521260.c4496394793@nixpkgs.nixlore.dev>
-In-Reply-To: <521260@nixpkgs.nixlore.dev>
-References: <521260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2026.3.0 -> 2026.5.0
+Date: Wed, 20 May 2026 08:56:23 +0000
+Message-ID: <521398.c4496454162@nixpkgs.nixlore.dev>
+In-Reply-To: <521398@nixpkgs.nixlore.dev>
+References: <521398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-4496394793
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521398#issuecomment-4496454162
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if the merge workflow would re-set the target branch of this PR since otherwise the GitHub UI doesn't register that the merged-in commits are already in staging which is a little annoying. I have been doing this manually basically everytime I open this PR, but in theory, it should be possible to do this automatically.
+## `nixpkgs-review` result for [#521398](https://github.com/NixOS/nixpkgs/pull/521398)
 
-I was thinking of something like this:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```
-curl -L \
-  -X PATCH \
-  -H "Accept: application/vnd.github+json" \
-  -H "X-GitHub-Api-Version: 2026-03-10" \
-  https://api.github.com/repos/nixos/nixpkgs/pulls/$HASKELL_UPDATES_PR \           
-  -d '{"base":"staging"}'
-```
+Command: `nixpkgs-review pr 521398`
+Commit: [`bcac9dc0e17a084db50ca945aa19726b3a2fa18e`](https://github.com/NixOS/nixpkgs/commit/bcac9dc0e17a084db50ca945aa19726b3a2fa18e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcac9dc0e17a084db50ca945aa19726b3a2fa18e..pull/521398/head))
+Merge: [`a96a6c229f052a751bd95e54f676dd8f8c69a227`](https://github.com/NixOS/nixpkgs/commit/a96a6c229f052a751bd95e54f676dd8f8c69a227)
 
-Unfortunately, I am unable to create a token that would allow me to do this due to the new NixOS organization policy (https://github.com/NixOS/org/issues/247#issuecomment-4447783439?).
+Logs: https://github.com/ryand56/nixpkgs-review-gha/actions/runs/26151659230
 
-@wolfgangwalther, since you know more about everything regarding this, what do you think of this idea? Presumably, it'd best be a separate workflow from the merge workflow as well.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflared
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflared
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cloudflared
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cloudflared
+
+@NixOS/nixpkgs-merge-bot merge
