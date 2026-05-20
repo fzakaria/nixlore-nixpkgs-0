@@ -1,37 +1,51 @@
-From: "abstracts33d" <abstract.s33d@gmail.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jcs-canonicalize: fix conformance suite attribution
-Date: Wed, 20 May 2026 12:07:09 +0000
-Message-ID: <522216.patch.6cf1c5f98535@nixpkgs.nixlore.dev>
-In-Reply-To: <522216@nixpkgs.nixlore.dev>
-References: <522216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xcbeautify: 3.1.1 -> 3.2.1
+Date: Wed, 20 May 2026 12:08:02 +0000
+Message-ID: <522217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522216/commits/6cf1c5f985352741f743d9b90c84cca37151b801
-X-GitHub-Login: abstracts33d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522217
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package does not ship the RFC 8785 Appendix E test suite; it is
-tested against the cyberphone/json-canonicalization reference corpus.
----
- pkgs/by-name/jc/jcs-canonicalize/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/cpisciotta/xcbeautify/releases/tag/3.2.1
+https://github.com/cpisciotta/xcbeautify/compare/3.1.1...3.2.1
 
-diff --git a/pkgs/by-name/jc/jcs-canonicalize/package.nix b/pkgs/by-name/jc/jcs-canonicalize/package.nix
-index e0cb6e04c43d..b4a4d0d6137b 100644
---- a/pkgs/by-name/jc/jcs-canonicalize/package.nix
-+++ b/pkgs/by-name/jc/jcs-canonicalize/package.nix
-@@ -72,9 +72,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       canonical bytes out). The CLI reads JSON from stdin and writes
-       canonical JSON to stdout.
- 
--      Ships an RFC 8785 Appendix E conformance test suite and a golden-file
--      drift test so consumers can rely on the byte sequence not changing
--      across releases.
-+      Tested against the cyberphone/json-canonicalization reference corpus
-+      plus a golden-file drift test so consumers can rely on the byte
-+      sequence not changing across releases.
-     '';
-     homepage = "https://github.com/arcanesys/jcs-canonicalize";
-     changelog = "https://github.com/arcanesys/jcs-canonicalize/releases/tag/v${finalAttrs.version}";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522217
+base-commit: 59e8ab5987672a133b0abc1b9c01a615996f1d96
