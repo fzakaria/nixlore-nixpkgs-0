@@ -1,62 +1,41 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] lib.fetchers.normalizeHash: move lib inherits to toplevel
-Date: Wed, 20 May 2026 02:11:24 +0000
-Message-ID: <522121.patch.1095dc1dd2a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] lib.fetchers.withNormalizedHash: move lib inherits to toplevel
+Date: Wed, 20 May 2026 02:11:25 +0000
+Message-ID: <522121.patch.a6ff6c6bacee@nixpkgs.nixlore.dev>
 In-Reply-To: <522121@nixpkgs.nixlore.dev>
 References: <522121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522121/commits/1095dc1dd2a3ec219ca58b1bc9c452fe16540e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522121/commits/a6ff6c6bacee9e62e7b054785af667526aef6a51
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fetchers.nix | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ lib/fetchers.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/lib/fetchers.nix b/lib/fetchers.nix
-index 402c18ab1fc4..f05c57a898e6 100644
+index f05c57a898e6..7a8174141be6 100644
 --- a/lib/fetchers.nix
 +++ b/lib/fetchers.nix
-@@ -11,6 +11,19 @@ let
-     sha256 = lib.fakeSha256;
-     sha512 = lib.fakeSha512;
-   };
+@@ -24,6 +24,8 @@ let
+     removeAttrs
+     optionalAttrs
+     ;
 +
-+  inherit (lib)
-+    concatMapStringsSep
-+    head
-+    tail
-+    throwIf
-+    ;
-+  inherit (lib.attrsets)
-+    attrsToList
-+    intersectAttrs
-+    removeAttrs
-+    optionalAttrs
-+    ;
++  inherit (lib.trivial) functionArgs setFunctionArgs;
  in
  rec {
  
-@@ -94,19 +107,6 @@ rec {
-       required ? true,
+@@ -195,9 +197,6 @@ rec {
      }:
+     fetcher:
      let
--      inherit (lib)
--        concatMapStringsSep
--        head
--        tail
--        throwIf
--        ;
--      inherit (lib.attrsets)
--        attrsToList
--        intersectAttrs
--        removeAttrs
--        optionalAttrs
--        ;
+-      inherit (lib.attrsets) intersectAttrs removeAttrs;
+-      inherit (lib.trivial) functionArgs setFunctionArgs;
 -
-       inherit (commonH hashTypes) hashNames hashSet;
-     in
-     args:
+       inherit (commonH hashTypes) hashSet;
+       fArgs = functionArgs fetcher;
+ 
