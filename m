@@ -1,48 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] devin-cli: init at 2026.5.6-8
-Date: Wed, 20 May 2026 11:07:52 +0000
-Message-ID: <521115.c4497722425@nixpkgs.nixlore.dev>
-In-Reply-To: <521115@nixpkgs.nixlore.dev>
-References: <521115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tree-sitter: fix webUISupport build for 0.26.x
+Date: Wed, 20 May 2026 12:20:59 +0000
+Message-ID: <521237.c4498326526@nixpkgs.nixlore.dev>
+In-Reply-To: <521237@nixpkgs.nixlore.dev>
+References: <521237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521115#issuecomment-4497722425
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521237#issuecomment-4498326526
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I just found that we don't have wasi-sdk in nixpkgs. We can use binary releases in its GitHub repo, however I think it would be better package wasi-sdk from its source first.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521115`
-Commit: `8c23a814c0e76cd2c8bcfbae4e70cfd0bf4349bd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- devin-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- devin-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- devin-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- devin-cli
+Did you see what I cited in my original comment? Other nixpkgs contributors believe we don't need wasi-sdk, we just need to incorporate `wasi-libc` or something which is already packaged.
