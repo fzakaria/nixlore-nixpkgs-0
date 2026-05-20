@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "activexray" <activexray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.4 -> 4.0.5
-Date: Wed, 20 May 2026 06:20:42 +0000
-Message-ID: <522117.r4325676922@nixpkgs.nixlore.dev>
-In-Reply-To: <522117@nixpkgs.nixlore.dev>
-References: <522117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] casacore,casacpp: fix build on darwin
+Date: Wed, 20 May 2026 06:24:05 +0000
+Message-ID: <522111.c4495219365@nixpkgs.nixlore.dev>
+In-Reply-To: <522111@nixpkgs.nixlore.dev>
+References: <522111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522117#pullrequestreview-4325676922
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522111#issuecomment-4495219365
+X-GitHub-Login: activexray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Ok I tested this patch on clang on linux and it seems to work
