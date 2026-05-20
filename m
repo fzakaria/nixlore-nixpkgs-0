@@ -1,45 +1,26 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kallisto: fix build with gcc 15
-Date: Wed, 20 May 2026 15:40:12 +0000
-Message-ID: <522275.c4500048397@nixpkgs.nixlore.dev>
-In-Reply-To: <522275@nixpkgs.nixlore.dev>
-References: <522275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: deprecate
+Date: Wed, 20 May 2026 15:40:20 +0000
+Message-ID: <522229.c4500049642@nixpkgs.nixlore.dev>
+In-Reply-To: <522229@nixpkgs.nixlore.dev>
+References: <522229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522275#issuecomment-4500048397
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522229#issuecomment-4500049642
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hey, dont you think it would be better to drop the package after 26.05 stable release? As a widely used tool we need people to react for the major change. 😨
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Good question.
+See there: https://github.com/google-gemini/gemini-cli/discussions/27274
 
-Command: `nixpkgs-review pr 522275`
-Commit: [`6f380a6d96f437fa07687ca50ac9aa7ec294dd2a`](https://github.com/NixOS/nixpkgs/commit/6f380a6d96f437fa07687ca50ac9aa7ec294dd2a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f380a6d96f437fa07687ca50ac9aa7ec294dd2a..pull/522275/head))
-Merge: [`35f64fd02d9875a4691f3d12be4a21de16c0ef0b`](https://github.com/NixOS/nixpkgs/commit/35f64fd02d9875a4691f3d12be4a21de16c0ef0b)
+> You will continue to see us work on GitHub as we keep Gemini CLI updated with latest model releases
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26172139056
+But there is also
 
----
-### `x86_64-linux`
+> On June 18, 2026, Gemini CLI will stop serving requests for Google AI Pro and Ultra, as well as those using it free of charge
 
-  :white_check_mark: 1 package built:
-
-- kallisto
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kallisto
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+So I'm not sure to really understand if gemini-cli will die or not.
