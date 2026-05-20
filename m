@@ -1,48 +1,622 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: move to by-name part 4
-Date: Wed, 20 May 2026 14:34:23 +0000
-Message-ID: <522251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: move to by-name part 4
+Date: Wed, 20 May 2026 14:34:24 +0000
+Message-ID: <522251.patch.74c17aeac8b1@nixpkgs.nixlore.dev>
+In-Reply-To: <522251@nixpkgs.nixlore.dev>
+References: <522251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522251/commits/74c17aeac8b1d3563968c237bfefd9e2b38fe315
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522251
-base-commit: 0eda30e1b902991bd80eedcbd103e91d4699f98a
+ .../blockchains/nano-wallet/default.nix       |  85 -------
+ .../applications/editors/qxmledit/default.nix |  61 -----
+ .../graphics/awesomebump/default.nix          |  91 --------
+ .../qtnproperty-parallel-building.patch       |   9 -
+ .../unigine-superposition/default.nix         | 149 ------------
+ pkgs/applications/misc/bfcal/default.nix      |  42 ----
+ .../applications/misc/cask-server/default.nix |  38 ---
+ .../misc/chewing-editor/default.nix           |  53 -----
+ pkgs/applications/misc/confclerk/default.nix  |  38 ---
+ pkgs/applications/misc/cura/default.nix       |  96 --------
+ pkgs/applications/misc/ddcui/default.nix      |  46 ----
+ pkgs/applications/misc/diffpdf/default.nix    |  83 -------
+ .../misc/diffpdf/fix_path_poppler_qt5.patch   |  16 --
+ pkgs/applications/misc/evtest-qt/default.nix  |  51 ----
+ .../misc/googleearth-pro/default.nix          | 145 ------------
+ pkgs/applications/misc/heimer/default.nix     |  56 -----
+ pkgs/applications/misc/hue-plus/default.nix   |  49 ----
+ pkgs/applications/misc/lyx/default.nix        |  64 -----
+ pkgs/applications/misc/makehuman/default.nix  | 112 ---------
+ .../misc/maliit-framework/default.nix         |  78 -------
+ .../misc/maliit-keyboard/default.nix          |  77 -------
+ pkgs/applications/misc/michabo/default.nix    |  59 -----
+ pkgs/applications/misc/openambit/default.nix  |  88 -------
+ pkgs/applications/misc/openbrf/default.nix    |  87 -------
+ pkgs/applications/misc/opentx/default.nix     |  93 --------
+ .../fix-cmake-qt-linking-and-location.patch   |  27 ---
+ pkgs/applications/misc/pure-maps/default.nix  |  66 ------
+ pkgs/applications/misc/qsudo/default.nix      |  46 ----
+ .../misc/qt-box-editor/default.nix            |  52 -----
+ .../misc/qtbitcointrader/default.nix          |  48 ----
+ pkgs/applications/misc/rescuetime/default.nix |  93 --------
+ pkgs/applications/misc/twmn/default.nix       |  53 -----
+ pkgs/applications/misc/valentina/default.nix  |  65 ------
+ .../networking/browsers/kristall/default.nix  |  57 -----
+ .../instant-messengers/twinkle/default.nix    |  74 ------
+ .../networking/irc/communi/default.nix        |  84 -------
+ .../networking/irc/kvirc/default.nix          |  47 ----
+ .../networking/irc/quassel/default.nix        | 111 ---------
+ .../linssid/0001-unbundled-qwt.patch          |  43 ----
+ .../networking/linssid/default.nix            |  68 ------
+ .../networking/p2p/eiskaltdcpp/default.nix    | 109 ---------
+ .../networking/p2p/retroshare/default.nix     | 123 ----------
+ .../p2p/retroshare/no-submodules.patch        |  81 -------
+ pkgs/applications/office/qpdfview/default.nix |  77 -------
+ .../science/electronics/degate/default.nix    |  85 -------
+ .../science/electronics/dsview/cmake4.patch   |  13 --
+ .../science/electronics/dsview/default.nix    |  71 ------
+ .../science/electronics/dsview/install.patch  |  23 --
+ .../electronics/nanovna-saver/default.nix     |  82 -------
+ .../science/electronics/pulseview/default.nix |  71 ------
+ .../math/cemu-ti/cmake-no-deploy.patch        |  13 --
+ .../science/math/cemu-ti/default.nix          |  53 -----
+ .../cemu-ti/resolve-ambiguous-constexpr.patch |  13 --
+ .../science/physics/xflr5/default.nix         |  33 ---
+ .../recoll/0001-no-qtgui-darwin-bundle.patch  |  34 ---
+ pkgs/applications/search/recoll/default.nix   | 218 ------------------
+ .../video/hyperion-ng/default.nix             | 107 ---------
+ pkgs/applications/video/mythtv/default.nix    | 113 ---------
+ .../video/mythtv/dont-source-os-release.patch |  15 --
+ pkgs/applications/video/natron/default.nix    | 111 ---------
+ pkgs/applications/video/qarte/default.nix     |  62 -----
+ pkgs/applications/video/qctools/default.nix   |  56 -----
+ .../video/simplescreenrecorder/default.nix    |  86 -------
+ .../virtualization/qtemu/default.nix          |  56 -----
+ pkgs/by-name/an/antimicrox/package.nix        |  55 +++++
+ pkgs/by-name/aw/awesomebump/package.nix       |  87 +++++++
+ .../qtnproperty-parallel-building.patch       |   9 +
+ pkgs/by-name/bf/bfcal/package.nix             |  41 ++++
+ pkgs/by-name/ca/cask-server/package.nix       |  38 +++
+ pkgs/by-name/ce/cemu-ti/cmake-no-deploy.patch |  13 ++
+ pkgs/by-name/ce/cemu-ti/package.nix           |  53 +++++
+ .../cemu-ti/resolve-ambiguous-constexpr.patch |  13 ++
+ pkgs/by-name/ch/chewing-editor/package.nix    |  51 ++++
+ pkgs/by-name/co/communi/package.nix           |  81 +++++++
+ pkgs/by-name/co/confclerk/package.nix         |  36 +++
+ .../co/coreboot-configurator/package.nix      |  70 ++++++
+ pkgs/by-name/cu/cura/package.nix              |  93 ++++++++
+ pkgs/by-name/dd/ddcui/package.nix             |  44 ++++
+ pkgs/by-name/de/degate/package.nix            |  82 +++++++
+ pkgs/by-name/di/dialogbox/package.nix         |  48 ++++
+ .../di/diffpdf/fix_path_poppler_qt5.patch     |  16 ++
+ pkgs/by-name/di/diffpdf/package.nix           |  79 +++++++
+ pkgs/by-name/ds/dsview/cmake4.patch           |  13 ++
+ pkgs/by-name/ds/dsview/install.patch          |  23 ++
+ pkgs/by-name/ds/dsview/package.nix            |  68 ++++++
+ pkgs/by-name/ed/edb/package.nix               |  86 +++++++
+ pkgs/by-name/ei/eiskaltdcpp/package.nix       | 105 +++++++++
+ pkgs/by-name/ev/evtest-qt/package.nix         |  50 ++++
+ pkgs/by-name/g2/g2o/package.nix               |  78 +++++++
+ .../g2/g2o/remove-compiler-reference.patch    |  25 ++
+ pkgs/by-name/ge/gecode/package.nix            |  55 +++++
+ pkgs/by-name/ge/gecode_3/package.nix          |  44 ++++
+ pkgs/by-name/ge/gede/package.nix              |  58 +++++
+ pkgs/by-name/gl/glogg/package.nix             |  50 ++++
+ pkgs/by-name/go/googleearth-pro/package.nix   | 145 ++++++++++++
+ pkgs/by-name/gu/guvcview/package.nix          |  78 +++++++
+ pkgs/by-name/he/heimer/package.nix            |  54 +++++
+ pkgs/by-name/he/herqq/package.nix             |  41 ++++
+ pkgs/by-name/ho/hopper/package.nix            |  78 +++++++
+ pkgs/by-name/hu/hue-plus/package.nix          |  48 ++++
+ pkgs/by-name/hy/hyperion-ng/package.nix       | 102 ++++++++
+ pkgs/by-name/i7/i7z/package.nix               |  64 +++++
+ pkgs/by-name/i7/i7z/qt5.patch                 |  13 ++
+ pkgs/by-name/kr/kristall/package.nix          |  55 +++++
+ pkgs/by-name/kv/kvirc/package.nix             |  43 ++++
+ .../li/linssid/0001-unbundled-qwt.patch       |  43 ++++
+ pkgs/by-name/li/linssid/package.nix           |  64 +++++
+ pkgs/by-name/lo/loganalyzer/package.nix       |  63 +++++
+ pkgs/by-name/ly/lyx/package.nix               |  62 +++++
+ pkgs/by-name/ma/makehuman/package.nix         | 111 +++++++++
+ pkgs/by-name/ma/maliit-framework/package.nix  |  76 ++++++
+ pkgs/by-name/ma/maliit-keyboard/package.nix   |  73 ++++++
+ pkgs/by-name/mi/michabo/package.nix           |  55 +++++
+ .../my/mythtv/dont-source-os-release.patch    |  15 ++
+ pkgs/by-name/my/mythtv/package.nix            | 111 +++++++++
+ pkgs/by-name/na/nano-wallet/package.nix       |  84 +++++++
+ pkgs/by-name/na/nanovna-saver/package.nix     |  82 +++++++
+ pkgs/by-name/na/natron/package.nix            | 111 +++++++++
+ .../ni/nifskope/external-lib-paths.patch      |  33 +++
+ pkgs/by-name/ni/nifskope/no-sse-on-arm.patch  |  19 ++
+ pkgs/by-name/ni/nifskope/package.nix          |  85 +++++++
+ pkgs/by-name/ni/nifskope/qttools-bins.patch   |  22 ++
+ pkgs/by-name/ni/nifskope/zlib.patch           |  39 ++++
+ pkgs/by-name/ni/nitrokey-app/package.nix      |  67 ++++++
+ .../nv/nvidia-system-monitor-qt/package.nix   |  70 ++++++
+ pkgs/by-name/op/openambit/package.nix         |  86 +++++++
+ pkgs/by-name/op/openbrf/package.nix           |  85 +++++++
+ .../fix-cmake-qt-linking-and-location.patch   |  27 +++
+ pkgs/by-name/op/opentx/package.nix            |  90 ++++++++
+ pkgs/by-name/pr/projecteur/package.nix        |  55 +++++
+ pkgs/by-name/pu/pulseview/package.nix         |  69 ++++++
+ pkgs/by-name/pu/pure-maps/package.nix         |  60 +++++
+ pkgs/by-name/qa/qarte/package.nix             |  62 +++++
+ pkgs/by-name/qb/qbs/package.nix               |  41 ++++
+ pkgs/by-name/qc/qctools/package.nix           |  53 +++++
+ pkgs/by-name/qf/qFlipper/package.nix          | 101 ++++++++
+ pkgs/by-name/qj/qjoypad/package.nix           |  63 +++++
+ pkgs/by-name/qp/qpdfview/package.nix          |  72 ++++++
+ pkgs/by-name/qs/qsudo/package.nix             |  44 ++++
+ pkgs/by-name/qt/qt-box-editor/package.nix     |  49 ++++
+ pkgs/by-name/qt/qtbitcointrader/package.nix   |  48 ++++
+ pkgs/by-name/qt/qtemu/package.nix             |  54 +++++
+ pkgs/by-name/qt/qtspim/package.nix            |  69 ++++++
+ pkgs/by-name/qu/quassel/package.nix           | 108 +++++++++
+ pkgs/by-name/qx/qxmledit/package.nix          |  57 +++++
+ pkgs/by-name/r3/r3ctl/package.nix             |  47 ++++
+ .../recoll/0001-no-qtgui-darwin-bundle.patch  |  34 +++
+ pkgs/by-name/re/recoll/package.nix            | 216 +++++++++++++++++
+ pkgs/by-name/re/rescuetime/package.nix        |  92 ++++++++
+ .../by-name/re/retroshare/no-submodules.patch |  81 +++++++
+ pkgs/by-name/re/retroshare/package.nix        | 119 ++++++++++
+ pkgs/by-name/rg/rgp/package.nix               |  99 ++++++++
+ pkgs/by-name/ro/rocket/package.nix            |  40 ++++
+ pkgs/by-name/se/seer/package.nix              |  48 ++++
+ .../si/simplescreenrecorder/package.nix       |  83 +++++++
+ pkgs/by-name/tw/twinkle/package.nix           |  71 ++++++
+ pkgs/by-name/tw/twmn/package.nix              |  51 ++++
+ .../un/unigine-superposition/package.nix      | 149 ++++++++++++
+ pkgs/by-name/va/valentina/package.nix         |  61 +++++
+ pkgs/by-name/xf/xflr5/package.nix             |  32 +++
+ pkgs/by-name/xx/xxdiff/package.nix            |  68 ++++++
+ ...egfault-optimized-pointer-assignment.patch |  47 ++++
+ pkgs/by-name/zb/zbar/package.nix              | 183 +++++++++++++++
+ pkgs/development/libraries/g2o/default.nix    |  80 -------
+ .../g2o/remove-compiler-reference.patch       |  25 --
+ pkgs/development/libraries/gecode/3.nix       |  39 ----
+ pkgs/development/libraries/gecode/default.nix |  50 ----
+ .../gecode/fix-const-weights-clang-patch.nix  |   7 -
+ pkgs/development/libraries/herqq/default.nix  |  44 ----
+ .../tools/analysis/hopper/default.nix         |  78 -------
+ .../tools/build-managers/qbs/default.nix      |  43 ----
+ .../development/tools/loganalyzer/default.nix |  65 ------
+ pkgs/development/tools/misc/edb/default.nix   |  89 -------
+ pkgs/development/tools/misc/gede/default.nix  |  61 -----
+ .../development/tools/misc/qtspim/default.nix |  72 ------
+ pkgs/development/tools/misc/seer/default.nix  |  49 ----
+ .../development/tools/misc/xxdiff/default.nix |  68 ------
+ pkgs/development/tools/rgp/default.nix        |  99 --------
+ pkgs/os-specific/linux/guvcview/default.nix   |  79 -------
+ pkgs/os-specific/linux/i7z/default.nix        |  64 -----
+ pkgs/os-specific/linux/i7z/qt5.patch          |  13 --
+ pkgs/os-specific/linux/projecteur/default.nix |  57 -----
+ pkgs/tools/graphics/nifskope/default.nix      |  88 -------
+ .../nifskope/external-lib-paths.patch         |  33 ---
+ .../graphics/nifskope/no-sse-on-arm.patch     |  19 --
+ .../graphics/nifskope/qttools-bins.patch      |  22 --
+ pkgs/tools/graphics/nifskope/zlib.patch       |  39 ----
+ pkgs/tools/graphics/rocket/default.nix        |  42 ----
+ ...egfault-optimized-pointer-assignment.patch |  47 ----
+ pkgs/tools/graphics/zbar/default.nix          | 186 ---------------
+ pkgs/tools/misc/antimicrox/default.nix        |  56 -----
+ .../misc/coreboot-configurator/default.nix    |  72 ------
+ pkgs/tools/misc/dialogbox/default.nix         |  50 ----
+ pkgs/tools/misc/qflipper/default.nix          | 112 ---------
+ pkgs/tools/misc/qjoypad/default.nix           |  66 ------
+ pkgs/tools/misc/r3ctl/default.nix             |  51 ----
+ pkgs/tools/security/nitrokey-app/default.nix  |  68 ------
+ .../nvidia-system-monitor-qt/default.nix      |  71 ------
+ pkgs/tools/text/glogg/default.nix             |  51 ----
+ pkgs/top-level/all-packages.nix               | 161 -------------
+ pkgs/top-level/qt5-packages.nix               |   2 +-
+ 201 files changed, 6385 insertions(+), 6722 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/nano-wallet/default.nix
+ delete mode 100644 pkgs/applications/editors/qxmledit/default.nix
+ delete mode 100644 pkgs/applications/graphics/awesomebump/default.nix
+ delete mode 100644 pkgs/applications/graphics/awesomebump/qtnproperty-parallel-building.patch
+ delete mode 100644 pkgs/applications/graphics/unigine-superposition/default.nix
+ delete mode 100644 pkgs/applications/misc/bfcal/default.nix
+ delete mode 100644 pkgs/applications/misc/cask-server/default.nix
+ delete mode 100644 pkgs/applications/misc/chewing-editor/default.nix
+ delete mode 100644 pkgs/applications/misc/confclerk/default.nix
+ delete mode 100644 pkgs/applications/misc/cura/default.nix
+ delete mode 100644 pkgs/applications/misc/ddcui/default.nix
+ delete mode 100644 pkgs/applications/misc/diffpdf/default.nix
+ delete mode 100644 pkgs/applications/misc/diffpdf/fix_path_poppler_qt5.patch
+ delete mode 100644 pkgs/applications/misc/evtest-qt/default.nix
+ delete mode 100644 pkgs/applications/misc/googleearth-pro/default.nix
+ delete mode 100644 pkgs/applications/misc/heimer/default.nix
+ delete mode 100644 pkgs/applications/misc/hue-plus/default.nix
+ delete mode 100644 pkgs/applications/misc/lyx/default.nix
+ delete mode 100644 pkgs/applications/misc/makehuman/default.nix
+ delete mode 100644 pkgs/applications/misc/maliit-framework/default.nix
+ delete mode 100644 pkgs/applications/misc/maliit-keyboard/default.nix
+ delete mode 100644 pkgs/applications/misc/michabo/default.nix
+ delete mode 100644 pkgs/applications/misc/openambit/default.nix
+ delete mode 100644 pkgs/applications/misc/openbrf/default.nix
+ delete mode 100644 pkgs/applications/misc/opentx/default.nix
+ delete mode 100644 pkgs/applications/misc/opentx/fix-cmake-qt-linking-and-location.patch
+ delete mode 100644 pkgs/applications/misc/pure-maps/default.nix
+ delete mode 100644 pkgs/applications/misc/qsudo/default.nix
+ delete mode 100644 pkgs/applications/misc/qt-box-editor/default.nix
+ delete mode 100644 pkgs/applications/misc/qtbitcointrader/default.nix
+ delete mode 100644 pkgs/applications/misc/rescuetime/default.nix
+ delete mode 100644 pkgs/applications/misc/twmn/default.nix
+ delete mode 100644 pkgs/applications/misc/valentina/default.nix
+ delete mode 100644 pkgs/applications/networking/browsers/kristall/default.nix
+ delete mode 100644 pkgs/applications/networking/instant-messengers/twinkle/default.nix
+ delete mode 100644 pkgs/applications/networking/irc/communi/default.nix
+ delete mode 100644 pkgs/applications/networking/irc/kvirc/default.nix
+ delete mode 100644 pkgs/applications/networking/irc/quassel/default.nix
+ delete mode 100644 pkgs/applications/networking/linssid/0001-unbundled-qwt.patch
+ delete mode 100644 pkgs/applications/networking/linssid/default.nix
+ delete mode 100644 pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
+ delete mode 100644 pkgs/applications/networking/p2p/retroshare/default.nix
+ delete mode 100644 pkgs/applications/networking/p2p/retroshare/no-submodules.patch
+ delete mode 100644 pkgs/applications/office/qpdfview/default.nix
+ delete mode 100644 pkgs/applications/science/electronics/degate/default.nix
+ delete mode 100644 pkgs/applications/science/electronics/dsview/cmake4.patch
+ delete mode 100644 pkgs/applications/science/electronics/dsview/default.nix
+ delete mode 100644 pkgs/applications/science/electronics/dsview/install.patch
+ delete mode 100644 pkgs/applications/science/electronics/nanovna-saver/default.nix
+ delete mode 100644 pkgs/applications/science/electronics/pulseview/default.nix
+ delete mode 100644 pkgs/applications/science/math/cemu-ti/cmake-no-deploy.patch
+ delete mode 100644 pkgs/applications/science/math/cemu-ti/default.nix
+ delete mode 100644 pkgs/applications/science/math/cemu-ti/resolve-ambiguous-constexpr.patch
+ delete mode 100644 pkgs/applications/science/physics/xflr5/default.nix
+ delete mode 100644 pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch
+ delete mode 100644 pkgs/applications/search/recoll/default.nix
+ delete mode 100644 pkgs/applications/video/hyperion-ng/default.nix
+ delete mode 100644 pkgs/applications/video/mythtv/default.nix
+ delete mode 100644 pkgs/applications/video/mythtv/dont-source-os-release.patch
+ delete mode 100644 pkgs/applications/video/natron/default.nix
+ delete mode 100644 pkgs/applications/video/qarte/default.nix
+ delete mode 100644 pkgs/applications/video/qctools/default.nix
+ delete mode 100644 pkgs/applications/video/simplescreenrecorder/default.nix
+ delete mode 100644 pkgs/applications/virtualization/qtemu/default.nix
+ create mode 100644 pkgs/by-name/an/antimicrox/package.nix
+ create mode 100644 pkgs/by-name/aw/awesomebump/package.nix
+ create mode 100644 pkgs/by-name/aw/awesomebump/qtnproperty-parallel-building.patch
+ create mode 100644 pkgs/by-name/bf/bfcal/package.nix
+ create mode 100644 pkgs/by-name/ca/cask-server/package.nix
+ create mode 100644 pkgs/by-name/ce/cemu-ti/cmake-no-deploy.patch
+ create mode 100644 pkgs/by-name/ce/cemu-ti/package.nix
+ create mode 100644 pkgs/by-name/ce/cemu-ti/resolve-ambiguous-constexpr.patch
+ create mode 100644 pkgs/by-name/ch/chewing-editor/package.nix
+ create mode 100644 pkgs/by-name/co/communi/package.nix
+ create mode 100644 pkgs/by-name/co/confclerk/package.nix
+ create mode 100644 pkgs/by-name/co/coreboot-configurator/package.nix
+ create mode 100644 pkgs/by-name/cu/cura/package.nix
+ create mode 100644 pkgs/by-name/dd/ddcui/package.nix
+ create mode 100644 pkgs/by-name/de/degate/package.nix
+ create mode 100644 pkgs/by-name/di/dialogbox/package.nix
+ create mode 100644 pkgs/by-name/di/diffpdf/fix_path_poppler_qt5.patch
+ create mode 100644 pkgs/by-name/di/diffpdf/package.nix
+ create mode 100644 pkgs/by-name/ds/dsview/cmake4.patch
+ create mode 100644 pkgs/by-name/ds/dsview/install.patch
+ create mode 100644 pkgs/by-name/ds/dsview/package.nix
+ create mode 100644 pkgs/by-name/ed/edb/package.nix
+ create mode 100644 pkgs/by-name/ei/eiskaltdcpp/package.nix
+ create mode 100644 pkgs/by-name/ev/evtest-qt/package.nix
+ create mode 100644 pkgs/by-name/g2/g2o/package.nix
+ create mode 100644 pkgs/by-name/g2/g2o/remove-compiler-reference.patch
+ create mode 100644 pkgs/by-name/ge/gecode/package.nix
+ create mode 100644 pkgs/by-name/ge/gecode_3/package.nix
+ create mode 100644 pkgs/by-name/ge/gede/package.nix
+ create mode 100644 pkgs/by-name/gl/glogg/package.nix
+ create mode 100644 pkgs/by-name/go/googleearth-pro/package.nix
+ create mode 100644 pkgs/by-name/gu/guvcview/package.nix
+ create mode 100644 pkgs/by-name/he/heimer/package.nix
+ create mode 100644 pkgs/by-name/he/herqq/package.nix
+ create mode 100644 pkgs/by-name/ho/hopper/package.nix
+ create mode 100644 pkgs/by-name/hu/hue-plus/package.nix
+ create mode 100644 pkgs/by-name/hy/hyperion-ng/package.nix
+ create mode 100644 pkgs/by-name/i7/i7z/package.nix
+ create mode 100644 pkgs/by-name/i7/i7z/qt5.patch
+ create mode 100644 pkgs/by-name/kr/kristall/package.nix
+ create mode 100644 pkgs/by-name/kv/kvirc/package.nix
+ create mode 100644 pkgs/by-name/li/linssid/0001-unbundled-qwt.patch
+ create mode 100644 pkgs/by-name/li/linssid/package.nix
+ create mode 100644 pkgs/by-name/lo/loganalyzer/package.nix
+ create mode 100644 pkgs/by-name/ly/lyx/package.nix
+ create mode 100644 pkgs/by-name/ma/makehuman/package.nix
+ create mode 100644 pkgs/by-name/ma/maliit-framework/package.nix
+ create mode 100644 pkgs/by-name/ma/maliit-keyboard/package.nix
+ create mode 100644 pkgs/by-name/mi/michabo/package.nix
+ create mode 100644 pkgs/by-name/my/mythtv/dont-source-os-release.patch
+ create mode 100644 pkgs/by-name/my/mythtv/package.nix
+ create mode 100644 pkgs/by-name/na/nano-wallet/package.nix
+ create mode 100644 pkgs/by-name/na/nanovna-saver/package.nix
+ create mode 100644 pkgs/by-name/na/natron/package.nix
+ create mode 100644 pkgs/by-name/ni/nifskope/external-lib-paths.patch
+ create mode 100644 pkgs/by-name/ni/nifskope/no-sse-on-arm.patch
+ create mode 100644 pkgs/by-name/ni/nifskope/package.nix
+ create mode 100644 pkgs/by-name/ni/nifskope/qttools-bins.patch
+ create mode 100644 pkgs/by-name/ni/nifskope/zlib.patch
+ create mode 100644 pkgs/by-name/ni/nitrokey-app/package.nix
+ create mode 100644 pkgs/by-name/nv/nvidia-system-monitor-qt/package.nix
+ create mode 100644 pkgs/by-name/op/openambit/package.nix
+ create mode 100644 pkgs/by-name/op/openbrf/package.nix
+ create mode 100644 pkgs/by-name/op/opentx/fix-cmake-qt-linking-and-location.patch
+ create mode 100644 pkgs/by-name/op/opentx/package.nix
+ create mode 100644 pkgs/by-name/pr/projecteur/package.nix
+ create mode 100644 pkgs/by-name/pu/pulseview/package.nix
+ create mode 100644 pkgs/by-name/pu/pure-maps/package.nix
+ create mode 100644 pkgs/by-name/qa/qarte/package.nix
+ create mode 100644 pkgs/by-name/qb/qbs/package.nix
+ create mode 100644 pkgs/by-name/qc/qctools/package.nix
+ create mode 100644 pkgs/by-name/qf/qFlipper/package.nix
+ create mode 100644 pkgs/by-name/qj/qjoypad/package.nix
+ create mode 100644 pkgs/by-name/qp/qpdfview/package.nix
+ create mode 100644 pkgs/by-name/qs/qsudo/package.nix
+ create mode 100644 pkgs/by-name/qt/qt-box-editor/package.nix
+ create mode 100644 pkgs/by-name/qt/qtbitcointrader/package.nix
+ create mode 100644 pkgs/by-name/qt/qtemu/package.nix
+ create mode 100644 pkgs/by-name/qt/qtspim/package.nix
+ create mode 100644 pkgs/by-name/qu/quassel/package.nix
+ create mode 100644 pkgs/by-name/qx/qxmledit/package.nix
+ create mode 100644 pkgs/by-name/r3/r3ctl/package.nix
+ create mode 100644 pkgs/by-name/re/recoll/0001-no-qtgui-darwin-bundle.patch
+ create mode 100644 pkgs/by-name/re/recoll/package.nix
+ create mode 100644 pkgs/by-name/re/rescuetime/package.nix
+ create mode 100644 pkgs/by-name/re/retroshare/no-submodules.patch
+ create mode 100644 pkgs/by-name/re/retroshare/package.nix
+ create mode 100644 pkgs/by-name/rg/rgp/package.nix
+ create mode 100644 pkgs/by-name/ro/rocket/package.nix
+ create mode 100644 pkgs/by-name/se/seer/package.nix
+ create mode 100644 pkgs/by-name/si/simplescreenrecorder/package.nix
+ create mode 100644 pkgs/by-name/tw/twinkle/package.nix
+ create mode 100644 pkgs/by-name/tw/twmn/package.nix
+ create mode 100644 pkgs/by-name/un/unigine-superposition/package.nix
+ create mode 100644 pkgs/by-name/va/valentina/package.nix
+ create mode 100644 pkgs/by-name/xf/xflr5/package.nix
+ create mode 100644 pkgs/by-name/xx/xxdiff/package.nix
+ create mode 100644 pkgs/by-name/zb/zbar/darwin-segfault-optimized-pointer-assignment.patch
+ create mode 100644 pkgs/by-name/zb/zbar/package.nix
+ delete mode 100644 pkgs/development/libraries/g2o/default.nix
+ delete mode 100644 pkgs/development/libraries/g2o/remove-compiler-reference.patch
+ delete mode 100644 pkgs/development/libraries/gecode/3.nix
+ delete mode 100644 pkgs/development/libraries/gecode/default.nix
+ delete mode 100644 pkgs/development/libraries/gecode/fix-const-weights-clang-patch.nix
+ delete mode 100644 pkgs/development/libraries/herqq/default.nix
+ delete mode 100644 pkgs/development/tools/analysis/hopper/default.nix
+ delete mode 100644 pkgs/development/tools/build-managers/qbs/default.nix
+ delete mode 100644 pkgs/development/tools/loganalyzer/default.nix
+ delete mode 100644 pkgs/development/tools/misc/edb/default.nix
+ delete mode 100644 pkgs/development/tools/misc/gede/default.nix
+ delete mode 100644 pkgs/development/tools/misc/qtspim/default.nix
+ delete mode 100644 pkgs/development/tools/misc/seer/default.nix
+ delete mode 100644 pkgs/development/tools/misc/xxdiff/default.nix
+ delete mode 100644 pkgs/development/tools/rgp/default.nix
+ delete mode 100644 pkgs/os-specific/linux/guvcview/default.nix
+ delete mode 100644 pkgs/os-specific/linux/i7z/default.nix
+ delete mode 100644 pkgs/os-specific/linux/i7z/qt5.patch
+ delete mode 100644 pkgs/os-specific/linux/projecteur/default.nix
+ delete mode 100644 pkgs/tools/graphics/nifskope/default.nix
+ delete mode 100644 pkgs/tools/graphics/nifskope/external-lib-paths.patch
+ delete mode 100644 pkgs/tools/graphics/nifskope/no-sse-on-arm.patch
+ delete mode 100644 pkgs/tools/graphics/nifskope/qttools-bins.patch
+ delete mode 100644 pkgs/tools/graphics/nifskope/zlib.patch
+ delete mode 100644 pkgs/tools/graphics/rocket/default.nix
+ delete mode 100644 pkgs/tools/graphics/zbar/darwin-segfault-optimized-pointer-assignment.patch
+ delete mode 100644 pkgs/tools/graphics/zbar/default.nix
+ delete mode 100644 pkgs/tools/misc/antimicrox/default.nix
+ delete mode 100644 pkgs/tools/misc/coreboot-configurator/default.nix
+ delete mode 100644 pkgs/tools/misc/dialogbox/default.nix
+ delete mode 100644 pkgs/tools/misc/qflipper/default.nix
+ delete mode 100644 pkgs/tools/misc/qjoypad/default.nix
+ delete mode 100644 pkgs/tools/misc/r3ctl/default.nix
+ delete mode 100644 pkgs/tools/security/nitrokey-app/default.nix
+ delete mode 100644 pkgs/tools/system/nvidia-system-monitor-qt/default.nix
+ delete mode 100644 pkgs/tools/text/glogg/default.nix
+
+[nixlore: this patch is 412965 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/blockchains/nano-wallet/default.nix b/pkgs/applications/blockchains/nano-wallet/default.nix
+diff --git a/pkgs/applications/editors/qxmledit/default.nix b/pkgs/applications/editors/qxmledit/default.nix
+diff --git a/pkgs/applications/graphics/awesomebump/default.nix b/pkgs/applications/graphics/awesomebump/default.nix
+diff --git a/pkgs/applications/graphics/awesomebump/qtnproperty-parallel-building.patch b/pkgs/applications/graphics/awesomebump/qtnproperty-parallel-building.patch
+diff --git a/pkgs/applications/graphics/unigine-superposition/default.nix b/pkgs/applications/graphics/unigine-superposition/default.nix
+diff --git a/pkgs/applications/misc/bfcal/default.nix b/pkgs/applications/misc/bfcal/default.nix
+diff --git a/pkgs/applications/misc/cask-server/default.nix b/pkgs/applications/misc/cask-server/default.nix
+diff --git a/pkgs/applications/misc/chewing-editor/default.nix b/pkgs/applications/misc/chewing-editor/default.nix
+diff --git a/pkgs/applications/misc/confclerk/default.nix b/pkgs/applications/misc/confclerk/default.nix
+diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+diff --git a/pkgs/applications/misc/ddcui/default.nix b/pkgs/applications/misc/ddcui/default.nix
+diff --git a/pkgs/applications/misc/diffpdf/default.nix b/pkgs/applications/misc/diffpdf/default.nix
+diff --git a/pkgs/applications/misc/diffpdf/fix_path_poppler_qt5.patch b/pkgs/applications/misc/diffpdf/fix_path_poppler_qt5.patch
+diff --git a/pkgs/applications/misc/evtest-qt/default.nix b/pkgs/applications/misc/evtest-qt/default.nix
+diff --git a/pkgs/applications/misc/googleearth-pro/default.nix b/pkgs/applications/misc/googleearth-pro/default.nix
+diff --git a/pkgs/applications/misc/heimer/default.nix b/pkgs/applications/misc/heimer/default.nix
+diff --git a/pkgs/applications/misc/hue-plus/default.nix b/pkgs/applications/misc/hue-plus/default.nix
+diff --git a/pkgs/applications/misc/lyx/default.nix b/pkgs/applications/misc/lyx/default.nix
+diff --git a/pkgs/applications/misc/makehuman/default.nix b/pkgs/applications/misc/makehuman/default.nix
+diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
+diff --git a/pkgs/applications/misc/maliit-keyboard/default.nix b/pkgs/applications/misc/maliit-keyboard/default.nix
+diff --git a/pkgs/applications/misc/michabo/default.nix b/pkgs/applications/misc/michabo/default.nix
+diff --git a/pkgs/applications/misc/openambit/default.nix b/pkgs/applications/misc/openambit/default.nix
+diff --git a/pkgs/applications/misc/openbrf/default.nix b/pkgs/applications/misc/openbrf/default.nix
+diff --git a/pkgs/applications/misc/opentx/default.nix b/pkgs/applications/misc/opentx/default.nix
+diff --git a/pkgs/applications/misc/opentx/fix-cmake-qt-linking-and-location.patch b/pkgs/applications/misc/opentx/fix-cmake-qt-linking-and-location.patch
+diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
+diff --git a/pkgs/applications/misc/qsudo/default.nix b/pkgs/applications/misc/qsudo/default.nix
+diff --git a/pkgs/applications/misc/qt-box-editor/default.nix b/pkgs/applications/misc/qt-box-editor/default.nix
+diff --git a/pkgs/applications/misc/qtbitcointrader/default.nix b/pkgs/applications/misc/qtbitcointrader/default.nix
+diff --git a/pkgs/applications/misc/rescuetime/default.nix b/pkgs/applications/misc/rescuetime/default.nix
+diff --git a/pkgs/applications/misc/twmn/default.nix b/pkgs/applications/misc/twmn/default.nix
+diff --git a/pkgs/applications/misc/valentina/default.nix b/pkgs/applications/misc/valentina/default.nix
+diff --git a/pkgs/applications/networking/browsers/kristall/default.nix b/pkgs/applications/networking/browsers/kristall/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/twinkle/default.nix b/pkgs/applications/networking/instant-messengers/twinkle/default.nix
+diff --git a/pkgs/applications/networking/irc/communi/default.nix b/pkgs/applications/networking/irc/communi/default.nix
+diff --git a/pkgs/applications/networking/irc/kvirc/default.nix b/pkgs/applications/networking/irc/kvirc/default.nix
+diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
+diff --git a/pkgs/applications/networking/linssid/0001-unbundled-qwt.patch b/pkgs/applications/networking/linssid/0001-unbundled-qwt.patch
+diff --git a/pkgs/applications/networking/linssid/default.nix b/pkgs/applications/networking/linssid/default.nix
+diff --git a/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix b/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
+diff --git a/pkgs/applications/networking/p2p/retroshare/default.nix b/pkgs/applications/networking/p2p/retroshare/default.nix
+diff --git a/pkgs/applications/networking/p2p/retroshare/no-submodules.patch b/pkgs/applications/networking/p2p/retroshare/no-submodules.patch
+diff --git a/pkgs/applications/office/qpdfview/default.nix b/pkgs/applications/office/qpdfview/default.nix
+diff --git a/pkgs/applications/science/electronics/degate/default.nix b/pkgs/applications/science/electronics/degate/default.nix
+diff --git a/pkgs/applications/science/electronics/dsview/cmake4.patch b/pkgs/applications/science/electronics/dsview/cmake4.patch
+diff --git a/pkgs/applications/science/electronics/dsview/default.nix b/pkgs/applications/science/electronics/dsview/default.nix
+diff --git a/pkgs/applications/science/electronics/dsview/install.patch b/pkgs/applications/science/electronics/dsview/install.patch
+diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+diff --git a/pkgs/applications/science/math/cemu-ti/cmake-no-deploy.patch b/pkgs/applications/science/math/cemu-ti/cmake-no-deploy.patch
+diff --git a/pkgs/applications/science/math/cemu-ti/default.nix b/pkgs/applications/science/math/cemu-ti/default.nix
+diff --git a/pkgs/applications/science/math/cemu-ti/resolve-ambiguous-constexpr.patch b/pkgs/applications/science/math/cemu-ti/resolve-ambiguous-constexpr.patch
+diff --git a/pkgs/applications/science/physics/xflr5/default.nix b/pkgs/applications/science/physics/xflr5/default.nix
+diff --git a/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch b/pkgs/applications/search/recoll/0001-no-qtgui-darwin-bundle.patch
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+diff --git a/pkgs/applications/video/hyperion-ng/default.nix b/pkgs/applications/video/hyperion-ng/default.nix
+diff --git a/pkgs/applications/video/mythtv/default.nix b/pkgs/applications/video/mythtv/default.nix
+diff --git a/pkgs/applications/video/mythtv/dont-source-os-release.patch b/pkgs/applications/video/mythtv/dont-source-os-release.patch
+diff --git a/pkgs/applications/video/natron/default.nix b/pkgs/applications/video/natron/default.nix
+diff --git a/pkgs/applications/video/qarte/default.nix b/pkgs/applications/video/qarte/default.nix
+diff --git a/pkgs/applications/video/qctools/default.nix b/pkgs/applications/video/qctools/default.nix
+diff --git a/pkgs/applications/video/simplescreenrecorder/default.nix b/pkgs/applications/video/simplescreenrecorder/default.nix
+diff --git a/pkgs/applications/virtualization/qtemu/default.nix b/pkgs/applications/virtualization/qtemu/default.nix
+diff --git a/pkgs/by-name/an/antimicrox/package.nix b/pkgs/by-name/an/antimicrox/package.nix
+diff --git a/pkgs/by-name/aw/awesomebump/package.nix b/pkgs/by-name/aw/awesomebump/package.nix
+diff --git a/pkgs/by-name/aw/awesomebump/qtnproperty-parallel-building.patch b/pkgs/by-name/aw/awesomebump/qtnproperty-parallel-building.patch
+diff --git a/pkgs/by-name/bf/bfcal/package.nix b/pkgs/by-name/bf/bfcal/package.nix
+diff --git a/pkgs/by-name/ca/cask-server/package.nix b/pkgs/by-name/ca/cask-server/package.nix
+diff --git a/pkgs/by-name/ce/cemu-ti/cmake-no-deploy.patch b/pkgs/by-name/ce/cemu-ti/cmake-no-deploy.patch
+diff --git a/pkgs/by-name/ce/cemu-ti/package.nix b/pkgs/by-name/ce/cemu-ti/package.nix
+diff --git a/pkgs/by-name/ce/cemu-ti/resolve-ambiguous-constexpr.patch b/pkgs/by-name/ce/cemu-ti/resolve-ambiguous-constexpr.patch
+diff --git a/pkgs/by-name/ch/chewing-editor/package.nix b/pkgs/by-name/ch/chewing-editor/package.nix
+diff --git a/pkgs/by-name/co/communi/package.nix b/pkgs/by-name/co/communi/package.nix
+diff --git a/pkgs/by-name/co/confclerk/package.nix b/pkgs/by-name/co/confclerk/package.nix
+diff --git a/pkgs/by-name/co/coreboot-configurator/package.nix b/pkgs/by-name/co/coreboot-configurator/package.nix
+diff --git a/pkgs/by-name/cu/cura/package.nix b/pkgs/by-name/cu/cura/package.nix
+diff --git a/pkgs/by-name/dd/ddcui/package.nix b/pkgs/by-name/dd/ddcui/package.nix
+diff --git a/pkgs/by-name/de/degate/package.nix b/pkgs/by-name/de/degate/package.nix
+diff --git a/pkgs/by-name/di/dialogbox/package.nix b/pkgs/by-name/di/dialogbox/package.nix
+diff --git a/pkgs/by-name/di/diffpdf/fix_path_poppler_qt5.patch b/pkgs/by-name/di/diffpdf/fix_path_poppler_qt5.patch
+diff --git a/pkgs/by-name/di/diffpdf/package.nix b/pkgs/by-name/di/diffpdf/package.nix
+diff --git a/pkgs/by-name/ds/dsview/cmake4.patch b/pkgs/by-name/ds/dsview/cmake4.patch
+diff --git a/pkgs/by-name/ds/dsview/install.patch b/pkgs/by-name/ds/dsview/install.patch
+diff --git a/pkgs/by-name/ds/dsview/package.nix b/pkgs/by-name/ds/dsview/package.nix
+diff --git a/pkgs/by-name/ed/edb/package.nix b/pkgs/by-name/ed/edb/package.nix
+diff --git a/pkgs/by-name/ei/eiskaltdcpp/package.nix b/pkgs/by-name/ei/eiskaltdcpp/package.nix
+diff --git a/pkgs/by-name/ev/evtest-qt/package.nix b/pkgs/by-name/ev/evtest-qt/package.nix
+diff --git a/pkgs/by-name/g2/g2o/package.nix b/pkgs/by-name/g2/g2o/package.nix
+diff --git a/pkgs/by-name/g2/g2o/remove-compiler-reference.patch b/pkgs/by-name/g2/g2o/remove-compiler-reference.patch
+diff --git a/pkgs/by-name/ge/gecode/package.nix b/pkgs/by-name/ge/gecode/package.nix
+diff --git a/pkgs/by-name/ge/gecode_3/package.nix b/pkgs/by-name/ge/gecode_3/package.nix
+diff --git a/pkgs/by-name/ge/gede/package.nix b/pkgs/by-name/ge/gede/package.nix
+diff --git a/pkgs/by-name/gl/glogg/package.nix b/pkgs/by-name/gl/glogg/package.nix
+diff --git a/pkgs/by-name/go/googleearth-pro/package.nix b/pkgs/by-name/go/googleearth-pro/package.nix
+diff --git a/pkgs/by-name/gu/guvcview/package.nix b/pkgs/by-name/gu/guvcview/package.nix
+diff --git a/pkgs/by-name/he/heimer/package.nix b/pkgs/by-name/he/heimer/package.nix
+diff --git a/pkgs/by-name/he/herqq/package.nix b/pkgs/by-name/he/herqq/package.nix
+diff --git a/pkgs/by-name/ho/hopper/package.nix b/pkgs/by-name/ho/hopper/package.nix
+diff --git a/pkgs/by-name/hu/hue-plus/package.nix b/pkgs/by-name/hu/hue-plus/package.nix
+diff --git a/pkgs/by-name/hy/hyperion-ng/package.nix b/pkgs/by-name/hy/hyperion-ng/package.nix
+diff --git a/pkgs/by-name/i7/i7z/package.nix b/pkgs/by-name/i7/i7z/package.nix
+diff --git a/pkgs/by-name/i7/i7z/qt5.patch b/pkgs/by-name/i7/i7z/qt5.patch
+diff --git a/pkgs/by-name/kr/kristall/package.nix b/pkgs/by-name/kr/kristall/package.nix
+diff --git a/pkgs/by-name/kv/kvirc/package.nix b/pkgs/by-name/kv/kvirc/package.nix
+diff --git a/pkgs/by-name/li/linssid/0001-unbundled-qwt.patch b/pkgs/by-name/li/linssid/0001-unbundled-qwt.patch
+diff --git a/pkgs/by-name/li/linssid/package.nix b/pkgs/by-name/li/linssid/package.nix
+diff --git a/pkgs/by-name/lo/loganalyzer/package.nix b/pkgs/by-name/lo/loganalyzer/package.nix
+diff --git a/pkgs/by-name/ly/lyx/package.nix b/pkgs/by-name/ly/lyx/package.nix
+diff --git a/pkgs/by-name/ma/makehuman/package.nix b/pkgs/by-name/ma/makehuman/package.nix
+diff --git a/pkgs/by-name/ma/maliit-framework/package.nix b/pkgs/by-name/ma/maliit-framework/package.nix
+diff --git a/pkgs/by-name/ma/maliit-keyboard/package.nix b/pkgs/by-name/ma/maliit-keyboard/package.nix
+diff --git a/pkgs/by-name/mi/michabo/package.nix b/pkgs/by-name/mi/michabo/package.nix
+diff --git a/pkgs/by-name/my/mythtv/dont-source-os-release.patch b/pkgs/by-name/my/mythtv/dont-source-os-release.patch
+diff --git a/pkgs/by-name/my/mythtv/package.nix b/pkgs/by-name/my/mythtv/package.nix
+diff --git a/pkgs/by-name/na/nano-wallet/package.nix b/pkgs/by-name/na/nano-wallet/package.nix
+diff --git a/pkgs/by-name/na/nanovna-saver/package.nix b/pkgs/by-name/na/nanovna-saver/package.nix
+diff --git a/pkgs/by-name/na/natron/package.nix b/pkgs/by-name/na/natron/package.nix
+diff --git a/pkgs/by-name/ni/nifskope/external-lib-paths.patch b/pkgs/by-name/ni/nifskope/external-lib-paths.patch
+diff --git a/pkgs/by-name/ni/nifskope/no-sse-on-arm.patch b/pkgs/by-name/ni/nifskope/no-sse-on-arm.patch
+diff --git a/pkgs/by-name/ni/nifskope/package.nix b/pkgs/by-name/ni/nifskope/package.nix
+diff --git a/pkgs/by-name/ni/nifskope/qttools-bins.patch b/pkgs/by-name/ni/nifskope/qttools-bins.patch
+diff --git a/pkgs/by-name/ni/nifskope/zlib.patch b/pkgs/by-name/ni/nifskope/zlib.patch
+diff --git a/pkgs/by-name/ni/nitrokey-app/package.nix b/pkgs/by-name/ni/nitrokey-app/package.nix
+diff --git a/pkgs/by-name/nv/nvidia-system-monitor-qt/package.nix b/pkgs/by-name/nv/nvidia-system-monitor-qt/package.nix
+diff --git a/pkgs/by-name/op/openambit/package.nix b/pkgs/by-name/op/openambit/package.nix
+diff --git a/pkgs/by-name/op/openbrf/package.nix b/pkgs/by-name/op/openbrf/package.nix
+diff --git a/pkgs/by-name/op/opentx/fix-cmake-qt-linking-and-location.patch b/pkgs/by-name/op/opentx/fix-cmake-qt-linking-and-location.patch
+diff --git a/pkgs/by-name/op/opentx/package.nix b/pkgs/by-name/op/opentx/package.nix
+diff --git a/pkgs/by-name/pr/projecteur/package.nix b/pkgs/by-name/pr/projecteur/package.nix
+diff --git a/pkgs/by-name/pu/pulseview/package.nix b/pkgs/by-name/pu/pulseview/package.nix
+diff --git a/pkgs/by-name/pu/pure-maps/package.nix b/pkgs/by-name/pu/pure-maps/package.nix
+diff --git a/pkgs/by-name/qa/qarte/package.nix b/pkgs/by-name/qa/qarte/package.nix
+diff --git a/pkgs/by-name/qb/qbs/package.nix b/pkgs/by-name/qb/qbs/package.nix
+diff --git a/pkgs/by-name/qc/qctools/package.nix b/pkgs/by-name/qc/qctools/package.nix
+diff --git a/pkgs/by-name/qf/qFlipper/package.nix b/pkgs/by-name/qf/qFlipper/package.nix
+diff --git a/pkgs/by-name/qj/qjoypad/package.nix b/pkgs/by-name/qj/qjoypad/package.nix
+diff --git a/pkgs/by-name/qp/qpdfview/package.nix b/pkgs/by-name/qp/qpdfview/package.nix
+diff --git a/pkgs/by-name/qs/qsudo/package.nix b/pkgs/by-name/qs/qsudo/package.nix
+diff --git a/pkgs/by-name/qt/qt-box-editor/package.nix b/pkgs/by-name/qt/qt-box-editor/package.nix
+diff --git a/pkgs/by-name/qt/qtbitcointrader/package.nix b/pkgs/by-name/qt/qtbitcointrader/package.nix
+diff --git a/pkgs/by-name/qt/qtemu/package.nix b/pkgs/by-name/qt/qtemu/package.nix
+diff --git a/pkgs/by-name/qt/qtspim/package.nix b/pkgs/by-name/qt/qtspim/package.nix
+diff --git a/pkgs/by-name/qu/quassel/package.nix b/pkgs/by-name/qu/quassel/package.nix
+diff --git a/pkgs/by-name/qx/qxmledit/package.nix b/pkgs/by-name/qx/qxmledit/package.nix
+diff --git a/pkgs/by-name/r3/r3ctl/package.nix b/pkgs/by-name/r3/r3ctl/package.nix
+diff --git a/pkgs/by-name/re/recoll/0001-no-qtgui-darwin-bundle.patch b/pkgs/by-name/re/recoll/0001-no-qtgui-darwin-bundle.patch
+diff --git a/pkgs/by-name/re/recoll/package.nix b/pkgs/by-name/re/recoll/package.nix
+diff --git a/pkgs/by-name/re/rescuetime/package.nix b/pkgs/by-name/re/rescuetime/package.nix
+diff --git a/pkgs/by-name/re/retroshare/no-submodules.patch b/pkgs/by-name/re/retroshare/no-submodules.patch
+diff --git a/pkgs/by-name/re/retroshare/package.nix b/pkgs/by-name/re/retroshare/package.nix
+diff --git a/pkgs/by-name/rg/rgp/package.nix b/pkgs/by-name/rg/rgp/package.nix
+diff --git a/pkgs/by-name/ro/rocket/package.nix b/pkgs/by-name/ro/rocket/package.nix
+diff --git a/pkgs/by-name/se/seer/package.nix b/pkgs/by-name/se/seer/package.nix
+diff --git a/pkgs/by-name/si/simplescreenrecorder/package.nix b/pkgs/by-name/si/simplescreenrecorder/package.nix
+diff --git a/pkgs/by-name/tw/twinkle/package.nix b/pkgs/by-name/tw/twinkle/package.nix
+diff --git a/pkgs/by-name/tw/twmn/package.nix b/pkgs/by-name/tw/twmn/package.nix
+diff --git a/pkgs/by-name/un/unigine-superposition/package.nix b/pkgs/by-name/un/unigine-superposition/package.nix
+diff --git a/pkgs/by-name/va/valentina/package.nix b/pkgs/by-name/va/valentina/package.nix
+diff --git a/pkgs/by-name/xf/xflr5/package.nix b/pkgs/by-name/xf/xflr5/package.nix
+diff --git a/pkgs/by-name/xx/xxdiff/package.nix b/pkgs/by-name/xx/xxdiff/package.nix
+diff --git a/pkgs/by-name/zb/zbar/darwin-segfault-optimized-pointer-assignment.patch b/pkgs/by-name/zb/zbar/darwin-segfault-optimized-pointer-assignment.patch
+diff --git a/pkgs/by-name/zb/zbar/package.nix b/pkgs/by-name/zb/zbar/package.nix
+diff --git a/pkgs/development/libraries/g2o/default.nix b/pkgs/development/libraries/g2o/default.nix
+diff --git a/pkgs/development/libraries/g2o/remove-compiler-reference.patch b/pkgs/development/libraries/g2o/remove-compiler-reference.patch
+diff --git a/pkgs/development/libraries/gecode/3.nix b/pkgs/development/libraries/gecode/3.nix
+diff --git a/pkgs/development/libraries/gecode/default.nix b/pkgs/development/libraries/gecode/default.nix
+diff --git a/pkgs/development/libraries/gecode/fix-const-weights-clang-patch.nix b/pkgs/development/libraries/gecode/fix-const-weights-clang-patch.nix
+diff --git a/pkgs/development/libraries/herqq/default.nix b/pkgs/development/libraries/herqq/default.nix
+diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
+diff --git a/pkgs/development/tools/build-managers/qbs/default.nix b/pkgs/development/tools/build-managers/qbs/default.nix
+diff --git a/pkgs/development/tools/loganalyzer/default.nix b/pkgs/development/tools/loganalyzer/default.nix
+diff --git a/pkgs/development/tools/misc/edb/default.nix b/pkgs/development/tools/misc/edb/default.nix
+diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
+diff --git a/pkgs/development/tools/misc/qtspim/default.nix b/pkgs/development/tools/misc/qtspim/default.nix
+diff --git a/pkgs/development/tools/misc/seer/default.nix b/pkgs/development/tools/misc/seer/default.nix
+diff --git a/pkgs/development/tools/misc/xxdiff/default.nix b/pkgs/development/tools/misc/xxdiff/default.nix
+diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
+diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
+diff --git a/pkgs/os-specific/linux/i7z/default.nix b/pkgs/os-specific/linux/i7z/default.nix
+diff --git a/pkgs/os-specific/linux/i7z/qt5.patch b/pkgs/os-specific/linux/i7z/qt5.patch
+diff --git a/pkgs/os-specific/linux/projecteur/default.nix b/pkgs/os-specific/linux/projecteur/default.nix
+diff --git a/pkgs/tools/graphics/nifskope/default.nix b/pkgs/tools/graphics/nifskope/default.nix
+diff --git a/pkgs/tools/graphics/nifskope/external-lib-paths.patch b/pkgs/tools/graphics/nifskope/external-lib-paths.patch
+diff --git a/pkgs/tools/graphics/nifskope/no-sse-on-arm.patch b/pkgs/tools/graphics/nifskope/no-sse-on-arm.patch
+diff --git a/pkgs/tools/graphics/nifskope/qttools-bins.patch b/pkgs/tools/graphics/nifskope/qttools-bins.patch
+diff --git a/pkgs/tools/graphics/nifskope/zlib.patch b/pkgs/tools/graphics/nifskope/zlib.patch
+diff --git a/pkgs/tools/graphics/rocket/default.nix b/pkgs/tools/graphics/rocket/default.nix
+diff --git a/pkgs/tools/graphics/zbar/darwin-segfault-optimized-pointer-assignment.patch b/pkgs/tools/graphics/zbar/darwin-segfault-optimized-pointer-assignment.patch
+diff --git a/pkgs/tools/graphics/zbar/default.nix b/pkgs/tools/graphics/zbar/default.nix
+diff --git a/pkgs/tools/misc/antimicrox/default.nix b/pkgs/tools/misc/antimicrox/default.nix
+diff --git a/pkgs/tools/misc/coreboot-configurator/default.nix b/pkgs/tools/misc/coreboot-configurator/default.nix
+diff --git a/pkgs/tools/misc/dialogbox/default.nix b/pkgs/tools/misc/dialogbox/default.nix
+diff --git a/pkgs/tools/misc/qflipper/default.nix b/pkgs/tools/misc/qflipper/default.nix
+diff --git a/pkgs/tools/misc/qjoypad/default.nix b/pkgs/tools/misc/qjoypad/default.nix
+diff --git a/pkgs/tools/misc/r3ctl/default.nix b/pkgs/tools/misc/r3ctl/default.nix
+diff --git a/pkgs/tools/security/nitrokey-app/default.nix b/pkgs/tools/security/nitrokey-app/default.nix
+diff --git a/pkgs/tools/system/nvidia-system-monitor-qt/default.nix b/pkgs/tools/system/nvidia-system-monitor-qt/default.nix
+diff --git a/pkgs/tools/text/glogg/default.nix b/pkgs/tools/text/glogg/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/74c17aeac8b1d3563968c237bfefd9e2b38fe315.patch
