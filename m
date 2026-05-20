@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xk6: 1.3.7 -> 1.4.3
-Date: Wed, 20 May 2026 11:16:12 +0000
-Message-ID: <514985.merged.1779275772@nixpkgs.nixlore.dev>
-In-Reply-To: <514985@nixpkgs.nixlore.dev>
-References: <514985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastdds: 3.6.0 -> 3.6.1
+Date: Wed, 20 May 2026 20:39:06 +0000
+Message-ID: <515044.r4332080001@nixpkgs.nixlore.dev>
+In-Reply-To: <515044@nixpkgs.nixlore.dev>
+References: <515044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514985
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515044#pullrequestreview-4332080001
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e9b965844d2656315b13d8325c00516e5225c67.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515044`
+Commit: `324109a9c32d1e1ec294ecabffc4b693209d6c67`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fastdds
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
