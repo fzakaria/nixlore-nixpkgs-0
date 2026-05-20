@@ -1,50 +1,40 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Update supabase py 2.33.0
-Date: Wed, 20 May 2026 21:41:42 +0000
-Message-ID: <522393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.realtime: 2.29.0 -> 2.33.0
+Date: Wed, 20 May 2026 21:41:43 +0000
+Message-ID: <522393.patch.9bcab4b44f20@nixpkgs.nixlore.dev>
+In-Reply-To: <522393@nixpkgs.nixlore.dev>
+References: <522393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522393/commits/9bcab4b44f20eaaa51019c5096afa147dc27020e
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the Supabase Python client stack to **v2.33.0**
-
-Changelog:
-- https://github.com/supabase/supabase-py/blob/v2.33.0/CHANGELOG.md
-- https://github.com/supabase/supabase-py/releases/tag/v2.33.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (NixOS)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-
-  Commands run:
-  - `nix build -L .#python3Packages.postgrest`
-  - `nix build -L .#python3Packages.supabase`
-  - `nix build -L .#python3Packages.realtime`
-  - `nix build -L .#python3Packages.storage3`
-  - `nix build -L .#python3Packages.supabase-auth`
-  - `nix build -L .#python3Packages.supabase-functions`
-
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
+https://github.com/supabase/supabase-py/blob/v2.33.0/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522393
-base-commit: fe13242281a67641c0102cdb1087f0ebe586c7df
+ pkgs/development/python-modules/realtime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/realtime/default.nix b/pkgs/development/python-modules/realtime/default.nix
+index 88f95f1a4f2b..7e76de894bf0 100644
+--- a/pkgs/development/python-modules/realtime/default.nix
++++ b/pkgs/development/python-modules/realtime/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "realtime";
+-  version = "2.29.0";
++  version = "2.33.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "supabase";
+     repo = "supabase-py";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LaSlAYFvx/HHdfmc9J+KScVQ9JFGS98Yfihzn8F7t3g=";
++    hash = "sha256-8AGAAE+GsP07sRsjn9UAvLaH6t0kvmSOjLc8T1f/mEI=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src/realtime";
