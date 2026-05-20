@@ -1,19 +1,15 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpu-screen-recorder: update platform to lib.platforms.linux
-Date: Wed, 20 May 2026 23:23:19 +0000
-Message-ID: <520251.r4332878120@nixpkgs.nixlore.dev>
-In-Reply-To: <520251@nixpkgs.nixlore.dev>
-References: <520251@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_musescore_4.6.5_=E2=86=92_4.7.0?=
+Date: Wed, 20 May 2026 23:36:49 +0000
+Message-ID: <520298.closed.1779320209@nixpkgs.nixlore.dev>
+In-Reply-To: <520298@nixpkgs.nixlore.dev>
+References: <520298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520251#pullrequestreview-4332878120
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520298
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't have a way to properly test on aarch64, but it does compile and should be fine
-
-Reviewed-by: js6pak <js6pak@users.noreply.github.com>
+Closed.
