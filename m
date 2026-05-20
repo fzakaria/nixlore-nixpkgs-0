@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paretosecurity: 0.3.16 -> 0.3.18
-Date: Wed, 20 May 2026 14:44:10 +0000
-Message-ID: <522258.patch.800dcb473395@nixpkgs.nixlore.dev>
-In-Reply-To: <522258@nixpkgs.nixlore.dev>
-References: <522258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-25.11] mastodon: 4.5.9 -> 4.5.10
+Date: Wed, 20 May 2026 14:45:06 +0000
+Message-ID: <522259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522258/commits/800dcb4733959ba6096592969f38f39707160584
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522259
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paretosecurity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.5.10
 
-diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
-index b0a71805a2cd..3a6a96561c62 100644
---- a/pkgs/by-name/pa/paretosecurity/package.nix
-+++ b/pkgs/by-name/pa/paretosecurity/package.nix
-@@ -17,16 +17,16 @@ buildGoModule (finalAttrs: {
-     webkitgtk_4_1
-   ];
-   pname = "paretosecurity";
--  version = "0.3.16";
-+  version = "0.3.18";
- 
-   src = fetchFromGitHub {
-     owner = "ParetoSecurity";
-     repo = "agent";
-     rev = finalAttrs.version;
--    hash = "sha256-93+8r7GOdaQ5HnPEvJ0L2DDStHT6HvH1tuDsCSoDU0E=";
-+    hash = "sha256-BJeTnApZya8+wdmKScadHqh49/cTs2+6owh/J1+62Ac=";
-   };
- 
--  vendorHash = "sha256-jAcUf4VjtKB/Q2wHOVnCgcmPp5XNMqV8Ei9kpWoGO4Q=";
-+  vendorHash = "sha256-tQkiAVrV1Tjv1VlBJWtfP9vBiiK845EBqM7QvJVsVB8=";
-   proxyVendor = true;
- 
-   # Skip building the Windows installer
+(cherry picked from commit 7e167be40691fd20e906924052382da64839e5b1)
+
+Backport of https://github.com/NixOS/nixpkgs/pull/522243
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522259
+base-commit: f28a5cbbf8593fa260ef8cb2488d03c5dff23be8
