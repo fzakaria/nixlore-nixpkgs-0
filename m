@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] x265: fix i686 build
-Date: Tue, 19 May 2026 23:57:53 +0000
-Message-ID: <521388.merged.1779235073@nixpkgs.nixlore.dev>
-In-Reply-To: <521388@nixpkgs.nixlore.dev>
-References: <521388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetchMinimal: allow downstream overrides
+Date: Wed, 20 May 2026 00:01:18 +0000
+Message-ID: <521148.c4493226735@nixpkgs.nixlore.dev>
+In-Reply-To: <521148@nixpkgs.nixlore.dev>
+References: <521148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521388
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521148#issuecomment-4493226735
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bce93d9b7f9d5fcc0c30d7ea17942b463a8dd737.
+Okay. Something else that worries me a bit: I don't think `fastfetch.minimal` will be cached by Hydra. You can see that the evaluation summary says `Package: added 0, removed 1, changed 0`. (But building fastfetch is probably trivial enough, so it doesn't matter?)
+
+Otherwise, LGTM.
