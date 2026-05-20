@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulldown-cmark: 0.13.3 -> 0.13.4
-Date: Wed, 20 May 2026 20:49:30 +0000
-Message-ID: <522201.merged.1779310170@nixpkgs.nixlore.dev>
-In-Reply-To: <522201@nixpkgs.nixlore.dev>
-References: <522201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjson-rpc-cpp: fix build with jsoncpp 1.9.7
+Date: Wed, 20 May 2026 20:49:53 +0000
+Message-ID: <522286.r4332148346@nixpkgs.nixlore.dev>
+In-Reply-To: <522286@nixpkgs.nixlore.dev>
+References: <522286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522201
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522286#pullrequestreview-4332148346
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28957b580fc301a825910944cde8574bbe559635.
+Approved.
+
+Reviewed-by: judgeNotFound <judgeNotFound@users.noreply.github.com>
