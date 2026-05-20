@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-cluster: init at 2.6.3-unstable-2026-03-26
-Date: Wed, 20 May 2026 11:43:21 +0000
-Message-ID: <522208.r4328103551@nixpkgs.nixlore.dev>
-In-Reply-To: <522208@nixpkgs.nixlore.dev>
-References: <522208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.11.8 -> 1.12.0
+Date: Wed, 20 May 2026 11:50:56 +0000
+Message-ID: <522163.closed.1779277856@nixpkgs.nixlore.dev>
+In-Reply-To: <522163@nixpkgs.nixlore.dev>
+References: <522163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522208#pullrequestreview-4328103551
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Closed without merging.
