@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dtfabric: 20260411 -> 20260506
-Date: Thu, 21 May 2026 10:17:20 +0000
-Message-ID: <522524.c4507142228@nixpkgs.nixlore.dev>
-In-Reply-To: <522524@nixpkgs.nixlore.dev>
-References: <522524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605201 -> 0.1.202605211
+Date: Thu, 21 May 2026 10:17:55 +0000
+Message-ID: <522515.c4507147028@nixpkgs.nixlore.dev>
+In-Reply-To: <522515@nixpkgs.nixlore.dev>
+References: <522515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522524#issuecomment-4507142228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522515#issuecomment-4507147028
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 522524`
-Commit: `dbd54065ba3a83112343735377f96f328d60f7f9`
+Command: `nixpkgs-review pr 522515`
+Commit: `6dc13b3e1314cacdb32e38e784e10344b0b60c4c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 10 packages built:
 
-- python313Packages.dtfabric
-- python313Packages.dtfabric.dist
-- python314Packages.dtfabric
-- python314Packages.dtfabric.dist
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
