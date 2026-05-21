@@ -1,15 +1,15 @@
-From: "ghthor" <ghthor@users.noreply.github.com>
+From: "magic0whi" <magic0whi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sso-cli: 2.1.0 -> 2.2.4
-Date: Thu, 21 May 2026 17:09:46 +0000
-Message-ID: <522281.c4510684408@nixpkgs.nixlore.dev>
-In-Reply-To: <522281@nixpkgs.nixlore.dev>
-References: <522281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bind: add `domains` option for declarative DNS zone generation
+Date: Thu, 21 May 2026 17:52:44 +0000
+Message-ID: <522500.closed.1779385964@nixpkgs.nixlore.dev>
+In-Reply-To: <522500@nixpkgs.nixlore.dev>
+References: <522500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522281#issuecomment-4510684408
-X-GitHub-Login: ghthor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522500
+X-GitHub-Login: magic0whi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:shipit:
+Closed without merging.
