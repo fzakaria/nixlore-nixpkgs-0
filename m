@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcp: init @ 0.2.2
-Date: Thu, 21 May 2026 14:31:24 +0000
-Message-ID: <522620.c4509276310@nixpkgs.nixlore.dev>
-In-Reply-To: <522620@nixpkgs.nixlore.dev>
-References: <522620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butane: 0.27.0 -> 0.28.0
+Date: Thu, 21 May 2026 14:33:41 +0000
+Message-ID: <522640.c4509295693@nixpkgs.nixlore.dev>
+In-Reply-To: <522640@nixpkgs.nixlore.dev>
+References: <522640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522620#issuecomment-4509276310
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522640#issuecomment-4509295693
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do follow commit convention and don't invent new format thought
+Verified that it builds and reports version, @NixOS/nixpkgs-merge-bot merge
