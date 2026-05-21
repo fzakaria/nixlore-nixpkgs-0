@@ -1,19 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sharkey: 2025.4.6 -> 2025.4.7
-Date: Thu, 21 May 2026 12:39:17 +0000
-Message-ID: <522247.r4336936099@nixpkgs.nixlore.dev>
-In-Reply-To: <522247@nixpkgs.nixlore.dev>
-References: <522247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move to by-name part 4
+Date: Thu, 21 May 2026 12:43:44 +0000
+Message-ID: <522251.r4336965337@nixpkgs.nixlore.dev>
+In-Reply-To: <522251@nixpkgs.nixlore.dev>
+References: <522251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522247#pullrequestreview-4336936099
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522251#pullrequestreview-4336965337
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The build failure is due to vips, I've created an issue for that. We should merge this ASAP due to the fixed security issues.
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
