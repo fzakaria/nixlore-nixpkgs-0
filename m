@@ -1,30 +1,27 @@
-From: "Haonan Chen" <chn@chn.moe>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sirius: fix build with rocm support
-Date: Thu, 21 May 2026 10:07:27 +0000
-Message-ID: <522605.patch.b78d988f3344@nixpkgs.nixlore.dev>
-In-Reply-To: <522605@nixpkgs.nixlore.dev>
-References: <522605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] pdns: 4.9.14 -> 4.9.15
+Date: Thu, 21 May 2026 10:08:15 +0000
+Message-ID: <522602.c4507057322@nixpkgs.nixlore.dev>
+In-Reply-To: <522602@nixpkgs.nixlore.dev>
+References: <522602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522605/commits/b78d988f33449dacd438a15db6aefbcb41f0982a
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522602#issuecomment-4507057322
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sirius/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
-index 102acd62b3ff..7106069f47db 100644
---- a/pkgs/by-name/si/sirius/package.nix
-+++ b/pkgs/by-name/si/sirius/package.nix
-@@ -106,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals (gpuBackend == "rocm") [
-     rocmPackages.clr
-     rocmPackages.rocblas
-+    rocmPackages.rocsolver
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     llvmPackages.openmp
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522602`
+Commit: `d9e9e1c7411c24e87ee485a9372156786a2214ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdns
