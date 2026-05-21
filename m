@@ -1,40 +1,48 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmensamenu: migrate to pyproject
-Date: Thu, 21 May 2026 21:59:53 +0000
-Message-ID: <522807.patch.1cf0065f1804@nixpkgs.nixlore.dev>
-In-Reply-To: <522807@nixpkgs.nixlore.dev>
-References: <522807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.12.12-43.BETA -> 8.12.22-15.BETA
+Date: Thu, 21 May 2026 22:05:08 +0000
+Message-ID: <522803.c4513145769@nixpkgs.nixlore.dev>
+In-Reply-To: <522803@nixpkgs.nixlore.dev>
+References: <522803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522807/commits/1cf0065f1804b9a0a2a0b5dbc79bd5945b360973
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522803#issuecomment-4513145769
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dm/dmensamenu/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dm/dmensamenu/package.nix b/pkgs/by-name/dm/dmensamenu/package.nix
-index 5c6d7da2451c..f83272c2523d 100644
---- a/pkgs/by-name/dm/dmensamenu/package.nix
-+++ b/pkgs/by-name/dm/dmensamenu/package.nix
-@@ -9,7 +9,7 @@
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "dmensamenu";
-   version = "1.2.2";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dotlambda";
-@@ -24,6 +24,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     })
-   ];
- 
-+  build-system = with python3Packages; [ setuptools ];
-+
-   dependencies = with python3Packages; [
-     requests
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522803`
+Commit: `30a934559fbd1e21193de0f61047e10707e17cb4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui-beta
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- _1password-gui-beta
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- _1password-gui-beta
+
+---
+
+_1password-gui-beta
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/78qg99priv5jfl6z96cvsqc1snx9xnhj-1password-8.12.22-15.BETA.arm64.tar.gz</pre>
