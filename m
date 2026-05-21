@@ -1,15 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openclaw: 2026.5.7 -> 2026.5.12
-Date: Thu, 21 May 2026 16:02:54 +0000
-Message-ID: <521248.c4510128715@nixpkgs.nixlore.dev>
-In-Reply-To: <521248@nixpkgs.nixlore.dev>
-References: <521248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: add optional runtime tool dependencies
+Date: Thu, 21 May 2026 16:56:22 +0000
+Message-ID: <521332.r4338955864@nixpkgs.nixlore.dev>
+In-Reply-To: <521332@nixpkgs.nixlore.dev>
+References: <521332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248#issuecomment-4510128715
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521332#pullrequestreview-4338955864
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-created https://github.com/NixOS/nixpkgs/pull/522703
+Approved.
+
+LGTM from my side, any objections @iamanaws?
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
