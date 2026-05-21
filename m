@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiorwlock: 1.5.0 -> 1.5.1
-Date: Thu, 21 May 2026 15:53:40 +0000
-Message-ID: <522672.c4510029141@nixpkgs.nixlore.dev>
-In-Reply-To: <522672@nixpkgs.nixlore.dev>
-References: <522672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovmf: refactor variants into package set
+Date: Thu, 21 May 2026 15:57:42 +0000
+Message-ID: <522698.c4510083449@nixpkgs.nixlore.dev>
+In-Reply-To: <522698@nixpkgs.nixlore.dev>
+References: <522698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522672#issuecomment-4510029141
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698#issuecomment-4510083449
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Honestly, I am not a big fan of generic package factories. When I first started with Nixpkgs, Xen was a package factory and as a new contributor, it took me several months to untangle that mess and fix the derivation. It ended up completely unmaintained because of the sheer complexity in the generic builder's code. They're also a pain to migrate to `by-name`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522672`
-Commit: `4b8c09e8048936e1dccc73f8621449b3003e7077`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.aiorwlock
-- python313Packages.aiorwlock.dist
-- python314Packages.aiorwlock
-- python314Packages.aiorwlock.dist
+I think a better approach here is to improve the way we override `meta` attributes for OVMF and use the old implementation for `OVMF-cloud-hypervisor` that does not duplicate the entire derivation. We can also move `OVMFFull` as another override to `by-name` and then just move the main OVMF builder to `by-name`.
