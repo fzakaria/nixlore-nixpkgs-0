@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building Nix requires upgrading Nix
-Date: Wed, 20 May 2026 01:44:58 +0000
-Message-ID: <461925.closed.1779241498@nixpkgs.nixlore.dev>
-In-Reply-To: <461925@nixpkgs.nixlore.dev>
-References: <461925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-organ: init at 1.0.7
+Date: Thu, 21 May 2026 01:33:03 +0000
+Message-ID: <461829.rc3278102360@nixpkgs.nixlore.dev>
+In-Reply-To: <461829.patch.a316a9ddc7c6@nixpkgs.nixlore.dev>
+References: <461829@nixpkgs.nixlore.dev> <461829.patch.a316a9ddc7c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461925
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461829#discussion_r3278102360
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/so/socalabs-organ/package.nix b/pkgs/by-name/so/socalabs-organ/package.nix
+
+could you bump?
+
+https://github.com/FigBug/Organ/releases/tag/v1.0.7
