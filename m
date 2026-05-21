@@ -1,17 +1,27 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] anytype: 0.54.11 -> 0.55.5
-Date: Thu, 21 May 2026 14:45:07 +0000
-Message-ID: <520906.r4337864345@nixpkgs.nixlore.dev>
-In-Reply-To: <520906@nixpkgs.nixlore.dev>
-References: <520906@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2026 15:31:41 +0000
+Message-ID: <520906.rc3282385958@nixpkgs.nixlore.dev>
+In-Reply-To: <520906.rc3281986543@nixpkgs.nixlore.dev>
+References: <520906@nixpkgs.nixlore.dev> <520906.rc3281986543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520906#pullrequestreview-4337864345
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520906#discussion_r3282385958
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+> @@ -60,26 +119,53 @@ buildNpmPackage (finalAttrs: {
+> [...]
+>        cp "$lang" "dist/lib/json/lang/$(basename $lang)"
+>      done
+>  
+> -    npm run build
+> -    npm run build:nmh
+> +    # $HOME/.cache/go-build.
+> +    export GOCACHE=$(mktemp -d)
+> +    # go build -o dist/nativeMessagingHost ./go/nativeMessagingHost.go
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Indeed it is, added a clarification.
