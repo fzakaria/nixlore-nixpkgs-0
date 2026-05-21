@@ -1,23 +1,51 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter344: init at 3.44.0
-Date: Thu, 21 May 2026 23:05:28 +0000
-Message-ID: <522824.rc3284857835@nixpkgs.nixlore.dev>
-In-Reply-To: <522824.rc3284842724@nixpkgs.nixlore.dev>
-References: <522824@nixpkgs.nixlore.dev> <522824.rc3284842724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 16.6 -> 16.7
+Date: Thu, 21 May 2026 23:07:16 +0000
+Message-ID: <522812.c4513479824@nixpkgs.nixlore.dev>
+In-Reply-To: <522812@nixpkgs.nixlore.dev>
+References: <522812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522824#discussion_r3284857835
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522812#issuecomment-4513479824
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-> @@ -201,7 +201,8 @@ let
->      };
->  
->      meta = {
-> -      broken = (lib.versionOlder version "3.32") && useNixpkgsEngine;
-> +      broken =
+## `nixpkgs-review` result
 
-I'm not sure what you mean.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522812`
+Commit: [`279f0df0b1e4773f9ad9f99c7eb7f9c7f0cb63b9`](https://github.com/NixOS/nixpkgs/commit/279f0df0b1e4773f9ad9f99c7eb7f9c7f0cb63b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/279f0df0b1e4773f9ad9f99c7eb7f9c7f0cb63b9..pull/522812/head))
+Merge: [`859d0317dfe16a1b25b62d769c612e5656c2f36a`](https://github.com/NixOS/nixpkgs/commit/859d0317dfe16a1b25b62d769c612e5656c2f36a)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/26257727170
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
