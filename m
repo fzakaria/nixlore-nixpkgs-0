@@ -1,13 +1,13 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omniwm: init at 0.4.7.4
-Date: Thu, 21 May 2026 19:55:25 +0000
-Message-ID: <515530.rc3283942289@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2026 19:58:11 +0000
+Message-ID: <515530.rc3283956441@nixpkgs.nixlore.dev>
 In-Reply-To: <515530.rc3283874993@nixpkgs.nixlore.dev>
 References: <515530@nixpkgs.nixlore.dev> <515530.rc3283874993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515530#discussion_r3283942289
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515530#discussion_r3283956441
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchurl {
 
-Controversial, see https://github.com/NixOS/nixpkgs/issues/498552
+i was thinking of the same issue but i couldn't find it, haha
