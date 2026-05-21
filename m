@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.99 -> 3.1.101
-Date: Thu, 21 May 2026 10:31:44 +0000
-Message-ID: <522513.merged.1779359504@nixpkgs.nixlore.dev>
-In-Reply-To: <522513@nixpkgs.nixlore.dev>
-References: <522513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.14 -> 0.4.16
+Date: Thu, 21 May 2026 10:33:27 +0000
+Message-ID: <522509.merged.1779359607@nixpkgs.nixlore.dev>
+In-Reply-To: <522509@nixpkgs.nixlore.dev>
+References: <522509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522509
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a21a4753484ed039315fac73adb2f53f4f4ccea8.
+Merged into master as f16124c646cdbd88826673a0deee97bc7a9a8107.
