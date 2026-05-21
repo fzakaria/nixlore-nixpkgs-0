@@ -1,17 +1,34 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] pdns: 4.9.14 -> 4.9.15
-Date: Thu, 21 May 2026 11:12:39 +0000
-Message-ID: <522602.r4336385228@nixpkgs.nixlore.dev>
-In-Reply-To: <522602@nixpkgs.nixlore.dev>
-References: <522602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyworktree: 1.45.1 -> 1.46.0
+Date: Thu, 21 May 2026 11:15:34 +0000
+Message-ID: <522616.c4507643159@nixpkgs.nixlore.dev>
+In-Reply-To: <522616@nixpkgs.nixlore.dev>
+References: <522616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522602#pullrequestreview-4336385228
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522616#issuecomment-4507643159
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522616`
+Commit: `e4bf789512e0eba2eb52c40504eebfc723c5491e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyworktree
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyworktree
