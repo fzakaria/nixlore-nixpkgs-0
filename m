@@ -1,34 +1,46 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Gabor Greif" <gabor.greif@caffeine.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wasmtime: 44.0.1 -> 45.0.0
-Date: Thu, 21 May 2026 19:55:51 +0000
-Message-ID: <522774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wasmtime: 44.0.1 -> 45.0.0
+Date: Thu, 21 May 2026 19:55:52 +0000
+Message-ID: <522774.patch.4f993ac2067b@nixpkgs.nixlore.dev>
+In-Reply-To: <522774@nixpkgs.nixlore.dev>
+References: <522774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774/commits/4f993ac2067be5f66dc7750d1b9c386933149cf1
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps `wasmtime` from 44.0.1 to 45.0.0.
-
-- Upstream release: https://github.com/bytecodealliance/wasmtime/releases/tag/v45.0.0
-- Changelog: https://github.com/bytecodealliance/wasmtime/blob/v45.0.0/RELEASES.md
-
-Hashes computed via `nix-update --version 45.0.0 wasmtime`; the source hash also independently confirmed via `nix-prefetch-github bytecodealliance wasmtime --rev v45.0.0 --fetch-submodules`.
-
-###### Things done
-
-- [x] Updated `version` and both hashes (`hash`, `cargoHash`).
-- [x] Built on a platform end-to-end — leaving the actual build to CI.
-
-###### Maintainer pings
-
-cc @ereslibre @nekowinston
-
-> [!TIP]
-> If green, this can be merged via `@NixOS/nixpkgs-merge-bot merge` (package lives under `pkgs/by-name/`).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522774
-base-commit: 22ea927d7dfaf14f327b0c1a2e68dcabd34462b5
+ pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
+index 00547218c2e9..a8be07cbe92c 100644
+--- a/pkgs/by-name/wa/wasmtime/package.nix
++++ b/pkgs/by-name/wa/wasmtime/package.nix
+@@ -13,20 +13,20 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wasmtime";
+-  version = "44.0.1";
++  version = "45.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasmtime";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nVE18URbDKIrZr7ImPf2Zx5Ftq/oT2mZU0CMuBh+EYE=";
++    hash = "sha256-oCIMfBGhWZiaNNfH7Pc9DCpbEXs8AU3w8tIE6o/vjLk=";
+     fetchSubmodules = true;
+   };
+ 
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+ 
+-  cargoHash = "sha256-K2Y6atvbvqIuc7Upk4134fZW1y329DlG2gzm8VveyWA=";
++  cargoHash = "sha256-yAPs2o2ayxxh3jk5+T8DiP9uFjBGyPTLzgP/RXPSj2g=";
+   cargoBuildFlags = [
+     "--package"
+     "wasmtime-cli"
