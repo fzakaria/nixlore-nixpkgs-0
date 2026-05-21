@@ -1,17 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovmf: refactor variants into package set
-Date: Thu, 21 May 2026 15:57:42 +0000
-Message-ID: <522698.c4510083449@nixpkgs.nixlore.dev>
-In-Reply-To: <522698@nixpkgs.nixlore.dev>
-References: <522698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mpmath: skip failing test on x86_64-darwin
+Date: Thu, 21 May 2026 15:57:56 +0000
+Message-ID: <522656.rc3282569292@nixpkgs.nixlore.dev>
+In-Reply-To: <522656.rc3282538963@nixpkgs.nixlore.dev>
+References: <522656@nixpkgs.nixlore.dev> <522656.rc3282538963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698#issuecomment-4510083449
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522656#discussion_r3282569292
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly, I am not a big fan of generic package factories. When I first started with Nixpkgs, Xen was a package factory and as a new contributor, it took me several months to untangle that mess and fix the derivation. It ended up completely unmaintained because of the sheer complexity in the generic builder's code. They're also a pain to migrate to `by-name`.
+> diff --git a/pkgs/development/python-modules/mpmath/default.nix b/pkgs/development/python-modules/mpmath/default.nix
+> @@ -46,6 +47,16 @@ buildPythonPackage (finalAttrs: {
+>      pexpect
+>    ];
+>  
+> +  # Ugly hack to preserve the hash on non-`x86_64-darwin` platforms
+> +  ${if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then "disabledTests" else null} =
 
-I think a better approach here is to improve the way we override `meta` attributes for OVMF and use the old implementation for `OVMF-cloud-hypervisor` that does not duplicate the entire derivation. We can also move `OVMFFull` as another override to `by-name` and then just move the main OVMF builder to `by-name`.
+I won't argue that it's better, but I think that it is the widely agreed upon consensus.
+So I'll stick with that.
