@@ -1,55 +1,115 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.46.2 -> 0.47.0
-Date: Thu, 21 May 2026 19:16:08 +0000
-Message-ID: <522765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.46.2 -> 0.47.0
+Date: Thu, 21 May 2026 19:16:09 +0000
+Message-ID: <522765.patch.2218a58c1519@nixpkgs.nixlore.dev>
+In-Reply-To: <522765@nixpkgs.nixlore.dev>
+References: <522765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522765/commits/2218a58c1519a6b19f70ee69fa1b027d442bfbb3
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update kitty to 0.47.0
-
-closes https://github.com/NixOS/nixpkgs/issues/522556
-closes https://github.com/NixOS/nixpkgs/issues/522558
-
-Removes a tests that does not work inside the sandbox.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522765
-base-commit: 138c80779654f79d4eabc400c3c6f072307770c7
+ pkgs/by-name/ki/kitty/package.nix | 62 ++++++++++++++++---------------
+ 1 file changed, 33 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
+index e7a738622ae0..858f09673296 100644
+--- a/pkgs/by-name/ki/kitty/package.nix
++++ b/pkgs/by-name/ki/kitty/package.nix
+@@ -45,27 +45,26 @@
+   makeBinaryWrapper,
+   darwin,
+   cairo,
+-  fetchpatch,
+ }:
+ 
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.46.2";
++  version = "0.47.0";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     tag = "v${version}";
+-    hash = "sha256-x+jBQrg3Iaj6PLMF1hIjS46odxv5GxPMcvC9JddYCHo=";
++    hash = "sha256-QI+h7LSpJ5VYae3XdwDhKmpLqEGpmSulXP/mTop3gio=";
+   };
+ 
+   goModules =
+     (buildGo126Module {
+       pname = "kitty-go-modules";
+       inherit src version;
+-      vendorHash = "sha256-FaSWBeQJlvw9vXcHJ/OaFd48K8d7X86X8w7wpG84Ltw=";
++      vendorHash = "sha256-ZEiIGHj30h3l7mfJkOrPDTMI/GBtf/QDiG/lrqceggg=";
+     }).goModules;
+ 
+   buildInputs = [
+@@ -215,31 +214,36 @@ buildPythonApplication rec {
+   ];
+ 
+   # skip failing tests due to darwin sandbox
+-  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace kitty_tests/check_build.py \
+-      --replace test_macos_dictation_forwarding no_test_macos_dictation_forwarding
+-
+-    substituteInPlace kitty_tests/file_transmission.py \
+-      --replace test_transfer_send dont_test_transfer_send
+-
+-    substituteInPlace kitty_tests/ssh.py \
+-      --replace test_ssh_connection_data no_test_ssh_connection_data \
+-      --replace test_ssh_shell_integration no_test_ssh_shell_integration \
+-      --replace test_ssh_copy no_test_ssh_copy \
+-      --replace test_ssh_env_vars no_test_ssh_env_vars
+-
+-    substituteInPlace kitty_tests/shell_integration.py \
+-      --replace test_fish_integration no_test_fish_integration \
+-      --replace test_zsh_integration no_test_zsh_integration
+-
+-    substituteInPlace kitty_tests/fonts.py \
+-      --replace test_fallback_font_not_last_resort no_test_fallback_font_not_last_resort
+-
+-    # theme collection test starts an http server
+-    rm tools/themes/collection_test.go
+-    # passwd_test tries to exec /usr/bin/dscl
+-    rm tools/utils/passwd_test.go
+-  '';
++  preCheck =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace kitty_tests/check_build.py \
++        --replace test_macos_dictation_forwarding no_test_macos_dictation_forwarding
++
++      substituteInPlace kitty_tests/file_transmission.py \
++        --replace test_transfer_send dont_test_transfer_send
++
++      substituteInPlace kitty_tests/ssh.py \
++        --replace test_ssh_connection_data no_test_ssh_connection_data \
++        --replace test_ssh_shell_integration no_test_ssh_shell_integration \
++        --replace test_ssh_copy no_test_ssh_copy \
++        --replace test_ssh_env_vars no_test_ssh_env_vars
++
++      substituteInPlace kitty_tests/shell_integration.py \
++        --replace test_fish_integration no_test_fish_integration \
++        --replace test_zsh_integration no_test_zsh_integration
++
++      substituteInPlace kitty_tests/fonts.py \
++        --replace test_fallback_font_not_last_resort no_test_fallback_font_not_last_resort
++
++      # theme collection test starts an http server
++      rm tools/themes/collection_test.go
++      # passwd_test tries to exec /usr/bin/dscl
++      rm tools/utils/passwd_test.go
++    ''
++    + ''
++      # These depend on files that are not available in the sandbox
++      rm tools/utils/machine_id/api_test.go
++    '';
+ 
+   checkPhase = ''
+     runHook preCheck
