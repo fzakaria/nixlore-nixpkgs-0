@@ -1,49 +1,66 @@
-From: "K900" <me@0upti.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencloud.web: 7.0.0 -> 7.0.1
-Date: Thu, 21 May 2026 13:42:39 +0000
-Message-ID: <522661.patch.6361e3a8612f@nixpkgs.nixlore.dev>
-In-Reply-To: <522661@nixpkgs.nixlore.dev>
-References: <522661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-lsp-server: fix test with jedi 0.20.0
+Date: Thu, 21 May 2026 13:43:11 +0000
+Message-ID: <522650.c4508854485@nixpkgs.nixlore.dev>
+In-Reply-To: <522650@nixpkgs.nixlore.dev>
+References: <522650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522661/commits/6361e3a8612fa0029b524d91073493d753e7e294
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522650#issuecomment-4508854485
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/web/compare/v7.0.0...v7.0.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/opencloud-eu/web/blob/v7.0.1/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522650`
+Commit: `2aba8c3e0989d90074742064a1f8e775d5e64109`
+
 ---
- pkgs/by-name/op/opencloud/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
-index b1b6f81f2c9e..1a33c6925eb3 100644
---- a/pkgs/by-name/op/opencloud/web.nix
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -10,20 +10,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencloud-web";
--  version = "7.0.0";
-+  version = "7.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "web";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5UYdw/j4mie4g7j+8mxAAv612vhkB6WxC6jzexsvctc=";
-+    hash = "sha256-kkNdP3IpWnfOv5GEhQqKJwnnRXCHyxMcI2RA6vK7NrA=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-Amo08Q01XLkPK4U0ynMWKYCfaKIghNRyPFZOV1GhMVs=";
-+    hash = "sha256-Md6KcP5BV9Pskqg+o9D3RD0WconqyiizAvXNMZ9htfw=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 40 packages built:
+
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+- spyder (python313Packages.spyder)
+- spyder.dist (python313Packages.spyder.dist)
+- python314Packages.pyls-flake8
+- python314Packages.pyls-flake8.dist
+- python314Packages.pyls-isort
+- python314Packages.pyls-isort.dist
+- python314Packages.pyls-memestra
+- python314Packages.pyls-memestra.dist
+- python314Packages.pyls-spyder
+- python314Packages.pyls-spyder.dist
+- python314Packages.pylsp-mypy
+- python314Packages.pylsp-mypy.dist
+- python314Packages.pylsp-rope
+- python314Packages.pylsp-rope.dist
+- python314Packages.python-lsp-black
+- python314Packages.python-lsp-black.dist
+- python314Packages.python-lsp-ruff
+- python314Packages.python-lsp-ruff.dist
+- python314Packages.python-lsp-server
+- python314Packages.python-lsp-server.dist
+- python314Packages.spyder
+- python314Packages.spyder.dist
