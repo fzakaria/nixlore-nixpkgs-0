@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] poppler: 25.10.0 -> 26.06.0
-Date: Thu, 21 May 2026 14:31:45 +0000
-Message-ID: <521663.c4509279349@nixpkgs.nixlore.dev>
-In-Reply-To: <521663@nixpkgs.nixlore.dev>
-References: <521663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] nextcloud32: 32.0.8 -> 32.0.9, nextcloud33: 33.0.2 -> 33.0.3
+Date: Thu, 21 May 2026 14:41:57 +0000
+Message-ID: <521632.r4337914940@nixpkgs.nixlore.dev>
+In-Reply-To: <521632@nixpkgs.nixlore.dev>
+References: <521632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521663#issuecomment-4509279349
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521632#pullrequestreview-4337914940
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calligra LGTM.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
