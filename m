@@ -1,93 +1,56 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: 3.13.2 -> 3.14.1
-Date: Thu, 21 May 2026 01:57:02 +0000
-Message-ID: <522449.c4504093369@nixpkgs.nixlore.dev>
-In-Reply-To: <522449@nixpkgs.nixlore.dev>
-References: <522449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] drupal: 11.2.11 -> 11.2.12
+Date: Thu, 21 May 2026 01:57:05 +0000
+Message-ID: <522451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522449#issuecomment-4504093369
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522451
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Not-cherry-picked-because: there is no commit to the master branch for this series, and this commit contains a critical security patch for the 11.2.x series
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This PR introduces a critical security patch for Drupal 11.2.x that addresses a potential SQL injection vulnerability.
 
-Command: `nixpkgs-review pr 522449`
-Commit: [`5bfd15a4a6bd8bce4acf4b8ff78b29811ff3ceaa`](https://github.com/NixOS/nixpkgs/commit/5bfd15a4a6bd8bce4acf4b8ff78b29811ff3ceaa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bfd15a4a6bd8bce4acf4b8ff78b29811ff3ceaa..pull/522449/head))
-Merge: [`dbcebfabb03184324d60b4812eaad9114840ee76`](https://github.com/NixOS/nixpkgs/commit/dbcebfabb03184324d60b4812eaad9114840ee76)
+Release notes: https://www.drupal.org/sa-core-2026-004
 
-Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/26200692816
+No AI or automation used in the course of making this PR.
 
-Download packages from cache:
+## Things done
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-522449-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/6b9rq6bgr48r3lfqdn2q8r7layabc2xg-hmcl-3.14.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-522449-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/ln7ximx81qkn6svcf3xhfjm0baf5a52p-hmcl-3.14.1
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-522449-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/1m2wjg9i38z5sg18k3a50i627zmjfdnm-hmcl-3.14.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-522449-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/1hs1abkg2zig0zgmpdyxc5jfp96n24f6-hmcl-3.14.1
-```
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-  :white_check_mark: 1 package built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- hmcl
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hmcl
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- hmcl
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- hmcl
+GitHub: https://github.com/NixOS/nixpkgs/pull/522451
+base-commit: d45fad4ca1cd35689f41a0da75d0f7fe965ebca7
