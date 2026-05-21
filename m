@@ -1,12 +1,12 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] unbound: 1.25.0 -> 1.25.1
-Date: Thu, 21 May 2026 22:36:21 +0000
-Message-ID: <522816.r4341218283@nixpkgs.nixlore.dev>
-In-Reply-To: <522816@nixpkgs.nixlore.dev>
-References: <522816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] unbound: 1.25.0 -> 1.25.1
+Date: Thu, 21 May 2026 22:36:27 +0000
+Message-ID: <522817.r4341218588@nixpkgs.nixlore.dev>
+In-Reply-To: <522817@nixpkgs.nixlore.dev>
+References: <522817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522816#pullrequestreview-4341218283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522817#pullrequestreview-4341218588
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
