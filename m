@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] python3Packages.snakemake-interface-logger-plugins: cleanup
-Date: Thu, 21 May 2026 22:16:52 +0000
-Message-ID: <522808.patch.f92b3f5b26b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] python3Packages.snakemake-interface-report-plugins: cleanup
+Date: Thu, 21 May 2026 22:16:53 +0000
+Message-ID: <522808.patch.1276849637da@nixpkgs.nixlore.dev>
 In-Reply-To: <522808@nixpkgs.nixlore.dev>
 References: <522808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522808/commits/f92b3f5b26b47cef096ce81d8149eb935461a2dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522808/commits/1276849637da8a938d6d389f6cd628a85bec11fc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 ---
- .../default.nix                               | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ .../default.nix                               | 40 ++++++++++++++++---
+ 1 file changed, 35 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
-index 70854d4d851a..a5d7a0f4d7a0 100644
---- a/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
-+++ b/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
-@@ -2,34 +2,45 @@
+diff --git a/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
+index 942da8601a29..d4400ce99643 100644
+--- a/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
++++ b/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
+@@ -2,32 +2,62 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
 +
 +  # build-system
-   hatchling,
+   poetry-core,
 +
 +  # dependencies
    snakemake-interface-common,
++
++  # tests
++  pytestCheckHook,
++  snakemake,
++
++  # passthru
++  snakemake-interface-report-plugins,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "snakemake-interface-logger-plugins";
-   version = "2.0.1";
+   pname = "snakemake-interface-report-plugins";
+   version = "1.3.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "snakemake";
-     repo = "snakemake-interface-logger-plugins";
+     repo = "snakemake-interface-report-plugins";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-yvEjd4xBjjCocGK/HD1j5jcuy+syyXcEJGdsEFA0H40=";
+     hash = "sha256-3ugEmdO1dcusKXXBZBRszlZXX5fhJyYSSF5Uj5CKJkQ=";
    };
  
--  nativeBuildInputs = [ hatchling ];
+-  nativeBuildInputs = [ poetry-core ];
 +  build-system = [
-+    hatchling
++    poetry-core
 +  ];
  
--  propagatedBuildInputs = [
+-  propagatedBuildInputs = [ snakemake-interface-common ];
 +  dependencies = [
-     snakemake-interface-common
-   ];
++    snakemake-interface-common
++  ];
  
-   pythonImportsCheck = [ "snakemake_interface_logger_plugins" ];
+   pythonImportsCheck = [ "snakemake_interface_report_plugins" ];
  
-+  # Tests require snakemake-logger-plugin-rich, which is not packaged in nixpkgs
++  nativeCheckInputs = [
++    pytestCheckHook
++    snakemake
++  ];
++
++  enabledTestPaths = [ "tests/tests.py" ];
++
++  # Circular dependency with snakemake
 +  doCheck = false;
++  passthru.tests.pytest = snakemake-interface-report-plugins.overridePythonAttrs {
++    doCheck = true;
++  };
 +
    meta = {
-     description = "Stable interface for interactions between Snakemake and its logger plugins";
-     homepage = "https://github.com/snakemake/snakemake-interface-logger-plugins";
-+    changelog = "https://github.com/snakemake/snakemake-interface-logger-plugins/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Interface for Snakemake report plugins";
+     homepage = "https://github.com/snakemake/snakemake-interface-report-plugins";
++    changelog = "https://github.com/snakemake/snakemake-interface-report-plugins/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ veprbl ];
    };
