@@ -1,31 +1,60 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ultrasaw" <ultrasaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovmf: refactor variants into package set
-Date: Thu, 21 May 2026 18:17:39 +0000
-Message-ID: <522698.rc3283414256@nixpkgs.nixlore.dev>
-In-Reply-To: <522698.rc3283260896@nixpkgs.nixlore.dev>
-References: <522698@nixpkgs.nixlore.dev> <522698.rc3283260896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdupes: fix non-deterministic Darwin build
+Date: Thu, 21 May 2026 18:19:47 +0000
+Message-ID: <522749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698#discussion_r3283414256
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522749
+X-GitHub-Login: ultrasaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/ovmf/generic.nix b/pkgs/applications/virtualization/ovmf/generic.nix
-> @@ -1,83 +1,86 @@
-> [...]
-> -  inherit (platformSpecific.${cpuName}) msVarsArgs;
-> -
-> -  version = lib.getVersion edk2;
-> -
-> +  msVarsArgs = msVarsArgsByCpu.${cpuName} or null;
-> +  # Whether to create an nvram variables template
-> +  # which includes the MSFT secure boot keys
-> +  msVarsTemplate = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
+Disable Mach-O UUID generation on Darwin so repeated builds produce identical binaries.
 
-No, you're not missing anything, and a good example why this is still draft. :)
+Assisted-by: OpenCode (openai/gpt-5.5)
 
-I've clarified it to now be `msVarsSupport` which is more consistent naming.
+## Things done
 
-That should let you disable as desired.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+        nixpkgs-review result on aarch64-darwin:
+        6 packages built:
+        `colloid-icon-theme`, `fcitx5-fluent`, `fcitx5-inflex-themes`, `fcitx5-mellow-themes`, `jdupes`, `yaziPlugins.dupes`
+         Note: `whitesur-gtk-theme` failed during review.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+## Testing
+- `nix build .#corkscrew -L`
+- `./result/bin/jdupes`
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522749
+base-commit: 7d2b80dcccfe00a01b3014845592d4333864dd37
