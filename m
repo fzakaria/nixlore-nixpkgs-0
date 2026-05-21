@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tartan: 0.3.0-unstable-2025-01-07 -> 0.3.0-unstable-2025-11-09
-Date: Thu, 21 May 2026 11:44:58 +0000
-Message-ID: <522629.patch.fbc4d3f84b3b@nixpkgs.nixlore.dev>
-In-Reply-To: <522629@nixpkgs.nixlore.dev>
-References: <522629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.4.4 -> 0.4.5
+Date: Thu, 21 May 2026 11:46:37 +0000
+Message-ID: <522625.c4507900257@nixpkgs.nixlore.dev>
+In-Reply-To: <522625@nixpkgs.nixlore.dev>
+References: <522625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522629/commits/fbc4d3f84b3b1fde312e795fc8ffe02d4e2292a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522625#issuecomment-4507900257
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tartan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tartan/package.nix b/pkgs/by-name/ta/tartan/package.nix
-index dbe20491888a..81948eebca35 100644
---- a/pkgs/by-name/ta/tartan/package.nix
-+++ b/pkgs/by-name/ta/tartan/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation {
-   pname = "tartan";
--  version = "0.3.0-unstable-2025-01-07";
-+  version = "0.3.0-unstable-2025-11-09";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "tartan";
-     repo = "tartan";
--    rev = "983aaf238946ced55da8824c1170a254992d9717";
--    hash = "sha256-4w9cAs6kA+RAmi2CC+5CHB1UWC+7zkBqvZlHAdgENu4=";
-+    rev = "59cda5f8cabd478154c1ee1742e28e9b0177b8f1";
-+    hash = "sha256-hbKoNcecziRbhE35sGrNpJC+TCZY/bQ+TqRFGUERTBo=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522625`
+Commit: [`1ad0eef149385f7080b1c4e381af730e4c625a68`](https://github.com/NixOS/nixpkgs/commit/1ad0eef149385f7080b1c4e381af730e4c625a68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ad0eef149385f7080b1c4e381af730e4c625a68..pull/522625/head))
+Merge: [`20b06f7b15dccaf9e041a2bf528195badc6db872`](https://github.com/NixOS/nixpkgs/commit/20b06f7b15dccaf9e041a2bf528195badc6db872)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/26223287838
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
