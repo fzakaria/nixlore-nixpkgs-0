@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-server-sequential-thinking: fix `meta.mainProgram`
-Date: Thu, 21 May 2026 09:39:01 +0000
-Message-ID: <522588.merged.1779356341@nixpkgs.nixlore.dev>
-In-Reply-To: <522588@nixpkgs.nixlore.dev>
-References: <522588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.46.2 -> 0.47.0
+Date: Thu, 21 May 2026 09:39:28 +0000
+Message-ID: <522587.c4506825305@nixpkgs.nixlore.dev>
+In-Reply-To: <522587@nixpkgs.nixlore.dev>
+References: <522587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522588
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522587#issuecomment-4506825305
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1d06c70645bf9dabf25d0de0287cd1a34f00fea.
+duplicate of https://github.com/NixOS/nixpkgs/pull/522118, sorry did not notice the draft PR open @siraben
+
+happy to close this, if the referred PR is rebased and marked ready for review
