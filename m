@@ -1,63 +1,53 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python3Packages.unifiled: modernize and migrate to pyproject
-Date: Thu, 21 May 2026 23:48:44 +0000
-Message-ID: <522840.patch.f43c52a29675@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python3Packages.unittest-data-provider: modernize and migrate to pyproject
+Date: Thu, 21 May 2026 23:48:45 +0000
+Message-ID: <522840.patch.8c1719b28d69@nixpkgs.nixlore.dev>
 In-Reply-To: <522840@nixpkgs.nixlore.dev>
 References: <522840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522840/commits/f43c52a29675ef5326175794b2fe6ba5920a1d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522840/commits/8c1719b28d696c58cebd07af9a6de19543b57f77
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/unifiled/default.nix           | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../unittest-data-provider/default.nix              | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unifiled/default.nix b/pkgs/development/python-modules/unifiled/default.nix
-index c05ebcab4c7d..b649c3ee2252 100644
---- a/pkgs/development/python-modules/unifiled/default.nix
-+++ b/pkgs/development/python-modules/unifiled/default.nix
-@@ -4,27 +4,28 @@
-   fetchFromGitHub,
-   requests,
-   urllib3,
+diff --git a/pkgs/development/python-modules/unittest-data-provider/default.nix b/pkgs/development/python-modules/unittest-data-provider/default.nix
+index 8a0670fa6e2c..2c5e1f489d01 100644
+--- a/pkgs/development/python-modules/unittest-data-provider/default.nix
++++ b/pkgs/development/python-modules/unittest-data-provider/default.nix
+@@ -2,22 +2,25 @@
+   buildPythonPackage,
+   lib,
+   fetchPypi,
 +  setuptools,
  }:
  
 -buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "unifiled";
-   version = "1.1";
+-  version = "1.0.1";
 -  format = "setuptools";
++buildPythonPackage (finalAttrs: {
+   pname = "unittest-data-provider";
++  version = "1.0.1";
 +  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "florisvdk";
-     repo = "unifiled";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "1nmqxxhwa0isxdb889nhbp7w4axj1mcrwd3pr9d8nhpw4yj9h3vq";
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     sha256 = "1gn2ka4vqpayx4cpbp8712agqjh3wdpk9smdxnp709ccc2v7zg46";
    };
  
--  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-     requests
-     urllib3
-   ];
- 
--  # Project doesn't have any tests
--  doCheck = false;
-   pythonImportsCheck = [ "unifiled" ];
- 
    meta = {
-@@ -33,4 +34,4 @@ buildPythonPackage rec {
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
+     description = "PHPUnit-like @dataprovider decorator for unittest";
+     homepage = "https://github.com/yourlabs/unittest-data-provider";
+     license = lib.licenses.mit;
+     maintainers = [ ];
    };
 -}
 +})
