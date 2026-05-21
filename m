@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk4: fails to compile for 32-bit platforms (i686-linux)
-Date: Thu, 21 May 2026 11:50:03 +0000
-Message-ID: <522426.c4507928791@nixpkgs.nixlore.dev>
-In-Reply-To: <522426@nixpkgs.nixlore.dev>
-References: <522426@nixpkgs.nixlore.dev>
+Subject: Re: Replace mosh with mosh-go
+Date: Thu, 21 May 2026 11:59:21 +0000
+Message-ID: <522248.c4508028867@nixpkgs.nixlore.dev>
+In-Reply-To: <522248@nixpkgs.nixlore.dev>
+References: <522248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522426#issuecomment-4507928791
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522248#issuecomment-4508028867
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what you mean.  As nixpkgs master hasn't been forked off for 26.05 yet, all this will be in there.
+Also according to the main branch, [it was last updated two months ago](https://github.com/mobile-shell/mosh/commit/decd9b705eb81626f694335b8d5940538beb06da) and [the contributor has said it's still active from 12 years ago](https://github.com/mobile-shell/mosh/issues/570#issuecomment-65426224). Still doesn't constitute why we should make `mosh-go` the default, without going through [the official process in contributing of contacting the maintainer/upstream](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package)?
+
+> Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
