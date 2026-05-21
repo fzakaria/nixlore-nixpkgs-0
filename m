@@ -1,52 +1,17 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.15.13 -> 0.15.14
-Date: Thu, 21 May 2026 17:46:53 +0000
-Message-ID: <522739.patch.35b7c1ee11b6@nixpkgs.nixlore.dev>
-In-Reply-To: <522739@nixpkgs.nixlore.dev>
-References: <522739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
+Date: Thu, 21 May 2026 17:47:33 +0000
+Message-ID: <522703.c4510985747@nixpkgs.nixlore.dev>
+In-Reply-To: <522703@nixpkgs.nixlore.dev>
+References: <522703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522739/commits/35b7c1ee11b665b702afb2a82e3965bb22fe35b1
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4510985747
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.14
-Diff: https://github.com/astral-sh/ruff/compare/0.15.13...0.15.14
+> Forgive my ignorance, and just to double check, but are we certain that the sql dump output is deterministic?
 
-Automation notice:
-I used https://github.com/Mic92/nix-update (nix-update ruff --version
-0.15.14) to edit the version number and fetch hashes more quickly.
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index bc1345b250c4..08d40e4e30ff 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,7 +16,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.15.13";
-+  version = "0.15.14";
- 
-   __structuredAttrs = true;
- 
-@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-Sr5eD5aZP+1/wbRHQjampWbWea+rXshcwOfCr4JCvxA=";
-+    hash = "sha256-Z8UhVS+YbYAxVWodU/I+p3Ns5/EpmzBTChcbkvJwe6Y=";
-   };
- 
-   cargoBuildFlags = [ "--package=ruff" ];
- 
--  cargoHash = "sha256-3y7kqhAUXZ+Ui6quGEDSRXrh3ii9NJLoFWnGX/Mp0l4=";
-+  cargoHash = "sha256-GnRC5jXySAna7uAKPDtpPQUJe8AKqVSU+ynmGKZtfTs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I verified it with openclaw https://github.com/NixOS/nixpkgs/pull/521248 and didn't have any issues across Linux and mac. Also with autobrr.
