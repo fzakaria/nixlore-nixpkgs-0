@@ -1,19 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openocd-adi: init at 0.12.0-1.3.1-1
-Date: Thu, 21 May 2026 14:20:25 +0000
-Message-ID: <522658.c4509177621@nixpkgs.nixlore.dev>
-In-Reply-To: <522658@nixpkgs.nixlore.dev>
-References: <522658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mpmath: skip failing test on x86_64-darwin
+Date: Thu, 21 May 2026 14:20:59 +0000
+Message-ID: <522656.c4509182284@nixpkgs.nixlore.dev>
+In-Reply-To: <522656@nixpkgs.nixlore.dev>
+References: <522656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522658#issuecomment-4509177621
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522656#issuecomment-4509182284
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bjornfor I'll gladly try. Is the current approach applicable in pkgs/by-name?
-> 
-> Or are you suggesting a different approach and not just moving the code?
+## `nixpkgs-review` result
 
-I think the expression should work fine in ./pkgs/by-name, just take `openocd` as input.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522656`
+Commit: `28834630f98e65104758c31489147a7d59013392`
