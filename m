@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-gsl: 4.2.1 -> 4.2.2
-Date: Thu, 21 May 2026 10:53:55 +0000
-Message-ID: <522618.patch.8aa044040311@nixpkgs.nixlore.dev>
-In-Reply-To: <522618@nixpkgs.nixlore.dev>
-References: <522618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.9.3970.67 -> 8.0.4033.26
+Date: Thu, 21 May 2026 10:54:32 +0000
+Message-ID: <522608.merged.1779360872@nixpkgs.nixlore.dev>
+In-Reply-To: <522608@nixpkgs.nixlore.dev>
+References: <522608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522618/commits/8aa0440403113b6fd399b9d7bc62889db9320b9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-gsl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mi/microsoft-gsl/package.nix b/pkgs/by-name/mi/microsoft-gsl/package.nix
-index 868a4b8e9ee7..1f6a66c8ad19 100644
---- a/pkgs/by-name/mi/microsoft-gsl/package.nix
-+++ b/pkgs/by-name/mi/microsoft-gsl/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "microsoft-gsl";
--  version = "4.2.1";
-+  version = "4.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "GSL";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rfSfgyjU1U6gaWzlx2CeaCSb784L29vHDAC/PQl+s6E=";
-+    hash = "sha256-nWPjUPDx6Wp2BkREkZV+Nr9AUeUzpKlQ5c1CPp2Ks+M=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-25.11 as 6f0e1d1a8fe749d132c319290fa3bdfb61358913.
