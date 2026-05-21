@@ -1,59 +1,80 @@
-From: "wrench-exile-legacy" <user@wrench-exile-legacy.site>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailspring: 1.21.0 -> 1.21.1
-Date: Thu, 21 May 2026 09:26:03 +0000
-Message-ID: <522589.patch.13781aea440a@nixpkgs.nixlore.dev>
-In-Reply-To: <522589@nixpkgs.nixlore.dev>
-References: <522589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hydra-core: skip failing test
+Date: Thu, 21 May 2026 09:27:51 +0000
+Message-ID: <522572.c4506729268@nixpkgs.nixlore.dev>
+In-Reply-To: <522572@nixpkgs.nixlore.dev>
+References: <522572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522589/commits/13781aea440a324db51840ccc09d9a7c4889822c
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522572#issuecomment-4506729268
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailspring/darwin.nix  | 2 +-
- pkgs/by-name/ma/mailspring/linux.nix   | 2 +-
- pkgs/by-name/ma/mailspring/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mailspring/darwin.nix b/pkgs/by-name/ma/mailspring/darwin.nix
-index 8f93cb1dfe9e..77750ef76453 100644
---- a/pkgs/by-name/ma/mailspring/darwin.nix
-+++ b/pkgs/by-name/ma/mailspring/darwin.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/Foundry376/Mailspring/releases/download/${finalAttrs.version}/Mailspring-AppleSilicon.zip";
--    hash = "sha256-P4VP/EHQKb8WFhZhJZyaaJ1KLpPl0fZwBzozZynn62w=";
-+    hash = "sha256-U8yh7Qsxu1AmqMVV2p9MmvNHH922yBEqWA8OsQleoCQ=";
-   };
-   dontUnpack = true;
- 
-diff --git a/pkgs/by-name/ma/mailspring/linux.nix b/pkgs/by-name/ma/mailspring/linux.nix
-index 456b521c201f..54e04eb2e601 100644
---- a/pkgs/by-name/ma/mailspring/linux.nix
-+++ b/pkgs/by-name/ma/mailspring/linux.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/Foundry376/Mailspring/releases/download/${finalAttrs.version}/mailspring-${finalAttrs.version}-amd64.deb";
--    hash = "sha256-xla2M3k6KXSyn2Ta4PQfWC+0AVkstwbjviaq1ie+awM=";
-+    hash = "sha256-pyEWypqujSYYmbpUgcUMJoew4nIjE/dQWTVdYTxhmN4=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
-index 368ce147f253..b90828e6276b 100644
---- a/pkgs/by-name/ma/mailspring/package.nix
-+++ b/pkgs/by-name/ma/mailspring/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "mailspring";
--  version = "1.21.0";
-+  version = "1.21.1";
- 
-   meta = {
-     description = "Beautiful, fast and maintained fork of Nylas Mail by one of the original authors";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522572`
+Commit: `9d3598aee98336c784a3ffb7d0387c554248900a`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python313Packages.executorch
+- python313Packages.kserve
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.torchrl
+- vllm (python313Packages.vllm)
+- python314Packages.mmcv
+- python314Packages.mmengine
+
+  :white_check_mark: 19 packages built:
+
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- python313Packages.detectron2
+- python313Packages.dvc-hdfs
+- python313Packages.dvclive
+- python313Packages.hydra-core
+- python313Packages.hydra-joblib-launcher
+- python313Packages.nocturne
+- python313Packages.sam2
+- python313Packages.unsloth
+- python313Packages.xformers
+- python314Packages.detectron2
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvclive
+- python314Packages.hydra-core
+- python314Packages.nocturne
+- python314Packages.sam2
+- python314Packages.xformers
+
+---
+
+vllm
+<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/25rr86lli13limp2np2xfqhq0x8lwjgv-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
+    super().run_command(command)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/25rr86lli13limp2np2xfqhq0x8lwjgv-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
+    cmd_obj.run()
+    ~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 370, in run
+  File &quot;/nix/store/25rr86lli13limp2np2xfqhq0x8lwjgv-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
+    _build_ext.run(self)
+    ~~~~~~~~~~~~~~^^^^^^
+  File &quot;/nix/store/25rr86lli13limp2np2xfqhq0x8lwjgv-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
+    self.build_extensions()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
+  File &quot;/nix/store/60m4rxhg2fldqaak400c0lry96ijrzqn-python3-3.13.13/lib/python3.13/subprocess.py&quot;, line 419, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=64&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
