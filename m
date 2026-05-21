@@ -1,50 +1,876 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ovmf: refactor variants into package set
-Date: Thu, 21 May 2026 15:41:44 +0000
-Message-ID: <522698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ovmf: refactor variants into package set
+Date: Thu, 21 May 2026 15:41:45 +0000
+Message-ID: <522698.patch.a3e601eb4e4f@nixpkgs.nixlore.dev>
+In-Reply-To: <522698@nixpkgs.nixlore.dev>
+References: <522698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698/commits/a3e601eb4e4f1f19e99b738beb354d7aebd322db
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the four separate OVMF top-level packages (OVMF, OVMFFull, OVMF-xen, OVMF-cloud-hypervisor) with a single ovmf package set (ovmf.qemu, ovmf.full, ovmf.xen, ovmf.cloud-hypervisor) backed by a shared generic.nix factory.
+Replace the four separate OVMF top-level packages (OVMF, OVMFFull,
+OVMF-xen, OVMF-cloud-hypervisor) with a single ovmf package set
+(ovmf.qemu, ovmf.full, ovmf.xen, ovmf.cloud-hypervisor) backed by a
+shared generic.nix factory.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522698
-base-commit: 6910da5125529fa930d4ef43425309f8266ca7ae
+ .../virtualization/OVMF/default.nix           | 278 -----------------
+ .../virtualization/ovmf/default.nix           |  49 +++
+ .../virtualization/ovmf/generic.nix           | 281 ++++++++++++++++++
+ .../ov/OVMF-cloud-hypervisor/package.nix      | 148 ---------
+ pkgs/by-name/ov/OVMF-xen/package.nix          |  17 --
+ pkgs/top-level/aliases.nix                    |   4 +
+ pkgs/top-level/all-packages.nix               |  12 +-
+ 7 files changed, 335 insertions(+), 454 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/OVMF/default.nix
+ create mode 100644 pkgs/applications/virtualization/ovmf/default.nix
+ create mode 100644 pkgs/applications/virtualization/ovmf/generic.nix
+ delete mode 100644 pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
+ delete mode 100644 pkgs/by-name/ov/OVMF-xen/package.nix
+
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+deleted file mode 100644
+index 8435e824b843..000000000000
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ /dev/null
+@@ -1,278 +0,0 @@
+-{
+-  stdenv,
+-  nixosTests,
+-  lib,
+-  edk2,
+-  util-linux,
+-  nasm,
+-  acpica-tools,
+-  llvmPackages,
+-  fetchFromGitLab,
+-  python3,
+-  pexpect,
+-  xorriso,
+-  qemu,
+-  dosfstools,
+-  mtools,
+-  fdSize2MB ? false,
+-  fdSize4MB ? secureBoot,
+-  secureBoot ? false,
+-  systemManagementModeRequired ? secureBoot && stdenv.hostPlatform.isx86,
+-  # Whether to create an nvram variables template
+-  # which includes the MSFT secure boot keys
+-  msVarsTemplate ? false,
+-  # When creating the nvram variables template with
+-  # the MSFT keys, we also must provide a certificate
+-  # to use as the PK and first KEK for the keystore.
+-  #
+-  # By default, we use Debian's cert. This default
+-  # should change to a NixOS cert once we have our
+-  # own secure boot signing infrastructure.
+-  #
+-  # Ignored if msVarsTemplate is false.
+-  vendorPkKek ? "$NIX_BUILD_TOP/debian/PkKek-1-Debian.pem",
+-  httpSupport ? false,
+-  tpmSupport ? false,
+-  tlsSupport ? false,
+-  debug ? false,
+-  # Usually, this option is broken, do not use it except if you know what you are
+-  # doing.
+-  sourceDebug ? false,
+-  projectDscPath ?
+-    {
+-      x86_64 = "OvmfPkg/OvmfPkgX64.dsc";
+-      aarch64 = "ArmVirtPkg/ArmVirtQemu.dsc";
+-      riscv64 = "OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc";
+-      loongarch64 = "OvmfPkg/LoongArchVirt/LoongArchVirtQemu.dsc";
+-    }
+-    .${stdenv.hostPlatform.parsed.cpu.name}
+-      or (throw "Unsupported OVMF `projectDscPath` on ${stdenv.hostPlatform.parsed.cpu.name}"),
+-  fwPrefix ?
+-    {
+-      x86_64 = "OVMF";
+-      aarch64 = "AAVMF";
+-      riscv64 = "RISCV_VIRT";
+-      loongarch64 = "LOONGARCH_VIRT";
+-    }
+-    .${stdenv.hostPlatform.parsed.cpu.name}
+-      or (throw "Unsupported OVMF `fwPrefix` on ${stdenv.hostPlatform.parsed.cpu.name}"),
+-  metaPlatforms ? lib.subtractLists lib.platforms.i686 edk2.meta.platforms,
+-}:
+-
+-let
+-
+-  platformSpecific = {
+-    x86_64.msVarsArgs = {
+-      flavor = "OVMF_4M";
+-      archDir = "X64";
+-    };
+-    aarch64.msVarsArgs = {
+-      flavor = "AAVMF";
+-      archDir = "AARCH64";
+-    };
+-  };
+-
+-  cpuName = stdenv.hostPlatform.parsed.cpu.name;
+-
+-  inherit (platformSpecific.${cpuName}) msVarsArgs;
+-
+-  version = lib.getVersion edk2;
+-
+-  OvmfPkKek1AppPrefix = "4e32566d-8e9e-4f52-81d3-5bb9715f9727";
+-
+-  debian-edk-src = fetchFromGitLab {
+-    domain = "salsa.debian.org";
+-    owner = "qemu-team";
+-    repo = "edk2";
+-    nonConeMode = true;
+-    sparseCheckout = [
+-      "debian/edk2-vars-generator.py"
+-      "debian/python"
+-      "debian/PkKek-1-*.pem"
+-      "debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch"
+-    ];
+-    tag = "debian/2025.02-8";
+-    hash = "sha256-n/6T5UBwW8U49mYhITRZRgy2tNdipeU4ZgGGDu9OTkg=";
+-  };
+-
+-  buildPrefix = "Build/*/*";
+-
+-in
+-
+-assert msVarsTemplate -> fdSize4MB;
+-assert msVarsTemplate -> platformSpecific ? ${cpuName};
+-assert msVarsTemplate -> platformSpecific.${cpuName} ? msVarsArgs;
+-
+-edk2.mkDerivation projectDscPath (finalAttrs: {
+-  pname = "OVMF";
+-  inherit version;
+-
+-  outputs = [
+-    "out"
+-    "fd"
+-  ];
+-
+-  nativeBuildInputs = [
+-    util-linux
+-    nasm
+-    acpica-tools
+-  ]
+-  ++ lib.optionals stdenv.cc.isClang [
+-    llvmPackages.bintools
+-    llvmPackages.llvm
+-  ]
+-  ++ lib.optionals msVarsTemplate [
+-    python3
+-    pexpect
+-    xorriso
+-    qemu
+-    dosfstools
+-    mtools
+-  ];
+-  strictDeps = true;
+-
+-  hardeningDisable = [
+-    "format"
+-    "stackprotector"
+-    "pic"
+-    "fortify"
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isAarch64 "relro";
+-
+-  buildFlags =
+-    # IPv6 has no reason to be disabled.
+-    [ "-D NETWORK_IP6_ENABLE=TRUE" ]
+-    ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
+-    ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
+-    ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
+-    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
+-    ++ lib.optionals fdSize2MB [ "-D FD_SIZE_2MB" ]
+-    ++ lib.optionals fdSize4MB [ "-D FD_SIZE_4MB" ]
+-    ++ lib.optionals httpSupport [
+-      "-D NETWORK_HTTP_ENABLE=TRUE"
+-      "-D NETWORK_HTTP_BOOT_ENABLE=TRUE"
+-    ]
+-    ++ lib.optionals tlsSupport [ "-D NETWORK_TLS_ENABLE=TRUE" ]
+-    ++ lib.optionals tpmSupport [
+-      "-D TPM_ENABLE"
+-      "-D TPM2_ENABLE"
+-      "-D TPM2_CONFIG_ENABLE"
+-    ];
+-
+-  buildConfig = if debug then "DEBUG" else "RELEASE";
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Qunused-arguments";
+-
+-  env.PYTHON_COMMAND = "python3";
+-
+-  postUnpack = lib.optionalDrvAttr msVarsTemplate ''
+-    ln -s ${debian-edk-src}/debian
+-  '';
+-
+-  patches = [
+-    (debian-edk-src + "/debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch")
+-  ];
+-
+-  postConfigure = lib.optionalDrvAttr msVarsTemplate ''
+-    tr -d '\n' < ${vendorPkKek} | sed \
+-      -e 's/.*-----BEGIN CERTIFICATE-----/${OvmfPkKek1AppPrefix}:/' \
+-      -e 's/-----END CERTIFICATE-----//' > vendor-cert-string
+-    export PYTHONPATH=$NIX_BUILD_TOP/debian/python:$PYTHONPATH
+-  '';
+-
+-  postBuild =
+-    lib.optionalString (stdenv.hostPlatform.isAarch || stdenv.hostPlatform.isLoongArch64) ''
+-      (
+-      cd ${buildPrefix}/FV
+-      cp QEMU_EFI.fd ${fwPrefix}_CODE.fd
+-      cp QEMU_VARS.fd ${fwPrefix}_VARS.fd
+-      )
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isAarch ''
+-      # QEMU expects 64MiB CODE and VARS files on ARM/AARCH64 architectures
+-      # Truncate the firmware files to the expected size
+-      truncate -s 64M ${buildPrefix}/FV/${fwPrefix}_CODE.fd
+-      truncate -s 64M ${buildPrefix}/FV/${fwPrefix}_VARS.fd
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isRiscV ''
+-      truncate -s 32M ${buildPrefix}/FV/${fwPrefix}_CODE.fd
+-      truncate -s 32M ${buildPrefix}/FV/${fwPrefix}_VARS.fd
+-    ''
+-    + lib.optionalString msVarsTemplate ''
+-      (
+-      cd ${buildPrefix}
+-      # locale must be set on Darwin for invocations of mtools to work correctly
+-      LC_ALL=C python3 $NIX_BUILD_TOP/debian/edk2-vars-generator.py \
+-        --flavor ${msVarsArgs.flavor} \
+-        --enrolldefaultkeys ${msVarsArgs.archDir}/EnrollDefaultKeys.efi \
+-        --shell ${msVarsArgs.archDir}/Shell.efi \
+-        --code FV/${fwPrefix}_CODE.fd \
+-        --vars-template FV/${fwPrefix}_VARS.fd \
+-        --certificate `< $NIX_BUILD_TOP/$sourceRoot/vendor-cert-string` \
+-        --out-file FV/${fwPrefix}_VARS.ms.fd
+-      )
+-    '';
+-
+-  # TODO: Usage of -bios OVMF.fd is discouraged: https://lists.katacontainers.io/pipermail/kata-dev/2021-January/001650.html
+-  # We should remove the isx86-specific block here once we're ready to update nixpkgs to stop using that and update the
+-  # release notes accordingly.
+-  postInstall = ''
+-    mkdir -vp $fd/FV
+-  ''
+-  +
+-    lib.optionalString
+-      (builtins.elem fwPrefix [
+-        "OVMF"
+-        "AAVMF"
+-        "RISCV_VIRT"
+-        "LOONGARCH_VIRT"
+-      ])
+-      ''
+-        mv -v $out/FV/${fwPrefix}_{CODE,VARS}.fd $fd/FV
+-      ''
+-  + lib.optionalString stdenv.hostPlatform.isx86 ''
+-    mv -v $out/FV/${fwPrefix}.fd $fd/FV
+-  ''
+-  + lib.optionalString msVarsTemplate ''
+-    mv -v $out/FV/${fwPrefix}_VARS.ms.fd $fd/FV
+-    ln -sv $fd/FV/${fwPrefix}_CODE{,.ms}.fd
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isAarch ''
+-    mv -v $out/FV/QEMU_{EFI,VARS}.fd $fd/FV
+-    # Add symlinks for Fedora dir layout: https://src.fedoraproject.org/rpms/edk2/blob/main/f/edk2.spec
+-    mkdir -vp $fd/AAVMF
+-    ln -s $fd/FV/AAVMF_CODE.fd $fd/AAVMF/QEMU_EFI-pflash.raw
+-    ln -s $fd/FV/AAVMF_VARS.fd $fd/AAVMF/vars-template-pflash.raw
+-  '';
+-
+-  dontPatchELF = true;
+-
+-  passthru =
+-    let
+-      prefix = "${finalAttrs.finalPackage.fd}/FV/${fwPrefix}";
+-    in
+-    {
+-      mergedFirmware = "${prefix}.fd";
+-      firmware = "${prefix}_CODE.fd";
+-      variables = "${prefix}_VARS.fd";
+-      variablesMs =
+-        assert msVarsTemplate;
+-        "${prefix}_VARS.ms.fd";
+-      # This will test the EFI firmware for the host platform as part of the NixOS Tests setup.
+-      tests.basic-systemd-boot = nixosTests.systemd-boot.basic;
+-      tests.secureBoot-systemd-boot = nixosTests.systemd-boot.secureBoot;
+-      inherit secureBoot systemManagementModeRequired;
+-    };
+-
+-  meta = {
+-    description = "Sample UEFI firmware for QEMU and KVM";
+-    homepage = "https://github.com/tianocore/tianocore.github.io/wiki/OVMF";
+-    license = lib.licenses.bsd2;
+-    platforms = metaPlatforms;
+-    maintainers = with lib.maintainers; [
+-      adamcstephens
+-      raitobezarius
+-      mjoerg
+-      sigmasquadron
+-    ];
+-  };
+-})
+diff --git a/pkgs/applications/virtualization/ovmf/default.nix b/pkgs/applications/virtualization/ovmf/default.nix
+new file mode 100644
+index 000000000000..bb372d2e1441
+--- /dev/null
++++ b/pkgs/applications/virtualization/ovmf/default.nix
+@@ -0,0 +1,49 @@
++{
++  callPackage,
++  edk2,
++  lib,
++  stdenv,
++}:
++
++{
++  qemu = callPackage ./generic.nix { };
++
++  full = callPackage ./generic.nix {
++    pname = "ovmf-full";
++    httpSupport = true;
++    msVarsSupport = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
++    secureBoot = true;
++    tlsSupport = true;
++    tpmSupport = true;
++  };
++
++  xen = callPackage ./generic.nix {
++    pname = "ovmf-xen";
++    projectDscPathByCpu = {
++      x86_64 = "OvmfPkg/OvmfXen.dsc";
++    };
++    meta = {
++      description = "UEFI firmware for Xen guests";
++      platforms = builtins.filter (lib.hasPrefix "x86_64-") edk2.meta.platforms;
++      teams = [ lib.teams.xen ];
++    };
++  };
++
++  cloud-hypervisor = callPackage ./generic.nix {
++    pname = "ovmf-cloud-hypervisor";
++    projectDscPathByCpu = {
++      x86_64 = "OvmfPkg/CloudHv/CloudHvX64.dsc";
++      aarch64 = "ArmVirtPkg/ArmVirtCloudHv.dsc";
++    };
++    firmwarePrefixByCpu = {
++      x86_64 = "CLOUDHV";
++      aarch64 = "CLOUDHV_EFI";
++    };
++    firmwareLayout = "single";
++    meta = {
++      description = "UEFI firmware for Cloud Hypervisor";
++      broken = stdenv.hostPlatform.isDarwin;
++      maintainers = with lib.maintainers; [ messemar ];
++    };
++  };
++}
+diff --git a/pkgs/applications/virtualization/ovmf/generic.nix b/pkgs/applications/virtualization/ovmf/generic.nix
+new file mode 100644
+index 000000000000..96507755d16f
+--- /dev/null
++++ b/pkgs/applications/virtualization/ovmf/generic.nix
+@@ -0,0 +1,281 @@
++{
++  pname ? "ovmf",
++  meta ? { },
++
++  debug ? false,
++  fdSize2MB ? false,
++  fdSize4MB ? secureBoot,
++  # "split" = produces ${fwPrefix}_CODE.fd + ${fwPrefix}_VARS.fd (qemu/xen).
++  # "single" = produces a single merged ${fwPrefix}.fd (cloud-hypervisor).
++  firmwareLayout ? "split",
++  firmwarePrefixByCpu ? {
++    x86_64 = "OVMF";
++    aarch64 = "AAVMF";
++    riscv64 = "RISCV_VIRT";
++    loongarch64 = "LOONGARCH_VIRT";
++  },
++  httpSupport ? false,
++  # Whether to create an nvram variables template
++  # which includes the MSFT secure boot keys
++  msVarsSupport ? false,
++  projectDscPathByCpu ? {
++    x86_64 = "OvmfPkg/OvmfPkgX64.dsc";
++    aarch64 = "ArmVirtPkg/ArmVirtQemu.dsc";
++    riscv64 = "OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc";
++    loongarch64 = "OvmfPkg/LoongArchVirt/LoongArchVirtQemu.dsc";
++  },
++  secureBoot ? false,
++  # Usually, this option is broken, do not use it except if you know what you are
++  # doing.
++  sourceDebug ? false,
++  systemManagementModeRequired ? secureBoot && stdenv.hostPlatform.isx86,
++  tlsSupport ? false,
++  tpmSupport ? false,
++
++  acpica-tools,
++  dosfstools,
++  edk2,
++  fetchFromGitLab,
++  lib,
++  llvmPackages,
++  mtools,
++  nasm,
++  nixosTests,
++  python3Packages,
++  qemu,
++  stdenv,
++  util-linux,
++  xorriso,
++}:
++
++let
++  version = lib.getVersion edk2;
++
++  cpuName = stdenv.hostPlatform.parsed.cpu.name;
++  fwPrefix =
++    firmwarePrefixByCpu.${cpuName}
++      or (throw "Unsupported ${pname} `firmwarePrefixByCpu` on ${cpuName}");
++  projectDscPath =
++    projectDscPathByCpu.${cpuName} or (throw "Unsupported OVMF `projectDscPath` on ${cpuName}");
++
++  msVarsArgsByCpu = {
++    x86_64 = {
++      flavor = "OVMF_4M";
++      archDir = "X64";
++    };
++    aarch64 = {
++      flavor = "AAVMF";
++      archDir = "AARCH64";
++    };
++  };
++  msVarsArgs = msVarsArgsByCpu.${cpuName} or null;
++  # When creating the nvram variables template with
++  # the MSFT keys, we also must provide a certificate
++  # to use as the PK and first KEK for the keystore.
++  #
++  # By default, we use Debian's cert. This default
++  # should change to a NixOS cert once we have our
++  # own secure boot signing infrastructure.
++  #
++  # Ignored if msVarsSupport is false.
++  vendorPkKek = "$NIX_BUILD_TOP/debian/PkKek-1-Debian.pem";
++  OvmfPkKek1AppPrefix = "4e32566d-8e9e-4f52-81d3-5bb9715f9727";
++
++  debian-edk-src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "qemu-team";
++    repo = "edk2";
++    nonConeMode = true;
++    sparseCheckout = [
++      "debian/edk2-vars-generator.py"
++      "debian/python"
++      "debian/PkKek-1-*.pem"
++      "debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch"
++    ];
++    tag = "debian/2025.02-8";
++    hash = "sha256-n/6T5UBwW8U49mYhITRZRgy2tNdipeU4ZgGGDu9OTkg=";
++  };
++
++  buildPrefix = "Build/*/*";
++in
++
++assert msVarsSupport -> fdSize4MB;
++assert lib.assertOneOf "ovmf firmwareLayout" firmwareLayout [
++  "split"
++  "single"
++];
++
++edk2.mkDerivation projectDscPath (finalAttrs: {
++  inherit pname version;
++
++  __structuredAttrs = true;
++
++  outputs = [
++    "out"
++    "fd"
++  ];
++
++  nativeBuildInputs = [
++    util-linux
++    nasm
++    acpica-tools
++  ]
++  ++ lib.optionals stdenv.cc.isClang [
++    llvmPackages.bintools
++    llvmPackages.llvm
++  ]
++  ++ lib.optionals msVarsSupport [
++    python3Packages.python
++    python3Packages.pexpect
++    xorriso
++    qemu
++    dosfstools
++    mtools
++  ];
++  strictDeps = true;
++
++  hardeningDisable = [
++    "format"
++    "stackprotector"
++    "pic"
++    "fortify"
++  ]
++  ++ lib.optional stdenv.hostPlatform.isAarch64 "relro";
++
++  buildFlags =
++    # IPv6 has no reason to be disabled.
++    [ "-D NETWORK_IP6_ENABLE=TRUE" ]
++    ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
++    ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
++    ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
++    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
++    ++ lib.optionals fdSize2MB [ "-D FD_SIZE_2MB" ]
++    ++ lib.optionals fdSize4MB [ "-D FD_SIZE_4MB" ]
++    ++ lib.optionals httpSupport [
++      "-D NETWORK_HTTP_ENABLE=TRUE"
++      "-D NETWORK_HTTP_BOOT_ENABLE=TRUE"
++    ]
++    ++ lib.optionals tlsSupport [ "-D NETWORK_TLS_ENABLE=TRUE" ]
++    ++ lib.optionals tpmSupport [
++      "-D TPM_ENABLE"
++      "-D TPM2_ENABLE"
++      "-D TPM2_CONFIG_ENABLE"
++    ];
++
++  buildConfig = if debug then "DEBUG" else "RELEASE";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Qunused-arguments";
++
++  env.PYTHON_COMMAND = "python3";
++
++  postUnpack = lib.optionalDrvAttr msVarsSupport ''
++    ln -s ${debian-edk-src}/debian
++  '';
++
++  patches = [
++    (debian-edk-src + "/debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch")
++  ];
++
++  postConfigure = lib.optionalDrvAttr msVarsSupport ''
++    tr -d '\n' < ${vendorPkKek} | sed \
++      -e 's/.*-----BEGIN CERTIFICATE-----/${OvmfPkKek1AppPrefix}:/' \
++      -e 's/-----END CERTIFICATE-----//' > vendor-cert-string
++    export PYTHONPATH=$NIX_BUILD_TOP/debian/python:$PYTHONPATH
++  '';
++
++  postBuild =
++    lib.optionalString
++      (firmwareLayout == "split" && (stdenv.hostPlatform.isAarch || stdenv.hostPlatform.isLoongArch64))
++      ''
++        (
++        cd ${buildPrefix}/FV
++        cp QEMU_EFI.fd ${fwPrefix}_CODE.fd
++        cp QEMU_VARS.fd ${fwPrefix}_VARS.fd
++        )
++      ''
++    + lib.optionalString (firmwareLayout == "split" && stdenv.hostPlatform.isAarch) ''
++      # QEMU expects 64MiB CODE and VARS files on ARM/AARCH64 architectures
++      # Truncate the firmware files to the expected size
++      truncate -s 64M ${buildPrefix}/FV/${fwPrefix}_CODE.fd
++      truncate -s 64M ${buildPrefix}/FV/${fwPrefix}_VARS.fd
++    ''
++    + lib.optionalString (firmwareLayout == "split" && stdenv.hostPlatform.isRiscV) ''
++      truncate -s 32M ${buildPrefix}/FV/${fwPrefix}_CODE.fd
++      truncate -s 32M ${buildPrefix}/FV/${fwPrefix}_VARS.fd
++    ''
++    + lib.optionalString msVarsSupport ''
++      (
++      cd ${buildPrefix}
++      # locale must be set on Darwin for invocations of mtools to work correctly
++      LC_ALL=C python3 $NIX_BUILD_TOP/debian/edk2-vars-generator.py \
++        --flavor ${msVarsArgs.flavor} \
++        --enrolldefaultkeys ${msVarsArgs.archDir}/EnrollDefaultKeys.efi \
++        --shell ${msVarsArgs.archDir}/Shell.efi \
++        --code FV/${fwPrefix}_CODE.fd \
++        --vars-template FV/${fwPrefix}_VARS.fd \
++        --certificate `< $NIX_BUILD_TOP/$sourceRoot/vendor-cert-string` \
++        --out-file FV/${fwPrefix}_VARS.ms.fd
++      )
++    '';
++
++  # TODO: Usage of -bios OVMF.fd is discouraged: https://lists.katacontainers.io/pipermail/kata-dev/2021-January/001650.html
++  # We should remove the isx86-specific block here once we're ready to update nixpkgs to stop using that and update the
++  # release notes accordingly.
++  postInstall = ''
++    mkdir -vp $fd/FV
++  ''
++  + lib.optionalString (firmwareLayout == "split") ''
++    mv -v $out/FV/${fwPrefix}_{CODE,VARS}.fd $fd/FV
++  ''
++  + lib.optionalString (firmwareLayout == "single") ''
++    mv -v $out/FV/${fwPrefix}.fd $fd/FV
++  ''
++  + lib.optionalString (firmwareLayout == "split" && stdenv.hostPlatform.isx86) ''
++    mv -v $out/FV/${fwPrefix}.fd $fd/FV
++  ''
++  + lib.optionalString msVarsSupport ''
++    mv -v $out/FV/${fwPrefix}_VARS.ms.fd $fd/FV
++    ln -sv $fd/FV/${fwPrefix}_CODE{,.ms}.fd
++  ''
++  + lib.optionalString (firmwareLayout == "split" && stdenv.hostPlatform.isAarch) ''
++    mv -v $out/FV/QEMU_{EFI,VARS}.fd $fd/FV
++    # Add symlinks for Fedora dir layout: https://src.fedoraproject.org/rpms/edk2/blob/main/f/edk2.spec
++    mkdir -vp $fd/AAVMF
++    ln -s $fd/FV/AAVMF_CODE.fd $fd/AAVMF/QEMU_EFI-pflash.raw
++    ln -s $fd/FV/AAVMF_VARS.fd $fd/AAVMF/vars-template-pflash.raw
++  '';
++
++  dontPatchELF = true;
++
++  passthru =
++    let
++      prefix = "${finalAttrs.finalPackage.fd}/FV/${fwPrefix}";
++    in
++    {
++      mergedFirmware = "${prefix}.fd";
++      firmware = if firmwareLayout == "split" then "${prefix}_CODE.fd" else "${prefix}.fd";
++      # This will test the EFI firmware for the host platform as part of the NixOS Tests setup.
++      tests.basic-systemd-boot = nixosTests.systemd-boot.basic;
++      tests.secureBoot-systemd-boot = nixosTests.systemd-boot.secureBoot;
++      inherit secureBoot systemManagementModeRequired;
++    }
++    // lib.optionalAttrs (firmwareLayout == "split") {
++      variables = "${prefix}_VARS.fd";
++    }
++    // lib.optionalAttrs msVarsSupport {
++      variablesMs = "${prefix}_VARS.ms.fd";
++    };
++
++  meta = {
++    description = "Sample UEFI firmware for QEMU and KVM";
++    homepage = "https://github.com/tianocore/tianocore.github.io/wiki/OVMF";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [
++      adamcstephens
++      raitobezarius
++      mjoerg
++      sigmasquadron
++    ];
++    platforms = lib.subtractLists lib.platforms.i686 edk2.meta.platforms;
++  }
++  // meta;
++})
+diff --git a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
+deleted file mode 100644
+index 035fa814b072..000000000000
+--- a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
++++ /dev/null
+@@ -1,148 +0,0 @@
+-{
+-  stdenv,
+-  nixosTests,
+-  lib,
+-  edk2,
+-  util-linux,
+-  nasm,
+-  acpica-tools,
+-  llvmPackages,
+-  fetchFromGitLab,
+-  fdSize2MB ? false,
+-  fdSize4MB ? secureBoot,
+-  secureBoot ? false,
+-  systemManagementModeRequired ? secureBoot && stdenv.hostPlatform.isx86,
+-  httpSupport ? false,
+-  tpmSupport ? false,
+-  tlsSupport ? false,
+-  debug ? false,
+-  # Usually, this option is broken, do not use it except if you know what you are
+-  # doing.
+-  sourceDebug ? false,
+-  projectDscPath ?
+-    {
+-      x86_64 = "OvmfPkg/CloudHv/CloudHvX64.dsc";
+-      aarch64 = "ArmVirtPkg/ArmVirtCloudHv.dsc";
+-    }
+-    .${stdenv.hostPlatform.parsed.cpu.name}
+-      or (throw "Unsupported OVMF `projectDscPath` on ${stdenv.hostPlatform.parsed.cpu.name}"),
+-  fwPrefix ?
+-    {
+-      x86_64 = "CLOUDHV";
+-      aarch64 = "CLOUDHV_EFI";
+-    }
+-    .${stdenv.hostPlatform.parsed.cpu.name}
+-      or (throw "Unsupported OVMF `fwPrefix` on ${stdenv.hostPlatform.parsed.cpu.name}"),
+-}:
+-
+-let
+-  cpuName = stdenv.hostPlatform.parsed.cpu.name;
+-
+-  version = lib.getVersion edk2;
+-
+-  OvmfPkKek1AppPrefix = "4e32566d-8e9e-4f52-81d3-5bb9715f9727";
+-
+-  debian-edk-src = fetchFromGitLab {
+-    domain = "salsa.debian.org";
+-    owner = "qemu-team";
+-    repo = "edk2";
+-    nonConeMode = true;
+-    sparseCheckout = [
+-      "debian/edk2-vars-generator.py"
+-      "debian/python"
+-      "debian/PkKek-1-*.pem"
+-      "debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch"
+-    ];
+-    rev = "refs/tags/debian/2025.02-8";
+-    hash = "sha256-n/6T5UBwW8U49mYhITRZRgy2tNdipeU4ZgGGDu9OTkg=";
+-  };
+-
+-  buildPrefix = "Build/*/*";
+-
+-in
+-
+-edk2.mkDerivation projectDscPath (finalAttrs: {
+-  pname = "OVMF";
+-  inherit version;
+-
+-  outputs = [
+-    "out"
+-    "fd"
+-  ];
+-
+-  nativeBuildInputs = [
+-    util-linux
+-    nasm
+-    acpica-tools
+-  ]
+-  ++ lib.optionals stdenv.cc.isClang [
+-    llvmPackages.bintools
+-    llvmPackages.llvm
+-  ];
+-
+-  strictDeps = true;
+-
+-  hardeningDisable = [
+-    "format"
+-    "stackprotector"
+-    "pic"
+-    "fortify"
+-  ];
+-
+-  buildFlags =
+-    # IPv6 has no reason to be disabled.
+-    [ "-D NETWORK_IP6_ENABLE=TRUE" ]
+-    ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
+-    ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
+-    ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
+-    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
+-    ++ lib.optionals fdSize2MB [ "-D FD_SIZE_2MB" ]
+-    ++ lib.optionals fdSize4MB [ "-D FD_SIZE_4MB" ]
+-    ++ lib.optionals httpSupport [
+-      "-D NETWORK_HTTP_ENABLE=TRUE"
+-      "-D NETWORK_HTTP_BOOT_ENABLE=TRUE"
+-    ]
+-    ++ lib.optionals tlsSupport [ "-D NETWORK_TLS_ENABLE=TRUE" ]
+-    ++ lib.optionals tpmSupport [
+-      "-D TPM_ENABLE"
+-      "-D TPM2_ENABLE"
+-      "-D TPM2_CONFIG_ENABLE"
+-    ];
+-
+-  buildConfig = if debug then "DEBUG" else "RELEASE";
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Qunused-arguments";
+-
+-  patches = [
+-    (debian-edk-src + "/debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch")
+-  ];
+-
+-  postInstall = ''
+-    mkdir -vp $fd/FV
+-    mv -v $out/FV/${fwPrefix}.fd $fd/FV
+-  '';
+-
+-  dontPatchELF = true;
+-
+-  passthru =
+-    let
+-      prefix = "${finalAttrs.finalPackage.fd}/FV/${fwPrefix}";
+-    in
+-    {
+-      mergedFirmware = "${prefix}.fd";
+-      firmware = "${prefix}.fd";
+-      # This will test the EFI firmware for the host platform as part of the NixOS Tests setup.
+-      tests.basic-systemd-boot = nixosTests.systemd-boot.basic;
+-      tests.secureBoot-systemd-boot = nixosTests.systemd-boot.secureBoot;
+-      inherit secureBoot systemManagementModeRequired;
+-    };
+-
+-  meta = {
+-    description = "Sample UEFI firmware for Cloud Hypervisor and KVM";
+-    homepage = "https://github.com/tianocore/tianocore.github.io/wiki/OVMF";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [
+-      messemar
+-    ];
+-    broken = stdenv.hostPlatform.isDarwin;
+-  };
+-})
+diff --git a/pkgs/by-name/ov/OVMF-xen/package.nix b/pkgs/by-name/ov/OVMF-xen/package.nix
+deleted file mode 100644
+index 2b985e22c141..000000000000
+--- a/pkgs/by-name/ov/OVMF-xen/package.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{ lib, OVMF }:
+-
+-(OVMF.override {
+-  projectDscPath = "OvmfPkg/OvmfXen.dsc";
+-  fwPrefix = "OVMF";
+-  metaPlatforms = builtins.filter (lib.hasPrefix "x86_64-") OVMF.meta.platforms;
+-}).overrideAttrs
+-  (oldAttrs: {
+-    __structuredAttrs = true;
+-
+-    pname = "OVMF-xen";
+-
+-    meta = oldAttrs.meta // {
+-      description = "Sample UEFI firmware for Xen guests";
+-      teams = [ lib.teams.xen ];
+-    };
+-  })
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 79f3d954d168..8af3f72be0b7 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1638,6 +1638,10 @@ mapAliases {
+   ossec-server = throw "'ossec-server' has been removed due to lack of maintenance"; # Added 2025-11-08
+   overrideLibcxx = throw "overrideLibcxx has been removed, as it was no longer used and Darwin now uses libc++ from the latest SDK; see the Nixpkgs 25.11 release notes for details"; # Added 2025-09-15
+   overrideSDK = throw "overrideSDK has been removed as it was a legacy compatibility stub. See <https://nixos.org/manual/nixpkgs/stable/#sec-darwin-legacy-frameworks-overrides> for migration instructions"; # Added 2025-08-04
++  OVMF = warnAlias "'OVMF' has been renamed to 'ovmf.qemu'" ovmf.qemu; # Added 2026-05-21
++  OVMF-cloud-hypervisor = warnAlias "'OVMF-cloud-hypervisor' has been renamed to 'ovmf.cloud-hypervisor'" ovmf.cloud-hypervisor; # Added 2026-05-21
++  OVMF-xen = warnAlias "'OVMF-xen' has been renamed to 'ovmf.xen'" ovmf.xen; # Added 2026-05-21
++  OVMFFull = warnAlias "'OVMFFull' has been renamed to 'ovmf.full'" ovmf.full; # Added 2026-05-21
+   pactorio = throw "'pactorio' has been removed, as it has been unmaintained upstream since February 2024"; # Added 2026-01-01
+   pacup = throw "'pacup' has been renamed to/replaced by 'perlPackages.pacup'"; # Converted to throw 2025-10-27
+   PageEdit = throw "'PageEdit' has been renamed to/replaced by 'pageedit'"; # Converted to throw 2025-10-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 830b0307bcb4..0ca1175e6070 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8067,17 +8067,7 @@ with pkgs;
+ 
+   qboot = pkgsi686Linux.callPackage ../applications/virtualization/qboot { };
+ 
+-  OVMF = callPackage ../applications/virtualization/OVMF {
+-    inherit (python3Packages) pexpect;
+-  };
+-  OVMFFull = callPackage ../applications/virtualization/OVMF {
+-    inherit (python3Packages) pexpect;
+-    secureBoot = true;
+-    httpSupport = true;
+-    tpmSupport = true;
+-    tlsSupport = true;
+-    msVarsTemplate = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
+-  };
++  ovmf = recurseIntoAttrs (callPackage ../applications/virtualization/ovmf { });
+ 
+   inherit (import ../servers/sql/postgresql pkgs)
+     postgresqlVersions
