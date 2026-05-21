@@ -1,15 +1,17 @@
-From: "JPHutchins" <JPHutchins@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.smpclient: 6.0.0 -> 7.0.1
-Date: Thu, 21 May 2026 01:07:07 +0000
-Message-ID: <520696.c4503892616@nixpkgs.nixlore.dev>
-In-Reply-To: <520696@nixpkgs.nixlore.dev>
-References: <520696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: parametrize cpu features
+Date: Thu, 21 May 2026 02:23:59 +0000
+Message-ID: <521031.r4333474434@nixpkgs.nixlore.dev>
+In-Reply-To: <521031@nixpkgs.nixlore.dev>
+References: <521031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520696#issuecomment-4503892616
-X-GitHub-Login: JPHutchins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521031#pullrequestreview-4333474434
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's really nice. I asked because I think I've been doing it wrong, thanks!
+Approved.
+
+Reviewed-by: samestep <samestep@users.noreply.github.com>
