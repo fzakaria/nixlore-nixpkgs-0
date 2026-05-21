@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.13.0 -> 1.13.2
-Date: Thu, 21 May 2026 20:06:23 +0000
-Message-ID: <522487.merged.1779393983@nixpkgs.nixlore.dev>
-In-Reply-To: <522487@nixpkgs.nixlore.dev>
-References: <522487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Backport 519768 to release 25.11
+Date: Thu, 21 May 2026 20:29:46 +0000
+Message-ID: <522311.c4512508337@nixpkgs.nixlore.dev>
+In-Reply-To: <522311@nixpkgs.nixlore.dev>
+References: <522311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522487
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522311#issuecomment-4512508337
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ad06f03f78486c2d20d7775970c5f78f2ac37b3.
+I'm currently unable to nixpkgs-review this on x86_64-linux because electron needs to be built, and apparently my 32G of ram can't handle that.  I'll wait a bit for hydra to catch up.
