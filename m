@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.glymur: 0.14.7 -> 0.14.8
-Date: Thu, 21 May 2026 18:15:50 +0000
-Message-ID: <522748.patch.053b805ff1cb@nixpkgs.nixlore.dev>
-In-Reply-To: <522748@nixpkgs.nixlore.dev>
-References: <522748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovmf: refactor variants into package set
+Date: Thu, 21 May 2026 18:17:39 +0000
+Message-ID: <522698.rc3283414256@nixpkgs.nixlore.dev>
+In-Reply-To: <522698.rc3283260896@nixpkgs.nixlore.dev>
+References: <522698@nixpkgs.nixlore.dev> <522698.rc3283260896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522748/commits/053b805ff1cb6c43e65461ee50db196ad27dfe1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698#discussion_r3283414256
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glymur/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/ovmf/generic.nix b/pkgs/applications/virtualization/ovmf/generic.nix
+> @@ -1,83 +1,86 @@
+> [...]
+> -  inherit (platformSpecific.${cpuName}) msVarsArgs;
+> -
+> -  version = lib.getVersion edk2;
+> -
+> +  msVarsArgs = msVarsArgsByCpu.${cpuName} or null;
+> +  # Whether to create an nvram variables template
+> +  # which includes the MSFT secure boot keys
+> +  msVarsTemplate = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
 
-diff --git a/pkgs/development/python-modules/glymur/default.nix b/pkgs/development/python-modules/glymur/default.nix
-index b2a88ceb8ea3..838513a4b786 100644
---- a/pkgs/development/python-modules/glymur/default.nix
-+++ b/pkgs/development/python-modules/glymur/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "glymur";
--  version = "0.14.7";
-+  version = "0.14.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "quintusdias";
-     repo = "glymur";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tcc37By5xukcN/C+RxA+B8fmFRlGQDl0aSkkT3zE9ws=";
-+    hash = "sha256-EBmRFylJgYPmjhc4uQDzSgnEZk6C3GRXcsxnim7JFko=";
-   };
- 
-   patches = [
+No, you're not missing anything, and a good example why this is still draft. :)
+
+I've clarified it to now be `msVarsSupport` which is more consistent naming.
+
+That should let you disable as desired.
