@@ -1,15 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.21.2 -> 1.22.0
-Date: Thu, 21 May 2026 23:18:34 +0000
-Message-ID: <522114.closed.1779405514@nixpkgs.nixlore.dev>
-In-Reply-To: <522114@nixpkgs.nixlore.dev>
-References: <522114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.27.0-p0 -> 2.27.1
+Date: Thu, 21 May 2026 23:26:30 +0000
+Message-ID: <522327.r4341400425@nixpkgs.nixlore.dev>
+In-Reply-To: <522327@nixpkgs.nixlore.dev>
+References: <522327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522114
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522327#pullrequestreview-4341400425
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
