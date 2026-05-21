@@ -1,52 +1,81 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: backport performance patch
-Date: Thu, 21 May 2026 08:44:31 +0000
-Message-ID: <522574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: backport performance patch
+Date: Thu, 21 May 2026 08:44:32 +0000
+Message-ID: <522574.patch.06028a8aa501@nixpkgs.nixlore.dev>
+In-Reply-To: <522574@nixpkgs.nixlore.dev>
+References: <522574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522574/commits/06028a8aa5018ac8e70ae8edaff5c7397143e08c
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://curl.se/mail/distros-2026-05/0000.html
-
 https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23
 
-## Things done
+See https://curl.se/mail/distros-2026-05/0000.html
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522574
-base-commit: 2f6e99865bd9a623d936809195f76fe80dddf419
+ .../curlMinimal/fix-wakeup-consumption.patch  | 32 +++++++++++++++++++
+ pkgs/by-name/cu/curlMinimal/package.nix       |  7 ++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/cu/curlMinimal/fix-wakeup-consumption.patch
+
+diff --git a/pkgs/by-name/cu/curlMinimal/fix-wakeup-consumption.patch b/pkgs/by-name/cu/curlMinimal/fix-wakeup-consumption.patch
+new file mode 100644
+index 000000000000..0bc04b60bb87
+--- /dev/null
++++ b/pkgs/by-name/cu/curlMinimal/fix-wakeup-consumption.patch
+@@ -0,0 +1,32 @@
++From 2a2104f3cff44bb28bb570a093be52bbeeed8f23 Mon Sep 17 00:00:00 2001
++From: Stefan Eissing <stefan@eissing.org>
++Date: Mon, 11 May 2026 14:56:04 +0200
++Subject: [PATCH] event: fix wakeup consumption
++
++The events on a multi wakeup socketpair were only consumed via
++curl_multi_poll()/curl_multi_wait() but not in event based processing on
++a curl_multi_socket() call. That led to busy loops as reported in
++
++Fixes #21547
++Reported-by: Earnestly on github
++Closes #21549
++---
++ lib/multi.c | 5 +++++
++ 1 file changed, 5 insertions(+)
++
++diff --git a/lib/multi.c b/lib/multi.c
++index be32740a7097..5e84133f13fd 100644
++--- a/lib/multi.c
+++++ b/lib/multi.c
++@@ -2703,6 +2703,11 @@ static CURLMcode multi_runsingle(struct Curl_multi *multi,
++   Curl_uint32_bset_remove(&multi->dirty, data->mid);
++ 
++   if(data == multi->admin) {
+++#ifdef ENABLE_WAKEUP
+++    /* Consume any pending wakeup signals before processing.
+++     * This is necessary for event based processing. See #21547 */
+++    (void)Curl_wakeup_consume(multi->wakeup_pair, TRUE);
+++#endif
++ #ifdef USE_RESOLV_THREADED
++     Curl_async_thrdd_multi_process(multi);
++ #endif
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 3bc05f122f6e..51208baea4b0 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -96,6 +96,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Y/4twUi6DOromSLvg49+XJRicsLni3xZ+rS3nTziuJY=";
+   };
+ 
++  patches = [
++    # https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23
++    # According to <https://curl.se/mail/distros-2026-05/0000.html>, this fixes
++    # a performance regression, causing high CPU usage
++    ./fix-wakeup-consumption.patch
++  ];
++
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+   # necessary for FreeBSD code path in configure
+   postPatch = ''
