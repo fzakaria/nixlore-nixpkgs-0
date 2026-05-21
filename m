@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/immich: fix matplotlib warning in machine-learning; python314Packages.rapidocr: fix compatibility with Immich
-Date: Thu, 21 May 2026 18:58:27 +0000
-Message-ID: <522428.rc3283634094@nixpkgs.nixlore.dev>
-In-Reply-To: <522428.rc3278236922@nixpkgs.nixlore.dev>
-References: <522428@nixpkgs.nixlore.dev> <522428.rc3278236922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.13.0 -> 1.13.2
+Date: Thu, 21 May 2026 19:14:03 +0000
+Message-ID: <522487.r4339927518@nixpkgs.nixlore.dev>
+In-Reply-To: <522487@nixpkgs.nixlore.dev>
+References: <522487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522428#discussion_r3283634094
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522487#pullrequestreview-4339927518
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -380,6 +380,7 @@ in
->        MACHINE_LEARNING_WORKERS = "1";
->        MACHINE_LEARNING_WORKER_TIMEOUT = "120";
->        MACHINE_LEARNING_CACHE_FOLDER = "/var/cache/immich";
-> +      MPLCONFIGDIR = "/var/cache/immich";
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/522757
+Reviewed-by: johanot <johanot@users.noreply.github.com>
