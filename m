@@ -1,52 +1,27 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gimp: 3.0.8 -> 3.2.4
-Date: Thu, 21 May 2026 11:10:11 +0000
-Message-ID: <505244.c4507592880@nixpkgs.nixlore.dev>
-In-Reply-To: <505244@nixpkgs.nixlore.dev>
-References: <505244@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2026 18:45:58 +0000
+Message-ID: <505244.rc3283566077@nixpkgs.nixlore.dev>
+In-Reply-To: <505244.rc3279962029@nixpkgs.nixlore.dev>
+References: <505244@nixpkgs.nixlore.dev> <505244.rc3279962029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505244#issuecomment-4507592880
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505244#discussion_r3283566077
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+> @@ -354,9 +318,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    targetLibDir = "lib/gimp/${finalAttrs.passthru.majorVersion}";
+> -    targetDataDir = "share/gimp/${finalAttrs.passthru.majorVersion}";
+> +    apiVersion = "${
+> +      toString (
+> +        lib.toInt (lib.versions.major finalAttrs.version)
+> +        + (if lib.versions.minor finalAttrs.version == "99" then 1 else 0)
+> +      )
+> +    }.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 505244`
-Commit: `ed62289286feebcb1e7dedfa5b9042b1608111fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimp-with-plugins.man
-- gimp.dev (gimpPlugins.gimp.dev)
-- gimp.devdoc (gimpPlugins.gimp.devdoc)
-- gimp.man (gimpPlugins.gimp.man)
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.resynthesizer
-- xapp-thumbnailers
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimp-with-plugins.man
-- gimp.dev (gimpPlugins.gimp.dev)
-- gimp.devdoc (gimpPlugins.gimp.devdoc)
-- gimp.man (gimpPlugins.gimp.man)
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.resynthesizer
-- xapp-thumbnailers
+Here is fine. Thanks.
