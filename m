@@ -1,40 +1,51 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click-aliases: 1.0.5 -> 1.0.6
-Date: Thu, 21 May 2026 19:12:59 +0000
-Message-ID: <521769.r4339920973@nixpkgs.nixlore.dev>
-In-Reply-To: <521769@nixpkgs.nixlore.dev>
-References: <521769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.81.1 -> 3.82.0
+Date: Thu, 21 May 2026 19:21:44 +0000
+Message-ID: <521807.c4512024421@nixpkgs.nixlore.dev>
+In-Reply-To: <521807@nixpkgs.nixlore.dev>
+References: <521807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521769#pullrequestreview-4339920973
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521807#issuecomment-4512024421
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result for [#521807](https://github.com/NixOS/nixpkgs/pull/521807)
 
-## `nixpkgs-review` result
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Command: `nixpkgs-review pr 521807`
+Commit: [`bd7622ce9632e41ef7f27887cc6ce189bcbfbc71`](https://github.com/NixOS/nixpkgs/commit/bd7622ce9632e41ef7f27887cc6ce189bcbfbc71) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd7622ce9632e41ef7f27887cc6ce189bcbfbc71..pull/521807/head))
+Merge: [`663bb4c07603c4e55e9b0ff24f422f16cb551a26`](https://github.com/NixOS/nixpkgs/commit/663bb4c07603c4e55e9b0ff24f422f16cb551a26)
 
-Command: `nixpkgs-review pr 521769`
-Commit: `dcba2c0e8bbf05e8d4792e67b050bc4e5a8699d4`
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/26247179156
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- fava-investor (python313Packages.fava-investor)
-- fava-investor.dist (python313Packages.fava-investor.dist)
-- python313Packages.click-aliases
-- python313Packages.click-aliases.dist
-- python314Packages.click-aliases
-- python314Packages.click-aliases.dist
-- python314Packages.fava-investor
-- python314Packages.fava-investor.dist
-- vja
-- vja.dist
+- oci-cli
 
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oci-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oci-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oci-cli
