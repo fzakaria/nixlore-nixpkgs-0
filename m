@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakoune-unwrapped: 2026.04.12 -> 2026.05.21
-Date: Thu, 21 May 2026 02:25:36 +0000
-Message-ID: <522453.patch.915ec9274cce@nixpkgs.nixlore.dev>
-In-Reply-To: <522453@nixpkgs.nixlore.dev>
-References: <522453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.12 -> 8.12.21
+Date: Thu, 21 May 2026 02:29:51 +0000
+Message-ID: <522452.c4504249300@nixpkgs.nixlore.dev>
+In-Reply-To: <522452@nixpkgs.nixlore.dev>
+References: <522452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522453/commits/915ec9274cce79a95eed160e6cebaf5dca39b6a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522452#issuecomment-4504249300
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kakoune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
-index 925e2f8d398b..39ddff428362 100644
---- a/pkgs/applications/editors/kakoune/default.nix
-+++ b/pkgs/applications/editors/kakoune/default.nix
-@@ -6,12 +6,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kakoune-unwrapped";
--  version = "2026.04.12";
-+  version = "2026.05.21";
-   src = fetchFromGitHub {
-     repo = "kakoune";
-     owner = "mawww";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-m8q1+TooDREbQD848ciHxeHwMajmlmhAhCqGmdbThIU=";
-+    hash = "sha256-4nhhvq871mgbpKYhAAVkIi2+MaO1jlt3d3lIXNGkh6I=";
-   };
- 
-   makeFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522452`
+Commit: `b52a522f361f71ab662d045c0e16296abf2251b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
