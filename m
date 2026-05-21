@@ -1,27 +1,27 @@
-From: "dvaerum" <dvaerum@users.noreply.github.com>
+From: "Ev357" <Ev357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cobang: add python dependency and update
-Date: Thu, 21 May 2026 14:22:11 +0000
-Message-ID: <521537.c4509192293@nixpkgs.nixlore.dev>
-In-Reply-To: <521537@nixpkgs.nixlore.dev>
-References: <521537@nixpkgs.nixlore.dev>
+Subject: Re: bluetooth: broken by unrelated commit
+Date: Thu, 21 May 2026 17:52:49 +0000
+Message-ID: <521528.c4511029807@nixpkgs.nixlore.dev>
+In-Reply-To: <521528@nixpkgs.nixlore.dev>
+References: <521528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521537#issuecomment-4509192293
-X-GitHub-Login: dvaerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521528#issuecomment-4511029807
+X-GitHub-Login: Ev357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I made an [NUR](https://github.com/nix-community/NUR/) package with the patched kernel, and it's on cachix if anyone wants, its compiled againts `linuxPackages_latest`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+boot = {
+  kernelPackages = pkgs.nur.repos.Ev357.linux-patched;
+};
+```
 
-Command: `nixpkgs-review pr 521537`
-Commit: `b0938815544a7edf92240466ea3fdbb9da9854af`
+https://app.cachix.org/cache/ev357
 
----
-### `aarch64-linux`
+https://github.com/Ev357/nur-packages/blob/main/pkgs/linux-patched/default.nix
 
-  :white_check_mark: 1 package built:
-
-- cobang
+I'ts gonna stay there until the issue is fixed.
