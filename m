@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] varnish: fixes for VSV00019
-Date: Thu, 21 May 2026 09:37:17 +0000
-Message-ID: <522592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] varnish60: 6.0.17 -> 6.0.18
+Date: Thu, 21 May 2026 09:37:18 +0000
+Message-ID: <522592.patch.87ecac4aa32d@nixpkgs.nixlore.dev>
+In-Reply-To: <522592@nixpkgs.nixlore.dev>
+References: <522592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522592/commits/87ecac4aa32d525ce67a91a564dc8c71e98f545e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #522046.
+fixes VSV00019
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8a9c7ad1dbe27ee98117910636e33e30d5e1c9fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522592
-base-commit: f28a5cbbf8593fa260ef8cb2488d03c5dff23be8
+ pkgs/servers/varnish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 45837889e0dc..c7161853e6ac 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -119,8 +119,8 @@ in
+ {
+   # EOL (LTS) TBA
+   varnish60 = common {
+-    version = "6.0.17";
+-    hash = "sha256-CVmHd1hCDFE/WIZqjc1TfX1O2RqFetdNSO4ihmXoL5k=";
++    version = "6.0.18";
++    hash = "sha256-AULWbT0Mz/12TOcsa6vkiJGmwNIb+lxKJMyyvqo1x/A=";
+   };
+   # EOL 2026-03-15
+   varnish77 = common {
