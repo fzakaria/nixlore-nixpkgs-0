@@ -1,45 +1,54 @@
 From: "Proteus Qian" <sudaku233@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/bind: add defaultText to checkConfig and remove stale comment
-Date: Thu, 21 May 2026 06:51:36 +0000
-Message-ID: <522500.patch.26359da83616@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/bind: rename test helper and switch to lazy VM startup
+Date: Thu, 21 May 2026 06:51:37 +0000
+Message-ID: <522500.patch.a1466eaf0940@nixpkgs.nixlore.dev>
 In-Reply-To: <522500@nixpkgs.nixlore.dev>
 References: <522500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522500/commits/26359da83616d9acd0ae838093ec6302748c875a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522500/commits/a1466eaf0940d88887e50ed7fb66eb2ca31f4687
 X-GitHub-Login: magic0whi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add defaultText to checkConfig so the NixOS manual can render the computed default expression without evaluating it at doc-generation time
-- remove stale "Kept exactly as your original logic" note from the BEGIN Functions comment
+- rename run_dns_tests to run_dyn_zone_gen_tests to clarify it only exercises the dynamic zone generation nodes, not all bind tests
+- remove start_all() so VMs start lazily on first access rather than all upfront, avoiding unnecessary startup for unrelated subtests
 
 Signed-off-by: Proteus Qian <sudaku233@outlook.com>
 ---
- nixos/modules/services/networking/bind.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/tests/bind.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
-index 4531749b8e1f..e38e6630ea5c 100644
---- a/nixos/modules/services/networking/bind.nix
-+++ b/nixos/modules/services/networking/bind.nix
-@@ -160,7 +160,7 @@ let
-     '';
-   };
+diff --git a/nixos/tests/bind.nix b/nixos/tests/bind.nix
+index 1131419d7536..c265261bbd63 100644
+--- a/nixos/tests/bind.nix
++++ b/nixos/tests/bind.nix
+@@ -122,8 +122,6 @@ in
+     };
  
--  ## BEGIN Functions (Kept exactly as your original logic)
-+  ## BEGIN Functions
-   # Usage example
-   # gen_v4_records {Proteus-Desktop = [{ipv4 = "100.89.227.22";} {ipv4 = "10.0.0.3";}]; Proteus-NUC = [{ipv4 = "100.64.161.20"; } {ipv4 = "10.0.0.2";}];}
-   # => ''
-@@ -644,6 +644,9 @@ in
-       checkConfig = lib.mkOption {
-         type = lib.types.bool;
-         default = lib.any (domain: !domain.mutable) (builtins.attrValues cfg.domains);
-+        defaultText = lib.literalExpression ''
-+          lib.any (domain: !domain.mutable) (builtins.attrValues config.services.bind.domains)
-+        '';
-         description = ''
-           Check configuration.
+   testScript = ''
+-    start_all()
+-
+     with subtest("Bind starts and responds"):
+       machine.wait_for_unit("bind.service")
+       machine.succeed("host 192.168.0.1 127.0.0.1 | grep -qF ns.example.org")
+@@ -132,7 +130,7 @@ in
+       machineNonDefaultPort.wait_for_unit("bind.service")
+       machineNonDefaultPort.succeed("host -p 9053 192.168.0.1 127.0.0.1 | grep -qF ns.example.org")
  
+-    def run_dns_tests(node):
++    def run_dyn_zone_gen_tests(node):
+         node.wait_for_unit("bind.service")
+         node.wait_for_open_port(53)
+ 
+@@ -224,7 +222,7 @@ in
+             assert "Host-v6-only.example.com." in ptr_v6_only, "IPv6 PTR failed for Host-v6-only"
+ 
+     # Execute tests against both standalone VMs
+-    run_dns_tests(machineDynamicZoneGen)
+-    run_dns_tests(machineDynamicZoneGenMutable)
++    run_dyn_zone_gen_tests(machineDynamicZoneGen)
++    run_dyn_zone_gen_tests(machineDynamicZoneGenMutable)
+   '';
+ }
