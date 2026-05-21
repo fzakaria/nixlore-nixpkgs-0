@@ -1,17 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-typescript-api: 13.9.1 -> 13.9.3
-Date: Thu, 21 May 2026 14:26:38 +0000
-Message-ID: <522333.r4337790233@nixpkgs.nixlore.dev>
-In-Reply-To: <522333@nixpkgs.nixlore.dev>
-References: <522333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.6.4 -> 1.7.0
+Date: Thu, 21 May 2026 14:28:10 +0000
+Message-ID: <522308.merged.1779373690@nixpkgs.nixlore.dev>
+In-Reply-To: <522308@nixpkgs.nixlore.dev>
+References: <522308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522333#pullrequestreview-4337790233
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522308
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
+Merged into master as eec304c17971981d226e628266ca84b4ee57b8e4.
