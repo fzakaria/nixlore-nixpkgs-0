@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "sage-toubeau" <sage-toubeau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-normalize: 1.37.6 -> 1.37.7
-Date: Thu, 21 May 2026 17:49:49 +0000
-Message-ID: <521786.merged.1779385789@nixpkgs.nixlore.dev>
-In-Reply-To: <521786@nixpkgs.nixlore.dev>
-References: <521786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.14.3 -> 1.14.4
+Date: Thu, 21 May 2026 17:56:08 +0000
+Message-ID: <521758.r4339392042@nixpkgs.nixlore.dev>
+In-Reply-To: <521758@nixpkgs.nixlore.dev>
+References: <521758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521786
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521758#pullrequestreview-4339392042
+X-GitHub-Login: sage-toubeau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e00feff01de7ec94af13c7725a081b15adfdcef4.
+Approved.
+
+Reviewed-by: sage-toubeau <sage-toubeau@users.noreply.github.com>
