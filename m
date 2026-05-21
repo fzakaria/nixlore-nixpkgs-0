@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_34: 34.1 -> 34.2
-Date: Thu, 21 May 2026 22:05:46 +0000
-Message-ID: <522421.c4513149379@nixpkgs.nixlore.dev>
-In-Reply-To: <522421@nixpkgs.nixlore.dev>
-References: <522421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kallisto: fix build with gcc 15
+Date: Thu, 21 May 2026 22:27:07 +0000
+Message-ID: <522275.c4513272176@nixpkgs.nixlore.dev>
+In-Reply-To: <522275@nixpkgs.nixlore.dev>
+References: <522275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522421#issuecomment-4513149379
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522275#issuecomment-4513272176
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522421`
-Commit: `5dc0e319f9b90fdd54a556974c860a484ccf9d44`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- protobuf_34
+Sure, committing the patch is the best option. The pull request URL would also work well as a stopgap. Hash mismatches would warn us about any pull request changes. It's simpler but a bit less reproducible. I'll discuss merging it upstream, but this will take time.
