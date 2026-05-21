@@ -1,58 +1,40 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] logseq: remove double dependencies on nodejs+nodejs-slim
-Date: Thu, 21 May 2026 10:10:04 +0000
-Message-ID: <522606.patch.39cd3b6172fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vscode-extensions.ms-vscode.js-debug: remove double nodejs dependency
+Date: Thu, 21 May 2026 10:10:05 +0000
+Message-ID: <522606.patch.72029f9368fe@nixpkgs.nixlore.dev>
 In-Reply-To: <522606@nixpkgs.nixlore.dev>
 References: <522606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522606/commits/39cd3b6172faba8b3fb1caa96ebc54acda419545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522606/commits/72029f9368fe5832b416d241e77b20c92229bf9a
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lo/logseq/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../editors/vscode/extensions/ms-vscode.js-debug/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lo/logseq/package.nix b/pkgs/by-name/lo/logseq/package.nix
-index b00e0193c009..2bf9f5527f74 100644
---- a/pkgs/by-name/lo/logseq/package.nix
-+++ b/pkgs/by-name/lo/logseq/package.nix
-@@ -14,7 +14,6 @@
-   darwin,
-   makeDesktopItem,
-   makeWrapper,
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
+index 80544534894c..591be36c5c44 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchNpmDeps,
 -  nodejs,
    nodejs-slim,
-   removeReferencesTo,
-   yarnBuildHook,
-@@ -151,7 +150,8 @@ stdenv.mkDerivation (finalAttrs: {
-       copyDesktopItems
-       fakeGit
-       makeWrapper
+   npmHooks,
+   pkg-config,
+@@ -38,7 +37,8 @@ let
+       libsecret
+     ];
+     nativeBuildInputs = [
 -      nodejs
 +      nodejs-slim
 +      nodejs-slim.npm
-       (nodejs-slim.python.withPackages (ps: [ ps.setuptools ]))
-       removeReferencesTo
-       yarnBuildHook
-@@ -200,7 +200,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     yarn --offline --cwd tldraw postinstall
- 
--    export npm_config_nodedir=${nodejs}
-+    export npm_config_nodedir=${nodejs-slim}
-     pushd packages/amplify
-     npm rebuild --verbose
-     popd
-@@ -247,7 +247,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     # remove references to nodejs
--    find static/out/*/resources/app/node_modules -type f -executable -exec remove-references-to -t ${nodejs} '{}' \;
-+    find static/out/*/resources/app/node_modules -type f -executable -exec remove-references-to -t ${nodejs-slim} '{}' \;
-   ''
-   + lib.optionalString stdenv.hostPlatform.isLinux ''
-     install -Dm644 static/icons/logseq.png "$out/share/icons/hicolor/512x512/apps/logseq.png"
+       nodejs-slim.python
+       npmHooks.npmConfigHook
+     ]
