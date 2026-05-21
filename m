@@ -1,38 +1,38 @@
 From: "Trent Baldwin" <trent.baldwin@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] ghidra-extensions.kaiju: 260309 -> 260608
-Date: Thu, 21 May 2026 04:35:55 +0000
-Message-ID: <522475.patch.c1e5d44b546d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] ghidra-extensions.lightkeeper: 1.2.4 -> 1.4.0
+Date: Thu, 21 May 2026 04:35:56 +0000
+Message-ID: <522475.patch.5a69ae2e6c31@nixpkgs.nixlore.dev>
 In-Reply-To: <522475@nixpkgs.nixlore.dev>
 References: <522475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522475/commits/c1e5d44b546dbc0cb71f1eb97cebbb6df0c5e0d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522475/commits/5a69ae2e6c31767045f5a0c08a573cfbf88ac372
 X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ghidra/extensions/kaiju/default.nix | 4 ++--
+ pkgs/tools/security/ghidra/extensions/lightkeeper/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-index 33f00113c5f4..e38375a92083 100644
---- a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-@@ -26,13 +26,13 @@ let
+diff --git a/pkgs/tools/security/ghidra/extensions/lightkeeper/default.nix b/pkgs/tools/security/ghidra/extensions/lightkeeper/default.nix
+index b75fb25b2620..f13efc089f66 100644
+--- a/pkgs/tools/security/ghidra/extensions/lightkeeper/default.nix
++++ b/pkgs/tools/security/ghidra/extensions/lightkeeper/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ buildGhidraExtension (finalAttrs: {
+   pname = "lightkeeper";
+-  version = "1.2.4";
++  version = "1.4.0";
  
-   self = buildGhidraExtension (finalAttrs: {
-     pname = "kaiju";
--    version = "260309";
-+    version = "260608";
- 
-     src = fetchFromGitHub {
-       owner = "CERTCC";
-       repo = "kaiju";
-       rev = finalAttrs.version;
--      hash = "sha256-DjuZJ20w/hhBlHa5ZprS33s5iMtOWboTHdgfCJ62Ttg=";
-+      hash = "sha256-T8Ta8lQob7w0iPsVbZix795AjVwdo2U8yuvgCUBi5fw=";
-     };
- 
-     buildInputs = [
+   src = fetchFromGitHub {
+     owner = "WorksButNotTested";
+     repo = "lightkeeper";
+     rev = finalAttrs.version;
+-    hash = "sha256-aGMWg6VQleKH/txlxpSw19QOotWZSqeW5Ve2SpWGhgA=";
++    hash = "sha256-LfRrduGLdt5NDzNGBUCBYcZChamzjtY8tMBvXitoH58=";
+   };
+   preConfigure = ''
+     cd lightkeeper
