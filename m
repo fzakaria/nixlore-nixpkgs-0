@@ -1,15 +1,17 @@
-From: "Zebradil" <Zebradil@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cog: 0.1.12 -> 0.1.13
-Date: Thu, 21 May 2026 10:06:28 +0000
-Message-ID: <522425.c4507043901@nixpkgs.nixlore.dev>
-In-Reply-To: <522425@nixpkgs.nixlore.dev>
-References: <522425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: fix tootctl runtime path
+Date: Thu, 21 May 2026 10:15:39 +0000
+Message-ID: <522489.r4335997234@nixpkgs.nixlore.dev>
+In-Reply-To: <522489@nixpkgs.nixlore.dev>
+References: <522489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522425#issuecomment-4507043901
-X-GitHub-Login: Zebradil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522489#pullrequestreview-4335997234
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
