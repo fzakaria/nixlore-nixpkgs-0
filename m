@@ -1,50 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?NVIDIA_TensorRT_contains_a_vulnerability_where_an_attacker_coul?= =?utf-8?q?d_cause_=E2=80=A6?=
-Date: Thu, 21 May 2026 08:28:07 +0000
-Message-ID: <522570@nixpkgs.nixlore.dev>
+Subject: Libsolv: stack-based buffer overflow in libsolv's debian metadata parser when handling sha384/sha512 checksums
+Date: Thu, 21 May 2026 08:28:09 +0000
+Message-ID: <522571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522571
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-24188](https://nvd.nist.gov/vuln/detail/CVE-2026-24188)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1705)
-- affected package maintainers: cc @samuela, @SomeoneSerge, @GaetanLepage, @ConnorBaker, @prusnak, @YorikSar
+- [CVE-2026-9150](https://nvd.nist.gov/vuln/detail/CVE-2026-9150)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1706)
 
 ## Description
 
-NVIDIA TensorRT contains a vulnerability where an attacker could cause an out-of-bounds write. A successful exploit of this vulnerability might lead to data tampering.
+A flaw was found in libsolv. This stack-based buffer overflow vulnerability occurs in libsolv's Debian metadata parser when processing specially crafted Debian repository metadata. An attacker could exploit this by providing malicious SHA384 or SHA512 checksum tags, leading to memory corruption and a denial of service (DoS) in the affected system.
 
 ## References
 
-- https://nvd.nist.gov/vuln/detail/CVE-2026-24188
-- https://www.cve.org/CVERecord?id=CVE-2026-24188
-- https://nvidia.custhelp.com/app/answers/detail/a_id/5836
+- https://access.redhat.com/security/cve/CVE-2026-9150 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2460379](https://bugzilla.redhat.com/show_bug.cgi?id=2460379) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://github.com/openSUSE/libsolv/pull/616
 
-**8.2 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): Low (L)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
+- Modified User Interaction (MUI): Required (R)
 - Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): Low (L)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
 Affected packages
-- `cudaPackages.tensorrt` (10.14.1.48@nixos-25.11, 10.14.1.48@nixos-unstable)
+- `libsolv` (0.7.35@nixos-25.11, 0.7.36@nixos-unstable)
+
+## Additional comment
+```
+Fixed in 0.7.37.
+
+https://github.com/openSUSE/libsolv/commit/0de68ee047a69a5aae5186f8939bd1d31113aa2a
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/522570
+GitHub: https://github.com/NixOS/nixpkgs/issues/522571
