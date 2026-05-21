@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-tube: 1.6.4 -> 1.7.0
-Date: Thu, 21 May 2026 14:22:23 +0000
-Message-ID: <522308.c4509193980@nixpkgs.nixlore.dev>
-In-Reply-To: <522308@nixpkgs.nixlore.dev>
-References: <522308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copacetic: 0.14.0 -> 0.14.1
+Date: Thu, 21 May 2026 14:22:58 +0000
+Message-ID: <522494.c4509198763@nixpkgs.nixlore.dev>
+In-Reply-To: <522494@nixpkgs.nixlore.dev>
+References: <522494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522308#issuecomment-4509193980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522494#issuecomment-4509198763
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theCapypara wants to merge this PR.
+@tbutter wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: theCapypara is a maintainer of all touched packages on the master branch.
+- :white_check_mark: tbutter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tbutter is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
