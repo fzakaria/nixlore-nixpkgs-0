@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snd: 26.3 -> 26.6
-Date: Thu, 21 May 2026 12:46:08 +0000
-Message-ID: <522642.patch.9a3ce2e1d3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <522642@nixpkgs.nixlore.dev>
-References: <522642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] exim: 4.99.2 -> 4.99.3
+Date: Thu, 21 May 2026 12:47:43 +0000
+Message-ID: <522641.c4508395888@nixpkgs.nixlore.dev>
+In-Reply-To: <522641@nixpkgs.nixlore.dev>
+References: <522641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522642/commits/9a3ce2e1d3b1b92b464e6d3c9182b672e2645ce4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522641#issuecomment-4508395888
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snd/package.nix b/pkgs/by-name/sn/snd/package.nix
-index 8335f4cff55a..7c570e94b9da 100644
---- a/pkgs/by-name/sn/snd/package.nix
-+++ b/pkgs/by-name/sn/snd/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snd";
--  version = "26.3";
-+  version = "26.6";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/snd/snd-${finalAttrs.version}.tar.gz";
--    hash = "sha256-QKXyNUX2UuVWXJRXZCkwmIysZg5tKPAShTnZTGUdp7Q=";
-+    hash = "sha256-KTc3QGcrWWNlKmy4HSfiWq6wiu082xpyABITPeu3iEc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522641`
+Commit: `79619413b0cd47a9f55d6572dd0180aacb0d876f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- exim
+- nixpkgs-manual
