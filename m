@@ -1,60 +1,24 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t-lang: init at 0.3.1
-Date: Thu, 21 May 2026 03:04:45 +0000
-Message-ID: <522457.patch.5142ac72496f@nixpkgs.nixlore.dev>
-In-Reply-To: <522457@nixpkgs.nixlore.dev>
-References: <522457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] edhm-ui: 3.0.64 -> 3.0.67
+Date: Thu, 21 May 2026 03:05:57 +0000
+Message-ID: <522458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522457/commits/5142ac72496fe5938b04a25ebbeea840dc549fd7
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/t-/t-lang/package.nix | 35 ++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/t-/t-lang/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #520935.
 
-diff --git a/pkgs/by-name/t-/t-lang/package.nix b/pkgs/by-name/t-/t-lang/package.nix
-new file mode 100644
-index 000000000000..c0084be3619a
---- /dev/null
-+++ b/pkgs/by-name/t-/t-lang/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "t-lang";
-+  version = "0.3.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "alecthomas";
-+    repo = "t";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-J/lQ5x72Z6yv/F0+n9tMLsIP4ojrbZKuUajPlvMnBsU=";
-+  };
-+
-+  cargoHash = "sha256-86T8rOKXx6agZw6xu10YVCgP+dyuodCW1ZZlimQFcFk=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Text processing language and utility";
-+    longDescription = ''
-+      T is a concise language for manipulating text, replacing common usage
-+      patterns of Unix utilities like grep, sed, cut, awk, sort, and uniq.
-+    '';
-+    homepage = "https://github.com/alecthomas/t";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ chillcicada ];
-+    mainProgram = "t";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522458
+base-commit: d45fad4ca1cd35689f41a0da75d0f7fe965ebca7
