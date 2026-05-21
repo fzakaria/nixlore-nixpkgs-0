@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.43.1.10611-1e34174b1 -> 1.43.2.10687-563d026ea
-Date: Thu, 21 May 2026 21:51:38 +0000
-Message-ID: <522162.merged.1779400298@nixpkgs.nixlore.dev>
-In-Reply-To: <522162@nixpkgs.nixlore.dev>
-References: <522162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiostreammagic: 2.13.0 -> 2.13.1
+Date: Thu, 21 May 2026 21:57:00 +0000
+Message-ID: <522528.merged.1779400620@nixpkgs.nixlore.dev>
+In-Reply-To: <522528@nixpkgs.nixlore.dev>
+References: <522528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522162
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522528
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d20c6dc2a19a4e6c5683d7990ec84a9dfc420243.
+Merged into master as 4ca7f2161b25fc6df4981533ef1c30666c25c845.
