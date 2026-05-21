@@ -1,34 +1,42 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] drupal: 11.2.11 -> 11.2.12
+Subject: [PATCH 1/1] python3Packages.pylamarzocco: 2.2.4 -> 2.2.5
 Date: Thu, 21 May 2026 07:41:02 +0000
-Message-ID: <522451.r4334923302@nixpkgs.nixlore.dev>
-In-Reply-To: <522451@nixpkgs.nixlore.dev>
-References: <522451@nixpkgs.nixlore.dev>
+Message-ID: <522525.patch.01d171484854@nixpkgs.nixlore.dev>
+In-Reply-To: <522525@nixpkgs.nixlore.dev>
+References: <522525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522451#pullrequestreview-4334923302
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522525/commits/01d171484854be7d8bb9c6088b10ba4ab007562c
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Diff: https://github.com/zweckj/pylamarzocco/compare/v2.2.4...v2.2.5
 
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522451 --additional-package drupal.tests`
-Commit: `88182f5880101db9b1cd396a8472aad0ad990cf8`
-
+Changelog: https://github.com/zweckj/pylamarzocco/releases/tag/v2.2.5
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/pylamarzocco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- drupal
-- drupal.tests.drupal
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
+index f75001bd21a4..024815af0b7c 100644
+--- a/pkgs/development/python-modules/pylamarzocco/default.nix
++++ b/pkgs/development/python-modules/pylamarzocco/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylamarzocco";
+-  version = "2.2.4";
++  version = "2.2.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zweckj";
+     repo = "pylamarzocco";
+     tag = "v${version}";
+-    hash = "sha256-u7B+19LtFN8ylNKZn7wv9SH3j6k1/cLyvIw8EOVfvho=";
++    hash = "sha256-Pcuhg48j/sbGKzk5sbMAFY9I3NDkKNt2nNn+O4dMjvw=";
+   };
+ 
+   build-system = [ setuptools ];
