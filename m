@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.mypy-boto3-payment-cryptography-data: 1.43.0 -> 1.43.12
-Date: Thu, 21 May 2026 07:36:03 +0000
-Message-ID: <522514.patch.f0b1566cfdad@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.boto3-stubs: 1.43.11 -> 1.43.12
+Date: Thu, 21 May 2026 07:36:04 +0000
+Message-ID: <522514.patch.1cf5bc6ec8a0@nixpkgs.nixlore.dev>
 In-Reply-To: <522514@nixpkgs.nixlore.dev>
 References: <522514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522514/commits/f0b1566cfdadc1c09dd396f15930667266483e0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522514/commits/1cf5bc6ec8a0b69cab870c59d5f920c45645f482
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index af98f7449ca7..cc6c82c80d3a 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1002,8 +1002,8 @@ in
-       "sha256-0O67JQj59+esJWCBGVzRNj73yBbnldhay28rxh7nlN0=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index e041fabc9cd9..d2f1d3e16e6f 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -358,13 +358,13 @@
  
-   mypy-boto3-payment-cryptography-data =
--    buildMypyBoto3Package "payment-cryptography-data" "1.43.0"
--      "sha256-Npyleoivecba7q9HyHNFRjs66fwNGR5dsAsu4e51luo=";
-+    buildMypyBoto3Package "payment-cryptography-data" "1.43.12"
-+      "sha256-SvSi3Mzf+Er3keeO4BeeIrfPKkzwZtKENKuAbaEz28c=";
+ buildPythonPackage (finalAttrs: {
+   pname = "boto3-stubs";
+-  version = "1.43.11";
++  version = "1.43.12";
+   pyproject = true;
  
-   mypy-boto3-pca-connector-ad =
-     buildMypyBoto3Package "pca-connector-ad" "1.43.0"
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit (finalAttrs) version;
+-    hash = "sha256-PZ9xPo1eVRFtQCSYCHvRubj8m11abbrcp7uJus0ki0E=";
++    hash = "sha256-ht+brXEB5VIyxcQ2tykQMCpZIm8vxtzrsfDpxo5t924=";
+   };
+ 
+   build-system = [ setuptools ];
