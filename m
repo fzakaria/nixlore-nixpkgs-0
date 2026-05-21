@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove sweber
-Date: Thu, 21 May 2026 22:39:13 +0000
-Message-ID: <519797.c4513328154@nixpkgs.nixlore.dev>
-In-Reply-To: <519797@nixpkgs.nixlore.dev>
-References: <519797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.triton: 3.6.0 -> 3.7.0; python3Packages.torch: 2.11.0 -> 2.12.0
+Date: Thu, 21 May 2026 22:49:26 +0000
+Message-ID: <519925.c4513384256@nixpkgs.nixlore.dev>
+In-Reply-To: <519925@nixpkgs.nixlore.dev>
+References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519797#issuecomment-4513328154
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#issuecomment-4513384256
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright. My bad.
-
-Thanks for doing cleanups! Very important job.
+cc @LunNova for ROCm testing.
