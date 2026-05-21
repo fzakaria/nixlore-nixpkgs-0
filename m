@@ -1,38 +1,24 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustfs: init at 1.0.0-beta.3
-Date: Thu, 21 May 2026 13:01:23 +0000
-Message-ID: <522627.rc3281330102@nixpkgs.nixlore.dev>
-In-Reply-To: <522627.patch.b311ef929bb1@nixpkgs.nixlore.dev>
-References: <522627@nixpkgs.nixlore.dev> <522627.patch.b311ef929bb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] openldap: skip flaky syncreplication tests
+Date: Thu, 21 May 2026 13:09:07 +0000
+Message-ID: <522647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522627#discussion_r3281330102
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustfs/package.nix b/pkgs/by-name/ru/rustfs/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  meta = {
-> +    description = "A distributed object storage system written in Rust";
-> +    homepage = "https://github.com/rustfs/rustfs";
-> +    license = licenses.asl20;
-> +    maintainers = [ maintainers.majinghe ];
-> +    mainProgram = "rustfs";
-> +    platforms = platforms.unix;
-> +  };
+Bot-based backport to `staging-25.11`, triggered by a label in #515956.
 
-Otherwise it fails to eval.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```suggestion
-  meta = {
-    description = "A distributed object storage system written in Rust";
-    homepage = "https://github.com/rustfs/rustfs";
-    license = licenses.asl20;
-    maintainers = with lib.maintainers; [ majinghe ];
-    mainProgram = "rustfs";
-    platforms = platforms.unix;
-  };
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522647
+base-commit: de7bf40d5a8d353578dafdc0792cfddca4dd73e4
