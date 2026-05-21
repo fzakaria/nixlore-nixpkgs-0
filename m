@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyworktree: 1.45.1 -> 1.46.0
-Date: Thu, 21 May 2026 14:23:02 +0000
-Message-ID: <522616.c4509199291@nixpkgs.nixlore.dev>
-In-Reply-To: <522616@nixpkgs.nixlore.dev>
-References: <522616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua-unstable: 0.18.1 -> 0.19.0-dev.4
+Date: Thu, 21 May 2026 14:26:39 +0000
+Message-ID: <522632.c4509232254@nixpkgs.nixlore.dev>
+In-Reply-To: <522632@nixpkgs.nixlore.dev>
+References: <522632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522616#issuecomment-4509199291
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522632#issuecomment-4509232254
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester wants to merge this PR.
+> Unfortunately this disables `tests::suite` for stable when its not a issue for it but hacking it in temporarily only for unstable doesn't seem worth it.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vdemeester is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Hm, could we patch out the tests that require network access instead, so we don't have to disable the entire test suite? On first glance it looks like removing these two lines could be enough: https://github.com/uiua-lang/uiua/blob/fbb12e45065e1235caf8762c126c37b5ec29681e/tests/module.ua#L93-L94
