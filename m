@@ -1,41 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.46.2 -> 0.47.0
-Date: Thu, 21 May 2026 15:40:42 +0000
-Message-ID: <522587.c4509886514@nixpkgs.nixlore.dev>
-In-Reply-To: <522587@nixpkgs.nixlore.dev>
-References: <522587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua-unstable: 0.18.1 -> 0.19.0-dev.4
+Date: Thu, 21 May 2026 15:41:15 +0000
+Message-ID: <522632.merged.1779378075@nixpkgs.nixlore.dev>
+In-Reply-To: <522632@nixpkgs.nixlore.dev>
+References: <522632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522587#issuecomment-4509886514
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522632
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```patch
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index ef202eed44..e694021963 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -45,7 +45,7 @@
-   makeBinaryWrapper,
-   darwin,
-   cairo,
--  fetchpatch,
-+
- }:
- 
- with python3Packages;
-@@ -239,8 +239,9 @@
-     rm tools/themes/collection_test.go
-     # passwd_test tries to exec /usr/bin/dscl
-     rm tools/utils/passwd_test.go
--  '';
--
-+  '' + ''
-+      rm tools/utils/machine_id/api_test.go
-+    '';
-   checkPhase = ''
-     runHook preCheck
-     
-```
+Merged into master as f935b1688fd5bd3da836b728c76cd3aa267925c7.
