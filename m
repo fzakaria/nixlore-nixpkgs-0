@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gtk-gnutella: 1.2.2 -> 1.3.1
-Date: Thu, 21 May 2026 07:24:22 +0000
-Message-ID: <522424.merged.1779348262@nixpkgs.nixlore.dev>
-In-Reply-To: <522424@nixpkgs.nixlore.dev>
-References: <522424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.2.2 -> 4.4.0
+Date: Thu, 21 May 2026 07:24:27 +0000
+Message-ID: <522486.c4505724155@nixpkgs.nixlore.dev>
+In-Reply-To: <522486@nixpkgs.nixlore.dev>
+References: <522486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522424
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522486#issuecomment-4505724155
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c213c29311bffc16366cc7b9ce687e12849af763.
+@NixOS/nixpkgs-merge-bot merge
