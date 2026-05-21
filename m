@@ -1,17 +1,29 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwinfo: 25.2 -> 25.3
-Date: Thu, 21 May 2026 08:07:26 +0000
-Message-ID: <522492.r4335107413@nixpkgs.nixlore.dev>
-In-Reply-To: <522492@nixpkgs.nixlore.dev>
-References: <522492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cwal: 0.8.5 -> 0.9.0
+Date: Thu, 21 May 2026 08:07:59 +0000
+Message-ID: <522367.c4506093200@nixpkgs.nixlore.dev>
+In-Reply-To: <522367@nixpkgs.nixlore.dev>
+References: <522367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522492#pullrequestreview-4335107413
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522367#issuecomment-4506093200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@nitinbhat972 wants to merge this PR.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nitinbhat972 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nitinbhat972 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
