@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 5.20.0 -> 5.20.1
-Date: Thu, 21 May 2026 15:07:46 +0000
-Message-ID: <521943.r4338121318@nixpkgs.nixlore.dev>
-In-Reply-To: <521943@nixpkgs.nixlore.dev>
-References: <521943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npins: add nix-prefetch-docker as a runtime dependency
+Date: Thu, 21 May 2026 15:12:22 +0000
+Message-ID: <521612.merged.1779376342@nixpkgs.nixlore.dev>
+In-Reply-To: <521612@nixpkgs.nixlore.dev>
+References: <521612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521943#pullrequestreview-4338121318
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521612
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as d1f0139c4bc76f228d34ca79b9bd773cb331294b.
