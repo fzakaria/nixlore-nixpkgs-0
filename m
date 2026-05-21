@@ -1,32 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sjmcl: init at 1.1.0
-Date: Thu, 21 May 2026 00:45:51 +0000
-Message-ID: <522416.rc3277964916@nixpkgs.nixlore.dev>
-In-Reply-To: <522416.patch.4feb94fe96b5@nixpkgs.nixlore.dev>
-References: <522416@nixpkgs.nixlore.dev> <522416.patch.4feb94fe96b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] tor-browser: 15.0.13 -> 15.0.14, mullvad-browser: 15.0.12 -> 15.0.14
+Date: Thu, 21 May 2026 00:46:31 +0000
+Message-ID: <522279.merged.1779324391@nixpkgs.nixlore.dev>
+In-Reply-To: <522279@nixpkgs.nixlore.dev>
+References: <522279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522416#discussion_r3277964916
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522279
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sj/sjmcl-unwrapped/package.nix b/pkgs/by-name/sj/sjmcl-unwrapped/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-> +    webkitgtk_4_1
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-```suggestion
-```
-
-As `sjmcl` is on Repology, I'm pretty sure this does nothing
-
-See https://github.com/NixOS/nixpkgs/pull/502056
+Merged into release-25.11 as d45fad4ca1cd35689f41a0da75d0f7fe965ebca7.
