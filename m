@@ -1,15 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bittorrent-wallet: init at 4.0.1
-Date: Thu, 21 May 2026 00:05:20 +0000
-Message-ID: <514657.c4503637384@nixpkgs.nixlore.dev>
-In-Reply-To: <514657@nixpkgs.nixlore.dev>
-References: <514657@nixpkgs.nixlore.dev>
+Subject: Re: Feedback wanted: initial automation/AI/LLM policy
+Date: Thu, 21 May 2026 16:53:42 +0000
+Message-ID: <514589.c4510551179@nixpkgs.nixlore.dev>
+In-Reply-To: <514589@nixpkgs.nixlore.dev>
+References: <514589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514657#issuecomment-4503637384
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514589#issuecomment-4510551179
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased to fix merge conflict in python-packages.nix
+I believe this can be unpinned and closed as completed.
