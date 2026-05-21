@@ -1,44 +1,15 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-about: 0.8.4 -> 0.9.0
-Date: Thu, 21 May 2026 16:09:54 +0000
-Message-ID: <522708.patch.f5dfa65f33c6@nixpkgs.nixlore.dev>
-In-Reply-To: <522708@nixpkgs.nixlore.dev>
-References: <522708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovmf: refactor variants into package set
+Date: Thu, 21 May 2026 16:12:05 +0000
+Message-ID: <522698.c4510215603@nixpkgs.nixlore.dev>
+In-Reply-To: <522698@nixpkgs.nixlore.dev>
+References: <522698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522708/commits/f5dfa65f33c696db72fe0712ce076818556bb54f
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698#issuecomment-4510215603
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-about/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-about/package.nix b/pkgs/by-name/ca/cargo-about/package.nix
-index 12c59ba2b861..5daab0b546bd 100644
---- a/pkgs/by-name/ca/cargo-about/package.nix
-+++ b/pkgs/by-name/ca/cargo-about/package.nix
-@@ -8,16 +8,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-about";
--  version = "0.8.4";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-about";
-     tag = finalAttrs.version;
--    sha256 = "sha256-QbmZIbn/xPZUTXNpUjGuWTjoh8RpsMRuVIfJRO9M3xM=";
-+    hash = "sha256-0iY/kZmPYoMAQVU+Z/GWom7IgllYwUM34A80dgFYnXs=";
-   };
- 
--  cargoHash = "sha256-oO5Kp5A2v1w6EUwgcHhyagZDIK7a/2d9uTiCoXHuHhY=";
-+  cargoHash = "sha256-Hp2PRwPpSUKdExOvF2szb8W5+juPv2HfK7cPBm1rm5Q=";
-+
-+  buildFeatures = [ "cli" ];
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+In my opinion, it's really six in one, half dozen in another, to try and shoehorn this into by-name. I'm not sure that I consider by-name a big win here. But I'm not saying no, either, I'll need to think on it some more.
