@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: PlasmaZones Init
-Date: Thu, 21 May 2026 15:55:31 +0000
-Message-ID: <522436.c4510054086@nixpkgs.nixlore.dev>
-In-Reply-To: <522436@nixpkgs.nixlore.dev>
-References: <522436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
+Date: Thu, 21 May 2026 16:00:09 +0000
+Message-ID: <522410.c4510104284@nixpkgs.nixlore.dev>
+In-Reply-To: <522410@nixpkgs.nixlore.dev>
+References: <522410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522436#issuecomment-4510054086
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#issuecomment-4510104284
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to ask in #kde:nixos.org on Matrix if you need any help.
+Everything should be good just now!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522410`
+Commit: `7a133805b81c01d5de92bcf2d5672d3f54c5e3aa`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- wealthfolio-server
