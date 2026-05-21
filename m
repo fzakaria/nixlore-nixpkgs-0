@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discordo: 0-unstable-2026-05-12 -> 0-unstable-2026-08-08
-Date: Thu, 21 May 2026 03:43:11 +0000
-Message-ID: <522465.patch.df1faa63fc5f@nixpkgs.nixlore.dev>
-In-Reply-To: <522465@nixpkgs.nixlore.dev>
-References: <522465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vba-next: 0-unstable-2026-05-12 -> 0-unstable-2026-05-14
+Date: Thu, 21 May 2026 03:47:38 +0000
+Message-ID: <522389.c4504606414@nixpkgs.nixlore.dev>
+In-Reply-To: <522389@nixpkgs.nixlore.dev>
+References: <522389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522465/commits/df1faa63fc5fa44b79d6e0f2f0cca1994f51a3d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522389#issuecomment-4504606414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/discordo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@igorcafe wants to merge this PR.
 
-diff --git a/pkgs/by-name/di/discordo/package.nix b/pkgs/by-name/di/discordo/package.nix
-index eae6bbcdb429..8721e7dba089 100644
---- a/pkgs/by-name/di/discordo/package.nix
-+++ b/pkgs/by-name/di/discordo/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "discordo";
--  version = "0-unstable-2026-05-12";
-+  version = "0-unstable-2026-08-08";
- 
-   src = fetchFromGitHub {
-     owner = "ayn2op";
-     repo = "discordo";
--    rev = "af65e21854ccb4cb39cafebfd6afbd5f4858a9f0";
--    hash = "sha256-0Eiil0gaLlgQRcLIa2XbBF95+pGNGzAIiFRJ7X0r/W0=";
-+    rev = "be5aebdd14f09d0ddf4260557ff4fd38d0cb6bdb";
-+    hash = "sha256-OEfR63EJTQ2nwyG2KDtRwFX4+zNKuD33ro6pEmi844c=";
-   };
- 
--  vendorHash = "sha256-g/kGDK0QKZZAGczrXtVskqpsbES+MZGiuqycJ8YO6DA=";
-+  vendorHash = "sha256-B2L26bSAwOTuJk3cerhfYecEr/1AZNwqnoifJavFj24=";
- 
-   env.CGO_ENABLED = 1;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
