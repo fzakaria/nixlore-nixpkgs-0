@@ -1,49 +1,49 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kitty has a Heap Buffer Overflow in its Graphics Protocol Handler
-Date: Thu, 21 May 2026 08:26:49 +0000
-Message-ID: <522558@nixpkgs.nixlore.dev>
+Subject: Joplin has Denial of Service (DoS) via Uncontrolled Resource Allocation through Title Input
+Date: Thu, 21 May 2026 08:26:51 +0000
+Message-ID: <522559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522559
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33633](https://nvd.nist.gov/vuln/detail/CVE-2026-33633)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1693)
-- affected package maintainers: cc @Luflosi, @leiserfg, @rvolosatovs, @kashw2
+- [CVE-2025-57798](https://nvd.nist.gov/vuln/detail/CVE-2025-57798)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1694)
+- affected package maintainers: cc @fugidev
 
 ## Description
 
-Kitty is a cross-platform GPU based terminal. Versions 0.46.2 and below contain a heap buffer overflow in load_image_data() that allows any process which can write to the terminal's stdin to crash kitty immediately. The vulnerability is triggered by a single APC graphics protocol command with a PNG format declaration (f=100) whose payload exceeds twice the initial buffer capacity. The overflow is attacker-controlled in both length and content, causing DoS and potentially escalation to RCE itself. This issue has been fixed in version 0.47.0.
+Joplin is an open source note-taking and to-do application that organises notes and lists into notebooks. Versions 3.6.14 and prior contain a Denial of Service (DoS) vulnerability in the title input functionality due to a lack of proper length validation. This flaw allows an attacker to cause an Out Of Memory (OOM) error and subsequent program termination by inserting an excessively long string into a note's title. This can be triggered either through direct user interface (UI) input or programmatically via the local web service API after compromising an authentication token. There are 2 primary methods of exploitation: via User Interface (UI) Input, and the Local Web Service API. A local user can directly type or paste an extremely long string into the title field when creating or editing a note Joplin runs a local web service (typically on port 41184) that allows programmatic interaction, such as creating or editing notes via HTTP API calls. If an attacker manages to exfiltrate or compromise the user's authentication token (e.g., through malware on the local system, or other local vulnerabilities), they can then send a crafted HTTP POST request to this local API. By including an excessively long string in the title parameter of this request, the application will attempt to allocate an unbounded amount of memory. This issue has been patched in version 3.7.1.
 
 ## References
 
-- [https://github.com/kovidgoyal/kitty/security/advisories/GHSA-j68c-v8x4-269g](https://github.com/kovidgoyal/kitty/security/advisories/GHSA-j68c-v8x4-269g) (`exploit`, `x_refsource_CONFIRM`)
-- [https://github.com/kovidgoyal/kitty/commit/e9661f0f3afb4e4dbffa509adfb3df3c9780ad34](https://github.com/kovidgoyal/kitty/commit/e9661f0f3afb4e4dbffa509adfb3df3c9780ad34) (`x_refsource_MISC`)
+- [https://github.com/laurent22/joplin/security/advisories/GHSA-6jm8-gr87-q69x](https://github.com/laurent22/joplin/security/advisories/GHSA-6jm8-gr87-q69x) (`x_refsource_CONFIRM`)
+- [https://github.com/laurent22/joplin/commit/5b8795da446a5a40c9e212c98b35e368ffce628e](https://github.com/laurent22/joplin/commit/5b8795da446a5a40c9e212c98b35e368ffce628e) (`x_refsource_MISC`)
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
 - Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
+- Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
 Affected packages
-- `kitty` (0.44.0@nixos-25.11, 0.46.2@nixos-unstable)
+- `joplin-desktop` (3.5.12@nixos-25.11, 3.5.13@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/522558
+GitHub: https://github.com/NixOS/nixpkgs/issues/522559
