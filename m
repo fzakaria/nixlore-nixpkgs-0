@@ -1,15 +1,17 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "vimlinuz" <vimlinuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns: 5.0.4 -> 5.0.5
-Date: Thu, 21 May 2026 09:12:47 +0000
-Message-ID: <522407.c4506591298@nixpkgs.nixlore.dev>
-In-Reply-To: <522407@nixpkgs.nixlore.dev>
-References: <522407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-markdownify: 0.9.6 -> 0.9.7
+Date: Thu, 21 May 2026 09:13:12 +0000
+Message-ID: <522553.r4335568085@nixpkgs.nixlore.dev>
+In-Reply-To: <522553@nixpkgs.nixlore.dev>
+References: <522553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522407#issuecomment-4506591298
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522553#pullrequestreview-4335568085
+X-GitHub-Login: vimlinuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting because of https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2026-06.html
+Approved.
+
+Reviewed-by: vimlinuz <vimlinuz@users.noreply.github.com>
