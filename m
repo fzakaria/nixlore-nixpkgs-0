@@ -1,27 +1,36 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatzone-desktop: migrate from bundled Electron to packaged
+Subject: [PATCH 1/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.93 -> 1.82.95
 Date: Thu, 21 May 2026 17:19:53 +0000
-Message-ID: <522724.rc3283070715@nixpkgs.nixlore.dev>
-In-Reply-To: <522724.patch.4de08acc3d1a@nixpkgs.nixlore.dev>
-References: <522724@nixpkgs.nixlore.dev> <522724.patch.4de08acc3d1a@nixpkgs.nixlore.dev>
+Message-ID: <522730.patch.6b9bcbfc5f11@nixpkgs.nixlore.dev>
+In-Reply-To: <522730@nixpkgs.nixlore.dev>
+References: <522730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#discussion_r3283070715
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522730/commits/6b9bcbfc5f1192c63897265d19217e1eb41fea2f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chatzone-desktop/package.nix b/pkgs/by-name/ch/chatzone-desktop/package.nix
-> @@ -49,15 +50,18 @@ stdenvNoCC.mkDerivation {
-> [...]
-> +    mkdir -p "$out/share/chatzone-desktop"
-> +    cp "${appimageContents}/app_icon.png" "$out/share/chatzone-desktop/"
-> +    cp -r "${appimageContents}/usr/share/icons" "$out/share"
->  
-> -    wrapProgram $out/bin/chatzone-desktop \
-> -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
-> +    makeWrapper "${electron}/bin/electron" "$out/bin/chatzone-desktop" \
-> +      --add-flags "$out/opt/chatzone-desktop/resources/app.asar" \
+---
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Should also inherit argv0
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index e4c25c135ed7..3a29aadcb2ef 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1319,11 +1319,11 @@
+     "vendorHash": "sha256-omxEb+ntQuHDfS2Rmt0rj0BF0Q2T8DLhobLua2uU/0o="
+   },
+   "tencentcloudstack_tencentcloud": {
+-    "hash": "sha256-to2TJTBboMLMuPLOR6VmeFhRHkIKtcKJThvwhjfcgHM=",
++    "hash": "sha256-sjqbMCwj2lEdrGEeRRml/lpf795jDgPlMWBMn1MkAWI=",
+     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
+     "owner": "tencentcloudstack",
+     "repo": "terraform-provider-tencentcloud",
+-    "rev": "v1.82.93",
++    "rev": "v1.82.95",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
+   },
