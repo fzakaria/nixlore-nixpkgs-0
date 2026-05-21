@@ -1,37 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/systemd-xdg-autostart: init
-Date: Thu, 21 May 2026 19:28:05 +0000
-Message-ID: <522341.c4512075057@nixpkgs.nixlore.dev>
-In-Reply-To: <522341@nixpkgs.nixlore.dev>
-References: <522341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] last: add support for building on aarch64 darwin platform
+Date: Thu, 21 May 2026 19:29:14 +0000
+Message-ID: <522213.merged.1779391754@nixpkgs.nixlore.dev>
+In-Reply-To: <522213@nixpkgs.nixlore.dev>
+References: <522213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522341#issuecomment-4512075057
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522213
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 522341 -p nixosTests.systemd-xdg-autostart`
-Commit: [`027ae00796f6417af5ee881cdd5ee6bef7dcff37`](https://github.com/NixOS/nixpkgs/commit/027ae00796f6417af5ee881cdd5ee6bef7dcff37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/027ae00796f6417af5ee881cdd5ee6bef7dcff37..pull/522341/head))
-Merge: [`4a86b92d2a99988a583f3c7357d03ff52be20bb6`](https://github.com/NixOS/nixpkgs/commit/4a86b92d2a99988a583f3c7357d03ff52be20bb6)
-
-Logs: https://github.com/limwa/nixpkgs-review-gha/actions/runs/26248118444
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.systemd-xdg-autostart
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.systemd-xdg-autostart
+Merged into master as c623e02b93e9d497853973dc8b882ae01fdadd99.
