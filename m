@@ -1,15 +1,27 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.smpclient: 6.0.0 -> 7.0.1
-Date: Thu, 21 May 2026 12:31:04 +0000
-Message-ID: <520696.c4508276195@nixpkgs.nixlore.dev>
-In-Reply-To: <520696@nixpkgs.nixlore.dev>
-References: <520696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anytype: 0.54.11 -> 0.55.5
+Date: Thu, 21 May 2026 12:34:03 +0000
+Message-ID: <520906.rc3281158080@nixpkgs.nixlore.dev>
+In-Reply-To: <520906.patch.2684678b1ebb@nixpkgs.nixlore.dev>
+References: <520906@nixpkgs.nixlore.dev> <520906.patch.2684678b1ebb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520696#issuecomment-4508276195
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520906#discussion_r3281158080
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Just fix the formatting so CI doesn't fail.
+> diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
+> @@ -59,16 +59,18 @@ buildGoModule (finalAttrs: {
+> [...]
+> -  postBuild = ''
+> -    protoc -I ./  --js_out=import_style=commonjs,binary:./dist/js/pb pb/protos/service/*.proto pb/protos/*.proto pkg/lib/pb/model/protos/*.proto
+> -    protoc -I ./  --grpc-web_out=import_style=commonjs+dts,mode=grpcwebtext:./dist/js/pb pb/protos/service/*.proto pb/protos/*.proto pkg/lib/pb/model/protos/*.proto
+> -  '';
+> +  # postBuild = ''
+> +  #   protoc -I ./  --js_out=import_style=commonjs,binary:./dist/js/pb pb/protos/service/*.proto pb/protos/*.proto pkg/lib/pb/model/protos/*.proto
+> +  #   protoc -I ./  --grpc-web_out=import_style=commonjs+dts,mode=grpcwebtext:./dist/js/pb pb/protos/service/*.proto pb/protos/*.proto pkg/lib/pb/model/protos/*.proto
+> +  # '';
+
+No need to keep the commented-out code, right?
