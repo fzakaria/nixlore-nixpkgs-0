@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "MichailiK" <MichailiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click-aliases: 1.0.5 -> 1.0.6
-Date: Thu, 21 May 2026 20:54:59 +0000
-Message-ID: <521769.merged.1779396899@nixpkgs.nixlore.dev>
-In-Reply-To: <521769@nixpkgs.nixlore.dev>
-References: <521769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/fonts: add Noto CJK to default fonts
+Date: Thu, 21 May 2026 21:27:09 +0000
+Message-ID: <521738.r4340891964@nixpkgs.nixlore.dev>
+In-Reply-To: <521738@nixpkgs.nixlore.dev>
+References: <521738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521769
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521738#pullrequestreview-4340891964
+X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10f25c78d3d21bbf365c448174ebd786cdb65702.
+Approved.
+
+Once merged, the following PRs should be reverted:
+
+- #490243
+- #492617
+
+This PR also fixes #463615
+
+Reviewed-by: MichailiK <MichailiK@users.noreply.github.com>
