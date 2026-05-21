@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] python3Packages.snakemake-interface-report-plugins: cleanup
-Date: Thu, 21 May 2026 22:16:53 +0000
-Message-ID: <522808.patch.1276849637da@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] python3Packages.snakemake-storage-plugin-fs: cleanup
+Date: Thu, 21 May 2026 22:16:54 +0000
+Message-ID: <522808.patch.d4eedeb694b5@nixpkgs.nixlore.dev>
 In-Reply-To: <522808@nixpkgs.nixlore.dev>
 References: <522808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522808/commits/1276849637da8a938d6d389f6cd628a85bec11fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522808/commits/d4eedeb694b5ba8a11244e07a6594a81f76ee6d8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,76 +14,78 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 ---
- .../default.nix                               | 40 ++++++++++++++++---
- 1 file changed, 35 insertions(+), 5 deletions(-)
+ .../snakemake-storage-plugin-fs/default.nix   | 37 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
-index 942da8601a29..d4400ce99643 100644
---- a/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
-+++ b/pkgs/development/python-modules/snakemake-interface-report-plugins/default.nix
-@@ -2,32 +2,62 @@
+diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
+index 41c0f43edf22..96bcb3fc30fc 100644
+--- a/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
++++ b/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
+@@ -2,42 +2,59 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
 +
 +  # build-system
    poetry-core,
+-  snakemake-interface-storage-plugins,
 +
 +  # dependencies
    snakemake-interface-common,
++  snakemake-interface-storage-plugins,
+   sysrsync,
 +
 +  # tests
 +  pytestCheckHook,
 +  snakemake,
-+
-+  # passthru
-+  snakemake-interface-report-plugins,
++  writableTmpDirAsHomeHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "snakemake-interface-report-plugins";
-   version = "1.3.0";
+   pname = "snakemake-storage-plugin-fs";
+   version = "1.1.3";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "snakemake";
-     repo = "snakemake-interface-report-plugins";
+     repo = "snakemake-storage-plugin-fs";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-3ugEmdO1dcusKXXBZBRszlZXX5fhJyYSSF5Uj5CKJkQ=";
+     hash = "sha256-UdK0yhl7ljLh57CXAvH/OYiVyw+BjhPwGjSBXX8sbZk=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
+-  build-system = [ poetry-core ];
 +  build-system = [
 +    poetry-core
 +  ];
  
--  propagatedBuildInputs = [ snakemake-interface-common ];
-+  dependencies = [
-+    snakemake-interface-common
-+  ];
+   dependencies = [
+-    snakemake-interface-storage-plugins
+     snakemake-interface-common
++    snakemake-interface-storage-plugins
+     sysrsync
+   ];
  
-   pythonImportsCheck = [ "snakemake_interface_report_plugins" ];
- 
+-  # The current tests are not worth dealing with cyclic dependency on snakemake
+-  doCheck = false;
++  pythonImportsCheck = [ "snakemake_storage_plugin_fs" ];
++
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    snakemake
++    writableTmpDirAsHomeHook
 +  ];
-+
+ 
+-  # Use nothing due to a cyclic dependency on snakemake
+-  pythonImportsCheck = [ ];
 +  enabledTestPaths = [ "tests/tests.py" ];
-+
-+  # Circular dependency with snakemake
-+  doCheck = false;
-+  passthru.tests.pytest = snakemake-interface-report-plugins.overridePythonAttrs {
-+    doCheck = true;
-+  };
-+
+ 
    meta = {
-     description = "Interface for Snakemake report plugins";
-     homepage = "https://github.com/snakemake/snakemake-interface-report-plugins";
-+    changelog = "https://github.com/snakemake/snakemake-interface-report-plugins/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Snakemake storage plugin that reads and writes from a locally mounted filesystem using rsync";
+     homepage = "https://github.com/snakemake/snakemake-storage-plugin-fs";
++    changelog = "https://github.com/snakemake/snakemake-storage-plugin-fs/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ veprbl ];
    };
