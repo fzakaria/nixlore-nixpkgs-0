@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libheif is Vulnerable to Infinite Loop DoS via stts Sample Duration Lookup
-Date: Thu, 21 May 2026 08:27:03 +0000
-Message-ID: <522565@nixpkgs.nixlore.dev>
+Subject: Libsolv: heap buffer overflow in libsolv repo_add_solv via negative maxsize from crafted .solv file
+Date: Thu, 21 May 2026 08:27:56 +0000
+Message-ID: <522566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522566
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-32739](https://nvd.nist.gov/vuln/detail/CVE-2026-32739)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1700)
-- affected package maintainers: cc @kuflierl
+- [CVE-2026-9149](https://nvd.nist.gov/vuln/detail/CVE-2026-9149)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1701)
 
 ## Description
 
-libheif is a HEIF and AVIF file format decoder and encoder. In versions 1.21.2 and below, a crafted 800-byte HEIF sequence file causes an infinite loop in Box_stts::get_sample_duration(), consuming 100% CPU indefinitely with zero progress, leading to DoS. The loop has no iteration limit or timeout and is triggered during file open (parsing) - before any user interaction or image decoding. The process stays alive (no crash, no error logged), making it invisible to crash-based monitoring. This issue has been fixed in version 1.22.0.
+A flaw was found in libsolv. This heap buffer overflow vulnerability occurs when a victim processes a specially crafted `.solv` file containing negative size values in the `repo_add_solv` function. This leads to an undersized memory allocation and a subsequent out-of-bounds write. An attacker could exploit this to cause a denial of service (DoS).
 
 ## References
 
-- [https://github.com/strukturag/libheif/security/advisories/GHSA-j9g7-q9hv-gq8c](https://github.com/strukturag/libheif/security/advisories/GHSA-j9g7-q9hv-gq8c) (`x_refsource_CONFIRM`)
-- [https://github.com/strukturag/libheif/releases/tag/v1.22.0](https://github.com/strukturag/libheif/releases/tag/v1.22.0) (`x_refsource_MISC`)
+- https://access.redhat.com/security/cve/CVE-2026-9149 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2460380](https://bugzilla.redhat.com/show_bug.cgi?id=2460380) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://github.com/openSUSE/libsolv/pull/617
 
 **6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
@@ -43,7 +43,12 @@ libheif is a HEIF and AVIF file format decoder and encoder. In versions 1.21.2 a
 - Modified Availability (MA): High (H)
 
 Affected packages
-- `libheif` (1.20.2@nixos-25.11, 1.21.2@nixos-unstable)
+- `libsolv` (0.7.35@nixos-25.11, 0.7.36@nixos-unstable)
+
+## Additional comment
+```
+Patch: https://github.com/openSUSE/libsolv/commit/210386037c892a720972ad35a3d8f7073b4d763b
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/522565
+GitHub: https://github.com/NixOS/nixpkgs/issues/522566
