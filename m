@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spruce: 1.35.3 -> 1.35.4
-Date: Thu, 21 May 2026 13:17:35 +0000
-Message-ID: <522499.c4508638619@nixpkgs.nixlore.dev>
-In-Reply-To: <522499@nixpkgs.nixlore.dev>
-References: <522499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggz_base_libs: fix build with gcc 15
+Date: Thu, 21 May 2026 13:18:11 +0000
+Message-ID: <522271.merged.1779369491@nixpkgs.nixlore.dev>
+In-Reply-To: <522271@nixpkgs.nixlore.dev>
+References: <522271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522499#issuecomment-4508638619
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522271
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rissson wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: rissson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: rissson is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 086c8071649a3c3aa8683718f39f1cb9eefb1448.
