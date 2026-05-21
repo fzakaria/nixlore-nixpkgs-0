@@ -1,54 +1,44 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "Andrew Benbow" <andrew.benbow@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drupal: 11.3.9 -> 11.3.10
-Date: Thu, 21 May 2026 01:47:40 +0000
-Message-ID: <522448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drupal: 11.3.9 -> 11.3.10
+Date: Thu, 21 May 2026 01:47:41 +0000
+Message-ID: <522448.patch.2963b2f593da@nixpkgs.nixlore.dev>
+In-Reply-To: <522448@nixpkgs.nixlore.dev>
+References: <522448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522448/commits/2963b2f593da161bb17cf9118e82124c62508fb8
 X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces a critical security patch for Drupal 11.3.x that addresses a potential SQL injection vulnerability.
-
-Release notes: https://www.drupal.org/sa-core-2026-004
-
-No AI or automation used in the course of making this PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522448
-base-commit: 9d4ceecc846cc0c2b7a0c169da3bd28eb0ec23c8
+ pkgs/by-name/dr/drupal/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
+index df9e77c91c98..2de0b7fc51ea 100644
+--- a/pkgs/by-name/dr/drupal/package.nix
++++ b/pkgs/by-name/dr/drupal/package.nix
+@@ -8,18 +8,18 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "drupal";
+-  version = "11.3.9";
++  version = "11.3.10";
+ 
+   src = fetchFromGitLab {
+     domain = "git.drupalcode.org";
+     owner = "project";
+     repo = "drupal";
+     tag = finalAttrs.version;
+-    hash = "sha256-r+Xd+vD4HAUOmVqZOzZo4cVsItv5WwW1OFOC2SICroo=";
++    hash = "sha256-22oi80H8CZfafX0PFMmMinwIdKKdPs0iM0ime1aYXDI=";
+   };
+ 
+   composerNoPlugins = false;
+-  vendorHash = "sha256-FFHgINgXFT5eV2gx87Peoh3mfsvlQzG4tZRus97Faes=";
++  vendorHash = "sha256-jwCHtpshEVzBhcXjCl5HOdkIiHRcH3V7fBxTxU39/S0=";
+ 
+   passthru = {
+     tests = {
