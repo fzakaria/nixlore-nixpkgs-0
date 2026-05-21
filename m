@@ -1,39 +1,45 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.coq-tools: fix build
-Date: Thu, 21 May 2026 03:39:44 +0000
-Message-ID: <522464.patch.a996ee27d5d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.coq-tools: switch to finalAttrs
+Date: Thu, 21 May 2026 03:39:45 +0000
+Message-ID: <522464.patch.afa949fd3ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <522464@nixpkgs.nixlore.dev>
 References: <522464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522464/commits/a996ee27d5d929758ae955db3b9e047bbb0b57e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522464/commits/afa949fd3ba98571e3a5318fce778d54eee7cf75
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/coq-tools/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/coq-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/coq-tools/default.nix b/pkgs/development/python-modules/coq-tools/default.nix
-index e788bafafec3..561a832b2166 100644
+index 561a832b2166..cdcb8fabde97 100644
 --- a/pkgs/development/python-modules/coq-tools/default.nix
 +++ b/pkgs/development/python-modules/coq-tools/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchPypi,
-   setuptools,
-+  subprocess4,
+@@ -6,14 +6,14 @@
+   subprocess4,
  }:
  
- buildPythonPackage rec {
-@@ -18,6 +19,8 @@ buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "coq-tools";
+   version = "0.0.42";
+   pyproject = true;
  
-   build-system = [ setuptools ];
+   src = fetchPypi {
+     pname = "coq_tools";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-d+SAGmZKUQo2ZKuC91r/2RHDvi5GCIKGTxcuau1kN0U=";
+   };
  
-+  dependencies = [ subprocess4 ];
-+
-   pythonImportsCheck = [ "coq_tools" ];
- 
-   meta = {
+@@ -30,4 +30,4 @@ buildPythonPackage rec {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
