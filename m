@@ -1,15 +1,27 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.primp: 1.2.3 -> 1.3.0
-Date: Thu, 21 May 2026 08:33:16 +0000
-Message-ID: <522536.c4506291105@nixpkgs.nixlore.dev>
-In-Reply-To: <522536@nixpkgs.nixlore.dev>
-References: <522536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aop: init at 0.6
+Date: Thu, 21 May 2026 08:42:03 +0000
+Message-ID: <522314.rc3279808577@nixpkgs.nixlore.dev>
+In-Reply-To: <522314.rc3278052264@nixpkgs.nixlore.dev>
+References: <522314@nixpkgs.nixlore.dev> <522314.rc3278052264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522536#issuecomment-4506291105
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522314#discussion_r3279808577
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ao/aop/package.nix b/pkgs/by-name/ao/aop/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  buildInputs = [ ncurses ];
+> +
+> +  postPatch = ''
+> +
+> +    substituteInPlace aop.c \
+> +        --replace-fail "/usr/local/share/aop" \
+> +                        "$out/share/aop"
+> +
+
+Resolved
