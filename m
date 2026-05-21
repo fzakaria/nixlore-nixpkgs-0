@@ -1,53 +1,38 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libheif: 1.21.2 -> 1.22.2
-Date: Thu, 21 May 2026 23:31:55 +0000
-Message-ID: <522835@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] lib.lists.listDfs: compare to [] instead of checking length
+Date: Thu, 21 May 2026 23:31:56 +0000
+Message-ID: <522834.patch.099a322b3a53@nixpkgs.nixlore.dev>
+In-Reply-To: <522834@nixpkgs.nixlore.dev>
+References: <522834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522835
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522834/commits/099a322b3a539ecc8876561c8ffd0cbc38e481ca
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supersedes: https://github.com/NixOS/nixpkgs/pull/522114
-
-~~pillow-heif still fails its tests. Will continue to investigate.~~
-The breakage is only related to tests testing unintended behavior. Everything should work with valid data.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522835
-base-commit: 6280a651b7727215e1e1a8ec9311898aa72bcd2e
+ lib/lists.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/lists.nix b/lib/lists.nix
+index 8766d3f25d21..78c173a63bfa 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -1184,13 +1184,13 @@ rec {
+           c = filter (x: before x us) visited;
+           b = partition (x: before x us) rest;
+         in
+-        if stopOnCycles && (length c > 0) then
++        if stopOnCycles && c != [ ] then
+           {
+             cycle = us;
+             loops = c;
+             inherit visited rest;
+           }
+-        else if length b.right == 0 then
++        else if b.right == [ ] then
+           # nothing is before us
+           {
+             minimal = us;
