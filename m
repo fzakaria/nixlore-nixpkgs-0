@@ -1,15 +1,24 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into chatzone-desktop/packaged-electron
-Date: Thu, 21 May 2026 17:07:14 +0000
-Message-ID: <522724.patch.80727cf0cadc@nixpkgs.nixlore.dev>
-In-Reply-To: <522724@nixpkgs.nixlore.dev>
-References: <522724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
+Date: Thu, 21 May 2026 17:08:25 +0000
+Message-ID: <522703.rc3282996006@nixpkgs.nixlore.dev>
+In-Reply-To: <522703.patch.f2ba699f37b4@nixpkgs.nixlore.dev>
+References: <522703@nixpkgs.nixlore.dev> <522703.patch.f2ba699f37b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724/commits/80727cf0cadc77142ab4dfc4e4bc05f45e46a6b0
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#discussion_r3282996006
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 80727cf0cadc77142ab4dfc4e4bc05f45e46a6b0 is a merge and has no patch of its own.]
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+> @@ -19,6 +20,7 @@ let
+>      1 # First version. Here to preserve backwards compatibility
+>      2 # Ensure consistent permissions. See https://github.com/NixOS/nixpkgs/pull/422975
+>      3 # Build a reproducible tarball. See https://github.com/NixOS/nixpkgs/pull/469950
+> +    4 # Dump sqlite database to an sql file. See https://github.com/NixOS/nixpkgs/pull/522703
+
+```suggestion
+    4 # Dump SQLite database to an SQL file. See https://github.com/NixOS/nixpkgs/pull/522703
+```
