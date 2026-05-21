@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 50.2.0 -> 50.4.0
-Date: Thu, 21 May 2026 12:08:11 +0000
-Message-ID: <515523.merged.1779365291@nixpkgs.nixlore.dev>
-In-Reply-To: <515523@nixpkgs.nixlore.dev>
-References: <515523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.40.0 -> 3.40.1
+Date: Thu, 21 May 2026 18:10:51 +0000
+Message-ID: <515528.r4339498947@nixpkgs.nixlore.dev>
+In-Reply-To: <515528@nixpkgs.nixlore.dev>
+References: <515528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515523
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515528#pullrequestreview-4339498947
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 281518dd6460ad18f5a954dd37df5ed5db24cc90.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>
