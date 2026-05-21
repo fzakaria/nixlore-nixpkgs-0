@@ -1,29 +1,29 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-generate: 0.23.8 -> 0.23.9
-Date: Thu, 21 May 2026 15:43:47 +0000
-Message-ID: <522172.c4509917899@nixpkgs.nixlore.dev>
-In-Reply-To: <522172@nixpkgs.nixlore.dev>
-References: <522172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.33.1 -> 0.36.1
+Date: Thu, 21 May 2026 15:44:20 +0000
+Message-ID: <522438.c4509924383@nixpkgs.nixlore.dev>
+In-Reply-To: <522438@nixpkgs.nixlore.dev>
+References: <522438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522172#issuecomment-4509917899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522438#issuecomment-4509924383
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+@amadejkastelic wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amadejkastelic is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
