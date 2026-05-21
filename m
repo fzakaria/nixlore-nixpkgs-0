@@ -1,51 +1,59 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "wrench-exile-legacy" <user@wrench-exile-legacy.site>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailspring: 1.21.0 -> 1.21.1
-Date: Thu, 21 May 2026 09:26:02 +0000
-Message-ID: <522589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailspring: 1.21.0 -> 1.21.1
+Date: Thu, 21 May 2026 09:26:03 +0000
+Message-ID: <522589.patch.13781aea440a@nixpkgs.nixlore.dev>
+In-Reply-To: <522589@nixpkgs.nixlore.dev>
+References: <522589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522589/commits/13781aea440a324db51840ccc09d9a7c4889822c
 X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 1.21.1.
-Changelog: https://github.com/Foundry376/Mailspring/releases/tag/1.21.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522589
-base-commit: 8e90c804da266d483d0b24f00e06c75b91858a87
+ pkgs/by-name/ma/mailspring/darwin.nix  | 2 +-
+ pkgs/by-name/ma/mailspring/linux.nix   | 2 +-
+ pkgs/by-name/ma/mailspring/package.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mailspring/darwin.nix b/pkgs/by-name/ma/mailspring/darwin.nix
+index 8f93cb1dfe9e..77750ef76453 100644
+--- a/pkgs/by-name/ma/mailspring/darwin.nix
++++ b/pkgs/by-name/ma/mailspring/darwin.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://github.com/Foundry376/Mailspring/releases/download/${finalAttrs.version}/Mailspring-AppleSilicon.zip";
+-    hash = "sha256-P4VP/EHQKb8WFhZhJZyaaJ1KLpPl0fZwBzozZynn62w=";
++    hash = "sha256-U8yh7Qsxu1AmqMVV2p9MmvNHH922yBEqWA8OsQleoCQ=";
+   };
+   dontUnpack = true;
+ 
+diff --git a/pkgs/by-name/ma/mailspring/linux.nix b/pkgs/by-name/ma/mailspring/linux.nix
+index 456b521c201f..54e04eb2e601 100644
+--- a/pkgs/by-name/ma/mailspring/linux.nix
++++ b/pkgs/by-name/ma/mailspring/linux.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://github.com/Foundry376/Mailspring/releases/download/${finalAttrs.version}/mailspring-${finalAttrs.version}-amd64.deb";
+-    hash = "sha256-xla2M3k6KXSyn2Ta4PQfWC+0AVkstwbjviaq1ie+awM=";
++    hash = "sha256-pyEWypqujSYYmbpUgcUMJoew4nIjE/dQWTVdYTxhmN4=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
+index 368ce147f253..b90828e6276b 100644
+--- a/pkgs/by-name/ma/mailspring/package.nix
++++ b/pkgs/by-name/ma/mailspring/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ let
+   pname = "mailspring";
+-  version = "1.21.0";
++  version = "1.21.1";
+ 
+   meta = {
+     description = "Beautiful, fast and maintained fork of Nylas Mail by one of the original authors";
