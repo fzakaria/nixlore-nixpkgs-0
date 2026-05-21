@@ -1,19 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "josh-sukheja" <josh-sukheja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/network-interfaces: remove network-setup [v2]
-Date: Thu, 21 May 2026 05:50:31 +0000
-Message-ID: <515773.c4505176819@nixpkgs.nixlore.dev>
-In-Reply-To: <515773@nixpkgs.nixlore.dev>
-References: <515773@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: picard
+Date: Thu, 21 May 2026 09:36:08 +0000
+Message-ID: <515736.c4506800973@nixpkgs.nixlore.dev>
+In-Reply-To: <515736@nixpkgs.nixlore.dev>
+References: <515736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515773#issuecomment-4505176819
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515736#issuecomment-4506800973
+X-GitHub-Login: josh-sukheja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't introduce this breaking change. The isGateway function should detect the container case (e.g., check for boot.isContainer or inspect live interfaces via /run/systemd/netif or networkctl) and fall back to the old behavior. Alternatively, throw a clear error message when defaultGateway is set but interfaces is empty, so users know what to fix.
+@doronbehar Sorry for the delay. I've tested locally:
 
-Yeah, this is a bug. I wasn't aware of this special case with containers: it doesn't look like it's being used in any of the NixOS container tests.
+`master`:
+- Running `nix shell github:nixos/nixpkgs/master#picard` works. I can then run `picard` and I get the GUI.
+- Running `nix shell github:nixos/nixpkgs/master#chromaprint` works. There's no chromaprint binary but I get a shell built successfully.
 
-I guess we have to revert this again. 😞
+`nixos-unstable`:
+- Running `nix shell github:nixos/nixpkgs/nixos-unstable#picard` does not work. It fails because the `chromaprint` tests crash, which you fixed on staging in https://github.com/NixOS/nixpkgs/pull/515959.
+- Running `nix shell github:nixos/nixpkgs/nixos-unstable#chromaprint` does not work for the same reason.
+
+How do we get the chromaprint tests PR into nixos-unstable now?
