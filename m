@@ -1,21 +1,65 @@
-From: "nmatavka" <nmatavka@users.noreply.github.com>
+From: "nmatavka" <nematavka@teksavvy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: publish nix packaging for 7.0
-Date: Thu, 21 May 2026 23:44:44 +0000
-Message-ID: <522838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: publish nix packaging for 7.0
+Date: Thu, 21 May 2026 23:44:45 +0000
+Message-ID: <522838.patch.5aefcf1cc259@nixpkgs.nixlore.dev>
+In-Reply-To: <522838@nixpkgs.nixlore.dev>
+References: <522838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522838/commits/5aefcf1cc259e27b7c0e84c2a1e812eb839e08ec
 X-GitHub-Login: nmatavka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prepared by the local WireShare Linux rollout orchestrator.
-
-- Target: `nix`
-- Unit: `nix`
-- Submission mode: `github_pr`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522838
-base-commit: f339dda879c21d79a5486efa92c84500e3397639
+ pkgs/by-name/wi/wireshare/package.nix | 40 +++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wireshare/package.nix
+
+diff --git a/pkgs/by-name/wi/wireshare/package.nix b/pkgs/by-name/wi/wireshare/package.nix
+new file mode 100644
+index 000000000000..98ee4fd48682
+--- /dev/null
++++ b/pkgs/by-name/wi/wireshare/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, stdenv
++, fetchurl
++, jdk21
++, gradle
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wireshare";
++  version = "7.0";
++
++  src = fetchurl {
++    url = "https://github.com/nmatavka/hermes-wireshare/releases/download/release/7.0/WireShare-7.0-source.tar.gz";
++    sha256 = "19rgqx0i8csz8sadwhv3f7mc6gknbmw2n0xxv4dgymy1zwc7rjzk";
++  };
++
++  nativeBuildInputs = [ gradle jdk21 ];
++
++  buildPhase = ''
++    export JAVA_HOME=${jdk21}
++    ./gradlew --no-daemon wireShareJar
++  '';
++
++  installPhase = ''
++    install -d $out/bin $out/share/wireshare
++    install -m755 packaging/common/launchers/WireShare $out/bin/WireShare
++    install -m644 WireShare.jar $out/share/wireshare/WireShare.jar
++    install -Dm644 packaging/common/app/cx.hermes.WireShare.desktop $out/share/applications/cx.hermes.WireShare.desktop
++    install -Dm644 packaging/common/app/cx.hermes.WireShare.metainfo.xml $out/share/metainfo/cx.hermes.WireShare.metainfo.xml
++    cp -a packaging/common/icons $out/share/
++  '';
++
++  meta = with lib; {
++    description = "Peer-to-peer sharing for Gnutella, BitTorrent, magnet, and eD2k";
++    homepage = "https://github.com/nmatavka/hermes-wireshare";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    mainProgram = "WireShare";
++  };
++}
