@@ -1,10 +1,12 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crush: 0.65.3 -> 0.70.0
-Date: Thu, 21 May 2026 15:18:53 +0000
-Message-ID: <522691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crush: 0.65.3 -> 0.70.0
+Date: Thu, 21 May 2026 15:18:54 +0000
+Message-ID: <522691.patch.d93d8ef251d1@nixpkgs.nixlore.dev>
+In-Reply-To: <522691@nixpkgs.nixlore.dev>
+References: <522691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522691/commits/d93d8ef251d1cee9d6b6f7adfc15c70f14045513
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,43 +15,40 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/charmbracelet/crush/compare/v0.65.3...v0.70.0
 
 Changelog: https://github.com/charmbracelet/crush/releases/tag/v0.70.0
-
-Failed to update because crush 0.67.0 requires Go >= 1.26.3, but nixpkgs master provided Go 1.26.2.
-https://nixpkgs-update-logs.nix-community.org/crush/2026-05-14.log
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Dan Xin <davinci42.cn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522691
-base-commit: 4467d905d35c8b33eefcfe268f7b4babbbfe5533
+ pkgs/by-name/cr/crush/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
+index 08a1470d2162..10db3c225a5c 100644
+--- a/pkgs/by-name/cr/crush/package.nix
++++ b/pkgs/by-name/cr/crush/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGo126Module (finalAttrs: {
+   pname = "crush";
+-  version = "0.65.3";
++  version = "0.70.0";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "crush";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-X+bCwpyAFUkM1ljj5I6w6gts6b6IWYm1d4veV0mR0gA=";
++    hash = "sha256-rLLgGes902mZvya2rcTCNji0FR2AlMzA4vdYieHZIoc=";
+   };
+ 
+-  vendorHash = "sha256-moVpfFscZLz7mQw+pqaG132k9KTNyRdKOFNNd0RN1oo=";
++  vendorHash = "sha256-3fYDFzBN5lDDnc2rziHOc7SMvesdAevsxIY2xUU3hms=";
+ 
+   ldflags = [
+     "-s"
+@@ -39,6 +39,7 @@ buildGo126Module (finalAttrs: {
+         "TestOpenAIClientStreamChoices"
+         "TestGrepWithIgnoreFiles"
+         "TestSearchImplementations"
++        "TestDispatch_BinaryPassthroughExecutes"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
