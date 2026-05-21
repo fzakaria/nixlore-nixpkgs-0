@@ -1,19 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcp: init @ 0.2.2
-Date: Thu, 21 May 2026 14:01:03 +0000
-Message-ID: <522620.r4337579445@nixpkgs.nixlore.dev>
-In-Reply-To: <522620@nixpkgs.nixlore.dev>
-References: <522620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zeroconf: 0.148.0 -> 0.149.15
+Date: Thu, 21 May 2026 14:01:44 +0000
+Message-ID: <522667.r4337584552@nixpkgs.nixlore.dev>
+In-Reply-To: <522667@nixpkgs.nixlore.dev>
+References: <522667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522620#pullrequestreview-4337579445
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522667#pullrequestreview-4337584552
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Especially with 0.2.2 being released last month, we can assume it's not abandoned, but actively developed.
-
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 1240 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
