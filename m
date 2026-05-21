@@ -1,25 +1,15 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.23.5 -> 0.23.7
-Date: Thu, 21 May 2026 20:20:27 +0000
-Message-ID: <521232.rc3284084589@nixpkgs.nixlore.dev>
-In-Reply-To: <521232.rc3268270058@nixpkgs.nixlore.dev>
-References: <521232@nixpkgs.nixlore.dev> <521232.rc3268270058@nixpkgs.nixlore.dev>
+Subject: Re: Ludusavi: Darwin build fails due to unconditional wayland in postFixup libPath
+Date: Thu, 21 May 2026 20:25:29 +0000
+Message-ID: <521419.c4512479864@nixpkgs.nixlore.dev>
+In-Reply-To: <521419@nixpkgs.nixlore.dev>
+References: <521419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521232#discussion_r3284084589
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521419#issuecomment-4512479864
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-> @@ -109,6 +111,10 @@ buildPythonPackage rec {
->      # flaky tests in test_vc.py
->      "test_vc_get_branch"
->      "test_dirty_working_directory"
-> +
-> +    # fails on sandbox
-> +    "test_foreign_shell_data_show_output_forwards_script_stdout"
-> +    "test_foreign_shell_data_default_silently_swallows_script_output"
-
-this has new failing tests in the darwin sandbox. i'll skip those...
+Apparently `ludusavi` has no meta entry for platforms at all; it picks up the error from the `wayland` package, where Darwin is correctly listed as a "bad platform". That said, it can work with proper deps separation and (if needed) adding Darwin-specific install processes.
