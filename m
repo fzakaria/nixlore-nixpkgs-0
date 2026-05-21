@@ -1,28 +1,29 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.osenv: init at 1.1.2
-Date: Thu, 21 May 2026 10:46:22 +0000
-Message-ID: <522382.c4507354086@nixpkgs.nixlore.dev>
-In-Reply-To: <522382@nixpkgs.nixlore.dev>
-References: <522382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cog: 0.1.12 -> 0.1.13
+Date: Thu, 21 May 2026 10:47:38 +0000
+Message-ID: <522425.c4507363733@nixpkgs.nixlore.dev>
+In-Reply-To: <522425@nixpkgs.nixlore.dev>
+References: <522425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522382#issuecomment-4507354086
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522425#issuecomment-4507363733
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/b34d83610cfd10ef6b2fa97b77f5b0f91143ceb8/pkgs/README.md#quick-start-to-adding-a-package
+@Zebradil wants to merge this PR.
 
-> Before adding a new package, please consider the following questions:
->
-> [...]
-> - How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.
->
->    - Library packages should have at least one dependent. If possible, that dependent should be packaged in the same PR the library is added in, as a sanity check. If it is not possible to package the dependent, a minimal test program should be added to passthru.tests.
->
-> [...]
->
-> If any of these questions' answer is no, then you should probably not add the package. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Zebradil is a maintainer of all touched packages on the master branch.
 
-As this package is fairly new, and doesn't have any dependents in nixpkgs yet, it's probably too soon to add it here.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
