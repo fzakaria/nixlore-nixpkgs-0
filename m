@@ -1,17 +1,15 @@
-From: "barsikus007" <barsikus007@users.noreply.github.com>
+From: "emanueljg" <emanueljg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcompare: 4.4.7.28397 -> 5.2.0.31950
-Date: Wed, 06 May 2026 09:46:21 +0000
-Message-ID: <435513.c4386846830@nixpkgs.nixlore.dev>
-In-Reply-To: <435513@nixpkgs.nixlore.dev>
-References: <435513@nixpkgs.nixlore.dev>
+Subject: Re: DuckDB extensions support
+Date: Thu, 21 May 2026 08:42:19 +0000
+Message-ID: <435297.c4506353686@nixpkgs.nixlore.dev>
+In-Reply-To: <435297@nixpkgs.nixlore.dev>
+References: <435297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435513#issuecomment-4386846830
-X-GitHub-Login: barsikus007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435297#issuecomment-4506353686
+X-GitHub-Login: emanueljg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you open a new PR when this one will be merged?
-
-done as #517240
+It's just a matter of compiling the extension binaries then. Are there any blockers regarding packaging them?
