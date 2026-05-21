@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prow: 0-unstable-2026-03-04 -> 0-unstable-2026-05-19
-Date: Wed, 20 May 2026 21:39:26 +0000
-Message-ID: <502145.merged.1779313166@nixpkgs.nixlore.dev>
-In-Reply-To: <502145@nixpkgs.nixlore.dev>
-References: <502145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayimg: 4.7 -> 5.2
+Date: Thu, 21 May 2026 13:43:18 +0000
+Message-ID: <502408.c4508855504@nixpkgs.nixlore.dev>
+In-Reply-To: <502408@nixpkgs.nixlore.dev>
+References: <502408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502145
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502408#issuecomment-4508855504
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd5b660373653f0a3dc6df32af27fce347353761.
+`openexr` `3.4.10` is now in master.
+
+I ran nixpkgs-review against this PR, it builds and run fine. Could you bump to `5.2` and address my previous comment?
