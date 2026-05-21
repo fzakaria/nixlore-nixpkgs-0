@@ -1,38 +1,40 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] lib.lists.listDfs: compare to [] instead of checking length
+Subject: [PATCH 1/2] libheif: 1.21.2 -> 1.22.2
 Date: Thu, 21 May 2026 23:31:56 +0000
-Message-ID: <522834.patch.099a322b3a53@nixpkgs.nixlore.dev>
-In-Reply-To: <522834@nixpkgs.nixlore.dev>
-References: <522834@nixpkgs.nixlore.dev>
+Message-ID: <522835.patch.fd4f3737156f@nixpkgs.nixlore.dev>
+In-Reply-To: <522835@nixpkgs.nixlore.dev>
+References: <522835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522834/commits/099a322b3a539ecc8876561c8ffd0cbc38e481ca
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522835/commits/fd4f3737156ff8f2aa524f07771581c3b29ca103
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/lists.nix | 4 ++--
+ pkgs/by-name/li/libheif/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/lists.nix b/lib/lists.nix
-index 8766d3f25d21..78c173a63bfa 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -1184,13 +1184,13 @@ rec {
-           c = filter (x: before x us) visited;
-           b = partition (x: before x us) rest;
-         in
--        if stopOnCycles && (length c > 0) then
-+        if stopOnCycles && c != [ ] then
-           {
-             cycle = us;
-             loops = c;
-             inherit visited rest;
-           }
--        else if length b.right == 0 then
-+        else if b.right == [ ] then
-           # nothing is before us
-           {
-             minimal = us;
+diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
+index 7d4912e77598..a24d7986b884 100644
+--- a/pkgs/by-name/li/libheif/package.nix
++++ b/pkgs/by-name/li/libheif/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libheif";
+-  version = "1.21.2";
++  version = "1.22.2";
+ 
+   outputs = [
+     "bin"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-odkJ0wZSGoZ7mX9fkaNREDpMvQuQA9HKaf3so1dYrbc=";
++    hash = "sha256-z5vTfZATfwDn8Zwqt3piS7PaOQQ3UG+u20sR6j+dsUg=";
+   };
+ 
+   nativeBuildInputs = [
