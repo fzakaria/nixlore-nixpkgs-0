@@ -1,58 +1,63 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python3Packages.unidiff: modernize and migrate to pyproject
-Date: Thu, 21 May 2026 23:48:43 +0000
-Message-ID: <522840.patch.4818c5ebabde@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python3Packages.unifiled: modernize and migrate to pyproject
+Date: Thu, 21 May 2026 23:48:44 +0000
+Message-ID: <522840.patch.f43c52a29675@nixpkgs.nixlore.dev>
 In-Reply-To: <522840@nixpkgs.nixlore.dev>
 References: <522840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522840/commits/4818c5ebabde9a85afede81aaf2caa7b7fc8494d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522840/commits/f43c52a29675ef5326175794b2fe6ba5920a1d5d
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/unidiff/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../python-modules/unifiled/default.nix           | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unidiff/default.nix b/pkgs/development/python-modules/unidiff/default.nix
-index f7586231e2dc..f3babe48eb5c 100644
---- a/pkgs/development/python-modules/unidiff/default.nix
-+++ b/pkgs/development/python-modules/unidiff/default.nix
-@@ -3,18 +3,21 @@
-   buildPythonPackage,
-   fetchPypi,
-   unittestCheckHook,
+diff --git a/pkgs/development/python-modules/unifiled/default.nix b/pkgs/development/python-modules/unifiled/default.nix
+index c05ebcab4c7d..b649c3ee2252 100644
+--- a/pkgs/development/python-modules/unifiled/default.nix
++++ b/pkgs/development/python-modules/unifiled/default.nix
+@@ -4,27 +4,28 @@
+   fetchFromGitHub,
+   requests,
+   urllib3,
 +  setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "unidiff";
-   version = "0.7.5";
+   pname = "unifiled";
+   version = "1.1";
 -  format = "setuptools";
 +  pyproject = true;
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     sha256 = "2e5f0162052248946b9f0970a40e9e124236bf86c82b70821143a6fc1dea2574";
+   src = fetchFromGitHub {
+     owner = "florisvdk";
+     repo = "unifiled";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "1nmqxxhwa0isxdb889nhbp7w4axj1mcrwd3pr9d8nhpw4yj9h3vq";
    };
  
+-  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
 +
-   nativeCheckInputs = [ unittestCheckHook ];
++  dependencies = [
+     requests
+     urllib3
+   ];
  
-   unittestFlagsArray = [
-@@ -28,8 +31,8 @@ buildPythonPackage rec {
-     description = "Unified diff python parsing/metadata extraction library";
-     mainProgram = "unidiff";
-     homepage = "https://github.com/matiasb/python-unidiff";
--    changelog = "https://github.com/matiasb/python-unidiff/raw/v${version}/HISTORY";
-+    changelog = "https://github.com/matiasb/python-unidiff/raw/v${finalAttrs.version}/HISTORY";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.pbsds ];
+-  # Project doesn't have any tests
+-  doCheck = false;
+   pythonImportsCheck = [ "unifiled" ];
+ 
+   meta = {
+@@ -33,4 +34,4 @@ buildPythonPackage rec {
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fab ];
    };
 -}
 +})
