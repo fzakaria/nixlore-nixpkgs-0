@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxai: 2.2.1 -> 2.2.2
-Date: Thu, 21 May 2026 11:53:13 +0000
-Message-ID: <522631.patch.dc593d59a55b@nixpkgs.nixlore.dev>
-In-Reply-To: <522631@nixpkgs.nixlore.dev>
-References: <522631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpdocumentor: 3.9.1 -> 3.10.0
+Date: Thu, 21 May 2026 11:57:02 +0000
+Message-ID: <522611.c4508007116@nixpkgs.nixlore.dev>
+In-Reply-To: <522611@nixpkgs.nixlore.dev>
+References: <522611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522631/commits/dc593d59a55b747db083678b17e3683bb4128132
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522611#issuecomment-4508007116
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmuxai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/tm/tmuxai/package.nix b/pkgs/by-name/tm/tmuxai/package.nix
-index 950f34126ff0..19c9c0d5a0c2 100644
---- a/pkgs/by-name/tm/tmuxai/package.nix
-+++ b/pkgs/by-name/tm/tmuxai/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tmuxai";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "alvinunreal";
-     repo = "tmuxai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-i0SML6CpFim+jMy6uOqZg1uhuy3ngYFscg2if8/3fOI=";
-+    hash = "sha256-t0ToGlmeWIgbZokqewdlsj8Bm89yURFf/vVZ82OoxL4=";
-   };
- 
-   vendorHash = "sha256-TlP5DlsPL46ityGhje/b8OHDHeWWCxu5K5iu3pyVxog=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
