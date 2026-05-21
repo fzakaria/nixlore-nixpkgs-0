@@ -1,19 +1,21 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gossip: fix vendored SDL2 build with current toolchain
-Date: Thu, 21 May 2026 08:15:10 +0000
-Message-ID: <522283.r4335163758@nixpkgs.nixlore.dev>
-In-Reply-To: <522283@nixpkgs.nixlore.dev>
-References: <522283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfel-llm: 1.0.5 -> 1.5.4
+Date: Thu, 21 May 2026 08:15:50 +0000
+Message-ID: <522554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522283#pullrequestreview-4335163758
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522554
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bumps apfel-llm to 1.5.4.
 
-Thanks!
+Release: https://github.com/Arthur-Ficial/apfel/releases/tag/v1.5.4
 
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+This PR was opened automatically by `scripts/publish-nixpkgs-bump.sh` as a step of the apfel release flow. The package's `passthru.updateScript` (`nix-update-script`) would produce the same diff.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522554
+base-commit: 798cb9b36862bbdfaeb7f603c9d875c312aaf8ad
