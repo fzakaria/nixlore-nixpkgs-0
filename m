@@ -1,33 +1,55 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
-Date: Thu, 21 May 2026 02:04:32 +0000
-Message-ID: <522410.rc3278199963@nixpkgs.nixlore.dev>
-In-Reply-To: <522410.patch.cdb61286b353@nixpkgs.nixlore.dev>
-References: <522410@nixpkgs.nixlore.dev> <522410.patch.cdb61286b353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sjmcl: init at 1.1.0
+Date: Thu, 21 May 2026 02:04:49 +0000
+Message-ID: <522416.c4504131327@nixpkgs.nixlore.dev>
+In-Reply-To: <522416@nixpkgs.nixlore.dev>
+References: <522416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#discussion_r3278199963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522416#issuecomment-4504131327
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/wealthfolio.nix b/nixos/modules/services/web-apps/wealthfolio.nix
-> @@ -0,0 +1,184 @@
-> [...]
-> +          ${lib.optionalString (
-> +            cfg.secretKeyFile != null
-> +          ) "export WF_SECRET_KEY=$(<\"$CREDENTIALS_DIRECTORY/secret_key\")"}
-> +          ${lib.optionalString (
-> +            cfg.authPasswordHashFile != null
-> +          ) "export WF_AUTH_PASSWORD_HASH=$(<\"$CREDENTIALS_DIRECTORY/auth_hash\")"}
-> +
-> +          exec ${cfg.package}/bin/wealthfolio-server
+## `nixpkgs-review` result
 
-```suggestion
-          exec ${lib.getExe cfg.package}
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This allows the module to work even if the executable gets renamed for some reason (e.g. maybe setting `services.wealthfolio.package` to a fork)
+Command: `nixpkgs-review pr 522416`
+Commit: [`b1a29146c6620c5cd8e2908865e0ac990506aec7`](https://github.com/NixOS/nixpkgs/commit/b1a29146c6620c5cd8e2908865e0ac990506aec7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1a29146c6620c5cd8e2908865e0ac990506aec7..pull/522416/head))
+Merge: [`707064606ce927b6e44139a7bbf72a233c1d3d68`](https://github.com/NixOS/nixpkgs/commit/707064606ce927b6e44139a7bbf72a233c1d3d68)
 
-(needs `mainProgram` to be set)
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/26199430298
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sjmcl
+- sjmcl-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sjmcl
+- sjmcl-unwrapped
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- sjmcl
+- sjmcl-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- sjmcl
+- sjmcl-unwrapped
