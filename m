@@ -1,42 +1,28 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mono: remove redundant bootstrap runtime substitutions
-Date: Thu, 21 May 2026 03:47:40 +0000
-Message-ID: <522466.patch.edf53eea1274@nixpkgs.nixlore.dev>
-In-Reply-To: <522466@nixpkgs.nixlore.dev>
-References: <522466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2026-05-12 -> 0-unstable-2026-05-15
+Date: Thu, 21 May 2026 03:47:42 +0000
+Message-ID: <522427.c4504606730@nixpkgs.nixlore.dev>
+In-Reply-To: <522427@nixpkgs.nixlore.dev>
+References: <522427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522466/commits/edf53eea1274e730901128f7a77dd275a4b85c56
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522427#issuecomment-4504606730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi (gpt-6.2-sol)
----
- .../development/compilers/mono/bootstrap/default.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+@igorcafe wants to merge this PR.
 
-diff --git a/pkgs/development/compilers/mono/bootstrap/default.nix b/pkgs/development/compilers/mono/bootstrap/default.nix
-index e39490aebd80..9876118950ad 100644
---- a/pkgs/development/compilers/mono/bootstrap/default.nix
-+++ b/pkgs/development/compilers/mono/bootstrap/default.nix
-@@ -98,18 +98,6 @@ lib.makeScope newScope (
-             --replace-fail '__TIME__' '"00:00:00"'
-         fi
-       fi
--      if [ -f mono/utils/mono-dl.c ] && grep -q "void\* mono_dl_open" mono/utils/mono-dl.c; then
--        substituteInPlace mono/utils/mono-dl.c \
--          --replace-fail "void* mono_dl_open" "__attribute__((visibility(\"default\"))) void* mono_dl_open"
--      fi
--      if [ -f mono/metadata/loader.c ] && grep -q "void mono_loader_register_module" mono/metadata/loader.c; then
--        substituteInPlace mono/metadata/loader.c \
--          --replace-fail "void mono_loader_register_module" "__attribute__((visibility(\"default\"))) void mono_loader_register_module"
--      fi
--      if [ -f mono/btls/Makefile.am ] && grep -q -- "-DENABLE_ASSEMBLER=1" mono/btls/Makefile.am; then
--        substituteInPlace mono/btls/Makefile.am \
--          --replace-fail "-DENABLE_ASSEMBLER=1" "-DENABLE_ASSEMBLER=1 -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
--      fi
-       if [ -f mono/btls/Makefile.am ] && grep -q "CMAKE_ARGS = " mono/btls/Makefile.am; then
-         substituteInPlace mono/btls/Makefile.am \
-           --replace-fail "CMAKE_ARGS = " "CMAKE_ARGS = -DCMAKE_POLICY_VERSION_MINIMUM=3.5 "
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
