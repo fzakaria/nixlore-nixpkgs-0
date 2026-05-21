@@ -1,23 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter344: init at 3.44.0
-Date: Thu, 21 May 2026 23:14:55 +0000
-Message-ID: <522824.rc3284886086@nixpkgs.nixlore.dev>
-In-Reply-To: <522824.rc3284842724@nixpkgs.nixlore.dev>
-References: <522824@nixpkgs.nixlore.dev> <522824.rc3284842724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP/Test: fix kotlin-interactive-shell build for Maven 3.9.16
+Date: Thu, 21 May 2026 23:15:02 +0000
+Message-ID: <522831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522824#discussion_r3284886086
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522831
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-> @@ -201,7 +201,8 @@ let
->      };
->  
->      meta = {
-> -      broken = (lib.versionOlder version "3.32") && useNixpkgsEngine;
-> +      broken =
+This is an experiment that updates the `mvnHash` for ~~`fop` and~~ `kotlin-interactive-shell` to work with the updated `maven` package for release 3.9.16.
 
-The only reason why I'm asking is because there should be a comment documenting why.
+This PR adds ~~two~~ one commit on top of PR #497416 
+
+~~Update: I also cherry-picked 0a4c158427a9f0ff08d6bb46d9d133be1093ae84~~ (That commit was merged and now this PR is rebased)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522831
+base-commit: d6884debd31187ee70acb51e6806c4fb3f497a0e
