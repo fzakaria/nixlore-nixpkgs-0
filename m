@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godotPackages.export-template: 4.6.2-stable -> 4.6.3-stable
+Subject: [PATCH 1/1] godotPackages.export-template-mono: 4.6.2-stable -> 4.6.3-stable
 Date: Thu, 21 May 2026 02:54:01 +0000
-Message-ID: <522455.patch.27ea2dec9c13@nixpkgs.nixlore.dev>
-In-Reply-To: <522455@nixpkgs.nixlore.dev>
-References: <522455@nixpkgs.nixlore.dev>
+Message-ID: <522456.patch.a02ff69219e9@nixpkgs.nixlore.dev>
+In-Reply-To: <522456@nixpkgs.nixlore.dev>
+References: <522456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522455/commits/27ea2dec9c13465584607a5882b1069717ee96e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522456/commits/a02ff69219e955411ae66293353a9057b13d72f3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
