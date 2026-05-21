@@ -1,45 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-hostname: 0-unstable-2026-05-12 -> 0-unstable-2026-12-02
-Date: Thu, 21 May 2026 16:43:58 +0000
-Message-ID: <522717.patch.6a632a4d18a1@nixpkgs.nixlore.dev>
-In-Reply-To: <522717@nixpkgs.nixlore.dev>
-References: <522717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.13.0 -> 1.14.0
+Date: Thu, 21 May 2026 16:44:48 +0000
+Message-ID: <522687.c4510485092@nixpkgs.nixlore.dev>
+In-Reply-To: <522687@nixpkgs.nixlore.dev>
+References: <522687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522717/commits/6a632a4d18a1fa4a268f7d37131135eeb471721e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522687#issuecomment-4510485092
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-hostname/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@agilesteel wants to merge this PR.
 
-diff --git a/pkgs/by-name/uu/uutils-hostname/package.nix b/pkgs/by-name/uu/uutils-hostname/package.nix
-index f7cd423ec8e4..61fa0b05c6ae 100644
---- a/pkgs/by-name/uu/uutils-hostname/package.nix
-+++ b/pkgs/by-name/uu/uutils-hostname/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-hostname";
--  version = "0-unstable-2026-05-12";
-+  version = "0-unstable-2026-12-02";
- 
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "hostname";
--    rev = "e249b7e976b31116b90531672e7b3e414d599345";
--    hash = "sha256-SU/Tm8Q/+AKvf+O+tERGBlVMgifwByg6dQpZCcENYXo=";
-+    rev = "8ceec16ea2c93227ecda35e1651f6175a8e422f7";
-+    hash = "sha256-/+QNqws300atR6QtUlS8UdN7Y9bmUdSVgZkldWnMrWc=";
-   };
- 
--  cargoHash = "sha256-WlXYGvzbdcGb7qWB3L00oJpMZROmKq6zDrtSj6OwtYA=";
-+  cargoHash = "sha256-M9Un5gf6WXH5vS7Y+yWkSz5wPrN+Z4o4KdOFLmMVehw=";
- 
-   cargoBuildFlags = [ "--package=uu_hostname" ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: agilesteel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: agilesteel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
