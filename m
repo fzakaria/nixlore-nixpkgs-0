@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-collaboration-ui: 2.3.0 -> 2.4.0
-Date: Thu, 21 May 2026 20:43:10 +0000
-Message-ID: <521810.merged.1779396190@nixpkgs.nixlore.dev>
-In-Reply-To: <521810@nixpkgs.nixlore.dev>
-References: <521810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataclass-factory: disable on python 3.14+
+Date: Thu, 21 May 2026 20:46:20 +0000
+Message-ID: <521865.r4340577033@nixpkgs.nixlore.dev>
+In-Reply-To: <521865@nixpkgs.nixlore.dev>
+References: <521865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521810
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521865#pullrequestreview-4340577033
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 274666aad87aec43b219a5495b64dc916cef53f7.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
