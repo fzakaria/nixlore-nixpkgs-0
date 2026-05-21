@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] furmark: 2.3.0.0 -> 2.10.2
-Date: Wed, 20 May 2026 21:43:14 +0000
-Message-ID: <518580.c4502886664@nixpkgs.nixlore.dev>
-In-Reply-To: <518580@nixpkgs.nixlore.dev>
-References: <518580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qbittorrent: fix legacy default mode on declarative installs
+Date: Thu, 21 May 2026 12:39:20 +0000
+Message-ID: <518616.c4508334926@nixpkgs.nixlore.dev>
+In-Reply-To: <518616@nixpkgs.nixlore.dev>
+References: <518616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518580#issuecomment-4502886664
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518616#issuecomment-4508334926
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak let me know if you found any leads. Perhaps we need to (un)set some variable(s).
+Ready to merge now! Maybe someone will drop by in this or next week. If not we could send a message in matrix.
