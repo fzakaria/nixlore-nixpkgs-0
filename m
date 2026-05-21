@@ -1,27 +1,15 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anydesk: fix broken updateScript, fix multi-arch hash update, update 8.0.2 -> 8.0.3
-Date: Thu, 21 May 2026 08:26:28 +0000
-Message-ID: <518524.rc3279720027@nixpkgs.nixlore.dev>
-In-Reply-To: <518524.rc3276968581@nixpkgs.nixlore.dev>
-References: <518524@nixpkgs.nixlore.dev> <518524.rc3276968581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 6.3.1-Mavy -> 7.0.1
+Date: Thu, 21 May 2026 10:41:26 +0000
+Message-ID: <518535.c4507317042@nixpkgs.nixlore.dev>
+In-Reply-To: <518535@nixpkgs.nixlore.dev>
+References: <518535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518524#discussion_r3279720027
-X-GitHub-Login: FraioVeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518535#issuecomment-4507317042
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anydesk/package.nix b/pkgs/by-name/an/anydesk/package.nix
-> @@ -131,13 +129,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      runHook preInstall
-> -
->      mkdir -p $out/bin $out/share/{applications,doc/anydesk,icons/hicolor} $out/lib/systemd/system
->      install -m755 anydesk $out/bin/anydesk
->      cp copyright README $out/share/doc/anydesk
->      cp -r icons/hicolor/* $out/share/icons/hicolor/
->      cp systemd/anydesk.service $out/lib/systemd/system/anydesk.service
-> -
-
-Thank you for the suggestion
+@NixOS/nixpkgs-merge-bot merge
