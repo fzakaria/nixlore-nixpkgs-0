@@ -1,52 +1,29 @@
-From: "Jesse Wattenbarger" <jwatt@broken.watch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deps-fnl: fix interpreter path finding
-Date: Thu, 21 May 2026 17:45:08 +0000
-Message-ID: <522737.patch.7a8366f0b932@nixpkgs.nixlore.dev>
-In-Reply-To: <522737@nixpkgs.nixlore.dev>
-References: <522737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeditor: 1.4.8 -> 1.4.9
+Date: Thu, 21 May 2026 17:45:45 +0000
+Message-ID: <522735.c4510973344@nixpkgs.nixlore.dev>
+In-Reply-To: <522735@nixpkgs.nixlore.dev>
+References: <522735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522737/commits/7a8366f0b93268ac85ab436bd3af2ca3bb777faf
-X-GitHub-Login: jjwatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522735#issuecomment-4510973344
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix how finding the path to the fennel interpreter works so that it
-works in all environments.
----
- pkgs/by-name/de/deps-fnl/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+@UlyssesZh wants to merge this PR.
 
-diff --git a/pkgs/by-name/de/deps-fnl/package.nix b/pkgs/by-name/de/deps-fnl/package.nix
-index 82aeae7a2a6a..7e68091c21c7 100644
---- a/pkgs/by-name/de/deps-fnl/package.nix
-+++ b/pkgs/by-name/de/deps-fnl/package.nix
-@@ -17,18 +17,21 @@ stdenv.mkDerivation rec {
-   };
- 
-   dontBuild = true;
--
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/bin
-+    mkdir -p $out/bin $out/libexec
-+    cp deps $out/libexec/deps
-+
-     # deps requires argv0 to be fennel as an executable lua script
-     # skipping the luarocks wrapper is fine here
--    fennelLua=$(echo ${luaPackages.fennel}/fennel*/fennel/*/bin/fennel)
--    substitute deps $out/bin/deps \
--      --replace-fail '#!/usr/bin/env fennel' "#!$fennelLua"
--    chmod +x $out/bin/deps
-+    fennelCli=$(find "${luaPackages.fennel}" -type f -path "*/bin/fennel" | head -n 1)
-+    cat << EOF > $out/bin/deps
-+      #!/bin/sh
-+      exec "${luaPackages.lua}/bin/lua" "$fennelCli" "$out/libexec/deps" "\$@"
-+    EOF
- 
-+    chmod +x $out/bin/deps
-     runHook postInstall
-   '';
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
