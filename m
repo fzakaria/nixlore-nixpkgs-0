@@ -1,23 +1,29 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter344: init at 3.44.0
-Date: Thu, 21 May 2026 23:08:42 +0000
-Message-ID: <522824.rc3284868202@nixpkgs.nixlore.dev>
-In-Reply-To: <522824.rc3284842724@nixpkgs.nixlore.dev>
-References: <522824@nixpkgs.nixlore.dev> <522824.rc3284842724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-cli: 2026.5.6-8 -> 2026.5.6-10
+Date: Thu, 21 May 2026 23:13:15 +0000
+Message-ID: <522652.c4513508058@nixpkgs.nixlore.dev>
+In-Reply-To: <522652@nixpkgs.nixlore.dev>
+References: <522652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522824#discussion_r3284868202
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522652#issuecomment-4513508058
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-> @@ -201,7 +201,8 @@ let
->      };
->  
->      meta = {
-> -      broken = (lib.versionOlder version "3.32") && useNixpkgsEngine;
-> +      broken =
+@nhshah15 wants to merge this PR.
 
-I'm still not sure what you mean. What error is causing the breakage?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nhshah15 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nhshah15 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
