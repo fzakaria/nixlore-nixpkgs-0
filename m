@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.46.2 -> 0.47.0
-Date: Thu, 21 May 2026 08:44:14 +0000
-Message-ID: <522118.c4506368518@nixpkgs.nixlore.dev>
-In-Reply-To: <522118@nixpkgs.nixlore.dev>
-References: <522118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.3.1 -> 0.3.2
+Date: Thu, 21 May 2026 08:52:02 +0000
+Message-ID: <522375.c4506423084@nixpkgs.nixlore.dev>
+In-Reply-To: <522375@nixpkgs.nixlore.dev>
+References: <522375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522118#issuecomment-4506368518
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522375#issuecomment-4506423084
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben can you rebase? #517757 was already merged.
+Wait, the hash has not changed? Aha, these two versions are indeed tagged to the same commit. OK, never mind.
