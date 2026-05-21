@@ -1,27 +1,29 @@
-From: "mx6436" <mx6436@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sjmcl: init at 1.1.0
-Date: Thu, 21 May 2026 01:42:43 +0000
-Message-ID: <522416.rc3278126610@nixpkgs.nixlore.dev>
-In-Reply-To: <522416.rc3278009523@nixpkgs.nixlore.dev>
-References: <522416@nixpkgs.nixlore.dev> <522416.rc3278009523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] partydeck: init at 0.8.6
+Date: Thu, 21 May 2026 01:45:06 +0000
+Message-ID: <522351.rc3278132896@nixpkgs.nixlore.dev>
+In-Reply-To: <522351.patch.f0bf4bbba319@nixpkgs.nixlore.dev>
+References: <522351@nixpkgs.nixlore.dev> <522351.patch.f0bf4bbba319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522416#discussion_r3278126610
-X-GitHub-Login: mx6436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522351#discussion_r3278132896
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sj/sjmcl/package.nix b/pkgs/by-name/sj/sjmcl/package.nix
-> @@ -0,0 +1,126 @@
+> diff --git a/pkgs/by-name/ga/gamescope-kbm/package.nix b/pkgs/by-name/ga/gamescope-kbm/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +        --prefix PATH : ${lib.makeBinPath runtimePrograms}
-> +      ''}
-> +    )
+> +    ''
+> +    +
+> +      builtins.replaceStrings [ "$out/bin/gamescope" ] [ "$out/bin/gamescope-kbm" ]
+> +        previousAttrs.postInstall;
 > +
-> +    glibPostInstallHook
-> +    gappsWrapperArgsHook
-> +    wrapGAppsHook
-> +  '';
+> +    # Do not inherit gamescope's update script; this fork is pinned to a
+> +    # PartyDeck commit and does not follow ValveSoftware/gamescope releases.
+> +    passthru = { };
 
-`symlinkJoin` doesn't seem to have a fixupPhase. In my attempts, these hooks don't get executed automatically. The current logic is borrowed from `modrinth-app`.
+Unsetting `nix-update-script` on it's own does not actually stop automatic updates, rather they'll just use `nixpkgs-update` instead of `nix-update` now (see https://github.com/NixOS/nixpkgs/pull/502056)
+
+If you want to stop the update bot fully, you'll need to add `# nixpkgs-update: no auto update` to `src`, see https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/
