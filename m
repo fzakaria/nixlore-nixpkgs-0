@@ -1,81 +1,39 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "JostBrand" <JostBrand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jetbrains.idea,idea-oss,pycharm-oss: update script detects wrong version
-Date: Thu, 21 May 2026 21:30:44 +0000
-Message-ID: <522798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
+Date: Thu, 21 May 2026 21:33:46 +0000
+Message-ID: <522799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522798
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522799
+X-GitHub-Login: JostBrand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Description of Changes
 
-- Unstable (26.05)
+Update Sunshine from **2025.924.154138** to **2026.516.143833**.
 
-### Describe the bug
+This is a major version bump that brings approximately 8 months of upstream changes.
 
-The upgrade script for the JetBrains IDEs, tries to downgrade to previous versions, but only for some of the IDEs.
+### Notable Changes
+- New version requires Boost 1.89.0 (updated patch)
+- Added `pipewire` dependency for PipeWire audio capture support ( Hope this fine?)
+- Added `glslang` for Vulkan shader compilation
+- Now fetches prebuilt FFmpeg binaries from LizardByte/build-deps (new upstream requirement)
+- Updated desktop and service file substitution patterns for new upstream naming
+- Added `GLAD_SKIP_PIP_INSTALL` to avoid pip bootstrap in sandboxed builds
+- Uses system Python with jinja2+setuptools for GLAD OpenGL loader generator
+- Upstream now ships package-lock.json, removing the need for generated lockfile
 
-This was discovered in:
-- https://github.com/NixOS/nixpkgs/pull/519829
-- https://github.com/NixOS/nixpkgs/pull/519836
-- https://github.com/NixOS/nixpkgs/pull/519839
-- https://github.com/NixOS/nixpkgs/pull/522796
-- https://github.com/NixOS/nixpkgs/pull/522797
-- https://github.com/NixOS/nixpkgs/pull/522800
+## Release Notes
 
+Refer to https://github.com/LizardByte/Sunshine/releases
 
+## Upstream Release
 
-### Steps to reproduce
-
-run the upgrade script
-
-### Expected behaviour
-
-update script only tries updating the newer releases
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-not relevant
-
-### Notify maintainers
-
-@theCapypara @leona-ya @jamesward 
+- https://github.com/LizardByte/Sunshine/releases/tag/v2026.516.143833
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/522798
+GitHub: https://github.com/NixOS/nixpkgs/pull/522799
+base-commit: 421adecc45a4c603167a194374fdad0f8e4bc397
