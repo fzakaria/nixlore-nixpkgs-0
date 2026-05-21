@@ -1,29 +1,54 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "TheToddLuci0" <TheToddLuci0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openocd-adi: init at 0.12.0-1.3.1-1
-Date: Thu, 21 May 2026 14:52:39 +0000
-Message-ID: <522658.rc3282108719@nixpkgs.nixlore.dev>
-In-Reply-To: <522658.rc3282075506@nixpkgs.nixlore.dev>
-References: <522658@nixpkgs.nixlore.dev> <522658.rc3282075506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamcontroller: 1.5.0-beta.13 -> 1.5.0-beta.14
+Date: Thu, 21 May 2026 14:53:21 +0000
+Message-ID: <522686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522658#discussion_r3282108719
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522686
+X-GitHub-Login: TheToddLuci0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openocd-adi/package.nix b/pkgs/by-name/op/openocd-adi/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    # openocd disables the vendored libraries that use submodules and replaces them with nix versions.
-> +    # this works out as one of the submodule sources seems to be flakey.
-> +    fetchSubmodules = false;
-> +  };
-> +  nativeBuildInputs = old.nativeBuildInputs ++ [
-> +    autoreconfHook
-> +  ];
-> +  meta = {
+Update streamcontroller to latest release. Also updated the `homepage` metadata, as it's been changed upstream. Runs fine on my system with a standard streamdeck, however I don't have an XL or mini to test.
 
-No, I definitely do, I'd like to duplicate as little as possible.
-It's just the first time packaging by overriding another package for me,
-I'm still reading through nix documentation :sweat_smile:.
+Changelog: https://github.com/StreamController/StreamController/releases/tag/1.5.0-beta.14
+
+Github commit logs: https://github.com/StreamController/StreamController/compare/1.5.0-beta.13...1.5.0-beta.14
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522686
+base-commit: a32b06410fcfda93ab738ab5f0fd40affecaf9d4
