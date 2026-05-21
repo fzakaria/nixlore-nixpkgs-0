@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "adamscott" <adamscott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshtasticd: Override download cache timestamps
-Date: Thu, 21 May 2026 16:39:34 +0000
-Message-ID: <522693.r4338843142@nixpkgs.nixlore.dev>
-In-Reply-To: <522693@nixpkgs.nixlore.dev>
-References: <522693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle: fix pkgsStatic.angle
+Date: Thu, 21 May 2026 16:40:42 +0000
+Message-ID: <522685.c4510455571@nixpkgs.nixlore.dev>
+In-Reply-To: <522685@nixpkgs.nixlore.dev>
+References: <522685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522693#pullrequestreview-4338843142
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522685#issuecomment-4510455571
+X-GitHub-Login: adamscott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I'm having issues finally building `pkgsStatic.angle`, even with my (flawed) change. I'm investigating on the why.
