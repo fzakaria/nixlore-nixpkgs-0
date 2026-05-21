@@ -1,37 +1,40 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vdr-skin-nopacity: 1.1.19 -> 1.1.20
-Date: Thu, 21 May 2026 20:09:24 +0000
-Message-ID: <522779.patch.62785fc7f715@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vdr-vnsiserver: 1.8.3 -> 1.8.4
+Date: Thu, 21 May 2026 20:09:25 +0000
+Message-ID: <522779.patch.68e9f5ed8f9d@nixpkgs.nixlore.dev>
 In-Reply-To: <522779@nixpkgs.nixlore.dev>
 References: <522779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522779/commits/62785fc7f7159f469d8ddf7365aa821b9f2722a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522779/commits/68e9f5ed8f9db8392c8b170227f688db5be0ec93
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/vdr/nopacity/default.nix | 4 ++--
+ pkgs/applications/video/vdr/plugins.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/vdr/nopacity/default.nix b/pkgs/applications/video/vdr/nopacity/default.nix
-index 4706961a8fae..42277dca5f75 100644
---- a/pkgs/applications/video/vdr/nopacity/default.nix
-+++ b/pkgs/applications/video/vdr/nopacity/default.nix
-@@ -7,12 +7,12 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "vdr-skin-nopacity";
--  version = "1.1.19";
-+  version = "1.1.20";
+diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
+index 752e90c49ed5..6108fe01baee 100644
+--- a/pkgs/applications/video/vdr/plugins.nix
++++ b/pkgs/applications/video/vdr/plugins.nix
+@@ -41,7 +41,7 @@ in
  
-   src = fetchFromGitLab {
-     repo = "SkinNopacity";
-     owner = "kamel5";
--    hash = "sha256-f15KtoPLvB5bF//5+gmmDmx8MGmiIDPGOYoNgSkcVqM=";
-+    hash = "sha256-50oCb9xixPQEwv3Ni1UUmmWVzky/MTvZaqSUczhsHWc=";
-     tag = version;
-   };
+   vnsiserver = stdenv.mkDerivation rec {
+     pname = "vdr-vnsiserver";
+-    version = "1.8.3";
++    version = "1.8.4";
  
+     buildInputs = [ vdr ];
+ 
+@@ -51,7 +51,7 @@ in
+       repo = "vdr-plugin-vnsiserver";
+       owner = "vdr-projects";
+       rev = version;
+-      sha256 = "sha256-ivHdzX90ozMXSvIc5OrKC5qHeK5W3TK8zyrN8mY3IhE=";
++      sha256 = "sha256-EFPY1Pt79reL05Tdu14HYE9E+CnT9mdUYifGzTsNpMA=";
+     };
+ 
+     meta = {
