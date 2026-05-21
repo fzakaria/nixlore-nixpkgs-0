@@ -1,31 +1,19 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
-Date: Thu, 21 May 2026 01:53:32 +0000
-Message-ID: <522410.rc3278155492@nixpkgs.nixlore.dev>
-In-Reply-To: <522410.patch.dc4c196c3512@nixpkgs.nixlore.dev>
-References: <522410@nixpkgs.nixlore.dev> <522410.patch.dc4c196c3512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.13.2 -> 3.14.1
+Date: Thu, 21 May 2026 01:56:00 +0000
+Message-ID: <522449.r4333332920@nixpkgs.nixlore.dev>
+In-Reply-To: <522449@nixpkgs.nixlore.dev>
+References: <522449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#discussion_r3278155492
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522449#pullrequestreview-4333332920
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +        export BUILD_TARGET=web
-> +        pnpm --filter frontend... build
-> +      '';
-> +
-> +      installPhase = ''
-> +        mkdir -p $out
-> +        cp -R dist/* $out/
-> +      '';
+Approved.
 
-```suggestion
-      '';
-      
-      inherit (finalAttrs) meta;
-```
+Tested on x86_64-linux
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
