@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hash_extender: add Darwin to badPlatforms
-Date: Thu, 21 May 2026 06:18:58 +0000
-Message-ID: <521438.c4505341674@nixpkgs.nixlore.dev>
-In-Reply-To: <521438@nixpkgs.nixlore.dev>
-References: <521438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csmith: bump, fix darwin build
+Date: Thu, 21 May 2026 06:20:15 +0000
+Message-ID: <521441.c4505348976@nixpkgs.nixlore.dev>
+In-Reply-To: <521441@nixpkgs.nixlore.dev>
+References: <521441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521438#issuecomment-4505341674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521441#issuecomment-4505348976
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,84 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 521438`
-Commit: [`40f860db6a7d53a595a2c61e99bae6275bcff2d3`](https://github.com/NixOS/nixpkgs/commit/40f860db6a7d53a595a2c61e99bae6275bcff2d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40f860db6a7d53a595a2c61e99bae6275bcff2d3..pull/521438/head))
-Merge: [`176eb0d3a1ba5838c0785c368aaf57f151f399eb`](https://github.com/NixOS/nixpkgs/commit/176eb0d3a1ba5838c0785c368aaf57f151f399eb)
+Command: `nixpkgs-review pr 521441`
+Commit: [`14afe4bdd847f4a1c79cab49485a0ceab50cdef9`](https://github.com/NixOS/nixpkgs/commit/14afe4bdd847f4a1c79cab49485a0ceab50cdef9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14afe4bdd847f4a1c79cab49485a0ceab50cdef9..pull/521441/head))
+Merge: [`52f85f10f9e89610862ffb2cc94e2a02686e0859`](https://github.com/NixOS/nixpkgs/commit/52f85f10f9e89610862ffb2cc94e2a02686e0859)
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26208897603
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26208890333
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- hash_extender
-
----
-
-hash_extender
-<pre>[LD] hash_extender
-[LD] hash_extender_test
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-md4: Testing some basic hash data...
-md4: Testing hash data of various lengths...
-md5: Testing some basic hash data...
-md5: Testing hash data of various lengths...
-ripemd160: Testing some basic hash data...
-ripemd160: Testing hash data of various lengths...
-sha: Testing some basic hash data...
-sha: Testing hash data of various lengths...
-sha1: Testing some basic hash data...
-sha1: Testing hash data of various lengths...
-sha256: Testing some basic hash data...
-sha256: Testing hash data of various lengths...
-sha512: Testing some basic hash data...
-sha512: Testing hash data of various lengths...
-sm3: Testing some basic hash data...
-/nix/store/jci7gw90lh2vdjaxkb6pzf9xp4v08wzs-stdenv-linux/setup: line 1767:   123 Segmentation fault         (core dumped) ./hash_extender_test</pre>
+- csmith
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- hash_extender
-
----
-
-hash_extender
-<pre>[LD] hash_extender
-[LD] hash_extender_test
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-md4: Testing some basic hash data...
-md4: Testing hash data of various lengths...
-md5: Testing some basic hash data...
-md5: Testing hash data of various lengths...
-ripemd160: Testing some basic hash data...
-ripemd160: Testing hash data of various lengths...
-sha: Testing some basic hash data...
-sha: Testing hash data of various lengths...
-sha1: Testing some basic hash data...
-sha1: Testing hash data of various lengths...
-sha256: Testing some basic hash data...
-sha256: Testing hash data of various lengths...
-sha512: Testing some basic hash data...
-sha512: Testing hash data of various lengths...
-sm3: Testing some basic hash data...
-/nix/store/9li643lgmpk7yz977n2c8wgknijni5df-stdenv-linux/setup: line 1767:   123 Segmentation fault         (core dumped) ./hash_extender_test</pre>
+- csmith
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- hash_extender
+- csmith
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- hash_extender
+- csmith
