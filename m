@@ -1,65 +1,54 @@
-From: "nmatavka" <nematavka@teksavvy.com>
+From: "tiferrei" <tiferrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: publish nix packaging for 7.0
-Date: Thu, 21 May 2026 23:44:45 +0000
-Message-ID: <522838.patch.5aefcf1cc259@nixpkgs.nixlore.dev>
-In-Reply-To: <522838@nixpkgs.nixlore.dev>
-References: <522838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] markitdown: refactor dependencies
+Date: Thu, 21 May 2026 23:46:09 +0000
+Message-ID: <522839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522838/commits/5aefcf1cc259e27b7c0e84c2a1e812eb839e08ec
-X-GitHub-Login: nmatavka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522839
+X-GitHub-Login: tiferrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wireshare/package.nix | 40 +++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/wi/wireshare/package.nix
+This PR refactor's `markitdown`'s dependencies to match the optional packages in the original package definition. The options are extensive and the smaller ones avoid unnecessarily heavy packages.
 
-diff --git a/pkgs/by-name/wi/wireshare/package.nix b/pkgs/by-name/wi/wireshare/package.nix
-new file mode 100644
-index 000000000000..98ee4fd48682
---- /dev/null
-+++ b/pkgs/by-name/wi/wireshare/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, jdk21
-+, gradle
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wireshare";
-+  version = "7.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/nmatavka/hermes-wireshare/releases/download/release/7.0/WireShare-7.0-source.tar.gz";
-+    sha256 = "19rgqx0i8csz8sadwhv3f7mc6gknbmw2n0xxv4dgymy1zwc7rjzk";
-+  };
-+
-+  nativeBuildInputs = [ gradle jdk21 ];
-+
-+  buildPhase = ''
-+    export JAVA_HOME=${jdk21}
-+    ./gradlew --no-daemon wireShareJar
-+  '';
-+
-+  installPhase = ''
-+    install -d $out/bin $out/share/wireshare
-+    install -m755 packaging/common/launchers/WireShare $out/bin/WireShare
-+    install -m644 WireShare.jar $out/share/wireshare/WireShare.jar
-+    install -Dm644 packaging/common/app/cx.hermes.WireShare.desktop $out/share/applications/cx.hermes.WireShare.desktop
-+    install -Dm644 packaging/common/app/cx.hermes.WireShare.metainfo.xml $out/share/metainfo/cx.hermes.WireShare.metainfo.xml
-+    cp -a packaging/common/icons $out/share/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Peer-to-peer sharing for Gnutella, BitTorrent, magnet, and eD2k";
-+    homepage = "https://github.com/nmatavka/hermes-wireshare";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    mainProgram = "WireShare";
-+  };
-+}
+## ⚠️ BREAKING CHANGE ⚠️
+
+Although this does not constitute a breaking change of the python package, it is a breaking change in the assumptions of the nix packaging. the previous default brought in _all_ optional dependencies on including `markitdown`, which would now require `[ markitdown ] ++ markitdown.optional-dependencies.all`. Packages in this repo have been updated accordingly.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522839
+base-commit: 3771f01f2760bfe04056d28bcd6ace02c0ddb10f
