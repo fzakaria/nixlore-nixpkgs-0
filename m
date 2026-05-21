@@ -1,40 +1,75 @@
-From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libheif: 1.21.2 -> 1.22.2
-Date: Thu, 21 May 2026 23:31:56 +0000
-Message-ID: <522835.patch.fd4f3737156f@nixpkgs.nixlore.dev>
-In-Reply-To: <522835@nixpkgs.nixlore.dev>
-References: <522835@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] lib.lists.toposort: avoid extra function calls while recursing
+Date: Thu, 21 May 2026 23:31:57 +0000
+Message-ID: <522834.patch.7d2f66c0ad07@nixpkgs.nixlore.dev>
+In-Reply-To: <522834@nixpkgs.nixlore.dev>
+References: <522834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522835/commits/fd4f3737156ff8f2aa524f07771581c3b29ca103
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522834/commits/7d2f66c0ad076a35343fce74dec06d289e008367
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libheif/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/lists.nix | 44 +++++++++++++++++++++++++-------------------
+ 1 file changed, 25 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index 7d4912e77598..a24d7986b884 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -24,7 +24,7 @@
+diff --git a/lib/lists.nix b/lib/lists.nix
+index 78c173a63bfa..75cdf3cbf499 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -1247,27 +1247,33 @@ rec {
+     :::
+   */
+   toposort =
+-    before: list:
++    before:
+     let
+-      dfsthis = listDfs true before list;
+-      toporest = toposort before (dfsthis.visited ++ dfsthis.rest);
++      dfs = listDfs true before;
++      recurse =
++        list:
++        let
++          dfsthis = dfs list;
++          toporest = recurse (dfsthis.visited ++ dfsthis.rest);
++        in
++        if length list < 2 then
++          # finish
++          { result = list; }
++        else if dfsthis ? cycle then
++          # there's a cycle, starting from the current vertex, return it
++          {
++            cycle = reverseList ([ dfsthis.cycle ] ++ dfsthis.visited);
++            inherit (dfsthis) loops;
++          }
++        else if toporest ? cycle then
++          # there's a cycle somewhere else in the graph, return it
++          toporest
++        # Slow, but short. Can be made a bit faster with an explicit stack.
++        else
++          # there are no cycles
++          { result = [ dfsthis.minimal ] ++ toporest.result; };
+     in
+-    if length list < 2 then
+-      # finish
+-      { result = list; }
+-    else if dfsthis ? cycle then
+-      # there's a cycle, starting from the current vertex, return it
+-      {
+-        cycle = reverseList ([ dfsthis.cycle ] ++ dfsthis.visited);
+-        inherit (dfsthis) loops;
+-      }
+-    else if toporest ? cycle then
+-      # there's a cycle somewhere else in the graph, return it
+-      toporest
+-    # Slow, but short. Can be made a bit faster with an explicit stack.
+-    else
+-      # there are no cycles
+-      { result = [ dfsthis.minimal ] ++ toporest.result; };
++    recurse;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libheif";
--  version = "1.21.2";
-+  version = "1.22.2";
- 
-   outputs = [
-     "bin"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-odkJ0wZSGoZ7mX9fkaNREDpMvQuQA9HKaf3so1dYrbc=";
-+    hash = "sha256-z5vTfZATfwDn8Zwqt3piS7PaOQQ3UG+u20sR6j+dsUg=";
-   };
- 
-   nativeBuildInputs = [
+   /**
+     Sort a list based on a comparator function which compares two
