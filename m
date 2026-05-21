@@ -1,15 +1,15 @@
 From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hmcl: 3.13.2 -> 3.14.1
-Date: Thu, 21 May 2026 02:00:47 +0000
-Message-ID: <522449.c4504111793@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2026 02:02:24 +0000
+Message-ID: <522449.c4504119892@nixpkgs.nixlore.dev>
 In-Reply-To: <522449@nixpkgs.nixlore.dev>
 References: <522449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522449#issuecomment-4504111793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522449#issuecomment-4504119892
 X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Moraxyc Do we backport or not, #513425 is not backported
