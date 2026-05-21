@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] feishin: bump electron to 40
-Date: Thu, 21 May 2026 08:13:16 +0000
-Message-ID: <522552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feishin: bump electron to 40
+Date: Thu, 21 May 2026 08:13:17 +0000
+Message-ID: <522552.patch.03b993dd1f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <522552@nixpkgs.nixlore.dev>
+References: <522552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522552/commits/03b993dd1f7aec3589ad8d0224ad5d193cc978c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #522301.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 973a6da2b6d04e6bb6a9b7985b340c4a5e94e442)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522552
-base-commit: f28a5cbbf8593fa260ef8cb2488d03c5dff23be8
+ pkgs/by-name/fe/feishin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+index 0b319f7449c9..c02079dad95a 100644
+--- a/pkgs/by-name/fe/feishin/package.nix
++++ b/pkgs/by-name/fe/feishin/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  electron_39,
++  electron_40,
+   dart-sass,
+   mpv-unwrapped,
+   fetchPnpmDeps,
+@@ -25,7 +25,7 @@ let
+     hash = "sha256-DVlZ1ucCr8nP/TMvS2GBxjimdm8cie155vWoYMx7gbM=";
+   };
+ 
+-  electron = electron_39;
++  electron = electron_40;
+ in
+ buildNpmPackage {
+   inherit pname version;
