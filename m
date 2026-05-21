@@ -1,32 +1,34 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chocolatey: enable structured attrs
-Date: Thu, 21 May 2026 19:39:01 +0000
-Message-ID: <522770.patch.0f93bf2af736@nixpkgs.nixlore.dev>
-In-Reply-To: <522770@nixpkgs.nixlore.dev>
-References: <522770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: fix build for x86_64-linux
+Date: Thu, 21 May 2026 19:39:24 +0000
+Message-ID: <522768.c4512154142@nixpkgs.nixlore.dev>
+In-Reply-To: <522768@nixpkgs.nixlore.dev>
+References: <522768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522770/commits/0f93bf2af736a334bdeed5c0d40076f218a2bbd4
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522768#issuecomment-4512154142
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chocolatey/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/chocolatey/package.nix b/pkgs/by-name/ch/chocolatey/package.nix
-index 2ed71059a89c..95b3f2b9f9d0 100644
---- a/pkgs/by-name/ch/chocolatey/package.nix
-+++ b/pkgs/by-name/ch/chocolatey/package.nix
-@@ -21,6 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   sourceRoot = ".";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-   dontStrip = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522768`
+Commit: `448fcca1aa34368fe4d6215689de959308740354`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termite (termite-unwrapped)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termite (termite-unwrapped)
