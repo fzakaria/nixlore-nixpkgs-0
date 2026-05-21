@@ -1,27 +1,29 @@
-From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znake: init at 1.18
-Date: Thu, 21 May 2026 08:45:57 +0000
-Message-ID: <521856.rc3279830431@nixpkgs.nixlore.dev>
-In-Reply-To: <521856.rc3276972911@nixpkgs.nixlore.dev>
-References: <521856@nixpkgs.nixlore.dev> <521856.rc3276972911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: 3.3.17 -> 3.3.19
+Date: Thu, 21 May 2026 09:26:08 +0000
+Message-ID: <521825.c4506716346@nixpkgs.nixlore.dev>
+In-Reply-To: <521825@nixpkgs.nixlore.dev>
+References: <521825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521856#discussion_r3279830431
-X-GitHub-Login: yet-another-npc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521825#issuecomment-4506716346
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsnake/package.nix b/pkgs/by-name/zs/zsnake/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Simple colorful clone of the famous game Snake";
-> +    homepage = "https://sourceforge.net/projects/znake-ulven/";
-> +    mainProgram = "znake";
-> +    license = licenses.gpl3Only;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ castorNova2 ];
+@keysmashes wants to merge this PR.
 
-Fixed it
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: keysmashes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keysmashes is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
