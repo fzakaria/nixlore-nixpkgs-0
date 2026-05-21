@@ -1,30 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
-Date: Wed, 20 May 2026 23:50:40 +0000
-Message-ID: <513841.rc3277815825@nixpkgs.nixlore.dev>
-In-Reply-To: <513841.rc3262386844@nixpkgs.nixlore.dev>
-References: <513841@nixpkgs.nixlore.dev> <513841.rc3262386844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_hpn: 10.2p1 -> 10.3p1
+Date: Thu, 21 May 2026 03:44:35 +0000
+Message-ID: <513862.c4504589584@nixpkgs.nixlore.dev>
+In-Reply-To: <513862@nixpkgs.nixlore.dev>
+References: <513862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3277815825
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513862#issuecomment-4504589584
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tokenizers-cpp/package.nix b/pkgs/by-name/to/tokenizers-cpp/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    inherit tokenizers-c;
-> +  };
-> +
-> +  meta = {
-> +    description = "C++ wrapper for Hugging Face tokenizers with cross-platform support";
-> +    homepage = "https://github.com/mlc-ai/tokenizers-cpp";
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ ];
+## `nixpkgs-review` result
 
-Well, this means that you're adding a package and expecting other maintainers to pick up the maintenance right away. I'd much rather add you as a maintainer.
-If you're not willing to maintain in for the foreseeable future, then simply don't add it in the first place.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I hope you understand the rationale here.
+Command: `nixpkgs-review pr 513862`
+Commit: `826411906eda26d7fab1a681ef1d84180d75c0bc`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- openssh_hpn
+- openssh_hpnWithKerberos
