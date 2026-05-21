@@ -1,61 +1,37 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dkimpy: modernize
-Date: Thu, 21 May 2026 21:57:59 +0000
-Message-ID: <522806.patch.e8c3df1315fb@nixpkgs.nixlore.dev>
-In-Reply-To: <522806@nixpkgs.nixlore.dev>
-References: <522806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vg: init at 1.74.1
+Date: Thu, 21 May 2026 21:59:22 +0000
+Message-ID: <522653.c4513112974@nixpkgs.nixlore.dev>
+In-Reply-To: <522653@nixpkgs.nixlore.dev>
+References: <522653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522806/commits/e8c3df1315fb7a98e13bd3aec84c89d985eea058
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522653#issuecomment-4513112974
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dkimpy/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result for [#522653](https://github.com/NixOS/nixpkgs/pull/522653)
 
-diff --git a/pkgs/development/python-modules/dkimpy/default.nix b/pkgs/development/python-modules/dkimpy/default.nix
-index ab41cee512bb..c95d6c30e96c 100644
---- a/pkgs/development/python-modules/dkimpy/default.nix
-+++ b/pkgs/development/python-modules/dkimpy/default.nix
-@@ -10,13 +10,13 @@
-   authres,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "dkimpy";
-   version = "1.1.8";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-tfYPtHu/XY12LxNLzqDDiOumtJg0KmgqIfFoZUUJS3c=";
-   };
- 
-@@ -29,11 +29,13 @@ buildPythonPackage rec {
-     authres
-   ];
- 
--  patchPhase = ''
--    substituteInPlace dkim/dknewkey.py --replace \
--      /usr/bin/openssl ${openssl}/bin/openssl
-+  postPatch = ''
-+    substituteInPlace dkim/dknewkey.py --replace-fail \
-+      /usr/bin/openssl ${lib.getExe openssl}
-   '';
- 
-+  pythonImportsCheck = [ "dkim" ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-@@ -48,4 +50,4 @@ buildPythonPackage rec {
-     homepage = "https://launchpad.net/dkimpy";
-     license = lib.licenses.bsd3;
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522653`
+Commit: [`b2c4b23bcec610c09e88b85ca0800ed8b479350f`](https://github.com/NixOS/nixpkgs/commit/b2c4b23bcec610c09e88b85ca0800ed8b479350f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b2c4b23bcec610c09e88b85ca0800ed8b479350f..pull/522653/head))
+Merge: [`b53e4b3c4174de630a9fcbe9143cda25ca13db02`](https://github.com/NixOS/nixpkgs/commit/b53e4b3c4174de630a9fcbe9143cda25ca13db02)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/26253518375
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vg
