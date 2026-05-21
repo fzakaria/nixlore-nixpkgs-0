@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gn: 0-unstable-2026-03-05 -> 0-unstable-2026-04-01
-Date: Thu, 21 May 2026 16:09:10 +0000
-Message-ID: <522707.patch.aac6f377a019@nixpkgs.nixlore.dev>
-In-Reply-To: <522707@nixpkgs.nixlore.dev>
-References: <522707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-about: 0.8.4 -> 0.9.0
+Date: Thu, 21 May 2026 16:09:53 +0000
+Message-ID: <522708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522707/commits/aac6f377a01906dd907e0ccfb6f4d2c4fb76b467
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522708
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update to 0.9.0
 
-diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
-index 66f02fcc542a..f640662eedf4 100644
---- a/pkgs/by-name/gn/gn/package.nix
-+++ b/pkgs/by-name/gn/gn/package.nix
-@@ -11,11 +11,11 @@
-   version ?
-     # This is a workaround for update-source-version to be able to update this
-     let
--      _version = "0-unstable-2026-03-05";
-+      _version = "0-unstable-2026-04-01";
-     in
-     _version,
--  rev ? "d8c2f07d653520568da7cace755a87dad241b72d",
--  hash ? "sha256-3AfExm7NL5GJXyC5JCPbGC70D59doRfIZIgpt6MLy9Y=",
-+  rev ? "6e8dcdebbadf4f8aa75e6a4b6e0bdf89dce1513a",
-+  hash ? "sha256-BTPD8WM1pVAMkFDlHekMdWFGyf63KdhKkKwsqikqoBQ=",
- }:
- 
- stdenv.mkDerivation {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522708
+base-commit: b1f7c38b383b1b9f17ecbb625fed646fa1a948c5
