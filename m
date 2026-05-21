@@ -1,31 +1,69 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kotlin-interactive-shell: update mvnHash for Maven 3.9.16
-Date: Thu, 21 May 2026 23:15:04 +0000
-Message-ID: <522831.patch.7b6b4f8df72b@nixpkgs.nixlore.dev>
-In-Reply-To: <522831@nixpkgs.nixlore.dev>
-References: <522831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: 48.1 -> 48.4
+Date: Thu, 21 May 2026 23:16:14 +0000
+Message-ID: <522829.c4513521463@nixpkgs.nixlore.dev>
+In-Reply-To: <522829@nixpkgs.nixlore.dev>
+References: <522829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522831/commits/7b6b4f8df72ba56b644e32c7719437e2ec6328e1
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522829#issuecomment-4513521463
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kotlin-interactive-shell/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+the `hqplayer-desktop` build failure is a `.deb` source 404ing
 
-diff --git a/pkgs/by-name/ko/kotlin-interactive-shell/package.nix b/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-index df2374d16858..0b384cb67169 100644
---- a/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-+++ b/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-@@ -17,7 +17,7 @@ maven.buildMavenPackage rec {
-     hash = "sha256-3DTyo7rPswpEVzFkcprT6FD+ITGJ+qCXFKXEGoCK+oE=";
-   };
- 
--  mvnHash = "sha256-UHtvBVw35QBwgCD+nSduR0924ANAOfwrr/a4qPEYsrM=";
-+  mvnHash = "sha256-qGxpeb+8hP0ljbI0+aHnuO5efzXvVQWo8VFYMuRzYck=";
-   mvnParameters = "compile";
- 
-   nativeBuildInputs = [ makeWrapper ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522829`
+Commit: [`436577778a7e429aa7af4f6809fa65867616bf34`](https://github.com/NixOS/nixpkgs/commit/436577778a7e429aa7af4f6809fa65867616bf34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/436577778a7e429aa7af4f6809fa65867616bf34..pull/522829/head))
+Merge: [`3882ac2a611b35e25fffd672c54adc94660ec139`](https://github.com/NixOS/nixpkgs/commit/3882ac2a611b35e25fffd672c54adc94660ec139)
+
+Logs: https://github.com/nekowinston/nixpkgs-review-gha/actions/runs/26258298390
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- hqplayer-desktop
+- hqplayer-desktop.doc
+
+  :white_check_mark: 7 packages built:
+
+- denemo
+- evince
+- evince.dev
+- evince.devdoc
+- phosh
+- phosh-mobile-settings
+- sushi
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- hqplayer-desktop
+- hqplayer-desktop.doc
+
+  :white_check_mark: 7 packages built:
+
+- denemo
+- evince
+- evince.dev
+- evince.devdoc
+- phosh
+- phosh-mobile-settings
+- sushi
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
