@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiostreammagic: 2.13.0 -> 2.13.1
-Date: Thu, 21 May 2026 21:57:00 +0000
-Message-ID: <522528.merged.1779400620@nixpkgs.nixlore.dev>
-In-Reply-To: <522528@nixpkgs.nixlore.dev>
-References: <522528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_34: 34.1 -> 34.2
+Date: Thu, 21 May 2026 22:05:46 +0000
+Message-ID: <522421.c4513149379@nixpkgs.nixlore.dev>
+In-Reply-To: <522421@nixpkgs.nixlore.dev>
+References: <522421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522528
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522421#issuecomment-4513149379
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ca7f2161b25fc6df4981533ef1c30666c25c845.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522421`
+Commit: `5dc0e319f9b90fdd54a556974c860a484ccf9d44`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protobuf_34
