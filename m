@@ -1,138 +1,115 @@
 From: "Proteus Qian" <sudaku233@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/9]_nuclear:_0.6.48_=E2=86=92_1.37.3?=
-Date: Thu, 21 May 2026 17:57:38 +0000
-Message-ID: <522744.patch.1b243bb2c535@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] nuclear: fix Darwin build support
+Date: Thu, 21 May 2026 17:57:39 +0000
+Message-ID: <522744.patch.c60abe670510@nixpkgs.nixlore.dev>
 In-Reply-To: <522744@nixpkgs.nixlore.dev>
 References: <522744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522744/commits/1b243bb2c535e3fd57a8f5a77b7af8384ba2f691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522744/commits/c60abe670510d0dd703c704a8af5d8443324a978
 X-GitHub-Login: magic0whi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- migrate from AppImage repackaging to building from source using `rustPlatform.buildRustPackage` with `cargo-tauri`
-- replace `fetchurl` (AppImage binary) with `fetchFromGitHub` fetching the `player@1.37.3` tag
-- add `fetchPnpmDeps` + `pnpmConfigHook` for frontend dependency management via pnpm 10
-- set `cargoRoot` to `packages/player/src-tauri` and `buildAndTestSubdir` accordingly
-- add `postPatch` to disable updater artifact creation via `jq` patching `tauri.conf.json`
-- replace hardcoded `extraInstallCommands` (desktop/icon installation) handled now by `cargo-tauri.hook` and `wrapGAppsHook4`
-- add `wrapGAppsHook4`, `glib-networking`, `openssl`, `webkitgtk_4_1` for GTK/WebKit integration on Linux
-- expand supported platforms from `[ "x86_64-linux" ]` to `lib.platforms.linux ++ darwin`
-- rename `mainProgram` from `"nuclear"` to `"nuclear-music-player"`
-- add `passthru.updateScript` using `nix-update-script`
+- add `darwin` input and `darwin.autoSignDarwinBinariesHook` to `nativeBuildInputs` on Darwin
+- add `preBuild` on Darwin to stub out `xattr` with a no-op shim, preventing Tauri from failing on missing extended attribute tooling
+- extend `postPatch` on Darwin to set `bundle.macOS.signingIdentity = null` in `tauri.conf.json`, disabling built-in codesigning
+- add `tauriBuildFlags = [ "--verbose" ]`
+- reorganise function arguments into annotated sections (Common, Linux Dependents, Darwin Dependents)
+- use explicit `lib.platforms.linux ++ lib.platforms.darwin` instead of `with lib.platforms`
 
 Signed-off-by: Proteus Qian <sudaku233@outlook.com>
 Assisted-by: Gemini 3.1 Pro Preview
 ---
- pkgs/by-name/nu/nuclear/package.nix | 88 ++++++++++++++++++++++-------
- 1 file changed, 69 insertions(+), 19 deletions(-)
+ pkgs/by-name/nu/nuclear/package.nix | 33 +++++++++++++++++++++++++----
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/nu/nuclear/package.nix b/pkgs/by-name/nu/nuclear/package.nix
-index 72657b0cbe79..8d18fcc9bff5 100644
+index 8d18fcc9bff5..47ecd1f66bfa 100644
 --- a/pkgs/by-name/nu/nuclear/package.nix
 +++ b/pkgs/by-name/nu/nuclear/package.nix
-@@ -1,33 +1,83 @@
- {
--  appimageTools,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
+@@ -3,19 +3,23 @@
+   fetchPnpmDeps,
    lib,
--  fetchurl,
-+  rustPlatform,
-+  cargo-tauri,
+   rustPlatform,
++  # Common
+   cargo-tauri,
+-  glib-networking,
+   jq,
+   moreutils,
+   nix-update-script,
+   nodejs_22,
+-  openssl,
+   pkg-config,
+   pnpmConfigHook,
+   pnpm_10,
+   stdenv,
++  # Linux Dependents
 +  glib-networking,
-+  jq,
-+  moreutils,
-+  nix-update-script,
-+  nodejs_22,
 +  openssl,
-+  pkg-config,
-+  pnpmConfigHook,
-+  pnpm_10,
-+  stdenv,
-+  webkitgtk_4_1,
-+  wrapGAppsHook4,
+   webkitgtk_4_1,
+   wrapGAppsHook4,
++  # Darwin Dependents
++  darwin,
  }:
--appimageTools.wrapType2 (finalAttrs: {
-+rustPlatform.buildRustPackage (finalAttrs: {
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "nuclear";
--  version = "0.6.48";
--  src = fetchurl {
--    # Nuclear currently only publishes AppImage releases for x86_64, which is hardcoded in
--    # the package name. We also hardcode the host arch in the release name, but should upstream
--    # provide more arches, we should use stdenv.hostPlatform to determine the arch and choose
--    # source URL accordingly.
--    url = "https://github.com/nukeop/nuclear/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-v${finalAttrs.version}-x86_64.AppImage";
--    hash = "sha256-k3qGWPn+O4kazsrrZAYHIvSrrix9LNnnJgZGJqlJbJE=";
-+  version = "1.37.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "nukeop";
-+    repo = "nuclear";
-+    tag = "player@1.37.3";
-+    hash = "sha256-Ada86CXCrkIaEUKsCrBeji8Su5Bbl1a/ENghO5OJPZc=";
-+  };
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      patches
-+      ;
-+    pnpm = pnpm_10;
-+    fetcherVersion = 3;
-+    hash = "sha256-TeoNYkP6rUfqxtnklcl8wLODesbv1kasKviTspVKKWU=";
-   };
+@@ -42,18 +46,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  extraInstallCommands = ''
--    install -m 444 -D ${finalAttrs.contents}/${finalAttrs.pname}.desktop -t $out/share/applications
--    substituteInPlace $out/share/applications/${finalAttrs.pname}.desktop \
--      --replace-fail 'Exec=AppRun' 'Exec=${finalAttrs.pname}'
--    cp -r ${finalAttrs.contents}/usr/share/icons $out/share
--  '';
-+  cargoRoot = "packages/player/src-tauri";
+   cargoRoot = "packages/player/src-tauri";
+ 
++  preBuild = lib.optionals stdenv.hostPlatform.isDarwin ''
++    mkdir -p $TMPDIR/mock_bin
 +
-+  postPatch =
-+    let
-+      tauriConfJson = "${finalAttrs.cargoRoot}/tauri.conf.json";
-+    in
++    # Create a fake `xattr` that simply exits with 0 (success)
++    cat << 'EOF' > $TMPDIR/mock_bin/xattr
++    #!/usr/bin/env bash
++    exit 0
++    EOF
++
++    chmod +x $TMPDIR/mock_bin/xattr
++
++    export PATH="$TMPDIR/mock_bin:$PATH"
++  '';
++
+   postPatch =
+     let
+       tauriConfJson = "${finalAttrs.cargoRoot}/tauri.conf.json";
+     in
+     ''
+       jq '.bundle.createUpdaterArtifacts = false' ${tauriConfJson} | sponge ${tauriConfJson}
 +    ''
-+      jq '.bundle.createUpdaterArtifacts = false' ${tauriConfJson} | sponge ${tauriConfJson}
-+    '';
-+
-+  buildAndTestSubdir = finalAttrs.cargoRoot;
-+
-+  cargoHash = "sha256-bVioujpKUo3q3pNqFwgPRP+kFRZsNXxALDxXbpV0CjY=";
-+
-+  nativeBuildInputs = [
-+    cargo-tauri.hook
-+    jq
-+    moreutils
-+    nodejs_22
-+    pkg-config
-+    pnpmConfigHook
-+    pnpm_10
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    glib-networking
-+    openssl
-+    webkitgtk_4_1
-+  ];
++    # disable Tauri's built-in codesigning
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      jq '.bundle.macOS.signingIdentity = null' ${tauriConfJson} | sponge ${tauriConfJson}
+     '';
  
-+  passthru.updateScript = nix-update-script { };
-   meta = {
-     description = "Streaming music player that finds free music for you";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+   cargoHash = "sha256-bVioujpKUo3q3pNqFwgPRP+kFRZsNXxALDxXbpV0CjY=";
+ 
++  tauriBuildFlags = [ "--verbose" ];
++
+   nativeBuildInputs = [
+     cargo-tauri.hook
+     jq
+@@ -63,7 +87,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pnpmConfigHook
+     pnpm_10
+     wrapGAppsHook4
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     glib-networking
+@@ -77,7 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      homepage = "https://nuclear.js.org/";
      license = lib.licenses.agpl3Plus;
      maintainers = [ lib.maintainers.NotAShelf ];
--    platforms = [ "x86_64-linux" ];
--    mainProgram = "nuclear";
-+    platforms = with lib.platforms; linux ++ darwin;
-+    mainProgram = "nuclear-music-player";
+-    platforms = with lib.platforms; linux ++ darwin;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "nuclear-music-player";
    };
  })
