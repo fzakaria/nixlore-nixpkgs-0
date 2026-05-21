@@ -1,29 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] edhm-ui: 3.0.64 -> 3.0.67
-Date: Thu, 21 May 2026 03:47:56 +0000
-Message-ID: <522458.c4504608002@nixpkgs.nixlore.dev>
-In-Reply-To: <522458@nixpkgs.nixlore.dev>
-References: <522458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghgrab: 1.3.2 -> 2.0.1
+Date: Thu, 21 May 2026 03:52:24 +0000
+Message-ID: <522238.merged.1779335544@nixpkgs.nixlore.dev>
+In-Reply-To: <522238@nixpkgs.nixlore.dev>
+References: <522238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522458#issuecomment-4504608002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522238
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GraysonTinker wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: GraysonTinker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: GraysonTinker is a maintainer of all touched packages on the release-25.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into master as 2b586f67baba3fa635f21838c4a5b2087c38c2b7.
