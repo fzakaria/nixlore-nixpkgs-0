@@ -1,102 +1,59 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] python3Packages.snakemake-logger-plugin-rich: init at 0.4.1
-Date: Thu, 21 May 2026 22:16:55 +0000
-Message-ID: <522808.patch.2e7ebe3578cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] python3Packages.snakemake-interface-logger-plugins: enable tests
+Date: Thu, 21 May 2026 22:16:56 +0000
+Message-ID: <522808.patch.669f01f035e6@nixpkgs.nixlore.dev>
 In-Reply-To: <522808@nixpkgs.nixlore.dev>
 References: <522808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522808/commits/2e7ebe3578cc9fdc24e7b6377ebb081c56724653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522808/commits/669f01f035e675f02530080d98f95606b32a418f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests are now possible since snakemake-logger-plugin-rich is packaged.
+
 Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 ---
- .../snakemake-logger-plugin-rich/default.nix  | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/snakemake-logger-plugin-rich/default.nix
+ .../default.nix                               | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-logger-plugin-rich/default.nix b/pkgs/development/python-modules/snakemake-logger-plugin-rich/default.nix
-new file mode 100644
-index 000000000000..ea76afe73264
---- /dev/null
-+++ b/pkgs/development/python-modules/snakemake-logger-plugin-rich/default.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  hatchling,
-+
-+  # dependencies
-+  pydantic,
-+  rich,
-+  snakemake-interface-executor-plugins,
-+  snakemake-interface-logger-plugins,
+diff --git a/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
+index a5d7a0f4d7a0..9ca3fda0ca1d 100644
+--- a/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
++++ b/pkgs/development/python-modules/snakemake-interface-logger-plugins/default.nix
+@@ -8,6 +8,13 @@
+ 
+   # dependencies
+   snakemake-interface-common,
 +
 +  # tests
 +  pytestCheckHook,
-+  snakemake,
-+  writableTmpDirAsHomeHook,
-+}:
++  snakemake-logger-plugin-rich,
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "snakemake-logger-plugin-rich";
-+  version = "0.4.1";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cademirch";
-+    repo = "snakemake-logger-plugin-rich";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kMjzagM95Td529JU+qIxGStgJGctS08glrFo3CF+Ih8=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    pydantic
-+    rich
-+    snakemake-interface-executor-plugins
-+    snakemake-interface-logger-plugins
-+  ];
-+
-+  pythonImportsCheck = [ "snakemake_logger_plugin_rich" ];
-+
++  # passthru
++  snakemake-interface-logger-plugins,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -33,8 +40,18 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "snakemake_interface_logger_plugins" ];
+ 
+-  # Tests require snakemake-logger-plugin-rich, which is not packaged in nixpkgs
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    snakemake
-+    writableTmpDirAsHomeHook
++    snakemake-logger-plugin-rich
 +  ];
 +
-+  meta = {
-+    description = "Snakemake logger plugin using Rich";
-+    homepage = "https://github.com/cademirch/snakemake-logger-plugin-rich";
-+    changelog = "https://github.com/cademirch/snakemake-logger-plugin-rich/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 151c910895d2..7cc03e56b4f2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18192,6 +18192,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/snakemake-interface-storage-plugins
-       { };
- 
-+  snakemake-logger-plugin-rich =
-+    callPackage ../development/python-modules/snakemake-logger-plugin-rich
-+      { };
++  enabledTestPaths = [ "tests/tests.py" ];
 +
-   snakemake-storage-plugin-fs =
-     callPackage ../development/python-modules/snakemake-storage-plugin-fs
-       { };
++  # Circular dependency with snakemake
+   doCheck = false;
++  passthru.tests.pytest = snakemake-interface-logger-plugins.overridePythonAttrs {
++    doCheck = true;
++  };
+ 
+   meta = {
+     description = "Stable interface for interactions between Snakemake and its logger plugins";
