@@ -1,27 +1,31 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Proteus Qian" <sudaku233@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatzone-desktop: migrate from bundled Electron to packaged
+Subject: [PATCH 9/9] nixos/tests/nuclear: add maintainer
 Date: Thu, 21 May 2026 17:57:45 +0000
-Message-ID: <522724.rc3283302420@nixpkgs.nixlore.dev>
-In-Reply-To: <522724.rc3283048806@nixpkgs.nixlore.dev>
-References: <522724@nixpkgs.nixlore.dev> <522724.rc3283048806@nixpkgs.nixlore.dev>
+Message-ID: <522744.patch.1a29dc621191@nixpkgs.nixlore.dev>
+In-Reply-To: <522744@nixpkgs.nixlore.dev>
+References: <522744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#discussion_r3283302420
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522744/commits/1a29dc621191d21db373a04a6e89236db84be037
+X-GitHub-Login: magic0whi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chatzone-desktop/package.nix b/pkgs/by-name/ch/chatzone-desktop/package.nix
-> @@ -49,15 +50,18 @@ stdenvNoCC.mkDerivation {
-> [...]
-> +    cp "${appimageContents}/app_icon.png" "$out/share/chatzone-desktop/"
-> +    cp -r "${appimageContents}/usr/share/icons" "$out/share"
->  
-> -    wrapProgram $out/bin/chatzone-desktop \
-> -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
-> +    makeWrapper "${electron}/bin/electron" "$out/bin/chatzone-desktop" \
-> +      --add-flags "$out/opt/chatzone-desktop/resources/app.asar" \
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+---
+ nixos/tests/nuclear.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Yeah the last was Electron 38, which was removed fairly recently.
+diff --git a/nixos/tests/nuclear.nix b/nixos/tests/nuclear.nix
+index 50eb7560a6ef..1cd7a340549b 100644
+--- a/nixos/tests/nuclear.nix
++++ b/nixos/tests/nuclear.nix
+@@ -1,6 +1,6 @@
+-{ pkgs, ... }:
++{ pkgs, lib, ... }:
+ {
+-  meta.maintainers = [ ];
++  meta.maintainers = [ lib.maintainers.proteus ];
+ 
+   name = "nuclear";
+ 
