@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icesl: 2.4.1 -> 20261109
-Date: Thu, 21 May 2026 06:32:40 +0000
-Message-ID: <522309.r4334516666@nixpkgs.nixlore.dev>
-In-Reply-To: <522309@nixpkgs.nixlore.dev>
-References: <522309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard-wayland: 0.14.0-unstable-2026-01-19 -> 0.16.2-unstable-2026-05-10
+Date: Thu, 21 May 2026 06:33:23 +0000
+Message-ID: <522403.c4505418388@nixpkgs.nixlore.dev>
+In-Reply-To: <522403@nixpkgs.nixlore.dev>
+References: <522403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522309#pullrequestreview-4334516666
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522403#issuecomment-4505418388
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-if these are just changing from out from under our feet, we prefer some way of pinning these urls (namely via archive.org)
+@NixOS/nixpkgs-merge-bot merge
