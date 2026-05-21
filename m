@@ -1,17 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: bun segfaults in wsl2
-Date: Thu, 21 May 2026 12:54:06 +0000
-Message-ID: <520383.c4508445668@nixpkgs.nixlore.dev>
-In-Reply-To: <520383@nixpkgs.nixlore.dev>
-References: <520383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder: update platform to lib.platforms.linux
+Date: Thu, 21 May 2026 13:30:23 +0000
+Message-ID: <520251.merged.1779370223@nixpkgs.nixlore.dev>
+In-Reply-To: <520251@nixpkgs.nixlore.dev>
+References: <520251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520383#issuecomment-4508445668
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520251
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would pinning bun version for WSL2 only
-
-I'm unsure how this could be achieved. Either, we pin buns version for all users or we would create a `opencode-wsl` version that enables the pin. @superherointj what's your suggestion?
+Merged into master as 559c5616f2eba483263e686b8fc123c36081c14f.
