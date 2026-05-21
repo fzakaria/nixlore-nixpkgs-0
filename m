@@ -1,35 +1,33 @@
 From: "Daniel Minks" <danielminks1230@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add minksd
-Date: Thu, 21 May 2026 22:37:36 +0000
-Message-ID: <522821.patch.fe3cb8a4ee8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] prettier-java: add strictDeps = true and __structuredAttrs = true. Fixes lints NPV-164 and NPV-166.
+Date: Thu, 21 May 2026 22:37:37 +0000
+Message-ID: <522821.patch.3a1ddf308842@nixpkgs.nixlore.dev>
 In-Reply-To: <522821@nixpkgs.nixlore.dev>
 References: <522821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522821/commits/fe3cb8a4ee8aed7eac36f56987134b1edff70cb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522821/commits/3a1ddf30884279b61b658fe5d4baebec0d535acd
 X-GitHub-Login: minksd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pr/prettier-java/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e37ff00cb911..533e86aed730 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18133,6 +18133,12 @@
-     githubId = 20436235;
-     name = "Billy Zaelani Malik";
-   };
-+  minksd = {
-+    email = "danielminks1230@gmail.com";
-+    github = "minksd";
-+    githubId = 157417909;
-+    name = "Daniel Minks";
-+  };
-   mio = {
-     name = "Mio";
-     email = "mio@mio19.uk";
+diff --git a/pkgs/by-name/pr/prettier-java/package.nix b/pkgs/by-name/pr/prettier-java/package.nix
+index 20d3d997a5bd..472a6f35b671 100644
+--- a/pkgs/by-name/pr/prettier-java/package.nix
++++ b/pkgs/by-name/pr/prettier-java/package.nix
+@@ -21,6 +21,10 @@
+       hash = "sha256-Sdd7nE1mgz05W6FF8BSTPbuhcJCnV/rGzrySJSLAT7w=";
+     };
+ 
++    # NPV-164 and NPV-166
++    __structuredAttrs = true;
++    strictDeps = true;
++
+     yarnOfflineCache = fetchYarnDeps {
+       yarnLock = finalAttrs.src + "/yarn.lock";
+       hash = "sha256-Y3QCh9Dv17eROlZB7Fd8z0io7cbgHasBbK+IgrCCWkY=";
