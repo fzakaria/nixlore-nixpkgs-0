@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyscale: 0.3.2 -> 0.4.0
-Date: Thu, 21 May 2026 15:44:16 +0000
-Message-ID: <522651.c4509923633@nixpkgs.nixlore.dev>
-In-Reply-To: <522651@nixpkgs.nixlore.dev>
-References: <522651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scalecodec: 1.2.12 -> 2.0.0a2
+Date: Thu, 21 May 2026 15:44:17 +0000
+Message-ID: <522649.c4509923860@nixpkgs.nixlore.dev>
+In-Reply-To: <522649@nixpkgs.nixlore.dev>
+References: <522649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522651#issuecomment-4509923633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522649#issuecomment-4509923860
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
