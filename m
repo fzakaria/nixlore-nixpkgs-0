@@ -1,15 +1,22 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inventree: 0.23.1 -> 0.23.2
-Date: Thu, 21 May 2026 21:40:21 +0000
-Message-ID: <522484.merged.1779399621@nixpkgs.nixlore.dev>
-In-Reply-To: <522484@nixpkgs.nixlore.dev>
-References: <522484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/immich: fix matplotlib warning in machine-learning; python314Packages.rapidocr: fix compatibility with Immich
+Date: Thu, 21 May 2026 21:42:00 +0000
+Message-ID: <522428.rc3284522769@nixpkgs.nixlore.dev>
+In-Reply-To: <522428.rc3278236922@nixpkgs.nixlore.dev>
+References: <522428@nixpkgs.nixlore.dev> <522428.rc3278236922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522484
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522428#discussion_r3284522769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 421adecc45a4c603167a194374fdad0f8e4bc397.
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -380,6 +380,7 @@ in
+>        MACHINE_LEARNING_WORKERS = "1";
+>        MACHINE_LEARNING_WORKER_TIMEOUT = "120";
+>        MACHINE_LEARNING_CACHE_FOLDER = "/var/cache/immich";
+> +      MPLCONFIGDIR = "/var/cache/immich";
+
+Interesting, but I don't think it is a good idea to hack around and add lazy loading to some distant modules to fix this.
