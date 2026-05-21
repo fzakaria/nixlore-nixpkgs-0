@@ -1,15 +1,15 @@
-From: "turbotimon" <turbotimon@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: drawio: The SUID sandbox helper binary was found ...
-Date: Thu, 21 May 2026 08:56:25 +0000
-Message-ID: <519693.closed.1779353785@nixpkgs.nixlore.dev>
-In-Reply-To: <519693@nixpkgs.nixlore.dev>
-References: <519693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-knots: 29.3.knots20260210 -> 29.3.knots20260508
+Date: Thu, 21 May 2026 10:27:38 +0000
+Message-ID: <519753.c4507215521@nixpkgs.nixlore.dev>
+In-Reply-To: <519753@nixpkgs.nixlore.dev>
+References: <519753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519693
-X-GitHub-Login: turbotimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519753#issuecomment-4507215521
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+the build still fails in the CI
