@@ -1,54 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.apache-beam: 2.72.0 -> 2.73.0
-Date: Thu, 21 May 2026 14:50:49 +0000
-Message-ID: <522684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.apache-beam: 2.72.0 -> 2.73.0
+Date: Thu, 21 May 2026 14:50:50 +0000
+Message-ID: <522684.patch.cd227f34532c@nixpkgs.nixlore.dev>
+In-Reply-To: <522684@nixpkgs.nixlore.dev>
+References: <522684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522684/commits/cd227f34532c0c4dfe6bac453b70a4214cf4bf05
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/apache/beam/compare/v2.72.0...v2.73.0
+
 Changelog: https://github.com/apache/beam/blob/v2.73.0/CHANGES.md
-
-cc @ndl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522684
-base-commit: ad63399eaf80a8ad2e2cf79a0e8b5ca096f1bb3b
+ pkgs/development/python-modules/apache-beam/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
+index 671ae205cea0..d76083747d1c 100644
+--- a/pkgs/development/python-modules/apache-beam/default.nix
++++ b/pkgs/development/python-modules/apache-beam/default.nix
+@@ -66,14 +66,15 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "apache-beam";
+-  version = "2.72.0";
++  version = "2.73.0";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "beam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HlpaKDX/w6g6q8nOB8G83q4/ffgymk/XyTpwYVpbd2U=";
++    hash = "sha256-0xdz4pxyiXYgIe3+Rb+prgVMjWHQnTSFn504mdMD3Xg=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/sdks/python";
+@@ -87,6 +88,7 @@ buildPythonPackage (finalAttrs: {
+   '';
+ 
+   pythonRelaxDeps = [
++    "cryptography"
+     "envoy-data-plane"
+     "httplib2"
+     "jsonpickle"
+@@ -243,6 +245,9 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   disabledTests = [
++    # ConnectionResetError: [Errno 104] Connection reset by peer
++    "test_process_exits_on_unsafe_hard_delete_with_manager"
++
+     # importlib.metadata.PackageNotFoundError: No package metadata was found for pip
+     "test_populate_requirements_cache_uses_find_links"
+ 
