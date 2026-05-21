@@ -1,74 +1,50 @@
-From: "Nidhish Chauhan" <solemnsquire@gmail.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluemoon: init at 2.15
-Date: Thu, 21 May 2026 13:23:21 +0000
-Message-ID: <522654.patch.b31abe3fd302@nixpkgs.nixlore.dev>
-In-Reply-To: <522654@nixpkgs.nixlore.dev>
-References: <522654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_24: 24.15.0 -> 24.16.0
+Date: Thu, 21 May 2026 13:25:03 +0000
+Message-ID: <522655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522654/commits/b31abe3fd302830ca7b2a47e0b855f825423b20e
-X-GitHub-Login: yet-another-npc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522655
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bluemoon/package.nix | 49 ++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/bl/bluemoon/package.nix
+https://github.com/nodejs/node/releases/tag/v24.16.0
 
-diff --git a/pkgs/by-name/bl/bluemoon/package.nix b/pkgs/by-name/bl/bluemoon/package.nix
-new file mode 100644
-index 000000000000..49e722342790
---- /dev/null
-+++ b/pkgs/by-name/bl/bluemoon/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  ncurses,
-+  asciidoctor,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bluemoon";
-+  version = "2.15";
-+
-+  src = fetchFromGitLab {
-+    owner = "esr";
-+    repo = "bluemoon";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3CNeiA7K8JkBXTYzq787QgVHfVvYXZ/0uRqVCZ5mMZo=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-+  nativeBuildInputs = [ asciidoctor ];
-+
-+  buildInputs = [ ncurses ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  preInstall = ''
-+    make bluemoon.6
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Ncurses based solitaire TUI card game";
-+    homepage = "https://gitlab.com/esr/bluemoon";
-+    mainProgram = "bluemoon";
-+    license = lib.licenses.bsd2;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ castorNova2 ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522655
+base-commit: 9251797ce5e200e18ca7dcbabc7e6ca460d47e73
