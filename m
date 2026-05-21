@@ -1,28 +1,19 @@
-From: "magic0whi" <magic0whi@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bind: add `domains` option for declarative DNS zone generation
-Date: Thu, 21 May 2026 14:44:31 +0000
-Message-ID: <522500.c4509388096@nixpkgs.nixlore.dev>
-In-Reply-To: <522500@nixpkgs.nixlore.dev>
-References: <522500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t-lang: init at 0.3.1
+Date: Thu, 21 May 2026 14:46:39 +0000
+Message-ID: <522457.r4337950379@nixpkgs.nixlore.dev>
+In-Reply-To: <522457@nixpkgs.nixlore.dev>
+References: <522457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522500#issuecomment-4509388096
-X-GitHub-Login: magic0whi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522457#pullrequestreview-4337950379
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+No changes from the previous PR, which has already been approved by 2 reviewers, including one committer.
 
-Command: `nixpkgs-review pr 522500`
-Commit: `45ffbb8c5556c7c54f7e2ac0258ac81fced679e8`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
