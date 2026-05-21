@@ -1,24 +1,15 @@
-From: "MichailiK" <MichailiK@users.noreply.github.com>
+From: "plaflamme" <plaflamme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/fonts: add Noto CJK to default fonts
-Date: Thu, 21 May 2026 21:27:09 +0000
-Message-ID: <521738.r4340891964@nixpkgs.nixlore.dev>
-In-Reply-To: <521738@nixpkgs.nixlore.dev>
-References: <521738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ustreamer: make available as python package
+Date: Thu, 21 May 2026 21:52:43 +0000
+Message-ID: <521619.c4513075381@nixpkgs.nixlore.dev>
+In-Reply-To: <521619@nixpkgs.nixlore.dev>
+References: <521619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521738#pullrequestreview-4340891964
-X-GitHub-Login: MichailiK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521619#issuecomment-4513075381
+X-GitHub-Login: plaflamme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Once merged, the following PRs should be reverted:
-
-- #490243
-- #492617
-
-This PR also fixes #463615
-
-Reviewed-by: MichailiK <MichailiK@users.noreply.github.com>
+@natsukium please let me know if this can get merged eventually or if it requires some additional work. Tests perhaps?
