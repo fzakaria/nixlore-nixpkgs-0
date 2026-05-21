@@ -1,63 +1,87 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chocolatey: init at 2.7.2
-Date: Thu, 21 May 2026 19:38:59 +0000
-Message-ID: <522770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chocolatey: init at 2.7.2
+Date: Thu, 21 May 2026 19:39:00 +0000
+Message-ID: <522770.patch.5c048dcd2f5a@nixpkgs.nixlore.dev>
+In-Reply-To: <522770@nixpkgs.nixlore.dev>
+References: <522770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522770/commits/5c048dcd2f5a2637d120bb929a6ffa5b87f651f6
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Chocolatey as a new package.
-
-Chocolatey is packaged from the upstream release tarball and wrapped with Mono. Since Chocolatey expects a writable install directory, the wrapper copies the bundled CLI to a per-user cache directory before execution.
-
-Validated locally:
-
-- `nix build .#chocolatey .#chocolatey.tests.version --print-build-logs`
-- `nix eval --impure --expr 'let pkgs = import ./. { config.allowUnfree = true; }; in pkgs.chocolatey.updateScript'`
-- `printf '\n' | nix-shell maintainers/scripts/update.nix --argstr package chocolatey`
-- `./ci/nixpkgs-vet.sh master https://github.com/NixOS/nixpkgs.git`
-
-**Validation status at the current head:** the earlier `nixpkgs-review-gha` run(s) [26280086350](https://github.com/caniko/nixpkgs-review-gha/actions/runs/26280086350) still conclude `success`, but each of those runs now exposes zero artifacts — the report artifact expired and was removed (`GitHub artifact ... has expired or been removed`, HTTP 410) — so its `Commit:` line can no longer be re-verified against the current head. Fresh dispatches at the current head through `caniko/nixpkgs-review-gha` have not produced a replacement report: remote evaluation (`--eval github`) fails on the same expired NixOS/nixpkgs CI artifact, and `--eval local` runs are cancelled by a runner shutdown signal a few minutes into `nix-eval-jobs`, before `nixpkgs-review` writes anything (`##[error]The runner has received a shutdown signal.`). `x86_64-darwin` is also no longer evaluable: nixpkgs 26.11 dropped that platform (`error: Nixpkgs 26.11 has dropped support for x86_64-darwin.`).  This paragraph will be replaced once a run yields a report whose `Commit:` equals the current head.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-> **Disclosure:** this description was revised with AI assistance (tool: OpenCode, model: MiMo) as part of a template and evidence audit. Checklist items are checked only where a linked `nixpkgs-review-gha` report at the current head verifies them. The `automation/AI policy` item is deliberately left unchecked because the branch carries only a `Co-authored-by:` trailer, which the policy explicitly says does not satisfy it — a valid `Assisted-by:` trailer would require rewriting history.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522770
-base-commit: 81371ab13f98962d81d6d9917f9d442ae5b08bea
+ pkgs/by-name/ch/chocolatey/package.nix | 62 ++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chocolatey/package.nix
+
+diff --git a/pkgs/by-name/ch/chocolatey/package.nix b/pkgs/by-name/ch/chocolatey/package.nix
+new file mode 100644
+index 000000000000..2ed71059a89c
+--- /dev/null
++++ b/pkgs/by-name/ch/chocolatey/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  coreutils,
++  fetchurl,
++  makeWrapper,
++  mono,
++  testers,
++  chocolatey,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "chocolatey";
++  version = "2.7.2";
++
++  src = fetchurl {
++    url = "https://github.com/chocolatey/choco/releases/download/${finalAttrs.version}/chocolatey.v${finalAttrs.version}.tar.gz";
++    hash = "sha256-x29mz/qyQqWb3PaciOBb9MjWQw9OX5yfXEXZdz/1v3s=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontStrip = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/chocolatey
++    cp -r . $out/share/chocolatey
++    makeWrapper ${lib.getExe mono} $out/bin/choco \
++      --prefix PATH : ${lib.makeBinPath [ coreutils ]} \
++      --run 'runtimeDir="''${CHOCOLATEY_NIX_STATE:-''${XDG_CACHE_HOME:-$HOME/.cache}/chocolatey-nix/${finalAttrs.version}}"' \
++      --run 'if [ ! -e "$runtimeDir/choco.exe" ]; then rm -rf "$runtimeDir"; mkdir -p "$runtimeDir"; cp -R '"$out"'/share/chocolatey/. "$runtimeDir/"; chmod -R u+w "$runtimeDir"; fi' \
++      --run 'cd "$runtimeDir"' \
++      --add-flags "choco.exe"
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    tests.version = testers.testVersion {
++      package = chocolatey;
++      command = "HOME=$(mktemp -d) choco --version";
++      version = finalAttrs.version;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Package manager for Windows";
++    homepage = "https://chocolatey.org/";
++    changelog = "https://github.com/chocolatey/choco/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ caniko ];
++    mainProgram = "choco";
++    inherit (mono.meta) platforms;
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++  };
++})
