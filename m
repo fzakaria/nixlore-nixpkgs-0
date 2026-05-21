@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JPHutchins" <JPHutchins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_musescore:_4.6.5_=E2=86=92_4.7.0?=
-Date: Wed, 20 May 2026 23:36:48 +0000
-Message-ID: <520710.merged.1779320208@nixpkgs.nixlore.dev>
-In-Reply-To: <520710@nixpkgs.nixlore.dev>
-References: <520710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.smpclient: 6.0.0 -> 7.0.1
+Date: Thu, 21 May 2026 01:07:07 +0000
+Message-ID: <520696.c4503892616@nixpkgs.nixlore.dev>
+In-Reply-To: <520696@nixpkgs.nixlore.dev>
+References: <520696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520710
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520696#issuecomment-4503892616
+X-GitHub-Login: JPHutchins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bcc7ef31aae6b81ee4c54bdaebe6cc067af6c95.
+That's really nice. I asked because I think I've been doing it wrong, thanks!
