@@ -1,53 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olivetin-3k: 3000.11.3 -> 3000.12.0
-Date: Thu, 21 May 2026 07:45:02 +0000
-Message-ID: <522529.patch.93d31acbf1ce@nixpkgs.nixlore.dev>
-In-Reply-To: <522529@nixpkgs.nixlore.dev>
-References: <522529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] drupal: 11.2.11 -> 11.2.12
+Date: Thu, 21 May 2026 07:46:26 +0000
+Message-ID: <522451.merged.1779349586@nixpkgs.nixlore.dev>
+In-Reply-To: <522451@nixpkgs.nixlore.dev>
+References: <522451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522529/commits/93d31acbf1cebb6aa9dd8d6702e0443dbe8b765d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522451
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/olivetin/3k.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ol/olivetin/3k.nix b/pkgs/by-name/ol/olivetin/3k.nix
-index fe8023a74651..d5a1112efc96 100644
---- a/pkgs/by-name/ol/olivetin/3k.nix
-+++ b/pkgs/by-name/ol/olivetin/3k.nix
-@@ -16,18 +16,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "olivetin";
--  version = "3000.11.3";
-+  version = "3000.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "OliveTin";
-     repo = "OliveTin";
-     tag = finalAttrs.version;
--    hash = "sha256-GSCqtekFj0c2TPSygRiUAfSMQAyPbfuR0dxAGQ/Rghw=";
-+    hash = "sha256-xMtvxsDWt9Dpf01rzMxivAL76TVdl1QKs6sz03XeP70=";
-   };
- 
-   modRoot = "service";
- 
--  vendorHash = "sha256-iH9tgw4KSER/xIPOIontSQLWrI4ORayRjyHsT1HU0m8=";
-+  vendorHash = "sha256-8oWvOeRgmbknd3iOMngAK914ut+230cr7pkw6hF/9Hc=";
- 
-   subPackages = [ "." ];
- 
-@@ -82,7 +82,7 @@ buildGoModule (finalAttrs: {
-     pname = "olivetin-webui";
-     inherit (finalAttrs) version src;
- 
--    npmDepsHash = "sha256-vrvwy96wtXxt0JJDs8YG0Lm3kpVRoJ2Qmu8nlggH6qc=";
-+    npmDepsHash = "sha256-Z9ovQRqKFWqp52xDUHvrWMHO9qDWJf9CqoXwlcfnnTU=";
- 
-     sourceRoot = "${finalAttrs.src.name}/frontend";
- 
+Merged into release-25.11 as f28a5cbbf8593fa260ef8cb2488d03c5dff23be8.
