@@ -1,27 +1,15 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
-Date: Thu, 21 May 2026 21:43:15 +0000
-Message-ID: <522126.rc3284527551@nixpkgs.nixlore.dev>
-In-Reply-To: <522126.rc3276635531@nixpkgs.nixlore.dev>
-References: <522126@nixpkgs.nixlore.dev> <522126.rc3276635531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.43.1.10611-1e34174b1 -> 1.43.2.10687-563d026ea
+Date: Thu, 21 May 2026 21:51:38 +0000
+Message-ID: <522162.merged.1779400298@nixpkgs.nixlore.dev>
+In-Reply-To: <522162@nixpkgs.nixlore.dev>
+References: <522162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#discussion_r3284527551
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522162
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/ethercat/kernel-module.nix b/pkgs/by-name/et/ethercat/kernel-module.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    # Including unsupported and ancient versions here just
-> +    # in case some unfortunate soul needs such a kernel since
-> +    # this industry has severe issues with legacy stuff.
-> +    "3.10"
-> +    "3.12"
-> +    "3.14"
-> +    "3.16"
-> +    "4.4"
-
-actually nvm, systemd 259 needs 5.10
+Merged into master as d20c6dc2a19a4e6c5683d7990ec84a9dfc420243.
