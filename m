@@ -1,52 +1,43 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.conda: 26.1.0 -> 26.5.0
-Date: Thu, 21 May 2026 19:22:01 +0000
-Message-ID: <522767.patch.7063c12f4f25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.conda-libmamba-solver: 25.11.0 -> 26.4.2
+Date: Thu, 21 May 2026 19:22:02 +0000
+Message-ID: <522767.patch.7c21402d9ac9@nixpkgs.nixlore.dev>
 In-Reply-To: <522767@nixpkgs.nixlore.dev>
 References: <522767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522767/commits/7063c12f4f2565049d065c2348a188510a27467a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522767/commits/7c21402d9ac902ab4eb9738cf41396de333d0ae6
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/conda/conda/blob/main/CHANGELOG.md
+changelog: https://github.com/conda/conda-libmamba-solver/blob/26.4.2/CHANGELOG.md
 
-diff: https://github.com/conda/conda/compare/26.1.1...26.5.0
+diff: https://github.com/conda/conda-libmamba-solver/compare/25.11.0...26.4.2
 ---
- pkgs/development/python-modules/conda/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/conda-libmamba-solver/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
-index dce5a4cf2458..0173ce5552e5 100644
---- a/pkgs/development/python-modules/conda/default.nix
-+++ b/pkgs/development/python-modules/conda/default.nix
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/development/python-modules/conda-libmamba-solver/default.nix b/pkgs/development/python-modules/conda-libmamba-solver/default.nix
+index 7220bb94f1aa..7c58c473dded 100644
+--- a/pkgs/development/python-modules/conda-libmamba-solver/default.nix
++++ b/pkgs/development/python-modules/conda-libmamba-solver/default.nix
+@@ -12,7 +12,7 @@
+ }:
  buildPythonPackage rec {
-   __structuredAttrs = true;
-   pname = "conda";
--  version = "26.1.0";
-+  version = "26.5.0";
+   pname = "conda-libmamba-solver";
+-  version = "25.11.0";
++  version = "26.4.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "conda";
-     repo = "conda";
+     repo = "conda-libmamba-solver";
      tag = version;
--    hash = "sha256-u3xxaSNfPocAjzvzEhKNijsa2lR4xiMSpWHP4MTnBzQ=";
-+    hash = "sha256-x6p9CaityAO8NYiKLGUbu3Lk5C/mVmMmdqP4OpfSkNs=";
+-    hash = "sha256-t4mwQ9nsduicT1sL1TQLbuCoS4r7K/GaXyBFOO+3/m8=";
++    hash = "sha256-8+BIUQp2tg50P0UDjzBvywg8/mDelDYMtp/ejEcMH20=";
    };
  
    build-system = [
-@@ -44,6 +44,8 @@ buildPythonPackage rec {
-     hatch-vcs
-   ];
- 
-+  pythonRelaxDeps = [ "ruamel-yaml" ];
-+
-   dependencies = [
-     archspec
-     conda-libmamba-solver
