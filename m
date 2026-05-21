@@ -1,30 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exegol: relax cryptography
-Date: Thu, 21 May 2026 09:40:29 +0000
-Message-ID: <522594.patch.141dde132f42@nixpkgs.nixlore.dev>
-In-Reply-To: <522594@nixpkgs.nixlore.dev>
-References: <522594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.51
+Date: Thu, 21 May 2026 09:41:33 +0000
+Message-ID: <522591.c4506839938@nixpkgs.nixlore.dev>
+In-Reply-To: <522591@nixpkgs.nixlore.dev>
+References: <522591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522594/commits/141dde132f42c07618b026544a9ef608eae4cbbd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522591#issuecomment-4506839938
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exegol/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
-index fa6a966b59be..4a315fd84622 100644
---- a/pkgs/by-name/ex/exegol/package.nix
-+++ b/pkgs/by-name/ex/exegol/package.nix
-@@ -21,6 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonRelaxDeps = [
-     "argcomplete"
-+    "cryptography"
-     "requests"
-     "rich"
-     "supabase"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522591`
+Commit: `3006953be86e8a06f7ca69f1fef60c3eec790d4d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- github-copilot-cli
