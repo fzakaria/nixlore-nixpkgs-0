@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muffet: 2.11.3 -> 2.11.4
-Date: Thu, 21 May 2026 18:06:05 +0000
-Message-ID: <522746.patch.cbe1752727e6@nixpkgs.nixlore.dev>
-In-Reply-To: <522746@nixpkgs.nixlore.dev>
-References: <522746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovmf: refactor variants into package set
+Date: Thu, 21 May 2026 18:07:20 +0000
+Message-ID: <522698.rc3283357402@nixpkgs.nixlore.dev>
+In-Reply-To: <522698.rc3283260896@nixpkgs.nixlore.dev>
+References: <522698@nixpkgs.nixlore.dev> <522698.rc3283260896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522746/commits/cbe1752727e6b1d1830197bddd843c733e8c0414
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698#discussion_r3283357402
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/muffet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/virtualization/ovmf/generic.nix b/pkgs/applications/virtualization/ovmf/generic.nix
+> @@ -1,83 +1,86 @@
+> [...]
+> -  inherit (platformSpecific.${cpuName}) msVarsArgs;
+> -
+> -  version = lib.getVersion edk2;
+> -
+> +  msVarsArgs = msVarsArgsByCpu.${cpuName} or null;
+> +  # Whether to create an nvram variables template
+> +  # which includes the MSFT secure boot keys
+> +  msVarsTemplate = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
 
-diff --git a/pkgs/by-name/mu/muffet/package.nix b/pkgs/by-name/mu/muffet/package.nix
-index 0c8cec3317a2..3fc4f08fc6b9 100644
---- a/pkgs/by-name/mu/muffet/package.nix
-+++ b/pkgs/by-name/mu/muffet/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "muffet";
--  version = "2.11.3";
-+  version = "2.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "raviqqe";
-     repo = "muffet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c/ionFvWOPZ/MFNos/Q0KdlFH9qlOeAXldQZljaEF8k=";
-+    hash = "sha256-xczs3H1Jcr+WH8SCOhXRZx7Aft2BNpI+Kg4He8YEVVA=";
-   };
- 
--  vendorHash = "sha256-ZTPaNeozhbl6FReJowzVHDcSGLCXdt8e3UEW69lFx88=";
-+  vendorHash = "sha256-94ytPGPbpXADIyDl28wWU2KmtwT17GyQFUe/bUc4RkA=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Hm maybe I'm missing something. `supportsMsVars` is new in this PR and I only see it consumed for an assert?
+
+Currently, I build OVMF like this:
+```nix
+  OVMFFull =
+    (pkgs.OVMFFull.override {
+      # we don't need any of this machinery, with QEMU_PV_VARS and json varstore
+      msVarsTemplate = false;
+      # this enables SMM_REQUIRE which not only requires SMM, it /requires/ pflash var storage
+      # aka, SMM_REQUIRE when used with QEMU_PV_VARS is basically an invalid configuration
+      systemManagementModeRequired = false;
+    }).overrideAttrs
+      (old: {
+        buildFlags = old.buildFlags ++ [ "-D QEMU_PV_VARS=TRUE" ];
+      });
+```
