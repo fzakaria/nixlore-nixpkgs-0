@@ -1,37 +1,30 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3packages.braintree: 4.41.0 -> 4.43.0
-Date: Thu, 21 May 2026 22:01:47 +0000
-Message-ID: <520215.rc3284603049@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2026 22:02:33 +0000
+Message-ID: <520215.rc3284606642@nixpkgs.nixlore.dev>
 In-Reply-To: <520215.patch.fab38f96a88a@nixpkgs.nixlore.dev>
 References: <520215@nixpkgs.nixlore.dev> <520215.patch.fab38f96a88a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520215#discussion_r3284603049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520215#discussion_r3284606642
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
-> @@ -27,17 +31,21 @@ buildPythonPackage rec {
+> @@ -7,18 +7,22 @@
 > [...]
-> +  disabledTestPaths = [ "tests/integration" ];
+> -    rev = version;
+> -    hash = "sha256-5rTYRzlx/XueL6vF0/kM73bgN/QjvM55ZSLIWNI8YiQ=";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-4qLi6MplXaIT8+Us3Yb9fTph74XntagBNzyS//4K5Fk=";
+>    };
+>  
+> +  strictDeps = true;
 > +
-> +  # However, we should still run test_credentials_parser.py.
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    pytest tests/unit tests/integration/test_credentials_parser.py
-> +    runHook postCheck
-> +  '';
-
-Reason why this broke in the first place: pytest 9 changed how overlapping paths passed to `pytest` are interpreted, see https://docs.pytest.org/en/stable/changelog.html#removals-and-backward-incompatible-breaking-changes.
 
 ```suggestion
-  # Most integration tests require a running Braintree gateway.
-  enabledTestPaths = [
-    "tests/unit"
-    "tests/integration/test_credentials_parser.py"
-  ];
 ```
 
-`enabledTestPaths` should work just fine taking the new pytest 9 behavior into account, no need for a custom `checkPhase`.
+`strictDeps = true;` is the default for Python packages.
