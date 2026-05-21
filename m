@@ -1,48 +1,45 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "Timon" <me@timon.zip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graphite: 0-unstable-2026-05-02 -> 0-unstable-2026-05-17
-Date: Thu, 21 May 2026 16:22:08 +0000
-Message-ID: <522711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graphite: fix update script
+Date: Thu, 21 May 2026 16:22:09 +0000
+Message-ID: <522711.patch.0113170d5e75@nixpkgs.nixlore.dev>
+In-Reply-To: <522711@nixpkgs.nixlore.dev>
+References: <522711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522711/commits/0113170d5e755099c741e7d8939f4079b7c9fa42
 X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522711
-base-commit: 0916126a81e35d85ca8f5d6024a51356e6263da7
+ pkgs/by-name/gr/graphite/update.nu | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gr/graphite/update.nu b/pkgs/by-name/gr/graphite/update.nu
+index 816acbe71f41..b4d8e4667dd4 100755
+--- a/pkgs/by-name/gr/graphite/update.nu
++++ b/pkgs/by-name/gr/graphite/update.nu
+@@ -4,11 +4,18 @@
+ ^nix-update graphite --version=branch --version-regex '(0-unstable-.*)'
+ 
+ let pkg = "./pkgs/by-name/gr/graphite/package.nix"
+-let rev = (open $pkg | lines | where ($it | str contains 'rev = "') | first | str trim | parse 'rev = "{rev}";' | get 0.rev)
+-let meta = (http get $"https://raw.githubusercontent.com/GraphiteEditor/Graphite/($rev)/.branding" | lines)
+-let branding_rev = ($meta | get 0 | path basename | str replace ".tar.gz" "")
+-let branding_hash = (^nix hash convert --to sri --hash-algo sha256 ($meta | get 1) | str trim)
++let rev = open $pkg | lines | where ($it | str contains 'rev = "') | first | str trim | parse 'rev = "{rev}";' | get 0.rev
++
++let shader_url = $"https://raw.githubusercontent.com/timon-schelling/graphite-artifacts/refs/heads/main/rev/($rev)/raster_nodes_shaders_entrypoint.wgsl"
++let shader_hash = ^nix store prefetch-file --hash-type sha256 $shader_url --json | from json | get hash
++
++let branding = http get $"https://raw.githubusercontent.com/GraphiteEditor/Graphite/($rev)/.branding" | lines
++let branding_url = $branding | get 0
++let branding_rev = $branding_url | path basename | str replace ".tar.gz" ""
++let branding_hash = ^nix store prefetch-file --hash-type sha256 --unpack $branding_url --json | from json | get hash
++
+ open $pkg
++| str replace --regex 'shaderHash = "[^"]*"' $'shaderHash = "($shader_hash)"'
+ | str replace --regex 'brandingRev = "[^"]*"' $'brandingRev = "($branding_rev)"'
+ | str replace --regex 'brandingHash = "[^"]*"' $'brandingHash = "($branding_hash)"'
+ | save --force $pkg
