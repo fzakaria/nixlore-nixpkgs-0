@@ -1,53 +1,37 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] pdns: 4.9.14 -> 4.9.15
-Date: Thu, 21 May 2026 10:00:58 +0000
-Message-ID: <522602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns: 4.9.14 -> 4.9.15
+Date: Thu, 21 May 2026 10:00:59 +0000
+Message-ID: <522602.patch.99f1e5d31f8e@nixpkgs.nixlore.dev>
+In-Reply-To: <522602@nixpkgs.nixlore.dev>
+References: <522602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522602/commits/99f1e5d31f8e5c43aeabafb84fd41b33f6f6b105
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Manual "backport" of #522407.
-
-https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2026-06.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: Other version than in unstable
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522602
-base-commit: f28a5cbbf8593fa260ef8cb2488d03c5dff23be8
+ pkgs/by-name/pd/pdns/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pd/pdns/package.nix b/pkgs/by-name/pd/pdns/package.nix
+index 4766a32b6a61..429f9c2c5ce5 100644
+--- a/pkgs/by-name/pd/pdns/package.nix
++++ b/pkgs/by-name/pd/pdns/package.nix
+@@ -24,11 +24,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdns";
+-  version = "4.9.14";
++  version = "4.9.15";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-4l9Qmv6Sx2HU6SUBl2TNXZ0W3zl7zzubmfhpVdvRN74=";
++    hash = "sha256-c/txmcNrLP266EtyxNdcoTSyQTPQm8Fv8i/ULGkgEX4=";
+   };
+   # redact configure flags from version output to reduce closure size
+   patches = [ ./version.patch ];
