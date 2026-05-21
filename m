@@ -1,64 +1,178 @@
 From: "Darkone Linux" <darkone@darkone.yt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] unidecode: init at 0.5.0
-Date: Thu, 21 May 2026 18:32:43 +0000
-Message-ID: <522751.patch.ebd692d9d57c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] geneweb: init at 7.1.0-beta2-unstable-2026-05-20
+Date: Thu, 21 May 2026 18:32:44 +0000
+Message-ID: <522751.patch.fd90f59cc023@nixpkgs.nixlore.dev>
 In-Reply-To: <522751@nixpkgs.nixlore.dev>
 References: <522751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522751/commits/ebd692d9d57c893b5bebc34347eff6ca84cbbe28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522751/commits/fd90f59cc023075c5dc56c06ade8fd5dcb50a4c7
 X-GitHub-Login: darkone-linux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/unidecode/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/unidecode/default.nix
+ pkgs/by-name/ge/geneweb/package.nix | 153 ++++++++++++++++++++++++++++
+ 1 file changed, 153 insertions(+)
+ create mode 100644 pkgs/by-name/ge/geneweb/package.nix
 
-diff --git a/pkgs/development/ocaml-modules/unidecode/default.nix b/pkgs/development/ocaml-modules/unidecode/default.nix
+diff --git a/pkgs/by-name/ge/geneweb/package.nix b/pkgs/by-name/ge/geneweb/package.nix
 new file mode 100644
-index 000000000000..b6189a1dcd5e
+index 000000000000..cc0dd50c6ce5
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/unidecode/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/by-name/ge/geneweb/package.nix
+@@ -0,0 +1,153 @@
 +{
-+  buildDunePackage,
-+  fetchFromGitHub,
 +  lib,
++  fetchFromGitHub,
++  nixosTests,
++  brotli,
++  not-ocamlfind,
++  ocamlPackages,
 +}:
 +
-+buildDunePackage {
-+  pname = "unidecode";
-+  version = "0.5.0";
++let
++  inherit (ocamlPackages)
++    buildDunePackage
++    ancient
++    benchmark
++    calendars
++    camlp-streams
++    camlp5
++    cmdliner
++    cppo
++    decompress
++    digestif
++    dune-site
++    fmt
++    jingoo
++    logs
++    logs-syslog
++    markup
++    ounit
++    pcre2
++    pp_loc
++    ppx_blob
++    ppx_deriving
++    ppx_import
++    ptime
++    re
++    stdlib-shims
++    unidecode
++    uri
++    uucp
++    uunf
++    uutf
++    yojson
++    zarith
++    ;
 +
++  version = "7.1.0-beta2-unstable-2026-05-20";
 +  src = fetchFromGitHub {
 +    owner = "geneweb";
-+    repo = "unidecode";
-+    rev = "v0.5.0";
-+    hash = "sha256-lz58gNITK9IG44pvoIVaMBt21mjDXA2avaL8Wmp/z8s=";
++    repo = "geneweb";
++    rev = "3e660222f8083a12fc0da725a3ee46840e9d498f";
++    hash = "sha256-jDWioFdKPasXyqBTOgMpAlbn3QdKiK8wdKuGZgXNG9k=";
 +  };
 +
-+  meta = with lib; {
-+    description = "Unicode transliteration library";
-+    homepage = "https://github.com/geneweb/unidecode";
-+    license = licenses.lgpl21Only;
-+    platforms = platforms.linux ++ platforms.darwin;
++  commonMeta = {
++    homepage = "https://geneweb.org";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 +    maintainers = [ lib.maintainers.darkone ];
 +  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 08141f0afdd9..10fb83f90d55 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -2197,6 +2197,8 @@ let
- 
-         ulex = callPackage ../development/ocaml-modules/ulex { };
- 
-+        unidecode = callPackage ../development/ocaml-modules/unidecode { };
 +
-         unionFind = callPackage ../development/ocaml-modules/unionFind { };
- 
-         unisim_archisec = callPackage ../development/ocaml-modules/unisim_archisec { };
++  geneweb-compat = buildDunePackage {
++    pname = "geneweb-compat";
++    inherit src version;
++
++    meta = commonMeta // {
++      description = "Internal compatibility library for GeneWeb";
++    };
++  };
++
++  geneweb-http = buildDunePackage {
++    pname = "geneweb-http";
++    inherit src version;
++
++    buildInputs = [
++      geneweb-compat
++      camlp-streams
++      logs
++      fmt
++    ];
++
++    meta = commonMeta // {
++      description = "Internal HTTP library for GeneWeb";
++    };
++  };
++
++in
++buildDunePackage {
++  pname = "geneweb";
++  inherit version src;
++
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    brotli
++    camlp5
++    cppo
++    not-ocamlfind
++  ];
++
++  buildInputs = [
++
++    # Internal workspace libs
++    geneweb-compat
++    geneweb-http
++
++    # External dependencies
++    ancient
++    benchmark
++    calendars
++    camlp-streams
++    camlp5
++    cmdliner
++    decompress
++    digestif
++    dune-site
++    fmt
++    jingoo
++    logs
++    logs-syslog
++    markup
++    ounit
++    pcre2
++    pp_loc
++    ppx_blob
++    ppx_deriving
++    ppx_import
++    ptime
++    re
++    stdlib-shims
++    unidecode
++    uri
++    uucp
++    uunf
++    uutf
++    yojson
++    zarith
++  ];
++
++  doCheck = false;
++
++  passthru.tests = {
++    inherit (nixosTests) geneweb;
++  };
++
++  meta = commonMeta // {
++    description = "Open source genealogy software with a web interface";
++    longDescription = ''
++      GeneWeb is an open source genealogy software written in OCaml.
++      It comes with a Web interface and can be used off-line or as a Web service.
++    '';
++    mainProgram = "gwd";
++  };
++}
