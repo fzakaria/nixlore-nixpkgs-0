@@ -1,34 +1,29 @@
-From: "Georgy Charkseliani" <giordano2407@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdupes: fix non-deterministic Darwin build
-Date: Thu, 21 May 2026 18:19:48 +0000
-Message-ID: <522749.patch.f328a8e92116@nixpkgs.nixlore.dev>
-In-Reply-To: <522749@nixpkgs.nixlore.dev>
-References: <522749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] complgen: 0.10.0 -> 0.10.1
+Date: Thu, 21 May 2026 18:21:20 +0000
+Message-ID: <522676.c4511372280@nixpkgs.nixlore.dev>
+In-Reply-To: <522676@nixpkgs.nixlore.dev>
+References: <522676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522749/commits/f328a8e921161eed6ac30cde99bbc57f6c3bdd7b
-X-GitHub-Login: ultrasaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522676#issuecomment-4511372280
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable Mach-O UUID generation on Darwin so repeated builds produce identical binaries.
+@Hythera wants to merge this PR.
 
-Assisted-by: OpenCode (openai/gpt-5.5)
----
- pkgs/by-name/jd/jdupes/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/jd/jdupes/package.nix b/pkgs/by-name/jd/jdupes/package.nix
-index 102dd142399a..ead415792c01 100644
---- a/pkgs/by-name/jd/jdupes/package.nix
-+++ b/pkgs/by-name/jd/jdupes/package.nix
-@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontConfigure = true;
- 
-+  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-no_uuid";
-+
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
-     # don't link with ../libjodycode
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
