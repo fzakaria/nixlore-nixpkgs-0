@@ -1,109 +1,99 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] python3Packages.snakemake-storage-plugin-http: init at 0.3.1
-Date: Thu, 21 May 2026 22:16:43 +0000
-Message-ID: <522808.patch.e57b8ad67ad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] python3Packages.snakemake-executor-plugin-cluster-generic: cleanup
+Date: Thu, 21 May 2026 22:16:44 +0000
+Message-ID: <522808.patch.53998a58291b@nixpkgs.nixlore.dev>
 In-Reply-To: <522808@nixpkgs.nixlore.dev>
 References: <522808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522808/commits/e57b8ad67ad400977d787b715eb392871b184f66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522808/commits/53998a58291b90e282cadcfc495dbee3574c193a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../snakemake-storage-plugin-http/default.nix | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/snakemake-storage-plugin-http/default.nix
+ .../default.nix                               | 47 ++++++++++++++++---
+ 1 file changed, 40 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-http/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-http/default.nix
-new file mode 100644
-index 000000000000..8b36587e5dfb
---- /dev/null
-+++ b/pkgs/development/python-modules/snakemake-storage-plugin-http/default.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/snakemake-executor-plugin-cluster-generic/default.nix b/pkgs/development/python-modules/snakemake-executor-plugin-cluster-generic/default.nix
+index 4dab4726cc1b..660b4db7bfac 100644
+--- a/pkgs/development/python-modules/snakemake-executor-plugin-cluster-generic/default.nix
++++ b/pkgs/development/python-modules/snakemake-executor-plugin-cluster-generic/default.nix
+@@ -2,36 +2,69 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
 +
 +  # build-system
-+  poetry-core,
+   poetry-core,
+-  snakemake-interface-executor-plugins,
 +
 +  # dependencies
-+  requests,
-+  requests-oauthlib,
-+  snakemake-interface-common,
-+  snakemake-interface-storage-plugins,
+   snakemake-interface-common,
++  snakemake-interface-executor-plugins,
 +
 +  # tests
 +  pytestCheckHook,
 +  snakemake,
-+}:
-+
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "snakemake-storage-plugin-http";
-+  version = "0.3.1";
-+  pyproject = true;
+   pname = "snakemake-executor-plugin-cluster-generic";
+   version = "1.0.9";
+   pyproject = true;
 +  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "snakemake";
-+    repo = "snakemake-storage-plugin-http";
+ 
+   src = fetchFromGitHub {
+     owner = "snakemake";
+     repo = "snakemake-executor-plugin-cluster-generic";
+-    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ad4IOjU761CaZ+o0//I8/xW+e+4UJG0+VAbQ9KcNjFY=";
-+  };
-+
+     hash = "sha256-RHMefoJOZb6TjRsFCORLFdHtI5ZpTsV6CHrjHKMat9o=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
 +  build-system = [
 +    poetry-core
 +  ];
-+
-+  pythonRelaxDeps = [
-+    "requests-oauthlib"
-+  ];
+ 
+-  propagatedBuildInputs = [
+-    snakemake-interface-executor-plugins
 +  dependencies = [
-+    requests
-+    requests-oauthlib
-+    snakemake-interface-common
-+    snakemake-interface-storage-plugins
-+  ];
-+
-+  pythonImportsCheck = [ "snakemake_storage_plugin_http" ];
-+
+     snakemake-interface-common
++    snakemake-interface-executor-plugins
+   ];
+ 
+   pythonImportsCheck = [ "snakemake_executor_plugin_cluster_generic" ];
+ 
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    snakemake
++    writableTmpDirAsHomeHook
 +  ];
 +
 +  enabledTestPaths = [ "tests/tests.py" ];
 +
-+  disabledTests = [
-+    # Requires internet access
-+    "test_storage"
++  disabledTestPaths = [
++    # Failed to setup log file: [Errno 13] Permission denied: '/build/pytest-of-nixbld/pytest-0/test_group_workflow5/groups/.snakemake'
++    "tests/tests.py::TestWorkflowsCancelCmd::test_group_workflow"
++    "tests/tests.py::TestWorkflowsCancelCmd::test_simple_workflow"
++    "tests/tests.py::TestWorkflowsSidecar::test_group_workflow"
++    "tests/tests.py::TestWorkflowsSidecar::test_simple_workflow"
++    "tests/tests.py::TestWorkflowsStatusCmd::test_group_workflow"
++    "tests/tests.py::TestWorkflowsStatusCmd::test_simple_workflow"
++    "tests/tests.py::TestWorkflowsSubmitCmdOnly::test_group_workflow"
++    "tests/tests.py::TestWorkflowsSubmitCmdOnly::test_simple_workflow"
 +  ];
 +
-+  meta = {
-+    description = "Snakemake storage plugin for donwloading input files from HTTP(s)";
-+    homepage = "https://github.com/snakemake/snakemake-storage-plugin-http";
-+    changelog = "https://github.com/snakemake/snakemake-storage-plugin-http/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
+   meta = {
+     description = "Generic cluster executor for Snakemake";
+     homepage = "https://github.com/snakemake/snakemake-executor-plugin-cluster-generic";
++    changelog = "https://github.com/snakemake/snakemake-executor-plugin-cluster-generic/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ veprbl ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 73ea6e0ad256..151c910895d2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18196,6 +18196,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/snakemake-storage-plugin-fs
-       { };
- 
-+  snakemake-storage-plugin-http =
-+    callPackage ../development/python-modules/snakemake-storage-plugin-http
-+      { };
-+
-   snakemake-storage-plugin-s3 =
-     callPackage ../development/python-modules/snakemake-storage-plugin-s3
-       { };
