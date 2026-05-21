@@ -1,13 +1,13 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatzone-desktop: migrate from bundled Electron to packaged
-Date: Thu, 21 May 2026 17:12:33 +0000
-Message-ID: <522724.c4510709460@nixpkgs.nixlore.dev>
-In-Reply-To: <522724@nixpkgs.nixlore.dev>
-References: <522724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jedi-language-server: fix test with jedi 0.20.0
+Date: Thu, 21 May 2026 17:12:58 +0000
+Message-ID: <522705.c4510712956@nixpkgs.nixlore.dev>
+In-Reply-To: <522705@nixpkgs.nixlore.dev>
+References: <522705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#issuecomment-4510709460
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522705#issuecomment-4510712956
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 522724`
-Commit: `e96e757066d3224163820263913d3a5ef1bb3068`
+Command: `nixpkgs-review pr 522705`
+Commit: `b07305823393e93af763459ad78072eb6b60588c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- chatzone-desktop
+- python313Packages.jedi-language-server
+- python314Packages.jedi-language-server
+- vscode-extensions.ms-python.python
+- ycmd
