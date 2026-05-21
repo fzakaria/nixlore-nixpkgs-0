@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 6.9.4 -> 7.1.1
-Date: Mon, 11 May 2026 15:10:50 +0000
-Message-ID: <442949.c4421985312@nixpkgs.nixlore.dev>
-In-Reply-To: <442949@nixpkgs.nixlore.dev>
-References: <442949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
+Date: Thu, 21 May 2026 09:59:43 +0000
+Message-ID: <442904.r4335892554@nixpkgs.nixlore.dev>
+In-Reply-To: <442904@nixpkgs.nixlore.dev>
+References: <442904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442949#issuecomment-4421985312
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#pullrequestreview-4335892554
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mercurial is packaged at 7.1.2 already: https://github.com/NixOS/nixpkgs/blob/6443f9dfb27aa6defabd6104784332020a319af1/pkgs/by-name/me/mercurial/package.nix#L43
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
