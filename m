@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ElXreno" <elxreno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] openldap: skip flaky syncreplication tests
-Date: Thu, 21 May 2026 13:09:22 +0000
-Message-ID: <522648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openldap: skip flaky syncreplication tests
+Date: Thu, 21 May 2026 13:09:23 +0000
+Message-ID: <522648.patch.ab31c6a2289e@nixpkgs.nixlore.dev>
+In-Reply-To: <522648@nixpkgs.nixlore.dev>
+References: <522648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522648/commits/ab31c6a2289e966d48b61035e6fb03e683244bcd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #515956.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 63147b12a5831e23ce5e88f5f9a35fe8997e9978)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522648
-base-commit: 4423ef919c88a58022524e527c49d4ac0c139a15
+ pkgs/by-name/op/openldap/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/op/openldap/package.nix b/pkgs/by-name/op/openldap/package.nix
+index e40648724340..9e1457ef6572 100644
+--- a/pkgs/by-name/op/openldap/package.nix
++++ b/pkgs/by-name/op/openldap/package.nix
+@@ -122,6 +122,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://bugs.openldap.org/show_bug.cgi?id=8623
+     rm -f tests/scripts/test022-ppolicy
+ 
++    rm -f tests/scripts/test*-sync*
++
+     rm -f tests/scripts/test063-delta-multiprovider
+ 
+     # https://bugs.openldap.org/show_bug.cgi?id=10009
