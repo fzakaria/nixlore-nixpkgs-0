@@ -1,15 +1,23 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beszel-agent: fix GPU monitoring
-Date: Thu, 21 May 2026 12:22:06 +0000
-Message-ID: <522405.closed.1779366126@nixpkgs.nixlore.dev>
-In-Reply-To: <522405@nixpkgs.nixlore.dev>
-References: <522405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgbackup: remove llfuse dependency; python313Packages.llfuse: drop
+Date: Thu, 21 May 2026 12:24:18 +0000
+Message-ID: <522185.rc3281098134@nixpkgs.nixlore.dev>
+In-Reply-To: <522185.rc3281054516@nixpkgs.nixlore.dev>
+References: <522185@nixpkgs.nixlore.dev> <522185.rc3281054516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522405
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522185#discussion_r3281098134
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
+> @@ -73,7 +73,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+>    dependencies = with python.pkgs; [
+>      msgpack
+>      packaging
+> -    (if stdenv.hostPlatform.isLinux then pyfuse3 else llfuse)
+> +    pyfuse3
+
+fixed
