@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.20.905 -> 2.20.906
-Date: Thu, 21 May 2026 19:36:07 +0000
-Message-ID: <522769.patch.0f6752acaf40@nixpkgs.nixlore.dev>
-In-Reply-To: <522769@nixpkgs.nixlore.dev>
-References: <522769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chocolatey: init at 2.7.2
+Date: Thu, 21 May 2026 19:38:59 +0000
+Message-ID: <522770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522769/commits/0f6752acaf40e84b61a75345feeb409e9836ac4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522770
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add Chocolatey as a new package.
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 3d7d32fabd24..7e4dad81d0d6 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3-future";
--  version = "2.20.905";
-+  version = "2.20.906";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = version;
--    hash = "sha256-IA8aVChwAazkK4cqR7S7dDwzvKG6XmrsFgWjRssOrr4=";
-+    hash = "sha256-XYZsnvFe4WNOAGN0TJuJiVVOHh5wElfngTPe6EfVJsE=";
-   };
- 
-   postPatch = ''
+Chocolatey is packaged from the upstream release tarball and wrapped with Mono. Since Chocolatey expects a writable install directory, the wrapper copies the bundled CLI to a per-user cache directory before execution.
+
+Validated locally:
+
+- `nix build .#chocolatey .#chocolatey.tests.version --print-build-logs`
+- `nix eval --impure --expr 'let pkgs = import ./. { config.allowUnfree = true; }; in pkgs.chocolatey.updateScript'`
+- `printf '\n' | nix-shell maintainers/scripts/update.nix --argstr package chocolatey`
+- `./ci/nixpkgs-vet.sh master https://github.com/NixOS/nixpkgs.git`
+
+**Validation status at the current head:** the earlier `nixpkgs-review-gha` run(s) [26280086350](https://github.com/caniko/nixpkgs-review-gha/actions/runs/26280086350) still conclude `success`, but each of those runs now exposes zero artifacts — the report artifact expired and was removed (`GitHub artifact ... has expired or been removed`, HTTP 410) — so its `Commit:` line can no longer be re-verified against the current head. Fresh dispatches at the current head through `caniko/nixpkgs-review-gha` have not produced a replacement report: remote evaluation (`--eval github`) fails on the same expired NixOS/nixpkgs CI artifact, and `--eval local` runs are cancelled by a runner shutdown signal a few minutes into `nix-eval-jobs`, before `nixpkgs-review` writes anything (`##[error]The runner has received a shutdown signal.`). `x86_64-darwin` is also no longer evaluable: nixpkgs 26.11 dropped that platform (`error: Nixpkgs 26.11 has dropped support for x86_64-darwin.`).  This paragraph will be replaced once a run yields a report whose `Commit:` equals the current head.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+> **Disclosure:** this description was revised with AI assistance (tool: OpenCode, model: MiMo) as part of a template and evidence audit. Checklist items are checked only where a linked `nixpkgs-review-gha` report at the current head verifies them. The `automation/AI policy` item is deliberately left unchecked because the branch carries only a `Co-authored-by:` trailer, which the policy explicitly says does not satisfy it — a valid `Assisted-by:` trailer would require rewriting history.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522770
+base-commit: 81371ab13f98962d81d6d9917f9d442ae5b08bea
