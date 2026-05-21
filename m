@@ -1,40 +1,57 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apko: 1.2.4 -> 1.2.13
-Date: Thu, 21 May 2026 20:09:21 +0000
-Message-ID: <522778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apko: 1.2.4 -> 1.2.13
+Date: Thu, 21 May 2026 20:09:22 +0000
+Message-ID: <522778.patch.c944f4811d37@nixpkgs.nixlore.dev>
+In-Reply-To: <522778@nixpkgs.nixlore.dev>
+References: <522778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522778/commits/c944f4811d375bf524123c7d14c22d30a582b7b7
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update to 1.2.13
-
-skip tests that check setuid flags which is prevented by sandbox
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522778
-base-commit: ad2609068ad31df052f24377d3b40489ad46cd82
+ pkgs/by-name/ap/apko/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
+index 490bc6bbb4d1..e29031abb8b5 100644
+--- a/pkgs/by-name/ap/apko/package.nix
++++ b/pkgs/by-name/ap/apko/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "apko";
+-  version = "1.2.4";
++  version = "1.2.13";
+ 
+   src = fetchFromGitHub {
+     owner = "chainguard-dev";
+     repo = "apko";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-y1/tkLwVW/D6KDnoO/YtW88vA+O+qfbu53Ystx0zf2Y=";
++    hash = "sha256-T074IzGgs0mDX4u5L96Xa0bGwpCLVYu3hNrN/7JzF1U=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorHash = "sha256-xAXI1qGNOhPiDWc6KQX7ThDqs67XhP+O+ideQiMG6B8=";
++  vendorHash = "sha256-Sq++amIZ5jdi/D499A8JRkr7yYPHkMXjU2yHOE8p3h4=";
+ 
+   excludedPackages = [
+     "internal/gen-jsonschema"
+@@ -65,7 +65,8 @@ buildGoModule (finalAttrs: {
+ 
+   checkFlags = [
+     # requires networking (apk.chainreg.biz and dl-cdn.alpinelinux.org)
+-    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage|TestLock/apko-discover"
++    # TestSpecialModeBits fails because of sandbox setuid/setgid restrictions
++    "-skip=TestInitDB_ChainguardDiscovery|TestFetchPackage|TestLock/apko-discover|TestSpecialModeBits"
+   ];
+ 
+   postInstall =
