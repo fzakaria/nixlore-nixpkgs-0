@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwinfo: 25.2 -> 25.3
-Date: Thu, 21 May 2026 06:21:00 +0000
-Message-ID: <522492.patch.99ea95bceb02@nixpkgs.nixlore.dev>
-In-Reply-To: <522492@nixpkgs.nixlore.dev>
-References: <522492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.3.9 -> 11.3.10
+Date: Thu, 21 May 2026 06:24:48 +0000
+Message-ID: <522448.c4505371709@nixpkgs.nixlore.dev>
+In-Reply-To: <522448@nixpkgs.nixlore.dev>
+References: <522448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522492/commits/99ea95bceb025e47294cad7ae69a7be1862344a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522448#issuecomment-4505371709
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hw/hwinfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hw/hwinfo/package.nix b/pkgs/by-name/hw/hwinfo/package.nix
-index 9267934aabd4..832ff5c985ec 100644
---- a/pkgs/by-name/hw/hwinfo/package.nix
-+++ b/pkgs/by-name/hw/hwinfo/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hwinfo";
--  version = "25.2";
-+  version = "25.3";
- 
-   src = fetchFromGitHub {
-     owner = "opensuse";
-     repo = "hwinfo";
-     rev = finalAttrs.version;
--    hash = "sha256-eYUUec9IRzR573i8SiZcxBQWGFGkUnuOR3e1u+AZfiw=";
-+    hash = "sha256-lc+x81aPbfoAV8YXH77r+BBERUFbv4stSPq3U36HXAI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522448`
+Commit: [`2963b2f593da161bb17cf9118e82124c62508fb8`](https://github.com/NixOS/nixpkgs/commit/2963b2f593da161bb17cf9118e82124c62508fb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2963b2f593da161bb17cf9118e82124c62508fb8..pull/522448/head))
+Merge: [`9b13638315a9d83ed757913c5dfa7f132afecd81`](https://github.com/NixOS/nixpkgs/commit/9b13638315a9d83ed757913c5dfa7f132afecd81)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26208917232
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- drupal
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- drupal
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- drupal
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- drupal
