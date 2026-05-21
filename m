@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.12.12 -> 8.12.21
-Date: Thu, 21 May 2026 02:50:52 +0000
-Message-ID: <522452.merged.1779331852@nixpkgs.nixlore.dev>
-In-Reply-To: <522452@nixpkgs.nixlore.dev>
-References: <522452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lib.fetchers: minor performance improvements
+Date: Thu, 21 May 2026 02:51:55 +0000
+Message-ID: <522121.merged.1779331915@nixpkgs.nixlore.dev>
+In-Reply-To: <522121@nixpkgs.nixlore.dev>
+References: <522121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522452
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522121
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5b8844c9b423b6f8ae0b1837aaf9ddf2de0c338.
+Merged into master as 8efcb39ab2a21ece2095faf509d6962fe0b8d1ca.
