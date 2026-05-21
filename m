@@ -1,15 +1,17 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pi-coding-agent_=E2=86=92_0.70.5_=E2=86=92_?= =?utf-8?q?0.73.1?=
-Date: Wed, 20 May 2026 18:31:45 +0000
-Message-ID: <518297.closed.1779301905@nixpkgs.nixlore.dev>
-In-Reply-To: <518297@nixpkgs.nixlore.dev>
-References: <518297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-feature-combinations: init at 0.0.52
+Date: Thu, 21 May 2026 07:28:44 +0000
+Message-ID: <518134.r4334842109@nixpkgs.nixlore.dev>
+In-Reply-To: <518134@nixpkgs.nixlore.dev>
+References: <518134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518297
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518134#pullrequestreview-4334842109
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
