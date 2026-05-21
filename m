@@ -1,19 +1,17 @@
-From: "fehnomenal" <fehnomenal@users.noreply.github.com>
+From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
-Date: Thu, 21 May 2026 19:27:00 +0000
-Message-ID: <460557.r4340016080@nixpkgs.nixlore.dev>
-In-Reply-To: <460557@nixpkgs.nixlore.dev>
-References: <460557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.kagglehub: init at 0.3.13
+Date: Thu, 21 May 2026 21:39:59 +0000
+Message-ID: <460928.c4512998122@nixpkgs.nixlore.dev>
+In-Reply-To: <460928@nixpkgs.nixlore.dev>
+References: <460928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#pullrequestreview-4340016080
-X-GitHub-Login: fehnomenal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460928#issuecomment-4512998122
+X-GitHub-Login: mihaimaruseac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Maintainer of model-signing and its integration into kagglehub. Thank you for adding these to Nix. Happy to help contribute to future updates both for model-signing, kagglehub and sigstore (our dependency)
 
-I'm using this locally with nodejs-slim since a while. Works like a charm.
-
-Reviewed-by: fehnomenal <fehnomenal@users.noreply.github.com>
+I'll take a look at making sure that there are tests that don't require auth tokens (at least upstream model-signing and sigstore have tests that can be run without any auth).
