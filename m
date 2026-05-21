@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghgrab: 1.3.2 -> 2.0.1
-Date: Thu, 21 May 2026 03:54:41 +0000
-Message-ID: <522238.c4504640169@nixpkgs.nixlore.dev>
-In-Reply-To: <522238@nixpkgs.nixlore.dev>
-References: <522238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openssh_hpn: 10.2p1 -> 10.3p1
+Date: Thu, 21 May 2026 03:55:21 +0000
+Message-ID: <522467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522238#issuecomment-4504640169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522467
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-25.11`, triggered by a label in #513862.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-522238-to-release-25.11 origin/release-25.11
-cd .worktree/backport-522238-to-release-25.11
-git switch --create backport-522238-to-release-25.11
-git cherry-pick -x ce84c17797aeee9b57ef0e842ef0a622a33c4330
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522467
+base-commit: 52a468a9d664678cd4a9fcc96aa2c591f1098626
