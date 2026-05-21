@@ -1,28 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] mastodon: 4.5.9 -> 4.5.10
-Date: Thu, 21 May 2026 10:01:33 +0000
-Message-ID: <522259.c4507001963@nixpkgs.nixlore.dev>
-In-Reply-To: <522259@nixpkgs.nixlore.dev>
-References: <522259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cog: 0.1.12 -> 0.1.13
+Date: Thu, 21 May 2026 10:06:16 +0000
+Message-ID: <522425.r4335938270@nixpkgs.nixlore.dev>
+In-Reply-To: <522425@nixpkgs.nixlore.dev>
+References: <522425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522259#issuecomment-4507001963
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522425#pullrequestreview-4335938270
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522259`
-Commit: `14325f3a0115f66b859121e5fc4fa0a526dffa58`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mastodon
-- nixpkgs-manual
+Reviewed-by: Zebradil <Zebradil@users.noreply.github.com>
