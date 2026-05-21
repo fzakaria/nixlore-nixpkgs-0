@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openclaw: 2026.5.7 -> 2026.5.12
-Date: Thu, 21 May 2026 13:40:16 +0000
-Message-ID: <521248.closed.1779370816@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2026 13:40:18 +0000
+Message-ID: <521248.reopened.1779370818@nixpkgs.nixlore.dev>
 In-Reply-To: <521248@nixpkgs.nixlore.dev>
 References: <521248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
