@@ -1,31 +1,41 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] virtualbox: remove not required default.nix from callPackage
-Date: Thu, 21 May 2026 15:39:10 +0000
-Message-ID: <522696.patch.740b34f29682@nixpkgs.nixlore.dev>
-In-Reply-To: <522696@nixpkgs.nixlore.dev>
-References: <522696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.46.2 -> 0.47.0
+Date: Thu, 21 May 2026 15:40:42 +0000
+Message-ID: <522587.c4509886514@nixpkgs.nixlore.dev>
+In-Reply-To: <522587@nixpkgs.nixlore.dev>
+References: <522587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522696/commits/740b34f2968262db257876c8d60cda97f6b95967
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522587#issuecomment-4509886514
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/virtualbox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index c9b151a4e15b..449c2cbac455 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -84,7 +84,7 @@ let
-   # modsrc at all.
-   withModsrc = !enableKvm;
+```patch
+diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
+index ef202eed44..e694021963 100644
+--- a/pkgs/by-name/ki/kitty/package.nix
++++ b/pkgs/by-name/ki/kitty/package.nix
+@@ -45,7 +45,7 @@
+   makeBinaryWrapper,
+   darwin,
+   cairo,
+-  fetchpatch,
++
+ }:
  
--  virtualboxGuestAdditionsIso = callPackage ./guest-additions-iso/default.nix {
-+  virtualboxGuestAdditionsIso = callPackage ./guest-additions-iso {
-     inherit virtualboxVersion;
-   };
- 
+ with python3Packages;
+@@ -239,8 +239,9 @@
+     rm tools/themes/collection_test.go
+     # passwd_test tries to exec /usr/bin/dscl
+     rm tools/utils/passwd_test.go
+-  '';
+-
++  '' + ''
++      rm tools/utils/machine_id/api_test.go
++    '';
+   checkPhase = ''
+     runHook preCheck
+     
+```
