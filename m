@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scrot: modernize, adopt
-Date: Thu, 21 May 2026 06:28:33 +0000
-Message-ID: <520768.c4505390142@nixpkgs.nixlore.dev>
-In-Reply-To: <520768@nixpkgs.nixlore.dev>
-References: <520768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura_core: set strictDeps, structuredAttrs, add versionCheckHook
+Date: Thu, 21 May 2026 06:31:25 +0000
+Message-ID: <520766.c4505407212@nixpkgs.nixlore.dev>
+In-Reply-To: <520766@nixpkgs.nixlore.dev>
+References: <520766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520768#issuecomment-4505390142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520766#issuecomment-4505407212
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,128 +16,150 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 520768`
-Commit: [`2e8d74827a7ef5b92ddf855b5fb33a610569f9f1`](https://github.com/NixOS/nixpkgs/commit/2e8d74827a7ef5b92ddf855b5fb33a610569f9f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e8d74827a7ef5b92ddf855b5fb33a610569f9f1..pull/520768/head))
-Merge: [`6a7c1a628d1815a5930630541cfb472c04814f3d`](https://github.com/NixOS/nixpkgs/commit/6a7c1a628d1815a5930630541cfb472c04814f3d)
+Command: `nixpkgs-review pr 520766`
+Commit: [`35d4d899932bf76482b54888fbaa201cfb093e31`](https://github.com/NixOS/nixpkgs/commit/35d4d899932bf76482b54888fbaa201cfb093e31) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35d4d899932bf76482b54888fbaa201cfb093e31..pull/520766/head))
+Merge: [`133021a0915989e684ab88c9c8848daa5052cf06`](https://github.com/NixOS/nixpkgs/commit/133021a0915989e684ab88c9c8848daa5052cf06)
 
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/26209263994
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/26209271013
 
 Download packages from cache:
 
 - `x86_64-linux`
 ```shell
-nix-store -r --add-root nixpkgs-pr-520768-x86_64-linux \
+nix-store -r --add-root nixpkgs-pr-520766-x86_64-linux \
   --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
   --option trusted-public-keys '
   cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
   ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
   ' \
-  /nix/store/aph2a9fabadx8cbnfnlvvpy76m9mn8h0-gscreenshot-3.11.1 \
-  /nix/store/a3yy3h8psh7cvfllpcxqmkly786spywg-gscreenshot-3.11.1-dist \
-  /nix/store/z2gr8f0ni6w1lp8jh9aaqmwxhgnkg068-i3lock-fancy-unstable-2023-04-28 \
-  /nix/store/n4i7mk8g4yjpa4dscs3qx6wh726121v2-imgur-screenshot-2.0.0 \
-  /nix/store/8i9rznkd12flprf29bk1gxc96rwalz2w-python3.12-napari-0.7.0 \
-  /nix/store/m8s6p71qk3sd0lk6fv13hl2g1j4hi78x-python3.12-napari-0.7.0-dist \
-  /nix/store/2f9rg1nkrnawzmrvakhmpsfqp0icsnlk-python3.13-napari-0.7.0 \
-  /nix/store/ks3x9z9gi8h9igsd4yk1jhs13j89mc7x-python3.13-napari-0.7.0-dist \
-  /nix/store/kpm7pjvjdw99vpafb9zdi22bp0xkkp4l-python3.13-pyautogui-0.9.53 \
-  /nix/store/hwaf99rijk6clpf5yqq5bndpid9d320a-python3.13-pyautogui-0.9.53-dist \
-  /nix/store/bwxjw507h9apqcp6snf81nqbq17m64nr-python3.13-pyscreeze-0.1.26 \
-  /nix/store/cvk1x10mzfyqamiqbr9dwh0c2ga33h3i-python3.13-pyscreeze-0.1.26-dist \
-  /nix/store/353nq56n6bka6jrnkmnva51rc1nvh2ri-python3.14-napari-0.7.0 \
-  /nix/store/zyk4268dy5nc39d183f9jgjz3lxnxmhk-python3.14-napari-0.7.0-dist \
-  /nix/store/vj5x8dpwsqwmbhjgzm3kkdhbmbr167ab-python3.14-pyautogui-0.9.53 \
-  /nix/store/7pxsrfnniv0nnjbkh9br0w4y9jqlzi2g-python3.14-pyautogui-0.9.53-dist \
-  /nix/store/hhpcypqpqcc8m674bqar3hc1h9b3pnj3-python3.14-pyscreeze-0.1.26 \
-  /nix/store/53yv5rzsqc0v2s91pd13b9ydfashxmxk-python3.14-pyscreeze-0.1.26-dist \
-  /nix/store/fkjcjs51vnhsvk97r2jn97vqfrylq971-scrot-1.12.1 \
-  /nix/store/qkhb41jx1hkvjwyicncbmj0lbh6478fv-textsnatcher-2.0.0
+  /nix/store/vdaymcgyc30n75ws0v4fy7qlcwijwnga-manga-cli-unstable-2022-04-11 \
+  /nix/store/6yvs5p2qm6p8x26jf0zxdcm3j3mcqg60-zathura-with-plugins-2026.02.09 \
+  /nix/store/x2i0360b59cf0hng45xgn88r1h64qb9l-zathura-cb-2026.05.10 \
+  /nix/store/n7j462f4msjp0g5w2jynnq81minipymn-zathura-2026.02.09 \
+  /nix/store/gljavkxiwl2xlxry4dir7y4fzpv0m08w-zathura-2026.02.09-bin \
+  /nix/store/lzp94hy9k4f5ngivhxhmgymr82pbw5y4-zathura-2026.02.09-dev \
+  /nix/store/kr9qf2xr52929dvbvgamsiny5f71ga8d-zathura-2026.02.09-man \
+  /nix/store/mgqwxmdmxfgzf3kpcxqd6izqvd5a4r2p-zathura-djvu-2026.05.10 \
+  /nix/store/6c31jn368m5hzfzi7dmgf3jy11242anf-zathura-pdf-mupdf-2026.05.10 \
+  /nix/store/16yas4qkjz40cqkbhhan37gkfd5sd89r-zathura-pdf-poppler-2026.05.10 \
+  /nix/store/nsag3rbj95c5dmgqqlwcig5965gymgb4-zathura-ps-2026.02.03
 ```
 - `aarch64-linux`
 ```shell
-nix-store -r --add-root nixpkgs-pr-520768-aarch64-linux \
+nix-store -r --add-root nixpkgs-pr-520766-aarch64-linux \
   --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
   --option trusted-public-keys '
   cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
   ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
   ' \
-  /nix/store/bl6prpjw9m7g3a4hm65ja37bbh0k3dnq-gscreenshot-3.11.1 \
-  /nix/store/k9vipjhmaxh72hss8m80nis40c8w5djn-gscreenshot-3.11.1-dist \
-  /nix/store/vh14gr86nk8k60lv178jwzs4jaxl8wg1-i3lock-fancy-unstable-2023-04-28 \
-  /nix/store/cq46ri7pn09xlgzminpl3qa2kv2qx8ll-imgur-screenshot-2.0.0 \
-  /nix/store/4i6xlycagwfqqy7iacczvvcmfc5n4r17-python3.12-napari-0.7.0 \
-  /nix/store/76jh9l0wjfxkjj7glddzd5q52wzndw20-python3.12-napari-0.7.0-dist \
-  /nix/store/nm9yvr7rn7wq4n169zjrs5hq87lzykwc-python3.13-napari-0.7.0 \
-  /nix/store/7m0f7p6bwmzq9qwv6c8vjy4ac9vj1c1d-python3.13-napari-0.7.0-dist \
-  /nix/store/wawv6dm46wb26hikq6v5ba794jjlzm0f-python3.13-pyautogui-0.9.53 \
-  /nix/store/l7nyc7ais7lqly4shdznbxah9vn530iz-python3.13-pyautogui-0.9.53-dist \
-  /nix/store/v9gms8snyc01999n76gr8h1s2w4z4np6-python3.13-pyscreeze-0.1.26 \
-  /nix/store/jnfxx1alx1g5089f53cdrq9cajlp06jw-python3.13-pyscreeze-0.1.26-dist \
-  /nix/store/73gm6hf2vyz2gzpf5g5617wj3z00d96n-python3.14-napari-0.7.0 \
-  /nix/store/wyz9r6g5n1c7kslr9sjli0s8krgsjr9c-python3.14-napari-0.7.0-dist \
-  /nix/store/syvhv934a326gzlax28kfx61pk6bxdrc-python3.14-pyautogui-0.9.53 \
-  /nix/store/vp3ibsnwwqacr6xvi9jjjbzrv7c5gv7s-python3.14-pyautogui-0.9.53-dist \
-  /nix/store/l2r0wnpiln7ijli9rya4j3cjzfy7jjsf-python3.14-pyscreeze-0.1.26 \
-  /nix/store/aizl13yikca0pykb1i2w8ihvg8zrc91q-python3.14-pyscreeze-0.1.26-dist \
-  /nix/store/vs808mryaqgg9n9s8zpgs05a7l28j1mf-scrot-1.12.1 \
-  /nix/store/74khq7b4rfwpgj0k7fj09cl09sk6vmcd-textsnatcher-2.0.0
+  /nix/store/1wdj2d703r6nlv0fyhfsvb33ay4bjq15-manga-cli-unstable-2022-04-11 \
+  /nix/store/9sl97vax6m0np3r82wr1z70vcsy2bkb5-zathura-with-plugins-2026.02.09 \
+  /nix/store/60q2bfafz42cchjxjw8xwxssj5ll4a2r-zathura-cb-2026.05.10 \
+  /nix/store/8afa75ki2ha74yf0v6vjp9rnp7lfm1sb-zathura-2026.02.09 \
+  /nix/store/bslainwrapxjs2cq6imn6zpd1p8mjhkj-zathura-2026.02.09-bin \
+  /nix/store/mbdr0sgsmiqjdr6947945hh92gh5lr2d-zathura-2026.02.09-dev \
+  /nix/store/2lmy44gj5iqbm6h2lj5wkv9064y3ac66-zathura-2026.02.09-man \
+  /nix/store/zn4wsb006acjibx299hziwzq90ri7zxl-zathura-djvu-2026.05.10 \
+  /nix/store/sp9hkr5n68s6qsi4iv54lmyv7x09zq7a-zathura-pdf-mupdf-2026.05.10 \
+  /nix/store/8wyhgm018y5mjxgpfak41vdb2lf981ns-zathura-pdf-poppler-2026.05.10 \
+  /nix/store/7hl6xvhmq6in7h8mb4gh4xwb7b8jazh9-zathura-ps-2026.02.03
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-520766-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/fpnfykn8hib6q217qhjhyls2pzm2bbq0-zathura-2026.02.09 \
+  /nix/store/ic5dcjv8pbr295rhc9fz22sapnr5c25z-zathura-2026.02.09-bin \
+  /nix/store/i4visbc4r787ha53mblnmpkjcn64npzz-zathura-2026.02.09-dev \
+  /nix/store/r4w60564y536xi0276qjhgxh9h1yvgkm-zathura-2026.02.09-man
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-520766-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/sliv45mmfhfjs2imxi53iyfqni473zz3-zathura-2026.02.09 \
+  /nix/store/l10s61qixgkwijlpaqihx483nhrvr44k-zathura-2026.02.09-bin \
+  /nix/store/w839ia9p3svv5xi8vl23dsn3nri48npy-zathura-2026.02.09-dev \
+  /nix/store/swmhdncd95m0sv62wabxz4hg7m29i261-zathura-2026.02.09-man
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 11 packages built:
 
-- gscreenshot
-- gscreenshot.dist
-- i3lock-fancy
-- imgur-screenshot
-- napari
-- napari.dist
-- python313Packages.napari
-- python313Packages.napari.dist
-- python313Packages.pyautogui
-- python313Packages.pyautogui.dist
-- python313Packages.pyscreeze
-- python313Packages.pyscreeze.dist
-- python314Packages.napari
-- python314Packages.napari.dist
-- python314Packages.pyautogui
-- python314Packages.pyautogui.dist
-- python314Packages.pyscreeze
-- python314Packages.pyscreeze.dist
-- scrot
-- textsnatcher
+- manga-cli
+- zathura (zathuraPkgs.zathuraWrapper)
+- zathuraPkgs.zathura_cb
+- zathuraPkgs.zathura_core
+- zathuraPkgs.zathura_core.bin
+- zathuraPkgs.zathura_core.dev
+- zathuraPkgs.zathura_core.man
+- zathuraPkgs.zathura_djvu
+- zathuraPkgs.zathura_pdf_mupdf
+- zathuraPkgs.zathura_pdf_poppler
+- zathuraPkgs.zathura_ps
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 11 packages built:
 
-- gscreenshot
-- gscreenshot.dist
-- i3lock-fancy
-- imgur-screenshot
-- napari
-- napari.dist
-- python313Packages.napari
-- python313Packages.napari.dist
-- python313Packages.pyautogui
-- python313Packages.pyautogui.dist
-- python313Packages.pyscreeze
-- python313Packages.pyscreeze.dist
-- python314Packages.napari
-- python314Packages.napari.dist
-- python314Packages.pyautogui
-- python314Packages.pyautogui.dist
-- python314Packages.pyscreeze
-- python314Packages.pyscreeze.dist
-- scrot
-- textsnatcher
+- manga-cli
+- zathura (zathuraPkgs.zathuraWrapper)
+- zathuraPkgs.zathura_cb
+- zathuraPkgs.zathura_core
+- zathuraPkgs.zathura_core.bin
+- zathuraPkgs.zathura_core.dev
+- zathuraPkgs.zathura_core.man
+- zathuraPkgs.zathura_djvu
+- zathuraPkgs.zathura_pdf_mupdf
+- zathuraPkgs.zathura_pdf_poppler
+- zathuraPkgs.zathura_ps
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 7 packages failed to build:
+
+- manga-cli
+- zathura (zathuraPkgs.zathuraWrapper)
+- zathuraPkgs.zathura_cb
+- zathuraPkgs.zathura_djvu
+- zathuraPkgs.zathura_pdf_mupdf
+- zathuraPkgs.zathura_pdf_poppler
+- zathuraPkgs.zathura_ps
+
+  :white_check_mark: 4 packages built:
+
+- zathuraPkgs.zathura_core
+- zathuraPkgs.zathura_core.bin
+- zathuraPkgs.zathura_core.dev
+- zathuraPkgs.zathura_core.man
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 7 packages failed to build:
+
+- manga-cli
+- zathura (zathuraPkgs.zathuraWrapper)
+- zathuraPkgs.zathura_cb
+- zathuraPkgs.zathura_djvu
+- zathuraPkgs.zathura_pdf_mupdf
+- zathuraPkgs.zathura_pdf_poppler
+- zathuraPkgs.zathura_ps
+
+  :white_check_mark: 4 packages built:
+
+- zathuraPkgs.zathura_core
+- zathuraPkgs.zathura_core.bin
+- zathuraPkgs.zathura_core.dev
+- zathuraPkgs.zathura_core.man
