@@ -1,23 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter344: init at 3.44.0
-Date: Thu, 21 May 2026 23:07:27 +0000
-Message-ID: <522824.rc3284864717@nixpkgs.nixlore.dev>
-In-Reply-To: <522824.rc3284842724@nixpkgs.nixlore.dev>
-References: <522824@nixpkgs.nixlore.dev> <522824.rc3284842724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] maculay2+dependencies: add meta.platforms
+Date: Thu, 21 May 2026 23:07:45 +0000
+Message-ID: <522728.rc3284865598@nixpkgs.nixlore.dev>
+In-Reply-To: <522728.patch.0225e5efa5d8@nixpkgs.nixlore.dev>
+References: <522728@nixpkgs.nixlore.dev> <522728.patch.0225e5efa5d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522824#discussion_r3284864717
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522728#discussion_r3284865598
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-> @@ -201,7 +201,8 @@ let
->      };
->  
->      meta = {
-> -      broken = (lib.versionOlder version "3.32") && useNixpkgsEngine;
-> +      broken =
+> diff --git a/pkgs/by-name/fr/frobby/package.nix b/pkgs/by-name/fr/frobby/package.nix
+> @@ -65,5 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://github.com/Macaulay2/frobby";
+>      license = lib.licenses.gpl2Plus;
+>      maintainers = with lib.maintainers; [ coolcuber ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-This software package is completely pointless.
+```suggestion
+    platforms = lib.platforms.unix;
+```
+I see upstream indicate some level of cygwin support (?)
