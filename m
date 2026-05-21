@@ -1,38 +1,27 @@
-From: "stealingudc" <vladimirdamian23@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-haxe: init
-Date: Thu, 21 May 2026 17:16:25 +0000
-Message-ID: <522727.patch.7cb7a26e1cda@nixpkgs.nixlore.dev>
-In-Reply-To: <522727@nixpkgs.nixlore.dev>
-References: <522727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatzone-desktop: migrate from bundled Electron to packaged
+Date: Thu, 21 May 2026 17:16:38 +0000
+Message-ID: <522724.rc3283048806@nixpkgs.nixlore.dev>
+In-Reply-To: <522724.patch.4de08acc3d1a@nixpkgs.nixlore.dev>
+References: <522724@nixpkgs.nixlore.dev> <522724.patch.4de08acc3d1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522727/commits/7cb7a26e1cda92b4df017d5890b386fb03f0c57b
-X-GitHub-Login: stealingudc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#discussion_r3283048806
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/by-name/ch/chatzone-desktop/package.nix b/pkgs/by-name/ch/chatzone-desktop/package.nix
+> @@ -49,15 +50,18 @@ stdenvNoCC.mkDerivation {
+> [...]
+> +    cp "${appimageContents}/app_icon.png" "$out/share/chatzone-desktop/"
+> +    cp -r "${appimageContents}/usr/share/icons" "$out/share"
+>  
+> -    wrapProgram $out/bin/chatzone-desktop \
+> -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+> +    makeWrapper "${electron}/bin/electron" "$out/bin/chatzone-desktop" \
+> +      --add-flags "$out/opt/chatzone-desktop/resources/app.asar" \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index ac828b09fd5e..da32aca5a9c6 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -1072,6 +1072,15 @@
-     };
-   };
- 
-+  haxe = {
-+    version = "0.6.0";
-+    url = "github:vantreeseba/tree-sitter-haxe";
-+    hash = "sha256-i/wNeZwHDu1hcPXLjjjndiD4Qd/h8pxnKQkdZ5yzQg4=";
-+    meta = {
-+      license = lib.licenses.mit;
-+    };
-+  };
-+
-   hcl = {
-     version = "1.2.0";
-     url = "github:tree-sitter-grammars/tree-sitter-hcl";
+Not needed in any of the Electrons that we have packaged these days.
