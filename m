@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/immich: fix matplotlib warning in machine-learning; python314Packages.rapidocr: fix compatibility with Immich
-Date: Thu, 21 May 2026 21:42:00 +0000
-Message-ID: <522428.rc3284522769@nixpkgs.nixlore.dev>
-In-Reply-To: <522428.rc3278236922@nixpkgs.nixlore.dev>
-References: <522428@nixpkgs.nixlore.dev> <522428.rc3278236922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
+Date: Thu, 21 May 2026 21:43:15 +0000
+Message-ID: <522126.rc3284527551@nixpkgs.nixlore.dev>
+In-Reply-To: <522126.rc3276635531@nixpkgs.nixlore.dev>
+References: <522126@nixpkgs.nixlore.dev> <522126.rc3276635531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522428#discussion_r3284522769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#discussion_r3284527551
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -380,6 +380,7 @@ in
->        MACHINE_LEARNING_WORKERS = "1";
->        MACHINE_LEARNING_WORKER_TIMEOUT = "120";
->        MACHINE_LEARNING_CACHE_FOLDER = "/var/cache/immich";
-> +      MPLCONFIGDIR = "/var/cache/immich";
+> diff --git a/pkgs/by-name/et/ethercat/kernel-module.nix b/pkgs/by-name/et/ethercat/kernel-module.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    # Including unsupported and ancient versions here just
+> +    # in case some unfortunate soul needs such a kernel since
+> +    # this industry has severe issues with legacy stuff.
+> +    "3.10"
+> +    "3.12"
+> +    "3.14"
+> +    "3.16"
+> +    "4.4"
 
-Interesting, but I don't think it is a good idea to hack around and add lazy loading to some distant modules to fix this.
+actually nvm, systemd 259 needs 5.10
