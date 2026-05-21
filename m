@@ -1,17 +1,72 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zoom: modernize the recipe a bit and mark as broken
-Date: Thu, 21 May 2026 21:39:08 +0000
-Message-ID: <522776.c4512993375@nixpkgs.nixlore.dev>
-In-Reply-To: <522776@nixpkgs.nixlore.dev>
-References: <522776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igraph: remove fop dependency and correctly generate HTML doc
+Date: Thu, 21 May 2026 21:43:14 +0000
+Message-ID: <522762.c4513018816@nixpkgs.nixlore.dev>
+In-Reply-To: <522762@nixpkgs.nixlore.dev>
+References: <522762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522776#issuecomment-4512993375
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522762#issuecomment-4513018816
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-INTERPRETER PANIC - Unable to find game directory '/nix/store/wlmg2aa178rv9r87gwivrbcnwalv21ny-zoom-1.1.5/share/zoom/games' (PC = #0)
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522762`
+Commit: `83c59da4dae0ae2d784ce2439ad45fb6ff048741`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 46 packages built:
+
+- checkov
+- checkov.dist
+- flatten-references-graph
+- flatten-references-graph.dist
+- igraph
+- igraph.dev
+- igraph.doc
+- libleidenalg
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.skytemple-dtef
+- python313Packages.skytemple-dtef.dist
+- python313Packages.skytemple-files
+- python313Packages.skytemple-files.dist
+- python313Packages.skytemple-ssb-debugger
+- python313Packages.skytemple-ssb-debugger.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python314Packages.explorerscript
+- python314Packages.explorerscript.dist
+- python314Packages.igraph
+- python314Packages.igraph.dist
+- python314Packages.iplotx
+- python314Packages.iplotx.dist
+- python314Packages.kmapper
+- python314Packages.kmapper.dist
+- python314Packages.leidenalg
+- python314Packages.leidenalg.dist
+- python314Packages.skytemple-dtef
+- python314Packages.skytemple-dtef.dist
+- python314Packages.skytemple-files
+- python314Packages.skytemple-files.dist
+- python314Packages.skytemple-ssb-debugger
+- python314Packages.skytemple-ssb-debugger.dist
+- skytemple
+- skytemple.dist
