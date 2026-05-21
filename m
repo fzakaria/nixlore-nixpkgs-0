@@ -1,33 +1,50 @@
-From: "Robert Schaffar-Taurok" <robert@projektbuero.at>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-toolbox: relax ruamel.yaml and sphinx-tabs
-Date: Thu, 21 May 2026 21:16:27 +0000
-Message-ID: <522794.patch.a244258567ba@nixpkgs.nixlore.dev>
-In-Reply-To: <522794@nixpkgs.nixlore.dev>
-References: <522794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.13 -> 0.15.14
+Date: Thu, 21 May 2026 21:17:10 +0000
+Message-ID: <522739.c4512853468@nixpkgs.nixlore.dev>
+In-Reply-To: <522739@nixpkgs.nixlore.dev>
+References: <522739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522794/commits/a244258567ba6952130e4bef744c72851f3a992d
-X-GitHub-Login: rschaffar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522739#issuecomment-4512853468
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI GPT 5.4
----
- pkgs/development/python-modules/sphinx-toolbox/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sphinx-toolbox/default.nix b/pkgs/development/python-modules/sphinx-toolbox/default.nix
-index 82328a7efd23..69cb830d922e 100644
---- a/pkgs/development/python-modules/sphinx-toolbox/default.nix
-+++ b/pkgs/development/python-modules/sphinx-toolbox/default.nix
-@@ -35,7 +35,8 @@ buildPythonPackage (finalAttrs: {
-   postPatch = ''
-     substituteInPlace \
-       requirements.txt PKG-INFO pyproject.toml \
--      --replace-fail "sphinx-tabs<3.4.7,>=1.2.1" "sphinx-tabs<=3.4.7,>=1.2.1"
-+      --replace-fail "sphinx-tabs<3.4.7,>=1.2.1" "sphinx-tabs<=3.5.0,>=1.2.1" \
-+      --replace-fail "ruamel.yaml<=0.18.16,>=0.16.12" "ruamel.yaml<=0.19.1,>=0.16.12"
-   '';
- 
-   build-system = [ whey ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522739 --package ruff.tests --package ruff`
+Commit: `35b7c1ee11b665b702afb2a82e3965bb22fe35b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
