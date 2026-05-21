@@ -1,24 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
-Date: Thu, 21 May 2026 17:08:25 +0000
-Message-ID: <522703.rc3282996006@nixpkgs.nixlore.dev>
-In-Reply-To: <522703.patch.f2ba699f37b4@nixpkgs.nixlore.dev>
-References: <522703@nixpkgs.nixlore.dev> <522703.patch.f2ba699f37b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: don't use sha256 and non-sri hashes in user docs
+Date: Thu, 21 May 2026 17:09:41 +0000
+Message-ID: <522716.rc3283004266@nixpkgs.nixlore.dev>
+In-Reply-To: <522716.rc3282946032@nixpkgs.nixlore.dev>
+References: <522716@nixpkgs.nixlore.dev> <522716.rc3282946032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#discussion_r3282996006
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522716#discussion_r3283004266
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-> @@ -19,6 +20,7 @@ let
->      1 # First version. Here to preserve backwards compatibility
->      2 # Ensure consistent permissions. See https://github.com/NixOS/nixpkgs/pull/422975
->      3 # Build a reproducible tarball. See https://github.com/NixOS/nixpkgs/pull/469950
-> +    4 # Dump sqlite database to an sql file. See https://github.com/NixOS/nixpkgs/pull/522703
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -23,11 +23,11 @@
+>      # Pinned Nixpkgs archive
+>      #
+>      # Use `curl -I https://channels.nixos.org/nixos-26.05` to get the
+> -    # latest commit of the stable channel and `nix-prefetch-url --unpack`
+> -    # to compute its sha256 hash.
+> +    # latest commit of the stable channel and `nix store prefetch-file --unpack`
 
-```suggestion
-    4 # Dump SQLite database to an SQL file. See https://github.com/NixOS/nixpkgs/pull/522703
-```
+If they don't have it enabled, yes.
