@@ -1,50 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aliases: remove outdated comment
-Date: Thu, 21 May 2026 15:48:06 +0000
-Message-ID: <522700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aliases: remove outdated comment
+Date: Thu, 21 May 2026 15:48:07 +0000
+Message-ID: <522700.patch.3e53789295f5@nixpkgs.nixlore.dev>
+In-Reply-To: <522700@nixpkgs.nixlore.dev>
+References: <522700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522700/commits/3e53789295f5290a1b5949f7f12ac245bccf58de
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: 72b60a91f1a0 ("aliases: remove outdated and header comments")
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522700
-base-commit: 4467d905d35c8b33eefcfe268f7b4babbbfe5533
+ pkgs/top-level/aliases.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ce7143892a57..734381b46283 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2,7 +2,6 @@ lib: self: super:
+ 
+ ### Deprecated aliases - for backward compatibility
+ ### Please maintain this list in ASCIIbetical ordering.
+-### Hint: the "sections" are delimited by ### <letter> ###
+ 
+ # These aliases should not be used within nixpkgs, but exist to improve
+ # backward compatibility in projects outside of nixpkgs. See the
