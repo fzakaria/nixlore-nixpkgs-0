@@ -1,12 +1,12 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] OVMF{,-xen}: improve base derivation and remove overrideAttrs usage
-Date: Thu, 21 May 2026 15:15:06 +0000
-Message-ID: <522690.patch.0ff6f9616a3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] OVMF-cloud-hypervisor: add structuredAttrs, remove dead code
+Date: Thu, 21 May 2026 15:15:07 +0000
+Message-ID: <522690.patch.4d3b5adb1f69@nixpkgs.nixlore.dev>
 In-Reply-To: <522690@nixpkgs.nixlore.dev>
 References: <522690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522690/commits/0ff6f9616a3d8a015a04ab62e9ba986ff75073e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522690/commits/4d3b5adb1f692d297c8e8425a8509c09af233bdc
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,114 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- .../virtualization/OVMF/default.nix           | 28 +++++++++++++------
- pkgs/by-name/ov/OVMF-xen/package.nix          | 16 +++--------
- 2 files changed, 23 insertions(+), 21 deletions(-)
+ pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 8435e824b843..e24988f9b83a 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -14,6 +14,7 @@
-   qemu,
-   dosfstools,
-   mtools,
-+
-   fdSize2MB ? false,
-   fdSize4MB ? secureBoot,
-   secureBoot ? false,
-@@ -38,6 +39,7 @@
-   # Usually, this option is broken, do not use it except if you know what you are
-   # doing.
-   sourceDebug ? false,
-+
-   projectDscPath ?
-     {
-       x86_64 = "OvmfPkg/OvmfPkgX64.dsc";
-@@ -56,11 +58,22 @@
-     }
-     .${stdenv.hostPlatform.parsed.cpu.name}
-       or (throw "Unsupported OVMF `fwPrefix` on ${stdenv.hostPlatform.parsed.cpu.name}"),
-+
-+  metaDescription ? "Sample UEFI firmware for QEMU and KVM",
-   metaPlatforms ? lib.subtractLists lib.platforms.i686 edk2.meta.platforms,
-+  metaMaintainers ? (
-+    with lib.maintainers;
-+    [
-+      adamcstephens
-+      mjoerg
-+      raitobezarius
-+      sigmasquadron
-+    ]
-+  ),
-+  metaTeams ? [ ],
+diff --git a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
+index 035fa814b072..58d1ab239a78 100644
+--- a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
++++ b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
+@@ -36,12 +36,8 @@
  }:
  
  let
+-  cpuName = stdenv.hostPlatform.parsed.cpu.name;
 -
-   platformSpecific = {
-     x86_64.msVarsArgs = {
-       flavor = "OVMF_4M";
-@@ -96,7 +109,6 @@ let
-   };
+   version = lib.getVersion edk2;
  
-   buildPrefix = "Build/*/*";
+-  OvmfPkKek1AppPrefix = "4e32566d-8e9e-4f52-81d3-5bb9715f9727";
+-
+   debian-edk-src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "qemu-team";
+@@ -56,9 +52,6 @@ let
+     rev = "refs/tags/debian/2025.02-8";
+     hash = "sha256-n/6T5UBwW8U49mYhITRZRgy2tNdipeU4ZgGGDu9OTkg=";
+   };
+-
+-  buildPrefix = "Build/*/*";
 -
  in
  
- assert msVarsTemplate -> fdSize4MB;
-@@ -129,7 +141,9 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     dosfstools
-     mtools
+ edk2.mkDerivation projectDscPath (finalAttrs: {
+@@ -81,6 +74,7 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
    ];
-+
+ 
    strictDeps = true;
 +  __structuredAttrs = true;
  
    hardeningDisable = [
      "format"
-@@ -264,15 +278,11 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     };
- 
-   meta = {
--    description = "Sample UEFI firmware for QEMU and KVM";
-+    description = metaDescription;
-     homepage = "https://github.com/tianocore/tianocore.github.io/wiki/OVMF";
-     license = lib.licenses.bsd2;
-     platforms = metaPlatforms;
--    maintainers = with lib.maintainers; [
--      adamcstephens
--      raitobezarius
--      mjoerg
--      sigmasquadron
--    ];
-+    teams = metaTeams;
-+    maintainers = metaMaintainers;
-   };
- })
-diff --git a/pkgs/by-name/ov/OVMF-xen/package.nix b/pkgs/by-name/ov/OVMF-xen/package.nix
-index 2b985e22c141..23f272946950 100644
---- a/pkgs/by-name/ov/OVMF-xen/package.nix
-+++ b/pkgs/by-name/ov/OVMF-xen/package.nix
-@@ -1,17 +1,9 @@
- { lib, OVMF }:
- 
--(OVMF.override {
-+OVMF.override {
-   projectDscPath = "OvmfPkg/OvmfXen.dsc";
-   fwPrefix = "OVMF";
-+  metaDescription = "Sample UEFI firmware for Xen guests";
-+  metaTeams = [ lib.teams.xen ];
-   metaPlatforms = builtins.filter (lib.hasPrefix "x86_64-") OVMF.meta.platforms;
--}).overrideAttrs
--  (oldAttrs: {
--    __structuredAttrs = true;
--
--    pname = "OVMF-xen";
--
--    meta = oldAttrs.meta // {
--      description = "Sample UEFI firmware for Xen guests";
--      teams = [ lib.teams.xen ];
--    };
--  })
-+}
