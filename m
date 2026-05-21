@@ -1,31 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eww: 0.6.0-unstable-2026-03-05 -> 0-unstable-2026-03-05
-Date: Thu, 21 May 2026 01:22:53 +0000
-Message-ID: <522445.patch.cafb0c38490b@nixpkgs.nixlore.dev>
-In-Reply-To: <522445@nixpkgs.nixlore.dev>
-References: <522445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] partydeck: init at 0.8.6
+Date: Thu, 21 May 2026 01:26:07 +0000
+Message-ID: <522351.rc3278084314@nixpkgs.nixlore.dev>
+In-Reply-To: <522351.patch.38fb863dc759@nixpkgs.nixlore.dev>
+References: <522351@nixpkgs.nixlore.dev> <522351.patch.38fb863dc759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522445/commits/cafb0c38490b8eec8a6cbb0ed8efe6c15f77137e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522351#discussion_r3278084314
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ew/eww/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/pa/partydeck/package.nix b/pkgs/by-name/pa/partydeck/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    repo = "partydeck";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-BLgaQxmnLaKWo/RFOCpdjwfoYnyHXxoJy1ImJU/8ceI=";
+> +  };
+> +
+> +  cargoHash = "sha256-pPbMKyp3e3umhVwZ7Aj3T9RUPPTdZlGYgWUjUdy2YB8=";
+> +
+> +  strictDeps = true;
 
-diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-index b079226da18d..4a5e21b747de 100644
---- a/pkgs/by-name/ew/eww/package.nix
-+++ b/pkgs/by-name/ew/eww/package.nix
-@@ -15,7 +15,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "eww";
--  version = "0.6.0-unstable-2026-03-05";
-+  version = "0-unstable-2026-03-05";
- 
-   src = fetchFromGitHub {
-     owner = "elkowar";
+```suggestion
+  __structuredAttrs = true;
+```
+
+`__structuredAttrs` needs to be enabled on all new packages
+`strictDeps` is already enabled by default inside `buildRustPackage`
