@@ -1,27 +1,15 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anytype: 0.54.11 -> 0.55.5
-Date: Thu, 21 May 2026 15:31:41 +0000
-Message-ID: <520906.rc3282385958@nixpkgs.nixlore.dev>
-In-Reply-To: <520906.rc3281986543@nixpkgs.nixlore.dev>
-References: <520906@nixpkgs.nixlore.dev> <520906.rc3281986543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu: set strictDeps, structuredAttrs
+Date: Thu, 21 May 2026 15:39:59 +0000
+Message-ID: <520763.c4509880288@nixpkgs.nixlore.dev>
+In-Reply-To: <520763@nixpkgs.nixlore.dev>
+References: <520763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520906#discussion_r3282385958
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520763#issuecomment-4509880288
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-> @@ -60,26 +119,53 @@ buildNpmPackage (finalAttrs: {
-> [...]
->        cp "$lang" "dist/lib/json/lang/$(basename $lang)"
->      done
->  
-> -    npm run build
-> -    npm run build:nmh
-> +    # $HOME/.cache/go-build.
-> +    export GOCACHE=$(mktemp -d)
-> +    # go build -o dist/nativeMessagingHost ./go/nativeMessagingHost.go
-
-Indeed it is, added a clarification.
+Oh wait sorry that was a stray
