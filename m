@@ -1,38 +1,44 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-about: 0.8.4 -> 0.9.0
-Date: Thu, 21 May 2026 16:09:53 +0000
-Message-ID: <522708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-about: 0.8.4 -> 0.9.0
+Date: Thu, 21 May 2026 16:09:54 +0000
+Message-ID: <522708.patch.f5dfa65f33c6@nixpkgs.nixlore.dev>
+In-Reply-To: <522708@nixpkgs.nixlore.dev>
+References: <522708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522708/commits/f5dfa65f33c696db72fe0712ce076818556bb54f
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.9.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522708
-base-commit: b1f7c38b383b1b9f17ecbb625fed646fa1a948c5
+ pkgs/by-name/ca/cargo-about/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-about/package.nix b/pkgs/by-name/ca/cargo-about/package.nix
+index 12c59ba2b861..5daab0b546bd 100644
+--- a/pkgs/by-name/ca/cargo-about/package.nix
++++ b/pkgs/by-name/ca/cargo-about/package.nix
+@@ -8,16 +8,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-about";
+-  version = "0.8.4";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "EmbarkStudios";
+     repo = "cargo-about";
+     tag = finalAttrs.version;
+-    sha256 = "sha256-QbmZIbn/xPZUTXNpUjGuWTjoh8RpsMRuVIfJRO9M3xM=";
++    hash = "sha256-0iY/kZmPYoMAQVU+Z/GWom7IgllYwUM34A80dgFYnXs=";
+   };
+ 
+-  cargoHash = "sha256-oO5Kp5A2v1w6EUwgcHhyagZDIK7a/2d9uTiCoXHuHhY=";
++  cargoHash = "sha256-Hp2PRwPpSUKdExOvF2szb8W5+juPv2HfK7cPBm1rm5Q=";
++
++  buildFeatures = [ "cli" ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
