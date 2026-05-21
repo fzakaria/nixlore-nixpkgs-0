@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/immich: fix matplotlib warning in machine-learning; python314Packages.rapidocr: fix compatibility with Immich
-Date: Thu, 21 May 2026 18:29:31 +0000
-Message-ID: <522428.rc3283479537@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2026 18:39:34 +0000
+Message-ID: <522428.rc3283532960@nixpkgs.nixlore.dev>
 In-Reply-To: <522428.rc3278236922@nixpkgs.nixlore.dev>
 References: <522428@nixpkgs.nixlore.dev> <522428.rc3278236922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522428#discussion_r3283479537
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522428#discussion_r3283532960
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        MACHINE_LEARNING_CACHE_FOLDER = "/var/cache/immich";
 > +      MPLCONFIGDIR = "/var/cache/immich";
 
-We at least mute the warning https://github.com/immich-app/immich/issues/3821#issuecomment-1686790856 , we could also set HOME to the cache directory instead.
+The real fix would be making sure that matplotlib is only imported if it's used.
