@@ -1,44 +1,31 @@
-From: "Andrew Benbow" <andrew.benbow@posteo.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drupal: 11.3.9 -> 11.3.10
-Date: Thu, 21 May 2026 01:47:41 +0000
-Message-ID: <522448.patch.2963b2f593da@nixpkgs.nixlore.dev>
-In-Reply-To: <522448@nixpkgs.nixlore.dev>
-References: <522448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
+Date: Thu, 21 May 2026 01:49:14 +0000
+Message-ID: <522410.rc3278144087@nixpkgs.nixlore.dev>
+In-Reply-To: <522410.patch.dc4c196c3512@nixpkgs.nixlore.dev>
+References: <522410@nixpkgs.nixlore.dev> <522410.patch.dc4c196c3512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522448/commits/2963b2f593da161bb17cf9118e82124c62508fb8
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#discussion_r3278144087
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drupal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +        --set WF_STATIC_DIR "$out/share/wealthfolio/dist"
+> +    '';
+> +
+> +    passthru.updateScript = nix-update-script { };
+> +
+> +    meta = {
+> +      description = "Self-hosted web app for Wealthfolio";
+> +      homepage = "https://wealthfolio.app/";
 
-diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
-index df9e77c91c98..2de0b7fc51ea 100644
---- a/pkgs/by-name/dr/drupal/package.nix
-+++ b/pkgs/by-name/dr/drupal/package.nix
-@@ -8,18 +8,18 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "drupal";
--  version = "11.3.9";
-+  version = "11.3.10";
- 
-   src = fetchFromGitLab {
-     domain = "git.drupalcode.org";
-     owner = "project";
-     repo = "drupal";
-     tag = finalAttrs.version;
--    hash = "sha256-r+Xd+vD4HAUOmVqZOzZo4cVsItv5WwW1OFOC2SICroo=";
-+    hash = "sha256-22oi80H8CZfafX0PFMmMinwIdKKdPs0iM0ime1aYXDI=";
-   };
- 
-   composerNoPlugins = false;
--  vendorHash = "sha256-FFHgINgXFT5eV2gx87Peoh3mfsvlQzG4tZRus97Faes=";
-+  vendorHash = "sha256-jwCHtpshEVzBhcXjCl5HOdkIiHRcH3V7fBxTxU39/S0=";
- 
-   passthru = {
-     tests = {
+```suggestion
+      homepage = "https://wealthfolio.app/";
+      changelog = "https://github.com/wealthfolio/wealthfolio/releases/tag/${finalAttrs.src.tag}";
+      mainProgram = "wealthfolio-server";
+```
