@@ -1,28 +1,28 @@
 From: "Darkone Linux" <darkone@darkone.yt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] calendars: init at 2.0.0
-Date: Thu, 21 May 2026 18:32:42 +0000
-Message-ID: <522751.patch.50223e6e0359@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] unidecode: init at 0.5.0
+Date: Thu, 21 May 2026 18:32:43 +0000
+Message-ID: <522751.patch.ebd692d9d57c@nixpkgs.nixlore.dev>
 In-Reply-To: <522751@nixpkgs.nixlore.dev>
 References: <522751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522751/commits/50223e6e0359207b3f136a14aba2b0f08b902cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522751/commits/ebd692d9d57c893b5bebc34347eff6ca84cbbe28
 X-GitHub-Login: darkone-linux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/calendars/default.nix       | 25 +++++++++++++++++++
+ .../ocaml-modules/unidecode/default.nix       | 25 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/calendars/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/unidecode/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/calendars/default.nix b/pkgs/development/ocaml-modules/calendars/default.nix
+diff --git a/pkgs/development/ocaml-modules/unidecode/default.nix b/pkgs/development/ocaml-modules/unidecode/default.nix
 new file mode 100644
-index 000000000000..350258297e8e
+index 000000000000..b6189a1dcd5e
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/calendars/default.nix
++++ b/pkgs/development/ocaml-modules/unidecode/default.nix
 @@ -0,0 +1,25 @@
 +{
 +  buildDunePackage,
@@ -31,34 +31,34 @@ index 000000000000..350258297e8e
 +}:
 +
 +buildDunePackage {
-+  pname = "calendars";
-+  version = "2.0.0";
++  pname = "unidecode";
++  version = "0.5.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "geneweb";
-+    repo = "calendars";
-+    rev = "v2.0.0";
-+    hash = "sha256-bDTQr/uG3Yv1dNC10QpbBKPXAgT7p8TkUAx3dALKKpk=";
++    repo = "unidecode";
++    rev = "v0.5.0";
++    hash = "sha256-lz58gNITK9IG44pvoIVaMBt21mjDXA2avaL8Wmp/z8s=";
 +  };
 +
 +  meta = with lib; {
-+    description = "Calendar conversions handling Gregorian, Julian, French Republican and Hebrew";
-+    homepage = "https://github.com/geneweb/calendars";
-+    license = licenses.isc;
++    description = "Unicode transliteration library";
++    homepage = "https://github.com/geneweb/unidecode";
++    license = licenses.lgpl21Only;
 +    platforms = platforms.linux ++ platforms.darwin;
 +    maintainers = [ lib.maintainers.darkone ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 9e4950454a7e..08141f0afdd9 100644
+index 08141f0afdd9..10fb83f90d55 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -178,6 +178,8 @@ let
+@@ -2197,6 +2197,8 @@ let
  
-         calendar = callPackage ../development/ocaml-modules/calendar { };
+         ulex = callPackage ../development/ocaml-modules/ulex { };
  
-+        calendars = callPackage ../development/ocaml-modules/calendars { };
++        unidecode = callPackage ../development/ocaml-modules/unidecode { };
 +
-         callipyge = callPackage ../development/ocaml-modules/callipyge { };
+         unionFind = callPackage ../development/ocaml-modules/unionFind { };
  
-         camlgpc = callPackage ../development/ocaml-modules/camlgpc { };
+         unisim_archisec = callPackage ../development/ocaml-modules/unisim_archisec { };
