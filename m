@@ -1,71 +1,53 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] lib.generators.toGitINI: only recurse into necessary attributes
-Date: Thu, 21 May 2026 22:33:29 +0000
-Message-ID: <522818.patch.e9c2828c5a48@nixpkgs.nixlore.dev>
-In-Reply-To: <522818@nixpkgs.nixlore.dev>
-References: <522818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mup: fix build with gcc 15
+Date: Thu, 21 May 2026 22:35:58 +0000
+Message-ID: <522819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522818/commits/e9c2828c5a48c0f9ea604b59ffb9e54c0793f374
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522819
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/generators.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+GCC 15 Regression Tracking: https://github.com/NixOS/nixpkgs/issues/475479
+ZHF: https://github.com/NixOS/nixpkgs/issues/516381 (Part of)
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index c9361f2092dc..0e15a56db312 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -23,8 +23,10 @@
- let
-   inherit (lib)
-     addErrorContext
-+    any
-     assertMsg
-     attrNames
-+    attrValues
-     concatLists
-     concatMap
-     concatMapStringsSep
-@@ -53,6 +55,7 @@ let
-     isString
-     last
-     length
-+    genAttrs
-     mapAttrs
-     mapAttrsToList
-     optionals
-@@ -411,9 +414,10 @@ rec {
-       # converts { a.b.c = 5; } to { "a.b".c = 5; } for toINI
-       gitFlattenAttrs =
-         let
-+          isNonDrvAttrs = value: isAttrs value && !isDerivation value;
-           recurse =
-             path: value:
--            if isAttrs value && !isDerivation value then
-+            if isNonDrvAttrs value then
-               concatMap (name: recurse ([ name ] ++ path) value.${name}) (attrNames value)
-             else if length path > 1 then
-               [
-@@ -428,7 +432,16 @@ rec {
-                 }
-               ];
-         in
--        attrs: foldl recursiveUpdate { } (recurse [ ] attrs);
-+        attrs:
-+        let
-+          # Filter the names for any that contain nested attrsets. attrs that
-+          # don't contain nested attrsets can stay the same =
-+          namesToRewrite = filter (
-+            name: isAttrs attrs.${name} && any isNonDrvAttrs (attrValues attrs.${name})
-+          ) (attrNames attrs);
-+          attrsToRewrite = genAttrs namesToRewrite (name: attrs.${name});
-+        in
-+        removeAttrs attrs namesToRewrite // foldl recursiveUpdate { } (recurse [ ] attrsToRewrite);
- 
-       toINI_ = toINI { inherit mkKeyValue mkSectionName; };
-     in
+Hydra failure: https://hydra.nixos.org/build/326834047
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522819
+base-commit: d44203917467e4a1dad69d822a3c2f49e96ab2b3
