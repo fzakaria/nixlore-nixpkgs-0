@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asciidoctor-with-extensions: add 'prawn-gmagick' gem for WebP support
-Date: Thu, 21 May 2026 12:32:18 +0000
-Message-ID: <522397.c4508284960@nixpkgs.nixlore.dev>
-In-Reply-To: <522397@nixpkgs.nixlore.dev>
-References: <522397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godotPackages.export-template-mono: 4.6.2-stable -> 4.6.3-stable
+Date: Thu, 21 May 2026 12:33:29 +0000
+Message-ID: <522456.c4508292765@nixpkgs.nixlore.dev>
+In-Reply-To: <522456@nixpkgs.nixlore.dev>
+References: <522456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522397#issuecomment-4508284960
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522456#issuecomment-4508292765
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Duplicate of #522455.  Maybe we need to rearrange the updateScripts?
