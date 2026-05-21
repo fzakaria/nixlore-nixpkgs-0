@@ -1,50 +1,45 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yarn-berry-fetchers: Allow impure env vars
-Date: Thu, 21 May 2026 11:35:56 +0000
-Message-ID: <522626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn-berry-fetchers: Allow impure env vars
+Date: Thu, 21 May 2026 11:35:57 +0000
+Message-ID: <522626.patch.255aa6d6620f@nixpkgs.nixlore.dev>
+In-Reply-To: <522626@nixpkgs.nixlore.dev>
+References: <522626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522626/commits/255aa6d6620f54b7e807ba0925e4d24419313eb6
 X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The FOD fetchers for yarn-berry do not have any allowances for impure env vars, meaning it will not obey http and https proxies or custom CA certs.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522626
-base-commit: 13c87092fd3f7b04a4532fa0544a23cc1ae3d889
+ pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix | 2 ++
+ pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix    | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix b/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
+index f54ba6291c82..66cc92ab8bec 100644
+--- a/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
++++ b/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
+@@ -47,6 +47,8 @@ stdenv.mkDerivation (
+       cacert
+     ];
+ 
++    impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++
+     buildPhase = ''
+       runHook preBuild
+ 
+diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
+index 2ab308b5901c..6f11739cfc1d 100644
+--- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
++++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
+@@ -28,6 +28,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
+   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
+ 
++  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+     pkg-config
