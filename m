@@ -1,27 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovmf: refactor variants into package set
-Date: Thu, 21 May 2026 18:01:43 +0000
-Message-ID: <522698.rc3283326118@nixpkgs.nixlore.dev>
-In-Reply-To: <522698.rc3283260896@nixpkgs.nixlore.dev>
-References: <522698@nixpkgs.nixlore.dev> <522698.rc3283260896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
+Date: Thu, 21 May 2026 18:03:50 +0000
+Message-ID: <522703.c4511156602@nixpkgs.nixlore.dev>
+In-Reply-To: <522703@nixpkgs.nixlore.dev>
+References: <522703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522698#discussion_r3283326118
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4511156602
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/ovmf/generic.nix b/pkgs/applications/virtualization/ovmf/generic.nix
-> @@ -1,83 +1,86 @@
-> [...]
-> -  inherit (platformSpecific.${cpuName}) msVarsArgs;
-> -
-> -  version = lib.getVersion edk2;
-> -
-> +  msVarsArgs = msVarsArgsByCpu.${cpuName} or null;
-> +  # Whether to create an nvram variables template
-> +  # which includes the MSFT secure boot keys
-> +  msVarsTemplate = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
+> didn't have any issues across Linux and mac
 
-So you enable `supportsMsVars` but disable `msVarsTemplate` ?
+That's good. Any chance of changes across sqlite versions though? Or changes throughout time?
