@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.litestar: 2.21.1 -> 2.23.0
-Date: Thu, 21 May 2026 00:43:53 +0000
-Message-ID: <522435.patch.b2eb622ed835@nixpkgs.nixlore.dev>
-In-Reply-To: <522435@nixpkgs.nixlore.dev>
-References: <522435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sjmcl: init at 1.1.0
+Date: Thu, 21 May 2026 00:45:51 +0000
+Message-ID: <522416.rc3277964916@nixpkgs.nixlore.dev>
+In-Reply-To: <522416.patch.4feb94fe96b5@nixpkgs.nixlore.dev>
+References: <522416@nixpkgs.nixlore.dev> <522416.patch.4feb94fe96b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522435/commits/b2eb622ed835b395149d0ef0de7a85e0cc0c5d35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522416#discussion_r3277964916
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/litestar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sj/sjmcl-unwrapped/package.nix b/pkgs/by-name/sj/sjmcl-unwrapped/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+> +    webkitgtk_4_1
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/development/python-modules/litestar/default.nix b/pkgs/development/python-modules/litestar/default.nix
-index e0d0c0f0224b..53e189ef577b 100644
---- a/pkgs/development/python-modules/litestar/default.nix
-+++ b/pkgs/development/python-modules/litestar/default.nix
-@@ -60,14 +60,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "litestar";
--  version = "2.21.1";
-+  version = "2.23.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "litestar-org";
-     repo = "litestar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dH51GecYwVTnOO+F1FJnFR2VO3IvLbpKWbxK7jssak8=";
-+    hash = "sha256-EKCQQElL4pq5Li52RUP68UKJQ+NyuCdEh7zz15ugP2s=";
-   };
- 
-   build-system = [ hatchling ];
+```suggestion
+```
+
+As `sjmcl` is on Repology, I'm pretty sure this does nothing
+
+See https://github.com/NixOS/nixpkgs/pull/502056
