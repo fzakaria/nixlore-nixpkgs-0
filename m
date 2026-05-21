@@ -1,23 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complgen: 0.10.0 -> 0.10.1
-Date: Thu, 21 May 2026 17:59:08 +0000
-Message-ID: <522676.r4339416784@nixpkgs.nixlore.dev>
-In-Reply-To: <522676@nixpkgs.nixlore.dev>
-References: <522676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatzone-desktop: migrate from bundled Electron to packaged
+Date: Thu, 21 May 2026 17:59:16 +0000
+Message-ID: <522724.c4511103538@nixpkgs.nixlore.dev>
+In-Reply-To: <522724@nixpkgs.nixlore.dev>
+References: <522724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522676#pullrequestreview-4339416784
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#issuecomment-4511103538
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff: https://github.com/adaszko/complgen/compare/v0.10.0...v0.10.1
-
-Changes LGTM.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Yeah, `makeBinaryWrapper` is the best practice.
