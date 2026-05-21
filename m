@@ -1,34 +1,29 @@
-From: "Georgy Charkseliani" <giordano2407@gmail.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corkscrew: fix build on Darwin
-Date: Thu, 21 May 2026 17:16:41 +0000
-Message-ID: <522729.patch.47eb5f6f4d53@nixpkgs.nixlore.dev>
-In-Reply-To: <522729@nixpkgs.nixlore.dev>
-References: <522729@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] frobby: added meta.platforms
+Date: Thu, 21 May 2026 17:16:42 +0000
+Message-ID: <522728.patch.0225e5efa5d8@nixpkgs.nixlore.dev>
+In-Reply-To: <522728@nixpkgs.nixlore.dev>
+References: <522728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522729/commits/47eb5f6f4d53cdc559004807c11574b169d17455
-X-GitHub-Login: ultrasaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522728/commits/0225e5efa5d8ca90f74d848906d05297647715b6
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Define ANSI_FUNC so corkscrew uses ANSI C function definitions instead of legacy K&R definitions rejected by modern Clang/C23.
-
-Assisted-by: OpenCode (openai/gpt-5.5)
 ---
- pkgs/by-name/co/corkscrew/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/fr/frobby/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/co/corkscrew/package.nix b/pkgs/by-name/co/corkscrew/package.nix
-index ac48fa7ee387..314c8767c9e4 100644
---- a/pkgs/by-name/co/corkscrew/package.nix
-+++ b/pkgs/by-name/co/corkscrew/package.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-DANSI_FUNC";
-+
-   meta = {
-     homepage = "https://github.com/bryanpkc/corkscrew";
-     description = "Tool for tunneling SSH through HTTP proxies";
+diff --git a/pkgs/by-name/fr/frobby/package.nix b/pkgs/by-name/fr/frobby/package.nix
+index 6f6d351a70d7..f570548aa4fa 100644
+--- a/pkgs/by-name/fr/frobby/package.nix
++++ b/pkgs/by-name/fr/frobby/package.nix
+@@ -65,5 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/Macaulay2/frobby";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ coolcuber ];
++    platforms = lib.platforms.unix;
+   };
+ })
