@@ -1,19 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.14.0 -> 12.14.2
-Date: Thu, 21 May 2026 15:17:22 +0000
-Message-ID: <522444.r4338194148@nixpkgs.nixlore.dev>
-In-Reply-To: <522444@nixpkgs.nixlore.dev>
-References: <522444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
+Date: Thu, 21 May 2026 15:19:07 +0000
+Message-ID: <522410.c4509692205@nixpkgs.nixlore.dev>
+In-Reply-To: <522410@nixpkgs.nixlore.dev>
+References: <522410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522444#pullrequestreview-4338194148
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#issuecomment-4509692205
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Smoke-tested.
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Oh one more thing; the commit convention for NixOS modules is generally `nixos/foobar: init`
