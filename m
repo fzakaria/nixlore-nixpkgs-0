@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] openbao: 2.5.3 -> 2.5.4
-Date: Thu, 21 May 2026 00:02:45 +0000
-Message-ID: <522402.merged.1779321765@nixpkgs.nixlore.dev>
-In-Reply-To: <522402@nixpkgs.nixlore.dev>
-References: <522402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkgnutella: fix build with gcc 15
+Date: Thu, 21 May 2026 00:06:55 +0000
+Message-ID: <522274.c4503646348@nixpkgs.nixlore.dev>
+In-Reply-To: <522274@nixpkgs.nixlore.dev>
+References: <522274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522402
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522274#issuecomment-4503646348
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 46641ba35a413d315e933a903babb66f8fe4d952.
+Thanks! Here's a slightly more complete PR, that includes a version bump too:
+
+- https://github.com/NixOS/nixpkgs/pull/522424
+
+I'm closing this one in favor of the above.
