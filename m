@@ -1,58 +1,53 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python3Packages.github-to-sqlite: modernize and migrate to pyproject
-Date: Thu, 21 May 2026 23:48:38 +0000
-Message-ID: <522840.patch.a349f69c65fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python3Packages.github-webhook: modernize and migrate to pyproject
+Date: Thu, 21 May 2026 23:48:39 +0000
+Message-ID: <522840.patch.312669c188bf@nixpkgs.nixlore.dev>
 In-Reply-To: <522840@nixpkgs.nixlore.dev>
 References: <522840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522840/commits/a349f69c65fb5375a6b11951cb5d0d268cdec9e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522840/commits/312669c188bf7bb276874e27601252f0f100ca83
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/github-to-sqlite/default.nix     | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../python-modules/github-webhook/default.nix          | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/github-to-sqlite/default.nix b/pkgs/development/python-modules/github-to-sqlite/default.nix
-index f0f16d86c5cf..656adbec02ba 100644
---- a/pkgs/development/python-modules/github-to-sqlite/default.nix
-+++ b/pkgs/development/python-modules/github-to-sqlite/default.nix
-@@ -8,22 +8,25 @@
-   requests,
-   requests-mock,
-   sqlite-utils,
+diff --git a/pkgs/development/python-modules/github-webhook/default.nix b/pkgs/development/python-modules/github-webhook/default.nix
+index db273c082ab5..1b509a90b76e 100644
+--- a/pkgs/development/python-modules/github-webhook/default.nix
++++ b/pkgs/development/python-modules/github-webhook/default.nix
+@@ -4,19 +4,21 @@
+   fetchPypi,
+   flask,
+   six,
 +  setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "github-to-sqlite";
-   version = "2.9";
--  format = "setuptools";
-+  pyproject = true;
-   disabled = !isPy3k;
+   pname = "github-webhook";
+   version = "1.0.4";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "dogsheep";
-     repo = "github-to-sqlite";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-KwLaaZxBBzRhiBv4p8Imb5XI1hyka9rmr/rxA6wDc7Q=";
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     sha256 = "b2444dbfd03deda35792bd00ebd1692597c2605c61445da79da6322afaca7a8d";
    };
  
 -  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
-+
 +  dependencies = [
-     sqlite-utils
-     pyyaml
-     requests
-@@ -43,4 +46,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ sarcasticadmin ];
+     flask
+     six
+   ];
+@@ -29,4 +31,4 @@ buildPythonPackage rec {
+     homepage = "https://github.com/bloomberg/python-github-webhook";
+     license = lib.licenses.mit;
    };
 -}
 +})
