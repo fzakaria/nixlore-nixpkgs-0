@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitSVN: `error: git-svn died of signal 11`
-Date: Thu, 21 May 2026 06:32:31 +0000
-Message-ID: <522316.c4505413755@nixpkgs.nixlore.dev>
-In-Reply-To: <522316@nixpkgs.nixlore.dev>
-References: <522316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icesl: 2.4.1 -> 20261109
+Date: Thu, 21 May 2026 06:32:40 +0000
+Message-ID: <522309.r4334516666@nixpkgs.nixlore.dev>
+In-Reply-To: <522309@nixpkgs.nixlore.dev>
+References: <522309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522316#issuecomment-4505413755
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522309#pullrequestreview-4334516666
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can readily reproduce this. I've `git bisect`ed as far as narrowing the failure to bring introduced to the main branch in 9cadaf6932b7c926e468f777549d57f04a7212da.
+Changes requested.
+
+if these are just changing from out from under our feet, we prefer some way of pinning these urls (namely via archive.org)
