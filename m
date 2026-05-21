@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libheif: 1.21.2 -> 1.22.2
-Date: Thu, 21 May 2026 23:33:06 +0000
-Message-ID: <522835.closed.1779406386@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2026 23:33:08 +0000
+Message-ID: <522835.reopened.1779406388@nixpkgs.nixlore.dev>
 In-Reply-To: <522835@nixpkgs.nixlore.dev>
 References: <522835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
