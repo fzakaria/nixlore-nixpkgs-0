@@ -1,15 +1,15 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: 0.6.0-unstable-2026-03-05 -> 0-unstable-2026-03-05
-Date: Thu, 21 May 2026 21:35:23 +0000
-Message-ID: <522445.closed.1779399323@nixpkgs.nixlore.dev>
-In-Reply-To: <522445@nixpkgs.nixlore.dev>
-References: <522445@nixpkgs.nixlore.dev>
+Subject: Re: fusepy removal
+Date: Thu, 21 May 2026 21:36:21 +0000
+Message-ID: <522340.c4512977187@nixpkgs.nixlore.dev>
+In-Reply-To: <522340@nixpkgs.nixlore.dev>
+References: <522340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522445
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522340#issuecomment-4512977187
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For mtkclient I filed bkerler/mtkclient#220, if no new upstream release has happened until the other packages are ready I'll pull the patch into nixpkgs manually.
