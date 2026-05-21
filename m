@@ -1,143 +1,62 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.20.22 -> 9.20.23
-Date: Thu, 21 May 2026 10:31:02 +0000
-Message-ID: <522600.c4507239092@nixpkgs.nixlore.dev>
-In-Reply-To: <522600@nixpkgs.nixlore.dev>
-References: <522600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages: various fixes
+Date: Thu, 21 May 2026 10:31:53 +0000
+Message-ID: <522582.c4507245709@nixpkgs.nixlore.dev>
+In-Reply-To: <522582@nixpkgs.nixlore.dev>
+References: <522582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522600#issuecomment-4507239092
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522582#issuecomment-4507245709
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#522600](https://github.com/NixOS/nixpkgs/pull/522600)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 522600`
-Commit: [`7d0f6bc2125668435dee53730ac2f067fce5494b`](https://github.com/NixOS/nixpkgs/commit/7d0f6bc2125668435dee53730ac2f067fce5494b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d0f6bc2125668435dee53730ac2f067fce5494b..pull/522600/head))
-Merge: [`e9e6f5c30873ee7fffb28b959ebf439b22675a97`](https://github.com/NixOS/nixpkgs/commit/e9e6f5c30873ee7fffb28b959ebf439b22675a97)
+Command: `nixpkgs-review pr 522582`
+Commit: `2e469c0eff1f7d5da59dcf879d6e3c9be63fae07`
 
-Logs: https://github.com/bartoostveen/nixpkgs-review-gha/actions/runs/26219352587
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- ggshield
+- mlflow-server
+- python313Packages.executorch
+- python313Packages.kagglehub
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.model-signing
+- python313Packages.sigstore
+- python313Packages.torchtune
+- python314Packages.kagglehub
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.model-signing
+- python314Packages.sigstore
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 1 package blacklisted:
+  :white_check_mark: 14 packages built:
 
-- tests.nixos-functions.nixos-test
-
-  :x: 5 packages failed to build:
-
-- nixosTests.simple
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-
-  :white_check_mark: 71 packages built:
-
-- acme-sh
-- asn
-- autofs5
-- bash-snippets
-- bind
-- bind.dev
-- dnsutils (bind.dnsutils, dnsutils.dev, dnsutils.dnsutils, dnsutils.host, dnsutils.lib, dnsutils.man)
-- host (bind.host, host.dev, host.dnsutils, host.host, host.lib, host.man)
-- bind.lib
-- bind.man
-- cinnamon
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- cinnamon-session
-- dig (dig.dev, dig.dnsutils, dig.host, dig.lib, dig.man)
-- dwm-status
-- freeipa
-- gnome-nettool
-- hw-probe
-- hypnotix
-- inxi
-- inxi.man
-- lbd
-- librenms
-- monitoring-plugins
-- nagiosPlugins.check_ssl_cert
-- nemo
-- nemo-fileroller
-- nemo-preview
-- nemo-python
-- nemo-seahorse
-- nemo-with-extensions
-- nemo.dev
-- nemo.man
-- nsdiff (perl5Packages.nsdiff, perlPackages.nsdiff)
-- nsdiff.devdoc (perl5Packages.nsdiff.devdoc, perlPackages.nsdiff.devdoc)
-- pihole
-- pihole-web
-- pix
-- python313Packages.pydig
-- python313Packages.pydig.dist
-- python313Packages.python-xapp
-- python313Packages.sss
-- python314Packages.pydig
-- python314Packages.pydig.dist
-- python314Packages.python-xapp
-- python314Packages.sss
-- sssd
-- sssd.debug
-- sssd.dev
-- sssd.man
-- sticky
-- testssl
-- themechanger
-- timeshift
-- timeshift-minimal
-- timeshift-minimal.man
-- timeshift-unwrapped
-- timeshift-unwrapped.man
-- timeshift.man
-- twa
-- warpinator
-- wsl-vpnkit
-- xapp
-- xapp-thumbnailers
-- xapp.dev
-- xdg-desktop-portal-xapp
-- xed-editor
-- xfce4-settings
-- xreader
-- xviewer
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- darwin.linux-builder
-- darwin.linux-builder-x86_64
-
-  :white_check_mark: 20 packages built:
-
-- acme-sh
-- asn
-- bind
-- bind.dev
-- dnsutils (bind.dnsutils, dnsutils.dev, dnsutils.dnsutils, dnsutils.host, dnsutils.lib, dnsutils.man)
-- host (bind.host, host.dev, host.dnsutils, host.host, host.lib, host.man)
-- bind.lib
-- bind.man
-- dig (dig.dev, dig.dnsutils, dig.host, dig.lib, dig.man)
-- inxi
-- inxi.man
-- nagiosPlugins.check_ssl_cert
-- nsdiff (perl5Packages.nsdiff, perlPackages.nsdiff)
-- nsdiff.devdoc (perl5Packages.nsdiff.devdoc, perlPackages.nsdiff.devdoc)
-- python313Packages.pydig
-- python313Packages.pydig.dist
-- python314Packages.pydig
-- python314Packages.pydig.dist
-- testssl
-- twa
+- ggshield
+- mlflow-server
+- python313Packages.kagglehub
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.model-signing
+- python313Packages.sigstore
+- python314Packages.kagglehub
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.model-signing
+- python314Packages.sigstore
