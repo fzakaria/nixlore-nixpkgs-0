@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: don't use sha256 and non-sri hashes in user docs
-Date: Thu, 21 May 2026 17:31:54 +0000
-Message-ID: <522716.merged.1779384714@nixpkgs.nixlore.dev>
-In-Reply-To: <522716@nixpkgs.nixlore.dev>
-References: <522716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxvdmtool: init at 0.2.0-unstable-2026-03-15
+Date: Thu, 21 May 2026 17:34:30 +0000
+Message-ID: <522719.r4339233607@nixpkgs.nixlore.dev>
+In-Reply-To: <522719@nixpkgs.nixlore.dev>
+References: <522719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522716
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522719#pullrequestreview-4339233607
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355801a390ed832f136a3d140b87f295610cdaaf.
+Changes requested.
+
+You would want to add `__structuredAttrs = true;` so that CI can stop complaining.
