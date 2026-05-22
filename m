@@ -1,27 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
-Date: Thu, 21 May 2026 23:20:47 +0000
-Message-ID: <521906.rc3284904276@nixpkgs.nixlore.dev>
-In-Reply-To: <521906.rc3269579413@nixpkgs.nixlore.dev>
-References: <521906@nixpkgs.nixlore.dev> <521906.rc3269579413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: 2.33.0 -> 2.34.0
+Date: Fri, 22 May 2026 01:52:55 +0000
+Message-ID: <521905.c4514259148@nixpkgs.nixlore.dev>
+In-Reply-To: <521905@nixpkgs.nixlore.dev>
+References: <521905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906#discussion_r3284904276
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521905#issuecomment-4514259148
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sunshine/package.nix b/pkgs/by-name/su/sunshine/package.nix
-> @@ -60,24 +63,48 @@
-> [...]
->    stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-> +
-> +  # Upstream's cmake fetches a pre-built ffmpeg from LizardByte/build-deps at
-> +  # configure time. We can't do network I/O during the build, so fetch it via
-> +  # a fixed-output derivation and point cmake at it via FFMPEG_PREPARED_BINARIES.
-> +  # The tag must match the commit of the third-party/build-deps submodule pinned
-> +  # in the Sunshine release.
-> +  buildDepsTag = "v2026.516.30821";
-
-I did get some shade from upstream for not using their ffmpeg patches at one point though; wonder if gentoo pulls them in somehow and has something we could crib from?
+This seems to just crash with the newest qbittorrent, before or after this PR.
