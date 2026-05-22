@@ -1,93 +1,52 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kristall: 0.3 -> 0.4
-Date: Fri, 22 May 2026 19:47:13 +0000
-Message-ID: <523131.c4522242317@nixpkgs.nixlore.dev>
-In-Reply-To: <523131@nixpkgs.nixlore.dev>
-References: <523131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libaec: switch source to github
+Date: Fri, 22 May 2026 19:48:11 +0000
+Message-ID: <523133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523131#issuecomment-4522242317
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523133
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The old source, https://gitlab.dkrz.de/k202009/libaec, is now a redirect to https://gitlab.dkrz.de/dkrz-sw/libaec, and the top of this README links to https://github.com/Deutsches-Klimarechenzentrum/libaec as the source before the GitLab. Additionally, pull requests are being made on GitHub (https://github.com/Deutsches-Klimarechenzentrum/libaec/pulls) and commits seem to be mirrored to GitLab. Thus, it seems like the GitHub is now the primary development repository, so we fetch the source from there instead.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Found in #522876.
 
-Command: `nixpkgs-review pr 523131`
-Commit: [`4389f432eb8407b9a2e1b711d43b279dbd424ce3`](https://github.com/NixOS/nixpkgs/commit/4389f432eb8407b9a2e1b711d43b279dbd424ce3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4389f432eb8407b9a2e1b711d43b279dbd424ce3..pull/523131/head))
-Merge: [`2d3d643630b82e3acaa34e4d71aff177ccdc7c88`](https://github.com/NixOS/nixpkgs/commit/2d3d643630b82e3acaa34e4d71aff177ccdc7c88)
+## Things done
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26308291835
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-523131-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/n5gz9rk505b8gcgpfvmn0kc7v6angcq2-kristall-0.4
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-523131-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/x520ipjn21gaf2nnifdzhm9dqs7gpy5j-kristall-0.4
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-523131-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/fmiisd263873r0znndbqr5w1g5ad8l8v-kristall-0.4
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-523131-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/g5yl5qyg01h2v8h2lgb0v0h485s9b3w6-kristall-0.4
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kristall
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kristall
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kristall
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kristall
+GitHub: https://github.com/NixOS/nixpkgs/pull/523133
+base-commit: b232683c5b2bafb7f4a9869cef37a7fd2dc9239e
