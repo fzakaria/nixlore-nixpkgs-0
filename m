@@ -1,27 +1,27 @@
-From: "gquetel" <gquetel@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlflow{,-server}: fix server startup and missing UI
-Date: Fri, 22 May 2026 13:45:31 +0000
-Message-ID: <519345.rc3288816743@nixpkgs.nixlore.dev>
-In-Reply-To: <519345.rc3288086798@nixpkgs.nixlore.dev>
-References: <519345@nixpkgs.nixlore.dev> <519345.rc3288086798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
+Date: Fri, 22 May 2026 13:49:18 +0000
+Message-ID: <519117.rc3288842289@nixpkgs.nixlore.dev>
+In-Reply-To: <519117.rc3222596927@nixpkgs.nixlore.dev>
+References: <519117@nixpkgs.nixlore.dev> <519117.rc3222596927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519345#discussion_r3288816743
-X-GitHub-Login: gquetel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3288842289
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlflow-tracing/default.nix b/pkgs/development/python-modules/mlflow-tracing/default.nix
-> @@ -15,23 +13,23 @@
+> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+> @@ -0,0 +1,74 @@
 > [...]
-> -
-> -  build-system = [
-> -    setuptools
-> -  ];
-> +  format = "wheel";
-> +
-> +  # mlflow fetches a PyPI wheel since the JS UI is absent from the GitHub source.
-> +  # mlflow-tracing inherited mlflow's src, but the wheel layout is incompatible with
+> +    description = "Notification in the style of ShadowPlay";
+> +    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about";
+> +    license = lib.licenses.gpl3Only;
+> +    mainProgram = "gsr-notify";
+> +    maintainers = with lib.maintainers; [
+> +      AhmedAmr
+> +    ];
+> +    platforms = [ "x86_64-linux" ];
 
-Should be OK now.
+I may have the opportunity to pull out an aarch64-linux machine on some evening on the weekend.
