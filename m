@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: add updater tests
-Date: Fri, 22 May 2026 16:00:59 +0000
-Message-ID: <521998.c4520321805@nixpkgs.nixlore.dev>
-In-Reply-To: <521998@nixpkgs.nixlore.dev>
-References: <521998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: 2.0.0 -> 2.1.0
+Date: Fri, 22 May 2026 16:08:36 +0000
+Message-ID: <522050.merged.1779466116@nixpkgs.nixlore.dev>
+In-Reply-To: <522050@nixpkgs.nixlore.dev>
+References: <522050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521998#issuecomment-4520321805
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522050
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also considering moving it to nix-community after hearing the feedback. But I didn't have much motivation to work on that project, so didn't comment about that. I'm glad to hear that this is a valid solution 
-
-I also planned to remove all regressions and implement all missing features (especially those, that Austin introduced) before reviving that PR, so it will have to wait for a while.
+Merged into master as 8da4dfcf9cfab6c922d9e55bb72d00a139368bf0.
