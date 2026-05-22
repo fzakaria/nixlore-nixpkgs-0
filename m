@@ -1,58 +1,17 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vi-mongo: 0.1.30 -> 0.2.2
-Date: Fri, 22 May 2026 03:53:19 +0000
-Message-ID: <522905.patch.189afba2569f@nixpkgs.nixlore.dev>
-In-Reply-To: <522905@nixpkgs.nixlore.dev>
-References: <522905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: add enableQemu option
+Date: Fri, 22 May 2026 03:56:44 +0000
+Message-ID: <522904.r4342333814@nixpkgs.nixlore.dev>
+In-Reply-To: <522904@nixpkgs.nixlore.dev>
+References: <522904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522905/commits/189afba2569f75deafb0240c2f1876cc47caca5d
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522904#pullrequestreview-4342333814
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vi-mongo/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/vi/vi-mongo/package.nix b/pkgs/by-name/vi/vi-mongo/package.nix
-index 3a5dd2ab3cdb..97a6202e5e12 100644
---- a/pkgs/by-name/vi/vi-mongo/package.nix
-+++ b/pkgs/by-name/vi/vi-mongo/package.nix
-@@ -2,29 +2,30 @@
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  writableTmpDirAsHomeHook,
-   versionCheckHook,
-   nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "vi-mongo";
--  version = "0.1.30";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "kopecmaciej";
-     repo = "vi-mongo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gNOKWgGRuWUNqBAu5gWx/HFiNfx+HOdi5tYVyXP3dcI=";
-+    hash = "sha256-0TMrQ1dbAP7HOjrVVcnoHPchf7e14Qzcl5lAD0rHTDs=";
-   };
- 
--  vendorHash = "sha256-QoYjNzWWNrEDS4Xq1NF77iqX5WTNxnVV1UJiYq2slhw=";
-+  vendorHash = "sha256-CuFoH6crS6BOsSj2hNGw7loi4RixHbyJGySfxglUUmg=";
- 
-   ldflags = [
-     "-s"
--    "-w"
--    "-X=github.com/kopecmaciej/vi-mongo/cmd.version=${finalAttrs.version}"
-+    "-X=github.com/kopecmaciej/vi-mongo/internal/build.Version=${finalAttrs.version}"
-   ];
- 
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
