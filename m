@@ -1,17 +1,18 @@
-From: "olillin" <olillin@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.13.1 -> 29.14.0
-Date: Fri, 22 May 2026 19:35:40 +0000
-Message-ID: <522963.r4348415593@nixpkgs.nixlore.dev>
-In-Reply-To: <522963@nixpkgs.nixlore.dev>
-References: <522963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.65.3 -> 0.70.0
+Date: Fri, 22 May 2026 19:35:55 +0000
+Message-ID: <522691.c4522174961@nixpkgs.nixlore.dev>
+In-Reply-To: <522691@nixpkgs.nixlore.dev>
+References: <522691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522963#pullrequestreview-4348415593
-X-GitHub-Login: olillin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522691#issuecomment-4522174961
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Failed to update because crush 0.67.0 requires Go >= 1.26.3, but nixpkgs master provided Go 1.26.2.
+> https://nixpkgs-update-logs.nix-community.org/crush/2026-05-14.log
 
-Reviewed-by: olillin <olillin@users.noreply.github.com>
+But now it works because go was bumped in nixpkgs?
