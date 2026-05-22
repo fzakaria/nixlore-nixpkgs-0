@@ -1,17 +1,30 @@
 From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
-Date: Fri, 22 May 2026 06:32:33 +0000
-Message-ID: <503858.c4515819167@nixpkgs.nixlore.dev>
-In-Reply-To: <503858@nixpkgs.nixlore.dev>
-References: <503858@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 06:55:47 +0000
+Message-ID: <503858.rc3286459058@nixpkgs.nixlore.dev>
+In-Reply-To: <503858.rc3255336801@nixpkgs.nixlore.dev>
+References: <503858@nixpkgs.nixlore.dev> <503858.rc3255336801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#issuecomment-4515819167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r3286459058
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ibizaman have you tested with dots in attribute names? I see [4df4d2a](https://github.com/NixOS/nixpkgs/commit/4df4d2a8eac999e47f973911857b9756281f8273) in the history which explicitly adds this case. It could be good to add a test exercising it and check that it hasn't changed behaviour before/after your change.
+> diff --git a/doc/functions/secrets.section.md b/doc/functions/secrets.section.md
+> @@ -0,0 +1,237 @@
+> [...]
+> +where the decrypted secret will be available from on the target host.
+> +
+> +The function then replaces all occurrences of such an attrset with a uniquely identified placeholder
+> +string whose exact value is an implementation detail:
+> +
+> +```nix
+> +{
+> +  mysecret = "a unique placholder";
 
-Good spelunking there @ambroisie. I added tests for it and it works.
+Actually this does not pass the markdown linter. I'll replace by:
+```nix
+  mysecret = "<some unique placeholder>";
+```
