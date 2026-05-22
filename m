@@ -1,30 +1,24 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sahel-fonts: add pancaek as maintainer
-Date: Fri, 22 May 2026 23:23:05 +0000
-Message-ID: <523190.patch.14d693c140c7@nixpkgs.nixlore.dev>
-In-Reply-To: <523190@nixpkgs.nixlore.dev>
-References: <523190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.02.11 -> 2026.05.03
+Date: Fri, 22 May 2026 23:24:56 +0000
+Message-ID: <523191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523190/commits/14d693c140c7051cbdd2dc60d193b37d46e2759c
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sahel-fonts/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #518196.
 
-diff --git a/pkgs/by-name/sa/sahel-fonts/package.nix b/pkgs/by-name/sa/sahel-fonts/package.nix
-index c3e1d80f009f..f83280a5de74 100644
---- a/pkgs/by-name/sa/sahel-fonts/package.nix
-+++ b/pkgs/by-name/sa/sahel-fonts/package.nix
-@@ -28,6 +28,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Persian (farsi) Font - فونت (قلم) فارسی ساحل";
-     license = lib.licenses.ofl;
-     platforms = lib.platforms.all;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ pancaek ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523191
+base-commit: 2d0958fedf7951b369955ba4ab4994c242bf2d0c
