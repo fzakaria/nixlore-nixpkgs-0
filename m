@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdom: vendor patch (no longer exists on server)
-Date: Fri, 22 May 2026 15:13:55 +0000
-Message-ID: <523036.merged.1779462835@nixpkgs.nixlore.dev>
-In-Reply-To: <523036@nixpkgs.nixlore.dev>
-References: <523036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-magic: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 15:14:24 +0000
+Message-ID: <523014.c4519940143@nixpkgs.nixlore.dev>
+In-Reply-To: <523014@nixpkgs.nixlore.dev>
+References: <523014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523036
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523014#issuecomment-4519940143
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 699262aa272c89e6f7c5dc612ba2060fc609ae35.
+`nix store make-content-addressed` gives the same output before and after this PR
