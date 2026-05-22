@@ -1,27 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp: 3.0.8 -> 3.2.4
-Date: Thu, 21 May 2026 18:45:58 +0000
-Message-ID: <505244.rc3283566077@nixpkgs.nixlore.dev>
-In-Reply-To: <505244.rc3279962029@nixpkgs.nixlore.dev>
-References: <505244@nixpkgs.nixlore.dev> <505244.rc3279962029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibm-plex: 1.1.0 -> 0-unstable-2026-02-12, refactor, add maintainer magicquark
+Date: Fri, 22 May 2026 21:49:47 +0000
+Message-ID: <505549.c4522921683@nixpkgs.nixlore.dev>
+In-Reply-To: <505549@nixpkgs.nixlore.dev>
+References: <505549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505244#discussion_r3283566077
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505549#issuecomment-4522921683
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-> @@ -354,9 +318,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    targetLibDir = "lib/gimp/${finalAttrs.passthru.majorVersion}";
-> -    targetDataDir = "share/gimp/${finalAttrs.passthru.majorVersion}";
-> +    apiVersion = "${
-> +      toString (
-> +        lib.toInt (lib.versions.major finalAttrs.version)
-> +        + (if lib.versions.minor finalAttrs.version == "99" then 1 else 0)
-> +      )
-> +    }.0";
-
-Here is fine. Thanks.
+this is merge conflicted, would love to see this updated so we can get our include/exclude flags merged into the hook soon (we're blocked by ibm-plex)
+I'll review this when it's ready
