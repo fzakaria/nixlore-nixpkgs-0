@@ -1,112 +1,38 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wl-vapi-gen: init at 1.1.0
-Date: Fri, 22 May 2026 18:55:43 +0000
-Message-ID: <523117.patch.2cfae8e16283@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libcava: 0.10.6 -> 0.10.7
+Date: Fri, 22 May 2026 18:55:44 +0000
+Message-ID: <523117.patch.f44715e133c2@nixpkgs.nixlore.dev>
 In-Reply-To: <523117@nixpkgs.nixlore.dev>
 References: <523117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523117/commits/2cfae8e16283d5dc6a5d6b232fd82a98130be0f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523117/commits/f44715e133c21300e696f592783353e4b9c04433
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wl/wl-vapi-gen/package.nix       | 42 +++++++++++++++++++
- .../libraries/astal/modules/river.nix         | 16 ++++---
- .../libraries/astal/modules/wl.nix            |  7 +---
- 3 files changed, 55 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/wl/wl-vapi-gen/package.nix
+ pkgs/by-name/li/libcava/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wl/wl-vapi-gen/package.nix b/pkgs/by-name/wl/wl-vapi-gen/package.nix
-new file mode 100644
-index 000000000000..6b22008deb28
---- /dev/null
-+++ b/pkgs/by-name/wl/wl-vapi-gen/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  meson,
-+  ninja,
-+  python3,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wl-vapi-gen";
-+  version = "1.1.0";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "kotontrion";
-+    repo = "wl-vapi-gen";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Wi6zDrabUjIXJuxRJ9oHYfKF1ULkim/5kHGb+pl0oc4=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs wl-vapi-gen.py
-+  '';
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    python3
-+  ];
-+
-+  meta = {
-+    description = "Generate vala bindings for wayland protocols";
-+    homepage = "https://codeberg.org/kotontrion/wl-vapi-gen";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.PerchunPak ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/development/libraries/astal/modules/river.nix b/pkgs/development/libraries/astal/modules/river.nix
-index cdbc3e6fe513..ad45a5308f7b 100644
---- a/pkgs/development/libraries/astal/modules/river.nix
-+++ b/pkgs/development/libraries/astal/modules/river.nix
-@@ -1,11 +1,17 @@
--{ buildAstalModule, json-glib }:
-+{
-+  buildAstalModule,
-+  json-glib,
-+  wl,
-+  wl-vapi-gen,
-+}:
- buildAstalModule {
-   name = "river";
--  buildInputs = [ json-glib ];
-+  nativeBuildInputs = [ wl-vapi-gen ];
-+  buildInputs = [
-+    json-glib
-+    wl
-+  ];
-   meta.description = "Astal module for River using IPC";
--  # needs https://codeberg.org/kotontrion/wl-vapi-gen,
--  # which has 11 commits and needs to be packaged
--  meta.broken = true;
+diff --git a/pkgs/by-name/li/libcava/package.nix b/pkgs/by-name/li/libcava/package.nix
+index 0067bd5e99df..985c4283fee2 100644
+--- a/pkgs/by-name/li/libcava/package.nix
++++ b/pkgs/by-name/li/libcava/package.nix
+@@ -8,13 +8,13 @@
+ cava.overrideAttrs (old: rec {
+   pname = "libcava";
+   # fork may not be updated when we update upstream
+-  version = "0.10.6";
++  version = "0.10.7";
  
-   postUnpack = ''
-     rm -rf $sourceRoot/subprojects
-diff --git a/pkgs/development/libraries/astal/modules/wl.nix b/pkgs/development/libraries/astal/modules/wl.nix
-index 699e92e5f392..ec6fb9f53bc5 100644
---- a/pkgs/development/libraries/astal/modules/wl.nix
-+++ b/pkgs/development/libraries/astal/modules/wl.nix
-@@ -1,9 +1,6 @@
--{ buildAstalModule }:
-+{ buildAstalModule, wl-vapi-gen }:
- buildAstalModule {
-   name = "wl";
--  buildInputs = [ ];
-+  nativeBuildInputs = [ wl-vapi-gen ];
-   meta.description = "Central wayland connection manager";
--  # needs https://codeberg.org/kotontrion/wl-vapi-gen,
--  # which has 11 commits and needs to be packaged
--  meta.broken = true;
- }
+   src = fetchFromGitHub {
+     owner = "LukashonakV";
+     repo = "cava";
+     tag = version;
+-    hash = "sha256-63be1wypMiqhPA6sjMebmFE6yKpTj/bUE53sMWun554=";
++    hash = "sha256-zkyj1vBzHtoypX4Bxdh1Vmwh967DKKxN751v79hzmgQ=";
+   };
+ 
+   nativeBuildInputs = old.nativeBuildInputs ++ [
