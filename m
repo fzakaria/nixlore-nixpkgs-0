@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pygdbmi: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 22:15:15 +0000
-Message-ID: <523011.r4349077250@nixpkgs.nixlore.dev>
-In-Reply-To: <523011@nixpkgs.nixlore.dev>
-References: <523011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 2026.5.0 -> 2026.5.2
+Date: Fri, 22 May 2026 22:20:31 +0000
+Message-ID: <522980.merged.1779488431@nixpkgs.nixlore.dev>
+In-Reply-To: <522980@nixpkgs.nixlore.dev>
+References: <522980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523011#pullrequestreview-4349077250
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522980
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-commit has a typo `pygdmi` -> `pygdbmi`
+Merged into master as 1efaf1b77d8cd6163f483d43bbf5f65ce4347b95.
