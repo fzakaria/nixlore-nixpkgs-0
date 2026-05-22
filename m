@@ -1,109 +1,71 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] stdenv: linux: simplify bootstrap by inheriting per-stage packages
-Date: Fri, 22 May 2026 12:13:16 +0000
-Message-ID: <519965.c4518541371@nixpkgs.nixlore.dev>
-In-Reply-To: <519965@nixpkgs.nixlore.dev>
-References: <519965@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rhash-1.4.6
+Date: Fri, 22 May 2026 15:09:03 +0000
+Message-ID: <519825.c4519898924@nixpkgs.nixlore.dev>
+In-Reply-To: <519825@nixpkgs.nixlore.dev>
+References: <519825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519965#issuecomment-4518541371
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519825#issuecomment-4519898924
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+$ objdump -d /nix/store/fv55biiqmn8hm56p9jjbmw8dfi0j4ai2-rhash-1.4.6/lib/librhash.so | grep -E -A 5 -B 2 "(162ed|11e17|1232b|8ae8|b382|18f8c):"    8ae2:       41 01 f0                add    %esi,%r8d
+    8ae5:       44 31 c7                xor    %r8d,%edi
+    8ae8:       66 41 0f 3a 22 c0 01    pinsrd $0x1,%r8d,%xmm0
+    8aef:       c1 cf 08                ror    $0x8,%edi
+    8af2:       41 01 fb                add    %edi,%r11d
+    8af5:       89 bc 24 a0 00 00 00    mov    %edi,0xa0(%rsp)
+    8afc:       44 31 de                xor    %r11d,%esi
+    8aff:       44 89 9c 24 9c 00 00    mov    %r11d,0x9c(%rsp)
+--
+    b37b:       66 41 0f 6e cb          movd   %r11d,%xmm1
+    b380:       89 ce                   mov    %ecx,%esi
+    b382:       66 0f 3a 22 c1 01       pinsrd $0x1,%ecx,%xmm0
+    b388:       8b 4c 24 a4             mov    -0x5c(%rsp),%ecx
+    b38c:       89 44 24 a8             mov    %eax,-0x58(%rsp)
+    b390:       31 eb                   xor    %ebp,%ebx
+    b392:       66 0f 3a 22 c8 01       pinsrd $0x1,%eax,%xmm1
+    b398:       48 8b 44 24 b0          mov    -0x50(%rsp),%rax
+--
+   11e0d:       66 41 0f 6e c3          movd   %r11d,%xmm0
+   11e12:       4c 8b 7c 24 f0          mov    -0x10(%rsp),%r15
+   11e17:       66 41 0f 3a 22 d8 01    pinsrd $0x1,%r8d,%xmm3
+   11e1e:       66 41 0f 3a 22 c1 01    pinsrd $0x1,%r9d,%xmm0
+   11e25:       66 0f 6c c3             punpcklqdq %xmm3,%xmm0
+   11e29:       66 0f fe c2             paddd  %xmm2,%xmm0
+   11e2d:       66 0f 6e d2             movd   %edx,%xmm2
+   11e31:       41 0f 11 07             movups %xmm0,(%r15)
+--
+   12322:       66 49 0f 7e ca          movq   %xmm1,%r10
+   12327:       48 c1 c8 12             ror    $0x12,%rax
+   1232b:       66 49 0f 3a 16 c9 01    pextrq $0x1,%xmm1,%r9
+   12332:       48 89 74 24 f0          mov    %rsi,-0x10(%rsp)
+   12337:       48 31 c2                xor    %rax,%rdx
+   1233a:       4c 89 c0                mov    %r8,%rax
+   1233d:       48 89 5c 24 f8          mov    %rbx,-0x8(%rsp)
+   12342:       48 c1 c0 17             rol    $0x17,%rax
+--
+   162e6:       48 83 e7 f8             and    $0xfffffffffffffff8,%rdi
+   162ea:       48 89 d1                mov    %rdx,%rcx
+   162ed:       66 0f 38 1c c0          pabsb  %xmm0,%xmm0
+   162f2:       31 c0                   xor    %eax,%eax
+   162f4:       48 29 f9                sub    %rdi,%rcx
+   162f7:       81 c1 08 01 00 00       add    $0x108,%ecx
+   162fd:       c1 e9 03                shr    $0x3,%ecx
+   16300:       f3 48 ab                rep stos %rax,(%rdi)
+--
+   18f84:       44 8b 57 5c             mov    0x5c(%rdi),%r10d
+   18f88:       66 0f 7e cb             movd   %xmm1,%ebx
+   18f8c:       66 0f 3a 16 4c 24 d8    pextrd $0x3,%xmm1,-0x28(%rsp)
+   18f93:       03 
+   18f94:       66 0f 3a 16 4c 24 d4    pextrd $0x2,%xmm1,-0x2c(%rsp)
+   18f9b:       02 
+   18f9c:       66 0f 3a 16 4c 24 d0    pextrd $0x1,%xmm1,-0x30(%rsp)
+   18fa3:       01 
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519965 --package tests.stdenv`
-Commit: `ad663a5eb70cb6a94cff153a3d8e0bf0563c8fe0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 83 packages built:
-
-- tests.stdenv.ensure-no-execve-in-setup-sh
-- tests.stdenv.hooks.compress-man-pages
-- tests.stdenv.hooks.make-symlinks-relative
-- tests.stdenv.hooks.move-docs
-- tests.stdenv.hooks.move-lib64
-- tests.stdenv.hooks.move-sbin
-- tests.stdenv.hooks.no-broken-symlinks.fail-broken-symlinks-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-broken-symlinks-relative
-- tests.stdenv.hooks.no-broken-symlinks.fail-dangling-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-dangling-symlink-relative
-- tests.stdenv.hooks.no-broken-symlinks.fail-reflexive-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.fail-reflexive-symlink-relative
-- tests.stdenv.hooks.no-broken-symlinks.pass-all-broken-symlinks-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-all-broken-symlinks-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-broken-symlinks-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-broken-symlinks-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-dangling-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-dangling-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-reflexive-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-reflexive-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-unreadable-symlink-absolute-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-unreadable-symlink-relative-allowed
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-absolute
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-absolute
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-relative
-- tests.stdenv.hooks.no-broken-symlinks.pass-valid-symlink-relative
-- tests.stdenv.hooks.patch-shebangs
-- tests.stdenv.hooks.prune-libtool-files
-- tests.stdenv.hooks.reproducible-builds
-- tests.stdenv.hooks.set-source-date-epoch-to-latest
-- tests.stdenv.outputs-no-out
-- tests.stdenv.structuredAttrsByDefault.hooks.compress-man-pages
-- tests.stdenv.structuredAttrsByDefault.hooks.move-docs
-- tests.stdenv.structuredAttrsByDefault.hooks.move-lib64
-- tests.stdenv.structuredAttrsByDefault.hooks.move-sbin
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-broken-symlinks-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-broken-symlinks-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-dangling-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-dangling-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-reflexive-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.fail-reflexive-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-all-broken-symlinks-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-all-broken-symlinks-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-broken-symlinks-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-broken-symlinks-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-dangling-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-dangling-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-reflexive-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-reflexive-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-unreadable-symlink-absolute-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-unreadable-symlink-relative-allowed
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-absolute
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-outside-nix-store-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.no-broken-symlinks.pass-valid-symlink-relative
-- tests.stdenv.structuredAttrsByDefault.hooks.patch-shebangs
-- tests.stdenv.structuredAttrsByDefault.hooks.prune-libtool-files
-- tests.stdenv.structuredAttrsByDefault.hooks.reproducible-builds
-- tests.stdenv.structuredAttrsByDefault.hooks.set-source-date-epoch-to-latest
-- tests.stdenv.structuredAttrsByDefault.test-cc-wrapper-substitutions
-- tests.stdenv.structuredAttrsByDefault.test-concat-strings-sep
-- tests.stdenv.structuredAttrsByDefault.test-concat-to
-- tests.stdenv.structuredAttrsByDefault.test-golden-example-structuredAttrs
-- tests.stdenv.structuredAttrsByDefault.test-prepend-append-to-var
-- tests.stdenv.structuredAttrsByDefault.test-structured-env-attrset
-- tests.stdenv.test-cc-wrapper-substitutions
-- tests.stdenv.test-concat-strings-sep
-- tests.stdenv.test-concat-to
-- tests.stdenv.test-env-attrset
-- tests.stdenv.test-inputDerivation
-- tests.stdenv.test-inputDerivation-allowedReferences
-- tests.stdenv.test-inputDerivation-allowedRequisites
-- tests.stdenv.test-inputDerivation-disallowedReferences
-- tests.stdenv.test-inputDerivation-disallowedRequisites
-- tests.stdenv.test-inputDerivation-fixed-output
-- tests.stdenv.test-inputDerivation-structured
-- tests.stdenv.test-inputDerivation-structured-allowedReferences
-- tests.stdenv.test-inputDerivation-structured-allowedRequisites
-- tests.stdenv.test-inputDerivation-structured-disallowedReferences
-- tests.stdenv.test-inputDerivation-structured-disallowedRequisites
-- tests.stdenv.test-prepend-append-to-var
-- tests.stdenv.test-structured-env-attrset
-- tests.stdenv.tests-stdenv-gcc-stageCompare
+Offending instructions: `pinsrd`, `pextrq`, `pabsb`, etc.
