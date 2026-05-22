@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vimlinuz" <vimlinuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyter-collaboration: 4.3.0 -> 4.4.0
-Date: Fri, 22 May 2026 07:16:58 +0000
-Message-ID: <522936.patch.081b749ad6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <522936@nixpkgs.nixlore.dev>
-References: <522936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mdwatch: 0.2.2 -> 0.2.3
+Date: Fri, 22 May 2026 07:22:07 +0000
+Message-ID: <522937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522936/commits/081b749ad6e7ca2b50a52af6f9a9689195ed7eff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522937
+X-GitHub-Login: vimlinuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupyter-collaboration/default.nix         | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-index 9541ee317de6..9664f51bec1b 100644
---- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -23,14 +23,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "jupyter-collaboration";
--  version = "4.3.0";
-+  version = "4.4.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyterlab";
-     repo = "jupyter-collaboration";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m9ABwJFZgoVZ5tqOh8q5qYA8F4V/aTL+9cjjTpldf8o=";
-+    hash = "sha256-6FF4KtQSIrB0LeJDNMWWpRIAxRkFMzz566WB6H5ePXs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/projects/jupyter-collaboration";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522937
+base-commit: 81371ab13f98962d81d6d9917f9d442ae5b08bea
