@@ -1,38 +1,60 @@
 From: "beeelias" <eliash@beecorp.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] cadence-allegro-free: fix wineWowPackages -> wineWow64Packages
-Date: Fri, 22 May 2026 00:45:55 +0000
-Message-ID: <522856.patch.ef8360e41ae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] cadence-allegro-free: add .desktop file, remove incompatible structuredAttrs
+Date: Fri, 22 May 2026 00:45:56 +0000
+Message-ID: <522856.patch.de5604384680@nixpkgs.nixlore.dev>
 In-Reply-To: <522856@nixpkgs.nixlore.dev>
 References: <522856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522856/commits/ef8360e41ae7abcb631526d1834c889dff02ebc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522856/commits/de5604384680b6c756713f447da82616599e48bd
 X-GitHub-Login: beeelias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cadence-allegro-free/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cadence-allegro-free/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cadence-allegro-free/package.nix b/pkgs/by-name/ca/cadence-allegro-free/package.nix
-index 9c4fef333afc..13cfcf627eb9 100644
+index 13cfcf627eb9..728ca55ea747 100644
 --- a/pkgs/by-name/ca/cadence-allegro-free/package.nix
 +++ b/pkgs/by-name/ca/cadence-allegro-free/package.nix
-@@ -2,13 +2,13 @@
+@@ -2,6 +2,8 @@
    lib,
    symlinkJoin,
    writeShellScriptBin,
--  wineWowPackages,
-+  wineWow64Packages,
++  makeDesktopItem,
++  copyDesktopItems,
+   wineWow64Packages,
    winetricks,
  }:
+@@ -118,6 +120,15 @@ let
+     ${wineEnv}
+     ${wine}/bin/winecfg "$@"
+   '';
++  desktopItem = makeDesktopItem {
++    name = "cadence-allegro-free";
++    desktopName = "Cadence Allegro Viewer";
++    comment = "Cadence Allegro X Free PCB Viewer (Wine)";
++    exec = "allegro-run";
++    icon = "applications-engineering";
++    categories = [ "Electronics" "Engineering" "Science" ];
++    terminal = false;
++  };
+ in
+ symlinkJoin {
+   name = "cadence-allegro-free-${version}";
+@@ -128,11 +139,9 @@ symlinkJoin {
+     allegro-exec
+     allegro-winetricks
+     allegro-winecfg
++    desktopItem
+   ];
  
- let
-   version = "25.1";
--  wine = wineWowPackages.full;
-+  wine = wineWow64Packages.full;
-   winePrefix = "$HOME/.local/share/cadence-allegro";
- 
-   wineEnv = ''
+-  strictDeps = true;
+-  __structuredAttrs = true;
+-
+   meta = {
+     description = "Wine wrapper scripts for Cadence Allegro X Free PCB Viewer";
+     longDescription = ''
