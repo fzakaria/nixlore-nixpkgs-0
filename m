@@ -1,15 +1,27 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kiesel: init at 0.2.0
-Date: Fri, 22 May 2026 15:28:17 +0000
-Message-ID: <521655.r4346693943@nixpkgs.nixlore.dev>
-In-Reply-To: <521655@nixpkgs.nixlore.dev>
-References: <521655@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 17:56:09 +0000
+Message-ID: <521655.rc3290354135@nixpkgs.nixlore.dev>
+In-Reply-To: <521655.rc3289428871@nixpkgs.nixlore.dev>
+References: <521655@nixpkgs.nixlore.dev> <521655.rc3289428871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521655#pullrequestreview-4346693943
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521655#discussion_r3290354135
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ki/kiesel/package.nix b/pkgs/by-name/ki/kiesel/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "A JavaScript engine written in Zig";
+> +    license = lib.licenses.mit;
+> +    homepage = "https://kiesel.dev";
+> +    maintainers = with lib.maintainers; [ cvengler ];
+> +    platforms = lib.platforms.all;
+> +  };
+
+Fixed.
