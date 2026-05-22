@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-magic: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 22:47:31 +0000
-Message-ID: <523014.r4349168917@nixpkgs.nixlore.dev>
-In-Reply-To: <523014@nixpkgs.nixlore.dev>
-References: <523014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 2.47.0 -> 2.49.1
+Date: Fri, 22 May 2026 22:48:14 +0000
+Message-ID: <522706.merged.1779490094@nixpkgs.nixlore.dev>
+In-Reply-To: <522706@nixpkgs.nixlore.dev>
+References: <522706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523014#pullrequestreview-4349168917
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522706
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as ddbee8be0f20e1bbe1b35d72e2c5ac642f956367.
