@@ -1,84 +1,17 @@
-From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
+From: "oskarwires" <oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdom: vendor patch (no longer exists on server)
-Date: Fri, 22 May 2026 13:26:56 +0000
-Message-ID: <523036.patch.1accb5b53a3c@nixpkgs.nixlore.dev>
-In-Reply-To: <523036@nixpkgs.nixlore.dev>
-References: <523036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.146 -> 2.1.148
+Date: Fri, 22 May 2026 13:26:57 +0000
+Message-ID: <522927.r4345820779@nixpkgs.nixlore.dev>
+In-Reply-To: <522927@nixpkgs.nixlore.dev>
+References: <522927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523036/commits/1accb5b53a3c47b13e2cec9efa61654f69188c16
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522927#pullrequestreview-4345820779
+X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
----
- .../libdom/fix-calloc-transposed-args.patch   | 40 +++++++++++++++++++
- pkgs/by-name/li/libdom/package.nix            |  6 +--
- 2 files changed, 41 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/li/libdom/fix-calloc-transposed-args.patch
+Approved.
 
-diff --git a/pkgs/by-name/li/libdom/fix-calloc-transposed-args.patch b/pkgs/by-name/li/libdom/fix-calloc-transposed-args.patch
-new file mode 100644
-index 000000000000..17523accefb8
---- /dev/null
-+++ b/pkgs/by-name/li/libdom/fix-calloc-transposed-args.patch
-@@ -0,0 +1,40 @@
-+--- a/bindings/xml/expat_xmlparser.c
-++++ b/bindings/xml/expat_xmlparser.c
-+@@ -484,7 +484,7 @@
-+ 
-+ 	UNUSED(int_enc);
-+ 
-+-	parser = calloc(sizeof(*parser), 1);
-++	parser = calloc(1, sizeof(*parser));
-+ 	if (parser == NULL) {
-+ 		msg(DOM_MSG_CRITICAL, mctx, "No memory for parser");
-+ 		return NULL;
-+--- a/src/core/node.c
-++++ b/src/core/node.c
-+@@ -2379,7 +2379,7 @@
-+ 	if (t == NULL) {
-+ 		/* Create the event target list */
-+ 		size = 64;
-+-		t = calloc(sizeof(*t), size);
-++		t = calloc(size, sizeof(*t));
-+ 		if (t == NULL) {
-+ 			return DOM_NO_MEM_ERR;
-+ 		}
-+--- a/src/html/html_document.c
-++++ b/src/html/html_document.c
-+@@ -134,13 +134,12 @@
-+ 	doc->cookie = NULL;
-+ 	doc->body = NULL;
-+ 
-+-	doc->memoised = calloc(sizeof(dom_string *), hds_COUNT);
-++	doc->memoised = calloc(hds_COUNT, sizeof(dom_string *));
-+ 	if (doc->memoised == NULL) {
-+ 		error = DOM_NO_MEM_ERR;
-+ 		goto out;
-+ 	}
-+-	doc->elements = calloc(sizeof(dom_string *),
-+-			DOM_HTML_ELEMENT_TYPE__COUNT);
-++	doc->elements = calloc(DOM_HTML_ELEMENT_TYPE__COUNT, sizeof(dom_string *));
-+ 	if (doc->elements == NULL) {
-+ 		error = DOM_NO_MEM_ERR;
-+ 		goto out;
-diff --git a/pkgs/by-name/li/libdom/package.nix b/pkgs/by-name/li/libdom/package.nix
-index 7022a9c21add..98a96ff6d179 100644
---- a/pkgs/by-name/li/libdom/package.nix
-+++ b/pkgs/by-name/li/libdom/package.nix
-@@ -23,11 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # fixes libdom build on gcc 14 due to calloc-transposed-args warning
-     # remove on next release
--    (fetchpatch {
--      name = "fix-calloc-transposed-args.patch";
--      url = "https://source.netsurf-browser.org/libdom.git/patch/?id=2687282d56dfef19e26e9639a5c0cd81de957e22";
--      hash = "sha256-1uAdLM9foplCVu8IQlMMlXh6OWHs5eUgsKp+0ZqM9yM=";
--    })
-+    ./fix-calloc-transposed-args.patch
-   ];
- 
-   nativeBuildInputs = [ pkg-config ];
+Reviewed-by: oskarwires <oskarwires@users.noreply.github.com>
