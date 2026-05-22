@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pulsectl: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 07:46:34 +0000
-Message-ID: <522892.merged.1779435994@nixpkgs.nixlore.dev>
-In-Reply-To: <522892@nixpkgs.nixlore.dev>
-References: <522892@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tls:_2.0.2_=E2=86=92_2.1.0?=
+Date: Fri, 22 May 2026 07:50:07 +0000
+Message-ID: <522929.c4516590756@nixpkgs.nixlore.dev>
+In-Reply-To: <522929@nixpkgs.nixlore.dev>
+References: <522929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522892
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522929#issuecomment-4516590756
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 398e233c520056660f8d313c2e484172b758fc92.
+That’s correct. The CHANGELOG does not mention this new dependency…
+
+Fixed! Thanks for the feedback.
