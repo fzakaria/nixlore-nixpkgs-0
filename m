@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "[Assassin]" <ShyAssassin@assassin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.02.11 -> 2026.05.03
-Date: Fri, 22 May 2026 23:24:56 +0000
-Message-ID: <523191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vrcx: 2026.02.11 -> 2026.05.03
+Date: Fri, 22 May 2026 23:24:57 +0000
+Message-ID: <523191.patch.f8a2c26f56af@nixpkgs.nixlore.dev>
+In-Reply-To: <523191@nixpkgs.nixlore.dev>
+References: <523191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191/commits/f8a2c26f56af1d56122d00b78c1483e74410dddc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #518196.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 727e729b2260719a43744343f8b7a4fe9e15473c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523191
-base-commit: 2d0958fedf7951b369955ba4ab4994c242bf2d0c
+ pkgs/by-name/vr/vrcx/deps.json         |    12 +-
+ pkgs/by-name/vr/vrcx/package-lock.json | 12586 +++++++++++++++++++++++
+ pkgs/by-name/vr/vrcx/package.nix       |    20 +-
+ 3 files changed, 12602 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/by-name/vr/vrcx/package-lock.json
+
+[nixlore: this patch is 461552 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/vr/vrcx/deps.json b/pkgs/by-name/vr/vrcx/deps.json
+diff --git a/pkgs/by-name/vr/vrcx/package-lock.json b/pkgs/by-name/vr/vrcx/package-lock.json
+diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f8a2c26f56af1d56122d00b78c1483e74410dddc.patch
