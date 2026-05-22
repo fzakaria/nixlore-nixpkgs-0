@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] evince: 48.1 -> 48.4
-Date: Fri, 22 May 2026 01:13:19 +0000
-Message-ID: <522872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] evince: 48.1 -> 48.4
+Date: Fri, 22 May 2026 01:13:20 +0000
+Message-ID: <522872.patch.837e9d613030@nixpkgs.nixlore.dev>
+In-Reply-To: <522872@nixpkgs.nixlore.dev>
+References: <522872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522872/commits/837e9d61303079f52c21e3da2ffebbc5cdf8c91e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #522829.
+Security update for CVE-2026-46529
+See https://gitlab.gnome.org/GNOME/evince/-/work_items/2153
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 436577778a7e429aa7af4f6809fa65867616bf34)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522872
-base-commit: 8471fad9eea91f38f8ffbb9755b2a022b7d5745e
+ pkgs/by-name/ev/evince/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ev/evince/package.nix b/pkgs/by-name/ev/evince/package.nix
+index 2e46dce4a9c9..c8d68aea602b 100644
+--- a/pkgs/by-name/ev/evince/package.nix
++++ b/pkgs/by-name/ev/evince/package.nix
+@@ -42,7 +42,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "evince";
+-  version = "48.1";
++  version = "48.4";
+ 
+   outputs = [
+     "out"
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/evince/${lib.versions.major finalAttrs.version}/evince-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-fYuab6OgXT9bkEiFkCdojHOniP9ukjvDlFEmiElD+hA=";
++    hash = "sha256-8pbFxmKIZjXUzVl+isCvzeeYK+RIZTPCt/CVsmi+hmg=";
+   };
+ 
+   depsBuildBuild = [
