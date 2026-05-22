@@ -1,82 +1,61 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "moonleay" <moonleay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] hasmail: drop
-Date: Fri, 22 May 2026 00:03:26 +0000
-Message-ID: <522843.patch.f6ef66e41b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <522843@nixpkgs.nixlore.dev>
-References: <522843@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gtk4_4.20.3_=E2=86=92_4.22.4?=
+Date: Fri, 22 May 2026 00:07:25 +0000
+Message-ID: <522844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522843/commits/f6ef66e41b9a551d9d3ce9d32a07c222c3252c7f
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522844
+X-GitHub-Login: moonleay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: codex with gpt-5.5-high
----
- pkgs/by-name/ha/hasmail/package.nix | 43 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/by-name/ha/hasmail/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ha/hasmail/package.nix b/pkgs/by-name/ha/hasmail/package.nix
-deleted file mode 100644
-index e562a4a24ad6..000000000000
---- a/pkgs/by-name/ha/hasmail/package.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--  pkg-config,
--  pango,
--  cairo,
--  gtk2,
--}:
--
--buildGoModule {
--  pname = "hasmail-unstable";
--  version = "2019-08-24";
--
--  src = fetchFromGitHub {
--    owner = "jonhoo";
--    repo = "hasmail";
--    rev = "eb52536d26815383bfe5990cd5ace8bb9d036c8d";
--    hash = "sha256-QcUk2+JmKWfmCy46i9gna5brWS4r/D6nC6uG2Yvi09w=";
--  };
--
--  vendorHash = "sha256-kWGNsCekWI7ykcM4k6qukkQtyx3pnPerkb0WiFHeMIk=";
--
--  doCheck = false;
--
--  nativeBuildInputs = [
--    pkg-config
--  ];
--
--  buildInputs = [
--    pango
--    cairo
--    gtk2
--  ];
--
--  meta = {
--    description = "Simple tray icon for detecting new email on IMAP servers";
--    mainProgram = "hasmail";
--    homepage = "https://github.com/jonhoo/hasmail";
--    license = lib.licenses.unlicense;
--    maintainers = with lib.maintainers; [ doronbehar ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 71405fa29d29..a999b542c1b5 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -988,6 +988,7 @@ mapAliases {
-   gxneur = throw "'gxneur' has been removed due to lack of maintenance and reliance on gnome2 and 2to3."; # Added 2025-08-17
-   hacpack = throw "hacpack has been removed from nixpkgs, as it has been taken down upstream"; # Added 2025-09-26
-   harmony-music = throw "harmony-music is unmaintained and has been removed"; # Added 2025-08-26
-+  hasmail = throw "'hasmail' has been removed, as the GTK 2 project is no longer maintained upstream."; # Added 2026-05-22
-   haxe_4_0 = throw "'haxe_4_0' has been removed as it reached its end of life. Migrate to 'haxe_4_3'.";
-   haxe_4_1 = throw "'haxe_4_1' has been removed as it reached its end of life. Migrate to 'haxe_4_3'.";
-   haxor-news = throw "'haxor-news' has been removed as it is unmaintained"; # Added 2026-06-16
+- Unstable (26.05)
+
+### Package name
+
+gtk4
+
+### Upstream version
+
+4.22.4
+
+### Nixpkgs version
+
+4.20.3
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@7c6f434c @bobby285271 @dasj19 @hedning @jtojnar 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/522844
