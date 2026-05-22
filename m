@@ -1,15 +1,25 @@
-From: "ifd3f" <ifd3f@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (unstable) caligula: update from v0.4.11 -> v0.5.0-rc.2
-Date: Thu, 21 May 2026 23:35:50 +0000
-Message-ID: <519576.closed.1779406550@nixpkgs.nixlore.dev>
-In-Reply-To: <519576@nixpkgs.nixlore.dev>
-References: <519576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] stdenv: linux: simplify bootstrap by inheriting per-stage packages
+Date: Fri, 22 May 2026 02:50:22 +0000
+Message-ID: <519965.c4514563468@nixpkgs.nixlore.dev>
+In-Reply-To: <519965@nixpkgs.nixlore.dev>
+References: <519965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519576
-X-GitHub-Login: ifd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519965#issuecomment-4514563468
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Estimated from my nix-output-monitor logs:
+
+nuke-refs       3 × ~3s   ≈  9s 
+autoconf-2.69   1 × 8s    =  8s
+python3-minimal 1 × 163s  = 163s
+libxcrypt       1 × 42s   = 42s
+
+direct subtotal           ≈ 222s  (~3m 42s of aggregate CPU)
+4 transitive            +  ~30–90s (unknown which 4; small if they're m4/expat-class)
+
+total CPU time saved      ≈ 4–5 min
