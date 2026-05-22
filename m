@@ -1,33 +1,24 @@
-From: "Philip Munksgaard" <philip@munksgaard.me>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamPackages.elixir_1_20: 1.20.0-rc.5 -> 1.20.0-rc.6
-Date: Fri, 22 May 2026 09:45:18 +0000
-Message-ID: <522971.patch.f7df550fcbe0@nixpkgs.nixlore.dev>
-In-Reply-To: <522971@nixpkgs.nixlore.dev>
-References: <522971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openocd-adi: init at 0.12.0-1.3.1-1
+Date: Fri, 22 May 2026 09:50:03 +0000
+Message-ID: <522658.c4517611288@nixpkgs.nixlore.dev>
+In-Reply-To: <522658@nixpkgs.nixlore.dev>
+References: <522658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522971/commits/f7df550fcbe050d9ad56f523417d8bdf6eac5d11
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522658#issuecomment-4517611288
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/elixir/1.20.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@bjornfor It appears to be working properly :)
+I just connected an ICE1000 to an ADI chip and got a gdb server running.
 
-diff --git a/pkgs/development/interpreters/elixir/1.20.nix b/pkgs/development/interpreters/elixir/1.20.nix
-index 8db4087c57ad..f1a99ef40a4f 100644
---- a/pkgs/development/interpreters/elixir/1.20.nix
-+++ b/pkgs/development/interpreters/elixir/1.20.nix
-@@ -1,7 +1,7 @@
- import ./generic-builder.nix {
--  version = "1.20.0-rc.5";
--  hash = "sha256-D1lYpwD/nb9GyCSW4W9mVliqULb7Hs641OdtwPDfsME=";
--  # https://hexdocs.pm/elixir/1.20.0-rc.5/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
-+  version = "1.20.0-rc.6";
-+  hash = "sha256-U3zBeZ4U44jXwYJva2neb3Ll1dDpxvLSIR0Tg1HP33U=";
-+  # https://hexdocs.pm/elixir/1.20.0-rc.6/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
-   minimumOTPVersion = "27";
-   maximumOTPVersion = "29";
- }
+That brings up a question, if you don't mind.
+Is there a conceptual problem with leaving openocd running for a long period?
+
+If not, I'd now continue writing a NixOS module which provides a service like we did before for the labgrid-coordinator.
+
+Are there any objections from your side?
+If not, I'd write it in a generalized fashion for openocd, with an option to swap which openocd package to use.
