@@ -1,15 +1,17 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algia: 0.0.112 -> 0.0.120
-Date: Fri, 22 May 2026 11:16:19 +0000
-Message-ID: <522447.c4518166118@nixpkgs.nixlore.dev>
-In-Reply-To: <522447@nixpkgs.nixlore.dev>
-References: <522447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: Default to plugins enabled
+Date: Fri, 22 May 2026 11:33:41 +0000
+Message-ID: <522300.c4518283073@nixpkgs.nixlore.dev>
+In-Reply-To: <522300@nixpkgs.nixlore.dev>
+References: <522300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522447#issuecomment-4518166118
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522300#issuecomment-4518283073
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I didn't spot this earlier, but as per https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md the commit message should be prefixed `nixos/navidrome:`, to distinguish it from a pkgs change.
+
+I've already approved so I won't block on this. Are you able to reword the commit or shall I just merge as is?
