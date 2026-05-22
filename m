@@ -1,55 +1,46 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pygdbmi: migrate to pyproject
-Date: Fri, 22 May 2026 12:37:27 +0000
-Message-ID: <523011.patch.be0d72f58a22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pygdbmi: use finalAttrs
+Date: Fri, 22 May 2026 12:37:28 +0000
+Message-ID: <523011.patch.f236a15562c0@nixpkgs.nixlore.dev>
 In-Reply-To: <523011@nixpkgs.nixlore.dev>
 References: <523011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523011/commits/be0d72f58a2281032394f66f08e51152dfe8b36d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523011/commits/f236a15562c0d74f231a6056496e510502f8c220
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygdbmi/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygdbmi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pygdbmi/default.nix b/pkgs/development/python-modules/pygdbmi/default.nix
-index b2ec99d38e46..b9d8b4fe4eeb 100644
+index b9d8b4fe4eeb..25c7ac21385a 100644
 --- a/pkgs/development/python-modules/pygdbmi/default.nix
 +++ b/pkgs/development/python-modules/pygdbmi/default.nix
-@@ -5,12 +5,13 @@
-   fetchFromGitHub,
-   gdb,
-   pytest,
-+  setuptools,
+@@ -8,7 +8,7 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pygdbmi";
    version = "0.11.0.0";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "cs01";
-@@ -19,6 +20,8 @@ buildPythonPackage rec {
+     repo = "pygdbmi";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-JqEDN8Pg/JttyYQbwkxKkLYuxVnvV45VlClD23eaYyc=";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [
-     gdb
-     pytest
-@@ -27,7 +30,7 @@ buildPythonPackage rec {
-   # tests require gcc for some reason
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
--  postPatch = ''
-+  preCheck = ''
-     # tries to execute flake8,
-     # which is likely to break on flake8 updates
-     echo "def main(): return 0" > tests/static_tests.py
+@@ -42,4 +42,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.mic92 ];
+   };
+-}
++})
