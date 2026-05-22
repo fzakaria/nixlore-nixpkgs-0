@@ -1,39 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.homematicip: remove disabled
-Date: Fri, 22 May 2026 04:30:45 +0000
-Message-ID: <522908.patch.648199765f51@nixpkgs.nixlore.dev>
-In-Reply-To: <522908@nixpkgs.nixlore.dev>
-References: <522908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] fetchurl: performance improvements
+Date: Fri, 22 May 2026 04:39:19 +0000
+Message-ID: <522909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522908/commits/648199765f51aa9c5bfdfeebc8a87f7ffc9dfa1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522909
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/homematicip/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Mostly small things, but we notably change `resolveURL` in nixpkgs config to potentially be null. This allows us to easily detect whether it's set to its default value and avoid a meaningful amount of logic.
 
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index 66750c9803a8..20158a79f640 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -7,7 +7,6 @@
-   pytest-aiohttp,
-   pytest-mock,
-   pytestCheckHook,
--  pythonOlder,
-   requests,
-   setuptools-scm,
-   setuptools,
-@@ -19,8 +18,6 @@ buildPythonPackage (finalAttrs: {
-   version = "2.12.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.12";
--
-   src = fetchFromGitHub {
-     owner = "hahn-th";
-     repo = "homematicip-rest-api";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522909
+base-commit: 7f3aafc3004c6504f18f594c06c0daed430da5fa
