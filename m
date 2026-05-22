@@ -1,31 +1,33 @@
 From: "Alex Galvin" <alex.v.galvin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/42] blackvoxel: remove deprecated imagemagick syntax
-Date: Fri, 22 May 2026 00:19:11 +0000
-Message-ID: <522846.patch.9cec59430d56@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/42] coq-kernel: remove deprecated imagemagick syntax
+Date: Fri, 22 May 2026 00:19:12 +0000
+Message-ID: <522846.patch.01646a5b0494@nixpkgs.nixlore.dev>
 In-Reply-To: <522846@nixpkgs.nixlore.dev>
 References: <522846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522846/commits/9cec59430d56012eb6133f9419a40dff12fc48fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522846/commits/01646a5b049496845784de62e48783a064366fb0
 X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blackvoxel/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/co/coq-kernel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blackvoxel/package.nix b/pkgs/by-name/bl/blackvoxel/package.nix
-index 24428ad8a363..0bb3f9caf8b3 100644
---- a/pkgs/by-name/bl/blackvoxel/package.nix
-+++ b/pkgs/by-name/bl/blackvoxel/package.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # data/gui/gametype_back.bmp isn't exactly the official icon but since
-   # there is no official icon we use that one
-   postBuild = ''
--    convert gui/gametype_back.bmp blackvoxel.png
-+    magick gui/gametype_back.bmp blackvoxel.png
-   '';
+diff --git a/pkgs/by-name/co/coq-kernel/package.nix b/pkgs/by-name/co/coq-kernel/package.nix
+index cd9966c52fd6..9b11f02bdce4 100644
+--- a/pkgs/by-name/co/coq-kernel/package.nix
++++ b/pkgs/by-name/co/coq-kernel/package.nix
+@@ -44,8 +44,8 @@ let
+     in
+     runCommand "coq-logos" { buildInputs = [ imagemagick ]; } ''
+       mkdir -p $out
+-      convert ${coq.src}/ide/${dir}/coq.png -resize 32x32 $out/logo-32x32.png
+-      convert ${coq.src}/ide/${dir}/coq.png -resize 64x64 $out/logo-64x64.png
++      magick ${coq.src}/ide/${dir}/coq.png -resize 32x32 $out/logo-32x32.png
++      magick ${coq.src}/ide/${dir}/coq.png -resize 64x64 $out/logo-64x64.png
+     '';
  
-   installFlags = [
+   launcher =
