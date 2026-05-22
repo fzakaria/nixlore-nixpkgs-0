@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.306.3 -> 0.307.0
-Date: Fri, 22 May 2026 16:23:21 +0000
-Message-ID: <523064.merged.1779467001@nixpkgs.nixlore.dev>
-In-Reply-To: <523064@nixpkgs.nixlore.dev>
-References: <523064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mautrix-whatsapp: 26.04 -> 26.05
+Date: Fri, 22 May 2026 16:31:33 +0000
+Message-ID: <523068.merged.1779467493@nixpkgs.nixlore.dev>
+In-Reply-To: <523068@nixpkgs.nixlore.dev>
+References: <523068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523064
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523068
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbc88599ad3aefbbcaf339a1d16226e83d91eb63.
+Merged into release-25.11 as b77b3de8775677f84492abe84635f87b0e153f0f.
