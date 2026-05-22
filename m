@@ -1,50 +1,63 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.unidic: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 00:55:14 +0000
-Message-ID: <522861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.unidic: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 00:55:15 +0000
+Message-ID: <522861.patch.66436fe221aa@nixpkgs.nixlore.dev>
+In-Reply-To: <522861@nixpkgs.nixlore.dev>
+References: <522861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522861/commits/66436fe221aadd0c7aeab207c9cd5c0f6627bc27
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522861
-base-commit: 54c40b68e43676e43ac6c16e3966cf2957a38da9
+ pkgs/development/python-modules/unidic/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/unidic/default.nix b/pkgs/development/python-modules/unidic/default.nix
+index 56c570af47e7..415469fdea7c 100644
+--- a/pkgs/development/python-modules/unidic/default.nix
++++ b/pkgs/development/python-modules/unidic/default.nix
+@@ -10,17 +10,18 @@
+   plac,
+   cython,
+   platformdirs,
++  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "unidic";
+   version = "1.1.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "polm";
+     repo = "unidic-py";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-srhQDXGgoIMhYuCbyQB3kF4LrODnoOqLbjBQMvhPieY=";
+   };
+ 
+@@ -31,10 +32,9 @@ buildPythonPackage rec {
+       --replace "wasabi>=0.6.0,<1.0.0" "wasabi"
+   '';
+ 
+-  # no tests
+-  doCheck = false;
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     requests
+     tqdm
+     wasabi
+@@ -56,4 +56,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
