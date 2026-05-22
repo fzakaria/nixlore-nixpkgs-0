@@ -1,42 +1,31 @@
 From: "Alex Galvin" <alex.v.galvin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/42] unigine-tropics: remove deprecated imagemagick syntax
-Date: Fri, 22 May 2026 00:19:05 +0000
-Message-ID: <522846.patch.92f719404a51@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/42] ripcord: remove deprecated imagemagick syntax
+Date: Fri, 22 May 2026 00:19:06 +0000
+Message-ID: <522846.patch.868d3f1e41bd@nixpkgs.nixlore.dev>
 In-Reply-To: <522846@nixpkgs.nixlore.dev>
 References: <522846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522846/commits/92f719404a515ceb5dca48e4e8393ad13c1372ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522846/commits/868d3f1e41bddcbe1485e7a080c27f2483fed04e
 X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/unigine-tropics/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/instant-messengers/ripcord/default.nix           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/unigine-tropics/default.nix b/pkgs/applications/graphics/unigine-tropics/default.nix
-index 67cea522ae00..9ab239bb5a5e 100644
---- a/pkgs/applications/graphics/unigine-tropics/default.nix
-+++ b/pkgs/applications/graphics/unigine-tropics/default.nix
-@@ -46,15 +46,15 @@ stdenv.mkDerivation {
-       --prefix LD_LIBRARY_PATH : $libPath:$out/lib/unigine/tropics/bin \
-       --run "cd $out/lib/unigine/tropics"
+diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
+index b58956f38159..707f80bcf20c 100644
+--- a/pkgs/applications/networking/instant-messengers/ripcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
  
--    convert -size 256x256 xc:Transparent -fill gradient:'dodgerblue-white' -stroke Transparent -draw "roundrectangle 0,0 256,256 50,50"  $name/icon.png
--    convert $name/icon.png -fill white -stroke white -draw "polygon  69.2564,84.1261 117.9,84.1261 117.9,206.56 138.1,206.56 138.1,84.1261 186.744,84.1261 186.744,65.9877 69.2564,65.9877 69.2564,84.1261" $name/icon.png
-+    magick -size 256x256 xc:Transparent -fill gradient:'dodgerblue-white' -stroke Transparent -draw "roundrectangle 0,0 256,256 50,50"  $name/icon.png
-+    magick $name/icon.png -fill white -stroke white -draw "polygon  69.2564,84.1261 117.9,84.1261 117.9,206.56 138.1,206.56 138.1,84.1261 186.744,84.1261 186.744,65.9877 69.2564,65.9877 69.2564,84.1261" $name/icon.png
- 
-     for RES in 16 24 32 48 64 128 256
-     do
-         mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
--        convert $name/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Tropics.png
-+        magick $name/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Tropics.png
+     for size in 16 32 48 64 72 96 128 192 256 512 1024; do
+       mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+-      convert -resize "$size"x"$size" ${src}/Ripcord_Icon.png $out/share/icons/hicolor/"$size"x"$size"/apps/ripcord.png
++      magick -resize "$size"x"$size" ${src}/Ripcord_Icon.png $out/share/icons/hicolor/"$size"x"$size"/apps/ripcord.png
      done
--    convert $name/icon.png -resize 128x128 $out/share/icons/Tropics.png
-+    magick $name/icon.png -resize 128x128 $out/share/icons/Tropics.png
  
-     runHook postInstall
-   '';
+     desktop-file-install --dir $out/share/applications \
