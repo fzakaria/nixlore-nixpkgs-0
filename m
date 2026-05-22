@@ -1,12 +1,12 @@
 From: "XlNTARO" <dmitrolutianskiy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vnu: rename from validator-nu
-Date: Fri, 22 May 2026 21:39:07 +0000
-Message-ID: <523158.patch.a8c0941c0282@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vnu: rename from validator-nu
+Date: Fri, 22 May 2026 21:39:08 +0000
+Message-ID: <523158.patch.880734838dff@nixpkgs.nixlore.dev>
 In-Reply-To: <523158@nixpkgs.nixlore.dev>
 References: <523158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523158/commits/a8c0941c02829b6346516033bdb9449f52f8655e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523158/commits/880734838dff8316fe8919832c22c5de564d77fa
 X-GitHub-Login: Xlntaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 Fixes #522212
 ---
- pkgs/by-name/va/validator-nu/package.nix | 116 -----------------------
- pkgs/by-name/va/vnu/package.nix          | 116 +++++++++++++++++++++++
- 2 files changed, 116 insertions(+), 116 deletions(-)
- delete mode 100644 pkgs/by-name/va/validator-nu/package.nix
- create mode 100644 pkgs/by-name/va/vnu/package.nix
+ pkgs/by-name/va/vnu/package.nix | 116 -------------------------------
+ pkgs/by-name/vn/vnu/package.nix | 119 ++++++++++++++++++++++++++++++++
+ 2 files changed, 119 insertions(+), 116 deletions(-)
+ delete mode 100644 pkgs/by-name/va/vnu/package.nix
+ create mode 100644 pkgs/by-name/vn/vnu/package.nix
 
-diff --git a/pkgs/by-name/va/validator-nu/package.nix b/pkgs/by-name/va/validator-nu/package.nix
+diff --git a/pkgs/by-name/va/vnu/package.nix b/pkgs/by-name/va/vnu/package.nix
 deleted file mode 100644
-index b3cbd09c7343..000000000000
---- a/pkgs/by-name/va/validator-nu/package.nix
+index 51b068ad587a..000000000000
+--- a/pkgs/by-name/va/vnu/package.nix
 +++ /dev/null
 @@ -1,116 +0,0 @@
 -{
@@ -43,7 +43,7 @@ index b3cbd09c7343..000000000000
 -}:
 -
 -let
--  pname = "validator-nu";
+-  pname = "vnu";
 -  version = "25.12.12";
 -
 -  src = fetchFromGitHub {
@@ -142,12 +142,12 @@ index b3cbd09c7343..000000000000
 -    ];
 -  };
 -})
-diff --git a/pkgs/by-name/va/vnu/package.nix b/pkgs/by-name/va/vnu/package.nix
+diff --git a/pkgs/by-name/vn/vnu/package.nix b/pkgs/by-name/vn/vnu/package.nix
 new file mode 100644
-index 000000000000..51b068ad587a
+index 000000000000..6d89ebb6b5ed
 --- /dev/null
-+++ b/pkgs/by-name/va/vnu/package.nix
-@@ -0,0 +1,116 @@
++++ b/pkgs/by-name/vn/vnu/package.nix
+@@ -0,0 +1,119 @@
 +{
 +  ant,
 +  cacert,
@@ -210,6 +210,9 @@ index 000000000000..51b068ad587a
 +in
 +stdenvNoCC.mkDerivation (finalAttrs: {
 +  inherit pname version src;
++
++  strictDeps = true;
++  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
 +    ant
