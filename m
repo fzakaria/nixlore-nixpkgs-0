@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tests: add simple-container
-Date: Fri, 22 May 2026 01:59:10 +0000
-Message-ID: <522886.patch.cdc68a268ce9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/release{,-small}: add nixosTests.simple-container
+Date: Fri, 22 May 2026 01:59:11 +0000
+Message-ID: <522886.patch.70558450409e@nixpkgs.nixlore.dev>
 In-Reply-To: <522886@nixpkgs.nixlore.dev>
 References: <522886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522886/commits/cdc68a268ce96acf39abf37c360ab1a58d6cdb17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522886/commits/70558450409e91a92d4a50b6fb2676cf0305cd5c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 nixosTests.simple-vm but using an nspawn container
 ---
- nixos/tests/all-tests.nix        |  1 +
- nixos/tests/simple-container.nix | 11 +++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100644 nixos/tests/simple-container.nix
+ nixos/release-combined.nix | 1 +
+ nixos/release-small.nix    | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 644dfc90e7e7..f4308311858c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1508,6 +1508,7 @@ in
-   shoko = import ./shoko.nix { inherit runTest; };
-   signal-desktop = runTest ./signal-desktop.nix;
-   silverbullet = runTest ./silverbullet.nix;
-+  simple-container = runTest ./simple-container.nix;
-   simple-vm = runTest ./simple-vm.nix;
-   sing-box = runTest ./sing-box.nix;
-   sks = runTest ./sks.nix;
-diff --git a/nixos/tests/simple-container.nix b/nixos/tests/simple-container.nix
-new file mode 100644
-index 000000000000..269853423651
---- /dev/null
-+++ b/nixos/tests/simple-container.nix
-@@ -0,0 +1,11 @@
-+{
-+  name = "simple-container";
-+
-+  containers.machine = { };
-+
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("multi-user.target")
-+    machine.shutdown()
-+  '';
-+}
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index faa47068e706..d6ec21f82226 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -202,6 +202,7 @@ rec {
+         (onFullSupported "nixos.tests.proxy")
+         (onFullSupported "nixos.tests.sddm.default")
+         (onFullSupported "nixos.tests.shadow")
++        (onFullSupported "nixos.tests.simple-container")
+         (onFullSupported "nixos.tests.simple-vm")
+         (onFullSupported "nixos.tests.sway")
+         (onFullSupported "nixos.tests.switchTest")
+diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+index a6a3addd3bfc..8db36109abf7 100644
+--- a/nixos/release-small.nix
++++ b/nixos/release-small.nix
+@@ -67,6 +67,7 @@ rec {
+         php
+         predictable-interface-names
+         proxy
++        simple-container
+         simple-vm
+         ;
+       latestKernel = {
+@@ -165,6 +166,7 @@ rec {
+           "nixos.tests.predictable-interface-names.unpredictable"
+           "nixos.tests.predictable-interface-names.unpredictableNetworkd"
+           "nixos.tests.proxy"
++          "nixos.tests.simple-container"
+           "nixos.tests.simple-vm"
+           "nixpkgs.jdk"
+           "nixpkgs.tests.stdenv.tests-stdenv-gcc-stageCompare"
