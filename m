@@ -1,45 +1,53 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shim-unsigned: fix build with binutils 2.46
-Date: Fri, 22 May 2026 14:10:11 +0000
-Message-ID: <523050.patch.0ffae4a1decc@nixpkgs.nixlore.dev>
-In-Reply-To: <523050@nixpkgs.nixlore.dev>
-References: <523050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ki: disable flaky test_pull_does_not_duplicate_decks_converted_to_subdecks_of_new_top_level_decks
+Date: Fri, 22 May 2026 14:10:35 +0000
+Message-ID: <523051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523050/commits/0ffae4a1deccd6c9ae8e6aa67620add29f751778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523051
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shim-unsigned/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/sh/shim-unsigned/package.nix b/pkgs/by-name/sh/shim-unsigned/package.nix
-index 96ded033bea1..62f0ce0e4124 100644
---- a/pkgs/by-name/sh/shim-unsigned/package.nix
-+++ b/pkgs/by-name/sh/shim-unsigned/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   lib,
-   elfutils,
-   vendorCertFile ? null,
-@@ -31,6 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # Fix build with binutils 2.46.
-+    (fetchpatch2 {
-+      url = "https://github.com/rhboot/shim/commit/c4665d282072df2ed8ab6ae1d5fa0de41e5db02f.patch?full_index=1";
-+      hash = "sha256-0QGqEo5qu3TrG9yqwQLZGuKhgoeReF+RrJzlOVQYDmA=";
-+    })
-+  ];
-+
-   buildInputs = [ elfutils ];
- 
-   env.NIX_CFLAGS_COMPILE = toString [ "-I${toString elfutils.dev}/include" ];
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327754864)](https://hydra.nixos.org/build/327754864)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523051
+base-commit: a9c18fd234dbe4fd8de4bac53760b785c47e94ff
