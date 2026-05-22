@@ -1,74 +1,55 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] minimal-bootstrap: trim binutils-static output
-Date: Fri, 22 May 2026 02:57:05 +0000
-Message-ID: <522894.patch.ffe5913f5677@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] minimal-bootstrap: trim gawk-static output
+Date: Fri, 22 May 2026 02:57:06 +0000
+Message-ID: <522894.patch.b200ae73ec2e@nixpkgs.nixlore.dev>
 In-Reply-To: <522894@nixpkgs.nixlore.dev>
 References: <522894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894/commits/ffe5913f5677ae84c08f95d886592375af323172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894/commits/b200ae73ec2e3435b569cae82a5af7c4be6ba0e5
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop unused installed libraries and headers, avoid building unused gprof/libctf components, and replace duplicate target-prefixed tools with symlinks while keeping the conventional paths available.
+Disable optional gawk features not used by the bootstrap path and prune installed helper files, headers, libraries, documentation, locale data, and awk library scripts. The smoke test now covers a simple awk program, not only --version.
 
 Size impact against upstream/staging:
 
-- binutils-static closure: 42.482 MiB -> 21.093 MiB (-21.389 MiB)
+- gawk-static closure: 6.001 MiB -> 1.549 MiB (-4.453 MiB)
 
 Assisted-by: codex with gpt-5.5-high
 ---
- .../minimal-bootstrap/binutils/static.nix     | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-index 90e2eb8126ea..6461f6523c0b 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-@@ -46,6 +46,8 @@ let
-     "--enable-deterministic-archives"
-     # depends on bison
-     "--disable-gprofng"
-+    # unused downstream
-+    "--disable-gprof"
- 
-     # Turn on --enable-new-dtags by default to make the linker set
-     # RUNPATH instead of RPATH on binaries.  This is important because
-@@ -57,6 +59,8 @@ let
-     # path to force users to declare their use of these libraries.
-     "--with-lib-path=:"
-     "--disable-gold"
-+    # unused in the bootstrap path and removed from the output
-+    "--disable-libctf"
-     "--disable-plugins"
-   ];
- in
-@@ -83,6 +87,7 @@ bash.runCommand "${pname}-${version}"
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
+index 2abe73c2aa0c..c6175308d59d 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
+@@ -48,6 +48,7 @@ bash.runCommand "${pname}-${version}"
        result:
        bash.runCommand "${pname}-get-version-${version}" { } ''
-         ${result}/bin/ld --version
-+        ${result}/${hostPlatform.config}/bin/ld --version
+         ${result}/bin/awk --version
++        ${result}/bin/awk 'BEGIN { if (2 + 2 != 4) exit 1 }'
          mkdir $out
        '';
    }
-@@ -106,5 +111,17 @@ bash.runCommand "${pname}-${version}"
+@@ -62,6 +63,10 @@ bash.runCommand "${pname}-${version}"
+       --build=${buildPlatform.config} \
+       --host=${hostPlatform.config} \
+       --disable-dependency-tracking \
++      --disable-extensions \
++      --disable-mpfr \
++      --disable-nls \
++      --disable-pma \
+       CC=musl-gcc \
+       CFLAGS=-static
  
-     # gprof/addr2line/elfedit + man pages are unused downstream.
-     rm -f $out/bin/gprof $out/bin/addr2line $out/bin/elfedit
--    rm -rf $out/share/info $out/share/man
-+    rm -rf $out/include $out/lib $out/share
-+
-+    # The target-prefixed tools duplicate the unprefixed tools byte-for-byte.
-+    # Keep the conventional target-prefixed paths, but make them symlinks.
-+    targetBin=$out/${hostPlatform.config}/bin
-+    if [ -d "$targetBin" ]; then
-+      for tool in ar as ld ld.bfd nm objcopy objdump ranlib readelf strip; do
-+        if [ -e "$targetBin/$tool" ] && cmp -s "$out/bin/$tool" "$targetBin/$tool"; then
-+          rm "$targetBin/$tool"
-+          ln -s ../../bin/$tool "$targetBin/$tool"
-+        fi
-+      done
-+    fi
+@@ -71,4 +76,6 @@ bash.runCommand "${pname}-${version}"
+     # Install
+     make -j $NIX_BUILD_CORES install-strip
+     rm $out/bin/gawkbug
++    rm -rf $out/etc $out/include $out/lib $out/libexec
++    rm -rf $out/share
    ''
