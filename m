@@ -1,25 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity: rename to antigravity-ide; 1.23.2 -> 2.1.1
-Date: Fri, 22 May 2026 17:16:54 +0000
-Message-ID: <522168.rc3290115086@nixpkgs.nixlore.dev>
-In-Reply-To: <522168.rc3288246053@nixpkgs.nixlore.dev>
-References: <522168@nixpkgs.nixlore.dev> <522168.rc3288246053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-opensearch: 2.0.2 -> 2.0.3
+Date: Fri, 22 May 2026 17:17:53 +0000
+Message-ID: <522476.r4347529751@nixpkgs.nixlore.dev>
+In-Reply-To: <522476@nixpkgs.nixlore.dev>
+References: <522476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522168#discussion_r3290115086
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522476#pullrequestreview-4347529751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -193,8 +195,16 @@ stdenv.mkDerivation (
->          updateScript
->          vscodeVersion
->          ;
-> -      fhs = fhs { };
-> -      fhsWithPackages = f: fhs { additionalPkgs = f; };
-> +      fhs = (fhs { }).overrideAttrs (old: {
-> +        strictDeps = true;
+Approved.
 
-There should be a better way to inherit them in builder, without overrideAttrs. New instances of overrideAttrs shouldn't be introduced
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
