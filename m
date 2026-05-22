@@ -1,24 +1,72 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-26.05] python3Packages.python-multipart: 0.0.22 -> 0.0.29
-Date: Fri, 22 May 2026 05:11:12 +0000
-Message-ID: <522917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.python-multipart: 0.0.22 -> 0.0.29
+Date: Fri, 22 May 2026 05:11:13 +0000
+Message-ID: <522917.patch.5010b8e892a3@nixpkgs.nixlore.dev>
+In-Reply-To: <522917@nixpkgs.nixlore.dev>
+References: <522917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522917/commits/5010b8e892a3e3d0a514051904f89e330c7252f9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #512553.
+Diff: https://github.com/Kludex/python-multipart/compare/0.0.22...0.0.29
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/Kludex/python-multipart/blob/0.0.29/CHANGELOG.md
+(cherry picked from commit 83594b903142a5f02015987a98b706416e4161ec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522917
-base-commit: cda6adef3fbfcb9db4366ed5704b2b74c81ccaee
+ .../python-modules/python-multipart/default.nix  | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
+index 4781d391f0a2..ed476d568dd8 100644
+--- a/pkgs/development/python-modules/python-multipart/default.nix
++++ b/pkgs/development/python-modules/python-multipart/default.nix
+@@ -2,10 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   hatchling,
+   pytestCheckHook,
+-  mock,
+   pyyaml,
+ 
+   # for passthru.tests
+@@ -18,32 +16,22 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "python-multipart";
+-  version = "0.0.22";
++  version = "0.0.29";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Kludex";
+     repo = "python-multipart";
+     tag = finalAttrs.version;
+-    hash = "sha256-UegnwGxiXQalbp18t1dl2JOQH6BY975cpBa9uo3SOuk=";
++    hash = "sha256-1aV7gWLuulINesm3L8Wm3+prmeD9+OY/ihm36rtQPRs=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2026-40347-part-1.patch";
+-      url = "https://github.com/Kludex/python-multipart/commit/6a7b76dd2653d99d8e5981d7ff09a4a047750b37.patch";
+-      hash = "sha256-W1nyYMMoaf+lsNze3ppPeAXN+swG1dScDibazePSt+k=";
+-    })
+-    ./CVE-2026-40347-part-2.patch
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   pythonImportsCheck = [ "python_multipart" ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    mock
+     pyyaml
+   ];
+ 
