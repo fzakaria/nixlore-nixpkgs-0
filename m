@@ -1,36 +1,37 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.glib2: 4.3.3 -> 4.3.6
-Date: Fri, 22 May 2026 21:35:32 +0000
-Message-ID: <523157.patch.4a4c0f5b9e29@nixpkgs.nixlore.dev>
-In-Reply-To: <523157@nixpkgs.nixlore.dev>
-References: <523157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2026-05-05 -> 0.2-unstable-2026-05-22
+Date: Fri, 22 May 2026 21:36:35 +0000
+Message-ID: <523141.c4522858831@nixpkgs.nixlore.dev>
+In-Reply-To: <523141@nixpkgs.nixlore.dev>
+References: <523141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523157/commits/4a4c0f5b9e296f1265a3655c0dc7b6fd2a2b8e3e
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523141#issuecomment-4522858831
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:opus-4.7
----
- pkgs/top-level/ruby-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#523141](https://github.com/NixOS/nixpkgs/pull/523141)
 
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index 315651612d95..07939c16f864 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -1662,10 +1662,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0dd66xccm6zg2szhcn740nvk3bhzknw169knr992qlf43hvsz2qa";
-+      sha256 = "1k71h37jv0hn61sw9nrmph6mlw1y2d4bibk43163ndj7v1vfq76j";
-       type = "gem";
-     };
--    version = "4.3.3";
-+    version = "4.3.6";
-   };
-   globalid = {
-     dependencies = [ "activesupport" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523141`
+Commit: [`48f9d0652e55892b6e10094ecafebde01baf481b`](https://github.com/NixOS/nixpkgs/commit/48f9d0652e55892b6e10094ecafebde01baf481b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48f9d0652e55892b6e10094ecafebde01baf481b..pull/523141/head))
+Merge: [`ae35ee742bbe4d07bcb928f891c700990d25ad03`](https://github.com/NixOS/nixpkgs/commit/ae35ee742bbe4d07bcb928f891c700990d25ad03)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/26312928354
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- owi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- owi
