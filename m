@@ -1,12 +1,12 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] chemtool: drop
-Date: Fri, 22 May 2026 00:03:24 +0000
-Message-ID: <522843.patch.f5cc3b36f162@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] fped: drop
+Date: Fri, 22 May 2026 00:03:25 +0000
+Message-ID: <522843.patch.cca51b0cdd91@nixpkgs.nixlore.dev>
 In-Reply-To: <522843@nixpkgs.nixlore.dev>
 References: <522843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522843/commits/f5cc3b36f162ed743a985247bf762add9ae11cd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522843/commits/cca51b0cdd911db32f723c5c6823215b7efe3c36
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,87 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: codex with gpt-5.5-high
 ---
- pkgs/by-name/ch/chemtool/package.nix | 61 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 61 deletions(-)
- delete mode 100644 pkgs/by-name/ch/chemtool/package.nix
+ pkgs/by-name/fp/fped/package.nix | 63 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/by-name/fp/fped/package.nix
 
-diff --git a/pkgs/by-name/ch/chemtool/package.nix b/pkgs/by-name/ch/chemtool/package.nix
+diff --git a/pkgs/by-name/fp/fped/package.nix b/pkgs/by-name/fp/fped/package.nix
 deleted file mode 100644
-index 344b1d66150b..000000000000
---- a/pkgs/by-name/ch/chemtool/package.nix
+index 0cfb5c180913..000000000000
+--- a/pkgs/by-name/fp/fped/package.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
--  pkg-config,
--  libx11,
--  gtk2,
+-  fetchgit,
+-  flex,
+-  bison,
 -  fig2dev,
--  wrapGAppsHook3,
+-  imagemagick,
+-  netpbm,
+-  gtk2,
+-  pkg-config,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "chemtool";
--  version = "1.6.14";
+-stdenv.mkDerivation {
+-  pname = "fped";
+-  version = "unstable-2017-05-11";
 -
--  src = fetchurl {
--    url = "http://ruby.chemie.uni-freiburg.de/~martin/chemtool/chemtool-${finalAttrs.version}.tar.gz";
--    sha256 = "hhYaBGE4azNKX/sXzfCUpJGUGIRngnL0V0mBNRTdr8s=";
+-  src = fetchgit {
+-    url = "git://projects.qi-hardware.com/fped.git";
+-    rev = "fa98e58157b6f68396d302c32421e882ac87f45b";
+-    sha256 = "0xv364a00zwxhd9kg1z9sch5y0cxnrhk546asspyb9bh58sdzfy7";
 -  };
 -
--  nativeBuildInputs = [
--    pkg-config
--    wrapGAppsHook3
--  ];
--  buildInputs = [
--    libx11
--    gtk2
--    fig2dev
--  ];
--
--  # Workaround build on -fno-common toolchains like upstream gcc-10.
--  # Otherwise built fails as:
--  #   ld: inout.o:/build/chemtool-1.6.14/ct1.h:279: multiple definition of
--  #     `outtype'; draw.o:/build/chemtool-1.6.14/ct1.h:279: first defined here
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
--
--  preFixup = ''
--    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ fig2dev ]}")
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace-fail 'pkg-config' '${stdenv.cc.targetPrefix}pkg-config'
 -  '';
 -
+-  # Workaround build failure on -fno-common toolchains:
+-  #   ld: postscript.o:postscript.h:29: multiple definition of
+-  #     `postscript_params'; fped.o:postscript.h:29: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-
+-  # This uses '/bin/bash', '/usr/local' and 'lex' by default
+-  makeFlags = [
+-    "PREFIX=${placeholder "out"}"
+-    "LEX=flex"
+-    "RGBDEF=${netpbm.out}/share/netpbm/misc/rgb.txt"
+-  ];
+-
+-  nativeBuildInputs = [
+-    flex
+-    bison
+-    pkg-config
+-    imagemagick
+-    fig2dev
+-    netpbm
+-  ];
+-
+-  buildInputs = [
+-    flex
+-    gtk2
+-  ];
+-
 -  meta = {
--    homepage = "http://ruby.chemie.uni-freiburg.de/~martin/chemtool/";
--    description = "Draw chemical structures";
--    longDescription = ''
--      Chemtool is a program for drawing organic molecules. It runs under the X
--      Window System using the GTK widget set.
--
--      Most operations in chemtool can be accomplished using the mouse - the
--      first (usually the left) button is used to select or place things, the
--      middle button modifies properties (e.g. reverses the direction of a bond),
--      and the right button is used to delete objects.
--
--      The program offers essentially unlimited undo/redo, two text fonts plus
--      symbols, seven colors, drawing at several zoom scales, and square and
--      hexagonal backdrop grids for easier alignment.
--    '';
--    license = lib.licenses.mit;
+-    description = "Editor that allows the interactive creation of footprints electronic components";
+-    mainProgram = "fped";
+-    homepage = "http://projects.qi-hardware.com/index.php/p/fped/";
+-    license = lib.licenses.gpl2;
 -    maintainers = [ ];
 -    platforms = lib.platforms.linux;
 -  };
--})
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4e519a3476e4..c2c07565d362 100644
+index c2c07565d362..71405fa29d29 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -475,6 +475,7 @@ mapAliases {
-   check_systemd = throw "'check_systemd' has been renamed to/replaced by 'nagiosPlugins.check_systemd'"; # Converted to throw 2025-10-27
-   check_zfs = throw "'check_zfs' has been renamed to/replaced by 'nagiosPlugins.check_zfs'"; # Converted to throw 2025-10-27
-   checkSSLCert = throw "'checkSSLCert' has been renamed to/replaced by 'nagiosPlugins.check_ssl_cert'"; # Converted to throw 2025-10-27
-+  chemtool = throw "'chemtool' has been removed, as it is unmaintained upstream and depends on GTK 2. Consider using 'avogadro2' instead."; # Added 2026-05-22
-   chiaki4deck = throw "'chiaki4deck' has been renamed to/replaced by 'chiaki-ng'"; # Converted to throw 2025-10-27
-   chit = throw "'chit' has been removed from nixpkgs because it was unmaintained upstream and used insecure dependencies"; # Added 2025-11-28
-   chkrootkit = throw "chkrootkit has been removed as it is unmaintained and archived upstream and didn't even work on NixOS"; # Added 2025-09-12
+@@ -827,6 +827,7 @@ mapAliases {
+   ); # Converted to warning 2025-10-28
+   forge = throw "forge was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
+   forgejo-actions-runner = throw "'forgejo-actions-runner' has been renamed to/replaced by 'forgejo-runner'"; # Converted to throw 2025-10-27
++  fped = throw "'fped' has been removed, as it is unmaintained upstream and depends on GTK 2. Consider using 'kicad' instead."; # Added 2026-05-22
+   fractal-next = throw "'fractal-next' has been renamed to/replaced by 'fractal'"; # Converted to throw 2025-10-27
+   framac = frama-c; # Added 2026-04-24
+   framework-system-tools = throw "'framework-system-tools' has been renamed to/replaced by 'framework-tool'"; # Converted to throw 2025-10-27
