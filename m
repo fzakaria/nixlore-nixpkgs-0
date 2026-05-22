@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.20.4 -> 0.20.5
-Date: Fri, 22 May 2026 22:44:14 +0000
-Message-ID: <522454.merged.1779489854@nixpkgs.nixlore.dev>
-In-Reply-To: <522454@nixpkgs.nixlore.dev>
-References: <522454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: 0.0.112 -> 0.0.120
+Date: Fri, 22 May 2026 22:49:05 +0000
+Message-ID: <522447.merged.1779490145@nixpkgs.nixlore.dev>
+In-Reply-To: <522447@nixpkgs.nixlore.dev>
+References: <522447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522454
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0c9bd48c502fa869e0b73d25962df95d32eae9f.
+Merged into master as 0fd2d05bd4c076cec0fdad51bb70a36b1e2a3835.
