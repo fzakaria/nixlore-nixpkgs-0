@@ -1,47 +1,72 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] minimal-bootstrap: drop patchelf compiler reference
-Date: Fri, 22 May 2026 02:57:02 +0000
-Message-ID: <522894.patch.a540814c6f5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] minimal-bootstrap: make xz-static actually static
+Date: Fri, 22 May 2026 02:57:03 +0000
+Message-ID: <522894.patch.9f3e988fbf68@nixpkgs.nixlore.dev>
 In-Reply-To: <522894@nixpkgs.nixlore.dev>
 References: <522894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894/commits/a540814c6f5df4b0d484a26eb7c00fc70ac02509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894/commits/9f3e988fbf681238c067972db498dd5f2581f075
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Static patchelf does not need build-compiler paths in debug or source metadata. Add deterministic compiler flags and disallow references to the bootstrap compiler.
+Force the xz build through a static libtool link, disallow the musl runtime reference, and remove unused installed libraries, headers, docs, and auxiliary decoder tools.
 
 Size impact against upstream/staging:
 
-- patchelf-static closure: 167.634 MiB -> 1.237 MiB (-166.397 MiB)
+- xz-static closure: 26.517 MiB -> 0.277 MiB (-26.239 MiB)
 
 Assisted-by: codex with gpt-5.5-high
 ---
- pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../linux/minimal-bootstrap/xz/static.nix         | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
-index 7bf32df8ecb9..d14ca2df1d49 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
-@@ -43,6 +43,8 @@ bash.runCommand "${pname}-${version}"
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
+index d7eec96dff2a..c663c4cf04f8 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
+@@ -39,10 +39,12 @@ bash.runCommand "${pname}-${version}"
        gzip
      ];
  
-+    disallowedReferences = [ gcc ];
++    disallowedReferences = [ musl ];
 +
      passthru.tests.get-version =
        result:
        bash.runCommand "${pname}-get-version-${version}" { } ''
-@@ -70,7 +72,7 @@ bash.runCommand "${pname}-${version}"
-       --host=${hostPlatform.config} \
-       --disable-dependency-tracking \
-       CC=musl-gcc \
--      CXXFLAGS=-static
-+      CXXFLAGS="-static -g0 -O2 -DNDEBUG -ffile-prefix-map=${gcc}=. -fmacro-prefix-map=${gcc}=."
+-        ${lib.getExe result} --version
++        ${result}/bin/xz --version
+         mkdir $out
+       '';
+ 
+@@ -65,8 +67,8 @@ bash.runCommand "${pname}-${version}"
+ 
+     # Configure
+     export CC=musl-gcc
+-    export CFLAGS=-static
+-    export CXXFLAGS=-static
++    export CFLAGS="-g0 -O2 -DNDEBUG"
++    export CXXFLAGS="$CFLAGS"
+     export LDFLAGS=-static
+     bash ./configure \
+       --prefix=$out \
+@@ -78,11 +80,16 @@ bash.runCommand "${pname}-${version}"
+       --disable-nls \
+       --disable-shared \
+       --disable-scripts \
++      --disable-doc \
++      --disable-xzdec \
++      --disable-lzmadec \
++      --disable-lzmainfo \
+       --disable-assembler
  
      # Build
-     make -j $NIX_BUILD_CORES
+-    make -j $NIX_BUILD_CORES
++    make -j $NIX_BUILD_CORES LDFLAGS=-all-static
+ 
+     # Install
+     make -j $NIX_BUILD_CORES install-strip
++    rm -rf $out/include $out/lib $out/share
+   ''
