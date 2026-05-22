@@ -1,27 +1,17 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termite: remove broken package with no live upstream
-Date: Fri, 22 May 2026 12:42:12 +0000
-Message-ID: <522784.c4518731512@nixpkgs.nixlore.dev>
-In-Reply-To: <522784@nixpkgs.nixlore.dev>
-References: <522784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.toml: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 12:42:20 +0000
+Message-ID: <523009.r4345458744@nixpkgs.nixlore.dev>
+In-Reply-To: <523009@nixpkgs.nixlore.dev>
+References: <523009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522784#issuecomment-4518731512
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523009#pullrequestreview-4345458744
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm still seeing a couple of mentions of `termite` that should probably be removed in the following files:
-> 
-> ```
-> nixos/tests/terminal-emulators.nix
-> nixos/modules/programs/wayland/sway.nix
-> nixos/modules/programs/wayland/river.nix
-> pkgs/README.md
-> pkgs/by-name/vt/vte/package.nix
-> ```
-> 
-> E.g., `nixosTests.terminal-emulators.termite` currently throws. It should probably just be removed instead.
-
-Thanks this was a glaring oversight on my part, I just ran the all-terminfo test that was in my test set, should have just grepped the tree for the few seconds it took.
+The PR's base branch is set to `master`, but this PR causes 44479 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
