@@ -1,50 +1,117 @@
-From: "ezratweaver" <ezratweaver@users.noreply.github.com>
+From: "ezratweaver" <ezratweaver@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] adw-bluetooth: 1.0.0 -> 1.1.0, init NixOS module
-Date: Fri, 22 May 2026 06:54:40 +0000
-Message-ID: <522931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] adw-bluetooth: 1.0.0 -> 1.1.0
+Date: Fri, 22 May 2026 06:54:41 +0000
+Message-ID: <522931.patch.7d6b363b7690@nixpkgs.nixlore.dev>
+In-Reply-To: <522931@nixpkgs.nixlore.dev>
+References: <522931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522931/commits/7d6b363b76905b6aea72e4313e82fe51c893470d
 X-GitHub-Login: ezratweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps adw-bluetooth to 1.1.0, which adds a Go-based D-Bus daemon. Also adds a NixOS module (services.adw-bluetooth) to manage the daemon as a systemd user service.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522931
-base-commit: 3b5ec87c520b3f3f890c439da30b9fc3f7e173d3
+ .../services/desktops/adw-bluetooth.nix       | 33 +++++++++++++++++++
+ pkgs/by-name/ad/adw-bluetooth/package.nix     | 28 +++++++++++++---
+ 2 files changed, 56 insertions(+), 5 deletions(-)
+ create mode 100644 nixos/modules/services/desktops/adw-bluetooth.nix
+
+diff --git a/nixos/modules/services/desktops/adw-bluetooth.nix b/nixos/modules/services/desktops/adw-bluetooth.nix
+new file mode 100644
+index 000000000000..ab15b1cdfef4
+--- /dev/null
++++ b/nixos/modules/services/desktops/adw-bluetooth.nix
+@@ -0,0 +1,33 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.adw-bluetooth;
++in
++{
++  meta.maintainers = with lib.maintainers; [ ezratweaver ];
++
++  options.services.adw-bluetooth = {
++    enable = lib.mkEnableOption "Adwaita Bluetooth daemon";
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.adw-bluetooth ];
++    services.dbus.packages = [ pkgs.adw-bluetooth ];
++
++    systemd.user.services.adw-bluetooth-daemon = {
++      description = "AdwBluetooth Daemon";
++      wantedBy = [ "default.target" ];
++      after = [ "bluetooth.target" ];
++      serviceConfig = {
++        Type = "dbus";
++        BusName = "com.ezratweaver.AdwBluetoothDaemon";
++        ExecStart = "${pkgs.adw-bluetooth}/libexec/adw-bluetooth-daemon";
++      };
++    };
++  };
++}
+diff --git a/pkgs/by-name/ad/adw-bluetooth/package.nix b/pkgs/by-name/ad/adw-bluetooth/package.nix
+index fde7d2367c9a..f0b700ee9c9b 100644
+--- a/pkgs/by-name/ad/adw-bluetooth/package.nix
++++ b/pkgs/by-name/ad/adw-bluetooth/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  buildGoModule,
+   meson,
+   ninja,
+   pkg-config,
+@@ -13,16 +14,26 @@
+   libadwaita,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "adw-bluetooth";
+-  version = "1.0.0";
++let
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ezratweaver";
+     repo = "adw-bluetooth";
+-    tag = finalAttrs.version;
+-    hash = "sha256-/KJpB9i6tFDnB3C0tPtJtt8tTDfNftIkHmP1JSVSZNY=";
++    tag = version;
++    hash = "sha256-h3cHtecwBsx3j33qXVn/zaq4FZext71P7flzunCHqHg=";
++  };
++
++  daemon = buildGoModule {
++    pname = "adw-bluetooth-daemon";
++    inherit version;
++    src = src + "/daemon";
++    vendorHash = "sha256-7tiSwNhq6e4LEh4lUkfh2i4tEdWWL6TxQpYYwYKsfog=";
+   };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "adw-bluetooth";
++  inherit version src;
+ 
+   nativeBuildInputs = [
+     meson
+@@ -39,6 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
+     libadwaita
+   ];
+ 
++  mesonFlags = [ "-Dbuild_daemon=false" ];
++
++  postInstall = ''
++    mkdir -p $out/libexec
++    ln -s ${daemon}/bin/daemon $out/libexec/adw-bluetooth-daemon
++  '';
++
+   meta = {
+     description = "GNOME Inspired LibAdwaita Bluetooth Applet";
+     homepage = "https://github.com/ezratweaver/adw-bluetooth";
