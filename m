@@ -1,17 +1,25 @@
-From: "johnhamelink" <johnhamelink@users.noreply.github.com>
+From: "vytskalt" <vytskalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Modular services tracking
-Date: Wed, 20 May 2026 13:36:53 +0000
-Message-ID: <428084.c4498947394@nixpkgs.nixlore.dev>
-In-Reply-To: <428084@nixpkgs.nixlore.dev>
-References: <428084@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.deno
+Date: Fri, 22 May 2026 20:57:52 +0000
+Message-ID: <428155.c4522651418@nixpkgs.nixlore.dev>
+In-Reply-To: <428155@nixpkgs.nixlore.dev>
+References: <428155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-4498947394
-X-GitHub-Login: johnhamelink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428155#issuecomment-4522651418
+X-GitHub-Login: vytskalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello folks, I thought I'd contribute why I think this feature would be useful for my usecase, as I suspect others will have similar experiences. Apologies if I'm being captain obvious here, but I read above that there's an aspiration for this feature's specification to be driven from user experiences, so I thought I'd share.
+It still doesn't work, now with a different error:
+```
+  --- stderr
 
-I'm using Nix extensively for a non-profit I'm working with, where the entire dev team including myself is made up of volunteers. As such, institutional knowledge retention and dealing with contributor churn is a priority in order to make the project viable over the long term. I've been trying my best to build a zero-config developer UX which can get volunteers setup with as little friction as possible. We use services-flake and process-compose-flake to achieve most of this, however when we then bake VM images to deploy, we then need to re-develop the service definition for NixOS. In our usecase, the utility of this feature would be bridging the divide between running our developer environment where the service-manager is just process-compose running on Linux or MacOS, and then running on systemd via NixOS.
+  thread 'main' (3926) panicked at /build/deno-2.7.9-vendor/source-registry-0/aws-lc-sys-0.38.0/builder/cc_builder.rs:702:9:
+  COMPILER: aarch64-unknown-linux-gnu-gccARGS: ["-O0", "-ffunction-sections", "-fdata-sections", "-fPIC", "-g", "-gdwarf-4", "-fno-omit-frame-pointer", "-m64", "-Wall", "-Wextra", "/build/deno-2.7.9-vendor/source-registry-0/aws-lc-sys-0.38.0/aws-lc/tests/compiler_features_tests/memcmp_invalid_stripped_check.c", "-Wno-unused-parameter", "-o", "/build/source/target/release/build/aws-lc-sys-af957892a690ce37/out/memcmp_invalid_stripped_check"]EXECUTED: trueERROR: aarch64-unknown-linux-gnu-gcc: error: unrecognized command-line option '-m64'
+  OUTPUT: Failed to compile memcmp_invalid_stripped_check
+              
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+```
