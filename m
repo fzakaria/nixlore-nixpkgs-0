@@ -1,31 +1,37 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mos: drop broken update script
-Date: Fri, 22 May 2026 18:41:58 +0000
-Message-ID: <523115.patch.97d2d9e0fa33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mos: 4.0.2 -> 4.2.0
+Date: Fri, 22 May 2026 18:41:59 +0000
+Message-ID: <523115.patch.13b51dcab883@nixpkgs.nixlore.dev>
 In-Reply-To: <523115@nixpkgs.nixlore.dev>
 References: <523115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523115/commits/97d2d9e0fa332425b993d8a613109712ccf4f3c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523115/commits/13b51dcab8837171c4df010bf89b5a842ed9b83d
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mos/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/mo/mos/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/mo/mos/package.nix b/pkgs/by-name/mo/mos/package.nix
-index 4ac9ee5d042f..5a5260c8261c 100644
+index 5a5260c8261c..deaae5b146e1 100644
 --- a/pkgs/by-name/mo/mos/package.nix
 +++ b/pkgs/by-name/mo/mos/package.nix
-@@ -26,8 +26,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+@@ -7,11 +7,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "mos";
+-  version = "4.0.2";
++  version = "4.2.0";
  
--  passthru.updateScript = nix-update-script { };
--
-   meta = {
-     description = "Smooths scrolling and set mouse scroll directions independently on macOS";
-     homepage = "https://mos.caldis.me/";
+   src = fetchurl {
+-    url = "https://github.com/Caldis/Mos/releases/download/${finalAttrs.version}/Mos.Versions.${finalAttrs.version}-20260308.2.zip";
+-    hash = "sha256-1DBFRIRjR9Fcl5DtHeuwn3qZgQ+jWRujYFzjPqa3/dY=";
++    url = "https://github.com/Caldis/Mos/releases/download/${finalAttrs.version}/Mos.Versions.${finalAttrs.version}-20260505.1.zip";
++    hash = "sha256-SswAG7V+7LbAbPcHwS4Kr+0TFg6XWhYTEK7lVC3lYCQ=";
+   };
+   sourceRoot = ".";
+ 
