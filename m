@@ -1,27 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-magic: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 15:13:08 +0000
-Message-ID: <523014.rc3289347798@nixpkgs.nixlore.dev>
-In-Reply-To: <523014.rc3289312367@nixpkgs.nixlore.dev>
-References: <523014@nixpkgs.nixlore.dev> <523014.rc3289312367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdom: vendor patch (no longer exists on server)
+Date: Fri, 22 May 2026 15:13:55 +0000
+Message-ID: <523036.merged.1779462835@nixpkgs.nixlore.dev>
+In-Reply-To: <523036@nixpkgs.nixlore.dev>
+References: <523036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523014#discussion_r3289347798
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523036
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-magic/default.nix b/pkgs/development/python-modules/python-magic/default.nix
-> @@ -7,17 +7,18 @@
-> [...]
-> +  setuptools,
->  }:
->  
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "python-magic";
->    version = "0.4.27";
->    format = "setuptools";
-
-Damn, missed it again
+Merged into master as 699262aa272c89e6f7c5dc612ba2060fc609ae35.
