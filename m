@@ -1,15 +1,20 @@
-From: "TheColorman" <TheColorman@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] speed-cloudflare-cli: 2.0.3-unstable-2024-05-15 -> 2.0.3-unstable-2025-07-31
-Date: Thu, 21 May 2026 19:49:06 +0000
-Message-ID: <515616.reopened.1779392946@nixpkgs.nixlore.dev>
-In-Reply-To: <515616@nixpkgs.nixlore.dev>
-References: <515616@nixpkgs.nixlore.dev>
+Subject: Re: mos: cannot start on login
+Date: Fri, 22 May 2026 15:06:00 +0000
+Message-ID: <515901.c4519869477@nixpkgs.nixlore.dev>
+In-Reply-To: <515901@nixpkgs.nixlore.dev>
+References: <515901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515616
-X-GitHub-Login: TheColorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515901#issuecomment-4519869477
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I couldn't reproduce the problem on the Mac; it correctly starts on launch, and is visible in `launchctl`:
+```
+user@MacBookPro:~/ > launchctl print gui/$(id -u) | grep com.caldis.Mos
+		     995      - 	application.com.caldis.Mos.32574853.32575041
+```
+My guess is it could be due to missing permissions for the application startup?
