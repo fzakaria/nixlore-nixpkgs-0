@@ -1,36 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.frictionless: exclude datasette from nativeCheckInputs
-Date: Fri, 22 May 2026 05:11:15 +0000
-Message-ID: <522917.patch.4316ed9b28fa@nixpkgs.nixlore.dev>
-In-Reply-To: <522917@nixpkgs.nixlore.dev>
-References: <522917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamcontroller: 1.5.0-beta.13 -> 1.5.0-beta.14
+Date: Fri, 22 May 2026 05:19:00 +0000
+Message-ID: <522686.r4342668613@nixpkgs.nixlore.dev>
+In-Reply-To: <522686@nixpkgs.nixlore.dev>
+References: <522686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522917/commits/4316ed9b28fad64bd73607646972215dc975c7c7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522686#pullrequestreview-4342668613
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Datasette depends on asgi-csrf which was broken by updating
-python-multipart past version 0.0.26.
+Approved.
 
-(cherry picked from commit ba2df560b675f7f17843675cfce3422fb758745f)
----
- pkgs/development/python-modules/frictionless/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Thank you! I tested it and can confirm it works
 
-diff --git a/pkgs/development/python-modules/frictionless/default.nix b/pkgs/development/python-modules/frictionless/default.nix
-index 80013e731fd4..68edce923de3 100644
---- a/pkgs/development/python-modules/frictionless/default.nix
-+++ b/pkgs/development/python-modules/frictionless/default.nix
-@@ -195,7 +195,8 @@ buildPythonPackage rec {
-     openpyxl
-     xlrd
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  # datasette is transitively broken by asgi-csrf
-+  ++ lib.concatAttrValues (lib.removeAttrs optional-dependencies [ "datasette" ]);
- 
-   disabledTestPaths = [
-     # Requires optional dependencies that have not been packaged (commented out above)
+Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>
