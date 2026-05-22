@@ -1,22 +1,29 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] decent-sampler: add update script
-Date: Fri, 22 May 2026 14:42:57 +0000
-Message-ID: <510404.c4519690672@nixpkgs.nixlore.dev>
-In-Reply-To: <510404@nixpkgs.nixlore.dev>
-References: <510404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrtag: 0.20.0 -> 0.31.0
+Date: Fri, 22 May 2026 15:17:00 +0000
+Message-ID: <510137.c4519958840@nixpkgs.nixlore.dev>
+In-Reply-To: <510137@nixpkgs.nixlore.dev>
+References: <510137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510404#issuecomment-4519690672
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510137#issuecomment-4519958840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fair
-if you want to get a pr in nixpkgs merged, you either need luck, know a maintainer with commit bit or post your pr (sometimes multiple times) in https://discourse.nixos.org/t/prs-ready-for-review https://discourse.nixos.org/t/prs-already-reviewed or https://matrix.to/#/#review-requests:nixos.org
+@quantenzitrone wants to merge this PR.
 
-especially after a few weeks, your pr will be buried in countless abandoned prs a few pages deep in the pr list
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: quantenzitrone is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: quantenzitrone is a maintainer of all touched packages on the master branch.
 
-there is not really something we can do about this
-
-maybe https://github.com/NixOS/nixpkgs/issues/484075 would help but some people are strictly against that i think
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
