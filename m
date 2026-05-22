@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SchweGELBin" <schwegelbin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] mautrix-signal: 26.04 -> 26.05
-Date: Fri, 22 May 2026 17:15:02 +0000
-Message-ID: <523089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsignal-ffi: 0.92.1 -> 0.93.2
+Date: Fri, 22 May 2026 17:15:03 +0000
+Message-ID: <523089.patch.3b781e5bf0a8@nixpkgs.nixlore.dev>
+In-Reply-To: <523089@nixpkgs.nixlore.dev>
+References: <523089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523089/commits/3b781e5bf0a896406410094d642ce23140d2beeb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #521518.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6b83b0b5602e96718cc3c6aac7674ff6b3ee0772)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523089
-base-commit: b77b3de8775677f84492abe84635f87b0e153f0f
+ pkgs/by-name/li/libsignal-ffi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
+index a6b5ea3dd0a9..f0eae4f7872f 100644
+--- a/pkgs/by-name/li/libsignal-ffi/package.nix
++++ b/pkgs/by-name/li/libsignal-ffi/package.nix
+@@ -11,14 +11,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "libsignal-ffi";
+   # must match the version used in mautrix-signal
+   # see https://github.com/mautrix/signal/issues/401
+-  version = "0.92.1";
++  version = "0.93.2";
+ 
+   src = fetchFromGitHub {
+     fetchSubmodules = true;
+     owner = "signalapp";
+     repo = "libsignal";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gAXLt0e2k5PA6PgFRQa22oGuNLM7TGkOKQnYtFhn8I8=";
++    hash = "sha256-U32vd5TzgA1LwlFgLUJU30gUeQoYnKI7kYnhy+d8eQk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+   };
+ 
+-  cargoHash = "sha256-TqYxkkzlbgrc7jkAubz3TsXhcU8Do5IFaLRqSPiZVR0=";
++  cargoHash = "sha256-5thq1MXL792u87fv6M5E1oi8gq6S8dnTsy3k26T7pgM=";
+ 
+   cargoBuildFlags = [
+     "-p"
