@@ -1,25 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshp: init at 1.1.4
-Date: Fri, 22 May 2026 23:39:52 +0000
-Message-ID: <516412.rc3291636008@nixpkgs.nixlore.dev>
-In-Reply-To: <516412.patch.5e51996eaa2f@nixpkgs.nixlore.dev>
-References: <516412@nixpkgs.nixlore.dev> <516412.patch.5e51996eaa2f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/h2o:_upgrade_Mozilla=E2=80=99s_TLS_recomm?= =?utf-8?q?endations_(drops_=E2=80=9Cold=E2=80=9D)?=
+Date: Fri, 22 May 2026 23:49:03 +0000
+Message-ID: <516056.r4349300959@nixpkgs.nixlore.dev>
+In-Reply-To: <516056@nixpkgs.nixlore.dev>
+References: <516056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516412#discussion_r3291636008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516056#pullrequestreview-4349300959
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sshp/package.nix b/pkgs/by-name/ss/sshp/package.nix
-> @@ -0,0 +1,48 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
+Approved.
 
-```suggestion
-  fetchFromGitHub,
-  installShellFiles,
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
