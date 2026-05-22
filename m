@@ -1,42 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edwood: 0.3.1 -> 0.4.0
-Date: Fri, 22 May 2026 12:02:07 +0000
-Message-ID: <522994.patch.210a0011ce40@nixpkgs.nixlore.dev>
-In-Reply-To: <522994@nixpkgs.nixlore.dev>
-References: <522994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.23.4 -> 0.24.0
+Date: Fri, 22 May 2026 12:06:57 +0000
+Message-ID: <522811.c4518500926@nixpkgs.nixlore.dev>
+In-Reply-To: <522811@nixpkgs.nixlore.dev>
+References: <522811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522994/commits/210a0011ce40956b190ffb9c11f6a8fec60f36d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522811#issuecomment-4518500926
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edwood/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ed/edwood/package.nix b/pkgs/by-name/ed/edwood/package.nix
-index 86880ea5945d..bb2b5f945bd1 100644
---- a/pkgs/by-name/ed/edwood/package.nix
-+++ b/pkgs/by-name/ed/edwood/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "edwood";
--  version = "0.3.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "rjkroege";
-     repo = "edwood";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jKDwNq/iMFqVpPq14kZa+T5fES54f4BAujXUwGlbiTE=";
-+    hash = "sha256-aPJpp4D5Ej2JLCwx0PiHDd7xrfYtX8bMWUWqJ1l9DqI=";
-   };
- 
--  vendorHash = "sha256-M7fa46BERNRHbCsAiGqt4GHVVTyrW6iIb6gRc4UuZxA=";
-+  vendorHash = "sha256-4UcbGdE2/pzCnBGa6JSX+w4LW7nIGQpA2gq+PSWrwBs=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522811`
+Commit: [`4539a5b8218a0caaac5ae89c9d4fbc5133f2e21a`](https://github.com/NixOS/nixpkgs/commit/4539a5b8218a0caaac5ae89c9d4fbc5133f2e21a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4539a5b8218a0caaac5ae89c9d4fbc5133f2e21a..pull/522811/head))
+Merge: [`bc914e396db4f17bc5410691e84253ac3a0d7be5`](https://github.com/NixOS/nixpkgs/commit/bc914e396db4f17bc5410691e84253ac3a0d7be5)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26276584394
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- alpaca
+- chatd
+- ollama (ollama-cpu)
+- ollama-cuda
+- ollama-rocm
+- ollama-vulkan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- alpaca
+- chatd
+- ollama (ollama-cpu)
+- ollama-cuda
+- ollama-vulkan
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- chatd
+
+  :white_check_mark: 1 package built:
+
+- ollama (ollama-cpu)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- chatd
+
+  :white_check_mark: 1 package built:
+
+- ollama (ollama-cpu)
