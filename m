@@ -1,77 +1,51 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/test-driver: remove redundant `self.pid` state from `NspawnMachine`
-Date: Fri, 22 May 2026 08:39:52 +0000
-Message-ID: <522954.patch.b0ac1aa86405@nixpkgs.nixlore.dev>
-In-Reply-To: <522954@nixpkgs.nixlore.dev>
-References: <522954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: add simple-container, nixos/release{,-small}: add nixosTests.simple-container
+Date: Fri, 22 May 2026 08:40:06 +0000
+Message-ID: <522886.rc3287083708@nixpkgs.nixlore.dev>
+In-Reply-To: <522886.rc3285395646@nixpkgs.nixlore.dev>
+References: <522886@nixpkgs.nixlore.dev> <522886.rc3285395646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522954/commits/b0ac1aa86405364fb2baa6bbec8952328424c34c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522886#discussion_r3287083708
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can access it via `self.process`, and this avoids bugs where we
-weren't keeping the 2 in sync.
----
- .../test-driver/src/test_driver/machine/__init__.py | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+> diff --git a/nixos/tests/simple-container.nix b/nixos/tests/simple-container.nix
+> @@ -0,0 +1,11 @@
+> [...]
+> +  name = "simple-container";
+> +
+> +  containers.machine = { };
+> +
+> +  testScript = ''
+> +    start_all()
+> +    machine.wait_for_unit("multi-user.target")
+> +    machine.shutdown()
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 17f19f5d3068..790da705cf4f 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -1475,7 +1475,6 @@ class NspawnMachine(BaseMachine):
- 
-         self.start_command = start_command
-         self.process = None
--        self.pid = None
- 
-         self.machine_sock_path = self.tmp_dir / f"{self.name}-nspawn.sock"
- 
-@@ -1486,14 +1485,13 @@ class NspawnMachine(BaseMachine):
-         return f'ssh -o User=root -o ProxyCommand="{proxy_cmd}" bash'
- 
-     def release(self) -> None:
--        if self.pid is None:
-+        if self.process is None:
-             return
- 
-         if self.machine_sock:
-             self.machine_sock.close()
- 
--        self.logger.info(f"kill NspawnMachine (pid {self.pid})")
--        assert self.process is not None
-+        self.logger.info(f"kill NspawnMachine (pid {self.process.pid})")
-         self.process.terminate()
-         # Wait for the wrapper to finish its context-manager cleanups
-         # (veth/bridge/netns teardown) before returning, so the driver's
-@@ -1502,7 +1500,7 @@ class NspawnMachine(BaseMachine):
-             self.process.wait(timeout=30)
-         except subprocess.TimeoutExpired:
-             self.logger.error(
--                f"NspawnMachine {self.name} (pid {self.pid}) did not exit after SIGTERM; sending SIGKILL"
-+                f"NspawnMachine {self.name} (pid {self.process.pid}) did not exit after SIGTERM; sending SIGKILL"
-             )
-             self.process.kill()
-             self.process.wait()
-@@ -1694,9 +1692,7 @@ class NspawnMachine(BaseMachine):
-             stdout=subprocess.PIPE,
-         )
- 
--        self.pid = self.process.pid
--
--        self.log(f"systemd-nspawn running (pid {self.pid})")
-+        self.log(f"systemd-nspawn running (pid {self.process.pid})")
- 
-         journal_thread = threading.Thread(target=self._stream_journal, daemon=True)
-         journal_thread.start()
-@@ -1721,7 +1717,6 @@ class NspawnMachine(BaseMachine):
-         with self.nested("waiting for the container to power off"):
-             self.process.wait()
-             self.process = None
--            self.pid = None
- 
- 
- class MachineDeprecationWrapper:
+```
+$ nix-build -A nixosTests.simple-container
+...
+kill NspawnMachine (pid 18)
+Error during cleanup of machine:
+error: Cannot build '/nix/store/pz9fr7h9r31lccih23rynrzvw62rmn3p-vm-test-run-simple-container.drv'.
+```
+
+Lol, that error message is not very helpful: https://github.com/NixOS/nixpkgs/pull/509687#issuecomment-4516939435.
+
+Here's the actual exception backtrace:
+
+```
+kill NspawnMachine (pid 18)
+Traceback (most recent call last):
+  File "/nix/store/vmpkqdbjfr6pzx6cic7vfrwjcrgnfj1p-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/driver.py", line 285, in __exit__
+    machine.release()
+    ~~~~~~~~~~~~~~~^^
+  File "/nix/store/vmpkqdbjfr6pzx6cic7vfrwjcrgnfj1p-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/machine/__init__.py", line 1496, in release
+    assert self.process is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+```
+
+Fixed in https://github.com/NixOS/nixpkgs/pull/522954
