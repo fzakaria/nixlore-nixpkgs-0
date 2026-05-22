@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "depeo" <depeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.64.1 -> 0.65.0
-Date: Fri, 22 May 2026 10:20:56 +0000
-Message-ID: <522502.merged.1779445256@nixpkgs.nixlore.dev>
-In-Reply-To: <522502@nixpkgs.nixlore.dev>
-References: <522502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.12 -> 8.12.21
+Date: Fri, 22 May 2026 10:27:30 +0000
+Message-ID: <522452.c4517868805@nixpkgs.nixlore.dev>
+In-Reply-To: <522452@nixpkgs.nixlore.dev>
+References: <522452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522452#issuecomment-4517868805
+X-GitHub-Login: depeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc0f477a3f000a67a1f98502b3c3ba62a01f38b4.
+The hash is wrong for https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.21.x64.tar.gz?
+
+         specified: sha256-+TNkHD+CEODImJqxsvYO008UYqOAyrFpfXiaI5zYuDs=
+            got:    sha256-JwiMi2iozP6jWSIUtgXla86aSAhuUob7snqtUbeXPpI=
