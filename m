@@ -1,15 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] various: (python packages): modernize and migrate to pyproject
-Date: Fri, 22 May 2026 00:49:02 +0000
-Message-ID: <522840.closed.1779410942@nixpkgs.nixlore.dev>
-In-Reply-To: <522840@nixpkgs.nixlore.dev>
-References: <522840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] circt: 1.140.0 -> 1.147.0; sv-lang: create versioned packages
+Date: Fri, 22 May 2026 00:50:58 +0000
+Message-ID: <522853.reopened.1779411058@nixpkgs.nixlore.dev>
+In-Reply-To: <522853@nixpkgs.nixlore.dev>
+References: <522853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522840
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522853
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
