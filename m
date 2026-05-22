@@ -1,65 +1,59 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.tls:_2.0.2_=E2=86=92_2.1.0?=
-Date: Fri, 22 May 2026 06:35:45 +0000
-Message-ID: <522929.patch.5fc76386cda9@nixpkgs.nixlore.dev>
-In-Reply-To: <522929@nixpkgs.nixlore.dev>
-References: <522929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.146 -> 2.1.148
+Date: Fri, 22 May 2026 06:36:31 +0000
+Message-ID: <522927.c4515854946@nixpkgs.nixlore.dev>
+In-Reply-To: <522927@nixpkgs.nixlore.dev>
+References: <522927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522929/commits/5fc76386cda92aaef5189aade56a2bc96f84c373
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522927#issuecomment-4515854946
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/tls/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
-index aad75e3e3e9c..de4b3615fecf 100644
---- a/pkgs/development/ocaml-modules/tls/default.nix
-+++ b/pkgs/development/ocaml-modules/tls/default.nix
-@@ -10,23 +10,22 @@
-   mirage-crypto-ec,
-   mirage-crypto-pk,
-   mirage-crypto-rng,
-+  ptime,
-   x509,
-   ipaddr,
-   alcotest,
-   ounit2,
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "tls";
--  version = "2.0.2";
-+  version = "2.1.0";
- 
-   src = fetchurl {
--    url = "https://github.com/mirleft/ocaml-tls/releases/download/v${version}/tls-${version}.tbz";
--    hash = "sha256-m6UP0M0gyb4bbJmA8NcTQ8wxdEbbVSF+s5k3rEqMsho=";
-+    url = "https://github.com/mirleft/ocaml-tls/releases/download/v${finalAttrs.version}/tls-${finalAttrs.version}.tbz";
-+    hash = "sha256-2nmWB4n6QYtiv4nNUk6ZgVxQEEE7wYnw8zlmuNC4htI=";
-   };
- 
--  minimalOCamlVersion = "4.08";
--
-   propagatedBuildInputs = [
-     domain-name
-     fmt
-@@ -36,6 +35,7 @@ buildDunePackage rec {
-     mirage-crypto-ec
-     mirage-crypto-pk
-     mirage-crypto-rng
-+    ptime
-     x509
-     ipaddr
-   ];
-@@ -52,4 +52,4 @@ buildDunePackage rec {
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ sternenseemann ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522927`
+Commit: [`483eb8d66a96f448c51f4106c551fc7653377358`](https://github.com/NixOS/nixpkgs/commit/483eb8d66a96f448c51f4106c551fc7653377358) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/483eb8d66a96f448c51f4106c551fc7653377358..pull/522927/head))
+Merge: [`e9e8a08152f1ee66e27f6778ebbd889fe87a5601`](https://github.com/NixOS/nixpkgs/commit/e9e8a08152f1ee66e27f6778ebbd889fe87a5601)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/26272244691
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
