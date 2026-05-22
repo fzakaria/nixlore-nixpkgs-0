@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5: fix Darwin dylib install names
-Date: Fri, 22 May 2026 09:07:08 +0000
-Message-ID: <522933.r4344134099@nixpkgs.nixlore.dev>
-In-Reply-To: <522933@nixpkgs.nixlore.dev>
-References: <522933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 7.6.1 -> 7.6.2
+Date: Fri, 22 May 2026 09:07:24 +0000
+Message-ID: <522928.merged.1779440844@nixpkgs.nixlore.dev>
+In-Reply-To: <522928@nixpkgs.nixlore.dev>
+References: <522928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522933#pullrequestreview-4344134099
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522928
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1039 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as bdd78b665085e9de922d20715fd26b7bd2899fa0.
