@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.mypy-boto3-*: updates
-Date: Fri, 22 May 2026 19:55:18 +0000
-Message-ID: <522514.merged.1779479718@nixpkgs.nixlore.dev>
-In-Reply-To: <522514@nixpkgs.nixlore.dev>
-References: <522514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.4.3 -> 29.5.1
+Date: Fri, 22 May 2026 20:30:44 +0000
+Message-ID: <522159.r4348669978@nixpkgs.nixlore.dev>
+In-Reply-To: <522159@nixpkgs.nixlore.dev>
+References: <522159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522159#pullrequestreview-4348669978
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef5a9e7337692feef3ba3d03fafa03d9f4fa208b.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
