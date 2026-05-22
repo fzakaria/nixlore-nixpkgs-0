@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.unicodedata2: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 10:08:51 +0000
-Message-ID: <522865.closed.1779444531@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 10:08:53 +0000
+Message-ID: <522865.reopened.1779444533@nixpkgs.nixlore.dev>
 In-Reply-To: <522865@nixpkgs.nixlore.dev>
 References: <522865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
