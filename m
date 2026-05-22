@@ -1,17 +1,22 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.146 -> 2.1.148
-Date: Fri, 22 May 2026 12:59:30 +0000
-Message-ID: <522927.r4345577492@nixpkgs.nixlore.dev>
-In-Reply-To: <522927@nixpkgs.nixlore.dev>
-References: <522927@nixpkgs.nixlore.dev>
+Subject: adbfs-rootless depends on fuse2
+Date: Fri, 22 May 2026 12:59:42 +0000
+Message-ID: <523023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522927#pullrequestreview-4345577492
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523023
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`adbfs-rootless` depends on fuse (fuse2), which is being dropped in https://github.com/NixOS/nixpkgs/pull/521536.
 
-Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
+cc @Aleksanaa @scolobb @lucc @Misaka13514 
+
+AFAICT, `adbfs-rootless` only has one consumer: `adb-sync`, which is similar to `better-adb-sync`... Is it okay to drop both `adbfs-rootless` and `adb-sync`? 
+
+Thank you!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/523023
