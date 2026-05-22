@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unicodedata2: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 10:08:53 +0000
-Message-ID: <522865.reopened.1779444533@nixpkgs.nixlore.dev>
-In-Reply-To: <522865@nixpkgs.nixlore.dev>
-References: <522865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.46.2 -> 0.47.0
+Date: Fri, 22 May 2026 10:12:46 +0000
+Message-ID: <522765.merged.1779444766@nixpkgs.nixlore.dev>
+In-Reply-To: <522765@nixpkgs.nixlore.dev>
+References: <522765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522865
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522765
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as b0b81c2bd55cce7d9ec5f742575edac78d63f8ca.
