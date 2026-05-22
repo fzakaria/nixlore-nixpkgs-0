@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visual-paradigm-ce: 18.0.20260303 -> 18.0.20260511
-Date: Fri, 22 May 2026 13:03:07 +0000
-Message-ID: <523020.merged.1779454987@nixpkgs.nixlore.dev>
-In-Reply-To: <523020@nixpkgs.nixlore.dev>
-References: <523020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.3.1 -> 2026.4.0
+Date: Fri, 22 May 2026 13:04:09 +0000
+Message-ID: <522802.r4345618726@nixpkgs.nixlore.dev>
+In-Reply-To: <522802@nixpkgs.nixlore.dev>
+References: <522802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523020
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522802#pullrequestreview-4345618726
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8651b53717f9609e39e71eba22660033922bc415.
+Changes requested.
+
+Builds but hangs on launch without opening gui. Unclear why.
