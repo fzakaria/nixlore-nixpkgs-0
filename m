@@ -1,13 +1,13 @@
-From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Fri, 22 May 2026 13:19:05 +0000
-Message-ID: <519117.rc3288634886@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 13:22:22 +0000
+Message-ID: <519117.rc3288655761@nixpkgs.nixlore.dev>
 In-Reply-To: <519117.rc3222596927@nixpkgs.nixlore.dev>
 References: <519117@nixpkgs.nixlore.dev> <519117.rc3222596927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3288634886
-X-GitHub-Login: AhmedAmrNabil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3288655761
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    platforms = [ "x86_64-linux" ];
 
-https://github.com/NixOS/nixpkgs/pull/520251 is merged now, should I update the meta tags for the new packages here?
+Yes, please! I won't be able to test locally, but hopefully someone can.
