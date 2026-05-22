@@ -1,34 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python3Packages.triton: 3.6.0 -> 3.7.0; python3Packages.torch: 2.11.0 -> 2.12.0
-Date: Fri, 22 May 2026 08:42:38 +0000
-Message-ID: <519925.c4517090095@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 08:44:22 +0000
+Message-ID: <519925.c4517102976@nixpkgs.nixlore.dev>
 In-Reply-To: <519925@nixpkgs.nixlore.dev>
 References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#issuecomment-4517090095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#issuecomment-4517102976
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519925 --extra-nixpkgs-config '{ allowRocm = true; }' --package python3Packages.torchcodec --package python314Packages.torchcodec --package python313Packages.torch --package python314Packages.torch --package python313Packages.torchvision --package python314Packages.torchaudio --package python314Packages.torchvision --package python313Packages.torchaudio`
-Commit: `d7fc8fe1c34eb62a78678d8c286bc7569df0004f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.torch
-- python313Packages.torchaudio
-- python313Packages.torchvision
-- python314Packages.torch
-- python314Packages.torchaudio
-- python314Packages.torchcodec
-- python314Packages.torchvision
-- python3Packages.torchcodec
+CUDA is all green: https://hydra.nixos-cuda.org/build/405451#tabs-constituents
