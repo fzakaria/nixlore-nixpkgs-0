@@ -1,59 +1,76 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-magic: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 12:37:58 +0000
-Message-ID: <523014.patch.2eefe047d240@nixpkgs.nixlore.dev>
-In-Reply-To: <523014@nixpkgs.nixlore.dev>
-References: <523014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-desktop: 0.10.0 -> 0.11.0
+Date: Fri, 22 May 2026 12:39:01 +0000
+Message-ID: <522995.c4518711643@nixpkgs.nixlore.dev>
+In-Reply-To: <522995@nixpkgs.nixlore.dev>
+References: <522995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523014/commits/2eefe047d240b6ffb9b9b599a59f956678bc5977
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522995#issuecomment-4518711643
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-magic/default.nix           | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-magic/default.nix b/pkgs/development/python-modules/python-magic/default.nix
-index adcbc9e547da..85d6258c4351 100644
---- a/pkgs/development/python-modules/python-magic/default.nix
-+++ b/pkgs/development/python-modules/python-magic/default.nix
-@@ -7,17 +7,18 @@
-   replaceVars,
-   file,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "python-magic";
-   version = "0.4.27";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ahupp";
-     repo = "python-magic";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-fZ+5xJ3P0EYK+6rQ8VzXv2zckKfEH5VUdISIR6ybIfQ=";
-   };
- 
-@@ -43,6 +44,8 @@ buildPythonPackage rec {
-     ./fix-parquet-test.patch
-   ];
- 
-+  build-system = [ setuptools ];
-+
-   preCheck = ''
-     export LC_ALL=en_US.UTF-8
-   '';
-@@ -59,4 +62,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522995`
+Commit: [`5c78890d4f60fc2bf3f669635fd6747b967232e2`](https://github.com/NixOS/nixpkgs/commit/5c78890d4f60fc2bf3f669635fd6747b967232e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c78890d4f60fc2bf3f669635fd6747b967232e2..pull/522995/head))
+Merge: [`3fb8db956bcef782a062e6d5c687293a42fa5158`](https://github.com/NixOS/nixpkgs/commit/3fb8db956bcef782a062e6d5c687293a42fa5158)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/26286855279
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-522995-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/0rfl69rw4vyzpjcr543fd0r41i0x2yd9-radicle-desktop-0.11.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-522995-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/qp18cb8q3wirdc1awx8bq5zsz0880vyk-radicle-desktop-0.11.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-522995-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/8k3cas71w3fs7jxngr4cn7xcdn1zc5kh-radicle-desktop-0.11.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radicle-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radicle-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- radicle-desktop
