@@ -1,21 +1,15 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vsrocq-language-server:_2.3.4_=E2=86=92_2.4.3?=
-Date: Fri, 22 May 2026 14:40:00 +0000
-Message-ID: <523053.rc3289148913@nixpkgs.nixlore.dev>
-In-Reply-To: <523053.rc3289084978@nixpkgs.nixlore.dev>
-References: <523053@nixpkgs.nixlore.dev> <523053.rc3289084978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: add missing rsa dependency to fix build
+Date: Fri, 22 May 2026 14:45:48 +0000
+Message-ID: <522747.merged.1779461148@nixpkgs.nixlore.dev>
+In-Reply-To: <522747@nixpkgs.nixlore.dev>
+References: <522747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523053#discussion_r3289148913
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522747
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocq-modules/vsrocq-language-server/default.nix b/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
-
-Actually, nvm, you should add two new lines, and not edit the existing ones:
-```
- release."2.4.3".rev = "v2.4.3";
- release."2.4.3".sha256 = "sha256-R/fpTiYZ9uvtKQcWD4jwUZPvUrcdvHc/wpoTrdkEQoQ=";
-```
+Merged into master as 3b2c599a6fcf9fcff16c09f43060ee278fbe0e24.
