@@ -1,33 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.victoriametrics-logs-datasource: 0.26.3 -> 0.27.1
-Date: Fri, 22 May 2026 12:23:28 +0000
-Message-ID: <522998.patch.400c8d45dc75@nixpkgs.nixlore.dev>
-In-Reply-To: <522998@nixpkgs.nixlore.dev>
-References: <522998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jedi-language-server: fix test with jedi 0.20.0
+Date: Fri, 22 May 2026 12:25:24 +0000
+Message-ID: <522705.c4518618238@nixpkgs.nixlore.dev>
+In-Reply-To: <522705@nixpkgs.nixlore.dev>
+References: <522705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522998/commits/400c8d45dc75b37471f8ac83f7aa157cb7024531
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522705#issuecomment-4518618238
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/victoriametrics-logs-datasource/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-logs-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-logs-datasource/default.nix
-index 1615217e4b4d..4eddf5fb1766 100644
---- a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-logs-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-logs-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "victoriametrics-logs-datasource";
--  version = "0.26.3";
--  zipHash = "sha256-6aRSuGZCfw3iPkZrGvgij7sTRCZ/kp+2s1T4MCecdIo=";
-+  version = "0.27.1";
-+  zipHash = "sha256-aE/PUQQJKsavZTNuS304Ds/PaWx6vkUklaAwVNeMHvQ=";
-   meta = {
-     description = "Grafana datasource for VictoriaLogs";
-     license = lib.licenses.asl20;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 522705`
+Commit: [`b07305823393e93af763459ad78072eb6b60588c`](https://github.com/NixOS/nixpkgs/commit/b07305823393e93af763459ad78072eb6b60588c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b07305823393e93af763459ad78072eb6b60588c..pull/522705/head))
+Merge: [`d2e9305d20d4bf46a72f031c25786a4495a34a46`](https://github.com/NixOS/nixpkgs/commit/d2e9305d20d4bf46a72f031c25786a4495a34a46)
+
+Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/26286869693
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.jedi-language-server
+- python314Packages.jedi-language-server
+- vscode-extensions.ms-python.python
+- ycmd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.jedi-language-server
+- python314Packages.jedi-language-server
+- vscode-extensions.ms-python.python
+- ycmd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.jedi-language-server
+- python314Packages.jedi-language-server
+- vscode-extensions.ms-python.python
+- ycmd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.jedi-language-server
+- python314Packages.jedi-language-server
+- vscode-extensions.ms-python.python
+- ycmd
