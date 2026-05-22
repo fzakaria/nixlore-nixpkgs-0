@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonargparse: 4.47.0 -> 4.49.0
-Date: Fri, 22 May 2026 01:02:16 +0000
-Message-ID: <509209.merged.1779411736@nixpkgs.nixlore.dev>
-In-Reply-To: <509209@nixpkgs.nixlore.dev>
-References: <509209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: fix missing builtin directory
+Date: Fri, 22 May 2026 16:02:26 +0000
+Message-ID: <509482.r4346949711@nixpkgs.nixlore.dev>
+In-Reply-To: <509482@nixpkgs.nixlore.dev>
+References: <509482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509209
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509482#pullrequestreview-4346949711
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef501ae8fe62ac12a2142de40ca85034ea261a03.
+Approved.
+
+Reviewed-by: atomicptr <atomicptr@users.noreply.github.com>
