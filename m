@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.mongodb: 2.3.1 -> 2.3.3
-Date: Fri, 22 May 2026 09:24:40 +0000
-Message-ID: <522969.patch.50ec0ab02a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <522969@nixpkgs.nixlore.dev>
-References: <522969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lauti: 1.1.0 -> 1.2.0
+Date: Fri, 22 May 2026 09:27:32 +0000
+Message-ID: <522970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522969/commits/50ec0ab02a5bdc6af82cb8eb7394d0558746126c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522970
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+changelogs:
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index 0c735d864390..ea889b5c3e94 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPecl rec {
-   pname = "mongodb";
--  version = "2.3.1";
-+  version = "2.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-php-driver";
-     rev = version;
--    hash = "sha256-R6mFykE9QrM2i5NA+xuRFYzAf/PCCwfdnAWRcsEovfc=";
-+    hash = "sha256-w8KKQDnVORm3OFV94H+rEzVP7+XtHN7ZdKoFpp6Idww=";
-     fetchSubmodules = true;
-   };
- 
+- https://codeberg.org/Klasse-Methode/lauti/releases/tag/v1.1.1
+- https://codeberg.org/Klasse-Methode/lauti/releases/tag/v1.2.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522970
+base-commit: ec93f31400724665e5317c4278eb65c0d6feecf0
