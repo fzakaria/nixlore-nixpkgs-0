@@ -1,13 +1,13 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "dec05eba" <dec05eba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Fri, 22 May 2026 13:49:18 +0000
-Message-ID: <519117.rc3288842289@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 14:05:08 +0000
+Message-ID: <519117.rc3288941769@nixpkgs.nixlore.dev>
 In-Reply-To: <519117.rc3222596927@nixpkgs.nixlore.dev>
 References: <519117@nixpkgs.nixlore.dev> <519117.rc3222596927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3288842289
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#discussion_r3288941769
+X-GitHub-Login: dec05eba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    platforms = [ "x86_64-linux" ];
 
-I may have the opportunity to pull out an aarch64-linux machine on some evening on the weekend.
+@timschumi what gpu does that machine have? it wont be supported unless it has an amd, intel or nvidia gpu (or broadcom with cpu encoding option)
