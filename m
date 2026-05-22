@@ -1,12 +1,12 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] gbdfed: drop
-Date: Fri, 22 May 2026 00:03:23 +0000
-Message-ID: <522843.patch.9dca59caf5ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] chemtool: drop
+Date: Fri, 22 May 2026 00:03:24 +0000
+Message-ID: <522843.patch.f5cc3b36f162@nixpkgs.nixlore.dev>
 In-Reply-To: <522843@nixpkgs.nixlore.dev>
 References: <522843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522843/commits/9dca59caf5cea179b67fd17b008e7f477de2b70a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522843/commits/f5cc3b36f162ed743a985247bf762add9ae11cd6
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,98 +14,87 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: codex with gpt-5.5-high
 ---
- pkgs/by-name/gb/gbdfed/Makefile.patch | 15 --------
- pkgs/by-name/gb/gbdfed/package.nix    | 49 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- 3 files changed, 1 insertion(+), 64 deletions(-)
- delete mode 100644 pkgs/by-name/gb/gbdfed/Makefile.patch
- delete mode 100644 pkgs/by-name/gb/gbdfed/package.nix
+ pkgs/by-name/ch/chemtool/package.nix | 61 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 61 deletions(-)
+ delete mode 100644 pkgs/by-name/ch/chemtool/package.nix
 
-diff --git a/pkgs/by-name/gb/gbdfed/Makefile.patch b/pkgs/by-name/gb/gbdfed/Makefile.patch
+diff --git a/pkgs/by-name/ch/chemtool/package.nix b/pkgs/by-name/ch/chemtool/package.nix
 deleted file mode 100644
-index 9c437deca07c..000000000000
---- a/pkgs/by-name/gb/gbdfed/Makefile.patch
+index 344b1d66150b..000000000000
+--- a/pkgs/by-name/ch/chemtool/package.nix
 +++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git "a/Makefile.in" "b/Makefile.in"
--index b482958..472b8da 100644
----- "a/Makefile.in"
--+++ "b/Makefile.in"
--@@ -27,9 +27,7 @@ MKINSTALLDIRS = ./mkinstalldirs
-- CC = @CC@
-- CFLAGS = @XX_CFLAGS@ @CFLAGS@
-- 
---DEFINES = @DEFINES@ -DG_DISABLE_DEPRECATED \
---	-DGDK_DISABLE_DEPRECATED -DGDK_PIXBUF_DISABLE_DEPRECATED \
---	-DGTK_DISABLE_DEPRECATED
--+DEFINES = @DEFINES@
-- 
-- SRCS = bdf.c \
--        bdfcons.c \
-diff --git a/pkgs/by-name/gb/gbdfed/package.nix b/pkgs/by-name/gb/gbdfed/package.nix
-deleted file mode 100644
-index ef988794e367..000000000000
---- a/pkgs/by-name/gb/gbdfed/package.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
+@@ -1,61 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
 -  pkg-config,
--  freetype,
--  gtk2-x11,
+-  libx11,
+-  gtk2,
+-  fig2dev,
+-  wrapGAppsHook3,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  version = "1.6";
--  pname = "gbdfed";
+-  pname = "chemtool";
+-  version = "1.6.14";
 -
 -  src = fetchurl {
--    url = "http://sofia.nmsu.edu/~mleisher/Software/gbdfed/gbdfed-${finalAttrs.version}.tar.bz2";
--    sha256 = "0g09k6wim58hngxncq2brr7mwjm92j3famp0vs4b3p48wr65vcjx";
+-    url = "http://ruby.chemie.uni-freiburg.de/~martin/chemtool/chemtool-${finalAttrs.version}.tar.gz";
+-    sha256 = "hhYaBGE4azNKX/sXzfCUpJGUGIRngnL0V0mBNRTdr8s=";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [
+-    pkg-config
+-    wrapGAppsHook3
+-  ];
 -  buildInputs = [
--    freetype
--    gtk2-x11
+-    libx11
+-    gtk2
+-    fig2dev
 -  ];
 -
--  patches = [ ./Makefile.patch ];
+-  # Workaround build on -fno-common toolchains like upstream gcc-10.
+-  # Otherwise built fails as:
+-  #   ld: inout.o:/build/chemtool-1.6.14/ct1.h:279: multiple definition of
+-  #     `outtype'; draw.o:/build/chemtool-1.6.14/ct1.h:279: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
 -
--  hardeningDisable = [ "format" ];
--
--  postPatch = ''
--    # gcc15
--    substituteInPlace bdfgrab.c --replace-fail 'int (*old_error_handler)();' 'XErrorHandler old_error_handler;'
--    substituteInPlace hbf.c --replace-fail 'typedef	int	bool;' '// typedef	int	bool;'
+-  preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ fig2dev ]}")
 -  '';
 -
 -  meta = {
--    description = "Bitmap Font Editor";
+-    homepage = "http://ruby.chemie.uni-freiburg.de/~martin/chemtool/";
+-    description = "Draw chemical structures";
 -    longDescription = ''
--      gbdfed lets you interactively create new bitmap font files or modify existing ones.
--      It allows editing multiple fonts and multiple glyphs,
--      it allows cut and paste operations between fonts and glyphs and editing font properties.
--      The editor works natively with BDF fonts.
+-      Chemtool is a program for drawing organic molecules. It runs under the X
+-      Window System using the GTK widget set.
+-
+-      Most operations in chemtool can be accomplished using the mouse - the
+-      first (usually the left) button is used to select or place things, the
+-      middle button modifies properties (e.g. reverses the direction of a bond),
+-      and the right button is used to delete objects.
+-
+-      The program offers essentially unlimited undo/redo, two text fonts plus
+-      symbols, seven colors, drawing at several zoom scales, and square and
+-      hexagonal backdrop grids for easier alignment.
 -    '';
--    homepage = "http://sofia.nmsu.edu/~mleisher/Software/gbdfed/";
 -    license = lib.licenses.mit;
 -    maintainers = [ ];
--    platforms = lib.platforms.all;
--    mainProgram = "gbdfed";
+-    platforms = lib.platforms.linux;
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f8062b8ab237..4e519a3476e4 100644
+index 4e519a3476e4..c2c07565d362 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -858,6 +858,7 @@ mapAliases {
-   garage_1_x = warnAlias "'garage_1_x' has been renamed to 'garage_1'" garage_1; # Added 2025-06-23
-   garage_2_0_0 = throw "'garage_2_0_0' has been removed. Use 'garage_2' instead."; # Added 2025-09-16
-   gavrasm = throw "'gavrasm' has been removed. Use 'avra' instead."; # Added 2025-12-21
-+  gbdfed = throw "'gbdfed' has been removed, as it is unmaintained upstream and depends on GTK 2. Consider using 'fontforge' instead."; # Added 2026-05-22
-   gcc9 = throw "gcc9 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2025-08-08
-   gcc9Stdenv = throw "gcc9Stdenv has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2025-08-08
-   gcc10 = throw "gcc10 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2025-08-08
+@@ -475,6 +475,7 @@ mapAliases {
+   check_systemd = throw "'check_systemd' has been renamed to/replaced by 'nagiosPlugins.check_systemd'"; # Converted to throw 2025-10-27
+   check_zfs = throw "'check_zfs' has been renamed to/replaced by 'nagiosPlugins.check_zfs'"; # Converted to throw 2025-10-27
+   checkSSLCert = throw "'checkSSLCert' has been renamed to/replaced by 'nagiosPlugins.check_ssl_cert'"; # Converted to throw 2025-10-27
++  chemtool = throw "'chemtool' has been removed, as it is unmaintained upstream and depends on GTK 2. Consider using 'avogadro2' instead."; # Added 2026-05-22
+   chiaki4deck = throw "'chiaki4deck' has been renamed to/replaced by 'chiaki-ng'"; # Converted to throw 2025-10-27
+   chit = throw "'chit' has been removed from nixpkgs because it was unmaintained upstream and used insecure dependencies"; # Added 2025-11-28
+   chkrootkit = throw "chkrootkit has been removed as it is unmaintained and archived upstream and didn't even work on NixOS"; # Added 2025-09-12
