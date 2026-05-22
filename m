@@ -1,17 +1,29 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 26.4.2.10-stable -> 26.5.1.882-stable
-Date: Fri, 22 May 2026 15:17:11 +0000
-Message-ID: <522923.r4346627537@nixpkgs.nixlore.dev>
-In-Reply-To: <522923@nixpkgs.nixlore.dev>
-References: <522923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.6.10 -> 3.6.11
+Date: Fri, 22 May 2026 15:17:21 +0000
+Message-ID: <522733.c4519961179@nixpkgs.nixlore.dev>
+In-Reply-To: <522733@nixpkgs.nixlore.dev>
+References: <522733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522923#pullrequestreview-4346627537
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522733#issuecomment-4519961179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@surfaceflinger wants to merge this PR.
 
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: surfaceflinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: surfaceflinger is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
