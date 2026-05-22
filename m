@@ -1,17 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] maven: 3.9.12 -> 3.9.16
-Date: Fri, 22 May 2026 18:03:13 +0000
-Message-ID: <497416.c4521497352@nixpkgs.nixlore.dev>
-In-Reply-To: <497416@nixpkgs.nixlore.dev>
-References: <497416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchtorrent: fix single-file torrents
+Date: Fri, 22 May 2026 18:16:25 +0000
+Message-ID: <497402.c4521606785@nixpkgs.nixlore.dev>
+In-Reply-To: <497402@nixpkgs.nixlore.dev>
+References: <497402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497416#issuecomment-4521497352
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497402#issuecomment-4521606785
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@r-ryantm rebase~~
-
-The above won't work -- AI lied to me!
+@Stebalien IMO, it is a bit of a problem building on two fetchtorrent backends, and having differing behavior for them. It's possible that aria2 would be better than both rqbit and transmission, and that it would support all the use-cases. If possible I would support standardizing on a single backend. It's regrettable that we have to work with two different clients to get the behaviour/reliability that we seek.
