@@ -1,85 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "chopper2000uk" <chopper2000uk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.306.3 -> 0.307.0
-Date: Fri, 22 May 2026 15:29:42 +0000
-Message-ID: <523064.patch.c85c1dcb4b71@nixpkgs.nixlore.dev>
-In-Reply-To: <523064@nixpkgs.nixlore.dev>
-References: <523064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/foot: fix zsh duplicate precmd functions
+Date: Fri, 22 May 2026 15:33:17 +0000
+Message-ID: <523065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523064/commits/c85c1dcb4b719775c2831413ac48b4373cbdf9f5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523065
+X-GitHub-Login: chopper2000uk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.307.0
----
- pkgs/by-name/ev/evcc/package.nix | 22 ++++------------------
- 1 file changed, 4 insertions(+), 18 deletions(-)
+Fix the `zshrc` `precmd` function for the `OSC-133;A` prompt marker being overwritten by another `precmd` function for the `OSC-133;D` end pipe marker.
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index ad778e31128d..4fc9a3ab7853 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,33 +17,21 @@
- }:
- 
- let
--  version = "0.306.3";
-+  version = "0.307.0";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-6j4GTAgC5xvLkaNaOQQBkjINI4Wg57IHVVUoDY/rfBo=";
-+    hash = "sha256-G6+8cJF+So9kePDpNlFGuvsTU5+KXg9dlgaMnElWwL8=";
-   };
- 
--  vendorHash = "sha256-JBhx1K8E2BynsgjXBno+0OUpWF15Eyo9yBzofruBEck=";
-+  vendorHash = "sha256-ie5wCRgGj8DeotYD/GrDP9qTnonTJsMqj1fBqHNR84M=";
- 
-   commonMeta = {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--
--  decorate = buildGo126Module {
--    pname = "evcc-decorate";
--    inherit version src vendorHash;
--
--    subPackages = "cmd/decorate";
--
--    meta = commonMeta // {
--      description = "EVCC decorate helper";
--      homepage = "https://github.com/evcc-io/evcc/tree/master/cmd/decorate";
--    };
--  };
- in
- 
- buildGo126Module rec {
-@@ -52,7 +40,7 @@ buildGo126Module rec {
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-PL16KEA5XaJjE5SvziMxdjlG2j7fQutfOoSvruxGJHQ=";
-+    hash = "sha256-CtZoPtpENUfaVvs2zozBWsMYD8ZJFAXig7sYcNNLwzY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -62,7 +50,6 @@ buildGo126Module rec {
- 
-   overrideModAttrs = _: {
-     nativeBuildInputs = [
--      decorate
-       enumer
-       go_1_26
-       gokrazy
-@@ -106,7 +93,6 @@ buildGo126Module rec {
-     [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
- 
-   passthru = {
--    inherit decorate;
-     tests = {
-       inherit (nixosTests) evcc;
-     };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523065
+base-commit: 0d7e89eedf599bcb4a95b9b270524d3d726cbced
