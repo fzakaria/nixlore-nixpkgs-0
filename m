@@ -1,30 +1,27 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests/cosmic: move core logic into a dedicated script
-Date: Fri, 22 May 2026 11:00:00 +0000
-Message-ID: <519448.c4518065303@nixpkgs.nixlore.dev>
-In-Reply-To: <519448@nixpkgs.nixlore.dev>
-References: <519448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mlflow{,-server}: fix server startup and missing UI
+Date: Fri, 22 May 2026 11:35:29 +0000
+Message-ID: <519345.rc3288058084@nixpkgs.nixlore.dev>
+In-Reply-To: <519345.patch.cb52e5fc59df@nixpkgs.nixlore.dev>
+References: <519345@nixpkgs.nixlore.dev> <519345.patch.cb52e5fc59df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#issuecomment-4518065303
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519345#discussion_r3288058084
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+> @@ -31,26 +28,32 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "mlflow";
+> -    repo = "mlflow";
+> -    tag = "v${finalAttrs.version}";
+> -    hash = "sha256-OxhM+KCem0sb9cwtyzrUD/MGfoiiCfgU47qipYRDaFk=";
+> +  # We build from the PyPI wheel rather than fetchFromGitHub, because the mlflow-server
+> +  # JS UI is absent from GitHub but provided in the wheel.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519448 --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic`
-Commit: `7b412ccc0f87c410fbaeba763b085e9d912be95a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
+That's a shame... Hopefully we can build it ourselves too, from source, at some point.
