@@ -1,25 +1,55 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "tomhesse" <tomhesse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/udev, nixos/stage-1: `hardware.firmwareCompression` and `boot.initrd.compressor` should default based on actual kernel capabilities, not just version
-Date: Fri, 22 May 2026 16:59:28 +0000
-Message-ID: <523074.c4520898374@nixpkgs.nixlore.dev>
-In-Reply-To: <523074@nixpkgs.nixlore.dev>
-References: <523074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] musivault: init at 1.13.0 with NixOS module
+Date: Fri, 22 May 2026 17:01:46 +0000
+Message-ID: <523085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523074#issuecomment-4520898374
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523085
+X-GitHub-Login: tomhesse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These options should instead default by querying the actual configuration of the selected kernel (via boot.kernelPackages.kernel.config) and picking a compression algorithm that the kernel understands.
+[Musivault](https://github.com/Jeanball/Musivault) is a web application to catalog and explore your vinyl and CD collection. It provides a Node.js backend with MongoDB and a frontend SPA served via nginx.
 
-This is not actually possible, and in general it is not possible to *correctly* query the kernel config at eval time. See my message explaining the frustrations of the problem here: https://github.com/NixOS/nixpkgs/pull/512636
+This PR adds:
+- New maintainer: `tomhesse`
+- Package `musivault` at version 1.13.0
+- NixOS module `services.musivault` with optional local MongoDB and nginx reverse proxy
 
-(Though, I'm realizing that the first sentence is actually a little wrong)
+## Things done
 
-> When a kconfig is specified in the config argument to kernel/build.nix (a.k.a. manualConfig or linuxManualConfig), then isSet will return true and other queries like isYes will be accurate.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-(`isSet "FOO" -> isYes "FOO"` is only accurate insofar as your `config` argument is accurate, which is a fair assumption but isn't actually implemented in any way. The message goes on to explain how `config` and `configfile` are (typically) completely independent, do not represent a shared source of truth, and can be inconsistent with each other)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Regardless, the point is that we currently do not have an effective way to query the kconfig at eval time. We can, at best, do an extremely weak approximation with `isSet "FOO" -> is$Query "FOO"` that will likely be accurate if set but very likely won't be set. The message goes over some steps to take to improve the situation, critically involving making the structured config the source of truth for `config` at eval time to make eval time checks accurate, making eval time checks *fail* when they cannot be accurate, and making more checks *build-time* so they can be accurate.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523085
+base-commit: 22a2fa678cb27a5e6635311b2aca958ba6dcdad1
