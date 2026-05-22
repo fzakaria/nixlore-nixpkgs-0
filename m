@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitHub: only override fetchzip once
-Date: Fri, 22 May 2026 05:01:16 +0000
-Message-ID: <522911.merged.1779426076@nixpkgs.nixlore.dev>
-In-Reply-To: <522911@nixpkgs.nixlore.dev>
-References: <522911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nspawn-container: add "usr/bin"
+Date: Fri, 22 May 2026 05:05:40 +0000
+Message-ID: <522879.merged.1779426340@nixpkgs.nixlore.dev>
+In-Reply-To: <522879@nixpkgs.nixlore.dev>
+References: <522879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522911
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522879
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4d654881c8a75e9db518776ffc9045adb3432cd.
+Merged into master as 4505af7c7a3d0e2f0fe253c8e8bee77e5771b32c.
