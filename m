@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkdns-vanity: init at 1.1.0
-Date: Thu, 21 May 2026 02:23:35 +0000
-Message-ID: <471617.r4333469169@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 21:04:26 +0000
+Message-ID: <471617.c4522684747@nixpkgs.nixlore.dev>
 In-Reply-To: <471617@nixpkgs.nixlore.dev>
 References: <471617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471617#pullrequestreview-4333469169
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471617#issuecomment-4522684747
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thank you @iamanaws for the feedback, which I have implemented! :slightly_smiling_face:
