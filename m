@@ -1,112 +1,48 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wl-vapi-gen: init at 1.1.0
-Date: Fri, 22 May 2026 19:10:50 +0000
-Message-ID: <523120.patch.cb46abd877c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wl-vapi-gen: init at 1.1.0
+Date: Fri, 22 May 2026 19:12:54 +0000
+Message-ID: <523120.c4522020886@nixpkgs.nixlore.dev>
 In-Reply-To: <523120@nixpkgs.nixlore.dev>
 References: <523120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523120/commits/cb46abd877c2df8a97c4f1e87934edd7af41585b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523120#issuecomment-4522020886
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wl-vapi-gen/package.nix       | 42 +++++++++++++++++++
- .../libraries/astal/modules/river.nix         | 16 ++++---
- .../libraries/astal/modules/wl.nix            |  7 +---
- 3 files changed, 55 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/wl/wl-vapi-gen/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wl/wl-vapi-gen/package.nix b/pkgs/by-name/wl/wl-vapi-gen/package.nix
-new file mode 100644
-index 000000000000..6b22008deb28
---- /dev/null
-+++ b/pkgs/by-name/wl/wl-vapi-gen/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  meson,
-+  ninja,
-+  python3,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wl-vapi-gen";
-+  version = "1.1.0";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "kotontrion";
-+    repo = "wl-vapi-gen";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Wi6zDrabUjIXJuxRJ9oHYfKF1ULkim/5kHGb+pl0oc4=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs wl-vapi-gen.py
-+  '';
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    python3
-+  ];
-+
-+  meta = {
-+    description = "Generate vala bindings for wayland protocols";
-+    homepage = "https://codeberg.org/kotontrion/wl-vapi-gen";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.PerchunPak ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/development/libraries/astal/modules/river.nix b/pkgs/development/libraries/astal/modules/river.nix
-index cdbc3e6fe513..ad45a5308f7b 100644
---- a/pkgs/development/libraries/astal/modules/river.nix
-+++ b/pkgs/development/libraries/astal/modules/river.nix
-@@ -1,11 +1,17 @@
--{ buildAstalModule, json-glib }:
-+{
-+  buildAstalModule,
-+  json-glib,
-+  wl,
-+  wl-vapi-gen,
-+}:
- buildAstalModule {
-   name = "river";
--  buildInputs = [ json-glib ];
-+  nativeBuildInputs = [ wl-vapi-gen ];
-+  buildInputs = [
-+    json-glib
-+    wl
-+  ];
-   meta.description = "Astal module for River using IPC";
--  # needs https://codeberg.org/kotontrion/wl-vapi-gen,
--  # which has 11 commits and needs to be packaged
--  meta.broken = true;
- 
-   postUnpack = ''
-     rm -rf $sourceRoot/subprojects
-diff --git a/pkgs/development/libraries/astal/modules/wl.nix b/pkgs/development/libraries/astal/modules/wl.nix
-index 699e92e5f392..ec6fb9f53bc5 100644
---- a/pkgs/development/libraries/astal/modules/wl.nix
-+++ b/pkgs/development/libraries/astal/modules/wl.nix
-@@ -1,9 +1,6 @@
--{ buildAstalModule }:
-+{ buildAstalModule, wl-vapi-gen }:
- buildAstalModule {
-   name = "wl";
--  buildInputs = [ ];
-+  nativeBuildInputs = [ wl-vapi-gen ];
-   meta.description = "Central wayland connection manager";
--  # needs https://codeberg.org/kotontrion/wl-vapi-gen,
--  # which has 11 commits and needs to be packaged
--  meta.broken = true;
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523120 --package wl-vapi-gen`
+Commit: `8beb8007f408d6cab9df7df24c13742281f71110`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wl-vapi-gen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wl-vapi-gen
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wl-vapi-gen
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wl-vapi-gen
