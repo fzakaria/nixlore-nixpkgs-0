@@ -1,56 +1,50 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysol-cards: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 12:36:11 +0000
-Message-ID: <523004.patch.1df724130afb@nixpkgs.nixlore.dev>
-In-Reply-To: <523004@nixpkgs.nixlore.dev>
-References: <523004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyserial: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 12:36:17 +0000
+Message-ID: <523005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523004/commits/1df724130afb2038b1cdb5b77798bc7de2d1c002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523005
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysol-cards/default.nix          | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+- #515974
 
-diff --git a/pkgs/development/python-modules/pysol-cards/default.nix b/pkgs/development/python-modules/pysol-cards/default.nix
-index 341a8f7d2cb8..c763fbff1262 100644
---- a/pkgs/development/python-modules/pysol-cards/default.nix
-+++ b/pkgs/development/python-modules/pysol-cards/default.nix
-@@ -4,20 +4,23 @@
-   fetchPypi,
-   six,
-   random2,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pysol-cards";
-   version = "0.24.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "pysol_cards";
-     hash = "sha256-qYVJLagaoViN/AVtmnxsqD9mJUwLkPJa/GgqcHE9TUs=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     six
-     random2
-   ];
-@@ -29,4 +32,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ mwolfe ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523005
+base-commit: 0c3b177d319798a548f61f0fc47bbb7581b441cf
