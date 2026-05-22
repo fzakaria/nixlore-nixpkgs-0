@@ -1,79 +1,58 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crossandra: 2.2.1 -> 2.3.0
-Date: Fri, 22 May 2026 19:52:06 +0000
-Message-ID: <523130.c4522294300@nixpkgs.nixlore.dev>
-In-Reply-To: <523130@nixpkgs.nixlore.dev>
-References: <523130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pip-requirements-parser: fix build with packaging 26
+Date: Fri, 22 May 2026 19:58:13 +0000
+Message-ID: <523135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523130#issuecomment-4522294300
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523135
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+packaging 26.0 changed the string representation of requirements with URLs to contain an extra space before the `@`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+packaging PR: https://github.com/pypa/packaging/pull/953
+pip-requirements-parser issue: https://github.com/aboutcode-org/pip-requirements-parser/issues/27
+pip-requirements-parser PR: https://github.com/aboutcode-org/pip-requirements-parser/pull/28
 
-Command: `nixpkgs-review pr 523130`
-Commit: [`b941cbeb2ba4afbb5a491d266cac4135762f0c76`](https://github.com/NixOS/nixpkgs/commit/b941cbeb2ba4afbb5a491d266cac4135762f0c76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b941cbeb2ba4afbb5a491d266cac4135762f0c76..pull/523130/head))
-Merge: [`508f8a642363662f3271ef2e0ef2cef29caac405`](https://github.com/NixOS/nixpkgs/commit/508f8a642363662f3271ef2e0ef2cef29caac405)
+Hydra: https://hydra.nixos.org/build/328545979
+ZHF: https://github.com/NixOS/nixpkgs/issues/516381
+pyproject tracking: https://github.com/NixOS/nixpkgs/issues/515974
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26308490076
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux — `python3{13,14}Packages.pip-requirements-parser`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-  :white_check_mark: 8 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- python313Packages.crossandra
-- python313Packages.crossandra.dist
-- python313Packages.samarium
-- python313Packages.samarium.dist
-- python314Packages.crossandra
-- python314Packages.crossandra.dist
-- python314Packages.samarium
-- python314Packages.samarium.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.crossandra
-- python313Packages.crossandra.dist
-- python313Packages.samarium
-- python313Packages.samarium.dist
-- python314Packages.crossandra
-- python314Packages.crossandra.dist
-- python314Packages.samarium
-- python314Packages.samarium.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.crossandra
-- python313Packages.crossandra.dist
-- python313Packages.samarium
-- python313Packages.samarium.dist
-- python314Packages.crossandra
-- python314Packages.crossandra.dist
-- python314Packages.samarium
-- python314Packages.samarium.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.crossandra
-- python313Packages.crossandra.dist
-- python313Packages.samarium
-- python313Packages.samarium.dist
-- python314Packages.crossandra
-- python314Packages.crossandra.dist
-- python314Packages.samarium
-- python314Packages.samarium.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/523135
+base-commit: ef5a9e7337692feef3ba3d03fafa03d9f4fa208b
