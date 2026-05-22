@@ -1,49 +1,32 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ladybird: fix wrong icu error
-Date: Fri, 22 May 2026 22:25:09 +0000
-Message-ID: <523175.patch.5db64038cbb3@nixpkgs.nixlore.dev>
-In-Reply-To: <523175@nixpkgs.nixlore.dev>
-References: <523175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.victron-mqtt: 2026.5.4 -> 2026.5.5
+Date: Fri, 22 May 2026 22:30:03 +0000
+Message-ID: <523136.c4523082835@nixpkgs.nixlore.dev>
+In-Reply-To: <523136@nixpkgs.nixlore.dev>
+References: <523136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523175/commits/5db64038cbb3872ec078b061c5580db9abcee37d
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523136#issuecomment-4523082835
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/ladybird/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index f31731a18c96..47d584108578 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -19,6 +19,7 @@
-   libxcrypt,
-   mimalloc,
-   openssl,
-+  perl,
-   python3,
-   qt6Packages,
-   woff2,
-@@ -58,6 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     sed -i '/iconutil/d' UI/CMakeLists.txt
- 
-+    perl -0pi -e \
-+      's/find_package\(ICU 78\.[0-9]+ EXACT REQUIRED COMPONENTS data i18n uc\)/find_package(ICU ${icu78.version} EXACT REQUIRED COMPONENTS data i18n uc)/ or die "ICU dependency not found\n"' \
-+      Meta/CMake/check_for_dependencies.cmake
-+
-     # Don't set absolute paths in RPATH
-     substituteInPlace Meta/CMake/lagom_install_options.cmake \
-       --replace-fail "\''${CMAKE_INSTALL_BINDIR}" "bin" \
-@@ -86,6 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cargo
-     cmake
-     ninja
-+    perl
-     pkg-config
-     python3
-     rustPlatform.cargoSetupHook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523136`
+Commit: `c806afe2b8db19ad5749e50c36ef1184ba9b3836`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.victron-mqtt
+- python313Packages.victron-vrm
+- python314Packages.victron-mqtt
+- python314Packages.victron-vrm
+- tests.home-assistant-components.victron_gx
+- tests.home-assistant-components.victron_remote_monitoring
