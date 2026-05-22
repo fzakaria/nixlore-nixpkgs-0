@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.triton: 3.6.0 -> 3.7.0; python3Packages.torch: 2.11.0 -> 2.12.0
-Date: Fri, 22 May 2026 20:58:56 +0000
-Message-ID: <519925.rc3291180785@nixpkgs.nixlore.dev>
-In-Reply-To: <519925.rc3291089403@nixpkgs.nixlore.dev>
-References: <519925@nixpkgs.nixlore.dev> <519925.rc3291089403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.51.2 -> 3.53.1
+Date: Fri, 22 May 2026 21:28:28 +0000
+Message-ID: <519724.merged.1779485308@nixpkgs.nixlore.dev>
+In-Reply-To: <519724@nixpkgs.nixlore.dev>
+References: <519724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#discussion_r3291180785
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519724
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nix-drv-env/nix_drv_env.py b/pkgs/development/python-modules/nix-drv-env/nix_drv_env.py
-> @@ -0,0 +1,16 @@
-> [...]
-> +    path = os.environ["NIX_ATTRS_JSON_FILE"]
-> +    with open(path, mode="r") as f:
-> +        return json.load(f)
-> +
-> +def cmakeFlags() -> list[str]:
-> +    flags = env().get("cmakeFlags", [])
-> +    assert isinstance(flags, list)
-> +    assert "cmakeFlagsArray" not in drv_env()
-
-🤦🏿 bad rename, I'll add a mypy hook
+Merged into staging as ed19f48ea3b0114b01591fd07f4e5cc3fd059993.
