@@ -1,48 +1,17 @@
-From: "Vinicius Deolindo" <git@vini.cat>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: fix ASAN detection
-Date: Fri, 22 May 2026 20:16:45 +0000
-Message-ID: <523139.patch.08423771b0ff@nixpkgs.nixlore.dev>
-In-Reply-To: <523139@nixpkgs.nixlore.dev>
-References: <523139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] docker_28: mark as vulnerable
+Date: Fri, 22 May 2026 20:19:36 +0000
+Message-ID: <523061.c4522455899@nixpkgs.nixlore.dev>
+In-Reply-To: <523061@nixpkgs.nixlore.dev>
+References: <523061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139/commits/08423771b0ffd39d3776891f2a63a40d642aa426
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523061#issuecomment-4522455899
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex, GPT-5.5 (Medium)
+> Without being the maintainer of docker, IMO this is intended do be used within the `docker_28` definition. Just like it was done in https://github.com/NixOS/nixpkgs/blob/release-24.11/pkgs/applications/virtualization/docker/default.nix#L404-L409
 
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
----
- pkgs/by-name/fo/folly/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 9a956c41eeb0..196179c9e423 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
- 
-   fetchFromGitHub,
-+  fetchpatch2,
- 
-   cmake,
-   ninja,
-@@ -142,6 +143,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # https://github.com/facebook/folly/pull/2561
-     ./memset-memcpy-aarch64.patch
-+
-+    # Use feature detection directly instead of private standard library
-+    # macros to detect the presence of ASAN and otherwise fallback to
-+    # _not_ having ASAN.
-+    (fetchpatch2 {
-+      url = "https://github.com/facebook/folly/commit/fdde9bc360d525a1b2889b9ba89d671c3a13e72e.patch?full_index=1";
-+      hash = "sha256-+1XJRAl4o9YubjqdIgQZpyrMmcb2imBfQUmiHNmFMRE=";
-+    })
-   ];
- 
-   # https://github.com/NixOS/nixpkgs/issues/144170
+Good catch, done.
