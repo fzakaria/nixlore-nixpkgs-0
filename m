@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3packages.braintree: 4.41.0 -> 4.43.0
-Date: Thu, 21 May 2026 22:06:57 +0000
-Message-ID: <520215.c4513155867@nixpkgs.nixlore.dev>
-In-Reply-To: <520215@nixpkgs.nixlore.dev>
-References: <520215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libodfgen: 0.1.7 -> 0.1.8, enable unit tests
+Date: Fri, 22 May 2026 00:57:51 +0000
+Message-ID: <520525.r4341713463@nixpkgs.nixlore.dev>
+In-Reply-To: <520525@nixpkgs.nixlore.dev>
+References: <520525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520215#issuecomment-4513155867
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520525#pullrequestreview-4341713463
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, please adjust your commit message to read `python3Packages.braintree: 4.41.0 -> 4.43.0` (capital `P` in `Packages`). This is e.g. important for OfBorg to find the attribute ([currently it fails](https://github.com/NixOS/nixpkgs/pull/520215/checks?check_run_id=76112387230) because of this).
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
