@@ -1,32 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse: 26.4.2.10-stable -> 26.5.1.882-stable
-Date: Fri, 22 May 2026 05:47:39 +0000
-Message-ID: <522923.patch.75821e696abd@nixpkgs.nixlore.dev>
-In-Reply-To: <522923@nixpkgs.nixlore.dev>
-References: <522923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fop: add patch to "fix" maven versions
+Date: Fri, 22 May 2026 05:50:00 +0000
+Message-ID: <522916.c4515497130@nixpkgs.nixlore.dev>
+In-Reply-To: <522916@nixpkgs.nixlore.dev>
+References: <522916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522923/commits/75821e696abda2ecfa3f849b416808ac1a4b59fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522916#issuecomment-4515497130
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
-index 6a36b81a54eb..a8d8e8883c11 100644
---- a/pkgs/by-name/cl/clickhouse/package.nix
-+++ b/pkgs/by-name/cl/clickhouse/package.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "26.4.2.10-stable";
--  rev = "184f682d431389803dd383668f52729cf26e23db";
--  hash = "sha256-UCRwnrIY/j0gdjFnNmR5U7VZeBRqA96mIt6AEKRJQ5Q=";
-+  version = "26.5.1.882-stable";
-+  rev = "5b96a8d8a5e2f4800b43a780911a39dc5a666e1c";
-+  hash = "sha256-Z+xcmHIkCuYSqOFdWSRWk2BFuCeI9yXnJIntSa4zXUk=";
-   lts = false;
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522916`
+Commit: `d26b184247e61fa9d37d7fd8d5ab0925621c2b65`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 65 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- checkov
+- checkov.dist
+- clevis
+- clevis.man
+- disorderfs
+- flatten-references-graph
+- flatten-references-graph.dist
+- fop
+- gpsbabel-gui
+- gpsbabel-gui.doc
+- hal-hardware-analyzer
+- igraph
+- igraph.dev
+- igraph.doc
+- igraph_0
+- igraph_0.dev
+- igraph_0.doc
+- rep (kakounePlugins.rep)
+- libleidenalg
+- luksmeta
+- miktex
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.skytemple-dtef
+- python313Packages.skytemple-dtef.dist
+- python313Packages.skytemple-files
+- python313Packages.skytemple-files.dist
+- python313Packages.skytemple-ssb-debugger
+- python313Packages.skytemple-ssb-debugger.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python314Packages.explorerscript
+- python314Packages.explorerscript.dist
+- python314Packages.igraph
+- python314Packages.igraph.dist
+- python314Packages.iplotx
+- python314Packages.iplotx.dist
+- python314Packages.kmapper
+- python314Packages.kmapper.dist
+- python314Packages.leidenalg
+- python314Packages.leidenalg.dist
+- python314Packages.skytemple-dtef
+- python314Packages.skytemple-dtef.dist
+- python314Packages.skytemple-files
+- python314Packages.skytemple-files.dist
+- python314Packages.skytemple-ssb-debugger
+- python314Packages.skytemple-ssb-debugger.dist
+- skytemple
+- skytemple.dist
+- tang
+- tang.man
