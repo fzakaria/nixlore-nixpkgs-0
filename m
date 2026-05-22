@@ -1,17 +1,19 @@
-From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 0.9.24 -> 1.1.1
-Date: Fri, 22 May 2026 07:24:04 +0000
-Message-ID: <516709.r4343421989@nixpkgs.nixlore.dev>
-In-Reply-To: <516709@nixpkgs.nixlore.dev>
-References: <516709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost191: init at 1.91.0
+Date: Fri, 22 May 2026 21:46:49 +0000
+Message-ID: <517008.c4522907182@nixpkgs.nixlore.dev>
+In-Reply-To: <517008@nixpkgs.nixlore.dev>
+References: <517008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516709#pullrequestreview-4343421989
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517008#issuecomment-4522907182
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+How the CI scripts got managed to unpack it?
 
-Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
+Or you did not run?
+
+Their .bz2 is broken upstream since 1.91 https://github.com/boostorg/boost/issues/1147 so I had to switch to .gz
