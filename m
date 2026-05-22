@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: fix tmpfiles errors when mount is noatime
-Date: Fri, 22 May 2026 13:20:15 +0000
-Message-ID: <523026.closed.1779456015@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 13:20:17 +0000
+Message-ID: <523026.reopened.1779456017@nixpkgs.nixlore.dev>
 In-Reply-To: <523026@nixpkgs.nixlore.dev>
 References: <523026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
