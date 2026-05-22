@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josecg23" <josecg23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] src-cli: 7.2.1 -> 7.3.0
-Date: Fri, 22 May 2026 05:59:49 +0000
-Message-ID: <522924.patch.3f387976f4d1@nixpkgs.nixlore.dev>
-In-Reply-To: <522924@nixpkgs.nixlore.dev>
-References: <522924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mattermost: add .patch files for user limit and banner removal
+Date: Fri, 22 May 2026 06:03:33 +0000
+Message-ID: <522925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522924/commits/3f387976f4d15bbe6ae3e9d20c9fa6465222fad8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522925
+X-GitHub-Login: josecg23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sr/src-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Patches for user limit (set at 200 users) and for free banner removal
 
-diff --git a/pkgs/by-name/sr/src-cli/package.nix b/pkgs/by-name/sr/src-cli/package.nix
-index b01a994eb985..7d9a6fbbef7e 100644
---- a/pkgs/by-name/sr/src-cli/package.nix
-+++ b/pkgs/by-name/sr/src-cli/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "src-cli";
--  version = "7.2.1";
-+  version = "7.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "sourcegraph";
-     repo = "src-cli";
-     rev = version;
--    hash = "sha256-Qn3yBShn3hC17GQVfv9sI1uhBWLi+d8gXBJX3pPgCsU=";
-+    hash = "sha256-xf6vG0qMqjjTguN0T+t45XnJksF1ZeclOBsis6siAI0=";
-   };
- 
--  vendorHash = "sha256-+NSwH2KZBGwHr9FCHFbLV2VvqBtdhS8AiNycPrx7VdE=";
-+  vendorHash = "sha256-5b3WDsPthoEhNDgNJ6YX3uS5kmQwGZoQFdDTXps2XyU=";
- 
-   subPackages = [
-     "cmd/src"
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522925
+base-commit: bae78f0861b229e108e2eb445f0c0a7ab46bdd39
