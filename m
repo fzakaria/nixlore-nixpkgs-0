@@ -1,17 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tls:_2.0.2_=E2=86=92_2.1.0?=
-Date: Fri, 22 May 2026 07:50:07 +0000
-Message-ID: <522929.c4516590756@nixpkgs.nixlore.dev>
-In-Reply-To: <522929@nixpkgs.nixlore.dev>
-References: <522929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfarer: 1.2.4-unstable-2025-04-12 -> 1.4.0
+Date: Fri, 22 May 2026 07:54:26 +0000
+Message-ID: <522845.r4343638202@nixpkgs.nixlore.dev>
+In-Reply-To: <522845@nixpkgs.nixlore.dev>
+References: <522845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522929#issuecomment-4516590756
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522845#pullrequestreview-4343638202
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s correct. The CHANGELOG does not mention this new dependency…
+Approved.
 
-Fixed! Thanks for the feedback.
+thanks!
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
