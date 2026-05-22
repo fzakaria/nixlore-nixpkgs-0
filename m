@@ -1,22 +1,34 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "DutchGerman" <DutchGerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fuse-python depends on fuse2
-Date: Fri, 22 May 2026 11:08:55 +0000
-Message-ID: <522986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jsonschema-rs: 0.39.0 -> 0.46.5
+Date: Fri, 22 May 2026 11:10:38 +0000
+Message-ID: <522966.r4344904033@nixpkgs.nixlore.dev>
+In-Reply-To: <522966@nixpkgs.nixlore.dev>
+References: <522966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522986
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522966#pullrequestreview-4344904033
+X-GitHub-Login: DutchGerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fuse-python` depends on fuse (fuse2), which is being dropped in https://github.com/NixOS/nixpkgs/pull/521536. 
+Approved.
 
-cc @PsyanticY 
+## `nixpkgs-review` result
 
- Does this package have many consumers? `rg python313Packages.fuse` gives me no results, but that could be because people use `with python313Pacakges;` syntax. There is an issue upstream: https://github.com/libfuse/python-fuse/issues/100. Could you check for me whether it can be updated to depend on something else, or whether you're okay with dropping it?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thank you :)
+Command: `nixpkgs-review pr 522966`
+Commit: `0ea2bc77fd43d06da284dd802bb30603a0bf91b6`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/522986
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.jsonschema-rs
+- python313Packages.jsonschema-rs.dist
+- python314Packages.jsonschema-rs
+- python314Packages.jsonschema-rs.dist
+
+Reviewed-by: DutchGerman <DutchGerman@users.noreply.github.com>
