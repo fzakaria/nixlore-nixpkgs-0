@@ -1,50 +1,66 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "Franta Bartik" <fb@franta.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rura: init at 1.3.0
-Date: Fri, 22 May 2026 14:41:54 +0000
-Message-ID: <523056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rura: init at 1.3.0
+Date: Fri, 22 May 2026 14:41:55 +0000
+Message-ID: <523056.patch.0480c371b2a5@nixpkgs.nixlore.dev>
+In-Reply-To: <523056@nixpkgs.nixlore.dev>
+References: <523056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523056/commits/0480c371b2a545ab55b92ac337471a14d721ec50
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added [rura](https://github.com/tlipinski/rura): "Interactive TUI scratchpad for building shell pipelines"
+Updated to 1.2.0
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [X] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upgrade to 1.3.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523056
-base-commit: 541e3213745b4b7548ec89a472a7fa93f4b34456
+ pkgs/by-name/ru/rura/package.nix | 38 ++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rura/package.nix
+
+diff --git a/pkgs/by-name/ru/rura/package.nix b/pkgs/by-name/ru/rura/package.nix
+new file mode 100644
+index 000000000000..793aef7442a1
+--- /dev/null
++++ b/pkgs/by-name/ru/rura/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  testers,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rura";
++  version = "1.3.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "tlipinski";
++    repo = "rura";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cwL3Dw1qPYcKFzy0CV/XI7jZWHZZoZumdbB2kK+9jdc=";
++  };
++
++  cargoHash = "sha256-T/7v1WxTfsilw5i592EoRWxpkaL4bnluXmCModO1WQg=";
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++    };
++  };
++
++  meta = {
++    description = "Interactive TUI scratchpad for building shell pipelines";
++    homepage = "https://github.com/tlipinski/rura";
++    changelog = "https://github.com/tlipinski/rura/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ frantathefranta ];
++    mainProgram = "rura";
++  };
++})
