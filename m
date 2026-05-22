@@ -1,17 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaec: switch source to github
-Date: Fri, 22 May 2026 22:11:04 +0000
-Message-ID: <523133.c4523010784@nixpkgs.nixlore.dev>
-In-Reply-To: <523133@nixpkgs.nixlore.dev>
-References: <523133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangareader: 2.4.0 -> 2.5.0
+Date: Fri, 22 May 2026 22:11:06 +0000
+Message-ID: <523069.c4523010944@nixpkgs.nixlore.dev>
+In-Reply-To: <523069@nixpkgs.nixlore.dev>
+References: <523069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523133#issuecomment-4523010784
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523069#issuecomment-4523010944
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems resonable! Can you also look into bumping it to 1.1.7?
-
-There's already an r-ryantm PR for that, which I've reviewed: #522876 :) That's actually how I found this.
+@NixOS/nixpkgs-merge-bot merge
