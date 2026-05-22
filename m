@@ -1,72 +1,44 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] minimal-bootstrap: make xz-static actually static
-Date: Fri, 22 May 2026 02:57:03 +0000
-Message-ID: <522894.patch.9f3e988fbf68@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] minimal-bootstrap: trim bash-static output
+Date: Fri, 22 May 2026 02:57:04 +0000
+Message-ID: <522894.patch.338f91240fc2@nixpkgs.nixlore.dev>
 In-Reply-To: <522894@nixpkgs.nixlore.dev>
 References: <522894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894/commits/9f3e988fbf681238c067972db498dd5f2581f075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894/commits/338f91240fc29826aa672597e2d7e312155f1369
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force the xz build through a static libtool link, disallow the musl runtime reference, and remove unused installed libraries, headers, docs, and auxiliary decoder tools.
+Disable NLS and remove installed documentation from the static bash used in stage0. The bootstrap path keeps bash and the sh symlink only.
 
 Size impact against upstream/staging:
 
-- xz-static closure: 26.517 MiB -> 0.277 MiB (-26.239 MiB)
+- bash-static closure: 9.643 MiB -> 1.333 MiB (-8.310 MiB)
 
 Assisted-by: codex with gpt-5.5-high
 ---
- .../linux/minimal-bootstrap/xz/static.nix         | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-index d7eec96dff2a..c663c4cf04f8 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
-@@ -39,10 +39,12 @@ bash.runCommand "${pname}-${version}"
-       gzip
-     ];
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix
+index 742379b94603..31ec4ebc5836 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix
+@@ -63,6 +63,7 @@ bash.runCommand "${pname}-${version}"
+       --host=${hostPlatform.config} \
+       --without-bash-malloc \
+       --disable-dependency-tracking \
++      --disable-nls \
+       --enable-static-link \
+       CC=musl-gcc
  
-+    disallowedReferences = [ musl ];
-+
-     passthru.tests.get-version =
-       result:
-       bash.runCommand "${pname}-get-version-${version}" { } ''
--        ${lib.getExe result} --version
-+        ${result}/bin/xz --version
-         mkdir $out
-       '';
- 
-@@ -65,8 +67,8 @@ bash.runCommand "${pname}-${version}"
- 
-     # Configure
-     export CC=musl-gcc
--    export CFLAGS=-static
--    export CXXFLAGS=-static
-+    export CFLAGS="-g0 -O2 -DNDEBUG"
-+    export CXXFLAGS="$CFLAGS"
-     export LDFLAGS=-static
-     bash ./configure \
-       --prefix=$out \
-@@ -78,11 +80,16 @@ bash.runCommand "${pname}-${version}"
-       --disable-nls \
-       --disable-shared \
-       --disable-scripts \
-+      --disable-doc \
-+      --disable-xzdec \
-+      --disable-lzmadec \
-+      --disable-lzmainfo \
-       --disable-assembler
- 
-     # Build
--    make -j $NIX_BUILD_CORES
-+    make -j $NIX_BUILD_CORES LDFLAGS=-all-static
- 
+@@ -72,5 +73,6 @@ bash.runCommand "${pname}-${version}"
      # Install
      make -j $NIX_BUILD_CORES install-strip
-+    rm -rf $out/include $out/lib $out/share
+     rm $out/bin/bashbug
++    rm -rf $out/share
+     ln -s $out/bin/bash $out/bin/sh
    ''
