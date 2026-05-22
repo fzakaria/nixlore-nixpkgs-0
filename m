@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.orbax-checkpoint: 0.11.39 -> 0.11.40
-Date: Fri, 22 May 2026 07:56:18 +0000
-Message-ID: <522417.c4516649281@nixpkgs.nixlore.dev>
-In-Reply-To: <522417@nixpkgs.nixlore.dev>
-References: <522417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.5.2 -> 0.5.3
+Date: Fri, 22 May 2026 08:06:28 +0000
+Message-ID: <522150.r4343727722@nixpkgs.nixlore.dev>
+In-Reply-To: <522150@nixpkgs.nixlore.dev>
+References: <522150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522417#issuecomment-4516649281
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522150#pullrequestreview-4343727722
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage ?
+Approved.
 
-My bad, pinged you from an outdated tab :/
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
