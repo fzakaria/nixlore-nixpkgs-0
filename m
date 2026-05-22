@@ -1,48 +1,48 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] x3270: 4.4ga6 -> 4.5ga5
-Date: Fri, 22 May 2026 13:47:37 +0000
-Message-ID: <523045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] x3270: 4.4ga6 -> 4.5ga5
+Date: Fri, 22 May 2026 13:47:38 +0000
+Message-ID: <523045.patch.ed275db6eaa5@nixpkgs.nixlore.dev>
+In-Reply-To: <523045@nixpkgs.nixlore.dev>
+References: <523045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523045/commits/ed275db6eaa588fa0a10e40b4c095717001947ad
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523045
-base-commit: c88807e015bf54046bb787782420f39211a47435
+ pkgs/by-name/x3/x3270/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/x3/x3270/package.nix b/pkgs/by-name/x3/x3270/package.nix
+index e474ddc2f15c..50d615ded7ab 100644
+--- a/pkgs/by-name/x3/x3270/package.nix
++++ b/pkgs/by-name/x3/x3270/package.nix
+@@ -24,8 +24,8 @@
+ }:
+ let
+   majorVersion = "4";
+-  minorVersion = "4";
+-  versionSuffix = "ga6";
++  minorVersion = "5";
++  versionSuffix = "ga5";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "x3270";
+@@ -33,11 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://x3270.bgp.nu/download/0${majorVersion}.0${minorVersion}/suite3270-${finalAttrs.version}-src.tgz";
+-    hash = "sha256-hDju5ZeVzTv78ZYwUzabmqMK9rheTZJ7clTSTpkkM7E=";
++    hash = "sha256-AVdvpYWYzN09Nm/r+u9h49Hek+tgqT+axrpfr4QUTG8=";
+   };
+ 
+   postPatch = ''
+     patchShebangs .
++    substituteInPlace Common/mkversion.py --replace-fail "int(os.environ['SOURCE_DATE_EPOCH'])" "1"
+   '';
+ 
+   buildFlags = lib.optional stdenv.hostPlatform.isLinux "unix";
