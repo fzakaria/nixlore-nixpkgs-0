@@ -1,31 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.qhs: fix dependency bounds and tests
-Date: Fri, 22 May 2026 21:19:59 +0000
-Message-ID: <517630.rc3291265880@nixpkgs.nixlore.dev>
-In-Reply-To: <517630@nixpkgs.nixlore.dev>
-References: <517630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] switch-to-configuration-ng: harden user-unit migration second pass
+Date: Fri, 22 May 2026 21:24:25 +0000
+Message-ID: <517768.rc3291283487@nixpkgs.nixlore.dev>
+In-Reply-To: <517768.rc3289783908@nixpkgs.nixlore.dev>
+References: <517768@nixpkgs.nixlore.dev> <517768.rc3289783908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517630#discussion_r3291265880
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517768#discussion_r3291283487
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/patches/qhs-0.4.1-test-executable-path.patch b/pkgs/development/haskell-modules/patches/qhs-0.4.1-test-executable-path.patch
-> @@ -0,0 +1,23 @@
-> [...]
-> +@@ -38,0 +42,7 @@ qhsSpec =
-> ++
-> ++qhsPathEnv :: IO [(String, String)]
-> ++qhsPathEnv = do
-> ++  env' <- getEnvironment
-> ++  let qhsBinDir = "../../dist/build/qhs"
-> ++      path = maybe qhsBinDir ((qhsBinDir ++ ":") ++) (lookup "PATH" env')
-> ++  return $ ("PATH", path) : filter ((/= "PATH") . fst) env'
+> diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+> @@ -322,6 +322,7 @@ in
+>          description = "Run user-specific NixOS activation";
+>          script = config.system.userActivationScripts.script;
+>          unitConfig.ConditionUser = "!@system";
+> +        unitConfig.DefaultDependencies = false;
 
-I looked into the remainder of the patch a bit more. I think this is the same thing as for example with `cabal-add`:
+> I understand the problem the commit message describes. What I don't understand is how this fixes it. I don't see how it has any effect on that behavior whatsoever.
 
-https://github.com/NixOS/nixpkgs/blob/f08b9889908600d73b77f9a364b15ab9b04a35c4/pkgs/development/haskell-modules/configuration-nix.nix#L63-L69
+`DefaultDependencies` removes the dependency of `nixos-activation.service` on `default.target`, no?
+As a result, when stc-ng restarts default.target (as it restarts all active units) it no longer starts nixos-activation.service.
 
-I.e. it should be possible to solve it easily that way, too - no patch to maintain required. If that's the case, this `export PATH=...` piece should be in `configuration-nix`, because it's nix-specific and we're not expecting it to go away with a new version of the package. Just the jailbreak would be in configuration-common, because we'd expect it to away eventually.
+Reversing this change breaks `nixosTests.user-activation-scripts` fwiw.
+
+> Uh, there isn't a system-wide nixos-activation.service?
+
+Apologies, I confused this one with `initrd-nixos-activation` upon reading the code :melting_face: :clown_face: 
+
+Yeah, scratch the part with it being analogous. But in my understanding this still fixes the problem though, no?
