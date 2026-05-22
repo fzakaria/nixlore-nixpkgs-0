@@ -1,105 +1,110 @@
 From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sv-lang_10: init at 10.0
-Date: Fri, 22 May 2026 00:37:19 +0000
-Message-ID: <522853.patch.9510666e6cca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] circt: 1.140.0 -> 1.147.0
+Date: Fri, 22 May 2026 00:37:20 +0000
+Message-ID: <522853.patch.ad1e6fbd58fc@nixpkgs.nixlore.dev>
 In-Reply-To: <522853@nixpkgs.nixlore.dev>
 References: <522853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522853/commits/9510666e6ccae838bf57ac4b265803335e87bd3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522853/commits/ad1e6fbd58fcf94ff7197cd617ba2d94809bee35
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduces sv-lang version 10.
-Needed by circt for its slang frontend in newer versions. Includes a
-patch to install BS_thread_pool.hpp when SLANG_USE_THREADS is enabled.
+Updates circt to 1.147.0.
 ---
- pkgs/by-name/sv/sv-lang_10/package.nix | 77 ++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/sv/sv-lang_10/package.nix
+ pkgs/by-name/ci/circt/circt-llvm.nix |  4 +++-
+ pkgs/by-name/ci/circt/package.nix    | 17 +++++++++++------
+ 2 files changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/sv/sv-lang_10/package.nix b/pkgs/by-name/sv/sv-lang_10/package.nix
-new file mode 100644
-index 000000000000..15b0d2259c89
---- /dev/null
-+++ b/pkgs/by-name/sv/sv-lang_10/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  boost,
-+  catch2_3,
-+  cmake,
-+  ninja,
-+  fmt,
-+  mimalloc,
-+  python3,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sv-lang";
-+  version = "10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "MikePopoloski";
-+    repo = "slang";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rw+DztENuY+DiAhQR2oNN/dQJzrcP5neF3LoWnqri+c=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/MikePopoloski/slang/commit/0e2094e3570f399c4bedff8c7cf342812b50d909.patch";
-+      hash = "sha256-Evx5HJk8fH3QoBXM5BE3tmdJVnblVTkxLMTNIRLOt/c=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace external/CMakeLists.txt --replace-fail \
-+      'set(mimalloc_min_version "2.2")' \
-+      'set(mimalloc_min_version "${lib.versions.majorMinor mimalloc.version}")'
-+  '';
-+
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DSLANG_INCLUDE_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
-+    # CIRCT disables threading to avoid a race condition in BS::thread_pool:
-+    # https://github.com/llvm/circt/blob/firtool-1.147.0/CMakeLists.txt#L579
-+    # This may be parameterized if other packages depend on this package.
-+    "-DSLANG_USE_THREADS=OFF"
-+  ];
-+
+diff --git a/pkgs/by-name/ci/circt/circt-llvm.nix b/pkgs/by-name/ci/circt/circt-llvm.nix
+index 706171fcd5de..48b2a38c0262 100644
+--- a/pkgs/by-name/ci/circt/circt-llvm.nix
++++ b/pkgs/by-name/ci/circt/circt-llvm.nix
+@@ -14,6 +14,8 @@ stdenv.mkDerivation {
+ 
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+    ninja
-+  ];
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -33,7 +35,7 @@ stdenv.mkDerivation {
+     # Based on utils/build-llvm.sh
+     (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+     (lib.cmakeBool "LLVM_BUILD_EXAMPLES" false)
+-    (lib.cmakeBool "LLVM_ENABLE_ASSERTIONS" true)
++    (lib.cmakeBool "LLVM_ENABLE_ASSERTIONS" false) # Conflicts with nixpkgs hardening options
+     (lib.cmakeBool "LLVM_ENABLE_BINDINGS" false)
+     (lib.cmakeBool "LLVM_ENABLE_OCAMLDOC" false)
+     (lib.cmakeFeature "LLVM_ENABLE_PROJECTS" "mlir")
+diff --git a/pkgs/by-name/ci/circt/package.nix b/pkgs/by-name/ci/circt/package.nix
+index 925a98b3fbf8..fdfc8496d016 100644
+--- a/pkgs/by-name/ci/circt/package.nix
++++ b/pkgs/by-name/ci/circt/package.nix
+@@ -9,7 +9,7 @@
+   ninja,
+   lit,
+   z3,
+-  sv-lang_9, # update sv-lang version here according to upstream requirements
++  sv-lang_10, # update sv-lang version here according to upstream requirements
+   fmt,
+   boost,
+   mimalloc,
+@@ -27,17 +27,19 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "circt";
+-  version = "1.140.0";
++  version = "1.147.0";
+   src = fetchFromGitHub {
+     owner = "llvm";
+     repo = "circt";
+     tag = "firtool-${finalAttrs.version}";
+-    hash = "sha256-oitdYNGsEyraQqouOt9srfbDgVGFOAGZMdcf/rjnx5Q=";
++    hash = "sha256-rtnvahI7EzUJXE80X3XPWjjDD/6f9BPmZ7S97Lstuhw=";
+     fetchSubmodules = true;
+   };
+ 
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
++  __structuredAttrs = true;
 +
-+  strictDeps = true;
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -53,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     boost
+     fmt
+     mimalloc
+-    sv-lang_9
++    sv-lang_10
+   ];
+ 
+   cmakeFlags = [
+@@ -110,18 +112,21 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     patchShebangs tools/circt-test
+ 
++    # Replace slang references to match the package in nixpkgs
+     substituteInPlace \
+       lib/Tools/circt-verilog-lsp-server/VerilogServerImpl/CMakeLists.txt \
+       lib/Conversion/ImportVerilog/CMakeLists.txt \
++      unittests/Conversion/ImportVerilog/CMakeLists.txt \
+       --replace-fail "slang_slang" "slang::slang"
+-  '';
+ 
+-  preConfigure = ''
++    # Patch shebang in test mlir files
+     find ./test -name '*.mlir' -exec sed -i 's|/usr/bin/env|${coreutils}/bin/env|g' {} \;
 +
-+  buildInputs = [
-+    boost
-+    fmt
-+    mimalloc
-+    catch2_3
-+  ];
+     # circt uses git to check its version, but when cloned on nix it can't access git.
+     # So this hard codes the version.
+     substituteInPlace cmake/modules/GenVersionFile.cmake \
+       --replace-fail "unknown git version" "${finalAttrs.src.rev}"
 +
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  meta = {
-+    description = "SystemVerilog compiler and language services";
-+    homepage = "https://github.com/MikePopoloski/slang";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sharzy ];
-+    mainProgram = "slang";
-+    platforms = lib.platforms.all;
-+    broken = stdenv.hostPlatform.isDarwin;
-+  };
-+})
+     # Increase timeout on tests because some were failing on hydra.
+     # Using `replace-warn` so it doesn't break when upstream changes the timeout.
+     substituteInPlace integration_test/CMakeLists.txt \
