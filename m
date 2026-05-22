@@ -1,50 +1,60 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchFromGitHub: only override fetchzip once
-Date: Fri, 22 May 2026 04:41:53 +0000
-Message-ID: <522911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchFromGitHub: only override fetchzip once
+Date: Fri, 22 May 2026 04:41:54 +0000
+Message-ID: <522911.patch.7e557e7ad14c@nixpkgs.nixlore.dev>
+In-Reply-To: <522911@nixpkgs.nixlore.dev>
+References: <522911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522911/commits/7e557e7ad14c72ba241705a52bd9507180b9a7ab
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funny bug - we were running a .override on fetchzip on every single call to fetchFromGitHub.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Funny bug - we were running a .override on fetchzip on every single call
+to fetchFromGitHub.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/522911
-base-commit: 14c39d3c62a7f0bfb2a3362a352de6edd2fa3903
+ pkgs/build-support/fetchgithub/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index 288a10b95a4b..e12052e3d15d 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -3,7 +3,7 @@
+   repoRevToNameMaybe,
+   fetchgit,
+   fetchzip,
+-}:
++}@args:
+ let
+   # Here defines fetchFromGitHub arguments that determines useFetchGit,
+   # The attribute value is their default values.
+@@ -37,6 +37,10 @@ let
+   adjustFunctionArgs = f: lib.setFunctionArgs f (faUseFetchGit // lib.functionArgs f);
+ 
+   decorate = f: lib.makeOverridable (adjustFunctionArgs f);
++
++  # fetchzip may not be overridable when using external tools, for example nix-prefetch
++  fetchzip =
++    if args.fetchzip ? override then args.fetchzip.override { withUnzip = false; } else args.fetchzip;
+ in
+ decorate (
+   {
+@@ -105,14 +109,7 @@ decorate (
+     varBase = "NIX${lib.optionalString (varPrefix != null) "_${varPrefix}"}_GITHUB_PRIVATE_";
+     # We prefer fetchzip in cases we don't need submodules as the hash
+     # is more stable in that case.
+-    fetcher =
+-      if useFetchGit then
+-        fetchgit
+-      # fetchzip may not be overridable when using external tools, for example nix-prefetch
+-      else if fetchzip ? override then
+-        fetchzip.override { withUnzip = false; }
+-      else
+-        fetchzip;
++    fetcher = if useFetchGit then fetchgit else fetchzip;
+     privateAttrs = lib.optionalAttrs private {
+       netrcPhase =
+         # When using private repos:
