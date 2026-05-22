@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: don't leak occ commands to journal
-Date: Fri, 22 May 2026 14:20:58 +0000
-Message-ID: <515392.merged.1779459658@nixpkgs.nixlore.dev>
-In-Reply-To: <515392@nixpkgs.nixlore.dev>
-References: <515392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: Make llvm_21, etc honor llvmPackages overrides
+Date: Fri, 22 May 2026 16:01:19 +0000
+Message-ID: <515346.r4346941405@nixpkgs.nixlore.dev>
+In-Reply-To: <515346@nixpkgs.nixlore.dev>
+References: <515346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515392
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515346#pullrequestreview-4346941405
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91dfc3d3d48fd3eb4d42437b6ee060ffd1aba131.
+I kinda have been wanting us to drop `clang_X`, `lld_X`, `lldb_X`, and `llvm_X` and put them into aliases because of the exact problem this PR aims to solve. Been thinking about it for like a year but haven't done much on it. Probably worth discussing.
