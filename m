@@ -1,44 +1,30 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyudev: use finalAttrs
-Date: Fri, 22 May 2026 12:36:47 +0000
-Message-ID: <523007.patch.61fc9d6c92c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pyudev: add changelog
+Date: Fri, 22 May 2026 12:36:48 +0000
+Message-ID: <523007.patch.9e3c2da29cdd@nixpkgs.nixlore.dev>
 In-Reply-To: <523007@nixpkgs.nixlore.dev>
 References: <523007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523007/commits/61fc9d6c92c6c05ac611694925edf154861439d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523007/commits/9e3c2da29cddc39bb1b3a18c70fb68c7db096843
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyudev/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyudev/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pyudev/default.nix b/pkgs/development/python-modules/pyudev/default.nix
-index eabf1f575257..6bae57ad7346 100644
+index 6bae57ad7346..f7975cfbb389 100644
 --- a/pkgs/development/python-modules/pyudev/default.nix
 +++ b/pkgs/development/python-modules/pyudev/default.nix
-@@ -12,13 +12,13 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyudev";
-   version = "0.24.4";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-54i7mDcAsahO/C6IhisKUa8qmV1bhryZl1RlBc97Nrw=";
-   };
- 
-@@ -52,4 +52,4 @@ buildPythonPackage rec {
+@@ -49,6 +49,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     homepage = "https://pyudev.readthedocs.org/";
+     description = "Pure Python libudev binding";
++    changelog = "https://github.com/pyudev/pyudev/blob/v${finalAttrs.version}/CHANGES.rst";
      license = lib.licenses.lgpl21Plus;
      maintainers = with lib.maintainers; [ frogamic ];
    };
--}
-+})
