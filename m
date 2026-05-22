@@ -1,72 +1,24 @@
-From: "superherointj" <sergiomarcelo@ya.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bun: add hello test
-Date: Fri, 22 May 2026 12:46:34 +0000
-Message-ID: <523017.patch.a8fe85da424e@nixpkgs.nixlore.dev>
-In-Reply-To: <523017@nixpkgs.nixlore.dev>
-References: <523017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] radicle-desktop: 0.10.0 -> 0.11.0
+Date: Fri, 22 May 2026 12:46:51 +0000
+Message-ID: <523018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523017/commits/a8fe85da424e35fee27ab26d6b89196819172189
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bun/package.nix     |  2 ++
- pkgs/by-name/bu/bun/tests/hello.nix | 26 ++++++++++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/bu/bun/tests/hello.nix
+Bot-based backport to `release-25.11`, triggered by a label in #522995.
 
-diff --git a/pkgs/by-name/bu/bun/package.nix b/pkgs/by-name/bu/bun/package.nix
-index 928ec621b10e..76fd5c1b6e0f 100644
---- a/pkgs/by-name/bu/bun/package.nix
-+++ b/pkgs/by-name/bu/bun/package.nix
-@@ -6,6 +6,7 @@
-   unzip,
-   installShellFiles,
-   makeWrapper,
-+  callPackage,
-   openssl,
-   writeShellScript,
-   curl,
-@@ -114,6 +115,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         update-source-version "bun" "$NEW_VERSION" --ignore-same-version --source-key="sources.$platform"
-       done
-     '';
-+    tests.hello = callPackage ./tests/hello.nix { bun = finalAttrs.finalPackage; };
-   };
-   meta = {
-     homepage = "https://bun.sh";
-diff --git a/pkgs/by-name/bu/bun/tests/hello.nix b/pkgs/by-name/bu/bun/tests/hello.nix
-new file mode 100644
-index 000000000000..a5a2caf13d33
---- /dev/null
-+++ b/pkgs/by-name/bu/bun/tests/hello.nix
-@@ -0,0 +1,26 @@
-+{
-+  bun,
-+  runCommand,
-+  writeText,
-+  testers,
-+}:
-+
-+testers.testEqualContents {
-+  assertion = "bun compiles a hello world binary that prints the correct version";
-+  expected = writeText "expected" "Hello from Bun v${bun.version}\n";
-+  actual =
-+    runCommand "actual"
-+      {
-+        nativeBuildInputs = [ bun ];
-+        meta.timeout = 120;
-+      }
-+      ''
-+        cat >hello.ts <<'EOF'
-+        console.log("Hello from Bun v" + Bun.version);
-+        EOF
-+
-+        bun build --compile hello.ts --outfile hello
-+
-+        ./hello > $out
-+      '';
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523018
+base-commit: 46cc4c67a099ed2e7bdb08845cb6cc06f1b5d8bc
