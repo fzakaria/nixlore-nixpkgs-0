@@ -1,15 +1,15 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Potential buffer under-read in ungetwc
-Date: Thu, 21 May 2026 15:23:25 +0000
-Message-ID: <512406.c4509728960@nixpkgs.nixlore.dev>
-In-Reply-To: <512406@nixpkgs.nixlore.dev>
-References: <512406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-multipart: 0.0.22 -> 0.0.29
+Date: Fri, 22 May 2026 05:01:50 +0000
+Message-ID: <512553.closed.1779426110@nixpkgs.nixlore.dev>
+In-Reply-To: <512553@nixpkgs.nixlore.dev>
+References: <512553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512406#issuecomment-4509728960
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512553
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO fixed through https://sourceware.org/git/?p=glibc.git;a=commit;h=b4bca35ab9 ?
+Closed without merging.
