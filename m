@@ -1,36 +1,51 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] fetchurl: drop stale rewriteURL defaultText
-Date: Fri, 22 May 2026 04:39:27 +0000
-Message-ID: <522909.patch.56b4ce710ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <522909@nixpkgs.nixlore.dev>
-References: <522909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitfs: drop
+Date: Fri, 22 May 2026 04:39:39 +0000
+Message-ID: <522910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522909/commits/56b4ce710ea96c6e52692373e92ffcfe44cd934c
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522910
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `rewriteURL` default was changed from `lib.id` to `null`, but the
-`defaultText` override still rendered it as `(url: url)` in the manual.
-`null` is a primitive the option-doc system renders natively, so just
-drop the override.
+Related to #515974 and #522340.
+Broken and unmaintained upstream.
 
-Assisted-by: Claude Code (claude-opus-4-8)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/top-level/config.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 701d44cd2605..f2066315efb5 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -433,7 +433,6 @@ let
-         The intended use is to allow URL rewriting to insert company-internal mirrors, or work around company firewalls and similar network restrictions.
-       '';
-       default = null;
--      defaultText = literalExpression "(url: url)";
-       example = literalExpression ''
-         {
-           # Use Nix like it's 2024! ;-)
+GitHub: https://github.com/NixOS/nixpkgs/pull/522910
+base-commit: 796f85af85f67f1c04a9dcea1ab35122338df688
