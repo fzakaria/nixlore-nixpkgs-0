@@ -1,31 +1,62 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openocd-adi: init at 0.12.0-1.3.1-1
-Date: Fri, 22 May 2026 11:46:35 +0000
-Message-ID: <522658.c4518367618@nixpkgs.nixlore.dev>
-In-Reply-To: <522658@nixpkgs.nixlore.dev>
-References: <522658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vscode-extensions.rocq-prover.vsrocq/rocqPackag?= =?utf-8?q?es.vsrocq-language-server_2.3.4_=E2=86=92_2.4.3?=
+Date: Fri, 22 May 2026 11:47:27 +0000
+Message-ID: <522990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522658#issuecomment-4518367618
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522990
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bjornfor It appears to be working properly :) I just connected an ICE1000 to an ADI chip and got a gdb server running.
+### Nixpkgs version
 
-Nice!
- 
-> That brings up a question, if you don't mind. Is there a conceptual problem with leaving openocd running for a long period?
-> 
-> If not, I'd now continue writing a NixOS module which provides a service like we did before for the labgrid-coordinator.
-> 
-> Are there any objections from your side? If not, I'd write it in a generalized fashion for openocd, with an option to swap which openocd package to use.
+- Unstable (26.05)
 
-My experience / use cases with openocd has always been running it as a short-lived process. I've never felt the need to have a systemd service that runs openocd -- if that is what you mean by a NixOS module for running openocd for a long period.
+### Package name
 
-Doesn't openocd need to be restarted if a target gets power cycled? Won't that mean that users would have to be given root access to restart the openocd service? Isn't that just cumbersome and forces giving needlessly wide permissions to users that otherwise shouldn't need it?
+vscode-extensions.rocq-prover.vsrocq
 
-I'm also used to having openocd do stuff on the target device on startup, which would make having it as a service be counter-productive, as I'd have to restart the service to get it to run the init stuff.
+### Upstream version
 
-But if you think it makes sense, write the NixOS module and see how it works? Maybe openocd has become more "service" oriented lately and I've missed it (quite possible).
+2.4.3
+
+### Nixpkgs version
+
+2.3.4
+
+### Changelog
+
+https://github.com/rocq-prover/vsrocq/compare/v2.3.4...v2.4.3
+
+### Additional context
+
+There's a PR for `vscode-extensions.rocq-prover.vsrocq` (https://github.com/NixOS/nixpkgs/pull/511625) but not for `rocqPackages.vsrocq-language-server`.
+Per the comment in the code, both should have the same version.
+
+### Notify maintainers
+
+@Zimmi48 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/522990
