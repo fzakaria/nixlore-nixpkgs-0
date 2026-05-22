@@ -1,66 +1,32 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] simit: init at 0.8.0
-Date: Fri, 22 May 2026 08:56:35 +0000
-Message-ID: <522962.patch.0722f0957795@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] simit: enable structured attributes
+Date: Fri, 22 May 2026 08:56:36 +0000
+Message-ID: <522962.patch.82595ae42248@nixpkgs.nixlore.dev>
 In-Reply-To: <522962@nixpkgs.nixlore.dev>
 References: <522962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522962/commits/0722f0957795123eb4d5a9163bccfac0b0435ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522962/commits/82595ae42248cb5ca46cecb5fbe4bb01228cf2ff
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: OpenCode (GPT-6.1 Sol)
 ---
- pkgs/by-name/si/simit/package.nix | 41 +++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/si/simit/package.nix
+ pkgs/by-name/si/simit/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/si/simit/package.nix b/pkgs/by-name/si/simit/package.nix
-new file mode 100644
-index 000000000000..1dc4510abf6f
---- /dev/null
+index 1dc4510abf6f..54f8cce8e2b4 100644
+--- a/pkgs/by-name/si/simit/package.nix
 +++ b/pkgs/by-name/si/simit/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchCrate,
-+  clippy,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+  git,
-+}:
+@@ -12,6 +12,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "simit";
+   version = "0.8.0";
+ 
++  __structuredAttrs = true;
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "simit";
-+  version = "0.8.0";
-+
-+  src = fetchCrate {
-+    pname = "simit";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-NJou2R+K41JxMqXIbYwiHeoLuhflbN99ksVZgZTkb9I=";
-+  };
-+
-+  cargoHash = "sha256-1BqrVbaa/Calo2T8ktIyYcmS765khQdqkabe7gv9cKw=";
-+
-+  nativeCheckInputs = [
-+    clippy
-+    git
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Semver-aware git commit helper for Rust projects";
-+    homepage = "https://codeberg.org/caniko/simit";
-+    changelog = "https://codeberg.org/caniko/simit/src/tag/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ caniko ];
-+    mainProgram = "simit";
-+  };
-+})
+   src = fetchCrate {
+     pname = "simit";
+     inherit (finalAttrs) version;
