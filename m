@@ -1,45 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shim-unsigned: fix build with binutils 2.46
-Date: Fri, 22 May 2026 14:16:55 +0000
-Message-ID: <523050.c4519502238@nixpkgs.nixlore.dev>
-In-Reply-To: <523050@nixpkgs.nixlore.dev>
-References: <523050@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vsrocq-language-server:_2.3.4_=E2=86=92_2.4.3?=
+Date: Fri, 22 May 2026 14:28:50 +0000
+Message-ID: <523053.rc3289084978@nixpkgs.nixlore.dev>
+In-Reply-To: <523053.patch.9f822bb13bb5@nixpkgs.nixlore.dev>
+References: <523053@nixpkgs.nixlore.dev> <523053.patch.9f822bb13bb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523050#issuecomment-4519502238
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523053#discussion_r3289084978
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/rocq-modules/vsrocq-language-server/default.nix b/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 523050`
-Commit: [`2f6ddda2d78795c080df928fece92e4f85c082ce`](https://github.com/NixOS/nixpkgs/commit/2f6ddda2d78795c080df928fece92e4f85c082ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f6ddda2d78795c080df928fece92e4f85c082ce..pull/523050/head))
-Merge: [`71ff3946e1d2c70f89a1c037c8243b2892dd11c6`](https://github.com/NixOS/nixpkgs/commit/71ff3946e1d2c70f89a1c037c8243b2892dd11c6)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26292732137
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shim-unsigned
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shim-unsigned
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```suggestion
+    release."2.4.3".rev = "v2.4.3";
+```
