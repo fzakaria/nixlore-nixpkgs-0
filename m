@@ -1,38 +1,38 @@
-From: "chopper2000uk" <chopper2000uk@users.noreply.github.com>
+From: "Colin Hooper" <chopper2000uk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/foot: fix zsh duplicate precmd functions
-Date: Fri, 22 May 2026 15:33:17 +0000
-Message-ID: <523065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/foot: fix zsh prompt marker precmd function being overwritten by the end pipe marker precmd function
+Date: Fri, 22 May 2026 15:33:18 +0000
+Message-ID: <523065.patch.64a6456f520d@nixpkgs.nixlore.dev>
+In-Reply-To: <523065@nixpkgs.nixlore.dev>
+References: <523065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523065/commits/64a6456f520d39e8439f9a1ef613e9040ec4bb5e
 X-GitHub-Login: chopper2000uk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the `zshrc` `precmd` function for the `OSC-133;A` prompt marker being overwritten by another `precmd` function for the `OSC-133;D` end pipe marker.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523065
-base-commit: 0d7e89eedf599bcb4a95b9b270524d3d726cbced
+ nixos/modules/programs/foot/zshrc | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/nixos/modules/programs/foot/zshrc b/nixos/modules/programs/foot/zshrc
+index 043db42e2838..186f21c987e5 100644
+--- a/nixos/modules/programs/foot/zshrc
++++ b/nixos/modules/programs/foot/zshrc
+@@ -9,14 +9,11 @@ function chpwd-osc7-pwd() {
+     (( ZSH_SUBSHELL )) || osc7-pwd
+ }
+ 
+-precmd() {
+-    print -Pn "\e]133;A\e\\"
+-}
+-
+ function precmd {
+     if ! builtin zle; then
+         print -n "\e]133;D\e\\"
+     fi
++    print -Pn "\e]133;A\e\\"
+ }
+ 
+ function preexec {
