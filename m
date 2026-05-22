@@ -1,40 +1,19 @@
-From: "Morgan Jones" <me@numin.it>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mattermost: add v11 user limit changes to release notes
-Date: Fri, 22 May 2026 06:03:35 +0000
-Message-ID: <522925.patch.9ea183591816@nixpkgs.nixlore.dev>
-In-Reply-To: <522925@nixpkgs.nixlore.dev>
-References: <522925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alive2: add alive-tv binary
+Date: Fri, 22 May 2026 06:08:58 +0000
+Message-ID: <522902.r4342944015@nixpkgs.nixlore.dev>
+In-Reply-To: <522902@nixpkgs.nixlore.dev>
+References: <522902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522925/commits/9ea1835918167350386fa29900ba27a6af2bc1ee
-X-GitHub-Login: josecg23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522902#pullrequestreview-4342944015
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2605.section.md | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Approved.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 47e64b314df7..e7bbe1501de4 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -220,6 +220,17 @@
- 
- - `services.mattermost` now defaults to version 11, which has dropped support for MySQL in favor of Postgres. As a result, all support for MySQL has been removed from the module.
-   See the [migration steps](https://docs.mattermost.com/deployment-guide/manual-postgres-migration.html) if you were not running Postgres.
-+  Note that version 11 also restricts the user limit to 250 [by default](https://forum.mattermost.com/t/clarification-request-on-user-limits-max-250-user-server-v-11/25309);
-+  see the `pkgs.mattermost` removeUserLimit and removeFreeBadge options combined with `services.mattermost.package` to change this behavior. For example:
-+
-+```nix
-+{
-+  services.mattermost.package = pkgs.mattermost.override {
-+    removeUserLimit = true;
-+    removeFreeBadge = true;
-+  };
-+}
-+```
- 
- - `post-resume.target` has been removed. See {manpage}`systemd.special(7)` about `sleep.target` for instructions on ordering a process after resume with `ExecStop=`.
- 
+Thanks, tested the tool locally and it seems to be working fine.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
