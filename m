@@ -1,27 +1,15 @@
-From: "Error-undef" <Error-undef@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verifpal: 0.31.2 -> 0.52.0
-Date: Fri, 22 May 2026 06:26:45 +0000
-Message-ID: <513283.rc3286300438@nixpkgs.nixlore.dev>
-In-Reply-To: <513283.rc3284067135@nixpkgs.nixlore.dev>
-References: <513283@nixpkgs.nixlore.dev> <513283.rc3284067135@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: systemd-run in nextcloud-occ may leak secrets to the journal
+Date: Fri, 22 May 2026 14:21:00 +0000
+Message-ID: <513470.closed.1779459660@nixpkgs.nixlore.dev>
+In-Reply-To: <513470@nixpkgs.nixlore.dev>
+References: <513470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513283#discussion_r3286300438
-X-GitHub-Login: Error-undef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513470
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/verifpal/package.nix b/pkgs/by-name/ve/verifpal/package.nix
-> @@ -1,24 +1,21 @@
-> [...]
->    pname = "verifpal";
-> -  version = "0.31.2";
-> +  version = "0.51.0";
->  
->    src = fetchFromGitHub {
->      owner = "symbolicsoft";
->      repo = "verifpal";
->      rev = "v${finalAttrs.version}";
-
-fixed that, too; thanks for the review
+Closed.
