@@ -1,71 +1,29 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pip-requirements-parser: modernize
-Date: Fri, 22 May 2026 19:58:15 +0000
-Message-ID: <523135.patch.a31044f84b8f@nixpkgs.nixlore.dev>
-In-Reply-To: <523135@nixpkgs.nixlore.dev>
-References: <523135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger-fmt: 0.3.8 -> 0.3.9
+Date: Fri, 22 May 2026 19:58:36 +0000
+Message-ID: <523086.c4522338569@nixpkgs.nixlore.dev>
+In-Reply-To: <523086@nixpkgs.nixlore.dev>
+References: <523086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523135/commits/a31044f84b8fe475c7846925022c0bc83bb462cd
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523086#issuecomment-4522338569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pip-requirements-parser/default.nix        | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+@dwoffinden wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pip-requirements-parser/default.nix b/pkgs/development/python-modules/pip-requirements-parser/default.nix
-index b53d40be7bad..f29f9cd71d08 100644
---- a/pkgs/development/python-modules/pip-requirements-parser/default.nix
-+++ b/pkgs/development/python-modules/pip-requirements-parser/default.nix
-@@ -5,18 +5,19 @@
-   packaging,
-   pyparsing,
-   pytestCheckHook,
-+  setuptools,
-   setuptools-scm,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pip-requirements-parser";
-   version = "32.0.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nexB";
-     repo = "pip-requirements-parser";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-UMrwDXxk+sD3P2jk7s95y4OX6DRBjWWZZ8IhkR6tnZ4=";
-   };
- 
-@@ -31,9 +32,12 @@ buildPythonPackage rec {
- 
-   dontConfigure = true;
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     packaging
-     pyparsing
-   ];
-@@ -51,8 +55,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to parse pip requirements";
-     homepage = "https://github.com/nexB/pip-requirements-parser";
--    changelog = "https://github.com/nexB/pip-requirements-parser/blob/v${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/nexB/pip-requirements-parser/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: dwoffinden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dwoffinden is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
