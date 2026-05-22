@@ -1,63 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.32.1 -> 0.32.2
-Date: Fri, 22 May 2026 22:40:49 +0000
-Message-ID: <522404.c4523121402@nixpkgs.nixlore.dev>
-In-Reply-To: <522404@nixpkgs.nixlore.dev>
-References: <522404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: 0.0.112 -> 0.0.120
+Date: Fri, 22 May 2026 22:42:31 +0000
+Message-ID: <522447.c4523130985@nixpkgs.nixlore.dev>
+In-Reply-To: <522447@nixpkgs.nixlore.dev>
+References: <522447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522404#issuecomment-4523121402
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522447#issuecomment-4523130985
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@haruki7049 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: haruki7049 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: haruki7049 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 522404`
-Commit: `598efa9f666472319d3569cc71768163681cd683`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.lerobot
-- python313Packages.rerun-notebook
-- python313Packages.rerun-sdk
-- python314Packages.rerun-notebook
-- python314Packages.rerun-sdk
-- rerun
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.lerobot
-- python313Packages.rerun-notebook
-- python313Packages.rerun-sdk
-- python314Packages.rerun-notebook
-- python314Packages.rerun-sdk
-- rerun
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.rerun-notebook
-- python314Packages.rerun-notebook
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.rerun-notebook
-- python313Packages.rerun-sdk
-- python314Packages.rerun-notebook
-- python314Packages.rerun-sdk
-- rerun
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
