@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.smpclient: 6.0.0 -> 7.0.1
-Date: Fri, 22 May 2026 17:31:33 +0000
-Message-ID: <520696.rc3290206675@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 17:31:53 +0000
+Message-ID: <520696.rc3290208744@nixpkgs.nixlore.dev>
 In-Reply-To: <520696.patch.281cf61b41b3@nixpkgs.nixlore.dev>
 References: <520696@nixpkgs.nixlore.dev> <520696.patch.281cf61b41b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520696#discussion_r3290206675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520696#discussion_r3290208744
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/smpclient/default.nix b/pkgs/development/python-modules/smpclient/default.nix
 > @@ -15,38 +15,42 @@
 > [...]
->  
-> -  pythonRelaxDeps = [
-> -    "bleak"
-> -    "smp"
-> -  ];
-> +  env.HATCH_BUILD_HOOK_VCS_VERSION = version;
+> +  };
 > +
-> +  pythonRelaxDeps = [ "smp" ];
+>    nativeCheckInputs = [
+>      pytest-asyncio
+>      pytestCheckHook
+> -  ];
+> +  ]
+> +  ++ lib.concatAttrValues optional-dependencies;
 
-Can we fix the version reported by smp instead?
+```suggestion
+  ++ optional-dependencies.all;
+```
