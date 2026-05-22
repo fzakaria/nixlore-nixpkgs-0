@@ -1,31 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zackw" <zackw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aacgain: 2.0.0-unstable-2022-07-12 -> 2.0.0-unstable-2022-07-13
-Date: Fri, 22 May 2026 17:57:57 +0000
-Message-ID: <523098.patch.b84677272c87@nixpkgs.nixlore.dev>
-In-Reply-To: <523098@nixpkgs.nixlore.dev>
-References: <523098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/security/pam: install unix_chkpwd wrapper with capabilities instead of setuid
+Date: Fri, 22 May 2026 17:59:32 +0000
+Message-ID: <523099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523098/commits/b84677272c87ec32a35dd3f0adfe0f41e98cee25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523099
+X-GitHub-Login: zackw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aa/aacgain/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The `pam_unix` module unconditionally relies on a helper binary, `unix_chkpwd`, to read "shadow password" records from `/etc/shadow`.
 
-diff --git a/pkgs/by-name/aa/aacgain/package.nix b/pkgs/by-name/aa/aacgain/package.nix
-index 8ecde4be226e..9b855b9982fd 100644
---- a/pkgs/by-name/aa/aacgain/package.nix
-+++ b/pkgs/by-name/aa/aacgain/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation {
-   pname = "aacgain";
--  version = "2.0.0-unstable-2022-07-12";
-+  version = "2.0.0-unstable-2022-07-13";
- 
-   src = fetchFromGitHub {
-     owner = "dgilman";
+The most important thing in a shadow password record is of course the user's hashed password, if any, but there are also several other fields, including some that can affect whether the user is allowed to log in at all.  (See the [`shadow(5)`](https://man7.org/linux/man-pages/man5/shadow.5.html) manpage for full detail.)  Therefore, unless the system’s PAM configuration has been radically modified, `unix_chkpwd` is needed *even if* access to accounts is entirely via means other than passwords (e.g. SSH key only).
+
+However, `unix_chkpwd` does not need to be installed setuid root.  The only special privileges it needs are the ability to read `/etc/shadow` and the ability to write audit logs.  This can be expressed using capability bits: `CAP_DAC_READ_SEARCH` + `CAP_AUDIT_WRITE` is sufficient.  Make that change to the wrapper configuration.
+
+(`CAP_DAC_READ_SEARCH` gives read access to *all files on the system*, which is still a lot more than what’s *necessary*, but substantially narrower than full root privileges.  One could instead make `/etc/shadow` group-readable and have `unix_chkpwd` be setgid to the relevant group, but that wouldn’t be a two-line change anymore.)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523099
+base-commit: a238afedfe356225caaddb8b0bc385ec1a2f6fcc
