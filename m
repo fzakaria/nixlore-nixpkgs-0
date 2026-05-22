@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] har-to-k6: 0.14.14 -> 0.14.15
-Date: Fri, 22 May 2026 21:52:42 +0000
-Message-ID: <522903.merged.1779486762@nixpkgs.nixlore.dev>
-In-Reply-To: <522903@nixpkgs.nixlore.dev>
-References: <522903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unicurses: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 21:53:58 +0000
+Message-ID: <522866.r4349022483@nixpkgs.nixlore.dev>
+In-Reply-To: <522866@nixpkgs.nixlore.dev>
+References: <522866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522866#pullrequestreview-4349022483
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ab607c15083ff71572a544b12290caa35d1087e.
+Approved.
+
+Suggestion: add the changelog
+- https://github.com/unicurses/unicurses/blob/master/changelog.md
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
