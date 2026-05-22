@@ -1,40 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pydantic-ai-slim: 1.97.0 -> 1.101.0
-Date: Fri, 22 May 2026 18:22:23 +0000
-Message-ID: <523109.patch.4a5eaa766f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <523109@nixpkgs.nixlore.dev>
-References: <523109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] os-agent: 1.8.1 -> 1.9.0
+Date: Fri, 22 May 2026 18:25:32 +0000
+Message-ID: <523093.c4521693317@nixpkgs.nixlore.dev>
+In-Reply-To: <523093@nixpkgs.nixlore.dev>
+References: <523093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523109/commits/4a5eaa766f4c3a5dccb707d7a348ce5b6322ff89
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523093#issuecomment-4521693317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-ai/compare/v1.97.0...v1.101.0
----
- pkgs/development/python-modules/pydantic-ai-slim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@genga898 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-index 345e89080267..49d5daa40abf 100644
---- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-+++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pydantic-ai-slim";
--  version = "1.97.0";
-+  version = "1.101.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-ai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L18K1g77PeHlc7BdWalrMPOaBmdRErIXogiLcW57lq8=";
-+    hash = "sha256-Giir7Q6Jfo2Pm7//kn/AvyDTb+r4nLzVux2GxNrSfdw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: genga898 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
