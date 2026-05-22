@@ -1,80 +1,50 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: add missing rsa dependency to fix build
-Date: Fri, 22 May 2026 02:26:35 +0000
-Message-ID: <522747.c4514445194@nixpkgs.nixlore.dev>
-In-Reply-To: <522747@nixpkgs.nixlore.dev>
-References: <522747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pulsectl: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 02:32:13 +0000
+Message-ID: <522892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522747#issuecomment-4514445194
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522892
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- #515974
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 522747`
-Commit: [`d02c939bfc2b22f64b778532f0dc4c98f03c2241`](https://github.com/NixOS/nixpkgs/commit/d02c939bfc2b22f64b778532f0dc4c98f03c2241) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d02c939bfc2b22f64b778532f0dc4c98f03c2241..pull/522747/head))
-Merge: [`ae8f02b5174abc010348735ebf03f8b6a05281f1`](https://github.com/NixOS/nixpkgs/commit/ae8f02b5174abc010348735ebf03f8b6a05281f1)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/26264425234
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- aider-chat
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-
-  :white_check_mark: 8 packages built:
-
-- aider-chat
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- aider-chat
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/522892
+base-commit: 3b516440c5ff9d347641b49c787a3ebe31a6048e
