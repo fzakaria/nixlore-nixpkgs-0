@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.elegoo_printer: 2.8.0 -> 2.9.0
-Date: Fri, 22 May 2026 17:39:23 +0000
-Message-ID: <523096.patch.ec807151c279@nixpkgs.nixlore.dev>
-In-Reply-To: <523096@nixpkgs.nixlore.dev>
-References: <523096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hello: fix translations on FreeBSD
+Date: Fri, 22 May 2026 17:40:06 +0000
+Message-ID: <523088.merged.1779471606@nixpkgs.nixlore.dev>
+In-Reply-To: <523088@nixpkgs.nixlore.dev>
+References: <523088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523096/commits/ec807151c27918395068c66a416e4e269674d421
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523088
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/elegoo_printer/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-index 8fe569af652e..b22b77df6c7e 100644
---- a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-@@ -19,13 +19,13 @@
- buildHomeAssistantComponent rec {
-   owner = "danielcherubini";
-   domain = "elegoo_printer";
--  version = "2.8.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "danielcherubini";
-     repo = "elegoo-homeassistant";
-     tag = "v${version}";
--    hash = "sha256-JyAgBPaj7BQNn+qhBRZPDw0HypRxpBKGvAuKfQk/bn4=";
-+    hash = "sha256-lKRi90H48w9jndljoSyaHY4cVh4/qEkGGOkEs5GVk1o=";
-   };
- 
-   dependencies = [
+Merged into master as 6793c33ebdd8a1bb0a40e13b59c49ef820983b56.
