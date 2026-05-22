@@ -1,50 +1,53 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyxattr: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 12:36:03 +0000
-Message-ID: <523003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyxattr: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 12:36:04 +0000
+Message-ID: <523003.patch.0dd8049ea239@nixpkgs.nixlore.dev>
+In-Reply-To: <523003@nixpkgs.nixlore.dev>
+References: <523003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523003/commits/0dd8049ea2397052d09d3630b09e22c7c588b248
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523003
-base-commit: b322daaffa33f48a5f9964f6d3246ba39373d48b
+ pkgs/development/python-modules/pyxattr/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyxattr/default.nix b/pkgs/development/python-modules/pyxattr/default.nix
+index 7b5b7969e6f2..57169fa9970f 100644
+--- a/pkgs/development/python-modules/pyxattr/default.nix
++++ b/pkgs/development/python-modules/pyxattr/default.nix
+@@ -4,18 +4,21 @@
+   fetchPypi,
+   stdenv,
+   buildPythonPackage,
++  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pyxattr";
+   version = "0.8.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-SMV47PjqC9Q1GxdSRw4wGpCjdhx8IfAPlT3PbW+m7lo=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   # IOError: [Errno 95] Operation not supported (expected)
+   doCheck = false;
+ 
+@@ -27,4 +30,4 @@ buildPythonPackage rec {
+     # Darwin doesn't need `attr` for this.
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+-}
++})
