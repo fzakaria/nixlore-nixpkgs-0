@@ -1,72 +1,86 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.fontforge-ref-sel-util: init at 0.1.4
-Date: Fri, 22 May 2026 18:15:20 +0000
-Message-ID: <523106.patch.c2ea41b3e9b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] inconsolata-lgc: 1.3 -> 2.200
+Date: Fri, 22 May 2026 18:15:21 +0000
+Message-ID: <523106.patch.5ba14174170e@nixpkgs.nixlore.dev>
 In-Reply-To: <523106@nixpkgs.nixlore.dev>
 References: <523106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523106/commits/c2ea41b3e9b07051f77e58d9ce65ec922d585814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523106/commits/5ba14174170e695d1d36e01d92c9d74a6386f42e
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fontforge-ref-sel-util/default.nix        | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/fontforge-ref-sel-util/default.nix
+ pkgs/by-name/in/inconsolata-lgc/package.nix | 34 ++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fontforge-ref-sel-util/default.nix b/pkgs/development/python-modules/fontforge-ref-sel-util/default.nix
-new file mode 100644
-index 000000000000..162549e73bd3
---- /dev/null
-+++ b/pkgs/development/python-modules/fontforge-ref-sel-util/default.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  nix-update-script,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "fontforge-ref-sel-util";
-+  version = "0.1.4";
-+  pyproject = true;
+diff --git a/pkgs/by-name/in/inconsolata-lgc/package.nix b/pkgs/by-name/in/inconsolata-lgc/package.nix
+index 45d3719d47fc..9ad9a1f7aa30 100644
+--- a/pkgs/by-name/in/inconsolata-lgc/package.nix
++++ b/pkgs/by-name/in/inconsolata-lgc/package.nix
+@@ -2,29 +2,48 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fontforge,
++  python3,
+   installFonts,
++  ruby,
++  ttfautohint-nox,
+ }:
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "inconsolata-lgc";
+-  version = "1.3";
++  version = "2.220";
 +
-+  src = fetchFromGitHub {
-+    owner = "mihailjp";
-+    repo = "fontforge-ref-sel-util";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qMwrcnt6LNEzOPDfibXkN5CYnkboMes4W9oHX9bTSBA=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "FontForge utility plugin on references and selections";
-+    homepage = "https://github.com/MihailJP/fontforge-ref-sel-util";
-+    changelog = "https://github.com/MihailJP/fontforge-ref-sel-util/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      acidbong
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8b09738955a..4ac1c7b63fb7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5928,6 +5928,8 @@ self: super: with self; {
-     }
-   );
++  __structuredAttrs = true;
  
-+  fontforge-ref-sel-util = callPackage ../development/python-modules/fontforge-ref-sel-util { };
-+
-   fontmake = callPackage ../development/python-modules/fontmake { };
+   src = fetchFromGitHub {
+     owner = "MihailJP";
+     repo = "Inconsolata-LGC";
+-    rev = "8adfef7a7316fcd2e9a5857054c7cdb2babeb35d";
+-    sha256 = "0dqjj3mlc28s8ljnph6l086b4j9r5dly4fldq59crycwys72zzai";
++    tag = "LGC-${finalAttrs.version}";
++    hash = "sha256-NNYcLWxWAykcxkRTUS1aE32fFuDJwmycpa9loytSGtw=";
+   };
  
-   fontmath = callPackage ../development/python-modules/fontmath { };
+   nativeBuildInputs = [
+-    fontforge
++    (python3.withPackages (p: [
++      p.fontforge
++      p.fontforge-ref-sel-util
++      p.fontmake
++      p.fonttools
++    ]))
+     installFonts
++    ruby
++    ttfautohint-nox
+   ];
+ 
++  postPatch = ''
++    patchShebangs --build *.py *.rb
++  '';
++
++  enableParallelBuilding = true;
++
++  dontInstallWebfonts = true;
+   installPhase = ''
+     runHook preInstall
+-    install -m444 -Dt $out/share/doc/${finalAttrs.pname}-${finalAttrs.version} LICENSE README
++    installFont woff $out/share/fonts/woff
++    installFont woff2 $out/share/fonts/woff2
++    install -m444 -Dt $out/share/doc/${finalAttrs.pname}-${finalAttrs.version} OFL.txt README.md
+     runHook postInstall
+   '';
+ 
+@@ -53,7 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
+       * Straight quotation marks.
+     '';
+ 
+-    # See `License.txt' for details.
+     license = lib.licenses.ofl;
+     homepage = "https://github.com/MihailJP/Inconsolata-LGC";
+     maintainers = with lib.maintainers; [
