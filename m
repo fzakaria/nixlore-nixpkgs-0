@@ -1,50 +1,59 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.49.0 -> 2.50.0
-Date: Fri, 22 May 2026 19:18:53 +0000
-Message-ID: <523124.patch.ee586b56a8e5@nixpkgs.nixlore.dev>
-In-Reply-To: <523124@nixpkgs.nixlore.dev>
-References: <523124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rhash: disable compile-time SHA-NI for x86_64 compatibility
+Date: Fri, 22 May 2026 19:18:57 +0000
+Message-ID: <523125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523124/commits/ee586b56a8e56759211921bf970da85666b1e45b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523125
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.49.0...v2.50.0
+Since https://github.com/rhash/RHash/commit/e5b0cb6e7092798b14d2e4d85c49e6367a5f7432 rhash, by default, hardcodes SHA-NI instructions at compile time. However, these instructions are not available on older x86_64 CPUs.
 
-Changelog: https://github.com/chatmail/core/blob/v2.50.0/CHANGELOG.md
+In particular, rhash is a dependency of cmake, meaning that no cmake builds can run on CPUs without SHA-NI instructions with the default configuration.
+
+This patch disables SHA-NI in rhash.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/519825.
+
+See also the parallel Debian fix:
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1113938
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index 56120089890f..526412f32587 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.49.0";
-+  version = "2.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iMgWXlffbGG25iM/SMCQzer1J6clDWwP0hURloL3n2k=";
-+    hash = "sha256-UUMmfQq1zBn6c0dOH0A9t6ChxIE8d1th6MnQYwq9j08=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-0QhMJis1Hbl/Tn3Rwiz+UjCSieodfYhgL060DWjEOIM=";
-+    hash = "sha256-j2cYCAVMjFZaus/v7GJW3IeX5S/OwYkIWYFJ++CIFB4=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/523125
+base-commit: 5084cf5f345c2b58d06f09130bd71b28d63b4040
