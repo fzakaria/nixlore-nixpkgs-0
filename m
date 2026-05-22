@@ -1,49 +1,31 @@
 From: "Alex Galvin" <alex.v.galvin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/42] setup-hooks/desktop-to-darwin-bundle.sh: remove deprecated imagemagick syntax
-Date: Fri, 22 May 2026 00:19:02 +0000
-Message-ID: <522846.patch.f0b508bd878a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/42] clojupyter: remove deprecated imagemagick syntax
+Date: Fri, 22 May 2026 00:19:03 +0000
+Message-ID: <522846.patch.b22e8a77b722@nixpkgs.nixlore.dev>
 In-Reply-To: <522846@nixpkgs.nixlore.dev>
 References: <522846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522846/commits/f0b508bd878a32d03d4c09ea5bbe4af6ac72fe10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522846/commits/b22e8a77b722f812f7a22a60880d37f94c8ec516
 X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../applications/editors/jupyter-kernels/clojupyter/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-index 6790754f740a..dacf2a9a608e 100644
---- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-+++ b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-@@ -91,7 +91,7 @@ convertIconTheme() {
-         local dim=$((iconSize * scale))
+diff --git a/pkgs/applications/editors/jupyter-kernels/clojupyter/default.nix b/pkgs/applications/editors/jupyter-kernels/clojupyter/default.nix
+index ee081737e355..d54485a20f53 100644
+--- a/pkgs/applications/editors/jupyter-kernels/clojupyter/default.nix
++++ b/pkgs/applications/editors/jupyter-kernels/clojupyter/default.nix
+@@ -53,7 +53,7 @@ let
+       dontInstall = true;
  
-         echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
--        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
-+        magick -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
-         convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
-     }
+       buildPhase = ''
+-        convert ./resources/clojupyter/assets/logo-64x64.png -resize ${size}x${size} $out
++        magick ./resources/clojupyter/assets/logo-64x64.png -resize ${size}x${size} $out
+       '';
  
-@@ -107,7 +107,7 @@ convertIconTheme() {
- 
-             echo "desktopToDarwinBundle: rasterizing svg $in to $out, size $dim" >&2
-             rsvg-convert --keep-aspect-ratio --width "$dim" --height "$dim" "$in" --output "$out"
--            magick convert -density "$density" -units PixelsPerInch "$out" "$out"
-+            magick -density "$density" -units PixelsPerInch "$out" "$out"
-             convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
-         else
-             return 1
-@@ -167,7 +167,7 @@ convertIconTheme() {
-                 case $type in
-                     fixed)
-                         local density=$((72 * scale))x$((72 * scale))
--                        magick convert -density "$density" -units PixelsPerInch "$icon" "$result"
-+                        magick -density "$density" -units PixelsPerInch "$icon" "$result"
-                         convertIfUnsupportedIcon "$result" "$iconSize" "$scale"
-                         foundIcon=OTHER
-                         ;;
+       inherit meta;
