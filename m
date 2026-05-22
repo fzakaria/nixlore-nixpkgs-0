@@ -1,29 +1,30 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vrcx: 2026.02.11 -> 2026.05.03
-Date: Fri, 22 May 2026 23:24:57 +0000
-Message-ID: <523191.patch.f8a2c26f56af@nixpkgs.nixlore.dev>
-In-Reply-To: <523191@nixpkgs.nixlore.dev>
-References: <523191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiocsv: 1.4.0 -> 1.4.1
+Date: Fri, 22 May 2026 23:27:14 +0000
+Message-ID: <523183.c4523332711@nixpkgs.nixlore.dev>
+In-Reply-To: <523183@nixpkgs.nixlore.dev>
+References: <523183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191/commits/f8a2c26f56af1d56122d00b78c1483e74410dddc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523183#issuecomment-4523332711
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 727e729b2260719a43744343f8b7a4fe9e15473c)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523183`
+Commit: `09be9bde87024f43fc893c4f0a2f6a5a8f16fa7d`
+
 ---
- pkgs/by-name/vr/vrcx/deps.json         |    12 +-
- pkgs/by-name/vr/vrcx/package-lock.json | 12586 +++++++++++++++++++++++
- pkgs/by-name/vr/vrcx/package.nix       |    20 +-
- 3 files changed, 12602 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/by-name/vr/vrcx/package-lock.json
+### `x86_64-linux`
 
-[nixlore: this patch is 461552 bytes, so its hunks are left out. The file headers below are complete.]
+  :white_check_mark: 4 packages built:
 
-diff --git a/pkgs/by-name/vr/vrcx/deps.json b/pkgs/by-name/vr/vrcx/deps.json
-diff --git a/pkgs/by-name/vr/vrcx/package-lock.json b/pkgs/by-name/vr/vrcx/package-lock.json
-diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f8a2c26f56af1d56122d00b78c1483e74410dddc.patch
+- python313Packages.aiocsv
+- python313Packages.aiocsv.dist
+- python314Packages.aiocsv
+- python314Packages.aiocsv.dist
