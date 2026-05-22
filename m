@@ -1,17 +1,17 @@
-From: "sinanmohd" <sinanmohd@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Skaware spring 2026
-Date: Fri, 22 May 2026 06:34:33 +0000
-Message-ID: <521530.r4343082811@nixpkgs.nixlore.dev>
-In-Reply-To: <521530@nixpkgs.nixlore.dev>
-References: <521530@nixpkgs.nixlore.dev>
+Subject: Re: bluetooth: broken by unrelated commit
+Date: Fri, 22 May 2026 06:58:56 +0000
+Message-ID: <521528.c4516062029@nixpkgs.nixlore.dev>
+In-Reply-To: <521528@nixpkgs.nixlore.dev>
+References: <521528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521530#pullrequestreview-4343082811
-X-GitHub-Login: sinanmohd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521528#issuecomment-4516062029
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I had nixpkgs pinned to a working commit, so the update didn't actually do anything. sorry
 
-Reviewed-by: sinanmohd <sinanmohd@users.noreply.github.com>
+Yes this is what I was thinking too. Was building it by hand but it did not solve this issue for me.
