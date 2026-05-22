@@ -1,68 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kulczwoj" <kulczwoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.mypy-boto3-*: updates
-Date: Fri, 22 May 2026 19:49:18 +0000
-Message-ID: <522514.c4522259618@nixpkgs.nixlore.dev>
-In-Reply-To: <522514@nixpkgs.nixlore.dev>
-References: <522514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixinsight: 1.9.3-20250402 -> 1.9.4-20260522
+Date: Fri, 22 May 2026 19:53:26 +0000
+Message-ID: <522180.c4522305211@nixpkgs.nixlore.dev>
+In-Reply-To: <522180@nixpkgs.nixlore.dev>
+References: <522180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522514#issuecomment-4522259618
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522180#issuecomment-4522305211
+X-GitHub-Login: kulczwoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+They released [new build](https://pixinsight.net/dev/index.php?ams/pixinsight-1-9-4-lockhart-build-1693-released.16/) with important bug fixes today; since we're still not even reviewed by a committer, maybe let's switch to improved build right now?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+version = "1.9.4-20260522";
+```
 
-Command: `nixpkgs-review pr 522514`
-Commit: `4f46cab38cc108f8c7786c5f8b521bac5710617a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 42 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-batch
-- python313Packages.mypy-boto3-batch.dist
-- python313Packages.mypy-boto3-cleanrooms
-- python313Packages.mypy-boto3-cleanrooms.dist
-- python313Packages.mypy-boto3-customer-profiles
-- python313Packages.mypy-boto3-customer-profiles.dist
-- python313Packages.mypy-boto3-kms
-- python313Packages.mypy-boto3-kms.dist
-- python313Packages.mypy-boto3-mediaconnect
-- python313Packages.mypy-boto3-mediaconnect.dist
-- python313Packages.mypy-boto3-mwaa
-- python313Packages.mypy-boto3-mwaa.dist
-- python313Packages.mypy-boto3-payment-cryptography-data
-- python313Packages.mypy-boto3-payment-cryptography-data.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.mypy-boto3-verifiedpermissions
-- python313Packages.mypy-boto3-verifiedpermissions.dist
-- python314Packages.boto3-stubs
-- python314Packages.boto3-stubs.dist
-- python314Packages.mypy-boto3-batch
-- python314Packages.mypy-boto3-batch.dist
-- python314Packages.mypy-boto3-cleanrooms
-- python314Packages.mypy-boto3-cleanrooms.dist
-- python314Packages.mypy-boto3-customer-profiles
-- python314Packages.mypy-boto3-customer-profiles.dist
-- python314Packages.mypy-boto3-kms
-- python314Packages.mypy-boto3-kms.dist
-- python314Packages.mypy-boto3-mediaconnect
-- python314Packages.mypy-boto3-mediaconnect.dist
-- python314Packages.mypy-boto3-mwaa
-- python314Packages.mypy-boto3-mwaa.dist
-- python314Packages.mypy-boto3-payment-cryptography-data
-- python314Packages.mypy-boto3-payment-cryptography-data.dist
-- python314Packages.mypy-boto3-sagemaker
-- python314Packages.mypy-boto3-sagemaker.dist
-- python314Packages.mypy-boto3-verifiedpermissions
-- python314Packages.mypy-boto3-verifiedpermissions.dist
+```
+hash = "sha256-+mMVAleBO5zVAOLfbvi2xedF5aTxzZoZl3UY6HzWW7I=";
+```
