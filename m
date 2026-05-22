@@ -1,19 +1,30 @@
-From: "buggymcbugfix" <buggymcbugfix@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.51.2 -> 3.53.1
-Date: Fri, 22 May 2026 19:44:19 +0000
-Message-ID: <519724.c4522226455@nixpkgs.nixlore.dev>
-In-Reply-To: <519724@nixpkgs.nixlore.dev>
-References: <519724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: fix build on Darwin
+Date: Fri, 22 May 2026 20:25:34 +0000
+Message-ID: <519643.c4522487128@nixpkgs.nixlore.dev>
+In-Reply-To: <519643@nixpkgs.nixlore.dev>
+References: <519643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519724#issuecomment-4522226455
-X-GitHub-Login: buggymcbugfix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519643#issuecomment-4522487128
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I forgot to post this here: @infinisil kindly ran the build without (see below, left) and with this patch (right) and they both failed the same test case, indicating that the regression is unrelated to this patch.
+To make this easier to review (because the diff of the patch is hard to read), this PR replaces this patch:
 
-I'll try to look into / bisect this failure, but not as part of this patch.
+```
+-        include(clang_path_include)
++        include("libclang.so*")
+```
 
-https://github.com/user-attachments/assets/290b8b50-afd3-42f5-a899-18bce8a6520c
+with this one:
+
+```
+def clang_path_include = (Os.isFamily(Os.FAMILY_UNIX) && !Os.isFamily(Os.FAMILY_MAC)) ?
+-            "libclang.so.${clang_version}" : "*clang*"
++            "libclang.so*" : "*clang*"
+```
+
+So the binding `clang_path_include` is _set_ to a modified value _only for Linux_ rather than replacing the binding with a _Linux-specific constant_ and thereby breaking Darwin.
