@@ -1,29 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unifiled: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 23:36:41 +0000
-Message-ID: <522863.rc3291629573@nixpkgs.nixlore.dev>
-In-Reply-To: <522863.rc3290086024@nixpkgs.nixlore.dev>
-References: <522863@nixpkgs.nixlore.dev> <522863.rc3290086024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adw-bluetooth: 1.0.0 -> 1.1.0, init NixOS module
+Date: Fri, 22 May 2026 23:40:51 +0000
+Message-ID: <522931.rc3291638946@nixpkgs.nixlore.dev>
+In-Reply-To: <522931.patch.7d6b363b7690@nixpkgs.nixlore.dev>
+References: <522931@nixpkgs.nixlore.dev> <522931.patch.7d6b363b7690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522863#discussion_r3291629573
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522931#discussion_r3291638946
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unifiled/default.nix b/pkgs/development/python-modules/unifiled/default.nix
-> @@ -4,27 +4,28 @@
-> [...]
-> +
-> +  dependencies = [
->      requests
->      urllib3
+> diff --git a/pkgs/by-name/ad/adw-bluetooth/package.nix b/pkgs/by-name/ad/adw-bluetooth/package.nix
+> @@ -39,6 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      libadwaita
 >    ];
 >  
-> -  # Project doesn't have any tests
-> -  doCheck = false;
+> +  mesonFlags = [ "-Dbuild_daemon=false" ];
+> +
+> +  postInstall = ''
+> +    install -Dm755 ${daemon}/bin/daemon $out/libexec/adw-bluetooth-daemon
 
-For Python packages the the check phase is enabled by default.
-
-Also, it's an indicator for the next person that touches the file and might wonder why `nativeCheckInputs` is missing.
+```suggestion
+    ln -s ${daemon}/bin/daemon $out/libexec/adw-bluetooth-daemon
+```
