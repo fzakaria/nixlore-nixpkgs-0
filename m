@@ -1,93 +1,17 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus: 5.35.0 -> 5.36.0
-Date: Fri, 22 May 2026 05:55:51 +0000
-Message-ID: <522921.c4515557061@nixpkgs.nixlore.dev>
-In-Reply-To: <522921@nixpkgs.nixlore.dev>
-References: <522921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fop: add patch to "fix" maven versions
+Date: Fri, 22 May 2026 05:57:46 +0000
+Message-ID: <522916.c4515573287@nixpkgs.nixlore.dev>
+In-Reply-To: <522916@nixpkgs.nixlore.dev>
+References: <522916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522921#issuecomment-4515557061
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522916#issuecomment-4515573287
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+So to view this from the opposite side: currently maven updates results in updated fop plugins/dependencies, and this PR proposes to freeze them and not get updates? What will be the workflow for updating the (frozen) plugins?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 522921`
-Commit: [`bb4819c9b84fd3a00b1e82f6d6fafb080bb6f939`](https://github.com/NixOS/nixpkgs/commit/bb4819c9b84fd3a00b1e82f6d6fafb080bb6f939) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb4819c9b84fd3a00b1e82f6d6fafb080bb6f939..pull/522921/head))
-Merge: [`4b4661f6ef586cc9854a7312784cce6ee6cd596b`](https://github.com/NixOS/nixpkgs/commit/4b4661f6ef586cc9854a7312784cce6ee6cd596b)
-
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26270709994
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-522921-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/0g6r4bm9ix401970clsa3k9mljzqqvi9-gatus-5.36.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-522921-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/g2bkl1fhv1j1f1y0d095v0ybwlzq6g96-gatus-5.36.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-522921-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/5hvzk15502jxcy69yzz1zn08b8fwj0vq-gatus-5.36.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-522921-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/cf37myzxb9h598iigawyzn6lgcdg0fr1-gatus-5.36.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gatus
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gatus
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gatus
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gatus
+Is the problem with requiring new mvnHash that it's not detected by CI, because it's a cached fixed output derivation? (I think if CI would detect it and say the expected new hash, it'd be fine?)
