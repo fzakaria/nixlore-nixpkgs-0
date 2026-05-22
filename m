@@ -1,62 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lerobot: 0.5.0 -> 0.5.1
-Date: Fri, 22 May 2026 08:55:25 +0000
-Message-ID: <522961.patch.9ffed393a63f@nixpkgs.nixlore.dev>
-In-Reply-To: <522961@nixpkgs.nixlore.dev>
-References: <522961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: add simple-container, nixos/release{,-small}: add nixosTests.simple-container
+Date: Fri, 22 May 2026 08:55:43 +0000
+Message-ID: <522886.rc3287176102@nixpkgs.nixlore.dev>
+In-Reply-To: <522886.rc3285395646@nixpkgs.nixlore.dev>
+References: <522886@nixpkgs.nixlore.dev> <522886.rc3285395646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522961/commits/9ffed393a63f797a98ef78fd0714a082767d17a0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522886#discussion_r3287176102
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/lerobot/compare/v0.5.0...v0.5.1
+> diff --git a/nixos/tests/simple-container.nix b/nixos/tests/simple-container.nix
+> @@ -0,0 +1,11 @@
+> [...]
+> +  name = "simple-container";
+> +
+> +  containers.machine = { };
+> +
+> +  testScript = ''
+> +    start_all()
+> +    machine.wait_for_unit("multi-user.target")
+> +    machine.shutdown()
 
-Changelog: https://github.com/huggingface/lerobot/releases/tag/v0.5.1
----
- pkgs/development/python-modules/lerobot/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Err, I didn't consider that my PR would have to go to staging. So if you want to land this PR to master without waiting a while, perhaps just leave the shutdown commented out with a link pointing to the PR that fixes it?
 
-diff --git a/pkgs/development/python-modules/lerobot/default.nix b/pkgs/development/python-modules/lerobot/default.nix
-index 6887f60a7673..574c5b2ee905 100644
---- a/pkgs/development/python-modules/lerobot/default.nix
-+++ b/pkgs/development/python-modules/lerobot/default.nix
-@@ -41,14 +41,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lerobot";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "lerobot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-i4szKM8b766mAA0AxCHB4s1wEEZbGeBKGeGpLICVsrM=";
-+    hash = "sha256-ZTRcJRVb6niSJXniUgq0C5ztVTWh0HTo3rc99WRc1qI=";
-   };
- 
-   build-system = [
-@@ -63,6 +64,7 @@ buildPythonPackage (finalAttrs: {
-     "draccus"
-     "numpy"
-     "opencv-python-headless"
-+    "packaging"
-     "rerun-sdk"
-     "torch"
-     "torchcodec"
-@@ -179,6 +181,10 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   disabledTestPaths = [
-+    # Require internet access
-+    # httpx.ConnectError: [Errno -3] Temporary failure in name resolution
-+    "tests/policies/test_relative_actions.py"
-+
-     # Sometimes hang forever on some CPU models
-     "tests/policies/test_sac_policy.py"
- 
+Or perhaps you know a better way to handle this. I don't have a ton of experience dealing with large rebuilds.
