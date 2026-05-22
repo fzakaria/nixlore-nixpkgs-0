@@ -1,55 +1,54 @@
-From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsvgtiny: vendor patch (no longer on server)
-Date: Fri, 22 May 2026 13:18:56 +0000
-Message-ID: <523030.patch.794f5aa087ee@nixpkgs.nixlore.dev>
-In-Reply-To: <523030@nixpkgs.nixlore.dev>
-References: <523030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aspy-refactor-imports: drop
+Date: Fri, 22 May 2026 13:18:59 +0000
+Message-ID: <523031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523030/commits/794f5aa087eeb0f7b25409281293dfd41b9209d2
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523031
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
----
- .../li/libsvgtiny/fix-calloc-transposed-args.patch    | 11 +++++++++++
- pkgs/by-name/li/libsvgtiny/package.nix                |  6 +-----
- 2 files changed, 12 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/li/libsvgtiny/fix-calloc-transposed-args.patch
+upstream repo was renamed to classify-imports, which is already packaged in nixpkgs (observe rename by going to https://github.com/asottile/aspy.refactor_imports)
 
-diff --git a/pkgs/by-name/li/libsvgtiny/fix-calloc-transposed-args.patch b/pkgs/by-name/li/libsvgtiny/fix-calloc-transposed-args.patch
-new file mode 100644
-index 000000000000..64339b8ec790
---- /dev/null
-+++ b/pkgs/by-name/li/libsvgtiny/fix-calloc-transposed-args.patch
-@@ -0,0 +1,11 @@
-+--- a/src/svgtiny.c
-++++ b/src/svgtiny.c
-+@@ -586,7 +586,7 @@
-+ {
-+ 	struct svgtiny_diagram *diagram;
-+ 
-+-	diagram = calloc(sizeof(*diagram), 1);
-++	diagram = calloc(1, sizeof(*diagram));
-+ 	if (!diagram)
-+ 		return 0;
-+ 
-diff --git a/pkgs/by-name/li/libsvgtiny/package.nix b/pkgs/by-name/li/libsvgtiny/package.nix
-index 04e84d0300a7..7bfd5f548eaf 100644
---- a/pkgs/by-name/li/libsvgtiny/package.nix
-+++ b/pkgs/by-name/li/libsvgtiny/package.nix
-@@ -24,11 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # fixes libdom build on gcc 14 due to calloc-transposed-args warning
-     # remove on next release
--    (fetchpatch {
--      name = "fix-calloc-transposed-args.patch";
--      url = "https://source.netsurf-browser.org/libsvgtiny.git/patch/?id=9d14633496ae504557c95d124b97a71147635f04";
--      hash = "sha256-IRWWjyFXd+lWci/bKR9uPDKbP3ttK6zNB6Cy5bv4huc=";
--    })
-+    ./fix-calloc-transposed-args.patch
-   ];
- 
-   nativeBuildInputs = [
+Supersedes https://github.com/NixOS/nixpkgs/pull/522958, where I initially wanted to alias the old package name
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/516381
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523031
+base-commit: 38bc1d5b52fcbadda119d4a4a98866b677759cd1
