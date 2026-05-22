@@ -1,29 +1,41 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] fetchurl/boot: use `head foo` instead of `elemAt foo 0`
-Date: Fri, 22 May 2026 04:39:24 +0000
-Message-ID: <522909.patch.14848d5db592@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] fetchurl: avoid resolvedUrl thunk
+Date: Fri, 22 May 2026 04:39:25 +0000
+Message-ID: <522909.patch.4645f84f9dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <522909@nixpkgs.nixlore.dev>
 References: <522909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522909/commits/14848d5db592ca784d28003e9f8abfcd5f8db465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522909/commits/4645f84f9dbee257d97466dab2157adf7a1ed0b0
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/boot.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/fetchurl/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/boot.nix b/pkgs/build-support/fetchurl/boot.nix
-index e6c72eccdb31..a04716430153 100644
---- a/pkgs/build-support/fetchurl/boot.nix
-+++ b/pkgs/build-support/fetchurl/boot.nix
-@@ -53,5 +53,5 @@ import <nix/fetchurl.nix> {
-       url_ = handleUrl url;
-       m = match "mirror://([a-z]+)/(.*)" url_;
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index cb2c5c8cffc3..752136df450e 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -278,8 +278,6 @@ lib.extendMkDerivation {
+ 
+       finalHashHasColon = match ".*:.*" finalAttrs.hash != null;
+       finalHashColonMatch = match "([^:]+)[:](.*)" finalAttrs.hash;
+-
+-      resolvedUrl = head (resolveUrl url);
      in
--    if m == null then url_ else head (mirrors.${elemAt m 0}) + (elemAt m 1);
-+    if m == null then url_ else head (mirrors.${head m}) + (elemAt m 1);
- }
+ 
+     derivationArgs
+@@ -382,7 +380,8 @@ lib.extendMkDerivation {
+ 
+       inherit meta;
+       passthru = {
+-        inherit url resolvedUrl;
++        inherit url;
++        resolvedUrl = head (resolveUrl url);
+       }
+       // passthru;
+     };
