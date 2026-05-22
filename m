@@ -1,66 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] python3Packages.aiolyric: 2.1.0 -> 2.1.1
-Date: Fri, 22 May 2026 17:55:08 +0000
-Message-ID: <523097.patch.3821e9e8bc1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] python3Packages.python-roborock: 5.5.1 -> 5.12.0
+Date: Fri, 22 May 2026 17:55:09 +0000
+Message-ID: <523097.patch.e956b9e3b176@nixpkgs.nixlore.dev>
 In-Reply-To: <523097@nixpkgs.nixlore.dev>
 References: <523097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523097/commits/3821e9e8bc1cace1569c0f3015393536bbd62484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523097/commits/e956b9e3b1769631f98ae6d0d51a9143402307f9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timmo001/aiolyric/compare/2.1.0...2.1.1
+Diff: https://github.com/Python-roborock/python-roborock/compare/v5.5.1...v5.12.0
 
-Changelog: https://github.com/timmo001/aiolyric/releases/tag/2.1.1
+Changelog: https://github.com/Python-roborock/python-roborock/blob/v5.12.0/CHANGELOG.md
 ---
- .../development/python-modules/aiolyric/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiolyric/default.nix b/pkgs/development/python-modules/aiolyric/default.nix
-index 316e1f3aed84..df2a318f6ac2 100644
---- a/pkgs/development/python-modules/aiolyric/default.nix
-+++ b/pkgs/development/python-modules/aiolyric/default.nix
-@@ -4,7 +4,7 @@
-   aioresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
--  incremental,
-+  packaging,
-   pytest-asyncio,
-   pytestCheckHook,
-   setuptools,
-@@ -12,24 +12,27 @@
+diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
+index 8e4d835f553e..34f860deabfa 100644
+--- a/pkgs/development/python-modules/python-roborock/default.nix
++++ b/pkgs/development/python-modules/python-roborock/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiolyric";
--  version = "2.1.0";
-+  version = "2.1.1";
+   pname = "python-roborock";
+-  version = "5.5.1";
++  version = "5.12.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "timmo001";
-     repo = "aiolyric";
-     tag = finalAttrs.version;
--    hash = "sha256-kLsq1pBRWz49DZgX47k132OipDcfn+kby6/GYDL3pPc=";
-+    hash = "sha256-+OYMe63sX5TtvJpNn6dzvnephlhS/MyFXmUerYZqF5A=";
+     owner = "Python-roborock";
+     repo = "python-roborock";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2ShXt2mtMhMugzqOHhY1GT7cQ0K78k/4/bPmmP/uheI=";
++    hash = "sha256-v4hONQ3EmpenjnAVKm8YMrynVyxtduefN5oqGW9MoE0=";
    };
  
-   build-system = [
--    incremental
-     setuptools
-   ];
- 
-+  pythonRelaxDeps = [
-+    "packaging"
-+  ];
-+
-   dependencies = [
-     aiohttp
--    incremental
-+    packaging
-   ];
- 
-   nativeCheckInputs = [
+   pythonRelaxDeps = [
