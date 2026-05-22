@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] various: (python packages): modernize and migrate to pyproject
-Date: Fri, 22 May 2026 00:02:46 +0000
-Message-ID: <522840.closed.1779408166@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 00:02:48 +0000
+Message-ID: <522840.reopened.1779408168@nixpkgs.nixlore.dev>
 In-Reply-To: <522840@nixpkgs.nixlore.dev>
 References: <522840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
