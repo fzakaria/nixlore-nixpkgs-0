@@ -1,48 +1,68 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libagar: fix conflicting types compilation error
-Date: Fri, 22 May 2026 13:41:47 +0000
-Message-ID: <523040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libagar: fix conflicting types compilation error
+Date: Fri, 22 May 2026 13:41:48 +0000
+Message-ID: <523040.patch.1c0fd758f81a@nixpkgs.nixlore.dev>
+In-Reply-To: <523040@nixpkgs.nixlore.dev>
+References: <523040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523040/commits/1c0fd758f81a9b2ad6674ad155e724cebc0f573d
 X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523040
-base-commit: c88807e015bf54046bb787782420f39211a47435
+ .../li/libagar/fix-conflicting-types.patch    | 26 +++++++++++++++++++
+ pkgs/by-name/li/libagar/package.nix           |  4 +++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/li/libagar/fix-conflicting-types.patch
+
+diff --git a/pkgs/by-name/li/libagar/fix-conflicting-types.patch b/pkgs/by-name/li/libagar/fix-conflicting-types.patch
+new file mode 100644
+index 000000000000..0de03c279f4e
+--- /dev/null
++++ b/pkgs/by-name/li/libagar/fix-conflicting-types.patch
+@@ -0,0 +1,26 @@
++--- a/math/m_sparse_factor.c
+++++ b/math/m_sparse_factor.c
++@@ -1236,7 +1236,6 @@ int  I, NumberOfTies = 0;
++ ElementPtr  ChosenPivot, TiedElements[MAX_MARKOWITZ_TIES + 1];
++ RealNumber  Magnitude, LargestInCol, Ratio, MaxRatio;
++ RealNumber  LargestOffDiagonal;
++-RealNumber  FindBiggestInColExclude();
++ 
++ /* Begin `QuicklySearchDiagonal'. */
++     NumberOfTies = -1;
++@@ -1434,7 +1433,6 @@ register  ElementPtr  pDiag;
++ int  I;
++ ElementPtr  ChosenPivot, pOtherInRow, pOtherInCol;
++ RealNumber  Magnitude, LargestInCol, LargestOffDiagonal;
++-RealNumber  FindBiggestInColExclude();
++ 
++ /* Begin `QuicklySearchDiagonal'. */
++     ChosenPivot = NULL;
++@@ -1601,7 +1599,6 @@ register  ElementPtr  pDiag;
++ int  NumberOfTies = 0, Size = Matrix->Size;
++ ElementPtr  ChosenPivot;
++ RealNumber  Magnitude, Ratio, RatioOfAccepted = 0.0, LargestInCol;
++-RealNumber  FindBiggestInColExclude();
++ 
++ /* Begin `SearchDiagonal'. */
++     ChosenPivot = NULL;
+diff --git a/pkgs/by-name/li/libagar/package.nix b/pkgs/by-name/li/libagar/package.nix
+index 0335ab5a37a1..b9d5f912180f 100644
+--- a/pkgs/by-name/li/libagar/package.nix
++++ b/pkgs/by-name/li/libagar/package.nix
+@@ -29,6 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "001wcqk5z67qg0raw9zlwmv62drxiwqykvsbk10q2mrc6knjsd42";
+   };
+ 
++  patches = [
++    ./fix-conflicting-types.patch
++  ];
++
+   preConfigure = ''
+     substituteInPlace configure.in \
+       --replace '_BSD_SOURCE' '_DEFAULT_SOURCE'
