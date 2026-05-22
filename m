@@ -1,41 +1,39 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] fetchurl: avoid resolvedUrl thunk
-Date: Fri, 22 May 2026 04:39:25 +0000
-Message-ID: <522909.patch.4645f84f9dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] fetchurl: avoid creating nativeBuildInputs list on every call
+Date: Fri, 22 May 2026 04:39:26 +0000
+Message-ID: <522909.patch.917bf8063235@nixpkgs.nixlore.dev>
 In-Reply-To: <522909@nixpkgs.nixlore.dev>
 References: <522909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522909/commits/4645f84f9dbee257d97466dab2157adf7a1ed0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522909/commits/917bf8063235fdcad3759fc6a97cacf11636b814
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/build-support/fetchurl/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index cb2c5c8cffc3..752136df450e 100644
+index 752136df450e..b91d7a6f1c5d 100644
 --- a/pkgs/build-support/fetchurl/default.nix
 +++ b/pkgs/build-support/fetchurl/default.nix
-@@ -278,8 +278,6 @@ lib.extendMkDerivation {
+@@ -11,6 +11,7 @@
+ }:
  
-       finalHashHasColon = match ".*:.*" finalAttrs.hash != null;
-       finalHashColonMatch = match "([^:]+)[:](.*)" finalAttrs.hash;
--
--      resolvedUrl = head (resolveUrl url);
-     in
+ let
++  defaultNativeBuildInputs = [ curl ];
+   inherit (lib)
+     concatMap
+     elemAt
+@@ -296,7 +297,7 @@ lib.extendMkDerivation {
  
-     derivationArgs
-@@ -382,7 +380,8 @@ lib.extendMkDerivation {
+       builder = ./builder.sh;
  
-       inherit meta;
-       passthru = {
--        inherit url resolvedUrl;
-+        inherit url;
-+        resolvedUrl = head (resolveUrl url);
-       }
-       // passthru;
-     };
+-      nativeBuildInputs = [ curl ] ++ nativeBuildInputs;
++      nativeBuildInputs = defaultNativeBuildInputs ++ nativeBuildInputs;
+ 
+       urls = urls_;
+ 
