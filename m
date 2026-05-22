@@ -1,15 +1,21 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.97.0 -> 1.99.0
-Date: Fri, 22 May 2026 14:38:18 +0000
-Message-ID: <522976.c4519657909@nixpkgs.nixlore.dev>
-In-Reply-To: <522976@nixpkgs.nixlore.dev>
-References: <522976@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vsrocq-language-server:_2.3.4_=E2=86=92_2.4.3?=
+Date: Fri, 22 May 2026 14:40:00 +0000
+Message-ID: <523053.rc3289148913@nixpkgs.nixlore.dev>
+In-Reply-To: <523053.rc3289084978@nixpkgs.nixlore.dev>
+References: <523053@nixpkgs.nixlore.dev> <523053.rc3289084978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522976#issuecomment-4519657909
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523053#discussion_r3289148913
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick response here, @drupol, much appreciated 💯
+> diff --git a/pkgs/development/rocq-modules/vsrocq-language-server/default.nix b/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
+
+Actually, nvm, you should add two new lines, and not edit the existing ones:
+```
+ release."2.4.3".rev = "v2.4.3";
+ release."2.4.3".sha256 = "sha256-R/fpTiYZ9uvtKQcWD4jwUZPvUrcdvHc/wpoTrdkEQoQ=";
+```
