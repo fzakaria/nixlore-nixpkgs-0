@@ -1,15 +1,17 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "harvidsen" <harvidsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlibre-xserver: init at unstable-2026-08-01
-Date: Fri, 22 May 2026 02:09:47 +0000
-Message-ID: <494200.closed.1779415787@nixpkgs.nixlore.dev>
-In-Reply-To: <494200@nixpkgs.nixlore.dev>
-References: <494200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oracledb: 3.4.1 -> 4.0.2
+Date: Fri, 22 May 2026 06:11:52 +0000
+Message-ID: <494521.r4342959231@nixpkgs.nixlore.dev>
+In-Reply-To: <494521@nixpkgs.nixlore.dev>
+References: <494521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494200
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494521#pullrequestreview-4342959231
+X-GitHub-Login: harvidsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: harvidsen <harvidsen@users.noreply.github.com>
