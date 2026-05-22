@@ -1,18 +1,15 @@
-From: "depeo" <depeo@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.12.12 -> 8.12.21
-Date: Fri, 22 May 2026 10:27:30 +0000
-Message-ID: <522452.c4517868805@nixpkgs.nixlore.dev>
-In-Reply-To: <522452@nixpkgs.nixlore.dev>
-References: <522452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.10.2esr -> 140.11.0esr
+Date: Fri, 22 May 2026 10:42:04 +0000
+Message-ID: <522278.merged.1779446524@nixpkgs.nixlore.dev>
+In-Reply-To: <522278@nixpkgs.nixlore.dev>
+References: <522278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522452#issuecomment-4517868805
-X-GitHub-Login: depeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522278
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hash is wrong for https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.21.x64.tar.gz?
-
-         specified: sha256-+TNkHD+CEODImJqxsvYO008UYqOAyrFpfXiaI5zYuDs=
-            got:    sha256-JwiMi2iozP6jWSIUtgXla86aSAhuUob7snqtUbeXPpI=
+Merged into master as 9afb997903682f39f10a1e7688d4bd553e15b182.
