@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ilyagr" <ilyagr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytorch-lightning: fix hash
-Date: Fri, 22 May 2026 17:43:05 +0000
-Message-ID: <522413.merged.1779471785@nixpkgs.nixlore.dev>
-In-Reply-To: <522413@nixpkgs.nixlore.dev>
-References: <522413@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.pipx
+Date: Fri, 22 May 2026 18:30:02 +0000
+Message-ID: <522307.c4521731730@nixpkgs.nixlore.dev>
+In-Reply-To: <522307@nixpkgs.nixlore.dev>
+References: <522307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522413
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522307#issuecomment-4521731730
+X-GitHub-Login: ilyagr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc1029c8f48fb839dd9343ef9e4e8d74e439eb3f.
+I had this on aarch64-darwin
+
+This is now on hydra.  https://hydra.nixos.org/build/329386632 The aarch64-darwin build is still queued.
+
+The likely cause is https://github.com/pypa/packaging/pull/953 breaking pipx's tests.
+
+A workaround is to add pipx's `test_fix_package_name` and `test_parse_specifier_for_metadata` to `disabledTests` in  `pkgs/development/python-modules/pipx/default.nix`
