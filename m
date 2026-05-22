@@ -1,75 +1,87 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "isker" <isker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] music-assistant: 2.8.7 -> 2.9.4
-Date: Fri, 22 May 2026 22:40:39 +0000
-Message-ID: <523179@nixpkgs.nixlore.dev>
+Subject: amp-cli: fails to build in versionCheckPhase
+Date: Fri, 22 May 2026 22:42:12 +0000
+Message-ID: <523180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523180
+X-GitHub-Login: isker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# TODO
+### Nixpkgs version
 
-- [x] decide how to handle providers that enable themselves which are shown in the UI as "require attention, reconfigure" and that log many errors https://github.com/music-assistant/server/blob/2.9.0b13/music_assistant/constants.py#L1028-L1035
-	- They also seem to ignore our patch that prints ``RuntimeError: Configure smart_fades in `services.music-assistant.providers` to install the required dependencies.``
-	- List of them that would cause issues as they require extra deps:
-		- airplay
-		- chromecast
-		- dlna
-		- sonos (only when found via mdns)
-		- bluesound (only when found via mdns)
-		- heos (only when found via mdns)
-		- party (no deps)
-		- smart_fades
-	- We probably need to patch this
-- [x] How to handle default enabled providers that cannot be disabled?
-	- Should the update_provider.py script generate those? Probably, but I have no idea how to do that.
-		- it seems like we must enable all providers unconfigurable that set allow_disable: false and builtin: true
-	- Alternatively: write them into the package.nix passthru
-	- list of them:
-		- builtin (no deps)
-		- sendspin (aiosendspin, av, aiosendspin.optional-dependencies.server)
-		- sync_group (no deps)
-		- universal_player (no deps)
-		- musicbrainz (no deps)
-		- loudness_analysis (no deps)
-	- My suggested solution is the new builtins list of providers.
+- Unstable (26.05)
 
-## Things done
+### Describe the bug
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+This package is not built by hydra, so everyone builds it locally. Here's what I get on aarch64-darwin:
+```
+       > Executing versionCheckPhase
+       > Did not find version 0.0.1779094967-g3f6594 in the output of the command /nix/store/i7pgpv13p9dgz5m6y4rrdcsf9ma3p8x9-amp-cli-0.0.1779094967-g3f6594/bin/amp --version
+```
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+The strange thing is, when I run that manually, that version is in there.
+```
+λ /nix/store/i7pgpv13p9dgz5m6y4rrdcsf9ma3p8x9-amp-cli-0.0.1779094967-g3f6594/bin/amp --version
+0.0.1779094967-g3f6594 (released 2026-05-18T09:02:47.000Z, 4d ago)
+```
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+### Steps to reproduce
+
+Try to build the package from latest nixos-unstable.
+
+### Expected behaviour
+
+It builds.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This is probably related to #521496.
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.5.0, macOS 26.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.25.3`
+ - nixpkgs: `/nix/store/1hb1glkkpl6vjjpfrwzmvjyvhcyqfxfk-source`
+
+
+### Notify maintainers
+
+@keegancsmith (😬) @burmudar
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523179
-base-commit: bae6cefdc26734581931807236dc6d710113d028
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/523180
