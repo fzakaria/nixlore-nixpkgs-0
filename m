@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wheelwizard: 2.4.4 -> 2.4.5
-Date: Fri, 22 May 2026 10:20:56 +0000
-Message-ID: <521827.merged.1779445256@nixpkgs.nixlore.dev>
-In-Reply-To: <521827@nixpkgs.nixlore.dev>
-References: <521827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tfenv: fix darwin `ggrep` lookup and writable config dir
+Date: Fri, 22 May 2026 10:35:13 +0000
+Message-ID: <521878.r4344714482@nixpkgs.nixlore.dev>
+In-Reply-To: <521878@nixpkgs.nixlore.dev>
+References: <521878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521827
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521878#pullrequestreview-4344714482
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30c8acda9bb6d1c95f1682e2961513abab92decc.
+Diff LGTM, but I have no darwin machine to verify this.
