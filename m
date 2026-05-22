@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.10.2esr -> 140.11.0esr
-Date: Fri, 22 May 2026 10:42:48 +0000
-Message-ID: <522278.c4517962968@nixpkgs.nixlore.dev>
-In-Reply-To: <522278@nixpkgs.nixlore.dev>
-References: <522278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: 0.0.112 -> 0.0.120
+Date: Fri, 22 May 2026 11:16:19 +0000
+Message-ID: <522447.c4518166118@nixpkgs.nixlore.dev>
+In-Reply-To: <522447@nixpkgs.nixlore.dev>
+References: <522447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522278#issuecomment-4517962968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522447#issuecomment-4518166118
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #522983
+@NixOS/nixpkgs-merge-bot merge
