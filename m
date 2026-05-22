@@ -1,10 +1,12 @@
-From: "bk-debug" <bk-debug@users.noreply.github.com>
+From: "Bastian Kupka" <bastian.kupka@my-itbk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ceph: fix config file name
-Date: Fri, 22 May 2026 14:03:56 +0000
-Message-ID: <523046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph: fix config file name
+Date: Fri, 22 May 2026 14:03:57 +0000
+Message-ID: <523046.patch.120dc0970226@nixpkgs.nixlore.dev>
+In-Reply-To: <523046@nixpkgs.nixlore.dev>
+References: <523046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523046/commits/120dc0970226c699535e8306dd4dfb0da2356ae7
 X-GitHub-Login: bk-debug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,20 @@ Content-Transfer-Encoding: 8bit
 Config file must have the name of the cluster
 
 https://docs.ceph.com/en/latest/install/manual-deployment/#monitor-bootstrapping
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523046
-base-commit: a9c18fd234dbe4fd8de4bac53760b785c47e94ff
+ nixos/modules/services/network-filesystems/ceph.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
+index c5d7e365fe67..057fef16f8af 100644
+--- a/nixos/modules/services/network-filesystems/ceph.nix
++++ b/nixos/modules/services/network-filesystems/ceph.nix
+@@ -409,7 +409,7 @@ in
+       lib.optional (cfg.global.monInitialMembers == null)
+         "Not setting up a list of members in monInitialMembers requires that you set the host variable for each mon daemon or else the cluster won't function";
+ 
+-    environment.etc."ceph/ceph.conf".text =
++    environment.etc."ceph/${cfg.global.clusterName}.conf".text =
+       let
+         # Merge the extraConfig set for mgr daemons, as mgr don't have their own section
+         globalSection = expandCamelCaseAttrs (
