@@ -1,15 +1,15 @@
-From: "rkjnsn" <rkjnsn@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: Make llvm_21, etc honor llvmPackages overrides
-Date: Fri, 22 May 2026 08:24:02 +0000
-Message-ID: <515346.c4516939669@nixpkgs.nixlore.dev>
-In-Reply-To: <515346@nixpkgs.nixlore.dev>
-References: <515346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: don't leak occ commands to journal
+Date: Fri, 22 May 2026 14:20:58 +0000
+Message-ID: <515392.merged.1779459658@nixpkgs.nixlore.dev>
+In-Reply-To: <515392@nixpkgs.nixlore.dev>
+References: <515392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515346#issuecomment-4516939669
-X-GitHub-Login: rkjnsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515392
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy @alyssais @Ericson2314 @emilazy @rrbutani @sternenseemann @balsoft @infinisil @pyrox0
+Merged into master as 91dfc3d3d48fd3eb4d42437b6ee060ffd1aba131.
