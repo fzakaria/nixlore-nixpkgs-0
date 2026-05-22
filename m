@@ -1,34 +1,49 @@
-From: "Bastian Kupka" <bastian.kupka@my-itbk.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: fix config file name
-Date: Fri, 22 May 2026 14:03:57 +0000
-Message-ID: <523046.patch.120dc0970226@nixpkgs.nixlore.dev>
-In-Reply-To: <523046@nixpkgs.nixlore.dev>
-References: <523046@nixpkgs.nixlore.dev>
+Subject: bun: segfaults in wsl2
+Date: Fri, 22 May 2026 14:04:19 +0000
+Message-ID: <523047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523046/commits/120dc0970226c699535e8306dd4dfb0da2356ae7
-X-GitHub-Login: bk-debug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523047
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Config file must have the name of the cluster
+### Describe the bug
 
-https://docs.ceph.com/en/latest/install/manual-deployment/#monitor-bootstrapping
+bun: segfaults in wsl2
+
+Downstream issues:
+- opencode: https://github.com/NixOS/nixpkgs/issues/520383
+
+### Steps to reproduce
+
+Test reproduction for WSL2:
+- https://github.com/NixOS/nixpkgs/pull/523017
+
+### Expected behaviour
+
+Should not segfault.
+
+### System metadata
+
+WSL2
+
+### Notify maintainers
+
+CC @DAlperin @jk @thilobillerbeck @cdmistman @diogomdp
+
 ---
- nixos/modules/services/network-filesystems/ceph.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-index c5d7e365fe67..057fef16f8af 100644
---- a/nixos/modules/services/network-filesystems/ceph.nix
-+++ b/nixos/modules/services/network-filesystems/ceph.nix
-@@ -409,7 +409,7 @@ in
-       lib.optional (cfg.global.monInitialMembers == null)
-         "Not setting up a list of members in monInitialMembers requires that you set the host variable for each mon daemon or else the cluster won't function";
- 
--    environment.etc."ceph/ceph.conf".text =
-+    environment.etc."ceph/${cfg.global.clusterName}.conf".text =
-       let
-         # Merge the extraConfig set for mgr daemons, as mgr don't have their own section
-         globalSection = expandCamelCaseAttrs (
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/523047
