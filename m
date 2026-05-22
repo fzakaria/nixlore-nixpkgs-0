@@ -1,29 +1,29 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: 1.119.0 -> 1.121.0
-Date: Fri, 22 May 2026 17:15:09 +0000
-Message-ID: <520603.c4521049059@nixpkgs.nixlore.dev>
-In-Reply-To: <520603@nixpkgs.nixlore.dev>
-References: <520603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.smpclient: 6.0.0 -> 7.0.1
+Date: Fri, 22 May 2026 17:29:51 +0000
+Message-ID: <520696.rc3290197638@nixpkgs.nixlore.dev>
+In-Reply-To: <520696.patch.5471a6a1fef4@nixpkgs.nixlore.dev>
+References: <520696@nixpkgs.nixlore.dev> <520696.patch.5471a6a1fef4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520603#issuecomment-4521049059
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520696#discussion_r3290197638
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sm/smpmgr/package.nix b/pkgs/by-name/sm/smpmgr/package.nix
+> @@ -27,11 +27,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +  dependencies =
+> +    with python3Packages;
+> +    [
+> +      readchar
+> +      smpclient
+> +      typer
+> +    ]
+> +    ++ lib.concatAttrValues smpclient.optional-dependencies;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 520603`
-Commit: `9631f6343e614c9b5cf0dcf266c92ae326b67926`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode
-- vscode-fhs
-- vscode-with-extensions
+```suggestion
+    ++ smpclient.optional-dependencies.all;
+```
