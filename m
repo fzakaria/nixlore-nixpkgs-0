@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiocsv: 1.4.0 -> 1.4.1
-Date: Fri, 22 May 2026 23:27:14 +0000
-Message-ID: <523183.c4523332711@nixpkgs.nixlore.dev>
-In-Reply-To: <523183@nixpkgs.nixlore.dev>
-References: <523183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix FreeBSD bootstrap for 15
+Date: Fri, 22 May 2026 23:27:57 +0000
+Message-ID: <523112.r4349261865@nixpkgs.nixlore.dev>
+In-Reply-To: <523112@nixpkgs.nixlore.dev>
+References: <523112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523183#issuecomment-4523332711
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523112#pullrequestreview-4349261865
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523183`
-Commit: `09be9bde87024f43fc893c4f0a2f6a5a8f16fa7d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.aiocsv
-- python313Packages.aiocsv.dist
-- python314Packages.aiocsv
-- python314Packages.aiocsv.dist
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
