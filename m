@@ -1,48 +1,24 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-vapi-gen: init at 1.1.0
-Date: Fri, 22 May 2026 19:19:20 +0000
-Message-ID: <523120.c4522058335@nixpkgs.nixlore.dev>
-In-Reply-To: <523120@nixpkgs.nixlore.dev>
-References: <523120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] astal.source: 0-unstable-2025-11-26 -> 0-unstable-2026-06-21
+Date: Fri, 22 May 2026 19:19:40 +0000
+Message-ID: <523117.rc3290777250@nixpkgs.nixlore.dev>
+In-Reply-To: <523117.patch.2cfae8e16283@nixpkgs.nixlore.dev>
+References: <523117@nixpkgs.nixlore.dev> <523117.patch.2cfae8e16283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523120#issuecomment-4522058335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523117#discussion_r3290777250
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/astal/modules/river.nix b/pkgs/development/libraries/astal/modules/river.nix
+> @@ -3,6 +3,9 @@ buildAstalModule {
+>    name = "river";
+>    buildInputs = [ json-glib ];
+>    meta.description = "Astal module for River using IPC";
+> +  # needs https://codeberg.org/kotontrion/wl-vapi-gen,
+> +  # which has 11 commits and needs to be packaged
+> +  meta.broken = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package wl-vapi-gen`
-Commit: `cb46abd877c2df8a97c4f1e87934edd7af41585b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wl-vapi-gen
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wl-vapi-gen
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wl-vapi-gen
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wl-vapi-gen
+https://github.com/NixOS/nixpkgs/pull/523120
