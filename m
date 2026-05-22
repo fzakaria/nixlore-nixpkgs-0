@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gquetel" <gquetel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mlflow{,-server}: fix server startup and missing UI
-Date: Fri, 22 May 2026 11:42:13 +0000
-Message-ID: <519345.rc3288091988@nixpkgs.nixlore.dev>
-In-Reply-To: <519345.patch.cb52e5fc59df@nixpkgs.nixlore.dev>
-References: <519345@nixpkgs.nixlore.dev> <519345.patch.cb52e5fc59df@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 13:00:37 +0000
+Message-ID: <519345.rc3288517300@nixpkgs.nixlore.dev>
+In-Reply-To: <519345.rc3288091988@nixpkgs.nixlore.dev>
+References: <519345@nixpkgs.nixlore.dev> <519345.rc3288091988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519345#discussion_r3288091988
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519345#discussion_r3288517300
+X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    patch -p1 -d "$out/lib/python"*/site-packages < ${./subprocess-pythonpath.patch}
 >    '';
 
-Have you tried to apply the patch in the `patchPhase` (i.e. using `patches = [ ]`). It should work I think.
+From what i understand,  `wheelUnpackPhase` only copy the wheel so that `pipInstallHook` can then run (https://nixos.org/manual/nixpkgs/stable/#setup-hooks). Because the wheel is not extracted, there isn’t really anything to run patch to ? I am unsure that adding hooks before and after the `patchPhase` to extract and then recreate the wheel would be a better solution ?
