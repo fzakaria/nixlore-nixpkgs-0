@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] home-assistant-custom-components.oref_alert: 6.18.2 -> 6.18.3
-Date: Fri, 22 May 2026 17:55:18 +0000
-Message-ID: <523097.patch.bb0fa7f67f47@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] home-assistant-custom-components.yandex-station: 3.20.3 -> 3.21.1
+Date: Fri, 22 May 2026 17:55:19 +0000
+Message-ID: <523097.patch.a7ced7272ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <523097@nixpkgs.nixlore.dev>
 References: <523097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523097/commits/bb0fa7f67f47831d0aca96d9c670743f0d11bf84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523097/commits/a7ced7272ec8b3f3850e1a45197fb787b8c2611c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/amitfin/oref_alert/compare/v6.18.2...v6.18.3
+Diff: https://github.com/AlexxIT/YandexStation/compare/v3.20.3...v3.21.1
 
-Changelog: https://github.com/amitfin/oref_alert/releases/tag/v6.18.3
+Changelog: https://github.com/AlexxIT/YandexStation/releases/tag/v3.21.1
 ---
- .../home-assistant/custom-components/oref_alert/package.nix   | 4 ++--
+ .../custom-components/yandex-station/package.nix              | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-index 30aaf68b387a..e1af2e00991a 100644
---- a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+index 2b3ea307a515..e27df2137651 100644
+--- a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+@@ -10,13 +10,13 @@
  buildHomeAssistantComponent rec {
-   owner = "amitfin";
-   domain = "oref_alert";
--  version = "6.18.2";
-+  version = "6.18.3";
+   owner = "AlexxIT";
+   domain = "yandex_station";
+-  version = "3.20.3";
++  version = "3.21.1";
  
    src = fetchFromGitHub {
-     owner = "amitfin";
-     repo = "oref_alert";
+     owner = "AlexxIT";
+     repo = "YandexStation";
      tag = "v${version}";
--    hash = "sha256-1z/0nvwQ0cyYWl+LDhCTZQhEzKU/RgSbHejqoZLDRSo=";
-+    hash = "sha256-gF8JemhOxnwDHoMcC3Znp9lx92bPdRk/a8e3Upbhb+o=";
+-    hash = "sha256-odI16EkIqQ6tubr0BZHwRWwnAC7816DezNA8FoRcwyc=";
++    hash = "sha256-5a+631Gu7xaPq8EF+34bybm40YVTXPA/ylq6k8LPBNU=";
    };
  
-   # Do not publish cards, currently broken, attempting to write to nix store.
+   dependencies = [
