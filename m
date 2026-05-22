@@ -1,41 +1,15 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hello: fix translations on FreeBSD
-Date: Fri, 22 May 2026 17:12:49 +0000
-Message-ID: <523088.patch.1e56caa34bb1@nixpkgs.nixlore.dev>
-In-Reply-To: <523088@nixpkgs.nixlore.dev>
-References: <523088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poutine: 1.1.4 -> 1.1.5
+Date: Fri, 22 May 2026 17:14:18 +0000
+Message-ID: <523073.merged.1779470058@nixpkgs.nixlore.dev>
+In-Reply-To: <523073@nixpkgs.nixlore.dev>
+References: <523073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523088/commits/1e56caa34bb1f9ea0153a641bc8cfcc7ff30d50e
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523073
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hello/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
-index e0b688917e46..3a9966200bf7 100644
---- a/pkgs/by-name/he/hello/package.nix
-+++ b/pkgs/by-name/he/hello/package.nix
-@@ -7,6 +7,7 @@
-   testers,
-   versionCheckHook,
-   hello,
-+  gettext,
-   gnulib,
- }:
- 
-@@ -30,6 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
-     NIX_LDFLAGS = "-liconv";
-   };
- 
-+  buildInputs = lib.optionals stdenv.hostPlatform.isFreeBSD [
-+    gettext
-+  ];
-+
-   doCheck = true;
- 
-   doInstallCheck = true;
+Merged into master as 01d3c41ce17d153b1eb338524124633021b387d1.
