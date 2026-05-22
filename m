@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity: rename to antigravity-ide; 1.23.2 -> 2.1.1
-Date: Fri, 22 May 2026 15:23:38 +0000
-Message-ID: <522168.rc3289406013@nixpkgs.nixlore.dev>
-In-Reply-To: <522168.patch.9e3794090106@nixpkgs.nixlore.dev>
-References: <522168@nixpkgs.nixlore.dev> <522168.patch.9e3794090106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fpsample: init at 1.0.2
+Date: Fri, 22 May 2026 16:03:00 +0000
+Message-ID: <522339.r4346953899@nixpkgs.nixlore.dev>
+In-Reply-To: <522339@nixpkgs.nixlore.dev>
+References: <522339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522168#discussion_r3289406013
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522339#pullrequestreview-4346953899
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -193,8 +195,16 @@ stdenv.mkDerivation (
-> [...]
-> +        __structuredAttrs = true;
-> +      });
-> +      fhsWithPackages =
-> +        f:
-> +        (fhs { additionalPkgs = f; }).overrideAttrs (old: {
-> +          strictDeps = true;
-> +          __structuredAttrs = true;
-> +        });
+Approved.
 
-i'd move this into a new commit for adding strictDeps/structuredAttrs to the `vscode` builder then do the rename commit
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
