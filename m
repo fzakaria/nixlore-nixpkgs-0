@@ -1,24 +1,55 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openocd-adi: init at 0.12.0-1.3.1-1
-Date: Fri, 22 May 2026 09:50:03 +0000
-Message-ID: <522658.c4517611288@nixpkgs.nixlore.dev>
-In-Reply-To: <522658@nixpkgs.nixlore.dev>
-References: <522658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2026.4.5 -> 2026.5.0
+Date: Fri, 22 May 2026 09:50:49 +0000
+Message-ID: <522945.c4517616629@nixpkgs.nixlore.dev>
+In-Reply-To: <522945@nixpkgs.nixlore.dev>
+References: <522945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522658#issuecomment-4517611288
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522945#issuecomment-4517616629
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor It appears to be working properly :)
-I just connected an ICE1000 to an ADI chip and got a gdb server running.
+## `nixpkgs-review` result
 
-That brings up a question, if you don't mind.
-Is there a conceptual problem with leaving openocd running for a long period?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-If not, I'd now continue writing a NixOS module which provides a service like we did before for the labgrid-coordinator.
+Command: `nixpkgs-review pr 522945`
+Commit: [`43b38c0b623247ab0f163c608d254867c2e1e2f3`](https://github.com/NixOS/nixpkgs/commit/43b38c0b623247ab0f163c608d254867c2e1e2f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43b38c0b623247ab0f163c608d254867c2e1e2f3..pull/522945/head))
+Merge: [`9bbbe93a8325c40bbe7b08d653f76236a3ab890c`](https://github.com/NixOS/nixpkgs/commit/9bbbe93a8325c40bbe7b08d653f76236a3ab890c)
 
-Are there any objections from your side?
-If not, I'd write it in a generalized fashion for openocd, with an option to swap which openocd package to use.
+Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/26279890105
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- esphome
+- esphome.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- esphome
+- esphome.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- esphome
+- esphome.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- esphome
+- esphome.dist
