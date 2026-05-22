@@ -1,12 +1,12 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] gftp: switch to GTK 3
-Date: Fri, 22 May 2026 00:03:20 +0000
-Message-ID: <522843.patch.11c1745faca6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] xzgv: drop
+Date: Fri, 22 May 2026 00:03:21 +0000
+Message-ID: <522843.patch.35d4acf531ff@nixpkgs.nixlore.dev>
 In-Reply-To: <522843@nixpkgs.nixlore.dev>
 References: <522843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522843/commits/11c1745faca631d84febd306b340923294d673ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522843/commits/35d4acf531ff0857b8d4295bd28bc7543ad8f3f5
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,48 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: codex with gpt-5.5-high
 ---
- pkgs/by-name/gf/gftp/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/xz/xzgv/package.nix | 47 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/by-name/xz/xzgv/package.nix
 
-diff --git a/pkgs/by-name/gf/gftp/package.nix b/pkgs/by-name/gf/gftp/package.nix
-index 68cf2bf9510e..1bb023756a27 100644
---- a/pkgs/by-name/gf/gftp/package.nix
-+++ b/pkgs/by-name/gf/gftp/package.nix
-@@ -5,24 +5,22 @@
-   meson,
-   ninja,
-   gettext,
+diff --git a/pkgs/by-name/xz/xzgv/package.nix b/pkgs/by-name/xz/xzgv/package.nix
+deleted file mode 100644
+index 8439c3176a9e..000000000000
+--- a/pkgs/by-name/xz/xzgv/package.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
 -  gtk2,
-+  gtk3,
-   ncurses,
-   openssl,
-   pkg-config,
-   readline,
--  nix-update-script,
--  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gftp";
--  version = "2.9.1b-unstable-2025-05-12";
-+  version = "2.9.1b-unstable-2026-03-30";
- 
-   src = fetchFromGitHub {
-     owner = "masneyb";
-     repo = "gftp";
--    rev = "48114635f7b7b1f9a5eda985021ea53b10a7a030";
--    hash = "sha256-unTsd2xX8Y71ItE3gYHoxUPgViK/xhZdx0IQYvDPaEc=";
-+    rev = "f64d27b116be1fc444e0f50ec375847b72df65f7";
-+    hash = "sha256-2CVRIrSOBi1AUoEKiyYhMmGcIIBnwMQ3EQsgBIvlXEs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
+-  libexif,
+-  pkg-config,
+-  texinfo,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xzgv";
+-  version = "0.9.2";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/xzgv/xzgv-${finalAttrs.version}.tar.gz";
+-    sha256 = "17l1xr9v07ggwga3vn0z1i4lnwjrr20rr8z1kjbw71aaijxl18i5";
+-  };
+-  nativeBuildInputs = [
+-    pkg-config
+-    texinfo
+-  ];
+-  buildInputs = [
 -    gtk2
-+    gtk3
-     ncurses
-     openssl
-     readline
+-    libexif
+-  ];
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # gcc15 build failure
+-    "-std=gnu17"
+-  ];
+-  postPatch = ''
+-    substituteInPlace config.mk \
+-      --replace /usr/local $out
+-    substituteInPlace Makefile \
+-      --replace "all: src man" "all: src man info"
+-  '';
+-  preInstall = ''
+-    mkdir -p $out/share/{app-install/desktop,applications,info,pixmaps}
+-  '';
+-  meta = {
+-    homepage = "https://sourceforge.net/projects/xzgv/";
+-    description = "Picture viewer for X with a thumbnail-based selector";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.womfoo ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "xzgv";
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 0a581bef2a4d..9a19614b67e9 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2714,6 +2714,7 @@ mapAliases {
+   xulrunner = throw "'xulrunner' has been renamed to/replaced by 'firefox-unwrapped'"; # Converted to throw 2025-10-27
+   xxgdb = throw "'xxgdb' seems inactive and doesn't compile with glibc 2.42"; # Added 2025-09-28
+   xxHash = warnAlias "'xxHash' has been renamed to 'xxhash'" xxhash; # Added 2026-02-12
++  xzgv = throw "'xzgv' has been removed, as it depended on GTK 2. Consider using 'geeqie' or 'gthumb' instead."; # Added 2026-05-22
+   yabar = throw "'yabar' has been removed as the upstream project was archived"; # Added 2025-06-10
+   yabar-unstable = throw "'yabar' has been removed as the upstream project was archived"; # Added 2025-06-10
+   yacas-gui = throw "'yacas-gui' has been removed, as it depended on qt5 webengine. Upstream is considering deprecation of the gui entirely, see https://github.com/grzegorzmazur/yacas/issues/361."; # Added 2026-02-11
