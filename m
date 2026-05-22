@@ -1,27 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyudev: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 22:40:59 +0000
-Message-ID: <523007.rc3291499147@nixpkgs.nixlore.dev>
-In-Reply-To: <523007.patch.9e3c2da29cdd@nixpkgs.nixlore.dev>
-References: <523007@nixpkgs.nixlore.dev> <523007.patch.9e3c2da29cdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-secret-manager: 2.27.0 -> 2.28.0
+Date: Fri, 22 May 2026 22:43:13 +0000
+Message-ID: <522932.c4523138061@nixpkgs.nixlore.dev>
+In-Reply-To: <522932@nixpkgs.nixlore.dev>
+References: <522932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523007#discussion_r3291499147
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522932#issuecomment-4523138061
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyudev/default.nix b/pkgs/development/python-modules/pyudev/default.nix
-> @@ -26,13 +27,14 @@ buildPythonPackage rec {
-> [...]
->  
-> +  build-system = [ setuptools ];
->    nativeCheckInputs = [
->      pytest
->      mock
->      hypothesis
->      docutils
->    ];
+@siriobalmelli wants to merge this PR.
 
-A bit of a nit, but having `nativeCheckInputs` between `build-system` and `dependencies` feels very weird. Can you move it below `doCheck`?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: siriobalmelli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
