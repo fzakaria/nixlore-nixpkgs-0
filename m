@@ -1,27 +1,27 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.unicodecsv: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 15:12:08 +0000
-Message-ID: <522859.rc3289342248@nixpkgs.nixlore.dev>
-In-Reply-To: <522859.rc3288601033@nixpkgs.nixlore.dev>
-References: <522859@nixpkgs.nixlore.dev> <522859.rc3288601033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-magic: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 15:13:08 +0000
+Message-ID: <523014.rc3289347798@nixpkgs.nixlore.dev>
+In-Reply-To: <523014.rc3289312367@nixpkgs.nixlore.dev>
+References: <523014@nixpkgs.nixlore.dev> <523014.rc3289312367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522859#discussion_r3289342248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523014#discussion_r3289347798
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unicodecsv/default.nix b/pkgs/development/python-modules/unicodecsv/default.nix
-> @@ -2,18 +2,21 @@
+> diff --git a/pkgs/development/python-modules/python-magic/default.nix b/pkgs/development/python-modules/python-magic/default.nix
+> @@ -7,17 +7,18 @@
 > [...]
->    buildPythonPackage,
->    fetchPypi,
 > +  setuptools,
 >  }:
 >  
 > -buildPythonPackage rec {
 > +buildPythonPackage (finalAttrs: {
->    version = "0.14.1";
+>    pname = "python-magic";
+>    version = "0.4.27";
+>    format = "setuptools";
 
-This version is not published to pypi and does not seem to have any significant changes. Is it still worth it?
+Damn, missed it again
