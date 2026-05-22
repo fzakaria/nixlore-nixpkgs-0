@@ -1,20 +1,27 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unicurses: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 21:53:58 +0000
-Message-ID: <522866.r4349022483@nixpkgs.nixlore.dev>
-In-Reply-To: <522866@nixpkgs.nixlore.dev>
-References: <522866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.git-url-parse: modernize and migrate to pyproject
+Date: Fri, 22 May 2026 21:55:02 +0000
+Message-ID: <522867.rc3291383503@nixpkgs.nixlore.dev>
+In-Reply-To: <522867.patch.d00c6e09404a@nixpkgs.nixlore.dev>
+References: <522867@nixpkgs.nixlore.dev> <522867.patch.d00c6e09404a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522866#pullrequestreview-4349022483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522867#discussion_r3291383503
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/git-url-parse/default.nix b/pkgs/development/python-modules/git-url-parse/default.nix
+> @@ -4,39 +4,49 @@
+> [...]
+> -    maintainers = [ ];
+> -  };
+> -}
+> +buildPythonPackage (
+> +  finalAttrs:
+> +  let
+> +    inherit (finalAttrs) version;
+> +  in
 
-Suggestion: add the changelog
-- https://github.com/unicurses/unicurses/blob/master/changelog.md
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+I dont really understand this choice over using `finalAttrs.version` directly
