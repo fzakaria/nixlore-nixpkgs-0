@@ -1,19 +1,27 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mos: 4.0.2 -> 4.2.0, drop broken update script
-Date: Fri, 22 May 2026 19:29:33 +0000
-Message-ID: <523115.r4348383409@nixpkgs.nixlore.dev>
-In-Reply-To: <523115@nixpkgs.nixlore.dev>
-References: <523115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wordpress: add new release, drop unmaintained version, upgrade packages
+Date: Fri, 22 May 2026 19:30:11 +0000
+Message-ID: <523127.c4522135225@nixpkgs.nixlore.dev>
+In-Reply-To: <523127@nixpkgs.nixlore.dev>
+References: <523127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523115#pullrequestreview-4348383409
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523127#issuecomment-4522135225
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+       Last 7 log lines:
+       > - Attribute `pkgs.wordpress_7_0` is a new package with `strictDeps` unset or set to `false`.
+       >   Please enable `strictDeps = true;` in pkgs/top-level/all-packages.nix.
+       >  (NPV-164)
+       > - Attribute `pkgs.wordpress_7_0` is a new package with `__structuredAttrs` unset or set to `false`.
+       >   Please enable `__structuredAttrs = true;` in pkgs/top-level/all-packages.nix.
+       >  (NPV-166)
+       > This PR introduces additional instances of discouraged patterns as listed above. Please fix them before merging.
+```
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dmkhitaryan <dmkhitaryan@users.noreply.github.com>
+Well great. I guess this requires the generic.nix to have `__structuredAttrs = true;`? Or do we only override 7.0?
+Adding it to generic for now.
