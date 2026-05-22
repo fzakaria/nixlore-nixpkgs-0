@@ -1,37 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mup: fix build with gcc 15
-Date: Fri, 22 May 2026 10:42:44 +0000
-Message-ID: <522819.c4517962580@nixpkgs.nixlore.dev>
-In-Reply-To: <522819@nixpkgs.nixlore.dev>
-References: <522819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-esr-bin-unwrapped: 140.10.2esr -> 140.11.0esr
+Date: Fri, 22 May 2026 10:42:47 +0000
+Message-ID: <522983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522819#issuecomment-4517962580
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522983
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#522819](https://github.com/NixOS/nixpkgs/pull/522819)
+Bot-based backport to `release-25.11`, triggered by a label in #522278.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 522819`
-Commit: [`d2eb1ebfc2b71462b3431a49fab5aa512194bb04`](https://github.com/NixOS/nixpkgs/commit/d2eb1ebfc2b71462b3431a49fab5aa512194bb04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2eb1ebfc2b71462b3431a49fab5aa512194bb04..pull/522819/head))
-Merge: [`5af8bec9abe3bdcd5b65de4fb30a8be03d403aa2`](https://github.com/NixOS/nixpkgs/commit/5af8bec9abe3bdcd5b65de4fb30a8be03d403aa2)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/26282820350
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mup
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mup
+GitHub: https://github.com/NixOS/nixpkgs/pull/522983
+base-commit: 46cc4c67a099ed2e7bdb08845cb6cc06f1b5d8bc
