@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-feature-combinations: init at 0.0.52
-Date: Fri, 22 May 2026 08:08:48 +0000
-Message-ID: <518134.merged.1779437328@nixpkgs.nixlore.dev>
-In-Reply-To: <518134@nixpkgs.nixlore.dev>
-References: <518134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages.tkdnd: init at 2.9.5
+Date: Fri, 22 May 2026 15:17:41 +0000
+Message-ID: <518225.rc3289372959@nixpkgs.nixlore.dev>
+In-Reply-To: <518225.patch.e710ac340df7@nixpkgs.nixlore.dev>
+References: <518225@nixpkgs.nixlore.dev> <518225.patch.e710ac340df7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518134
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518225#discussion_r3289372959
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5f62915def61e1ae0193ee41a6132610db916ce.
+> diff --git a/pkgs/development/tcl-modules/by-name/tk/tkdnd/package.nix b/pkgs/development/tcl-modules/by-name/tk/tkdnd/package.nix
+
+Since #512443 we can use the finalAttrs pattern
