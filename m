@@ -1,17 +1,17 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "xmnlz" <xmnlz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmscon: 9.3.5 -> 10.0.0, nixos/kmscon: RFC42 treatment
-Date: Fri, 22 May 2026 07:16:26 +0000
-Message-ID: <520693.r4343366237@nixpkgs.nixlore.dev>
-In-Reply-To: <520693@nixpkgs.nixlore.dev>
-References: <520693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anytype: 0.54.11 -> 0.55.5
+Date: Fri, 22 May 2026 10:35:21 +0000
+Message-ID: <520906.r4344715093@nixpkgs.nixlore.dev>
+In-Reply-To: <520906@nixpkgs.nixlore.dev>
+References: <520906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520693#pullrequestreview-4343366237
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520906#pullrequestreview-4344715093
+X-GitHub-Login: xmnlz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bokicoder <bokicoder@users.noreply.github.com>
+Reviewed-by: xmnlz <xmnlz@users.noreply.github.com>
