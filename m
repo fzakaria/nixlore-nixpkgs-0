@@ -1,51 +1,32 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "tembleking" <tembleking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: add simple-container, nixos/release{,-small}: add nixosTests.simple-container
-Date: Fri, 22 May 2026 08:40:06 +0000
-Message-ID: <522886.rc3287083708@nixpkgs.nixlore.dev>
-In-Reply-To: <522886.rc3285395646@nixpkgs.nixlore.dev>
-References: <522886@nixpkgs.nixlore.dev> <522886.rc3285395646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hypothesis-graphql: init at 0.12.0
+Date: Fri, 22 May 2026 08:40:21 +0000
+Message-ID: <522955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522886#discussion_r3287083708
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522955
+X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/simple-container.nix b/nixos/tests/simple-container.nix
-> @@ -0,0 +1,11 @@
-> [...]
-> +  name = "simple-container";
-> +
-> +  containers.machine = { };
-> +
-> +  testScript = ''
-> +    start_all()
-> +    machine.wait_for_unit("multi-user.target")
-> +    machine.shutdown()
+Adds the `hypothesis-graphql` Python library at 0.12.0. Property-based testing helpers for GraphQL, built on top of Hypothesis. Required as a transitive dependency for an upcoming `schemathesis` packaging effort.
 
-```
-$ nix-build -A nixosTests.simple-container
-...
-kill NspawnMachine (pid 18)
-Error during cleanup of machine:
-error: Cannot build '/nix/store/pz9fr7h9r31lccih23rynrzvw62rmn3p-vm-test-run-simple-container.drv'.
-```
+<https://github.com/Stranger6667/hypothesis-graphql>
 
-Lol, that error message is not very helpful: https://github.com/NixOS/nixpkgs/pull/509687#issuecomment-4516939435.
+###### Things done
 
-Here's the actual exception backtrace:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For new packages: Added a release notes entry if relevant
+- [x] Tested, as applicable:
+  - [x] `nix-build`
+- [x] Tested basic functionality
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
 
-```
-kill NspawnMachine (pid 18)
-Traceback (most recent call last):
-  File "/nix/store/vmpkqdbjfr6pzx6cic7vfrwjcrgnfj1p-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/driver.py", line 285, in __exit__
-    machine.release()
-    ~~~~~~~~~~~~~~~^^
-  File "/nix/store/vmpkqdbjfr6pzx6cic7vfrwjcrgnfj1p-nixos-test-driver-1.1/lib/python3.13/site-packages/test_driver/machine/__init__.py", line 1496, in release
-    assert self.process is not None
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
-```
-
-Fixed in https://github.com/NixOS/nixpkgs/pull/522954
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/522955
+base-commit: 1f5a62ea007185cc75f0596668d6824a052f06ed
