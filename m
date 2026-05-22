@@ -1,44 +1,74 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] minimal-bootstrap: trim bash-static output
-Date: Fri, 22 May 2026 02:57:04 +0000
-Message-ID: <522894.patch.338f91240fc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] minimal-bootstrap: trim binutils-static output
+Date: Fri, 22 May 2026 02:57:05 +0000
+Message-ID: <522894.patch.ffe5913f5677@nixpkgs.nixlore.dev>
 In-Reply-To: <522894@nixpkgs.nixlore.dev>
 References: <522894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894/commits/338f91240fc29826aa672597e2d7e312155f1369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894/commits/ffe5913f5677ae84c08f95d886592375af323172
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable NLS and remove installed documentation from the static bash used in stage0. The bootstrap path keeps bash and the sh symlink only.
+Drop unused installed libraries and headers, avoid building unused gprof/libctf components, and replace duplicate target-prefixed tools with symlinks while keeping the conventional paths available.
 
 Size impact against upstream/staging:
 
-- bash-static closure: 9.643 MiB -> 1.333 MiB (-8.310 MiB)
+- binutils-static closure: 42.482 MiB -> 21.093 MiB (-21.389 MiB)
 
 Assisted-by: codex with gpt-5.5-high
 ---
- pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../minimal-bootstrap/binutils/static.nix     | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix
-index 742379b94603..31ec4ebc5836 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/bash/static.nix
-@@ -63,6 +63,7 @@ bash.runCommand "${pname}-${version}"
-       --host=${hostPlatform.config} \
-       --without-bash-malloc \
-       --disable-dependency-tracking \
-+      --disable-nls \
-       --enable-static-link \
-       CC=musl-gcc
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
+index 90e2eb8126ea..6461f6523c0b 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
+@@ -46,6 +46,8 @@ let
+     "--enable-deterministic-archives"
+     # depends on bison
+     "--disable-gprofng"
++    # unused downstream
++    "--disable-gprof"
  
-@@ -72,5 +73,6 @@ bash.runCommand "${pname}-${version}"
-     # Install
-     make -j $NIX_BUILD_CORES install-strip
-     rm $out/bin/bashbug
-+    rm -rf $out/share
-     ln -s $out/bin/bash $out/bin/sh
+     # Turn on --enable-new-dtags by default to make the linker set
+     # RUNPATH instead of RPATH on binaries.  This is important because
+@@ -57,6 +59,8 @@ let
+     # path to force users to declare their use of these libraries.
+     "--with-lib-path=:"
+     "--disable-gold"
++    # unused in the bootstrap path and removed from the output
++    "--disable-libctf"
+     "--disable-plugins"
+   ];
+ in
+@@ -83,6 +87,7 @@ bash.runCommand "${pname}-${version}"
+       result:
+       bash.runCommand "${pname}-get-version-${version}" { } ''
+         ${result}/bin/ld --version
++        ${result}/${hostPlatform.config}/bin/ld --version
+         mkdir $out
+       '';
+   }
+@@ -106,5 +111,17 @@ bash.runCommand "${pname}-${version}"
+ 
+     # gprof/addr2line/elfedit + man pages are unused downstream.
+     rm -f $out/bin/gprof $out/bin/addr2line $out/bin/elfedit
+-    rm -rf $out/share/info $out/share/man
++    rm -rf $out/include $out/lib $out/share
++
++    # The target-prefixed tools duplicate the unprefixed tools byte-for-byte.
++    # Keep the conventional target-prefixed paths, but make them symlinks.
++    targetBin=$out/${hostPlatform.config}/bin
++    if [ -d "$targetBin" ]; then
++      for tool in ar as ld ld.bfd nm objcopy objdump ranlib readelf strip; do
++        if [ -e "$targetBin/$tool" ] && cmp -s "$out/bin/$tool" "$targetBin/$tool"; then
++          rm "$targetBin/$tool"
++          ln -s ../../bin/$tool "$targetBin/$tool"
++        fi
++      done
++    fi
    ''
