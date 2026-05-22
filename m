@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poutine: 1.1.4 -> 1.1.5
-Date: Fri, 22 May 2026 17:14:18 +0000
-Message-ID: <523073.merged.1779470058@nixpkgs.nixlore.dev>
-In-Reply-To: <523073@nixpkgs.nixlore.dev>
-References: <523073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] mautrix-signal: 26.04 -> 26.05
+Date: Fri, 22 May 2026 17:15:02 +0000
+Message-ID: <523089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523089
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d3c41ce17d153b1eb338524124633021b387d1.
+Bot-based backport to `release-25.11`, triggered by a label in #521518.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523089
+base-commit: b77b3de8775677f84492abe84635f87b0e153f0f
