@@ -1,10 +1,12 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gnat16Packages.{gprbuild{,-boot},gnatcoll-core}: fix build
-Date: Fri, 22 May 2026 17:37:59 +0000
-Message-ID: <523094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gnat16Packages.gprbuild{,-boot}: fix build
+Date: Fri, 22 May 2026 17:38:00 +0000
+Message-ID: <523094.patch.41b2d014496c@nixpkgs.nixlore.dev>
+In-Reply-To: <523094@nixpkgs.nixlore.dev>
+References: <523094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523094/commits/41b2d014496ce39e98cc90f20c940875b7ad2632
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/AdaCore/gprbuild/commit/6421e350274b3018a26bd058b1c90d033b053f71
 https://github.com/AdaCore/gprbuild/commit/6b6be939d69d534beb7faca17664d7a1ffa9c81e
-https://github.com/AdaCore/gnatcoll-core/commit/b266466e0a05b30615ec43d72782c345470455b9
 
 Hydra: https://hydra.nixos.org/build/329281640
-ZHF: https://github.com/NixOS/nixpkgs/issues/516381
-
-There's also a bump to 26.0.0 in the works (https://github.com/NixOS/nixpkgs/pull/521558), but it seems to be stuck at the moment.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `gnat16Packages.{gprbuild{,-boot},gnatcoll-core}`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523094
-base-commit: 80c779612fba540a957fdceb0314f1672f8116f2
+ pkgs/development/ada-modules/gprbuild/boot.nix    | 15 +++++++++++++++
+ pkgs/development/ada-modules/gprbuild/default.nix | 12 +++++++-----
+ 2 files changed, 22 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/ada-modules/gprbuild/boot.nix b/pkgs/development/ada-modules/gprbuild/boot.nix
+index 3ba3c4e52daa..0f8227d50d35 100644
+--- a/pkgs/development/ada-modules/gprbuild/boot.nix
++++ b/pkgs/development/ada-modules/gprbuild/boot.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch2,
+   gnat,
+   which,
+   xmlada, # for src
+@@ -36,6 +37,20 @@ stdenv.mkDerivation {
+     which
+   ];
+ 
++  # Fix compilation with GNAT 16
++  patches = lib.optionals (lib.versionAtLeast gnat.version "16") [
++    # gpr-compilation-process.adb:44:29: error: operator for type "String" is not declared in "Env_Maps"
++    (fetchpatch2 {
++      url = "https://github.com/AdaCore/gprbuild/commit/6421e350274b3018a26bd058b1c90d033b053f71.patch?full_index=1";
++      hash = "sha256-u9bmr8abmthlyHoeqW5nS2CnaxXmbx6WVwhemxVtw+0=";
++    })
++    # gpr-compilation-protocol.adb:981:13: error: "time_t" is undefined
++    (fetchpatch2 {
++      url = "https://github.com/AdaCore/gprbuild/commit/6b6be939d69d534beb7faca17664d7a1ffa9c81e.patch?full_index=1";
++      hash = "sha256-YUjBvA4bBsrCB46o5WVHOZR6qOf2bkMg+A9qlystDbc=";
++    })
++  ];
++
+   postPatch = ''
+     # The Makefile uses gprbuild to build gprbuild which
+     # we can't do at this point, delete it to prevent the
+diff --git a/pkgs/development/ada-modules/gprbuild/default.nix b/pkgs/development/ada-modules/gprbuild/default.nix
+index c8d530466ca7..b722f012d431 100644
+--- a/pkgs/development/ada-modules/gprbuild/default.nix
++++ b/pkgs/development/ada-modules/gprbuild/default.nix
+@@ -47,11 +47,13 @@ stdenv.mkDerivation {
+     NIX_LDFLAGS = "-headerpad_max_install_names";
+   };
+ 
+-  # Fixes gprbuild being linked statically always. Based on the AUR's patch:
+-  # https://aur.archlinux.org/cgit/aur.git/plain/0001-Makefile-build-relocatable-instead-of-static-binary.patch?h=gprbuild&id=bac524c76cd59c68fb91ef4dfcbe427357b9f850
+-  patches = lib.optionals (!stdenv.hostPlatform.isStatic) [
+-    ./gprbuild-relocatable-build.patch
+-  ];
++  patches =
++    gprbuild-boot.patches
++    # Fixes gprbuild being linked statically always. Based on the AUR's patch:
++    # https://aur.archlinux.org/cgit/aur.git/plain/0001-Makefile-build-relocatable-instead-of-static-binary.patch?h=gprbuild&id=bac524c76cd59c68fb91ef4dfcbe427357b9f850
++    ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
++      ./gprbuild-relocatable-build.patch
++    ];
+ 
+   buildFlags = [
+     "all"
