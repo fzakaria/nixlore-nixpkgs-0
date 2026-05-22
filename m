@@ -1,46 +1,30 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pygdbmi: use finalAttrs
-Date: Fri, 22 May 2026 12:37:28 +0000
-Message-ID: <523011.patch.f236a15562c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pygdbmi: add changelog
+Date: Fri, 22 May 2026 12:37:29 +0000
+Message-ID: <523011.patch.29bbe141ea78@nixpkgs.nixlore.dev>
 In-Reply-To: <523011@nixpkgs.nixlore.dev>
 References: <523011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523011/commits/f236a15562c0d74f231a6056496e510502f8c220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523011/commits/29bbe141ea781efacad7218b7c2a0f1158e8eaa2
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygdbmi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pygdbmi/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pygdbmi/default.nix b/pkgs/development/python-modules/pygdbmi/default.nix
-index b9d8b4fe4eeb..25c7ac21385a 100644
+index 25c7ac21385a..4796bd67d042 100644
 --- a/pkgs/development/python-modules/pygdbmi/default.nix
 +++ b/pkgs/development/python-modules/pygdbmi/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pygdbmi";
-   version = "0.11.0.0";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "cs01";
-     repo = "pygdbmi";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-JqEDN8Pg/JttyYQbwkxKkLYuxVnvV45VlClD23eaYyc=";
-   };
- 
-@@ -42,4 +42,4 @@ buildPythonPackage rec {
+@@ -39,6 +39,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Parse gdb machine interface output with Python";
+     homepage = "https://github.com/cs01/pygdbmi";
++    changelog = "https://github.com/cs01/pygdbmi/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.mit;
      maintainers = [ lib.maintainers.mic92 ];
    };
--}
-+})
