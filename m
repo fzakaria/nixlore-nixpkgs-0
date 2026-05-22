@@ -1,68 +1,44 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyudev: migrate to pyproject
-Date: Fri, 22 May 2026 12:36:46 +0000
-Message-ID: <523007.patch.2508c38ed56b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyudev: use finalAttrs
+Date: Fri, 22 May 2026 12:36:47 +0000
+Message-ID: <523007.patch.61fc9d6c92c6@nixpkgs.nixlore.dev>
 In-Reply-To: <523007@nixpkgs.nixlore.dev>
 References: <523007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523007/commits/2508c38ed56bd4b6712dfadd3dcc19a4802d7b35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523007/commits/61fc9d6c92c6c05ac611694925edf154861439d5
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyudev/default.nix         | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pyudev/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyudev/default.nix b/pkgs/development/python-modules/pyudev/default.nix
-index 267d8040c762..eabf1f575257 100644
+index eabf1f575257..6bae57ad7346 100644
 --- a/pkgs/development/python-modules/pyudev/default.nix
 +++ b/pkgs/development/python-modules/pyudev/default.nix
-@@ -9,12 +9,13 @@
-   hypothesis,
-   docutils,
-   stdenvNoCC,
-+  setuptools,
+@@ -12,13 +12,13 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pyudev";
    version = "0.24.4";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
-@@ -26,13 +27,9 @@ buildPythonPackage rec {
-       --replace "find_library(name)" "'${lib.getLib udev}/lib/libudev.so'"
-   '';
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-54i7mDcAsahO/C6IhisKUa8qmV1bhryZl1RlBc97Nrw=";
+   };
  
--  nativeCheckInputs = [
--    pytest
--    mock
--    hypothesis
--    docutils
--  ];
--  propagatedBuildInputs = [ six ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ six ];
- 
-   checkPhase = ''
-     py.test
-@@ -42,6 +39,13 @@ buildPythonPackage rec {
-   # https://github.com/pyudev/pyudev/issues/187
-   doCheck = false;
- 
-+  nativeCheckInputs = [
-+    pytest
-+    mock
-+    hypothesis
-+    docutils
-+  ];
-+
-   meta = {
-     homepage = "https://pyudev.readthedocs.org/";
-     description = "Pure Python libudev binding";
+@@ -52,4 +52,4 @@ buildPythonPackage rec {
+     license = lib.licenses.lgpl21Plus;
+     maintainers = with lib.maintainers; [ frogamic ];
+   };
+-}
++})
