@@ -1,55 +1,66 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] home-assistant: 2026.5.3 -> 2026.5.4
-Date: Fri, 22 May 2026 17:55:07 +0000
-Message-ID: <523097@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] python3Packages.aiolyric: 2.1.0 -> 2.1.1
+Date: Fri, 22 May 2026 17:55:08 +0000
+Message-ID: <523097.patch.3821e9e8bc1c@nixpkgs.nixlore.dev>
+In-Reply-To: <523097@nixpkgs.nixlore.dev>
+References: <523097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523097/commits/3821e9e8bc1cace1569c0f3015393536bbd62484
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2026.5.3...2026.5.4
+Diff: https://github.com/timmo001/aiolyric/compare/2.1.0...2.1.1
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.5.4
-
-closes https://github.com/NixOS/nixpkgs/pull/522206
-closes https://github.com/NixOS/nixpkgs/pull/520217
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/timmo001/aiolyric/releases/tag/2.1.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523097
-base-commit: 19942a940b16e7e7285e3cf58f09fa1aeb2f90cd
+ .../development/python-modules/aiolyric/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiolyric/default.nix b/pkgs/development/python-modules/aiolyric/default.nix
+index 316e1f3aed84..df2a318f6ac2 100644
+--- a/pkgs/development/python-modules/aiolyric/default.nix
++++ b/pkgs/development/python-modules/aiolyric/default.nix
+@@ -4,7 +4,7 @@
+   aioresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  incremental,
++  packaging,
+   pytest-asyncio,
+   pytestCheckHook,
+   setuptools,
+@@ -12,24 +12,27 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiolyric";
+-  version = "2.1.0";
++  version = "2.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "timmo001";
+     repo = "aiolyric";
+     tag = finalAttrs.version;
+-    hash = "sha256-kLsq1pBRWz49DZgX47k132OipDcfn+kby6/GYDL3pPc=";
++    hash = "sha256-+OYMe63sX5TtvJpNn6dzvnephlhS/MyFXmUerYZqF5A=";
+   };
+ 
+   build-system = [
+-    incremental
+     setuptools
+   ];
+ 
++  pythonRelaxDeps = [
++    "packaging"
++  ];
++
+   dependencies = [
+     aiohttp
+-    incremental
++    packaging
+   ];
+ 
+   nativeCheckInputs = [
