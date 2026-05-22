@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.toml: modernize and migrate to pyproject
-Date: Fri, 22 May 2026 13:55:46 +0000
-Message-ID: <523009.closed.1779458146@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2026 13:55:48 +0000
+Message-ID: <523009.reopened.1779458148@nixpkgs.nixlore.dev>
 In-Reply-To: <523009@nixpkgs.nixlore.dev>
 References: <523009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
