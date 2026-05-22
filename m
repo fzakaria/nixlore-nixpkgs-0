@@ -1,52 +1,53 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Else, Someone" <else@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.tensorrt: mark insecure
-Date: Fri, 22 May 2026 20:46:58 +0000
-Message-ID: <523147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.tensorrt: mark insecure
+Date: Fri, 22 May 2026 20:46:59 +0000
+Message-ID: <523147.patch.b0015daf6f63@nixpkgs.nixlore.dev>
+In-Reply-To: <523147@nixpkgs.nixlore.dev>
+References: <523147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523147/commits/b0015daf6f63118f98ef4bd287ed6bb66efe3f96
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RE: https://github.com/NixOS/nixpkgs/issues/522570
-
-## Things done
-
-Marking insecure. Bumping the package some time later, not a priority for the @NixOS/cuda-maintainers Team
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523147
-base-commit: d6884debd31187ee70acb51e6806c4fb3f497a0e
+ pkgs/development/cuda-modules/packages/tensorrt.nix | 8 +++++++-
+ pkgs/top-level/release-cuda.nix                     | 3 +++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt.nix b/pkgs/development/cuda-modules/packages/tensorrt.nix
+index 4bb18b625afc..db14dfca9a06 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt.nix
+@@ -200,8 +200,14 @@ buildRedist (
+       # the redistributables do. As such, we need to specify downloadPage manually.
+       downloadPage = "https://developer.nvidia.com/downloads/compute/machine-learning/tensorrt";
+       changelog = "https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes.html#release-notes";
+-
+       license = _cuda.lib.licenses.tensorrt;
++
++      knownVulnerabilities =
++        # https://github.com/NixOS/nixpkgs/issues/522570
++        # https://nvidia.custhelp.com/app/answers/detail/a_id/5836
++        lib.optionals (lib.versionOlder finalAttrs.version "10.16.1") [
++          "CVE-2026-24188: OOB write"
++        ];
+     };
+   }
+ )
+diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+index f127fea62d18..b7111fedb63e 100644
+--- a/pkgs/top-level/release-cuda.nix
++++ b/pkgs/top-level/release-cuda.nix
+@@ -25,6 +25,9 @@ in
+   nixpkgsArgs ? {
+     config = {
+       allowUnfreePredicate = cudaLib.allowUnfreeCudaPredicate;
++      # [CVE-2026-24188](https://github.com/NixOS/nixpkgs/issues/522570):
++      # OOB write
++      allowInsecurePredicate = p: lib.getName p == "tensorrt";
+       "${variant}Support" = true;
+       inHydra = true;
+ 
