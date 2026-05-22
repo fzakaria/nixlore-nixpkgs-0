@@ -1,19 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello: fix translations on FreeBSD
-Date: Fri, 22 May 2026 17:22:29 +0000
-Message-ID: <523088.r4347563712@nixpkgs.nixlore.dev>
-In-Reply-To: <523088@nixpkgs.nixlore.dev>
-References: <523088@nixpkgs.nixlore.dev>
+Subject: Re: nixos/udev, nixos/stage-1: `hardware.firmwareCompression` and `boot.initrd.compressor` should default based on actual kernel capabilities, not just version
+Date: Fri, 22 May 2026 17:24:05 +0000
+Message-ID: <523074.c4521136609@nixpkgs.nixlore.dev>
+In-Reply-To: <523074@nixpkgs.nixlore.dev>
+References: <523074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523088#pullrequestreview-4347563712
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523074#issuecomment-4521136609
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: stv0g <stv0g@users.noreply.github.com>
+I'd search for open PRs about the subject if I were you, just in case. But I am not aware of any existing work to improve this, no.
