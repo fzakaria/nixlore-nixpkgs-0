@@ -1,15 +1,15 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "Ben9986" <Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpi-imager: 2.0.6 -> 2.0.8
-Date: Fri, 22 May 2026 11:06:20 +0000
-Message-ID: <517346.closed.1779447980@nixpkgs.nixlore.dev>
-In-Reply-To: <517346@nixpkgs.nixlore.dev>
-References: <517346@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sapling_0.2.20250521-115337+25ed6ac4_?= =?utf-8?q?=E2=86=92_0.2.20260317-201835+0234c21f?=
+Date: Fri, 22 May 2026 17:15:17 +0000
+Message-ID: <517335.c4521050332@nixpkgs.nixlore.dev>
+In-Reply-To: <517335@nixpkgs.nixlore.dev>
+References: <517335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517346
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517335#issuecomment-4521050332
+X-GitHub-Login: Ben9986
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maintainer tag: @pbar1 @thoughtpolice @shikanime
