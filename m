@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circumflex: 4.1 -> 4.1.1
-Date: Fri, 22 May 2026 08:19:54 +0000
-Message-ID: <522947.patch.68c898600f5d@nixpkgs.nixlore.dev>
-In-Reply-To: <522947@nixpkgs.nixlore.dev>
-References: <522947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extension-update: skip Marketplace validation-failed versions
+Date: Fri, 22 May 2026 08:21:40 +0000
+Message-ID: <522775.merged.1779438100@nixpkgs.nixlore.dev>
+In-Reply-To: <522775@nixpkgs.nixlore.dev>
+References: <522775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522947/commits/68c898600f5d6e6dbb7ad428c110fec02f886a7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522775
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/circumflex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ci/circumflex/package.nix b/pkgs/by-name/ci/circumflex/package.nix
-index 730f37dca274..91da5cabb9bb 100644
---- a/pkgs/by-name/ci/circumflex/package.nix
-+++ b/pkgs/by-name/ci/circumflex/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "circumflex";
--  version = "4.1";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "bensadeh";
-     repo = "circumflex";
-     tag = finalAttrs.version;
--    hash = "sha256-JJgLRRE0Fh/oaZLZo0hLCfwUHJXBvXXfTNdmQMNUM7A=";
-+    hash = "sha256-2eCxk5FynwKt0T9cseesre+dumy5K5uZZAt++R+aTxw=";
-   };
- 
-   vendorHash = "sha256-in6yPiT/SqRaw6hFF2gCmBwGcJ315Qej3HuM7TF5MaE=";
+Merged into master as 42f2ea7e66ea5090b095bd1be1fac8df960331c2.
