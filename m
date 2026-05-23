@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2026.4.1 -> 2026.4.2
-Date: Fri, 22 May 2026 23:55:20 +0000
-Message-ID: <522411.merged.1779494120@nixpkgs.nixlore.dev>
-In-Reply-To: <522411@nixpkgs.nixlore.dev>
-References: <522411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deezer-desktop: 7.1.190 -> 7.1.200
+Date: Sat, 23 May 2026 03:12:51 +0000
+Message-ID: <522504.merged.1779505971@nixpkgs.nixlore.dev>
+In-Reply-To: <522504@nixpkgs.nixlore.dev>
+References: <522504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522411
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522504
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb76d40b3f8155dc88d76f32041f6d220a82bcdd.
+Merged into master as a4745de3fc54e076922ef2ecee671e1972937480.
