@@ -1,48 +1,57 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom Oostveen" <tomoostveen.06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] github-desktop: 3.5.8 -> 3.5.10, fix updateScript
-Date: Sat, 23 May 2026 19:39:23 +0000
-Message-ID: <523449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] github-desktop: update with nix-update --custom-dep
+Date: Sat, 23 May 2026 19:39:24 +0000
+Message-ID: <523449.patch.3a709ae57328@nixpkgs.nixlore.dev>
+In-Reply-To: <523449@nixpkgs.nixlore.dev>
+References: <523449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523449/commits/3a709ae573287ff846b98a3236bd5e7b6a7836cb
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523449
-base-commit: 6345709f956a847e7b5872595dfb2297247a92c4
+ pkgs/by-name/gi/github-desktop/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
+index 9d08e9e35d65..d28c0abee563 100644
+--- a/pkgs/by-name/gi/github-desktop/package.nix
++++ b/pkgs/by-name/gi/github-desktop/package.nix
+@@ -24,7 +24,6 @@
+   libsecret,
+   curl,
+ 
+-  _experimental-update-script-combinators,
+   nix-update-script,
+ }:
+ 
+@@ -182,16 +181,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     inherit (finalAttrs) cacheRoot cacheApp;
+-    updateScript = _experimental-update-script-combinators.sequence [
+-      (nix-update-script {
+-        extraArgs = [
+-          "--version-regex"
+-          ''^release-(\d\.\d\.\d)$''
+-        ];
+-      })
+-      # TODO: in the future, use `nix-update --custom-dep`.
+-      ./update-yarn-caches.sh
+-    ];
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        ''^release-(\d+\.\d+\.\d+)$''
++        "--custom-dep"
++        "cacheRoot"
++        "--custom-dep"
++        "cacheApp"
++      ];
++    };
+   };
+ 
+   meta = {
