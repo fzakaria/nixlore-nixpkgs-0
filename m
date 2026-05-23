@@ -1,15 +1,15 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pdf-parser: 0.7.10 -> 0.7.14
-Date: Sat, 23 May 2026 15:24:25 +0000
-Message-ID: <521280.c4525795159@nixpkgs.nixlore.dev>
-In-Reply-To: <521280@nixpkgs.nixlore.dev>
-References: <521280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] boringssl: 0.20260413.0 -> 0.20260508.0
+Date: Sat, 23 May 2026 15:57:13 +0000
+Message-ID: <521246.merged.1779551833@nixpkgs.nixlore.dev>
+In-Reply-To: <521246@nixpkgs.nixlore.dev>
+References: <521246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521280#issuecomment-4525795159
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521246
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @cbrxyz. Sorry, I'm not actively using nixpkgs and I won't be able to test and review your change. Is it possible to remove me from the maintainers list of the package ?
+Merged into release-25.11 as 2c1a6bd414f00c07ec77a52506ca6568765f747f.
