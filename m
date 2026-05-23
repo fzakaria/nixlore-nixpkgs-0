@@ -1,8 +1,8 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcdreforged: fix build
-Date: Sat, 23 May 2026 10:44:14 +0000
-Message-ID: <504572.closed.1779533054@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 10:44:19 +0000
+Message-ID: <504572.reopened.1779533059@nixpkgs.nixlore.dev>
 In-Reply-To: <504572@nixpkgs.nixlore.dev>
 References: <504572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
