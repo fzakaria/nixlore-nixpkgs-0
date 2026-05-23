@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] switch-to-configuration-ng: harden user-unit migration second pass
-Date: Sat, 23 May 2026 10:59:32 +0000
-Message-ID: <517768.rc3292614466@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 11:55:49 +0000
+Message-ID: <517768.rc3292720032@nixpkgs.nixlore.dev>
 In-Reply-To: <517768.rc3289783908@nixpkgs.nixlore.dev>
 References: <517768@nixpkgs.nixlore.dev> <517768.rc3289783908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517768#discussion_r3292614466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517768#discussion_r3292720032
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          unitConfig.ConditionUser = "!@system";
 > +        unitConfig.DefaultDependencies = false;
 
-Makes sense to me, thanks :+1:
+And apologies, I'm very sorry for the confusion on my end here!
