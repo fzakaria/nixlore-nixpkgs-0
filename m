@@ -1,27 +1,25 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mysql-shell_9: fix build with libc++ 21
-Date: Sat, 23 May 2026 09:01:02 +0000
-Message-ID: <523285.patch.8f85bca57f03@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mysql-shell-innovation: fix build with libc++ 21
+Date: Sat, 23 May 2026 09:01:03 +0000
+Message-ID: <523285.patch.5c8553d66bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <523285@nixpkgs.nixlore.dev>
 References: <523285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523285/commits/8f85bca57f03cecd3a62db383e89fc17e0d23b0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523285/commits/5c8553d66bb2463a362e4c73daf62a691dfa7c81
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/mysql-shell/9.nix      |  4 ++++
- .../mysql-shell/mysql-server-libcxx-21.patch  | 22 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/tools/mysql-shell/mysql-server-libcxx-21.patch
+ pkgs/development/tools/mysql-shell/innovation.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/tools/mysql-shell/9.nix b/pkgs/development/tools/mysql-shell/9.nix
-index e530484240e1..54ec76ca3c3b 100644
---- a/pkgs/development/tools/mysql-shell/9.nix
-+++ b/pkgs/development/tools/mysql-shell/9.nix
+diff --git a/pkgs/development/tools/mysql-shell/innovation.nix b/pkgs/development/tools/mysql-shell/innovation.nix
+index b02599bfc9f6..0417d36a1527 100644
+--- a/pkgs/development/tools/mysql-shell/innovation.nix
++++ b/pkgs/development/tools/mysql-shell/innovation.nix
 @@ -73,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
      substituteInPlace ../mysql/cmake/os/Darwin.cmake --replace-fail /usr/bin/libtool libtool
  
@@ -32,32 +30,4 @@ index e530484240e1..54ec76ca3c3b 100644
 +    ''}
    '';
  
-   strictDeps = true;
-diff --git a/pkgs/development/tools/mysql-shell/mysql-server-libcxx-21.patch b/pkgs/development/tools/mysql-shell/mysql-server-libcxx-21.patch
-new file mode 100644
-index 000000000000..ffdd259582e6
---- /dev/null
-+++ b/pkgs/development/tools/mysql-shell/mysql-server-libcxx-21.patch
-@@ -0,0 +1,22 @@
-+diff --git a/mysql/libs/mysql/gtid/tag_plain.h b/mysql/libs/mysql/gtid/tag_plain.h
-+index 4703a5b0d6e..914c6a4b777 100644
-+--- a/mysql/libs/mysql/gtid/tag_plain.h
-++++ b/mysql/libs/mysql/gtid/tag_plain.h
-+@@ -28,6 +28,7 @@
-+ #include <cstring>
-+ #include <memory>
-+ #include <string>
-++#include <type_traits>
-+ 
-+ #include "mysql/gtid/gtid_constants.h"  // tag_max_length
-+ 
-+@@ -80,7 +81,8 @@ struct Tag_plain {
-+   unsigned char m_data[tag_max_length + 1];
-+ };
-+ 
-+-static_assert(std::is_trivial_v<Tag_plain>);
-++static_assert(std::is_trivially_copyable_v<Tag_plain>);
-++static_assert(std::is_trivially_default_constructible_v<Tag_plain>);
-+ static_assert(std::is_standard_layout_v<Tag_plain>);
-+ 
-+ }  // namespace mysql::gtid
+   nativeBuildInputs = [
