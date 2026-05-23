@@ -1,29 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.02.11 -> 2026.05.03
-Date: Sat, 23 May 2026 21:57:22 +0000
-Message-ID: <523191.c4526628927@nixpkgs.nixlore.dev>
-In-Reply-To: <523191@nixpkgs.nixlore.dev>
-References: <523191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ivpn-service: support quantum resistance
+Date: Sat, 23 May 2026 21:59:15 +0000
+Message-ID: <523461.c4526632444@nixpkgs.nixlore.dev>
+In-Reply-To: <523461@nixpkgs.nixlore.dev>
+References: <523461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191#issuecomment-4526628927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523461#issuecomment-4526632444
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShyAssassin wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ShyAssassin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ShyAssassin is a maintainer of all touched packages on the release-25.11 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 523461`
+Commit: [`a557cbe75fd6b8ef6689c7ae51adaa53fed86fec`](https://github.com/NixOS/nixpkgs/commit/a557cbe75fd6b8ef6689c7ae51adaa53fed86fec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a557cbe75fd6b8ef6689c7ae51adaa53fed86fec..pull/523461/head))
+Merge: [`b5cfc75c3eb541d5783a06df825e60b8c47ce620`](https://github.com/NixOS/nixpkgs/commit/b5cfc75c3eb541d5783a06df825e60b8c47ce620)
+
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/26344519150
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ivpn-service
+- ivpn-ui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ivpn-service
