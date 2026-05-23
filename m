@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.9.0 -> 2.10.0
-Date: Sat, 23 May 2026 16:01:12 +0000
-Message-ID: <523399.patch.9e53871e4d3f@nixpkgs.nixlore.dev>
-In-Reply-To: <523399@nixpkgs.nixlore.dev>
-References: <523399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rgx: 0.12.1 -> 0.12.3
+Date: Sat, 23 May 2026 16:01:58 +0000
+Message-ID: <523388.c4525879059@nixpkgs.nixlore.dev>
+In-Reply-To: <523388@nixpkgs.nixlore.dev>
+References: <523388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523399/commits/9e53871e4d3f0e5de213afd52b1f624f000d0ea9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523388#issuecomment-4525879059
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 4a310208a8ae..5476e70d977e 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.9.0";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-lJduUoD/bw4cAvk30fmYWsQznAFQOnUiVzIubuN7/Mk=";
-+    hash = "sha256-/e/NpyfcrHsgMf8tJ8VgUyCOrdfAaRH0/+kUqItd1+s=";
-   };
- 
--  npmDepsHash = "sha256-CxAPb5MXc6auF219Rg0ocfijSY59j7R9lXeFhFglTPI=";
-+  npmDepsHash = "sha256-RvIjGXhjNqxey3zhACGj7Zd0dnmLb1IqIg/PnfEdjz0=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523388`
+Commit: [`35ece55f915cad75fa0aa5dbe1e760551bf98ca5`](https://github.com/NixOS/nixpkgs/commit/35ece55f915cad75fa0aa5dbe1e760551bf98ca5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35ece55f915cad75fa0aa5dbe1e760551bf98ca5..pull/523388/head))
+Merge: [`025ea3be52fe30499120749141fbcf27653d7d00`](https://github.com/NixOS/nixpkgs/commit/025ea3be52fe30499120749141fbcf27653d7d00)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/26337003709
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rgx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rgx
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rgx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rgx
