@@ -1,17 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiesel: init at 0.2.0
-Date: Sat, 23 May 2026 08:08:44 +0000
-Message-ID: <521655.r4350217841@nixpkgs.nixlore.dev>
-In-Reply-To: <521655@nixpkgs.nixlore.dev>
-References: <521655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_25: 25.0.13 -> 25.0.16
+Date: Sat, 23 May 2026 10:17:51 +0000
+Message-ID: <521615.c4525039424@nixpkgs.nixlore.dev>
+In-Reply-To: <521615@nixpkgs.nixlore.dev>
+References: <521615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521655#pullrequestreview-4350217841
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521615#issuecomment-4525039424
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+@ofborg test docker_25
