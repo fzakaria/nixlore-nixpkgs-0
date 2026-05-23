@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] cargo-codspeed: 4.6.0 -> 4.7.0
-Date: Sat, 23 May 2026 23:01:05 +0000
-Message-ID: <523480.patch.8487ffb9d799@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] orbiton: 2.74.0 -> 2.74.2
+Date: Sat, 23 May 2026 23:01:06 +0000
+Message-ID: <523480.patch.86610acde4f1@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/8487ffb9d799a80262300380eb9874dde3c9a7b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/86610acde4f1aed4af13f7bdb77b6bbbf4da1392
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-codspeed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/or/orbiton/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
-index 4e60813d2ec8..98be35c90296 100644
---- a/pkgs/by-name/ca/cargo-codspeed/package.nix
-+++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/or/orbiton/package.nix b/pkgs/by-name/or/orbiton/package.nix
+index 9aacda821dfe..8697c30bf283 100644
+--- a/pkgs/by-name/or/orbiton/package.nix
++++ b/pkgs/by-name/or/orbiton/package.nix
+@@ -12,13 +12,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-codspeed";
--  version = "4.6.0";
-+  version = "4.7.0";
+ buildGoModule rec {
+   pname = "orbiton";
+-  version = "2.74.0";
++  version = "2.74.2";
  
    src = fetchFromGitHub {
-     owner = "CodSpeedHQ";
-     repo = "codspeed-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Hfqh9kKTiRTWhKbsdXAK/DqBeAKxXQaYdWoZN55lcLo=";
-+    hash = "sha256-6XSKAPLcxgnshkMuiSmw13tsE4keJ9h5DpxwidqMLbg=";
+     owner = "xyproto";
+     repo = "orbiton";
+     tag = "v${version}";
+-    hash = "sha256-ZzGwcTmfx7f5TeHim+ynJ7l09sktmXz1fLt2pRyW1Og=";
++    hash = "sha256-NUXA5K3tT1XhWwS0Xj8DquOSBLmJqzH6ikiqiEg3kIs=";
    };
  
--  cargoHash = "sha256-ix8Q+GbazKC5HIIUUVYjLTlufOQLxppqmVGznbTAXEI=";
-+  cargoHash = "sha256-1AjODDI114CL/L8ZDFWDfPwxxxY9vgT/miSVsMLLSgE=";
- 
-   nativeBuildInputs = [
-     curl
+   vendorHash = null;
