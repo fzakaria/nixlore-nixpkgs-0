@@ -1,65 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Louca Guermeur" <louca.guermeur@epita.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] apkeditor: 1.4.8 -> 1.4.9
-Date: Sat, 23 May 2026 11:25:36 +0000
-Message-ID: <523317.patch.02154c088096@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] budslink: init at 1.4
+Date: Sat, 23 May 2026 11:25:37 +0000
+Message-ID: <523317.patch.98ca7275b517@nixpkgs.nixlore.dev>
 In-Reply-To: <523317@nixpkgs.nixlore.dev>
 References: <523317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523317/commits/02154c088096e169e0d847a24339ff265a7cb39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523317/commits/98ca7275b51734bf6b655300028df819dd595b70
 X-GitHub-Login: Loukakou13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apkeditor/arsclib/default.nix | 6 +++---
- pkgs/by-name/ap/apkeditor/package.nix         | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/bu/budslink/package.nix | 72 ++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/bu/budslink/package.nix
 
-diff --git a/pkgs/by-name/ap/apkeditor/arsclib/default.nix b/pkgs/by-name/ap/apkeditor/arsclib/default.nix
-index eaa0a442c834..91612434d9a5 100644
---- a/pkgs/by-name/ap/apkeditor/arsclib/default.nix
-+++ b/pkgs/by-name/ap/apkeditor/arsclib/default.nix
-@@ -9,7 +9,7 @@ let
-   self = REAndroidLibrary {
-     pname = "arsclib";
-     # 1.3.8 is not new enough for APKEditor because of API changes
--    version = "1.3.8-unstable-2026-03-21";
-+    version = "1.3.8-unstable-2026-05-16";
-     projectName = "ARSCLib";
- 
-     src = fetchFromGitHub {
-@@ -18,8 +18,8 @@ let
-       # This is the latest commit at the time of packaging.
-       # It can be changed to a stable release ("V${version}")
-       # if it is compatible with APKEditor.
--      rev = "f6c2dc2f6db9063445e84f7ede316d4f1f029351";
--      hash = "sha256-IZ2Us7tcuE+L4bfA4JAcF6Idz1Y2S2IfqW4NSbsxr5o=";
-+      rev = "a28c6fb2a77de392f2758c4dfe1a4d7d1aa86c5a";
-+      hash = "sha256-0SwowTDkgF9Rdenx/nlSPuGf3kvk7ucxtr7D6r9fU/c=";
-     };
- 
-     mitmCache = gradle.fetchDeps {
-diff --git a/pkgs/by-name/ap/apkeditor/package.nix b/pkgs/by-name/ap/apkeditor/package.nix
-index 45634a9c0947..5715b1fa062d 100644
---- a/pkgs/by-name/ap/apkeditor/package.nix
-+++ b/pkgs/by-name/ap/apkeditor/package.nix
-@@ -55,7 +55,7 @@ let
-   apkeditor =
-     let
-       pname = "apkeditor";
--      version = "1.4.8";
-+      version = "1.4.9";
-       projectName = "APKEditor";
-     in
-     REAndroidLibrary {
-@@ -71,7 +71,7 @@ let
-         owner = "REAndroid";
-         repo = "APKEditor";
-         tag = "V${version}";
--        hash = "sha256-1XNefeEPs8SEBw+hY2CzZ+rPojNcAbg1AqvzhVcNyy4=";
-+        hash = "sha256-NVUv09mMAJDJA/jCIB/EtjQbry0Ej43a7KGR1+5cknY=";
-       };
- 
-       patches = [
+diff --git a/pkgs/by-name/bu/budslink/package.nix b/pkgs/by-name/bu/budslink/package.nix
+new file mode 100644
+index 000000000000..f5afd29c75fa
+--- /dev/null
++++ b/pkgs/by-name/bu/budslink/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  gjs,
++  glib,
++  gtk4,
++  libadwaita,
++  librsvg,
++  pango,
++  cairo,
++  gobject-introspection,
++  libpulseaudio,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  appstream,
++  appstream-glib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "budslink";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "maniacx";
++    repo = "BudsLink";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-s87pFrSY8esCYsqZ4M3mPRxoo29qrgFbEYBdk9E/P/A=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gjs
++    glib
++    gobject-introspection
++    wrapGAppsHook4
++    desktop-file-utils
++    appstream
++    appstream-glib
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++    librsvg
++    pango
++    cairo
++    gjs
++    gobject-introspection
++    libpulseaudio
++  ];
++
++  postPatch = ''
++    substituteInPlace src/app.js \
++      --replace-fail "import GLibUnix from 'gi://GLibUnix';" "" \
++      --replace-fail "GLibUnix.signal_add(" "GLib.unix_signal_add("
++  '';
++
++  meta = {
++    description = "Battery tracking and ANC control for various Bluetooth earbuds (AirPods, Beats, Sony, Galaxy Buds, Nothing/CMF)";
++    homepage = "https://github.com/maniacx/BudsLink";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "budslink";
++  };
++})
