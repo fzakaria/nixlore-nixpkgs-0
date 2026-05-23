@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfs3g: modernize, adopt, stop using fuse2
-Date: Sat, 23 May 2026 12:45:04 +0000
-Message-ID: <523159.c4525390139@nixpkgs.nixlore.dev>
-In-Reply-To: <523159@nixpkgs.nixlore.dev>
-References: <523159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fotema: fix build with ffmpeg 8.1
+Date: Sat, 23 May 2026 12:47:05 +0000
+Message-ID: <523237.merged.1779540425@nixpkgs.nixlore.dev>
+In-Reply-To: <523237@nixpkgs.nixlore.dev>
+References: <523237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523159#issuecomment-4525390139
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523237
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a clear upstream to fix compilation if it breaks, and there are no setuid binaries. This is better than fuse2 on both counts, and equating maintenance with pointless busywork is only creating problems. The fact that people wanting to drop fuse2 do not mention fusermount as a cause to have any urgency at all just tells us that they are somewhat careless about writing PR descriptions.
+Merged into master as 7ec0948c3256fceaee28aff0ed21fe297d3ef709.
