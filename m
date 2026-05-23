@@ -1,45 +1,62 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "skorpy2009" <skorpy2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reredirect: fix build
-Date: Sat, 23 May 2026 20:05:55 +0000
-Message-ID: <523455.patch.a138661859a8@nixpkgs.nixlore.dev>
-In-Reply-To: <523455@nixpkgs.nixlore.dev>
-References: <523455@nixpkgs.nixlore.dev>
+Subject: Update Request: python3Packages.ansible: 13.6.0 -> 13.7.0
+Date: Sat, 23 May 2026 20:08:35 +0000
+Message-ID: <523456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523455/commits/a138661859a842cc6d7ff06c9d343337d88c4c0c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523456
+X-GitHub-Login: skorpy2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reredirect/package.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/reredirect/package.nix b/pkgs/by-name/re/reredirect/package.nix
-index ee98ea6962a0..fa8d52b9c237 100644
---- a/pkgs/by-name/re/reredirect/package.nix
-+++ b/pkgs/by-name/re/reredirect/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -16,14 +15,6 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-lLhF8taK6PqWo4u6pMZDN2PZavnWwsz4NbEUT7EtULo=";
-   };
- 
--  patches = [
--    # Fixes gcc-15 build.
--    (fetchpatch2 {
--      url = "https://github.com/jerome-pouiller/reredirect/commit/b85df395e18d09b54e1fb73dfe344f8f04224a83.patch";
--      hash = "sha256-RTzJrgiJGmUf0iVaSvXw/NLwWRTch1aLdDdLp50sAD8=";
--    })
--  ];
--
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-   postFixup = ''
+- Unstable (26.05)
+
+### Package name
+
+python3Packages.ansible
+
+### Upstream version
+
+13.7.0
+
+### Nixpkgs version
+
+13.6.0
+
+### Changelog
+
+https://github.com/ansible-community/ansible-build-data/blob/main/13/CHANGELOG-v13.md#v13-7-0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@HarisDotParis 
+@robsliwi 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/523456
