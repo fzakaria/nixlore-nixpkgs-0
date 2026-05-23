@@ -1,18 +1,47 @@
-From: "ItsAzM8" <ItsAzM8@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Thu, 21 May 2026 10:10:39 +0000
-Message-ID: <504935.c4507074839@nixpkgs.nixlore.dev>
-In-Reply-To: <504935@nixpkgs.nixlore.dev>
-References: <504935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcdreforged: fix build
+Date: Sat, 23 May 2026 10:31:39 +0000
+Message-ID: <504572.c4525063667@nixpkgs.nixlore.dev>
+In-Reply-To: <504572@nixpkgs.nixlore.dev>
+References: <504572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4507074839
-X-GitHub-Login: ItsAzM8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572#issuecomment-4525063667
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just pushed a fix for the nvidia fabricmanager that ships with the default nvidia datacentre drivers. Causes NVIDIA drivers to not build when `hardware.nvidia.datacenter.enable=true`.
+## `nixpkgs-review` result
 
-PR: https://github.com/NixOS/nixpkgs/pull/521898
-First reported in this issue: https://github.com/NixOS/nixpkgs/issues/519867
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 504572`
+Commit: [`e01d65753bf7db6f1cd38736ce5f22a90c180916`](https://github.com/NixOS/nixpkgs/commit/e01d65753bf7db6f1cd38736ce5f22a90c180916) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e01d65753bf7db6f1cd38736ce5f22a90c180916..pull/504572/head))
+Merge: [`0fc33159616b49e6ce54246548fa9302fd3d6d25`](https://github.com/NixOS/nixpkgs/commit/0fc33159616b49e6ce54246548fa9302fd3d6d25)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/26330331245
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcdreforged (python313Packages.mcdreforged)
+- python314Packages.mcdreforged
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcdreforged (python313Packages.mcdreforged)
+- python314Packages.mcdreforged
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mcdreforged (python313Packages.mcdreforged)
+- python314Packages.mcdreforged
