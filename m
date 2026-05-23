@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] terraform-providers.aliyun_alicloud: 1.278.0 -> 1.279.0
-Date: Sat, 23 May 2026 23:01:12 +0000
-Message-ID: <523480.patch.f502e2e05d4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] gdb: fix mainProgram for cross
+Date: Sat, 23 May 2026 23:01:13 +0000
+Message-ID: <523480.patch.3e2c7006a7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/f502e2e05d4b440e85bfbaaeeed6dc7f856b443c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/3e2c7006a7edfe626e74542cf70c1f4bfa14f89d
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes the versionCheckHook, allowing
+us to build for non-native target arches.
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gd/gdb/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 5149709d3a87..7fa10e614695 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -45,11 +45,11 @@
-     "vendorHash": "sha256-5IfYhOEhXRpdL7G3Op9a0Ep14el2gwcVmRMkGB7oWH4="
-   },
-   "aliyun_alicloud": {
--    "hash": "sha256-IM7vrhWZG5aAm9qEdEthQJpLj/NPEPIVNzX3KFR8do0=",
-+    "hash": "sha256-YmfHL9uCtbxKE1wdacn9gf4Jo85/ivCkxOtMuBQin0I=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v1.278.0",
-+    "rev": "v1.279.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-lBD9ifRpUwg45V7zZG3grHvndG0V42oiX68zgcM7t74="
-   },
+diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
+index fdc6c275d733..95769211d8c2 100644
+--- a/pkgs/by-name/gd/gdb/package.nix
++++ b/pkgs/by-name/gd/gdb/package.nix
+@@ -231,7 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "GNU Project debugger";
+-    mainProgram = "gdb";
++    mainProgram = "${targetPrefix}gdb";
+     longDescription = ''
+       GDB, the GNU Project debugger, allows you to see what is going
+       on `inside' another program while it executes -- or what another
