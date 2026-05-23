@@ -1,19 +1,15 @@
-From: "ilarvne" <ilarvne@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-commits: 1.23.0 -> 1.23.1
-Date: Sat, 23 May 2026 07:17:34 +0000
-Message-ID: <523259.r4350108483@nixpkgs.nixlore.dev>
-In-Reply-To: <523259@nixpkgs.nixlore.dev>
-References: <523259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] docker_28: mark as vulnerable
+Date: Sat, 23 May 2026 07:17:39 +0000
+Message-ID: <523061.c4524566320@nixpkgs.nixlore.dev>
+In-Reply-To: <523061@nixpkgs.nixlore.dev>
+References: <523061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523259#pullrequestreview-4350108483
-X-GitHub-Login: ilarvne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523061#issuecomment-4524566320
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: ilarvne <ilarvne@users.noreply.github.com>
+Updating the  default to `docker_29` is in itself breaking. I would not recommend this. Users can choose themself whether they want to update or keep using the vulnerable version.
