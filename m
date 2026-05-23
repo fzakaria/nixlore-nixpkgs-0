@@ -1,16 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: 6.11.0 -> 6.11.1
+Subject: [PATCH 1/2] kdePackages.plasma-workspace: backport patch for Qt 6.11.1 regression
 Date: Sat, 23 May 2026 17:27:09 +0000
-Message-ID: <523329.c4526072146@nixpkgs.nixlore.dev>
-In-Reply-To: <523329@nixpkgs.nixlore.dev>
-References: <523329@nixpkgs.nixlore.dev>
+Message-ID: <523418.patch.7a4e6649b658@nixpkgs.nixlore.dev>
+In-Reply-To: <523418@nixpkgs.nixlore.dev>
+References: <523418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523329#issuecomment-4526072146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523418/commits/7a4e6649b6583df4d70a99c27c50e06ae5a12f6f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #523418
+(cherry picked from commit 66adfb9dab823f579f9d45ee241731a10fb4e7eb)
+---
+ pkgs/kde/plasma/plasma-workspace/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/kde/plasma/plasma-workspace/default.nix b/pkgs/kde/plasma/plasma-workspace/default.nix
+index 0a02c8e424cd..195fc3c9183d 100644
+--- a/pkgs/kde/plasma/plasma-workspace/default.nix
++++ b/pkgs/kde/plasma/plasma-workspace/default.nix
+@@ -24,6 +24,7 @@
+   libqalculate,
+   pipewire,
+   gpsd,
++  fetchpatch,
+ }:
+ mkKdeDerivation {
+   pname = "plasma-workspace";
+@@ -41,6 +42,12 @@ mkKdeDerivation {
+ 
+     # stop accidentally duplicating fontconfig configs
+     ./fontconfig.patch
++
++    # backport qt 6.11.1 regression workaround
++    (fetchpatch {
++      url = "https://invent.kde.org/plasma/plasma-workspace/-/commit/31a64dfa1a71ab1b6a495f2f44132c86858acb8f.diff";
++      hash = "sha256-j+AEdDlutDuXmYdK8BJH8bgDF9gieCkbFJK8di+9nxk=";
++    })
+   ];
+ 
+   outputs = [
