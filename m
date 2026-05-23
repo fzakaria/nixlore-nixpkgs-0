@@ -1,15 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libei: 1.5.0 -> 1.6.0
-Date: Fri, 22 May 2026 23:11:29 +0000
-Message-ID: <520617.merged.1779491489@nixpkgs.nixlore.dev>
-In-Reply-To: <520617@nixpkgs.nixlore.dev>
-References: <520617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renpy: 8.5.2.26010301-unstable-2026-03-27 -> 8.5.3.26051504-unstable-2026-05-17
+Date: Sat, 23 May 2026 05:33:01 +0000
+Message-ID: <520702.r4349850313@nixpkgs.nixlore.dev>
+In-Reply-To: <520702@nixpkgs.nixlore.dev>
+References: <520702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520617
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520702#pullrequestreview-4349850313
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bae9d3752cacb11e35abd615a35811fa38e5c39c.
+Approved.
+
+LGTM, at least on `x86_64-linux`.
+
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
