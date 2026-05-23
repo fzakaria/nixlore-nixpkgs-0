@@ -1,42 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] theharvester: 4.10.1 -> 4.11.0
-Date: Sat, 23 May 2026 23:02:01 +0000
-Message-ID: <523480.patch.9391f599b8e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] vuls: 0.39.1 -> 0.39.2
+Date: Sat, 23 May 2026 23:02:02 +0000
+Message-ID: <523480.patch.fde788cce288@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/9391f599b8e3d282b8d52bf1e1c93ab2dbd36098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/fde788cce288424da5b0d7b42b7069da7a1f73fb
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/laramies/theharvester/compare/4.10.1...4.11.0
+Diff: https://github.com/future-architect/vuls/compare/v0.39.1...v0.39.2
 
-Changelog: https://github.com/laramies/theHarvester/releases/tag/4.11.0
+Changelog: https://github.com/future-architect/vuls/blob/refs/tags/v0.39.2/CHANGELOG.md
 ---
- pkgs/by-name/th/theharvester/package.nix | 4 ++--
+ pkgs/by-name/vu/vuls/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/th/theharvester/package.nix b/pkgs/by-name/th/theharvester/package.nix
-index c4809666f9c1..a692c3770690 100644
---- a/pkgs/by-name/th/theharvester/package.nix
-+++ b/pkgs/by-name/th/theharvester/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/vu/vuls/package.nix b/pkgs/by-name/vu/vuls/package.nix
+index 7adb085d543e..507becfe979c 100644
+--- a/pkgs/by-name/vu/vuls/package.nix
++++ b/pkgs/by-name/vu/vuls/package.nix
+@@ -6,13 +6,13 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "theharvester";
--  version = "4.10.1";
-+  version = "4.11.0";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "vuls";
+-  version = "0.39.1";
++  version = "0.39.2";
  
    src = fetchFromGitHub {
-     owner = "laramies";
-     repo = "theharvester";
-     tag = finalAttrs.version;
--    hash = "sha256-ajXGf8wH8WoVGNHDAUJ+fC3FN2OtUuKaIrXJ4KuRif0=";
-+    hash = "sha256-BA3YDnd4Wdzwe32dVuazEA9gcFthTBa7ao6jjata5/I=";
+     owner = "future-architect";
+     repo = "vuls";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SaQLxWhRgA/RDvfLp4r8r98CQEog5Uwh7WjnQC+Fj+k=";
++    hash = "sha256-S3YNBsrvtiTEpJ+jo5lOMMKhRH/eo626aeGr7bqSUh0=";
+     fetchSubmodules = true;
    };
  
-   pythonRelaxDeps = true;
