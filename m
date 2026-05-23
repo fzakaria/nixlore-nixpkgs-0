@@ -1,25 +1,48 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314Packages.django-valkey: fix python version conditions in optional dependencies, cleanup; python314Packages.django-vcache: 1.0.0 -> 2.1.1; python314Packages.django-vtasks: 1.0.3 -> 2.1.1
-Date: Sat, 23 May 2026 11:52:52 +0000
-Message-ID: <522067.r4350583604@nixpkgs.nixlore.dev>
-In-Reply-To: <522067@nixpkgs.nixlore.dev>
-References: <522067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] endless-sky: add darwin support
+Date: Sat, 23 May 2026 18:20:19 +0000
+Message-ID: <522056.c4526184825@nixpkgs.nixlore.dev>
+In-Reply-To: <522056@nixpkgs.nixlore.dev>
+References: <522056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522067#pullrequestreview-4350583604
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522056#issuecomment-4526184825
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-changelog: https://gitlab.com/glitchtip/django-vtasks/-/blob/v2.1.1/CHANGELOG.md
-diff: https://gitlab.com/glitchtip/django-vtasks/-/compare/v1.0.3...v2.1.1
-changelog: https://gitlab.com/glitchtip/django-vcache/-/blob/v2.1.1/CHANGELOG.md
-diff: https://gitlab.com/glitchtip/django-vcache/-/compare/v1.0.0...v2.1.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The changelog / diff in your commit messages aren't valid. Doesn't really matter though.
-Changes LGTM, though there are some breaking changes with `django-vcache` that might need to wait for the branch-off. Thanks for taking care of the update & fixes!
+Command: `nixpkgs-review pr 522056`
+Commit: `5f4f745104cddc7fa223627a28c441075ce8b5ad`
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- endless-sky
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- endless-sky
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- endless-sky
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- endless-sky
