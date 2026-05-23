@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] kernel updates for 2026-05-23
-Date: Sat, 23 May 2026 12:19:17 +0000
-Message-ID: <523337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linux_7_0: 7.0.9 -> 7.0.10
+Date: Sat, 23 May 2026 12:19:18 +0000
+Message-ID: <523337.patch.92cccc1a3c21@nixpkgs.nixlore.dev>
+In-Reply-To: <523337@nixpkgs.nixlore.dev>
+References: <523337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523337/commits/92cccc1a3c21f51c26f8b6ba797f50a273fe0785
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #523326.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 60084bc78f912b0d8ad2eb440cdc8d2562756e05)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523337
-base-commit: d5469118da77da6bcbb3eb3c6b68ba108a9a43e2
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 448a6a216e2e..7c0ee305b0d4 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -35,8 +35,8 @@
+         "lts": true
+     },
+     "7.0": {
+-        "version": "7.0.9",
+-        "hash": "sha256:1i7ihfnidi3q91g24swa7i9rk9m1f016g8l7a7622ingfvgsq1xc",
++        "version": "7.0.10",
++        "hash": "sha256:1p1j9s0b4qv9m0pm6vj477rqgyd1b0lsk0gy74cks3n2cbmpfj89",
+         "lts": false
+     }
+ }
