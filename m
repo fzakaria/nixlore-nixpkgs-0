@@ -1,59 +1,42 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.python-magic: modernize and migrate to pyproject
-Date: Sat, 23 May 2026 23:00:59 +0000
-Message-ID: <523480.patch.2eefe047d240@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pocketbase: 0.38.0 -> 0.38.2
+Date: Sat, 23 May 2026 23:01:00 +0000
+Message-ID: <523480.patch.c72f24e355f7@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/2eefe047d240b6ffb9b9b599a59f956678bc5977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/c72f24e355f7a801672db7e9aa877db8e447a572
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-magic/default.nix           | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/po/pocketbase/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-magic/default.nix b/pkgs/development/python-modules/python-magic/default.nix
-index adcbc9e547da..85d6258c4351 100644
---- a/pkgs/development/python-modules/python-magic/default.nix
-+++ b/pkgs/development/python-modules/python-magic/default.nix
-@@ -7,17 +7,18 @@
-   replaceVars,
-   file,
-   pytestCheckHook,
-+  setuptools,
- }:
+diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
+index dab8e823c60d..74032329b167 100644
+--- a/pkgs/by-name/po/pocketbase/package.nix
++++ b/pkgs/by-name/po/pocketbase/package.nix
+@@ -7,16 +7,16 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "python-magic";
-   version = "0.4.27";
--  format = "setuptools";
-+  pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "pocketbase";
+-  version = "0.38.0";
++  version = "0.38.2";
  
    src = fetchFromGitHub {
-     owner = "ahupp";
-     repo = "python-magic";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-fZ+5xJ3P0EYK+6rQ8VzXv2zckKfEH5VUdISIR6ybIfQ=";
+     owner = "pocketbase";
+     repo = "pocketbase";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-nN3yqf/CKHBTp0Dg31R1g8ZNXpinFfpkKsqYbt8EK5o=";
++    hash = "sha256-p2cyZ1g5F2sIkhoXVPvDvy67gIJl57mX4dn5dH+E3kI=";
    };
  
-@@ -43,6 +44,8 @@ buildPythonPackage rec {
-     ./fix-parquet-test.patch
-   ];
+-  vendorHash = "sha256-8YtDQLeStdUb6HXX/KEifDHiX//9cH7XCBu2LtHrCQM=";
++  vendorHash = "sha256-TrcCWMZx9rVathC4nSLQB72SlF6pQIX1+SseSbx6UDU=";
  
-+  build-system = [ setuptools ];
-+
-   preCheck = ''
-     export LC_ALL=en_US.UTF-8
-   '';
-@@ -59,4 +62,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+   # This is the released subpackage from upstream repo
+   subPackages = [ "examples/base" ];
