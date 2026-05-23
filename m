@@ -1,17 +1,15 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.26.8 -> 0.26.9
-Date: Sat, 23 May 2026 21:47:45 +0000
-Message-ID: <523339.r4351470999@nixpkgs.nixlore.dev>
-In-Reply-To: <523339@nixpkgs.nixlore.dev>
-References: <523339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.02.11 -> 2026.05.03
+Date: Sat, 23 May 2026 21:48:25 +0000
+Message-ID: <523191.c4526611657@nixpkgs.nixlore.dev>
+In-Reply-To: <523191@nixpkgs.nixlore.dev>
+References: <523191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523339#pullrequestreview-4351470999
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191#issuecomment-4526611657
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jeafleohj <jeafleohj@users.noreply.github.com>
+Third time's the charm i guess
