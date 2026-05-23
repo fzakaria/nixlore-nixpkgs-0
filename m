@@ -1,18 +1,15 @@
-From: "SymphonySimper" <SymphonySimper@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svelte-language-server: 0.17.31 -> 0.18.0
-Date: Sat, 23 May 2026 19:13:07 +0000
-Message-ID: <521840.c4526296015@nixpkgs.nixlore.dev>
-In-Reply-To: <521840@nixpkgs.nixlore.dev>
-References: <521840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.54.2.1 -> 0.55.0
+Date: Sat, 23 May 2026 20:14:49 +0000
+Message-ID: <521651.merged.1779567289@nixpkgs.nixlore.dev>
+In-Reply-To: <521651@nixpkgs.nixlore.dev>
+References: <521651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521840#issuecomment-4526296015
-X-GitHub-Login: SymphonySimper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521651
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @wegank !
-Sorry for the ping, I saw that you have merged couple of these PRs for Svelte LSP. Can you please take a look at this as well?
-
-Thanks!
+Merged into master as 3fb83c1b14f159d491ae8fc094e95c077b97314e.
