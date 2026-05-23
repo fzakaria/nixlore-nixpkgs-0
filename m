@@ -1,46 +1,50 @@
-From: "Tom Oostveen" <tomoostveen.06@gmail.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] github-desktop: 3.5.8 -> 3.5.10
-Date: Sat, 23 May 2026 19:39:25 +0000
-Message-ID: <523449.patch.e728f8675e73@nixpkgs.nixlore.dev>
-In-Reply-To: <523449@nixpkgs.nixlore.dev>
-References: <523449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krita: add gapps wrapper
+Date: Sat, 23 May 2026 19:40:15 +0000
+Message-ID: <523450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523449/commits/e728f8675e73438d1ee70aed2a64f6a3f699c089
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523450
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This fixes #509315. The `gappsWrapperArgsHook` has to be invoked explicitly as it is normally invoked in `preFixupPhase`, which is not present in `symlinkJoin`.
 
-diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
-index d28c0abee563..afce9672250e 100644
---- a/pkgs/by-name/gi/github-desktop/package.nix
-+++ b/pkgs/by-name/gi/github-desktop/package.nix
-@@ -29,19 +29,19 @@
- 
- let
-   inherit (stdenv.hostPlatform.node) arch platform;
--  cacheRootHash = "sha256-mR5geiPPAv+oK1efT3pMfnUT1keOxB8Ge1yiq4hLtj0=";
--  cacheAppHash = "sha256-Th3I9IPiHXEvj3FTCg3gefClnX1jDT8EPb/FzIVpjiY=";
-+  cacheRootHash = "sha256-OJDxq1Yep3swLU87YyJz7WfpPzpxo5ISukB4pIwxJBA=";
-+  cacheAppHash = "sha256-DYUlLNxWn4sn7PBir/miJUoDVAQ2/nbOVGWSGN+IPxw=";
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "github-desktop";
--  version = "3.5.8";
-+  version = "3.5.10";
- 
-   src = fetchFromGitHub {
-     owner = "desktop";
-     repo = "desktop";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-K3+YpdSheeXMRehkWy044OFO9jpzfBjWOK39uXAqrsE=";
-+    hash = "sha256-AG5YiX8Jyi3ebgPSU4he2UamEdxgTjEYjezh2WkZjC8=";
-     fetchSubmodules = true;
-     postCheckout = "git -C $out rev-parse HEAD > $out/.gitrev";
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523450
+base-commit: 6345709f956a847e7b5872595dfb2297247a92c4
