@@ -1,22 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] switch-to-configuration-ng: harden user-unit migration second pass
-Date: Sat, 23 May 2026 11:55:49 +0000
-Message-ID: <517768.rc3292720032@nixpkgs.nixlore.dev>
-In-Reply-To: <517768.rc3289783908@nixpkgs.nixlore.dev>
-References: <517768@nixpkgs.nixlore.dev> <517768.rc3289783908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mailman updates
+Date: Sat, 23 May 2026 14:40:57 +0000
+Message-ID: <517568.c4525694940@nixpkgs.nixlore.dev>
+In-Reply-To: <517568@nixpkgs.nixlore.dev>
+References: <517568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517768#discussion_r3292720032
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517568#issuecomment-4525694940
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-> @@ -322,6 +322,7 @@ in
->          description = "Run user-specific NixOS activation";
->          script = config.system.userActivationScripts.script;
->          unitConfig.ConditionUser = "!@system";
-> +        unitConfig.DefaultDependencies = false;
-
-And apologies, I'm very sorry for the confusion on my end here!
+aarch64-linux test passes locally
