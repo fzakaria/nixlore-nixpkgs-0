@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manifold: 3.4.1 -> 3.5.0
-Date: Sat, 23 May 2026 05:24:44 +0000
-Message-ID: <523248.patch.8499fe1164a1@nixpkgs.nixlore.dev>
-In-Reply-To: <523248@nixpkgs.nixlore.dev>
-References: <523248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2026-05-05 -> 0.2-unstable-2026-05-22
+Date: Sat, 23 May 2026 05:27:44 +0000
+Message-ID: <523141.r4349845878@nixpkgs.nixlore.dev>
+In-Reply-To: <523141@nixpkgs.nixlore.dev>
+References: <523141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523248/commits/8499fe1164a13591376038a54d11a25afa5a7b58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523141#pullrequestreview-4349845878
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/manifold/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ma/manifold/package.nix b/pkgs/by-name/ma/manifold/package.nix
-index 0650714c07bf..eb7176d107fe 100644
---- a/pkgs/by-name/ma/manifold/package.nix
-+++ b/pkgs/by-name/ma/manifold/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "manifold";
--  version = "3.4.1";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "elalish";
-     repo = "manifold";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QcsyX1YwjqNaPAMJy6LtfHxocbBrqVGaRpZ2kxE4xXQ=";
-+    hash = "sha256-4TFS4toHzZsNO/vf3r2dW9QCpnHi2p0BAGSCZVswlYk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Tests are passing.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
