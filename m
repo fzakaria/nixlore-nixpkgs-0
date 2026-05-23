@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solanum: 0-unstable-2026-05-13 -> 0-unstable-2026-05-23
-Date: Sat, 23 May 2026 10:12:07 +0000
-Message-ID: <523299.patch.9d1626acb2c1@nixpkgs.nixlore.dev>
-In-Reply-To: <523299@nixpkgs.nixlore.dev>
-References: <523299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kloak: 0.8.0-1 -> 0.8.3-1
+Date: Sat, 23 May 2026 10:14:43 +0000
+Message-ID: <523108.c4525033758@nixpkgs.nixlore.dev>
+In-Reply-To: <523108@nixpkgs.nixlore.dev>
+References: <523108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523299/commits/9d1626acb2c16c60b700548f689240d6918b06ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523108#issuecomment-4525033758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solanum/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@sotormd wants to merge this PR.
 
-diff --git a/pkgs/by-name/so/solanum/package.nix b/pkgs/by-name/so/solanum/package.nix
-index d001db6151cd..cb0e89a330c8 100644
---- a/pkgs/by-name/so/solanum/package.nix
-+++ b/pkgs/by-name/so/solanum/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "solanum";
--  version = "0-unstable-2026-05-13";
-+  version = "0-unstable-2026-05-23";
- 
-   src = fetchFromGitHub {
-     owner = "solanum-ircd";
-     repo = "solanum";
--    rev = "8cbf75cc728f99224fe0f2fa86689db07a317ea9";
--    hash = "sha256-6+EkYOgiQo6mD7O7Id74WTRJ4FtBie1/i+SBj+g7su8=";
-+    rev = "dfe6757a577109d2180465da6270b5a6bc08f8d7";
-+    hash = "sha256-ngg/0HPZeCYodIWt8p9zpCj6hQMiVoc9E2cm/87eE8k=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: sotormd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sotormd is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
