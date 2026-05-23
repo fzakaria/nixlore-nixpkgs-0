@@ -1,51 +1,23 @@
-From: "Cameron Brown" <me@cbrxyz.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fava: 1.30.12 -> 1.30.13
-Date: Sat, 23 May 2026 03:55:45 +0000
-Message-ID: <523226.patch.4b6eccb2e67d@nixpkgs.nixlore.dev>
-In-Reply-To: <523226@nixpkgs.nixlore.dev>
-References: <523226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.31.0 -> 1.31.1
+Date: Sat, 23 May 2026 04:02:44 +0000
+Message-ID: <523149.r4349733970@nixpkgs.nixlore.dev>
+In-Reply-To: <523149@nixpkgs.nixlore.dev>
+References: <523149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523226/commits/4b6eccb2e67da39f84fffec6e43c60b4d0e7887c
-X-GitHub-Login: cbrxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523149#pullrequestreview-4349733970
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fava/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/fava/default.nix b/pkgs/development/python-modules/fava/default.nix
-index 7b70181c6588..ee8579128317 100644
---- a/pkgs/development/python-modules/fava/default.nix
-+++ b/pkgs/development/python-modules/fava/default.nix
-@@ -25,17 +25,17 @@
- let
-   src = buildNpmPackage (finalAttrs: {
-     pname = "fava-frontend";
--    version = "1.30.12";
-+    version = "1.30.13";
- 
-     src = fetchFromGitHub {
-       owner = "beancount";
-       repo = "fava";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-krRkcahikP0ChTCXeS/3MBq4v+VmBLViqaYSSGYt6Mc=";
-+      hash = "sha256-h4mjZIINR6RLYycGl2RFIEGuPPbJYYSg1TBGlZupCMw=";
-     };
-     sourceRoot = "${finalAttrs.src.name}/frontend";
- 
--    npmDepsHash = "sha256-kZAwvyjPZUFJffYsr5917zX+0tMyydcOzfr/TDnoJKw=";
-+    npmDepsHash = "sha256-DQQISV615wZjNbvZwmF/AGJyJJIIs3iBS1tJCNPpT/o=";
-     makeCacheWritable = true;
- 
-     preBuild = ''
-@@ -108,6 +108,7 @@ buildPythonPackage {
-     maintainers = with lib.maintainers; [
-       prince213
-       sigmanificient
-+      cbrxyz
-     ];
-   };
- }
+Built `nginxMainline` and `nginxMainline.tests` on x86_64-linux. Everything looks good. Also tested the PoCs from https://github.com/nginx/nginx/commit/ca4f92a27464ae6c2082245e4f67048c633aa032 under valgrind, and issues are reported before this change and not after.
+
+This fixes [CVE-2026-9256](https://www.cve.org/CVERecord?id=CVE-2026-9256) (advisory: https://my.f5.com/manage/s/article/K000161377).
+
+(Also, review-requesting the other maintainers because I don't know why CI didn't do that.)
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
