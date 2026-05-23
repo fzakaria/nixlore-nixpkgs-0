@@ -1,45 +1,53 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] larswm: drop
-Date: Sat, 23 May 2026 05:10:13 +0000
-Message-ID: <523242.c4524239950@nixpkgs.nixlore.dev>
-In-Reply-To: <523242@nixpkgs.nixlore.dev>
-References: <523242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] onnxruntime: 1.24.4 -> 1.26.0
+Date: Sat, 23 May 2026 05:12:54 +0000
+Message-ID: <523244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523242#issuecomment-4524239950
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523244
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+update to latest version and fixes #523209
+Additionally this takes over #450107 to fix cross-compilation #306042.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+`nix-build -A pkgsCross.aarch64-multiplatform.onnxruntime`
 
-Command: `nixpkgs-review pr 523242`
-Commit: [`437eeaa60f045868253ca1effe0c6682ba0c55d3`](https://github.com/NixOS/nixpkgs/commit/437eeaa60f045868253ca1effe0c6682ba0c55d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/437eeaa60f045868253ca1effe0c6682ba0c55d3..pull/523242/head))
-Merge: [`c83320ba4229ba8ad3fe9a2cfab99ca243e9a9d7`](https://github.com/NixOS/nixpkgs/commit/c83320ba4229ba8ad3fe9a2cfab99ca243e9a9d7)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26324048897
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- larswm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- larswm
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/523244
+base-commit: 62b2efc66fe95cece7d7f3174212d48846f07023
