@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] qdrant: 1.17.1 -> 1.18.1
-Date: Sat, 23 May 2026 23:01:17 +0000
-Message-ID: <523480.patch.2fcafdef9fbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] texlive.withPackages: remove unused arguments
+Date: Sat, 23 May 2026 23:01:18 +0000
+Message-ID: <523480.patch.f5804647d9e7@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/2fcafdef9fbbbc82ff0fa541d74b2a1666b432fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/f5804647d9e705b06e8347653120d19adbcdefc0
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qd/qdrant/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/build-tex-env.nix   | 3 ---
+ pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix | 1 -
+ 2 files changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/qd/qdrant/package.nix b/pkgs/by-name/qd/qdrant/package.nix
-index 87b7e0998033..8560277c44fa 100644
---- a/pkgs/by-name/qd/qdrant/package.nix
-+++ b/pkgs/by-name/qd/qdrant/package.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+index 7d00099ece85..1e3c1948d6d2 100644
+--- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
++++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+@@ -1,7 +1,6 @@
+ {
+   # texlive package set
+   tl,
+-  bin,
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qdrant";
--  version = "1.17.1";
-+  version = "1.18.1";
+   tlpdbVersion,
  
-   src = fetchFromGitHub {
-     owner = "qdrant";
-     repo = "qdrant";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EGk1BM8/SjH4LO25fG5GGtRXTnhA9prmGR5MxyzJNd4=";
-+    hash = "sha256-lqMyLnVD2iRu2AxlDHO7LzH2fFT01Gegn2JMhLAtDns=";
-   };
+@@ -12,9 +11,7 @@
+   makeWrapper,
+   runCommand,
+   writeShellScript,
+-  writeText,
+   toTLPkgSets,
+-  bash,
+   perl,
  
--  cargoHash = "sha256-8+tMZQUsyouNbxlvykfQ66/THd9PMPnVUbWaXwMtVCM=";
-+  cargoHash = "sha256-nYW1vZzDg2atNLqROFhzKLh0v6aZHoYKUeNNTb82tr4=";
- 
-   nativeBuildInputs = [
-     protobuf
+   # common runtime dependencies
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix b/pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix
+index 3176bebc368e..e7bd78ff720a 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix
+@@ -2,7 +2,6 @@
+ {
+   lib,
+   toTLPkgList,
+-  toTLPkgSets,
+   buildTeXEnv,
+ }:
+ args@{
