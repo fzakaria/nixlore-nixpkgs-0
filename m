@@ -1,62 +1,24 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netron: 8.8.2 -> 9.0.8
-Date: Sat, 23 May 2026 11:41:08 +0000
-Message-ID: <523324.patch.37fcce938940@nixpkgs.nixlore.dev>
-In-Reply-To: <523324@nixpkgs.nixlore.dev>
-References: <523324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] distribution: 3.0.0 -> 3.1.0
+Date: Sat, 23 May 2026 11:50:22 +0000
+Message-ID: <523325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523324/commits/37fcce9389403d231cb26e2a3474c31698efeeae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523325
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes a bump to Electon 42.
-See #521305.
+Bot-based backport to `release-25.11`, triggered by a label in #507442.
 
-(cherry picked from commit f8bd1063a31ed207972d422e5a9c214010dcff74)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ne/netron/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ne/netron/package.nix b/pkgs/by-name/ne/netron/package.nix
-index aee1242678be..986b78b22a45 100644
---- a/pkgs/by-name/ne/netron/package.nix
-+++ b/pkgs/by-name/ne/netron/package.nix
-@@ -2,30 +2,30 @@
-   lib,
-   stdenv,
-   buildNpmPackage,
--  electron_39,
-+  electron_42,
-   fetchFromGitHub,
-   jq,
-   makeDesktopItem,
- }:
- 
- let
--  electron = electron_39;
-+  electron = electron_42;
-   description = "Visualizer for neural network, deep learning and machine learning models";
-   icon = "netron";
- 
- in
- buildNpmPackage (finalAttrs: {
-   pname = "netron";
--  version = "8.8.2";
-+  version = "9.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "lutzroeder";
-     repo = "netron";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DeI82vixVJwAfYYUOTTZCeRTYvmkAutuQQm1fCdj8fs=";
-+    hash = "sha256-vWzifB8A0VzzSkPVrcFtrR/tLBeFh1n+xwefhNo4PDQ=";
-   };
- 
--  npmDepsHash = "sha256-HyqfrkO9Cbo6KVY1QuA4i6od6M7ZQaIfkUWA2P/bvfI=";
-+  npmDepsHash = "sha256-3Vaoym7o3sTmEHTNTG90i/NgdJ2x+skJ1slpp0dmv64=";
- 
-   nativeBuildInputs = [ jq ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/523325
+base-commit: d5469118da77da6bcbb3eb3c6b68ba108a9a43e2
