@@ -1,50 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-stubs: don't run mypy tests
-Date: Sat, 23 May 2026 22:49:47 +0000
-Message-ID: <523478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-stubs: don't run mypy tests
+Date: Sat, 23 May 2026 22:49:48 +0000
+Message-ID: <523478.patch.982d9e78b7f4@nixpkgs.nixlore.dev>
+In-Reply-To: <523478@nixpkgs.nixlore.dev>
+References: <523478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523478/commits/982d9e78b7f408966c97879a74d4ec50852638e0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ext/tests/typecheck/test_patching.yml::patch_reveal_type_during_django_setup /build/pytest-mypy-z8f1c29u/mypy.ini:21: error: Error importing plugin "mypy_django_plugin.main": No module named 'mypy_django_plugin'
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+ext/tests/typecheck/test_patching.yml::patch_reveal_type_during_django_setup /build/pytest-mypy-z8f1c29u/mypy.ini:21: error: Error importing plugin "mypy_django_plugin.main": No module named 'mypy_django_plugin'
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523478
-base-commit: ccc2ffffbb103f788d56490a8e0d71e82f2fd9ff
+ pkgs/development/python-modules/django-stubs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-stubs/default.nix b/pkgs/development/python-modules/django-stubs/default.nix
+index d601c1a6063b..62d5cc820f51 100644
+--- a/pkgs/development/python-modules/django-stubs/default.nix
++++ b/pkgs/development/python-modules/django-stubs/default.nix
+@@ -7,7 +7,6 @@
+   uv-build,
+   redis,
+   mypy,
+-  pytest-mypy-plugins,
+   oracledb,
+   pytestCheckHook,
+   types-pytz,
+@@ -31,6 +30,8 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "uv_build>=0.9.9,<0.10.0" "uv_build>=0.9.9"
++
++    sed -i "/mypy/d" pytest.ini
+   '';
+ 
+   build-system = [ uv-build ];
+@@ -53,7 +54,6 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
+-    pytest-mypy-plugins
+     pytestCheckHook
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
