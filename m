@@ -1,17 +1,16 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rgx: 0.12.1 -> 0.12.3
-Date: Sat, 23 May 2026 14:49:54 +0000
-Message-ID: <523388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rgx: 0.12.1 -> 0.12.3
+Date: Sat, 23 May 2026 14:49:55 +0000
+Message-ID: <523388.patch.9c82c065bc74@nixpkgs.nixlore.dev>
+In-Reply-To: <523388@nixpkgs.nixlore.dev>
+References: <523388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523388/commits/9c82c065bc74d5ed817af9a783525005025b0acc
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-closes: #523362
-extraArgs fixes false updates like: #523261, #520358 and #517212
 
 Diff: https://github.com/brevity1swos/rgx/compare/v0.12.1...v0.12.3
 
@@ -19,40 +18,45 @@ Changelogs:
 
 - https://github.com/brevity1swos/rgx/releases/tag/v0.12.2
 - https://github.com/brevity1swos/rgx/releases/tag/v0.12.3
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523388
-base-commit: 205729f81e4106ef750eea4a382d0eb2575586c0
+ pkgs/by-name/rg/rgx/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
+index 9b3732a8f1f8..9a58e8e77a26 100644
+--- a/pkgs/by-name/rg/rgx/package.nix
++++ b/pkgs/by-name/rg/rgx/package.nix
+@@ -8,22 +8,29 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rgx";
+-  version = "0.12.1";
++  version = "0.12.3";
++
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "brevity1swos";
+     repo = "rgx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-05WEJ3gefPjBHuMXWhr135VtYnbteZapiAtNKwm4wxU=";
++    hash = "sha256-01JnU+vDkEIYrEhl9KUGZx2+p2Xw76qjI9mpGsaTPLA=";
+   };
+ 
+-  cargoHash = "sha256-CSGuf2jOjyLBfD0Fv3G01FioiyiXX8Bx/IiCkIBWbsQ=";
++  cargoHash = "sha256-ZjfLh+vYlKP0JLxLvnkB9Qr3aQ/Oki/KvQmjCF7G1Mg=";
+ 
+   buildInputs = [ pcre2 ];
+ 
+   buildFeatures = [ "pcre2-engine" ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v(\\d+\\.\\d+\\.\\d+)$"
++    ];
++  };
+ 
+   meta = {
+     homepage = "https://github.com/brevity1swos/rgx";
