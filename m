@@ -1,15 +1,15 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 39 EOL
-Date: Sat, 23 May 2026 10:55:47 +0000
-Message-ID: <521305.c4525106845@nixpkgs.nixlore.dev>
-In-Reply-To: <521305@nixpkgs.nixlore.dev>
-References: <521305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
+Date: Sat, 23 May 2026 13:09:07 +0000
+Message-ID: <521373.c4525446516@nixpkgs.nixlore.dev>
+In-Reply-To: <521373@nixpkgs.nixlore.dev>
+References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521305#issuecomment-4525106845
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#issuecomment-4525446516
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VRCX bump has been merged, backport is #523191 (should be merged soon)
+https://shells.darmstadt.ccc.de/~hexa/35460.html
