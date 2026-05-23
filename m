@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Sat, 23 May 2026 18:45:44 +0000
-Message-ID: <522847.rc3293330697@nixpkgs.nixlore.dev>
-In-Reply-To: <522847.patch.481208bdff2d@nixpkgs.nixlore.dev>
-References: <522847@nixpkgs.nixlore.dev> <522847.patch.481208bdff2d@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 18:57:51 +0000
+Message-ID: <522847.rc3293344337@nixpkgs.nixlore.dev>
+In-Reply-To: <522847.rc3293330697@nixpkgs.nixlore.dev>
+References: <522847@nixpkgs.nixlore.dev> <522847.rc3293330697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#discussion_r3293330697
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#discussion_r3293344337
+X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # stage for Alire GNAT. Skip adding flags here.
 > +    + optionalString (!nativeTools && !isArocc && !isAlireGNAT) ''
 
-Our build of ld64 has a patch to deduplicate rpath entries. Is this still an issue even with that patch?
+Hi, apparently it still is. Unless explicitly skipping adding CFlags and LDFlags, the compilation fails because the generated binaries contain duplicate rpath entries, which Darwin refuses to execute.
