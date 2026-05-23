@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: 0.54.3 -> 0.55.2
-Date: Sat, 23 May 2026 15:45:02 +0000
-Message-ID: <523275.c4525841228@nixpkgs.nixlore.dev>
-In-Reply-To: <523275@nixpkgs.nixlore.dev>
-References: <523275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: migrate to __structuredAttrs
+Date: Sat, 23 May 2026 15:46:44 +0000
+Message-ID: <523396.c4525845010@nixpkgs.nixlore.dev>
+In-Reply-To: <523396@nixpkgs.nixlore.dev>
+References: <523396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523275#issuecomment-4525841228
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523396#issuecomment-4525845010
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's not in `pkgs/by-name`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6951
