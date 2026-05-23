@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monosat: fix build with cython 3.1
-Date: Sat, 23 May 2026 17:14:56 +0000
-Message-ID: <523408.reopened.1779556496@nixpkgs.nixlore.dev>
-In-Reply-To: <523408@nixpkgs.nixlore.dev>
-References: <523408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: 8.7 -> 8.8
+Date: Sat, 23 May 2026 17:16:04 +0000
+Message-ID: <523206.merged.1779556564@nixpkgs.nixlore.dev>
+In-Reply-To: <523206@nixpkgs.nixlore.dev>
+References: <523206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523408
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523206
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 3e4be7ed2d3280f4d1db69e524767b93ecef6445.
