@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Encourage use of python3Packages rather than python3.pkgs
-Date: Fri, 15 May 2026 01:24:24 +0000
-Message-ID: <439689.r4294601824@nixpkgs.nixlore.dev>
-In-Reply-To: <439689@nixpkgs.nixlore.dev>
-References: <439689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby-terminal: init at 1.0.230
+Date: Sat, 23 May 2026 19:44:53 +0000
+Message-ID: <439818.c4526360868@nixpkgs.nixlore.dev>
+In-Reply-To: <439818@nixpkgs.nixlore.dev>
+References: <439818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439689#pullrequestreview-4294601824
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439818#issuecomment-4526360868
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Closing for lack of perceived interest. I kinda don't want to keep this branch going for another half a year... 😅
