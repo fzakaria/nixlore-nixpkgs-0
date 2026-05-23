@@ -1,19 +1,21 @@
-From: "aron-w" <aron-w@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: setuid use of bubblewrap is not supported in this build
-Date: Sat, 23 May 2026 20:27:12 +0000
-Message-ID: <523200.c4526449111@nixpkgs.nixlore.dev>
-In-Reply-To: <523200@nixpkgs.nixlore.dev>
-References: <523200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.1.5 -> 8.1.8
+Date: Sat, 23 May 2026 20:28:23 +0000
+Message-ID: <523443.rc3293443103@nixpkgs.nixlore.dev>
+In-Reply-To: <523443.patch.9b6d76a89fb8@nixpkgs.nixlore.dev>
+References: <523443@nixpkgs.nixlore.dev> <523443.patch.9b6d76a89fb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523200#issuecomment-4526449111
-X-GitHub-Login: aron-w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523443#discussion_r3293443103
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is  [ `programs/steam.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/programs/steam.nix#L87) switches Steam’s FHS wrapper to setuid `bwrap` when `gamescopeSession.enable && gamescope.capSysNice`. 
+> diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
 
-And Bubblewrap intentionally moved away from setuid mode (https://github.com/containers/bubblewrap/releases/tag/v0.11.2)
+Please fix [this issue](https://github.com/NixOS/nixpkgs/actions/runs/26341677178/job/77544736137?pr=523443):
 
-I am disabling `capSysNice` for now.
+> Error: Commit c92c1e1008be1b333d2ab95665224639006b1c44 committer's email field is missing or invalid
+> Error: Please add the missing commit fields. You can use the noreply email address generated for you by GitHub (https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) if you'd like.
+> Error: Committers: merging is discouraged.
