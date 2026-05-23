@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv.test-suite: 46e2779744ab55bb -> db5315e3cae30188
-Date: Sat, 23 May 2026 06:17:19 +0000
-Message-ID: <522623.merged.1779517039@nixpkgs.nixlore.dev>
-In-Reply-To: <522623@nixpkgs.nixlore.dev>
-References: <522623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.phpstorm: 2026.1.1 -> 2026.1.2
+Date: Sat, 23 May 2026 07:06:58 +0000
+Message-ID: <522791.r4350078330@nixpkgs.nixlore.dev>
+In-Reply-To: <522791@nixpkgs.nixlore.dev>
+References: <522791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522623
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522791#pullrequestreview-4350078330
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 784ca1010f041d289ab8afe04758c985911e0691.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
