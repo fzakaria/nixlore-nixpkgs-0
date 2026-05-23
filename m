@@ -1,23 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
-Date: Mon, 18 May 2026 19:22:58 +0000
-Message-ID: <487711.rc3261488712@nixpkgs.nixlore.dev>
-In-Reply-To: <487711.rc3261476304@nixpkgs.nixlore.dev>
-References: <487711@nixpkgs.nixlore.dev> <487711.rc3261476304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grub: add setting keepBootedSystemEntry
+Date: Sat, 23 May 2026 03:47:22 +0000
+Message-ID: <487895.c4524068739@nixpkgs.nixlore.dev>
+In-Reply-To: <487895@nixpkgs.nixlore.dev>
+References: <487895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r3261488712
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487895#issuecomment-4524068739
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
-> @@ -89,10 +90,13 @@ let
->  
->    get = as: platform: as.${platform.system} or (throw "Unsupported system: ${platform.system}");
->  
-> -  common = platform: {
-> +  common = finalAttrs: platform: {
-
-Yeah I got it.
+This setting saved me many time. Otherwise I would need to rescue my system from live cd.
