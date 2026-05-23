@@ -1,38 +1,36 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ivpn-service: support quantum resistance
-Date: Sat, 23 May 2026 21:59:15 +0000
-Message-ID: <523461.c4526632444@nixpkgs.nixlore.dev>
-In-Reply-To: <523461@nixpkgs.nixlore.dev>
-References: <523461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivpn-service: fix quantum encryption
+Date: Sat, 23 May 2026 21:59:28 +0000
+Message-ID: <523464.rc3293537298@nixpkgs.nixlore.dev>
+In-Reply-To: <523464.patch.8b738b500c51@nixpkgs.nixlore.dev>
+References: <523464@nixpkgs.nixlore.dev> <523464.patch.8b738b500c51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523461#issuecomment-4526632444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523464#discussion_r3293537298
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/iv/ivpn-service/package.nix b/pkgs/by-name/iv/ivpn-service/package.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```suggestion
+  postBuild = ''
+    $CC -Wall -O2 -pthread \
+        References/common/kem-helper/main.c \
+        References/common/kem-helper/base64.c \
+        -loqs -Wl,-z,stack-size=5242880 \
+        -o kem-helper
+  '';
 
-Command: `nixpkgs-review pr 523461`
-Commit: [`a557cbe75fd6b8ef6689c7ae51adaa53fed86fec`](https://github.com/NixOS/nixpkgs/commit/a557cbe75fd6b8ef6689c7ae51adaa53fed86fec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a557cbe75fd6b8ef6689c7ae51adaa53fed86fec..pull/523461/head))
-Merge: [`b5cfc75c3eb541d5783a06df825e60b8c47ce620`](https://github.com/NixOS/nixpkgs/commit/b5cfc75c3eb541d5783a06df825e60b8c47ce620)
+  postInstall = ''
+    mv $out/bin/{daemon,ivpn-service}
+    install -Dm755 kem-helper $out/kem/kem-helper
+  '';
+```
 
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/26344519150
+IMO the build should be kept in the build phase
 
----
-### `x86_64-linux`
+The linking flags are not needed due to the nix cc-wrapper pulling in the libraries from `buildInputs` automatically
 
-  :white_check_mark: 2 packages built:
-
-- ivpn-service
-- ivpn-ui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ivpn-service
+(Also `$CC` instead of `gcc` should theoretically allow `pkgsClang.ivpn` to work as intended)
