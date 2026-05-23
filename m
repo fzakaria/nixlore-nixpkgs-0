@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipeline: 4.0.2 -> 4.0.3
-Date: Sat, 23 May 2026 05:30:37 +0000
-Message-ID: <523249.patch.64c21a0dd876@nixpkgs.nixlore.dev>
-In-Reply-To: <523249@nixpkgs.nixlore.dev>
-References: <523249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher: fix aarch64-linux build
+Date: Sat, 23 May 2026 05:31:35 +0000
+Message-ID: <523233.r4349849154@nixpkgs.nixlore.dev>
+In-Reply-To: <523233@nixpkgs.nixlore.dev>
+References: <523233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523249/commits/64c21a0dd87679f531b831a2bb67dad9182b164d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523233#pullrequestreview-4349849154
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pipeline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pi/pipeline/package.nix b/pkgs/by-name/pi/pipeline/package.nix
-index a09ef1f3ff0f..15510de413f6 100644
---- a/pkgs/by-name/pi/pipeline/package.nix
-+++ b/pkgs/by-name/pi/pipeline/package.nix
-@@ -32,18 +32,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pipeline";
--  version = "4.0.2";
-+  version = "4.0.3";
- 
-   src = fetchFromGitLab {
-     owner = "schmiddi-on-mobile";
-     repo = "pipeline";
-     tag = finalAttrs.version;
--    hash = "sha256-JdAixbzq6cpnT5bxBxm1tnFnH9hhgSzULm+0hiH6bnw=";
-+    hash = "sha256-sSs3fr95oERsswPGZxbCyTLZnur89DMIdtbZjY1+vGE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-7DNhJ1qNP0uUrPXRc3BCWHst2uX4KqMbVWRqAfK0kzE=";
-+    hash = "sha256-HpFxhApmRSIVzR5ON1rF4P5gODAa538p14MaipxeS3Y=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
