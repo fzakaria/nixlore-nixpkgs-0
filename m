@@ -1,34 +1,27 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.swh-scheduler: disable test_task_exception
-Date: Sat, 23 May 2026 13:51:52 +0000
-Message-ID: <523366.patch.f7a72304854c@nixpkgs.nixlore.dev>
-In-Reply-To: <523366@nixpkgs.nixlore.dev>
-References: <523366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
+Date: Sat, 23 May 2026 13:52:27 +0000
+Message-ID: <523349.rc3292875454@nixpkgs.nixlore.dev>
+In-Reply-To: <523349.rc3292864559@nixpkgs.nixlore.dev>
+References: <523349@nixpkgs.nixlore.dev> <523349.rc3292864559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523366/commits/f7a72304854c6bcf8eaa1ce59adff43fcacd625c
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#discussion_r3292875454
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/swh-scheduler/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -433,8 +433,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.mesonOption "nologin-path" "${lib.getOutput "login" util-linux}/bin/nologin")
+>  
+>      # Mount
+> -    (lib.mesonOption "mount-path" "${lib.getOutput "mount" util-linux}/bin/mount")
+> -    (lib.mesonOption "umount-path" "${lib.getOutput "mount" util-linux}/bin/umount")
+> +    (lib.mesonOption "mount-path" "/run/wrappers/bin/mount")
+> +    (lib.mesonOption "umount-path" "/run/wrappers/bin/umount")
 
-diff --git a/pkgs/development/python-modules/swh-scheduler/default.nix b/pkgs/development/python-modules/swh-scheduler/default.nix
-index ea4c798e2e71..947590aab44f 100644
---- a/pkgs/development/python-modules/swh-scheduler/default.nix
-+++ b/pkgs/development/python-modules/swh-scheduler/default.nix
-@@ -86,7 +86,10 @@ buildPythonPackage (finalAttrs: {
-     types-requests
-   ];
- 
--  disabledTests = [ "test_setup_log_handler_with_env_configuration" ];
-+  disabledTests = [
-+    "test_setup_log_handler_with_env_configuration"
-+    "test_task_exception"
-+  ];
- 
-   meta = {
-     changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-scheduler/-/tags/${finalAttrs.src.tag}";
+It also doesn't exist in stage1. 
+
+I posted a comment about it.
