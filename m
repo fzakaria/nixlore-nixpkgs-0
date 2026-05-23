@@ -1,17 +1,17 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ivpn-service: fix quantum encryption
-Date: Sat, 23 May 2026 22:02:13 +0000
-Message-ID: <523464.c4526638250@nixpkgs.nixlore.dev>
-In-Reply-To: <523464@nixpkgs.nixlore.dev>
-References: <523464@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 22:05:29 +0000
+Message-ID: <523464.rc3293543381@nixpkgs.nixlore.dev>
+In-Reply-To: <523464.rc3293540066@nixpkgs.nixlore.dev>
+References: <523464@nixpkgs.nixlore.dev> <523464.rc3293540066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523464#issuecomment-4526638250
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523464#discussion_r3293543381
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems we tried to fix it at the exact same time xD (#523461)
+> diff --git a/pkgs/by-name/iv/ivpn-service/package.nix b/pkgs/by-name/iv/ivpn-service/package.nix
 
-We have slightly different approaches, and I'm not 100% sure which is better
+I'm not sure no. I will monitor that issue as well, thanks. I committed and pushed your suggestions.
