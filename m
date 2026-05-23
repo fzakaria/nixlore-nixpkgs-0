@@ -1,48 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.brother-ql: 0.11.2 -> 0.12.0
-Date: Sat, 23 May 2026 18:26:12 +0000
-Message-ID: <523437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.brother-ql: 0.11.2 -> 0.12.0
+Date: Sat, 23 May 2026 18:26:13 +0000
+Message-ID: <523437.patch.d69b3cb45d5d@nixpkgs.nixlore.dev>
+In-Reply-To: <523437@nixpkgs.nixlore.dev>
+References: <523437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523437/commits/d69b3cb45d5d6d91284dbe92423668af92048994
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523437
-base-commit: c93f451b0c43d0fe3fd507ee794e18a8ee8af34a
+ .../python-modules/brother-ql/default.nix       | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/brother-ql/default.nix b/pkgs/development/python-modules/brother-ql/default.nix
+index 3a6058c9c5e5..0501cb397a41 100644
+--- a/pkgs/development/python-modules/brother-ql/default.nix
++++ b/pkgs/development/python-modules/brother-ql/default.nix
+@@ -2,7 +2,6 @@
+   fetchPypi,
+   buildPythonPackage,
+   setuptools,
+-  future,
+   packbits,
+   pillow,
+   pyusb,
+@@ -14,24 +13,26 @@
+ 
+ buildPythonPackage rec {
+   pname = "brother-ql";
+-  version = "0.11.2";
++  version = "0.12.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "brother_ql_next";
+     inherit version;
+-    hash = "sha256-3rTf+4W5KK7zSGIE3bBHXHE0hjyvpjB0IiEtbax6mkU=";
++    hash = "sha256-NTw5hlMJRoABvbteyCYF0Kopc9AjNyuwLSB+zS3RYRQ=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
+     setuptools
+-    future
++  ];
++
++  dependencies = [
++    attrs
++    click
++    jsons
+     packbits
+     pillow
+     pyusb
+-    click
+-    attrs
+-    jsons
+   ];
+ 
+   meta = {
