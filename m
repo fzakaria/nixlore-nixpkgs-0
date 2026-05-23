@@ -1,15 +1,15 @@
-From: "Kladki" <Kladki@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeline: 4.0.2 -> 4.0.3
-Date: Sat, 23 May 2026 08:20:32 +0000
-Message-ID: <523249.c4524789287@nixpkgs.nixlore.dev>
-In-Reply-To: <523249@nixpkgs.nixlore.dev>
-References: <523249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: 1.30.1 -> 1.30.2
+Date: Sat, 23 May 2026 08:25:07 +0000
+Message-ID: <523220.merged.1779524707@nixpkgs.nixlore.dev>
+In-Reply-To: <523220@nixpkgs.nixlore.dev>
+References: <523220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523249#issuecomment-4524789287
-X-GitHub-Login: Kladki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523220
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5978570be8393ec3bc10bc4096523f9186587fb5.
