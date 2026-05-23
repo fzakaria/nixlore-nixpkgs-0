@@ -1,20 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auto-claude: init at 2.7.2
-Date: Thu, 21 May 2026 03:09:07 +0000
-Message-ID: <479428.r4333627529@nixpkgs.nixlore.dev>
-In-Reply-To: <479428@nixpkgs.nixlore.dev>
-References: <479428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundthread: init at 0.4.0-beta
+Date: Sat, 23 May 2026 16:27:59 +0000
+Message-ID: <479100.c4525936568@nixpkgs.nixlore.dev>
+In-Reply-To: <479100@nixpkgs.nixlore.dev>
+References: <479100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479428#pullrequestreview-4333627529
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479100#issuecomment-4525936568
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Maybe we should also package [cdp](https://github.com/ComposersDesktop/CDP8) to use with this?
 
-Welcome to nixpkgs!
-
-Please adhere to the [PR template](https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md)
-Also follow the new disclosure [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)
+Please have a look at https://github.com/NixOS/nixpkgs/pull/478994, it is also waiting for review.
