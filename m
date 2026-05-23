@@ -1,79 +1,62 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.gio-pyio: init at 0.0.6
-Date: Sat, 23 May 2026 12:28:45 +0000
-Message-ID: <523341.patch.3886615ddfcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnome-graphs: 1.8.8 -> 2.0.7
+Date: Sat, 23 May 2026 12:28:46 +0000
+Message-ID: <523341.patch.f0bc8711ede4@nixpkgs.nixlore.dev>
 In-Reply-To: <523341@nixpkgs.nixlore.dev>
 References: <523341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523341/commits/3886615ddfcf9a5198d566adf30917b165936c5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523341/commits/f0bc8711ede4c98216ae242c62e26aaf438139f0
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gio-pyio/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/gio-pyio/default.nix
+changelog: https://gitlab.gnome.org/World/Graphs/-/releases/v2.0.7
 
-diff --git a/pkgs/development/python-modules/gio-pyio/default.nix b/pkgs/development/python-modules/gio-pyio/default.nix
-new file mode 100644
-index 000000000000..cadfdd590818
---- /dev/null
-+++ b/pkgs/development/python-modules/gio-pyio/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  glib,
-+  lib,
-+  pygobject3,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "gio-pyio";
-+  version = "0.0.6";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cmkohnen";
-+    repo = "gio-pyio";
-+    tag = finalAttrs.version;
-+    hash = "sha256-AwA2Yboa2P13/Ne4GtmBkX4x6Cq1J7SgufBOVZb1IMM=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ pygobject3 ];
-+
-+  pythonImportsCheck = [ "gio_pyio" ];
-+
-+  nativeCheckInputs = [
-+    glib
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Python like IO for gio";
-+    homepage = "https://github.com/cmkohnen/gio-pyio";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ hythera ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 560585ddbb5c..89ed1d18f3e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6815,6 +6815,8 @@ self: super: with self; {
+diff: https://gitlab.gnome.org/World/Graphs/-/compare/v1.8.8...v2.0.7
+---
+ pkgs/by-name/gn/gnome-graphs/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-graphs/package.nix b/pkgs/by-name/gn/gnome-graphs/package.nix
+index 2f9cce6be336..7c67d0065544 100644
+--- a/pkgs/by-name/gn/gnome-graphs/package.nix
++++ b/pkgs/by-name/gn/gnome-graphs/package.nix
+@@ -14,12 +14,13 @@
+   shared-mime-info,
+   libadwaita,
+   libgee,
++  sqlite,
+   nix-update-script,
+ }:
  
-   gin-config = callPackage ../development/python-modules/gin-config { };
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "gnome-graphs";
+-  version = "1.8.8";
++  version = "2.0.7";
+   pyproject = false;
  
-+  gio-pyio = callPackage ../development/python-modules/gio-pyio { };
-+
-   gios = callPackage ../development/python-modules/gios { };
+   src = fetchFromGitLab {
+@@ -27,7 +28,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "World";
+     repo = "Graphs";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-XsdrXdIZmAngS52KmjcNbOWwYJsnhNGELSd0p3h/XWE=";
++    hash = "sha256-dyD/Kgzi1bBroKq0ksYWF5YRVHMYa3HO0GWA69rz5iU=";
+   };
  
-   gipc = callPackage ../development/python-modules/gipc { };
+   nativeBuildInputs = [
+@@ -46,10 +47,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   buildInputs = [
+     libadwaita
+     libgee
++    sqlite
+   ];
+ 
+   dependencies = with python3Packages; [
+     pygobject3
++    gio-pyio
+     numpy
+     numexpr
+     sympy
