@@ -1,33 +1,47 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jitterentropy-rngd: fix systemd service to allow mlock and restict mlockall
-Date: Sat, 23 May 2026 13:35:43 +0000
-Message-ID: <523359.patch.6b5f8083d4ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jitterentropy-rngd: add configurable memlock limit
+Date: Sat, 23 May 2026 13:35:44 +0000
+Message-ID: <523359.patch.86694481f20b@nixpkgs.nixlore.dev>
 In-Reply-To: <523359@nixpkgs.nixlore.dev>
 References: <523359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523359/commits/6b5f8083d4aea8d1a30e114a2c3166c57aa861b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523359/commits/86694481f20b2c213e563d160499743064d35f2e
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ji/jitterentropy-rngd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../modules/services/security/jitterentropy-rngd.nix  | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/ji/jitterentropy-rngd/package.nix b/pkgs/by-name/ji/jitterentropy-rngd/package.nix
-index 876dd2422f4c..392975635920 100644
---- a/pkgs/by-name/ji/jitterentropy-rngd/package.nix
-+++ b/pkgs/by-name/ji/jitterentropy-rngd/package.nix
-@@ -19,8 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # Allow the systemd service to mlock the daemon's entropy buffer.
-     (fetchpatch {
--      url = "https://github.com/smuellerDD/jitterentropy-rngd/compare/v1.3.1...61ad2e7c83b95402536b90b52eabe20ce60cfbd7.patch";
--      hash = "sha256-Twg59vrqJGF0bH4pkIewbReCjabOFuqq+MtCnwjO9lw=";
-+      url = "https://github.com/smuellerDD/jitterentropy-rngd/compare/v1.3.1...cee0c7a035e9564d161053012c6ea36b2ce27383.patch";
-+      hash = "sha256-zwcY9z9EikrhxZa39p4+gl+/EeZ4sAKaItQfrL1DFSo=";
-     })
-   ];
+diff --git a/nixos/modules/services/security/jitterentropy-rngd.nix b/nixos/modules/services/security/jitterentropy-rngd.nix
+index ebf9b5ed8f76..71e1c183b2d8 100644
+--- a/nixos/modules/services/security/jitterentropy-rngd.nix
++++ b/nixos/modules/services/security/jitterentropy-rngd.nix
+@@ -26,6 +26,11 @@ in
+       default = false;
+       description = "Force SP800-90B mode for entropy reading";
+     };
++    memlockLimit = lib.mkOption {
++      type = lib.types.str;
++      default = "2M";
++      description = "Set limit for lockable memory with mlock";
++    };
+     verbose = lib.mkOption {
+       type = lib.types.bool;
+       default = false;
+@@ -56,6 +61,12 @@ in
+           # use service from package with our configured args
+           "${cfg.package}/bin/jitterentropy-rngd ${args}"
+         ];
++        LimitMEMLOCK = [
++          # clear old setting from built-in service file
++          ""
++          # use service from package with our configured limit
++          "${cfg.memlockLimit}"
++        ];
+       };
+     };
  
