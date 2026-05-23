@@ -1,25 +1,19 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: feature option `enableWsi`
-Date: Sat, 23 May 2026 15:50:45 +0000
-Message-ID: <523394.rc3293061797@nixpkgs.nixlore.dev>
-In-Reply-To: <523394.rc3293041920@nixpkgs.nixlore.dev>
-References: <523394@nixpkgs.nixlore.dev> <523394.rc3293041920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
+Date: Sat, 23 May 2026 15:51:01 +0000
+Message-ID: <523349.c4525854715@nixpkgs.nixlore.dev>
+In-Reply-To: <523349@nixpkgs.nixlore.dev>
+References: <523349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523394#discussion_r3293061797
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#issuecomment-4525854715
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gamescope.nix b/nixos/modules/programs/gamescope.nix
-> @@ -75,7 +77,10 @@ in
->        };
->      };
->  
-> -    environment.systemPackages = lib.mkIf (!cfg.capSysNice) [ gamescope ];
-> +    environment.systemPackages = lib.concatLists [
-> +      (lib.mkIf (!cfg.capSysNice) [ gamescope ])
-> +      (lib.mkIf cfg.enableWsi [ pkgs.gamescope-wsi ])
-
-addressed in 0a247703e9a4b75a8b3038f00bf2486f5b44862d
+```sh
+$ strace -e trace=umount2 /nix/store/zca0hp2i6c5yxbaxpl6x76mxc2b0aiqm-util-linux-2.42-bin/bin/umount /home/paulg/Google\ Drive
+...
+umount2("Google Drive", UMOUNT_NOFOLLOW) = -1 EPERM (Operation not permitted)
+```
