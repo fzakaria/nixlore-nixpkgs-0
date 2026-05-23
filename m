@@ -1,17 +1,15 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: 0.54.3 -> 0.55.2
+Subject: Re: [PATCH 0/1] python3Packages.rnginline: disable test_file_url_roundtrip on python 3.14+
 Date: Sat, 23 May 2026 14:59:35 +0000
-Message-ID: <523275.c4525740241@nixpkgs.nixlore.dev>
-In-Reply-To: <523275@nixpkgs.nixlore.dev>
-References: <523275@nixpkgs.nixlore.dev>
+Message-ID: <523373.c4525740248@nixpkgs.nixlore.dev>
+In-Reply-To: <523373@nixpkgs.nixlore.dev>
+References: <523373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523275#issuecomment-4525740241
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523373#issuecomment-4525740248
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Anninzy, since this was opened by @r-ryantm you should be able to merge this by pinging the merge bot.
-
-https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot
+CI is failing with a 401, idk why. Not in the mood to figure it out. Disabling the test alone should not cause any extensive failures.
