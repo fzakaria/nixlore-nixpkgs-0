@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] goperf: 0-unstable-2026-04-09 -> 0-unstable-2026-05-12
-Date: Sat, 23 May 2026 23:00:47 +0000
-Message-ID: <523480.patch.1e61ab15a642@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.hdf5plugin: parametrize cpu features
+Date: Sat, 23 May 2026 23:00:48 +0000
+Message-ID: <523480.patch.5fd9b32603dc@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/1e61ab15a6424f6dcbfa86ce584099a03ac5ac9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/5fd9b32603dced6e2d1350ecad97028b2a1f029e
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Grimmauld <Grimmauld@grimmauld.de>
+Co-Authored-By: Sam Estep <sam@samestep.com>
 ---
- pkgs/by-name/go/goperf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/hdf5plugin/default.nix           | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/go/goperf/package.nix b/pkgs/by-name/go/goperf/package.nix
-index 0953b98791b9..72e33364d2c9 100644
---- a/pkgs/by-name/go/goperf/package.nix
-+++ b/pkgs/by-name/go/goperf/package.nix
-@@ -9,15 +9,15 @@
+diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
+index 6ebc0fee3761..ff3364379dfd 100644
+--- a/pkgs/development/python-modules/hdf5plugin/default.nix
++++ b/pkgs/development/python-modules/hdf5plugin/default.nix
+@@ -11,6 +11,11 @@
+   lz4,
+   zlib,
+   zstd,
++  stdenv,
++  sse2Support ? stdenv.hostPlatform.avx2Support,
++  ssse3Support ? stdenv.hostPlatform.ssse3Support,
++  avx2Support ? stdenv.hostPlatform.avx2Support,
++  avx512Support ? stdenv.hostPlatform.avx512Support,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "goperf";
--  version = "0-unstable-2026-04-09";
-+  version = "0-unstable-2026-05-12";
+ buildPythonPackage rec {
+@@ -64,10 +69,10 @@ buildPythonPackage rec {
+   # on Linux/Darwin. Pin them to keep the output generic and machine-independent.
+   # https://github.com/silx-kit/hdf5plugin/blob/v6.0.0/doc/install.rst#available-options
+   env.HDF5PLUGIN_NATIVE = "False";
+-  env.HDF5PLUGIN_SSE2 = "False";
+-  env.HDF5PLUGIN_SSSE3 = "False";
+-  env.HDF5PLUGIN_AVX2 = "False";
+-  env.HDF5PLUGIN_AVX512 = "False";
++  env.HDF5PLUGIN_SSE2 = if sse2Support then "True" else "False";
++  env.HDF5PLUGIN_SSSE3 = if ssse3Support then "True" else "False";
++  env.HDF5PLUGIN_AVX2 = if avx2Support then "True" else "False";
++  env.HDF5PLUGIN_AVX512 = if avx512Support then "True" else "False";
  
-   src = fetchgit {
-     url = "https://go.googlesource.com/perf";
--    rev = "8e83ce0f7b1c6c5d6eab4763f10b9322cbe4cecb";
--    hash = "sha256-JIR+ytMsZaiQ5w4vTmLG4JHg6tz3/sAs24C3m5//hy4=";
-+    rev = "3cf34090a3db6bb64df2259e30021db7ff5d9595";
-+    hash = "sha256-2dz8GCzmyS8LkN1zzyCO8cn/NBKmPhIqFRfILc9/lVo=";
-   };
- 
--  vendorHash = "sha256-5WnH49NE1OUaTFuan3DZYhm0uJxIf7i5pgXK1PuqhA0=";
-+  vendorHash = "sha256-H9aP7PGzq5gmFvlYrkrOFfqCSdlpoQkIkTwKMgwr2hs=";
- 
-   passthru.updateScript = writeShellScript "update-goperf" ''
-     export UPDATE_NIX_ATTR_PATH=goperf
+   checkPhase = ''
+     python test/test.py
