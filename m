@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhanko: 0.31.0 -> 0.32.0
-Date: Wed, 20 May 2026 07:23:41 +0000
-Message-ID: <464443.closed.1779261821@nixpkgs.nixlore.dev>
-In-Reply-To: <464443@nixpkgs.nixlore.dev>
-References: <464443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go2tv-lite: 2.1.0 -> 2.5.0
+Date: Sat, 23 May 2026 17:09:17 +0000
+Message-ID: <464290.r4351177245@nixpkgs.nixlore.dev>
+In-Reply-To: <464290@nixpkgs.nixlore.dev>
+References: <464290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464443
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464290#pullrequestreview-4351177245
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gdamjan <gdamjan@users.noreply.github.com>
