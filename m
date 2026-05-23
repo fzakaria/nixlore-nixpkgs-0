@@ -1,44 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "davidlghellin" <davidlghellin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "mdbook: 0.5.2 -> 0.5.3"
-Date: Sat, 23 May 2026 13:27:24 +0000
-Message-ID: <523355.patch.2622050d9165@nixpkgs.nixlore.dev>
-In-Reply-To: <523355@nixpkgs.nixlore.dev>
-References: <523355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sail: 0.6.1 -> 0.6.3
+Date: Sat, 23 May 2026 13:28:06 +0000
+Message-ID: <523356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523355/commits/2622050d916555458a7c0c352aea82060a9fcc8e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523356
+X-GitHub-Login: davidlghellin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/lakehq/sail/releases/tag/v0.6.3
 
-diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
-index fa23ac200d96..66c14abfb130 100644
---- a/pkgs/by-name/md/mdbook/package.nix
-+++ b/pkgs/by-name/md/mdbook/package.nix
-@@ -8,7 +8,7 @@
-   installShellFiles,
- }:
- let
--  version = "0.5.3";
-+  version = "0.5.2";
- in
- rustPlatform.buildRustPackage rec {
-   inherit version;
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "rust-lang";
-     repo = "mdBook";
-     tag = "v${version}";
--    hash = "sha256-RMJQn58hshBGQSpu30NdUOb3Prywn6NfhauSzFZ35xQ=";
-+    hash = "sha256-gyjD47ZR9o2lIxipzesyJ6mxb9J9W+WS77TNWhKHP6U=";
-   };
- 
--  cargoHash = "sha256-LlImOjTQjMQURQ81Gn73v+DEHXqyyiz39K9T+MrE7S0=";
-+  cargoHash = "sha256-230KljOUSrDy8QCQki7jvJvdAsjVlUEjKDNVyTF4tWs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523356
+base-commit: 8bf6903e6893d3f8d8ab6b4b5ec1a0a75d4ea3eb
