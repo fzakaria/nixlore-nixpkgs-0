@@ -1,19 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.26.3 -> 0.27.1
-Date: Sat, 23 May 2026 21:53:19 +0000
-Message-ID: <522998.r4351475146@nixpkgs.nixlore.dev>
-In-Reply-To: <522998@nixpkgs.nixlore.dev>
-References: <522998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x3270: 4.4ga6 -> 4.5ga5
+Date: Sat, 23 May 2026 23:45:14 +0000
+Message-ID: <523045.r4351555338@nixpkgs.nixlore.dev>
+In-Reply-To: <523045@nixpkgs.nixlore.dev>
+References: <523045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522998#pullrequestreview-4351475146
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523045#pullrequestreview-4351555338
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-briefly checked base functionality on my setup
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
