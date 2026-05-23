@@ -1,60 +1,103 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.unicurses: modernize and migrate to pyproject
-Date: Sat, 23 May 2026 23:01:01 +0000
-Message-ID: <523480.patch.c4f962bd1d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] embedxpl: init at 3.1.0
+Date: Sat, 23 May 2026 23:01:02 +0000
+Message-ID: <523480.patch.2c9e35588795@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/c4f962bd1d672acf8c9aa22ddb7391cd5b484ac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/2c9e355887957167160ad39a2a4443febabe32e7
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/unicurses/default.nix           | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Embedded Device Security Assessment Framework
 
-diff --git a/pkgs/development/python-modules/unicurses/default.nix b/pkgs/development/python-modules/unicurses/default.nix
-index 0e1a767d42d6..261e219ced90 100644
---- a/pkgs/development/python-modules/unicurses/default.nix
-+++ b/pkgs/development/python-modules/unicurses/default.nix
-@@ -4,20 +4,23 @@
-   fetchPypi,
-   ncurses,
-   x256,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "unicurses";
-   version = "3.1.2";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "Uni-Curses";
-     hash = "sha256-M4mjdmy2NSf5KiTVYznPy86bVgZB5u1vDi6GIH1Frc4=";
-   };
- 
--  propagatedBuildInputs = [ x256 ];
-+  build-system = [ setuptools ];
+https://github.com/mrhenrike/EmbedXPL-Forge
+---
+ pkgs/by-name/em/embedxpl/package.nix | 75 ++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/em/embedxpl/package.nix
+
+diff --git a/pkgs/by-name/em/embedxpl/package.nix b/pkgs/by-name/em/embedxpl/package.nix
+new file mode 100644
+index 000000000000..f01cb4bd46fe
+--- /dev/null
++++ b/pkgs/by-name/em/embedxpl/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
 +
-+  dependencies = [ x256 ];
- 
-   # Necessary because ctypes.util.find_library does not find the ncurses libraries
-   postPatch = ''
-@@ -31,7 +34,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Unified Curses Wrapper for Python";
-     homepage = "https://github.com/unicurses/unicurses";
-+    changelog = "https://github.com/unicurses/unicurses/blob/v.${finalAttrs.version}/changelog.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ michaelBelsanti ];
-   };
--}
++python3.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "embedxpl";
++  version = "3.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mrhenrike";
++    repo = "EmbedXPL-Forge";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-C7BTFRvhIjUePXxVmUbZXN2EKi+D/nE220/6ms30yAs=";
++  };
++
++  __structuredAttrs = true;
++
++  build-system = with python3.pkgs; [ setuptools ];
++
++  dependencies = with python3.pkgs; [
++    aiohttp
++    colorama
++    paramiko
++    psutil
++    pycryptodome
++    pysnmp
++    python-nmap
++    requests
++    rich
++    scapy
++    telnetlib3
++  ];
++
++  optional-dependencies = with python3.pkgs; {
++    all = [
++      numpy
++      pymodbus
++      python-can
++      python-nmap
++      scikit-learn
++    ];
++    at = [ python-can ];
++    hvac = [ pymodbus ];
++    iiot = [ pymodbus ];
++    ml = [
++      numpy
++      scikit-learn
++    ];
++    ml-gpu = [
++      numpy
++      torch
++    ];
++    nse = [ python-nmap ];
++    ot = [ pymodbus ];
++    specialized = [ python-can ];
++    vehicles = [ python-can ];
++  };
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "embedxpl" ];
++
++  meta = {
++    description = "Embedded Device Security Assessment Framework";
++    homepage = "https://github.com/mrhenrike/EmbedXPL-Forge";
++    changelog = "https://github.com/mrhenrike/EmbedXPL-Forge/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "exf";
++  };
 +})
