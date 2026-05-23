@@ -1,48 +1,50 @@
-From: "ppom" <38916722+ppom0@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peertube: 8.1.5 -> 8.1.8
-Date: Sat, 23 May 2026 19:00:39 +0000
-Message-ID: <523443.patch.9b6d76a89fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <523443@nixpkgs.nixlore.dev>
-References: <523443@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_jitterentropy-rngd:_fix_systemd_service_to_allo?= =?utf-8?q?w_mlock_and_restict_ml=E2=80=A6?=
+Date: Sat, 23 May 2026 19:00:41 +0000
+Message-ID: <523359.c4526270250@nixpkgs.nixlore.dev>
+In-Reply-To: <523359@nixpkgs.nixlore.dev>
+References: <523359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523443/commits/9b6d76a89fb81efeda685f892992519e562323de
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523359#issuecomment-4526270250
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Important security fix
----
- pkgs/by-name/pe/peertube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Can you add an option to the jitterentropy-rngd module in order to make the memory lock limit configurable?
 
-diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
-index eb1285cc4242..dcc6bac700ac 100644
---- a/pkgs/by-name/pe/peertube/package.nix
-+++ b/pkgs/by-name/pe/peertube/package.nix
-@@ -21,13 +21,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "peertube";
--  version = "8.1.5";
-+  version = "8.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "Chocobozzz";
-     repo = "PeerTube";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vLKjTn8tdHb/DUHj/w3ovXmRNzD8CMSKCaPleW+i7Tc=";
-+    hash = "sha256-Ei7MgEyHDJyLXnjI8mT7S7pLno+pTmFWZHc6oEZaTcM=";
+Something like this (untested):
+
+```diff
+diff --git a/nixos/modules/services/security/jitterentropy-rngd.nix b/nixos/modules/services/security/jitterentropy-rngd.nix
+index ebf9b5ed8f76..23784d49b68d 100644
+--- a/nixos/modules/services/security/jitterentropy-rngd.nix
++++ b/nixos/modules/services/security/jitterentropy-rngd.nix
+@@ -31,6 +31,11 @@ in
+       default = false;
+       description = "Enable verbose log messages";
+     };
++    memlockLimit = lib.mkOption {
++      type = lib.types.string;
++      default = "2M";
++      description = "Set limit for lockable memory with mlock";
++    };
    };
- 
-   outputs = [
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-gvjk4OmKR6W/nllUCSaiX/lVXJSac9r04xr7fNiBftI=";
-+    hash = "sha256-fQ0FyBPZ3v3lCSoWYz1ccbOSrfgnzwQvOyE7Dp3ZGRY=";
-   };
- 
-   nativeBuildInputs = [
+
+   config =
+@@ -56,6 +61,12 @@ in
+           # use service from package with our configured args
+           "${cfg.package}/bin/jitterentropy-rngd ${args}"
+         ];
++        LimitMEMLOCK = [
++          # clear old setting from built-in service file
++          ""
++          # use service from package with our configured limit
++          "${cfg.memlockLimit}"
++        ];
+       };
+     };
+```
+
+As they lockable memory is determined by the L1 cache size, 2MB may be too low on some large servers.
