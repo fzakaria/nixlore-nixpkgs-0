@@ -1,15 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 7.0.9-zen2 -> 7.0.10-zen1
-Date: Sat, 23 May 2026 21:28:26 +0000
-Message-ID: <523409.c4526571227@nixpkgs.nixlore.dev>
-In-Reply-To: <523409@nixpkgs.nixlore.dev>
-References: <523409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] netron: 8.8.2 -> 9.0.8
+Date: Sat, 23 May 2026 21:31:52 +0000
+Message-ID: <523324.merged.1779571912@nixpkgs.nixlore.dev>
+In-Reply-To: <523324@nixpkgs.nixlore.dev>
+References: <523324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523409#issuecomment-4526571227
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523324
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I did not see your PR before opening #523444, the treefmt build error is probably just some temporary error. It is stange that your hash seems to be different and too short however.
+Merged into release-25.11 as 6ad9cf8d38a4e72be6e254f4f877b63050f5f436.
