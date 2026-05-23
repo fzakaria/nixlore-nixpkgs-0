@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NeuralModder" <NeuralModder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.98.2 -> 1.98.3
-Date: Sat, 23 May 2026 00:15:07 +0000
-Message-ID: <523197.patch.91f0074b7d6f@nixpkgs.nixlore.dev>
-In-Reply-To: <523197@nixpkgs.nixlore.dev>
-References: <523197@nixpkgs.nixlore.dev>
+Subject: Re: noto-fonts-monochrome-emoji: revert #290052 to use the google web fonts API again
+Date: Sat, 23 May 2026 00:18:17 +0000
+Message-ID: <523161.c4523484353@nixpkgs.nixlore.dev>
+In-Reply-To: <523161@nixpkgs.nixlore.dev>
+References: <523161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523197/commits/91f0074b7d6fa4cb35937abd2f340b24e0ef0bf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523161#issuecomment-4523484353
+X-GitHub-Login: NeuralModder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailscale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> hmm, this is quite interesting! I am a little unsure of this though, are these fonts.gstatic.com links stable? this _feels_ like the kind of link that might disappear on update.
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 54aa9b3750a7..033dc6354eb8 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -24,7 +24,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tailscale";
--  version = "1.98.2";
-+  version = "1.98.3";
- 
-   outputs = [
-     "out"
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y3JdVYnvfqrAlubnjrM2FD+PRXlNEzOM3yggSczb+rA=";
-+    hash = "sha256-p+NEJVLLcwUNf3ZCXZEXAnTA5Pd6FlneMBZ0BcDYgXk=";
-   };
- 
-   vendorHash = "sha256-mbxLXR2TBgiwyVGfLmMR5xWk+0f66mPDas95Wla70Lk=";
+[This link](http://fonts.gstatic.com/s/notoemoji/v47/bMrnmSyK7YY-MEu6aWjPDs-ar6uWaGWuob-r0jwvS-FGJCMY.ttf) from 2.75 years ago ([2023-09-27](https://github.com/NixOS/nixpkgs/blob/546c660ff673bb4e95af205fcbdade43a6e9abbe/pkgs/data/fonts/noto-fonts/noto-emoji.json#L17)) still works. So I don't think this is much of a concern.
