@@ -1,97 +1,66 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thelounge: 4.4.3 -> 4.5.0
-Date: Sat, 23 May 2026 13:09:57 +0000
-Message-ID: <523351.patch.30f8ac748110@nixpkgs.nixlore.dev>
-In-Reply-To: <523351@nixpkgs.nixlore.dev>
-References: <523351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cook-cli: 0.29.1 -> 0.30.0
+Date: Sat, 23 May 2026 13:10:01 +0000
+Message-ID: <523352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523351/commits/30f8ac748110456eb199537f0d04b2886af8cd35
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523352
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thelounge/package.nix | 26 +++++++-------------------
- 1 file changed, 7 insertions(+), 19 deletions(-)
+Diff: https://github.com/cooklang/cookcli/compare/v0.29.1...v0.30.0
 
-diff --git a/pkgs/by-name/th/thelounge/package.nix b/pkgs/by-name/th/thelounge/package.nix
-index 6a2db216f110..c1e2250b1213 100644
---- a/pkgs/by-name/th/thelounge/package.nix
-+++ b/pkgs/by-name/th/thelounge/package.nix
-@@ -3,11 +3,9 @@
-   stdenv,
-   fetchFromGitHub,
-   fetchYarnDeps,
--  nodejs,
-   nodejs-slim,
-   yarn,
-   fixup-yarn-lock,
--  python3,
-   npmHooks,
-   sqlite,
-   srcOnly,
-@@ -18,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "thelounge";
--  version = "4.4.3";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "thelounge";
-     repo = "thelounge";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lDbyqVFjhF2etRx31ax7KiQ1QKgVhD8xkTog/E3pUlA=";
-+    hash = "sha256-I+ITSEm/FCI4omeBM8BCowI6hXBYriJfZ0vP27771Ms=";
-   };
- 
-   # Allow setting package path for the NixOS module.
-@@ -37,19 +35,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-csVrgsEy9HjSBXxtgNG0hcBrR9COlcadhMQrw6BWPc4=";
-+    hash = "sha256-wgG5AGZvMzdw4QnTNOzAfQGB//VWlV403AgWv4TceGQ=";
-   };
- 
-   nativeBuildInputs = [
--    nodejs
-+    nodejs-slim
-+    nodejs-slim.npm
-     yarn
-     fixup-yarn-lock
--    python3
--    python3.pkgs.distutils
-     npmHooks.npmInstallHook
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild ];
--  buildInputs = [ sqlite ];
-+  ];
- 
-   configurePhase = ''
-     runHook preConfigure
-@@ -76,13 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
-   preInstall = ''
-     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive --production
-     patchShebangs node_modules
--
--    # Build the sqlite3 package.
--    npm_config_nodedir="${srcOnly nodejs}" npm_config_node_gyp="${buildPackages.nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" npm rebuild --verbose --sqlite=${sqlite.dev}
--  '';
--
--  postInstall = ''
--    rm -rf node_modules/sqlite3/build-tmp-napi-v6/{Release/obj.target,node_sqlite3.target.mk}
-   '';
- 
-   disallowedReferences = [ nodejs-slim.src ];
-@@ -103,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
-       raitobezarius
-     ];
-     license = lib.licenses.mit;
--    inherit (nodejs.meta) platforms;
-+    inherit (nodejs-slim.meta) platforms;
-     mainProgram = "thelounge";
-   };
- })
+Changelog: https://github.com/cooklang/cookcli/releases/tag/v0.30.0
+
+Automatic update was broken again
+
+This command failed :
+```sh
+nix-update --build --format --commit --review cook-cli
+```
+But these ones worked :
+```sh
+nix-update --format --commit cook-cli
+nix-build -A cook-cli
+/nix/store/gdp8p6n3bw79kd2mbng1bp67kf0c7lpv-cook-cli-0.30.0/bin/cook server
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy]. :warning: I didn't read it yet, it's one my reading list, i used no AI, just `nix-update` and `nix-build`
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+ping maintainers @emilioziniades @ginkogruen
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523352
+base-commit: 8bf6903e6893d3f8d8ab6b4b5ec1a0a75d4ea3eb
