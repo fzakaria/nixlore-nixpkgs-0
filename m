@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] warpinator: 2.0.3 -> 2.0.4
-Date: Sat, 23 May 2026 09:45:21 +0000
-Message-ID: <523293.patch.a28e75402dc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xreader: 4.6.4 -> 4.6.5
+Date: Sat, 23 May 2026 09:45:22 +0000
+Message-ID: <523293.patch.e65f48df3d70@nixpkgs.nixlore.dev>
 In-Reply-To: <523293@nixpkgs.nixlore.dev>
 References: <523293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523293/commits/a28e75402dc77ea7588aee52e8b04b547a285647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523293/commits/e65f48df3d704f1d97d61db7bb0867d9651ea4ac
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/warpinator/compare/2.0.3...2.0.4
+https://github.com/linuxmint/xreader/compare/4.6.4...4.6.5
 ---
- pkgs/by-name/wa/warpinator/package.nix | 4 ++--
+ pkgs/by-name/xr/xreader/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warpinator/package.nix b/pkgs/by-name/wa/warpinator/package.nix
-index a4b182c70588..b45101687111 100644
---- a/pkgs/by-name/wa/warpinator/package.nix
-+++ b/pkgs/by-name/wa/warpinator/package.nix
-@@ -42,13 +42,13 @@ let
- in
+diff --git a/pkgs/by-name/xr/xreader/package.nix b/pkgs/by-name/xr/xreader/package.nix
+index 295aacbde031..fdcde558a6fa 100644
+--- a/pkgs/by-name/xr/xreader/package.nix
++++ b/pkgs/by-name/xr/xreader/package.nix
+@@ -37,13 +37,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "warpinator";
--  version = "2.0.3";
-+  version = "2.0.4";
+   pname = "xreader";
+-  version = "4.6.4";
++  version = "4.6.5";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "warpinator";
+     repo = "xreader";
      rev = finalAttrs.version;
--    hash = "sha256-3ZkufMZFTn8BQO9DHr3s9ELRuDrTflE4Ym73dO7rrKs=";
-+    hash = "sha256-JMUa2EFmdEu0n+iha4N+0HRYoOvf6M9ImH/j7eOAi7Y=";
+-    hash = "sha256-upX2+Hwdss7OfIWFg5MALoF9LIw5mk6+NYR+NEbcDX4=";
++    hash = "sha256-wycQmScxuSlo6Ln6piSBF7kmzvi6FnTm/ES/Ds+/h8I=";
    };
  
    nativeBuildInputs = [
