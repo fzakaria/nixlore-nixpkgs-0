@@ -1,17 +1,22 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlauncher: fix aarch64-linux build
-Date: Sat, 23 May 2026 05:31:35 +0000
-Message-ID: <523233.r4349849154@nixpkgs.nixlore.dev>
-In-Reply-To: <523233@nixpkgs.nixlore.dev>
-References: <523233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cosmic-greeter: add cosmic icons
+Date: Sat, 23 May 2026 05:34:23 +0000
+Message-ID: <523250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523233#pullrequestreview-4349849154
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523250
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Without this icons don't show up after the recent update.
 
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+## Things done
+
+- Tests done:
+  - [x] Tested with my configuration (Hyprland, not Cosmic DE)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523250
+base-commit: e58e40ad6fa436cdf59ad01d24562821f2e7baed
