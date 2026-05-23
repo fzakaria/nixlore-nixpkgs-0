@@ -1,30 +1,29 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chronograph: init at 5.3.1
-Date: Thu, 21 May 2026 02:11:16 +0000
-Message-ID: <471063.rc3278231350@nixpkgs.nixlore.dev>
-In-Reply-To: <471063.patch.c372186337a4@nixpkgs.nixlore.dev>
-References: <471063@nixpkgs.nixlore.dev> <471063.patch.c372186337a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
+Date: Sat, 23 May 2026 22:24:36 +0000
+Message-ID: <471466.rc3293561517@nixpkgs.nixlore.dev>
+In-Reply-To: <471466.patch.51f6367f958b@nixpkgs.nixlore.dev>
+References: <471466@nixpkgs.nixlore.dev> <471466.patch.51f6367f958b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471063#discussion_r3278231350
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#discussion_r3293561517
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chronograph/package.nix b/pkgs/by-name/ch/chronograph/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/by-name/gi/gixy/package.nix b/pkgs/by-name/gi/gixy/package.nix
+> @@ -1,80 +1,52 @@
 > [...]
-> +
-> +  preFixup = ''
-> +    makeWrapperArgs+=(''${gappsWrapperArgs[@]})
-> +  '';
-> +
-> +  meta = {
-> +    description = "Sync lyrics of your loved songs";
-> +    homepage = "https://github.com/Dzheremi2/Chronograph";
+> -
+> -  build-system = [ python.pkgs.setuptools ];
+> +  build-system = [ python3Packages.setuptools ];
+>  
+> -  dependencies = with python.pkgs; [
+> +  dependencies = with python3Packages; [
+> +    crossplane
+>      cached-property
 
 ```suggestion
-    homepage = "https://github.com/Dzheremi2/Chronograph";
-    changelog = "https://github.com/Dzheremi2/Chronograph/releases/tag/${src.tag}"
 ```
+only required for python 3.8 or less
