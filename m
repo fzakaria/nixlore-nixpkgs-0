@@ -1,38 +1,38 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] doc: don't use sha256 and non-sri hashes in user docs
-Date: Sat, 23 May 2026 11:25:34 +0000
-Message-ID: <523317.patch.035057bbc872@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ffmpeg-normalize: 1.37.6 -> 1.37.7
+Date: Sat, 23 May 2026 11:25:35 +0000
+Message-ID: <523317.patch.16df8048f732@nixpkgs.nixlore.dev>
 In-Reply-To: <523317@nixpkgs.nixlore.dev>
 References: <523317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523317/commits/035057bbc8720d8c0ed8826cce90042ce02f74b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523317/commits/16df8048f7320c487c3cbe4d572f3031d7b02f9f
 X-GitHub-Login: Loukakou13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-People will just copy and paste it, while we should encourage SRI hashes
 ---
- nixos/doc/manual/release-notes/rl-2605.section.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ff/ffmpeg-normalize/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 3569cdb0abdb..be555522c69a 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -23,11 +23,11 @@
-     # Pinned Nixpkgs archive
-     #
-     # Use `curl -I https://channels.nixos.org/nixos-26.05` to get the
--    # latest commit of the stable channel and `nix-prefetch-url --unpack`
--    # to compute its sha256 hash.
-+    # latest commit of the stable channel and `nix --extra-experimental-features nix-command store prefetch-file --unpack`
-+    # to compute its hash.
-     nixpkgs = builtins.fetchTarball {
-       url = "https://github.com/NixOS/nixpkgs/archive/c217913993d6.tar.gz";
--      sha256 = "026mprs324330pfazlgbw987qmsa8ligglarvqbcxzig2kgw0lqg";
-+      hash = "sha256-D1PA3xQv/s4W3lnR9yJFSld8UOLr0a/cBWMQMXS+1Qg=";
-     };
-   in
-   import "${nixpkgs}/nixos" {
+diff --git a/pkgs/by-name/ff/ffmpeg-normalize/package.nix b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
+index ef76e3111299..889b2898ba9a 100644
+--- a/pkgs/by-name/ff/ffmpeg-normalize/package.nix
++++ b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
+@@ -7,13 +7,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ffmpeg-normalize";
+-  version = "1.37.6";
++  version = "1.37.7";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "ffmpeg_normalize";
+-    hash = "sha256-zsfWqdGyEI8OT4/L0wTxkmdqcI6NEfr5SAc7+O7FYu4=";
++    hash = "sha256-8V9C5auAvrmvq5aeaRjCy9y2/c7wm4/7Yb73dBgvj5s=";
+   };
+ 
+   build-system = with python3Packages; [ uv-build ];
