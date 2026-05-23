@@ -1,15 +1,15 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cccc: unbreak on GCC 15, 3.1.4 -> 3.2.0
-Date: Sat, 23 May 2026 14:05:23 +0000
-Message-ID: <523269.reopened.1779545123@nixpkgs.nixlore.dev>
-In-Reply-To: <523269@nixpkgs.nixlore.dev>
-References: <523269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode: 1.15.7 -> 1.15.10
+Date: Sat, 23 May 2026 14:06:19 +0000
+Message-ID: <523270.c4525588430@nixpkgs.nixlore.dev>
+In-Reply-To: <523270@nixpkgs.nixlore.dev>
+References: <523270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523269
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523270#issuecomment-4525588430
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Disabling that platform sounds good to me indeed.
