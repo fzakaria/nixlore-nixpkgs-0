@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] distribution: 3.0.0 -> 3.1.0
-Date: Sat, 23 May 2026 11:50:22 +0000
-Message-ID: <523325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distribution: 3.0.0 -> 3.1.0
+Date: Sat, 23 May 2026 11:50:23 +0000
+Message-ID: <523325.patch.33ea111a4bea@nixpkgs.nixlore.dev>
+In-Reply-To: <523325@nixpkgs.nixlore.dev>
+References: <523325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523325/commits/33ea111a4beac27058312a2cb03ddf6e1db127c3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #507442.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 346b301b5db560714dccf5f222884e0f56e2d73b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523325
-base-commit: d5469118da77da6bcbb3eb3c6b68ba108a9a43e2
+ pkgs/by-name/di/distribution/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/di/distribution/package.nix b/pkgs/by-name/di/distribution/package.nix
+index 438b99c542ed..551c2e1284ae 100644
+--- a/pkgs/by-name/di/distribution/package.nix
++++ b/pkgs/by-name/di/distribution/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "distribution";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "distribution";
+     repo = "distribution";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-myezQTEdH7kkpCoAeZMf5OBxT4Bz8Qx6vCnwim230RY=";
++    hash = "sha256-r0J1zsj4Qioe8+dByqzOgJypW+A06P2uIjetPu7w+24=";
+   };
+ 
+   vendorHash = null;
