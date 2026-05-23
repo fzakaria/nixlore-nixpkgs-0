@@ -1,77 +1,32 @@
-From: "Nidhish Chauhan" <solemnsquire@gmail.com>
+From: "shouya" <shouya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tetranglix: init at 1.0
-Date: Sat, 23 May 2026 10:30:35 +0000
-Message-ID: <523303.patch.9ade94f0f1d9@nixpkgs.nixlore.dev>
-In-Reply-To: <523303@nixpkgs.nixlore.dev>
-References: <523303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brscan5: fix pkg and nixos module
+Date: Sat, 23 May 2026 10:35:55 +0000
+Message-ID: <523273.c4525071780@nixpkgs.nixlore.dev>
+In-Reply-To: <523273@nixpkgs.nixlore.dev>
+References: <523273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523303/commits/9ade94f0f1d9b9d43802f8dcb1dce4473d54e778
-X-GitHub-Login: yet-another-npc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523273#issuecomment-4525071780
+X-GitHub-Login: shouya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tetranglix/package.nix | 52 ++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/te/tetranglix/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/tetranglix/package.nix b/pkgs/by-name/te/tetranglix/package.nix
-new file mode 100644
-index 000000000000..1d96cf6161cc
---- /dev/null
-+++ b/pkgs/by-name/te/tetranglix/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  nasm,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  qemu,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tetranglix";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "nanochess";
-+    repo = "tetranglix";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eQ5whKYcTcFumbeqR54pnrWSweEXGswE+2NQ7Y+IR7w=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    nasm
-+  ];
-+
-+  buildInputs = [ qemu ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 tetranglix.img \
-+      $out/share/tetranglix/tetranglix.img
-+
-+    makeWrapper ${qemu}/bin/qemu-system-i386 \
-+      $out/bin/tetranglix \
-+      --add-flags "-drive format=raw,file=$out/share/tetranglix/tetranglix.img,if=floppy,readonly=on"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Bootable 512-byte Tetris clone";
-+    homepage = "https://github.com/nanochess/tetranglix";
-+    mainProgram = "tetranglix";
-+    license = lib.licenses.unlicense;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ castorNova2 ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523273`
+Commit: `90c3d4d814183841bfd0fad18d1d908f6325f422`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- brscan5
