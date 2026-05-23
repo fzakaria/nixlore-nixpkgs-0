@@ -1,15 +1,51 @@
-From: "mguerrajordao" <mguerrajordao@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: setuid use of bubblewrap is not supported in this build
-Date: Sat, 23 May 2026 10:16:41 +0000
-Message-ID: <523200.c4525037378@nixpkgs.nixlore.dev>
-In-Reply-To: <523200@nixpkgs.nixlore.dev>
-References: <523200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 4.6.0 -> 4.7.0
+Date: Sat, 23 May 2026 10:16:55 +0000
+Message-ID: <523205.c4525037775@nixpkgs.nixlore.dev>
+In-Reply-To: <523205@nixpkgs.nixlore.dev>
+References: <523205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523200#issuecomment-4525037378
-X-GitHub-Login: mguerrajordao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523205#issuecomment-4525037775
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there. I noticed this issue open earlier today, but notice you closed it. Just to let you know you're not the only one. Wondering if you have had found the root cause for this behavior or any workaround on this. I encounter the same today (not sure since when or what was the last update from unstable as haven't run steam on this machine for few days). Tried nixpkgs on master but still can't launch steam.  Will now check further where i may have it screwed too.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523205`
+Commit: [`8487ffb9d799a80262300380eb9874dde3c9a7b0`](https://github.com/NixOS/nixpkgs/commit/8487ffb9d799a80262300380eb9874dde3c9a7b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8487ffb9d799a80262300380eb9874dde3c9a7b0..pull/523205/head))
+Merge: [`b0080f697319d6d8f41d28d9004cd117cdfc2f52`](https://github.com/NixOS/nixpkgs/commit/b0080f697319d6d8f41d28d9004cd117cdfc2f52)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26329454683
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
