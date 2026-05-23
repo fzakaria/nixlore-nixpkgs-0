@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telemt: 3.4.11 -> 3.4.12
-Date: Sat, 23 May 2026 01:17:13 +0000
-Message-ID: <523081.c4523675838@nixpkgs.nixlore.dev>
-In-Reply-To: <523081@nixpkgs.nixlore.dev>
-References: <523081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangareader: 2.4.0 -> 2.5.0
+Date: Sat, 23 May 2026 01:17:18 +0000
+Message-ID: <523069.c4523676307@nixpkgs.nixlore.dev>
+In-Reply-To: <523069@nixpkgs.nixlore.dev>
+References: <523069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523081#issuecomment-4523675838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523069#issuecomment-4523676307
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r4v3n6101 wants to merge this PR.
+@zendo wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: r4v3n6101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: r4v3n6101 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: zendo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zendo is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
