@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allure: 2.41.0 -> 2.42.0
+Subject: Re: [PATCH 0/2] vector: fix build failure
 Date: Sat, 23 May 2026 19:08:45 +0000
-Message-ID: <523379.merged.1779563325@nixpkgs.nixlore.dev>
-In-Reply-To: <523379@nixpkgs.nixlore.dev>
-References: <523379@nixpkgs.nixlore.dev>
+Message-ID: <523389.merged.1779563325@nixpkgs.nixlore.dev>
+In-Reply-To: <523389@nixpkgs.nixlore.dev>
+References: <523389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523389
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7724ae31eb373f0321be02f4b01bcc8deab9ebfe.
+Merged into master as 233629d02ad16cf8984059e807f8977dd98fe536.
