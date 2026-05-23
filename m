@@ -1,35 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ltspice: 26.0.1 -> 26.0.2
-Date: Sat, 23 May 2026 00:35:09 +0000
-Message-ID: <523199.patch.4d20760a9d70@nixpkgs.nixlore.dev>
-In-Reply-To: <523199@nixpkgs.nixlore.dev>
-References: <523199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/periodic-merge: update haskell-updates PR's base branch
+Date: Sat, 23 May 2026 00:39:53 +0000
+Message-ID: <523160.rc3291740642@nixpkgs.nixlore.dev>
+In-Reply-To: <523160.patch.543917695099@nixpkgs.nixlore.dev>
+References: <523160@nixpkgs.nixlore.dev> <523160.patch.543917695099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523199/commits/4d20760a9d708be2c46eb23a8e818a881e4d3988
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523160#discussion_r3291740642
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/ltspice/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+> @@ -49,3 +49,32 @@ jobs:
+> [...]
+> +    needs: periodic-merge
+> +    runs-on: ubuntu-slim
+> +    steps:
+> +      - name: Find PR and update target branch
+> +        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+> +        with:
+> +          script: |
+> +            // There can be a maximum of one open PR from the same branch anyway, so no need to paginate.
 
-diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
-index 5bec10da633d..9caa7212b3a4 100644
---- a/pkgs/by-name/lt/ltspice/package.nix
-+++ b/pkgs/by-name/lt/ltspice/package.nix
-@@ -11,10 +11,10 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "ltspice";
--  version = "26.0.1";
-+  version = "26.0.2";
-   src = fetchurl {
-     url = "https://ltspice.analog.com/download/${finalAttrs.version}/LTspice64.msi";
--    hash = "sha256-7DUCZpftMtKuV7F746PIh3tjH2QrZjJkkamAjEfsAIE=";
-+    hash = "sha256-SF2r0tfYKT3nM6OZcZ9lOO/aSlS0ixgaFOBycRhphNM=";
-   };
-   dontUnpack = true;
-   dontConfigure = true;
+_Technically_ there can be multiple PRs from the same head branch if they target different branches... but there probably aren't enough to cause pagination to be necessary.
