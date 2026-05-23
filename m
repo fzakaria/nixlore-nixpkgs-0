@@ -1,44 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/30] mdbook: 0.5.2 -> 0.5.3
-Date: Sat, 23 May 2026 11:52:55 +0000
-Message-ID: <523327.patch.3486aa836d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/30] bind: 9.20.22 -> 9.20.23
+Date: Sat, 23 May 2026 11:52:56 +0000
+Message-ID: <523327.patch.7d0f6bc21256@nixpkgs.nixlore.dev>
 In-Reply-To: <523327@nixpkgs.nixlore.dev>
 References: <523327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523327/commits/3486aa836d52b0ce9ea0bf5a88c7bbe06fc02c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523327/commits/7d0f6bc2125668435dee53730ac2f067fce5494b
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/md/mdbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bi/bind/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
-index 66c14abfb130..fa23ac200d96 100644
---- a/pkgs/by-name/md/mdbook/package.nix
-+++ b/pkgs/by-name/md/mdbook/package.nix
-@@ -8,7 +8,7 @@
-   installShellFiles,
- }:
- let
--  version = "0.5.2";
-+  version = "0.5.3";
- in
- rustPlatform.buildRustPackage rec {
-   inherit version;
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "rust-lang";
-     repo = "mdBook";
-     tag = "v${version}";
--    hash = "sha256-gyjD47ZR9o2lIxipzesyJ6mxb9J9W+WS77TNWhKHP6U=";
-+    hash = "sha256-RMJQn58hshBGQSpu30NdUOb3Prywn6NfhauSzFZ35xQ=";
+diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
+index aa435fcb2feb..2f12ebf30ea0 100644
+--- a/pkgs/by-name/bi/bind/package.nix
++++ b/pkgs/by-name/bi/bind/package.nix
+@@ -29,11 +29,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bind";
+-  version = "9.20.22";
++  version = "9.20.23";
+ 
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/bind-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-y6kv9jG5SWVfR1/ktUKQ9oYP0AcNOZ8iefZDfA04PsY=";
++    hash = "sha256-XUR1rtP55QDvVUsrFNlyvbg9M94hSps76SkY6kaQg3E=";
    };
  
--  cargoHash = "sha256-230KljOUSrDy8QCQki7jvJvdAsjVlUEjKDNVyTF4tWs=";
-+  cargoHash = "sha256-LlImOjTQjMQURQ81Gn73v+DEHXqyyiz39K9T+MrE7S0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   outputs = [
