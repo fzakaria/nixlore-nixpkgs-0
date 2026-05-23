@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.awa-mirage: 0.6.0 -> 0.6.1
-Date: Sat, 23 May 2026 18:05:39 +0000
-Message-ID: <523430.patch.b1b98a06f0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <523430@nixpkgs.nixlore.dev>
-References: <523430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.10.13 -> 0.10.15
+Date: Sat, 23 May 2026 18:09:34 +0000
+Message-ID: <523087.c4526162010@nixpkgs.nixlore.dev>
+In-Reply-To: <523087@nixpkgs.nixlore.dev>
+References: <523087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523430/commits/b1b98a06f0d99f2d968f24f206926a2353662f7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523087#issuecomment-4526162010
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/awa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@LudovicoPiero wants to merge this PR.
 
-diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
-index 6e387054ab35..e7fe22b2a2c9 100644
---- a/pkgs/development/ocaml-modules/awa/default.nix
-+++ b/pkgs/development/ocaml-modules/awa/default.nix
-@@ -20,11 +20,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "awa";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/awa-ssh/releases/download/v${finalAttrs.version}/awa-${finalAttrs.version}.tbz";
--    hash = "sha256-TO4O2n+L1avIGGKBnZ0wo6jSQBml5Yn6C46VWEPvcvE=";
-+    hash = "sha256-xis3+I4cY9gQVSZmMCavIl9qGe7njoRQKfFZ6yh1kQE=";
-   };
- 
-   propagatedBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: LudovicoPiero is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: LudovicoPiero is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
