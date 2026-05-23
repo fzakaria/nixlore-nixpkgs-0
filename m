@@ -1,240 +1,99 @@
-From: "Fida Waseque Choudhury" <fida.waseque@gmail.com>
+From: "rkjnsn" <rkjnsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] antigravity-cli: init at 1.0.2
-Date: Sat, 23 May 2026 05:22:00 +0000
-Message-ID: <523246.patch.f123c32d53be@nixpkgs.nixlore.dev>
-In-Reply-To: <523246@nixpkgs.nixlore.dev>
-References: <523246@nixpkgs.nixlore.dev>
+Subject: VirtualBox: Fails to build if gcc.tune is set
+Date: Sat, 23 May 2026 05:22:19 +0000
+Message-ID: <523247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523246/commits/f123c32d53beed2732137a65deb285db994c3aec
-X-GitHub-Login: u3kkasha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523247
+X-GitHub-Login: rkjnsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity-cli/package.nix |  76 ++++++++++++
- pkgs/by-name/an/antigravity-cli/update.py   | 131 ++++++++++++++++++++
- 2 files changed, 207 insertions(+)
- create mode 100644 pkgs/by-name/an/antigravity-cli/package.nix
- create mode 100755 pkgs/by-name/an/antigravity-cli/update.py
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
-new file mode 100644
-index 000000000000..de1bd19ddd11
---- /dev/null
-+++ b/pkgs/by-name/an/antigravity-cli/package.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchzip,
-+  autoPatchelfHook,
-+  versionCheckHook,
-+}:
-+
-+let
-+  # Version and platform-specific data retrieved from Google's manifests
-+  version = "1.0.2";
-+
-+  sources = {
-+    "x86_64-linux" = {
-+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.0.2-6109799369277440/linux-x64/cli_linux_x64.tar.gz";
-+      hash = "sha256-XAq2oHWaAe2AoAgDBb1/NvABfkodg3xYTDmTY5H9RD0=";
-+    };
-+    "aarch64-linux" = {
-+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.0.2-6109799369277440/linux-arm/cli_linux_arm64.tar.gz";
-+      hash = "sha256-7pj7TMHg+Z7DyWVmXOMqoM9kQkw5FxXTF+P4hGYc2hE=";
-+    };
-+    "aarch64-darwin" = {
-+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.0.2-6109799369277440/darwin-arm/cli_mac_arm64.tar.gz";
-+      hash = "sha256-stu8KZDa5id5wVImTgyedkIKJPdkBTagRCphoYLWUoI=";
-+    };
-+    "x86_64-darwin" = {
-+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.0.2-6109799369277440/darwin-x64/cli_mac_x64.tar.gz";
-+      hash = "sha256-KDOEEgFhvpO9bifljSuhRKpb+J6c+q4TWmnrNAAS3A0=";
-+    };
-+  };
-+
-+  source =
-+    sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "antigravity-cli";
-+  inherit version;
-+
-+  src = fetchzip {
-+    inherit (source) url hash;
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 antigravity $out/bin/antigravity-cli
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = ./update.py;
-+  };
-+
-+  meta = {
-+    description = "Google's Go-based terminal user interface (TUI) agent client";
-+    homepage = "https://antigravity.google";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ u3kkasha ];
-+    platforms = lib.attrNames sources;
-+    mainProgram = "antigravity-cli";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
-diff --git a/pkgs/by-name/an/antigravity-cli/update.py b/pkgs/by-name/an/antigravity-cli/update.py
-new file mode 100755
-index 000000000000..86c69f73da7c
---- /dev/null
-+++ b/pkgs/by-name/an/antigravity-cli/update.py
-@@ -0,0 +1,131 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i python3 -p python3 nix jq
-+
-+import re
-+import urllib.request
-+import json
-+import subprocess
-+import sys
-+import os
-+import tempfile
-+
-+MANIFEST_BASE = (
-+    "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests"
-+)
-+PLATFORMS = {
-+    "x86_64-linux": "linux_amd64",
-+    "aarch64-linux": "linux_arm64",
-+    "x86_64-darwin": "darwin_amd64",
-+    "aarch64-darwin": "darwin_arm64",
-+}
-+
-+
-+def fetch_json(url):
-+    req = urllib.request.Request(
-+        url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-+    )
-+    with urllib.request.urlopen(req) as response:
-+        return json.loads(response.read().decode("utf-8"))
-+
-+
-+def get_nix_hash(url):
-+    """Downloads, unpacks, and returns the SRI hash of the directory content."""
-+    with tempfile.TemporaryDirectory() as tmpdir:
-+        archive_path = os.path.join(tmpdir, "archive.tar.gz")
-+        unpack_path = os.path.join(tmpdir, "unpack")
-+        os.makedirs(unpack_path)
-+
-+        # Download
-+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-+        with (
-+            urllib.request.urlopen(req) as response,
-+            open(archive_path, "wb") as out_file,
-+        ):
-+            out_file.write(response.read())
-+
-+        # Unpack
-+        subprocess.run(["tar", "-xzf", archive_path, "-C", unpack_path], check=True)
-+
-+        # Hash
-+        result = subprocess.run(
-+            ["nix", "hash", "path", "--type", "sha256", unpack_path],
-+            capture_output=True,
-+            text=True,
-+            check=True,
-+        )
-+        return result.stdout.strip()
-+
-+
-+def main():
-+    # Change directory to the script's directory so paths are relative
-+    script_dir = os.path.dirname(os.path.abspath(__file__))
-+    os.chdir(script_dir)
-+
-+    print("Checking for updates from Google Antigravity release API...")
-+
-+    # 1. Fetch the latest version from the linux_amd64 manifest
-+    try:
-+        manifest = fetch_json(f"{MANIFEST_BASE}/linux_amd64.json")
-+    except Exception as e:
-+        print(f"Error fetching manifest: {e}", file=sys.stderr)
-+        sys.exit(1)
-+
-+    latest_version = manifest["version"]
-+
-+    # Read the current package.nix
-+    package_file = "package.nix"
-+    if not os.path.exists(package_file):
-+        print(f"Error: Could not find package.nix in {script_dir}", file=sys.stderr)
-+        sys.exit(1)
-+
-+    with open(package_file, "r") as f:
-+        content = f.read()
-+
-+    # Extract current version
-+    version_match = re.search(r'version\s*=\s*"([^"]*)"', content)
-+    if not version_match:
-+        print(
-+            "Error: Could not parse current version from package.nix", file=sys.stderr
-+        )
-+        sys.exit(1)
-+
-+    current_version = version_match.group(1)
-+
-+    if current_version == latest_version:
-+        print(f"Already up to date (current version {current_version} is the latest).")
-+        sys.exit(0)
-+
-+    print(f"New version found! Updating: {current_version} -> {latest_version}")
-+
-+    # 2. Update the version string in content
-+    content = re.sub(
-+        r'(version\s*=\s*")[^"]*(";)', f"\\g<1>{latest_version}\\g<2>", content
-+    )
-+
-+    # 3. For each platform, fetch url and hash, and update sources
-+    for platform, manifest_name in PLATFORMS.items():
-+        print(f"Fetching manifest for {platform}...")
-+        try:
-+            m = fetch_json(f"{MANIFEST_BASE}/{manifest_name}.json")
-+        except Exception as e:
-+            print(f"Error fetching manifest for {platform}: {e}", file=sys.stderr)
-+            sys.exit(1)
-+
-+        url = m["url"]
-+        sri_hash = get_nix_hash(url)
-+
-+        # Regex to locate and replace URL and hash for this specific platform in package.nix
-+        pattern = rf'("{platform}"\s*=\s*\{{[^}}]+url\s*=\s*")[^"]*(";[^}}]+hash\s*=\s*")[^"]*(";)'
-+        replacement = f"\\g<1>{url}\\g<2>{sri_hash}\\g<3>"
-+
-+        content = re.sub(pattern, replacement, content)
-+
-+    # Write the updated content back
-+    with open(package_file, "w") as f:
-+        f.write(content)
-+
-+    print(f"Successfully updated package.nix to version {latest_version}!")
-+
-+
-+if __name__ == "__main__":
-+    main()
+- Unstable (26.05)
+
+### Describe the bug
+
+When building with gcc.arch and gcc.tune set to "haswell", VirtualBox fails to build with the following error:
+```
+/build/VirtualBox-7.2.8/out/linux.amd64/release/obj/bin2c/bin2c: size=57921 - Not 32768-57344b in size!
+```
+### Steps to reproduce
+
+`nix-build -E 'let pkgs = import <nixpkgs> { localSystem = { system = "x86_64-linux"; gcc.arch = "haswell"; gcc.tune = "haswell"; }; }; in pkgs.virtualbox'`
+
+### Expected behaviour
+
+Builds successfully.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+kBuild: bin2c iPxeBiosBin - /build/VirtualBox-7.2.8/out/linux.amd64/release/obj/iPxeBiosBin/iPxeBiosBin.rom
+/build/VirtualBox-7.2.8/out/linux.amd64/release/obj/bin2c/bin2c: size=57921 - Not 32768-57344b in size!
+```
+### Additional context
+
+This happens because while VirtualBox sets `-march=i386` when building the iPxe rom, it does not set `-mtune`. Normally, `-mtune` would default to the same as `-march`, but since `-mtune` was previously set by the gcc wrapper, the previous value is kept. As such, gcc ends up compiling with `-march=i386 -mtune=haswell`, which generates code too large to fit in the iPxe region of the memory map.
+
+Applying this patch fixes the build:
+```diff
+--- a/src/VBox/Devices/PC/ipxe/Makefile.kmk	2025-10-17 01:59:31.000000000 -0700
++++ b/src/VBox/Devices/PC/ipxe/Makefile.kmk	2026-05-20 18:22:52.131710173 -0700
+@@ -125,6 +125,7 @@
+ 	-ffreestanding \
+ 	-ffunction-sections \
+ 	-march=i386 \
++	-mtune=i386 \
+ 	-fomit-frame-pointer \
+ 	-fstrength-reduce \
+ 	-falign-jumps=1 \
+```
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.83, NixOS, 25.11 (Xantusia), 25.11.9840.a4bf06618f0b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/rkjnsn/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/rkjnsn/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/rkjnsn/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/rkjnsn/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/gdxrycycvhnhgg13rqmhmcfv16bbl7s0-lix-2.93.3/share`
+ - channels(root): `""`
+ - channels(rkjnsn): `"nixos-22.05-22.05, nixos-unstable"`
+ - nixpkgs: `/var/lib/nix-channels/nixpkgs`
+
+### Notify maintainers
+
+@FriedrichAltheide
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/523247
