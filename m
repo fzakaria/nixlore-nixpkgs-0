@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Blahtexml fixes
-Date: Sat, 23 May 2026 21:05:17 +0000
-Message-ID: <523465.c4526523050@nixpkgs.nixlore.dev>
-In-Reply-To: <523465@nixpkgs.nixlore.dev>
-References: <523465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.1.5 -> 8.1.8
+Date: Sat, 23 May 2026 21:10:26 +0000
+Message-ID: <523443.r4351440541@nixpkgs.nixlore.dev>
+In-Reply-To: <523443@nixpkgs.nixlore.dev>
+References: <523443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523465#issuecomment-4526523050
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523443#pullrequestreview-4351440541
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6952
+Looks good, thanks!
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
