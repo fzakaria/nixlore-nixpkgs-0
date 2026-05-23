@@ -1,43 +1,27 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gamescope: feature option `enableWsi`
-Date: Sat, 23 May 2026 15:32:28 +0000
-Message-ID: <523394.patch.08d29d4cac99@nixpkgs.nixlore.dev>
-In-Reply-To: <523394@nixpkgs.nixlore.dev>
-References: <523394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.closest_intent: init at 0.1.0
+Date: Sat, 23 May 2026 15:34:26 +0000
+Message-ID: <523058.rc3293037889@nixpkgs.nixlore.dev>
+In-Reply-To: <523058.rc3292957680@nixpkgs.nixlore.dev>
+References: <523058@nixpkgs.nixlore.dev> <523058.rc3292957680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523394/commits/08d29d4cac99cdc4d81c97ccee21deecd109c82e
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523058#discussion_r3293037889
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/gamescope.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix b/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    pytestCheckHook
+> +    pytest-asyncio
+> +    pyyaml
+> +  ];
+> +
+> +  pytestFlags = [
+> +    "--asyncio-mode=auto"
+> +  ];
 
-diff --git a/nixos/modules/programs/gamescope.nix b/nixos/modules/programs/gamescope.nix
-index 910a75354ea6..d83486e5054f 100644
---- a/nixos/modules/programs/gamescope.nix
-+++ b/nixos/modules/programs/gamescope.nix
-@@ -26,6 +26,8 @@ in
- 
-     package = lib.mkPackageOption pkgs "gamescope" { };
- 
-+    enableWsi = lib.mkEnableOption "gamescope-wsi, the Vulkan WSI layer, alongside gamescope";
-+
-     capSysNice = lib.mkOption {
-       type = lib.types.bool;
-       default = false;
-@@ -76,6 +78,11 @@ in
-     };
- 
-     environment.systemPackages = lib.mkIf (!cfg.capSysNice) [ gamescope ];
-+
-+    hardware.graphics = lib.optionalAttrs cfg.enableWsi {
-+      extraPackages = with pkgs; [ gamescope-wsi ];
-+      extraPackages32 = with pkgs; [ pkgsi686Linux.gamescope-wsi ];
-+    };
-   };
- 
-   meta.maintainers = [ ];
+Leftover from when I added async to the tests.
