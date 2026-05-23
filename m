@@ -1,15 +1,15 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcdreforged: fix build
-Date: Sat, 23 May 2026 10:44:19 +0000
-Message-ID: <504572.reopened.1779533059@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 10:44:36 +0000
+Message-ID: <504572.c4525087351@nixpkgs.nixlore.dev>
 In-Reply-To: <504572@nixpkgs.nixlore.dev>
 References: <504572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572#issuecomment-4525087351
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Reopen to trigger CI.
