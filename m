@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/h2o:_upgrade_Mozilla=E2=80=99s_TLS_recomm?= =?utf-8?q?endations_(drops_=E2=80=9Cold=E2=80=9D)?=
-Date: Fri, 22 May 2026 23:55:38 +0000
-Message-ID: <516056.merged.1779494138@nixpkgs.nixlore.dev>
-In-Reply-To: <516056@nixpkgs.nixlore.dev>
-References: <516056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.SDL: fix build with gcc15
+Date: Sat, 23 May 2026 04:02:18 +0000
+Message-ID: <516254.c4524097805@nixpkgs.nixlore.dev>
+In-Reply-To: <516254@nixpkgs.nixlore.dev>
+References: <516254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516056
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516254#issuecomment-4524097805
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54cca98030c04fc02b55d538c2ea0909ea376b71.
+Looks like perlPackages.SDL was dropped in #521240
