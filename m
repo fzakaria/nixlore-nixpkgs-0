@@ -1,25 +1,40 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: feature option `enableWsi`
-Date: Sat, 23 May 2026 15:36:28 +0000
-Message-ID: <523394.rc3293041920@nixpkgs.nixlore.dev>
-In-Reply-To: <523394.patch.08d29d4cac99@nixpkgs.nixlore.dev>
-References: <523394@nixpkgs.nixlore.dev> <523394.patch.08d29d4cac99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: update upstream repo
+Date: Sat, 23 May 2026 15:38:12 +0000
+Message-ID: <523390.c4525825411@nixpkgs.nixlore.dev>
+In-Reply-To: <523390@nixpkgs.nixlore.dev>
+References: <523390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523394#discussion_r3293041920
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523390#issuecomment-4525825411
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gamescope.nix b/nixos/modules/programs/gamescope.nix
-> @@ -75,7 +77,10 @@ in
->        };
->      };
->  
-> -    environment.systemPackages = lib.mkIf (!cfg.capSysNice) [ gamescope ];
-> +    environment.systemPackages = lib.concatLists [
-> +      (lib.mkIf (!cfg.capSysNice) [ gamescope ])
-> +      (lib.mkIf cfg.enableWsi [ pkgs.gamescope-wsi ])
+## `nixpkgs-review` result
 
-This is wrong, it should go into `hardware.graphics.extraPackages`, and probably similarly for 32-bit.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523390`
+Commit: [`2b00491d927c7a974a4ad16b68b0a6f6a5b5a1f8`](https://github.com/NixOS/nixpkgs/commit/2b00491d927c7a974a4ad16b68b0a6f6a5b5a1f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b00491d927c7a974a4ad16b68b0a6f6a5b5a1f8..pull/523390/head))
+Merge: [`79d2b3a6736567fd084a0f5f5e888c1f2b66dbf3`](https://github.com/NixOS/nixpkgs/commit/79d2b3a6736567fd084a0f5f5e888c1f2b66dbf3)
+
+Logs: https://github.com/dwt/nixpkgs-review-gha/actions/runs/26336698365
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
