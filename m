@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katex: pin yarn-berry nodejs to 22 to dodge rollup 2.x require.extensions break
-Date: Sat, 23 May 2026 05:37:36 +0000
-Message-ID: <523240.c4524297976@nixpkgs.nixlore.dev>
-In-Reply-To: <523240@nixpkgs.nixlore.dev>
-References: <523240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: 2.4.7 -> 2.5.1
+Date: Sat, 23 May 2026 05:39:23 +0000
+Message-ID: <523235.c4524301710@nixpkgs.nixlore.dev>
+In-Reply-To: <523235@nixpkgs.nixlore.dev>
+References: <523235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523240#issuecomment-4524297976
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523235#issuecomment-4524301710
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 523240`
-Commit: [`b71bb0420af49b180b061daed103738a9b974e57`](https://github.com/NixOS/nixpkgs/commit/b71bb0420af49b180b061daed103738a9b974e57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b71bb0420af49b180b061daed103738a9b974e57..pull/523240/head))
-Merge: [`502b47a5577a5d26a82c20f55355bcdf1d63ee3a`](https://github.com/NixOS/nixpkgs/commit/502b47a5577a5d26a82c20f55355bcdf1d63ee3a)
+Command: `nixpkgs-review pr 523235`
+Commit: [`bd16774efe524eb841b240cb152b4c49ccb7069b`](https://github.com/NixOS/nixpkgs/commit/bd16774efe524eb841b240cb152b4c49ccb7069b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd16774efe524eb841b240cb152b4c49ccb7069b..pull/523235/head))
+Merge: [`e7923bc69f49699e89edc8a1c059332821567070`](https://github.com/NixOS/nixpkgs/commit/e7923bc69f49699e89edc8a1c059332821567070)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26324019851
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/26323894385
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- katex
-- tests.writers.bin.js
-- tests.writers.simple.js
+- clash-verge-rev
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- katex
-- tests.writers.bin.js
-- tests.writers.simple.js
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- katex
-- tests.writers.bin.js
-- tests.writers.simple.js
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- katex
-- tests.writers.bin.js
-- tests.writers.simple.js
+- clash-verge-rev
