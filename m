@@ -1,15 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goodvibes: 0.8.3 -> 0.8.4
-Date: Sat, 23 May 2026 14:15:08 +0000
-Message-ID: <523346.closed.1779545708@nixpkgs.nixlore.dev>
-In-Reply-To: <523346@nixpkgs.nixlore.dev>
-References: <523346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.02.11 -> 2026.05.03
+Date: Sat, 23 May 2026 14:15:20 +0000
+Message-ID: <523191.c4525625260@nixpkgs.nixlore.dev>
+In-Reply-To: <523191@nixpkgs.nixlore.dev>
+References: <523191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523346
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191#issuecomment-4525625260
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
