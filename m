@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.71.3 -> 0.71.4
-Date: Sat, 23 May 2026 17:58:59 +0000
-Message-ID: <523422.merged.1779559139@nixpkgs.nixlore.dev>
-In-Reply-To: <523422@nixpkgs.nixlore.dev>
-References: <523422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rgx: 0.12.1 -> 0.12.3
+Date: Sat, 23 May 2026 18:00:25 +0000
+Message-ID: <523388.c4526142174@nixpkgs.nixlore.dev>
+In-Reply-To: <523388@nixpkgs.nixlore.dev>
+References: <523388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523422
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523388#issuecomment-4526142174
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d43cc89d33e20d9f2c7c60bf308100fcd7b4ed.
+I'll review it later but I also wondered whether there is a way to ignore these updates.
+Just, you are checking for `v(.*)` and the `vscode-v...` also start with a v, but I don't know how that works exactly.
