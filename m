@@ -1,34 +1,53 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] globus-cli: relax jmespath bound
-Date: Sat, 23 May 2026 04:55:36 +0000
-Message-ID: <523238.patch.01b4a7537193@nixpkgs.nixlore.dev>
-In-Reply-To: <523238@nixpkgs.nixlore.dev>
-References: <523238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-run: regenerate package-lock.json for npm 11
+Date: Sat, 23 May 2026 04:56:30 +0000
+Message-ID: <523239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523238/commits/01b4a7537193c051ba6d075e55d0289f632c18ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523239
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/globus-cli/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/gl/globus-cli/package.nix b/pkgs/by-name/gl/globus-cli/package.nix
-index 35d9cd5e1d5c..556439f7673f 100644
---- a/pkgs/by-name/gl/globus-cli/package.nix
-+++ b/pkgs/by-name/gl/globus-cli/package.nix
-@@ -33,7 +33,10 @@ python3Packages.buildPythonApplication rec {
-     requests
-   ];
- 
--  pythonRelaxDeps = [ "globus-sdk" ];
-+  pythonRelaxDeps = [
-+    "globus-sdk"
-+    "jmespath"
-+  ];
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/329280600)](https://hydra.nixos.org/build/329280600)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523239
+base-commit: e58e40ad6fa436cdf59ad01d24562821f2e7baed
