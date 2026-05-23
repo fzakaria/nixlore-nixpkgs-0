@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.15 -> 0.11.16
-Date: Sat, 23 May 2026 16:59:11 +0000
-Message-ID: <523170.merged.1779555551@nixpkgs.nixlore.dev>
-In-Reply-To: <523170@nixpkgs.nixlore.dev>
-References: <523170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wordpress: add new release, drop unmaintained version, upgrade packages
+Date: Sat, 23 May 2026 17:00:36 +0000
+Message-ID: <523127.c4526011426@nixpkgs.nixlore.dev>
+In-Reply-To: <523127@nixpkgs.nixlore.dev>
+References: <523127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523170
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523127#issuecomment-4526011426
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f2d19a8d1ab830442895a622f2f7aa6dc5a6df7.
+GHA is not happy today, will keep reopening until it succeeds :p
