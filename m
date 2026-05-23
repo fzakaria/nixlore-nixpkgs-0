@@ -1,93 +1,29 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: 0.10.0 -> 0.11.0
-Date: Sat, 23 May 2026 05:58:09 +0000
-Message-ID: <523251.c4524340527@nixpkgs.nixlore.dev>
-In-Reply-To: <523251@nixpkgs.nixlore.dev>
-References: <523251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2026-05-05 -> 0.2-unstable-2026-05-22
+Date: Sat, 23 May 2026 06:01:21 +0000
+Message-ID: <523141.c4524346972@nixpkgs.nixlore.dev>
+In-Reply-To: <523141@nixpkgs.nixlore.dev>
+References: <523141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523251#issuecomment-4524340527
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523141#issuecomment-4524346972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@eljamm wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 523251`
-Commit: [`a2c6ef49743b09af4f58eb42561ea80f21a6cc73`](https://github.com/NixOS/nixpkgs/commit/a2c6ef49743b09af4f58eb42561ea80f21a6cc73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a2c6ef49743b09af4f58eb42561ea80f21a6cc73..pull/523251/head))
-Merge: [`504e67be54b2daa72eee5efa05cdb7edf90cb7bd`](https://github.com/NixOS/nixpkgs/commit/504e67be54b2daa72eee5efa05cdb7edf90cb7bd)
-
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26324784368
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-523251-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/4yqy3zdc3wmjwwq03x2k9vi4crx2wxcv-git-branchless-0.11.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-523251-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/b1d7j6dzlixskdrbxlqydiinwcg2ilch-git-branchless-0.11.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-523251-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/nxcfzca41dq4d8xbcqysja2k0sdmf9fl-git-branchless-0.11.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-523251-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/70bva1b60pflk5iljk2qf291iyy3pc1a-git-branchless-0.11.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-branchless
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-branchless
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- git-branchless
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- git-branchless
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
