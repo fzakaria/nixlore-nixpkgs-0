@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-test-driver: drop unneeded qemu dep
-Date: Sat, 23 May 2026 19:39:12 +0000
-Message-ID: <523313.closed.1779565152@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 19:39:14 +0000
+Message-ID: <523313.reopened.1779565154@nixpkgs.nixlore.dev>
 In-Reply-To: <523313@nixpkgs.nixlore.dev>
 References: <523313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
