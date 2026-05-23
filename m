@@ -1,40 +1,25 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.magic-wormhole-mailbox-server: 0.7.0 -> 0.8.0
-Date: Sat, 23 May 2026 15:50:08 +0000
-Message-ID: <523231.c4525852313@nixpkgs.nixlore.dev>
-In-Reply-To: <523231@nixpkgs.nixlore.dev>
-References: <523231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: feature option `enableWsi`
+Date: Sat, 23 May 2026 15:50:45 +0000
+Message-ID: <523394.rc3293061797@nixpkgs.nixlore.dev>
+In-Reply-To: <523394.rc3293041920@nixpkgs.nixlore.dev>
+References: <523394@nixpkgs.nixlore.dev> <523394.rc3293041920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523231#issuecomment-4525852313
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523394#discussion_r3293061797
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/gamescope.nix b/nixos/modules/programs/gamescope.nix
+> @@ -75,7 +77,10 @@ in
+>        };
+>      };
+>  
+> -    environment.systemPackages = lib.mkIf (!cfg.capSysNice) [ gamescope ];
+> +    environment.systemPackages = lib.concatLists [
+> +      (lib.mkIf (!cfg.capSysNice) [ gamescope ])
+> +      (lib.mkIf cfg.enableWsi [ pkgs.gamescope-wsi ])
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523231`
-Commit: `63128295556e1fd6067707a88c93538139ab872f`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- magic-wormhole (python313Packages.magic-wormhole)
-- python313Packages.magic-wormhole-mailbox-server
-- python314Packages.magic-wormhole
-- python314Packages.magic-wormhole-mailbox-server
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- magic-wormhole (python313Packages.magic-wormhole)
-- python313Packages.magic-wormhole-mailbox-server
-- python314Packages.magic-wormhole
-- python314Packages.magic-wormhole-mailbox-server
+addressed in 0a247703e9a4b75a8b3038f00bf2486f5b44862d
