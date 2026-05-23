@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 1.15.7 -> 1.15.10
-Date: Sat, 23 May 2026 21:12:19 +0000
-Message-ID: <523270.merged.1779570739@nixpkgs.nixlore.dev>
-In-Reply-To: <523270@nixpkgs.nixlore.dev>
-References: <523270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.26.8 -> 0.26.9
+Date: Sat, 23 May 2026 21:12:34 +0000
+Message-ID: <523463.c4526538050@nixpkgs.nixlore.dev>
+In-Reply-To: <523463@nixpkgs.nixlore.dev>
+References: <523463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523270
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523463#issuecomment-4526538050
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d0d50dcf51c1950a22f648c95ff64de5730c6d1.
+Hello there, thanks for your contribution.
+Unfortunately there is already an open PR created by `r-ryantm` (see #523339). I would appreciated if you could review it on `aarch64-darwin`!
