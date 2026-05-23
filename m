@@ -1,15 +1,17 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.02.11 -> 2026.05.03
-Date: Sat, 23 May 2026 10:54:32 +0000
-Message-ID: <523191.c4525104590@nixpkgs.nixlore.dev>
-In-Reply-To: <523191@nixpkgs.nixlore.dev>
-References: <523191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 4.6.0 -> 4.7.0
+Date: Sat, 23 May 2026 10:55:55 +0000
+Message-ID: <523205.c4525107034@nixpkgs.nixlore.dev>
+In-Reply-To: <523205@nixpkgs.nixlore.dev>
+References: <523205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191#issuecomment-4525104590
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523205#issuecomment-4525107034
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+GitHub Actions are flaky again...
 
 @NixOS/nixpkgs-merge-bot merge
