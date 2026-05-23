@@ -1,8 +1,8 @@
 From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cccc: unbreak on GCC 15, 3.1.4 -> 3.2.0
-Date: Sat, 23 May 2026 08:07:33 +0000
-Message-ID: <523269.closed.1779523653@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 08:07:37 +0000
+Message-ID: <523269.reopened.1779523657@nixpkgs.nixlore.dev>
 In-Reply-To: <523269@nixpkgs.nixlore.dev>
 References: <523269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
