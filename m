@@ -1,17 +1,26 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: enable structuredAttrs support
-Date: Sat, 23 May 2026 18:03:43 +0000
-Message-ID: <523421.r4351251004@nixpkgs.nixlore.dev>
-In-Reply-To: <523421@nixpkgs.nixlore.dev>
-References: <523421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.statistics: 1.8.2 -> 1.8.3
+Date: Sat, 23 May 2026 18:04:02 +0000
+Message-ID: <523398.r4351251958@nixpkgs.nixlore.dev>
+In-Reply-To: <523398@nixpkgs.nixlore.dev>
+References: <523398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523421#pullrequestreview-4351251004
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523398#pullrequestreview-4351251958
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Passes when run by hand, but some tests fail when run inside a Nix build environment.
 
-Reviewed-by: randoneering <randoneering@users.noreply.github.com>
+```
+Summary:
+
+  PASS                            11624
+  FAIL                                0
+
+See the file fntests.log for additional details.
+
+0 (of 452) .m files have no tests.
+```
