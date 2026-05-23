@@ -1,27 +1,15 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcporter: 0.10.2 -> 0.11.1
-Date: Sat, 23 May 2026 20:34:32 +0000
-Message-ID: <521065.c4526464226@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 20:39:54 +0000
+Message-ID: <521065.merged.1779568794@nixpkgs.nixlore.dev>
 In-Reply-To: <521065@nixpkgs.nixlore.dev>
 References: <521065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521065#issuecomment-4526464226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521065
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521065`
-Commit: `226ee6a4af79db45096a66151839aac46ba4cdce`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcporter
+Merged into master as 55532ed09e74a950eb4bf1390cdc5e9d4549f2fb.
