@@ -1,15 +1,15 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xbase: unbreak
-Date: Sat, 23 May 2026 15:17:06 +0000
-Message-ID: <523385.reopened.1779549426@nixpkgs.nixlore.dev>
-In-Reply-To: <523385@nixpkgs.nixlore.dev>
-References: <523385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-root: 0.16.0 -> 1.0.1
+Date: Sat, 23 May 2026 15:17:51 +0000
+Message-ID: <523391.closed.1779549471@nixpkgs.nixlore.dev>
+In-Reply-To: <523391@nixpkgs.nixlore.dev>
+References: <523391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523385
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523391
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
