@@ -1,17 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.slixmpp-omemo: 2.1.0 -> 2.2.0
-Date: Sat, 23 May 2026 18:18:15 +0000
-Message-ID: <518651.r4351272644@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 18:23:57 +0000
+Message-ID: <518651.merged.1779560637@nixpkgs.nixlore.dev>
 In-Reply-To: <518651@nixpkgs.nixlore.dev>
 References: <518651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518651#pullrequestreview-4351272644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518651
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 7b05b4de53d103eac749e417e62ec717c18b7618.
