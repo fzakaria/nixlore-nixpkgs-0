@@ -1,56 +1,89 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] applgrid: fix Linux build
-Date: Sat, 23 May 2026 01:14:36 +0000
-Message-ID: <523201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] applgrid: fix build after root update
+Date: Sat, 23 May 2026 01:14:37 +0000
+Message-ID: <523201.patch.2977d737de15@nixpkgs.nixlore.dev>
+In-Reply-To: <523201@nixpkgs.nixlore.dev>
+References: <523201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523201/commits/2977d737de15239fa4ec08eb3176e8af46fc6609
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[![](https://hydra-banner.harinn.dev/build/329730122)](https://hydra.nixos.org/build/329730122)
-
-ZHF: #516381
-
-This PR fixes the `applgrid` package build on `aarch64-linux` by removing the x86-specific (and unnecessary on x86-64) `-m64` flag added by upstream version 1.6.17 via #392892. It also fixes the build failure for both Linux platforms caused by #512884 which brought in a [stricter behavior](https://root.cern/doc/v640/release-notes.html#core-libraries) requiring us to write a couple [`*LinkDef.h` files](https://github.com/root-project/root/blob/v6-40-00/test/EventLinkDef.h):
-
-> `rootcling` fails if no selection rule is specified and if the creation of a C++ module is not requested.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude:opus-4.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523201
-base-commit: 55175fd3a87cc1d20be0e31858699b1d180eb7cb
+ pkgs/by-name/ap/applgrid/TFileStringLinkDef.h    |  6 ++++++
+ pkgs/by-name/ap/applgrid/TFileVectorLinkDef.h    |  6 ++++++
+ pkgs/by-name/ap/applgrid/package.nix             | 11 +++++++++++
+ pkgs/by-name/ap/applgrid/rootcling-linkdef.patch | 11 +++++++++++
+ 4 files changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ap/applgrid/TFileStringLinkDef.h
+ create mode 100644 pkgs/by-name/ap/applgrid/TFileVectorLinkDef.h
+ create mode 100644 pkgs/by-name/ap/applgrid/rootcling-linkdef.patch
+
+diff --git a/pkgs/by-name/ap/applgrid/TFileStringLinkDef.h b/pkgs/by-name/ap/applgrid/TFileStringLinkDef.h
+new file mode 100644
+index 000000000000..ce59a4a65321
+--- /dev/null
++++ b/pkgs/by-name/ap/applgrid/TFileStringLinkDef.h
+@@ -0,0 +1,6 @@
++#ifdef __CLING__
++#pragma link off all globals;
++#pragma link off all classes;
++#pragma link off all functions;
++#pragma link C++ class TFileString+;
++#endif
+diff --git a/pkgs/by-name/ap/applgrid/TFileVectorLinkDef.h b/pkgs/by-name/ap/applgrid/TFileVectorLinkDef.h
+new file mode 100644
+index 000000000000..07ba83655d5e
+--- /dev/null
++++ b/pkgs/by-name/ap/applgrid/TFileVectorLinkDef.h
+@@ -0,0 +1,6 @@
++#ifdef __CLING__
++#pragma link off all globals;
++#pragma link off all classes;
++#pragma link off all functions;
++#pragma link C++ class TFileVector+;
++#endif
+diff --git a/pkgs/by-name/ap/applgrid/package.nix b/pkgs/by-name/ap/applgrid/package.nix
+index c578ade96705..136ab20b5656 100644
+--- a/pkgs/by-name/ap/applgrid/package.nix
++++ b/pkgs/by-name/ap/applgrid/package.nix
+@@ -18,7 +18,18 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-h+ZNGj33FIwg4fOCyfGJrUKM2vDDQl76JcLhtboAOtc=";
+   };
+ 
++  patches = [
++    # ROOT 6.40 made rootcling fail when no selection rules are provided
++    # (https://root.cern/doc/v640/release-notes.html#core-libraries). The patch
++    # appends $*LinkDef.h to the dictionary pattern rule so rootcint picks up
++    # the LinkDef.h files we drop into src/ in postPatch.
++    ./rootcling-linkdef.patch
++  ];
++
+   postPatch = ''
++    cp ${./TFileStringLinkDef.h} src/TFileStringLinkDef.h
++    cp ${./TFileVectorLinkDef.h} src/TFileVectorLinkDef.h
++
+     sed -i appl_grid/serialise_base.h -e '1i#include <cstdint>'
+   '';
+ 
+diff --git a/pkgs/by-name/ap/applgrid/rootcling-linkdef.patch b/pkgs/by-name/ap/applgrid/rootcling-linkdef.patch
+new file mode 100644
+index 000000000000..e969dc7f25c7
+--- /dev/null
++++ b/pkgs/by-name/ap/applgrid/rootcling-linkdef.patch
+@@ -0,0 +1,11 @@
++--- a/src/Makefile.in
+++++ b/src/Makefile.in
++@@ -1027,7 +1027,7 @@
++ 	$(CC) $(AM_CFLAGS) -c $<
++ 
++ @USE_ROOT_TRUE@%Dict.cxx : %.h %.cxx
++-@USE_ROOT_TRUE@	$(CINT) -f $@ -c $< -I.. 
+++@USE_ROOT_TRUE@	$(CINT) -f $@ -c $< -I.. $*LinkDef.h
++ 
++ #../appl_grid/$*LinkDef.h
++ 
