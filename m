@@ -1,54 +1,36 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycyphal: disable doctests broken by asyncio task leaks on python 3.14
-Date: Sat, 23 May 2026 14:03:32 +0000
-Message-ID: <523375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycyphal: disable doctests broken by asyncio task leaks on python 3.14
+Date: Sat, 23 May 2026 14:03:33 +0000
+Message-ID: <523375.patch.71fa9158c78c@nixpkgs.nixlore.dev>
+In-Reply-To: <523375@nixpkgs.nixlore.dev>
+References: <523375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523375/commits/71fa9158c78ca9348ec8f6bee7dbae7826ca4417
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.14 Failure Tracking: #475732
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/329456245)](https://hydra.nixos.org/build/329456245)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523375
-base-commit: 71f52124617e9ea77ea2fb185150b7ac7af4ebd0
+ pkgs/development/python-modules/pycyphal/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pycyphal/default.nix b/pkgs/development/python-modules/pycyphal/default.nix
+index 8fed197d2e4d..a53a14fde62c 100644
+--- a/pkgs/development/python-modules/pycyphal/default.nix
++++ b/pkgs/development/python-modules/pycyphal/default.nix
+@@ -95,6 +95,13 @@ buildPythonPackage rec {
+     "pycyphal/application/register/_value.py"
+   ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.14") [
++    # leaked tasks from prior doctest's event loop break doctest stdout capture, causing "Got nothing" on REPL-style assertions
++    "MonotonicClusteringSynchronizer"
++    "TransferIDSynchronizer"
++    "PythonCANMedia"
++  ];
++
+   pythonImportsCheck = [ "pycyphal" ];
+ 
+   meta = {
