@@ -1,122 +1,42 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] nocturne: init at 1.1.1
-Date: Sat, 23 May 2026 23:00:46 +0000
-Message-ID: <523480.patch.0de7dbe1651f@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] goperf: 0-unstable-2026-04-09 -> 0-unstable-2026-05-12
+Date: Sat, 23 May 2026 23:00:47 +0000
+Message-ID: <523480.patch.1e61ab15a642@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/0de7dbe1651fb62ca88727f8b110df40b8538499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/1e61ab15a6424f6dcbfa86ce584099a03ac5ac9c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: nix-init
 ---
- pkgs/by-name/no/nocturne/package.nix | 96 ++++++++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/no/nocturne/package.nix
+ pkgs/by-name/go/goperf/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/no/nocturne/package.nix b/pkgs/by-name/no/nocturne/package.nix
-new file mode 100644
-index 000000000000..1f79028abb75
---- /dev/null
-+++ b/pkgs/by-name/no/nocturne/package.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  blueprint-compiler,
-+  wrapGAppsHook4,
-+  gettext,
-+  desktop-file-utils,
-+  appstream,
-+  glib,
-+  glib-networking,
-+  pkg-config,
-+  cmake,
-+  gtk4,
-+  python3,
-+  python3Packages,
-+  libadwaita,
-+  gobject-introspection,
-+  libsecret,
-+  gst_all_1,
-+  xdg-user-dirs,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nocturne";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Jeffser";
-+    repo = "Nocturne";
-+    tag = finalAttrs.version;
-+    hash = "sha256-7B9wtuxfsF6brtLkIEeWII4IvXwdJHnZ1Wr3uLfoqHU=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  dontUseCmakeConfigure = true;
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    blueprint-compiler
-+    gobject-introspection
-+    wrapGAppsHook4
-+    gettext # for msgfmt
-+    desktop-file-utils # for desktop-file-validate
-+    appstream
-+    glib
-+    pkg-config
-+    cmake
-+    gtk4
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+    libsecret
-+    python3
-+    glib-networking
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+  ];
-+
-+  pythonDependencies = [
-+    python3Packages.pygobject3
-+    python3Packages.tinytag
-+    python3Packages.requests
-+    python3Packages.syncedlyrics
-+    python3Packages.pycairo
-+    python3Packages.colorthief
-+    python3Packages.favicon
-+    python3Packages.mpris-server
-+    python3Packages.pillow
-+  ];
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${lib.makeBinPath [ xdg-user-dirs ]}
-+      --prefix PYTHONPATH : ${python3.pkgs.makePythonPath finalAttrs.pythonDependencies}
-+    )
-+  '';
-+
-+  meta = {
-+    description = "Adwaita Music Player and Library Manager";
-+    homepage = "https://jeffser.com/nocturne/";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ pbsds ];
-+    mainProgram = "nocturne";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+diff --git a/pkgs/by-name/go/goperf/package.nix b/pkgs/by-name/go/goperf/package.nix
+index 0953b98791b9..72e33364d2c9 100644
+--- a/pkgs/by-name/go/goperf/package.nix
++++ b/pkgs/by-name/go/goperf/package.nix
+@@ -9,15 +9,15 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "goperf";
+-  version = "0-unstable-2026-04-09";
++  version = "0-unstable-2026-05-12";
+ 
+   src = fetchgit {
+     url = "https://go.googlesource.com/perf";
+-    rev = "8e83ce0f7b1c6c5d6eab4763f10b9322cbe4cecb";
+-    hash = "sha256-JIR+ytMsZaiQ5w4vTmLG4JHg6tz3/sAs24C3m5//hy4=";
++    rev = "3cf34090a3db6bb64df2259e30021db7ff5d9595";
++    hash = "sha256-2dz8GCzmyS8LkN1zzyCO8cn/NBKmPhIqFRfILc9/lVo=";
+   };
+ 
+-  vendorHash = "sha256-5WnH49NE1OUaTFuan3DZYhm0uJxIf7i5pgXK1PuqhA0=";
++  vendorHash = "sha256-H9aP7PGzq5gmFvlYrkrOFfqCSdlpoQkIkTwKMgwr2hs=";
+ 
+   passthru.updateScript = writeShellScript "update-goperf" ''
+     export UPDATE_NIX_ATTR_PATH=goperf
