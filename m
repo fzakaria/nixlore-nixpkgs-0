@@ -1,8 +1,8 @@
 From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qwen-code: 0.15.11 -> 0.16.0
-Date: Sat, 23 May 2026 13:49:42 +0000
-Message-ID: <523353.closed.1779544182@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 13:49:46 +0000
+Message-ID: <523353.reopened.1779544186@nixpkgs.nixlore.dev>
 In-Reply-To: <523353@nixpkgs.nixlore.dev>
 References: <523353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
