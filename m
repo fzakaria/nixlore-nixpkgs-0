@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.nodriver: 0.48.1 -> 0.50.3
-Date: Sat, 23 May 2026 22:38:06 +0000
-Message-ID: <523425.c4526708597@nixpkgs.nixlore.dev>
-In-Reply-To: <523425@nixpkgs.nixlore.dev>
-References: <523425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wasmtime: don't run mypy via pytest-mypy
+Date: Sat, 23 May 2026 22:45:11 +0000
+Message-ID: <523121.merged.1779576311@nixpkgs.nixlore.dev>
+In-Reply-To: <523121@nixpkgs.nixlore.dev>
+References: <523121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523425#issuecomment-4526708597
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523121
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI failed internally
+Merged into master as ccc2ffffbb103f788d56490a8e0d71e82f2fd9ff.
