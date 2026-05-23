@@ -1,30 +1,21 @@
-From: "pope" <pope@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: setuid use of bubblewrap is not supported in this build
-Date: Sat, 23 May 2026 19:22:55 +0000
-Message-ID: <523200.c4526315438@nixpkgs.nixlore.dev>
-In-Reply-To: <523200@nixpkgs.nixlore.dev>
-References: <523200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/python: drop natsukium
+Date: Sat, 23 May 2026 19:24:56 +0000
+Message-ID: <523402.r4351337394@nixpkgs.nixlore.dev>
+In-Reply-To: <523402@nixpkgs.nixlore.dev>
+References: <523402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523200#issuecomment-4526315438
-X-GitHub-Login: pope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523402#pullrequestreview-4351337394
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mguerrajordao I was able to get this to work locally with a nix overlay.
+Approved.
 
-```nix
-nixpkgs.overlays [
-  (_final: prev: let
-    stable = import self.inputs.nixpkgs-stable {
-      inherit (prev.stdenv.hostPlatform) system;
-      config.allowUnfree = true;
-    };
-    in {
-     inherit (stable) bubblewrap;
-    })
-];
-```
+We should probably ping them here. (I don't think they have been pinged yet for this PR?)
 
-I'm using nix flakes and that's where the inputs comes from and steam runs for me.
+@natsukium
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
