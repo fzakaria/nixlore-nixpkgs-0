@@ -1,47 +1,15 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 7.0.9-zen2 -> 7.0.10-zen1
-Date: Sat, 23 May 2026 19:08:36 +0000
-Message-ID: <523444.patch.619e382a1dd3@nixpkgs.nixlore.dev>
-In-Reply-To: <523444@nixpkgs.nixlore.dev>
-References: <523444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allure: 2.41.0 -> 2.42.0
+Date: Sat, 23 May 2026 19:08:45 +0000
+Message-ID: <523379.merged.1779563325@nixpkgs.nixlore.dev>
+In-Reply-To: <523379@nixpkgs.nixlore.dev>
+References: <523379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523444/commits/619e382a1dd35bfef1cfe03bd8d2c2e3708de75e
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523379
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 8b5c32e2af86..946868d206fc 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -12,13 +12,13 @@ let
-   # override options if they need using lib.mkForce (that has 50 priority)
-   mkKernelOverride = lib.mkOverride 90;
- 
--  suffix = "zen2";
-+  suffix = "zen1";
- in
- 
- buildLinux (
-   args
-   // rec {
--    version = "7.0.9";
-+    version = "7.0.10";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "1x2s9pv8frq77fish833mnwrrdglxssbqrsjnnizj3ayylw41qkd";
-+      sha256 = "1xh7bbis9v7yq2s1zwdnmsx54zz9kcmyn1cnrqqlsassk7fzl7nx";
-     };
- 
-     # This is based on the following source:
+Merged into master as 7724ae31eb373f0321be02f4b01bcc8deab9ebfe.
