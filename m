@@ -1,49 +1,82 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexapoda: init at 1.0.0
-Date: Sat, 23 May 2026 21:32:03 +0000
-Message-ID: <523470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexapoda: update to 1.0.0
+Date: Sat, 23 May 2026 21:32:04 +0000
+Message-ID: <523470.patch.33d982d5d2f8@nixpkgs.nixlore.dev>
+In-Reply-To: <523470@nixpkgs.nixlore.dev>
+References: <523470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523470/commits/33d982d5d2f81cfe51356097cc6544b545a0ee1e
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- model hex editor is hype
+Update the source and Cargo dependency hash to the latest stable release.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (gpt-6-luna)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523470
-base-commit: 9d642f0bbd45854a59f12d5ad42ef51610a40526
+ pkgs/by-name/he/hexapoda/package.nix | 54 ++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/he/hexapoda/package.nix
+
+diff --git a/pkgs/by-name/he/hexapoda/package.nix b/pkgs/by-name/he/hexapoda/package.nix
+new file mode 100644
+index 000000000000..c533ee41e4ef
+--- /dev/null
++++ b/pkgs/by-name/he/hexapoda/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "hexapoda";
++  version = "1.0.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "simonomi";
++    repo = "hexapoda";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-UL9y7ofI9VRGbmKG2tX2Ax/So1OhemznUFPR9LOA6Os=";
++  };
++
++  cargoHash = "sha256-pfzziyjlrMFM65+ZusqXpp+utVHHV0pWE2lCZwHYiBM=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  # Build.rs script checks if these exist to actually create the completions and manpage
++  env = {
++    HEXAPODA_COMPLETIONS = "completions";
++    HEXAPODA_MANPAGE = "man";
++  };
++
++  preBuild = ''
++    mkdir -p "$HEXAPODA_COMPLETIONS" "$HEXAPODA_MANPAGE"
++  '';
++
++  postInstall = ''
++    installShellCompletion --bash completions/hexapoda.bash
++    installShellCompletion --fish completions/hexapoda.fish
++    installShellCompletion --zsh completions/_hexapoda
++    installShellCompletion --nushell completions/hexapoda.nu
++
++    installManPage man/hexapoda.1
++  '';
++
++  meta = {
++    description = "A colorful modal hex editor";
++    homepage = "https://simonomi.dev/hexapoda";
++    license = lib.licenses.gpl3Only;
++    changelog = "https://github.com/simonomi/hexapoda/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ philocalyst ];
++    mainProgram = "hexapoda";
++  };
++})
