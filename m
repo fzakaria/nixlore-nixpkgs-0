@@ -1,12 +1,12 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linux_7_0: 7.0.9 -> 7.0.10
-Date: Sat, 23 May 2026 11:52:14 +0000
-Message-ID: <523326.patch.60084bc78f91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] linux_6_18: 6.18.32 -> 6.18.33
+Date: Sat, 23 May 2026 11:52:15 +0000
+Message-ID: <523326.patch.8bd16a6891b6@nixpkgs.nixlore.dev>
 In-Reply-To: <523326@nixpkgs.nixlore.dev>
 References: <523326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523326/commits/60084bc78f912b0d8ad2eb440cdc8d2562756e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523326/commits/8bd16a6891b63143c89e67fec71d39be32dfcc7e
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 448a6a216e2e..7c0ee305b0d4 100644
+index 7c0ee305b0d4..fbe0fa3e0d35 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -35,8 +35,8 @@
+@@ -30,8 +30,8 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.32",
+-        "hash": "sha256:195xsf4d2rpzkkjdp570sgz4128djzvi5wsqc7m890jp8paasz86",
++        "version": "6.18.33",
++        "hash": "sha256:10mp1ypsdz42jr26g1xxbw806mvpy0n35418fhsgxxlr4lqgy5kg",
          "lts": true
      },
      "7.0": {
--        "version": "7.0.9",
--        "hash": "sha256:1i7ihfnidi3q91g24swa7i9rk9m1f016g8l7a7622ingfvgsq1xc",
-+        "version": "7.0.10",
-+        "hash": "sha256:1p1j9s0b4qv9m0pm6vj477rqgyd1b0lsk0gy74cks3n2cbmpfj89",
-         "lts": false
-     }
- }
