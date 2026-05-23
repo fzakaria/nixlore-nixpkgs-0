@@ -1,44 +1,29 @@
-From: "Palmer Cox" <p@lmercox.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] direwolf: Fix on Darwin
-Date: Sat, 23 May 2026 21:57:18 +0000
-Message-ID: <523473.patch.f45a179128d5@nixpkgs.nixlore.dev>
-In-Reply-To: <523473@nixpkgs.nixlore.dev>
-References: <523473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.02.11 -> 2026.05.03
+Date: Sat, 23 May 2026 21:57:22 +0000
+Message-ID: <523191.c4526628927@nixpkgs.nixlore.dev>
+In-Reply-To: <523191@nixpkgs.nixlore.dev>
+References: <523191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523473/commits/f45a179128d5246f71b67e90921091f24d87fde3
-X-GitHub-Login: DaGenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191#issuecomment-4526628927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that the newer version of Direwolf requires hidapi as a
-dependency on Darwin.
----
- pkgs/by-name/di/direwolf/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+@ShyAssassin wants to merge this PR.
 
-diff --git a/pkgs/by-name/di/direwolf/package.nix b/pkgs/by-name/di/direwolf/package.nix
-index 9be36e7f3b19..2457a39ed1c8 100644
---- a/pkgs/by-name/di/direwolf/package.nix
-+++ b/pkgs/by-name/di/direwolf/package.nix
-@@ -10,6 +10,7 @@
-   hamlib_4,
-   hamlib ? hamlib_4,
-   hamlibSupport ? true,
-+  hidapi,
-   perl,
-   portaudio,
-   python3,
-@@ -44,7 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
-       alsa-lib
-       udev
-     ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ portaudio ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      hidapi
-+      portaudio
-+    ]
-     ++ lib.optionals gpsdSupport [ gpsd ]
-     ++ lib.optionals hamlibSupport [ hamlib ]
-     ++ lib.optionals extraScripts [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ShyAssassin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ShyAssassin is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
