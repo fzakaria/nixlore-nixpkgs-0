@@ -1,41 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.71.3 -> 0.71.4
-Date: Sat, 23 May 2026 17:34:16 +0000
-Message-ID: <523422.patch.48412697e89d@nixpkgs.nixlore.dev>
-In-Reply-To: <523422@nixpkgs.nixlore.dev>
-References: <523422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtk: 0.40.0 -> 0.41.0
+Date: Sat, 23 May 2026 17:35:24 +0000
+Message-ID: <523406.c4526089900@nixpkgs.nixlore.dev>
+In-Reply-To: <523406@nixpkgs.nixlore.dev>
+References: <523406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523422/commits/48412697e89d6e9bc7837eb420bc44b1e313244c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523406#issuecomment-4526089900
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netbirdio/netbird/compare/v0.71.3...v0.71.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.71.4
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523406`
+Commit: `ef379833724d1aef27a05223f0f92e51a77a039a`
+
 ---
- pkgs/by-name/ne/netbird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index c67befca45d6..d2b9c19e7bba 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -67,13 +67,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.71.3";
-+  version = "0.71.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1doOf/rgGbD/YtMY0+j1VM7933zR+G+Vyq6bF5fyuMg=";
-+    hash = "sha256-e/fe4wEjz7apA5RZ4nGIaunp0+5NVH4yMHK/l/MfcWI=";
-   };
- 
-   vendorHash = "sha256-NeZuj9o2yu5di+6jbNqCnAw0fI55GA5Otmr77c08QFc=";
+  :white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rtk
