@@ -1,31 +1,48 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "William Weiskopf" <william@weiskopf.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] zoom: do not use `NIX_CFLAGS_COMPILE`
-Date: Sat, 23 May 2026 23:00:52 +0000
-Message-ID: <523480.patch.78d513cbf044@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] qbz: wrap pactl and pw-metadata into PATH
+Date: Sat, 23 May 2026 23:00:53 +0000
+Message-ID: <523480.patch.feafc3f8466f@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/78d513cbf0447be0a8fc6f9e119a32782c40b52f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/feafc3f8466f71ffa37e39b7f6aaa5f89dfb4956
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+qbz uses pactl for PipeWire device enumeration and sink routing, and
+pw-metadata for bit-perfect sample rate queries. Without these on PATH,
+audio playback fails with "Failed to run pactl: No such file or directory".
 ---
- pkgs/by-name/zo/zoom/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/qb/qbz/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/zo/zoom/package.nix b/pkgs/by-name/zo/zoom/package.nix
-index a86bf60b077b..7e7d76e45871 100644
---- a/pkgs/by-name/zo/zoom/package.nix
-+++ b/pkgs/by-name/zo/zoom/package.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   enableParallelBuilding = true;
+diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
+index 0673a979afe8..cee5db53ac2a 100644
+--- a/pkgs/by-name/qb/qbz/package.nix
++++ b/pkgs/by-name/qb/qbz/package.nix
+@@ -14,7 +14,9 @@
+   nodejs,
+   npmHooks,
+   openssl,
++  pipewire, # pw-metadata for bit-perfect sample rate queries
+   pkg-config,
++  pulseaudio, # pactl for PipeWire device enumeration and sink routing
+   rustPlatform,
+   webkitgtk_4_1,
+   wrapGAppsHook3,
+@@ -66,6 +68,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  env.NIX_CFLAGS_COMPILE = "-I${freetype}/include/freetype2 -fgnu89-inline";
-+  env.CFLAGS = "-fgnu89-inline";
- 
-   meta = {
-     homepage = "https://www.logicalshift.co.uk/unix/zoom/";
+   postInstall = ''
+     gappsWrapperArgs+=(
++      --prefix PATH : ${
++        lib.makeBinPath [
++          pulseaudio
++          pipewire
++        ]
++      }
+       --prefix LD_LIBRARY_PATH : ${
+         lib.makeLibraryPath [
+           libappindicator
