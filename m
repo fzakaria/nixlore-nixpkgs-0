@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unciv: 4.19.15 -> 4.20.10
-Date: Fri, 15 May 2026 13:31:40 +0000
-Message-ID: <498054.c4460176636@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 11:25:50 +0000
+Message-ID: <498054.c4525166922@nixpkgs.nixlore.dev>
 In-Reply-To: <498054@nixpkgs.nixlore.dev>
 References: <498054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498054#issuecomment-4460176636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498054#issuecomment-4525166922
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for unciv is: https://github.com/yairm210/Unciv
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/yairm210/Unciv/releases/tag/4.20.6)
+- [Release on GitHub](https://github.com/yairm210/Unciv/releases/tag/4.20.8-patch1)
 
-- [Compare changes on GitHub](https://github.com/yairm210/Unciv/compare/4.19.15...4.20.6)
+- [Compare changes on GitHub](https://github.com/yairm210/Unciv/compare/4.19.15...4.20.8-patch1)
 
 ###### Impact
 
@@ -35,7 +35,7 @@ meta.homepage for unciv is: https://github.com/yairm210/Unciv
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.20.6 in filename of file in /nix/store/vrp0rlv3ss95mbg2n503fvddvplaywcn-unciv-4.20.6
+- found 4.20.8-patch1 in filename of file in /nix/store/8vf72m4cv20b5sakk8kqbkrfnwyhcp5g-unciv-4.20.8-patch1
 
 ---
 
@@ -54,7 +54,7 @@ unciv
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/vrp0rlv3ss95mbg2n503fvddvplaywcn-unciv-4.20.6 \
+nix-store -r /nix/store/8vf72m4cv20b5sakk8kqbkrfnwyhcp5g-unciv-4.20.8-patch1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A unciv https://github.com/r-ryantm/nixpkgs/archive/1cb478dbe4816c1173766b001787e86440a8f746.tar.gz
+nix-build -A unciv https://github.com/r-ryantm/nixpkgs/archive/02d0983be4c584788800425aae11484f857cde48.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/1cb478dbe4816c1173766b001787e86440a8f746#unciv
+nix build github:r-ryantm/nixpkgs/02d0983be4c584788800425aae11484f857cde48#unciv
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/vrp0rlv3ss95mbg2n503fvddvplaywcn-unciv-4.20.6
-ls -la /nix/store/vrp0rlv3ss95mbg2n503fvddvplaywcn-unciv-4.20.6/bin
+ls -la /nix/store/8vf72m4cv20b5sakk8kqbkrfnwyhcp5g-unciv-4.20.8-patch1
+ls -la /nix/store/8vf72m4cv20b5sakk8kqbkrfnwyhcp5g-unciv-4.20.8-patch1/bin
 ```
 ---
 
@@ -93,7 +93,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `1cb478dbe4816c1173766b001787e86440a8f746`
+Commit: `02d0983be4c584788800425aae11484f857cde48`
 
 ---
 ### `x86_64-linux`
