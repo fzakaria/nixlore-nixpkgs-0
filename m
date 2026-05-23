@@ -1,17 +1,15 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove toschmidt
-Date: Sat, 23 May 2026 10:15:25 +0000
-Message-ID: <520518.r4350399984@nixpkgs.nixlore.dev>
-In-Reply-To: <520518@nixpkgs.nixlore.dev>
-References: <520518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder: update platform to lib.platforms.linux
+Date: Sat, 23 May 2026 12:38:42 +0000
+Message-ID: <520251.c4525374941@nixpkgs.nixlore.dev>
+In-Reply-To: <520251@nixpkgs.nixlore.dev>
+References: <520251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520518#pullrequestreview-4350399984
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520251#issuecomment-4525374941
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wrench-exile-legacy <wrench-exile-legacy@users.noreply.github.com>
+I can retroactively confirm that aarch64-linux works fine in practice.
