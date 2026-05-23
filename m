@@ -1,57 +1,17 @@
-From: "Tom Oostveen" <tomoostveen.06@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] github-desktop: update with nix-update --custom-dep
-Date: Sat, 23 May 2026 19:39:24 +0000
-Message-ID: <523449.patch.3a709ae57328@nixpkgs.nixlore.dev>
-In-Reply-To: <523449@nixpkgs.nixlore.dev>
-References: <523449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-test-driver: drop unneeded qemu dep
+Date: Sat, 23 May 2026 19:39:25 +0000
+Message-ID: <523313.r4351350631@nixpkgs.nixlore.dev>
+In-Reply-To: <523313@nixpkgs.nixlore.dev>
+References: <523313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523449/commits/3a709ae573287ff846b98a3236bd5e7b6a7836cb
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523313#pullrequestreview-4351350631
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-desktop/package.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
-index 9d08e9e35d65..d28c0abee563 100644
---- a/pkgs/by-name/gi/github-desktop/package.nix
-+++ b/pkgs/by-name/gi/github-desktop/package.nix
-@@ -24,7 +24,6 @@
-   libsecret,
-   curl,
- 
--  _experimental-update-script-combinators,
-   nix-update-script,
- }:
- 
-@@ -182,16 +181,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     inherit (finalAttrs) cacheRoot cacheApp;
--    updateScript = _experimental-update-script-combinators.sequence [
--      (nix-update-script {
--        extraArgs = [
--          "--version-regex"
--          ''^release-(\d\.\d\.\d)$''
--        ];
--      })
--      # TODO: in the future, use `nix-update --custom-dep`.
--      ./update-yarn-caches.sh
--    ];
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        ''^release-(\d+\.\d+\.\d+)$''
-+        "--custom-dep"
-+        "cacheRoot"
-+        "--custom-dep"
-+        "cacheApp"
-+      ];
-+    };
-   };
- 
-   meta = {
+Please target `master` instead.
