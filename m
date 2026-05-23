@@ -1,60 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.resend: 2.23.0 -> 2.30.1
-Date: Sat, 23 May 2026 23:01:59 +0000
-Message-ID: <523480.patch.08ce913ab1db@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.resend: migrate to finalAttrs
+Date: Sat, 23 May 2026 23:02:00 +0000
+Message-ID: <523480.patch.60f68d3536bd@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/08ce913ab1db3a2189cc21a86d366743465bb0eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/60f68d3536bd056d896efea07b81e40e0af9d4b3
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/resend/resend-python/releases/tag/v2.30.1
 ---
- pkgs/development/python-modules/resend/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/resend/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/resend/default.nix b/pkgs/development/python-modules/resend/default.nix
-index 69803e4da67a..e3542bf6715a 100644
+index e3542bf6715a..248ed6a75367 100644
 --- a/pkgs/development/python-modules/resend/default.nix
 +++ b/pkgs/development/python-modules/resend/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  pytest-asyncio,
-   pytestCheckHook,
-   requests,
+@@ -9,7 +9,7 @@
    typing-extensions,
-@@ -10,14 +11,14 @@
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "resend";
--  version = "2.23.0";
-+  version = "2.30.1";
+   version = "2.30.1";
    pyproject = true;
- 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "resend";
      repo = "resend-python";
-     tag = "v${version}";
--    hash = "sha256-kUcudZCIU8LNl7HgBDRJ85rPIZRBVgvbp12ZgbfAZ4k=";
-+    hash = "sha256-P9f5u7gOC7IqzlcmSIgxYX8+yn+57jifn2FP6zzHVRg=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-P9f5u7gOC7IqzlcmSIgxYX8+yn+57jifn2FP6zzHVRg=";
    };
  
-   build-system = [ setuptools ];
-@@ -27,7 +28,10 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "resend" ];
- 
+@@ -38,8 +38,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "SDK for Resend";
+     homepage = "https://github.com/resend/resend-python";
+-    changelog = "https://github.com/resend/resend-python/releases/tag/${src.tag}";
++    changelog = "https://github.com/resend/resend-python/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
