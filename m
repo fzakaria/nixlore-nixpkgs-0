@@ -1,58 +1,51 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.local_openai: init at 1.6.0
-Date: Sat, 23 May 2026 11:30:02 +0000
-Message-ID: <523320.patch.227390cd4794@nixpkgs.nixlore.dev>
-In-Reply-To: <523320@nixpkgs.nixlore.dev>
-References: <523320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [25.11] xreader: 4.6.0 -> 4.6.4
+Date: Sat, 23 May 2026 11:32:11 +0000
+Message-ID: <523321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523320/commits/227390cd4794adf1932ab9f4c7014f2a8ef0364f
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523321
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../local_openai/package.nix                  | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/local_openai/package.nix
 
-diff --git a/pkgs/servers/home-assistant/custom-components/local_openai/package.nix b/pkgs/servers/home-assistant/custom-components/local_openai/package.nix
-new file mode 100644
-index 000000000000..d0d446d34d25
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/local_openai/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  openai,
-+  demoji,
-+}:
-+
-+buildHomeAssistantComponent (finalAttrs: {
-+  owner = "skye-harris";
-+  domain = "local_openai";
-+  version = "1.6.0";
-+
-+  src = fetchFromGitHub {
-+    inherit (finalAttrs) owner;
-+    repo = "hass_local_openai_llm";
-+    tag = finalAttrs.version;
-+    hash = "sha256-S7gtm9JRaxNh6xbeKRyW6l6nXqE4+h9kgyUZ9RkbLR0=";
-+  };
-+
-+  dependencies = [
-+    openai
-+    demoji
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/skye-harris/hass_local_openai_llm/releases/tag/${finalAttrs.src.tag}";
-+    description = "Home Assistant LLM integration for local OpenAI-compatible services (llama.cpp, vLLM, etc.)";
-+    homepage = "https://github.com/skye-harris/hass_local_openai_llm";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ jpds ];
-+  };
-+})
+[CVE-2026-46529](https://github.com/mate-desktop/atril/security/advisories/GHSA-vgv2-m826-8f6f)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523321
+base-commit: d5469118da77da6bcbb3eb3c6b68ba108a9a43e2
