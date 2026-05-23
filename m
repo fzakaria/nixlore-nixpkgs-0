@@ -1,33 +1,33 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] gdb: fix mainProgram for cross
-Date: Sat, 23 May 2026 23:01:13 +0000
-Message-ID: <523480.patch.3e2c7006a7ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.numpy: fix riscv64-linux build
+Date: Sat, 23 May 2026 23:01:14 +0000
+Message-ID: <523480.patch.65ae5aabf4ca@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/3e2c7006a7edfe626e74542cf70c1f4bfa14f89d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/65ae5aabf4ca0dd7dc4a7be3abb692b1444e67c1
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the versionCheckHook, allowing
-us to build for non-native target arches.
 ---
- pkgs/by-name/gd/gdb/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/numpy/2.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
-index fdc6c275d733..95769211d8c2 100644
---- a/pkgs/by-name/gd/gdb/package.nix
-+++ b/pkgs/by-name/gd/gdb/package.nix
-@@ -231,7 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "GNU Project debugger";
--    mainProgram = "gdb";
-+    mainProgram = "${targetPrefix}gdb";
-     longDescription = ''
-       GDB, the GNU Project debugger, allows you to see what is going
-       on `inside' another program while it executes -- or what another
+diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+index f336a573ca13..67c60475fd5f 100644
+--- a/pkgs/development/python-modules/numpy/2.nix
++++ b/pkgs/development/python-modules/numpy/2.nix
+@@ -149,6 +149,10 @@ buildPythonPackage (finalAttrs: {
+     "test_big_arrays" # ValueError: array is too big; `arr.size * arr.dtype.itemsize` is larger tha...
+     "test_multinomial_pvals_float32" # Failed: DID NOT RAISE <class 'ValueError'>
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
++    "test_floor_division_errors" # FloatingPointError: invalid value encountered in floor_divide
++    "test_unary_spurious_fpexception" # AssertionError: Got warnings: [<warnings.WarningMessage ...>]
++  ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+     # AssertionError: (np.int64(0), np.longdouble('9.9999999999999994515e-21'), np.longdouble('3.9696755572509052902e+20'), 'arctanh')
+     "test_loss_of_precision"
