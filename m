@@ -1,23 +1,53 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "cbrxyz" <cbrxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.31.0 -> 1.31.1
-Date: Sat, 23 May 2026 04:02:44 +0000
-Message-ID: <523149.r4349733970@nixpkgs.nixlore.dev>
-In-Reply-To: <523149@nixpkgs.nixlore.dev>
-References: <523149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fava: 1.30.12 -> 1.30.13
+Date: Sat, 23 May 2026 04:04:39 +0000
+Message-ID: <523227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523149#pullrequestreview-4349733970
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523227
+X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tag: https://github.com/beancount/fava/releases/tag/v1.30.13
+Diff: https://github.com/beancount/fava/compare/v1.30.12...v1.30.13
 
-Built `nginxMainline` and `nginxMainline.tests` on x86_64-linux. Everything looks good. Also tested the PoCs from https://github.com/nginx/nginx/commit/ca4f92a27464ae6c2082245e4f67048c633aa032 under valgrind, and issues are reported before this change and not after.
+I also added myself as a maintainer since this is my second time updating this package (after #504501).
 
-This fixes [CVE-2026-9256](https://www.cve.org/CVERecord?id=CVE-2026-9256) (advisory: https://my.f5.com/manage/s/article/K000161377).
+## Things done
 
-(Also, review-requesting the other maintainers because I don't know why CI didn't do that.)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523227
+base-commit: 29916453413845e54a65b8a1cf996842300cd299
