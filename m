@@ -1,13 +1,13 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] azure-cli: 2.85.0 -> 2.86.0
-Date: Sat, 23 May 2026 12:13:31 +0000
-Message-ID: <520038.c4525304952@nixpkgs.nixlore.dev>
-In-Reply-To: <520038@nixpkgs.nixlore.dev>
-References: <520038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] pocket-id: fix CVE-2026-43983, 1.15.0 -> 1.16.0
+Date: Sat, 23 May 2026 13:34:16 +0000
+Message-ID: <519749.c4525510406@nixpkgs.nixlore.dev>
+In-Reply-To: <519749@nixpkgs.nixlore.dev>
+References: <519749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520038#issuecomment-4525304952
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519749#issuecomment-4525510406
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,254 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 520038`
-Commit: [`880c1f077924b5b45a9a405d613ad5b821a9a1d3`](https://github.com/NixOS/nixpkgs/commit/880c1f077924b5b45a9a405d613ad5b821a9a1d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/880c1f077924b5b45a9a405d613ad5b821a9a1d3..pull/520038/head))
-Merge: [`0be9bec6d4cc352f82fc019a12ddb6f143e06b95`](https://github.com/NixOS/nixpkgs/commit/0be9bec6d4cc352f82fc019a12ddb6f143e06b95)
+Command: `nixpkgs-review pr 519749`
+Commit: [`662e6a6392481a3c08fe1b3b35aee37b7f7a23e5`](https://github.com/NixOS/nixpkgs/commit/662e6a6392481a3c08fe1b3b35aee37b7f7a23e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/662e6a6392481a3c08fe1b3b35aee37b7f7a23e5..pull/519749/head))
+Merge: [`ef353d46b5a030511d2c1abd088367cd072030e9`](https://github.com/NixOS/nixpkgs/commit/ef353d46b5a030511d2c1abd088367cd072030e9)
 
-Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/26331543361
+Logs: https://github.com/gepbird/nixpkgs-review-gha/actions/runs/26333776309
 
----
-### `x86_64-linux`
+Download packages from cache:
 
-  :x: 1 package failed to build:
-
-- azure-cli-extensions.stack-hci-vm
-
-  :white_check_mark: 28 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli-extensions.acrtransfer
-- azure-cli-extensions.aks-preview
-- azure-cli-extensions.azure-changesafety
-- azure-cli-extensions.azure-firewall
-- azure-cli-extensions.cdn
-- azure-cli-extensions.databricks
-- azure-cli-extensions.dataprotection
-- azure-cli-extensions.fileshares
-- azure-cli-extensions.fleet
-- azure-cli-extensions.front-door
-- azure-cli-extensions.horizondb
-- azure-cli-extensions.maintenance
-- azure-cli-extensions.managednetworkfabric
-- azure-cli-extensions.monitor-pipeline-group
-- azure-cli-extensions.planetarycomputer
-- azure-cli-extensions.quantum
-- azure-cli-extensions.relationship
-- azure-cli-extensions.servicegroup
-- azure-cli-extensions.sftp
-- azure-cli-extensions.stream-analytics
-- prowler
-- python313Packages.azure-mgmt-cognitiveservices
-- python313Packages.azure-mgmt-containerservice
-- python314Packages.azure-mgmt-cognitiveservices
-- python314Packages.azure-mgmt-containerservice
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-
-azure-cli-extensions.stack-hci-vm
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for stack_hci_vm-1.14.5-py3-none-any.whl
-  - kubernetes not installed
-  - websocket-client not installed
-  - pyyaml not installed</pre>
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- azure-cli-extensions.stack-hci-vm
-
-  :white_check_mark: 27 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli-extensions.acrtransfer
-- azure-cli-extensions.aks-preview
-- azure-cli-extensions.azure-changesafety
-- azure-cli-extensions.azure-firewall
-- azure-cli-extensions.cdn
-- azure-cli-extensions.databricks
-- azure-cli-extensions.dataprotection
-- azure-cli-extensions.fileshares
-- azure-cli-extensions.fleet
-- azure-cli-extensions.front-door
-- azure-cli-extensions.horizondb
-- azure-cli-extensions.maintenance
-- azure-cli-extensions.managednetworkfabric
-- azure-cli-extensions.monitor-pipeline-group
-- azure-cli-extensions.planetarycomputer
-- azure-cli-extensions.quantum
-- azure-cli-extensions.relationship
-- azure-cli-extensions.servicegroup
-- azure-cli-extensions.sftp
-- azure-cli-extensions.stream-analytics
-- prowler
-- python313Packages.azure-mgmt-cognitiveservices
-- python313Packages.azure-mgmt-containerservice
-- python314Packages.azure-mgmt-cognitiveservices
-- python314Packages.azure-mgmt-containerservice
-
----
-
-azure-cli-extensions.stack-hci-vm
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for stack_hci_vm-1.14.5-py3-none-any.whl
-  - kubernetes not installed
-  - websocket-client not installed
-  - pyyaml not installed</pre>
-
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-519749-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/idwc7l5vh3kfg9wr9rl3c1vdaxw4p7xj-pocket-id-1.16.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-519749-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://gepbird-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  gepbird-nixpkgs-review-gha.cachix.org-1:DXx7aJqJyRfrgSacf/SSVzEaPbrH3lych7ti/zUBol4=
+  ' \
+  /nix/store/j534s0hdp4qk71y8np9dv6kpc0c85hv5-pocket-id-1.16.0
+```
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- azure-cli-extensions.stack-hci-vm
-
-  :white_check_mark: 27 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli-extensions.acrtransfer
-- azure-cli-extensions.aks-preview
-- azure-cli-extensions.azure-changesafety
-- azure-cli-extensions.azure-firewall
-- azure-cli-extensions.cdn
-- azure-cli-extensions.databricks
-- azure-cli-extensions.dataprotection
-- azure-cli-extensions.fileshares
-- azure-cli-extensions.fleet
-- azure-cli-extensions.front-door
-- azure-cli-extensions.horizondb
-- azure-cli-extensions.maintenance
-- azure-cli-extensions.managednetworkfabric
-- azure-cli-extensions.monitor-pipeline-group
-- azure-cli-extensions.planetarycomputer
-- azure-cli-extensions.quantum
-- azure-cli-extensions.relationship
-- azure-cli-extensions.servicegroup
-- azure-cli-extensions.sftp
-- azure-cli-extensions.stream-analytics
-- python313Packages.azure-mgmt-cognitiveservices
-- python313Packages.azure-mgmt-containerservice
-- python314Packages.azure-mgmt-cognitiveservices
-- python314Packages.azure-mgmt-containerservice
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-
-azure-cli-extensions.stack-hci-vm
-<pre>Sourcing python-catch-conflicts-hook.sh
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for stack_hci_vm-1.14.5-py3-none-any.whl
-  - kubernetes not installed
-  - websocket-client not installed
-  - pyyaml not installed</pre>
+- pocket-id
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- azure-cli-extensions.stack-hci-vm
-
-  :white_check_mark: 28 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli-extensions.acrtransfer
-- azure-cli-extensions.aks-preview
-- azure-cli-extensions.azure-changesafety
-- azure-cli-extensions.azure-firewall
-- azure-cli-extensions.cdn
-- azure-cli-extensions.databricks
-- azure-cli-extensions.dataprotection
-- azure-cli-extensions.fileshares
-- azure-cli-extensions.fleet
-- azure-cli-extensions.front-door
-- azure-cli-extensions.horizondb
-- azure-cli-extensions.maintenance
-- azure-cli-extensions.managednetworkfabric
-- azure-cli-extensions.monitor-pipeline-group
-- azure-cli-extensions.planetarycomputer
-- azure-cli-extensions.quantum
-- azure-cli-extensions.relationship
-- azure-cli-extensions.servicegroup
-- azure-cli-extensions.sftp
-- azure-cli-extensions.stream-analytics
-- prowler
-- python313Packages.azure-mgmt-cognitiveservices
-- python313Packages.azure-mgmt-containerservice
-- python314Packages.azure-mgmt-cognitiveservices
-- python314Packages.azure-mgmt-containerservice
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-
-azure-cli-extensions.stack-hci-vm
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for stack_hci_vm-1.14.5-py3-none-any.whl
-  - kubernetes not installed
-  - websocket-client not installed
-  - pyyaml not installed</pre>
+- pocket-id
