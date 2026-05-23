@@ -1,76 +1,54 @@
-From: "Claude" <noreply@anthropic.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monocle-review: init at 0.46.1
-Date: Sat, 23 May 2026 15:49:37 +0000
-Message-ID: <523397.patch.0f7449a33214@nixpkgs.nixlore.dev>
-In-Reply-To: <523397@nixpkgs.nixlore.dev>
-References: <523397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airos: 0.6.5 -> 0.6.7
+Date: Sat, 23 May 2026 15:49:40 +0000
+Message-ID: <523268.c4525851204@nixpkgs.nixlore.dev>
+In-Reply-To: <523268@nixpkgs.nixlore.dev>
+References: <523268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523397/commits/0f7449a332143c9ab822672ce6627b76cf55037e
-X-GitHub-Login: josephschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523268#issuecomment-4525851204
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Real-time TUI code review for AI coding agents. Packaged from
-https://github.com/josephschmitt/monocle (named monocle-review here to
-avoid collision with the existing monocle package).
+## `nixpkgs-review` result
 
-https://claude.ai/code/session_01AshLbTav6EcMpSsWL97i8b
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523268`
+Commit: `af650700d8963ad679cd234defb1bcd560fa68f6`
+
 ---
- pkgs/by-name/mo/monocle-review/package.nix | 46 ++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/mo/monocle-review/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mo/monocle-review/package.nix b/pkgs/by-name/mo/monocle-review/package.nix
-new file mode 100644
-index 000000000000..3412985967d0
---- /dev/null
-+++ b/pkgs/by-name/mo/monocle-review/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "monocle-review";
-+  version = "0.46.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "josephschmitt";
-+    repo = "monocle";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2ye2Y/yrJXebGX++B8ILDhZpsm4NxZ5RRRDI/dzfOpY=";
-+  };
-+
-+  vendorHash = "sha256-oajKuhbP+DRXefoJbrOVoyE1rOdtZaPS4c3u0HUP4Kc=";
-+
-+  subPackages = [ "cmd/monocle" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${finalAttrs.version}"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Real-time TUI code review for AI coding agents";
-+    homepage = "https://github.com/josephschmitt/monocle";
-+    changelog = "https://github.com/josephschmitt/monocle/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ josephschmitt ];
-+    mainProgram = "monocle";
-+  };
-+})
+  :white_check_mark: 3 packages built:
+
+- python313Packages.airos
+- python314Packages.airos
+- tests.home-assistant-components.airos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.airos
+- python314Packages.airos
+- tests.home-assistant-components.airos
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.airos
+- python314Packages.airos
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.airos
+- python314Packages.airos
