@@ -1,26 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sail: 0.6.1 -> 0.6.3
-Date: Sat, 23 May 2026 13:29:18 +0000
-Message-ID: <523356.r4350791292@nixpkgs.nixlore.dev>
-In-Reply-To: <523356@nixpkgs.nixlore.dev>
-References: <523356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brscan5: fix pkg and nixos module
+Date: Sat, 23 May 2026 13:30:38 +0000
+Message-ID: <523273.rc3292850151@nixpkgs.nixlore.dev>
+In-Reply-To: <523273.patch.90c3d4d81418@nixpkgs.nixlore.dev>
+References: <523273@nixpkgs.nixlore.dev> <523273.patch.90c3d4d81418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523356#pullrequestreview-4350791292
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523273#discussion_r3292850151
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/nixos/modules/services/hardware/sane_extra_backends/brscan5_etc_files.nix b/nixos/modules/services/hardware/sane_extra_backends/brscan5_etc_files.nix
+> @@ -58,17 +58,17 @@ stdenv.mkDerivation {
+> [...]
+>      export NIX_REDIRECTS="/etc/opt/brother/scanner/brscan5/=$TARGET_DIR/"
+> -
+>      printf '${addAllNetDev netDevices}\n'
+> -
+>      ${addAllNetDev netDevices}
+> +
+> +    mkdir -p "$out/etc/opt/brother/scanner/brscan5"
+> +    mv -T "$TARGET_DIR" "$out/etc/opt/brother/scanner/brscan5"
 
-Updates the Nixpkgs `sail` package to the latest upstream patch release (0.6.3), aligning the packaged source and Cargo dependency lock with the new tag.
-
-**Changes:**
-- Bumped `sail` version from `0.6.1` to `0.6.3`.
-- Updated `fetchFromGitHub` source hash for the new release tag.
-- Updated `cargoHash` to match the new vendored Rust dependencies.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+I don't see what this tmp juggling is doing. Was there something wrong with how it was before?
