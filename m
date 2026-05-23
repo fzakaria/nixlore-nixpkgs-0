@@ -1,78 +1,127 @@
 From: "alik" <asunnetcoglu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.picharsso: init at 2.0.1
-Date: Sat, 23 May 2026 09:55:45 +0000
-Message-ID: <523294.patch.bcdb39780253@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.nbpreview: init at 0.10.0
+Date: Sat, 23 May 2026 09:55:46 +0000
+Message-ID: <523294.patch.7a063af0b84f@nixpkgs.nixlore.dev>
 In-Reply-To: <523294@nixpkgs.nixlore.dev>
 References: <523294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523294/commits/bcdb39780253db1fbc6767a9b8c3af61fd218a08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523294/commits/7a063af0b84f8822166400ac8434b2d0f84aaeb9
 X-GitHub-Login: alikaansun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/picharsso/default.nix      | 39 +++++++++++++++++++
+ .../python-modules/nbpreview/default.nix      | 88 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/picharsso/default.nix
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nbpreview/default.nix
 
-diff --git a/pkgs/development/python-modules/picharsso/default.nix b/pkgs/development/python-modules/picharsso/default.nix
+diff --git a/pkgs/development/python-modules/nbpreview/default.nix b/pkgs/development/python-modules/nbpreview/default.nix
 new file mode 100644
-index 000000000000..4d2c5c4fca5a
+index 000000000000..eea899d994a5
 --- /dev/null
-+++ b/pkgs/development/python-modules/picharsso/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/nbpreview/default.nix
+@@ -0,0 +1,88 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  setuptools,
-+  click,
-+  numpy,
++  poetry-core,
++  pythonRelaxDepsHook,
++  rich,
++  typer,
++  nbformat,
++  pygments,
++  ipython,
++  lxml,
++  pylatexenc,
++  httpx,
++  jinja2,
++  html2text,
 +  pillow,
-+  sty,
++  picharsso,
++  validators,
++  yarl,
++  markdown-it-py,
++  mdit-py-plugins,
++  click-help-colors,
++  term-image,
 +}:
-+
 +buildPythonPackage (finalAttrs: {
-+  pname = "picharsso";
-+  version = "2.0.1";
++  pname = "nbpreview";
++  version = "0.10.0";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) pname version;
-+    hash = "sha256-602LGh/mknh00CNi7rJDb4a/m0/uAswKx2not2HBJ28=";
++    hash = "sha256-YUTywDFf/2+D57pSaUnTcggKx3hTzCTJhRSaBO9eWao=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
 +
 +  propagatedBuildInputs = [
-+    click
-+    numpy
++    rich
++    typer
++    nbformat
++    pygments
++    ipython
++    lxml
++    pylatexenc
++    httpx
++    jinja2
++    html2text
 +    pillow
-+    sty
++    picharsso
++    validators
++    yarl
++    markdown-it-py
++    mdit-py-plugins
++    click-help-colors
++    term-image
 +  ];
++
++  pythonRelaxDeps = [
++    "pillow"
++    "markdown-it-py"
++    "typer"
++    "types-click"
++  ];
++
++  postPatch = ''
++    sed -i '/types-click/d' pyproject.toml
++  '';
 +
 +  doCheck = false;
 +
-+  meta = with lib; {
-+    description = "A utility for converting images to text art";
-+    homepage = "https://github.com/kelvindecosta/picharsso";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ alikaansun ];
++  meta = {
++    description = "A terminal viewer for Jupyter notebooks";
++    longDescription = ''
++      nbpreview renders Jupyter notebooks in your terminal.
++      It's like cat for .ipynb files — syntax-highlighted code cells,
++      rendered markdown, images, LaTeX, DataFrames, and more.
++    '';
++    homepage = "https://github.com/paw-lu/nbpreview";
++    changelog = "https://github.com/paw-lu/nbpreview/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ alikaansun ];
++    mainProgram = "nbpreview";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3d6d24c2dc04..1a8a55098f63 100644
+index 1a8a55098f63..beb11e8174da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13234,6 +13234,8 @@ self: super: with self; {
+@@ -11591,6 +11591,8 @@ self: super: with self; {
  
-   piccolo-theme = callPackage ../development/python-modules/piccolo-theme { };
+   nbmake = callPackage ../development/python-modules/nbmake { };
  
-+  picharsso = callPackage ../development/python-modules/picharsso { };
++  nbpreview = callPackage ../development/python-modules/nbpreview { };
 +
-   pick = callPackage ../development/python-modules/pick { };
+   nbsmoke = callPackage ../development/python-modules/nbsmoke { };
  
-   pickleshare = callPackage ../development/python-modules/pickleshare { };
+   nbsphinx = callPackage ../development/python-modules/nbsphinx { };
