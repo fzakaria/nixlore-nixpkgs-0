@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cadwyn: 6.2.0 -> 6.2.2
-Date: Sat, 23 May 2026 11:11:31 +0000
-Message-ID: <523315.patch.1d6a51916f0d@nixpkgs.nixlore.dev>
-In-Reply-To: <523315@nixpkgs.nixlore.dev>
-References: <523315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.11.2 -> 1.12.2
+Date: Sat, 23 May 2026 11:12:19 +0000
+Message-ID: <523208.c4525137460@nixpkgs.nixlore.dev>
+In-Reply-To: <523208@nixpkgs.nixlore.dev>
+References: <523208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523315/commits/1d6a51916f0db54362607477e9d678abac5cf203
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523208#issuecomment-4525137460
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cadwyn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cadwyn/default.nix b/pkgs/development/python-modules/cadwyn/default.nix
-index 48146c35e02f..05b665315500 100644
---- a/pkgs/development/python-modules/cadwyn/default.nix
-+++ b/pkgs/development/python-modules/cadwyn/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cadwyn";
--  version = "6.2.0";
-+  version = "6.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zmievsa";
-     repo = "cadwyn";
-     tag = finalAttrs.version;
--    hash = "sha256-vkW3ZSIRuIDVQCHMsZrBEs+VBW55kn0dE2nMXqL5XmU=";
-+    hash = "sha256-IM/7IF3zQHaJWlMmG3el9x4/BOFTXYUmJq4gRLP4gVs=";
-   };
- 
-   disabled = pythonAtLeast "3.14";
+Since upstream makes a security bug claim, I think we should treat it as one.
