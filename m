@@ -1,51 +1,51 @@
 From: "cbrxyz" <cbrxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byobu: 6.13 -> 6.15
-Date: Sat, 23 May 2026 18:47:49 +0000
-Message-ID: <523438.c4526243570@nixpkgs.nixlore.dev>
-In-Reply-To: <523438@nixpkgs.nixlore.dev>
-References: <523438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caffeine-ng: 4.2.0 -> 4.3.2
+Date: Sat, 23 May 2026 18:49:39 +0000
+Message-ID: <523441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523438#issuecomment-4526243570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523441
 X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tag: https://codeberg.org/WhyNotHugo/caffeine-ng/releases/tag/v4.3.2
+Diff: https://codeberg.org/WhyNotHugo/caffeine-ng/compare/v4.2.0...v4.3.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 523438`
-Commit: [`2ef6bfb8de5bee9bc4dd11b9e5710d63de49c079`](https://github.com/NixOS/nixpkgs/commit/2ef6bfb8de5bee9bc4dd11b9e5710d63de49c079) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ef6bfb8de5bee9bc4dd11b9e5710d63de49c079..pull/523438/head))
-Merge: [`1acdeabbed28ad3632715cfc24116f2891502ad8`](https://github.com/NixOS/nixpkgs/commit/1acdeabbed28ad3632715cfc24116f2891502ad8)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/cbrxyz/nixpkgs-review-gha/actions/runs/26340423373
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- byobu
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- byobu
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- byobu
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- byobu
+GitHub: https://github.com/NixOS/nixpkgs/pull/523441
+base-commit: f9188aa83c426496b2471fe23c000033e189f26a
