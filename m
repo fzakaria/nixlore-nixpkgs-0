@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_net: 0.20.2 -> 0.20.3
-Date: Sat, 23 May 2026 13:49:13 +0000
-Message-ID: <523364.patch.a82f26a2cd84@nixpkgs.nixlore.dev>
-In-Reply-To: <523364@nixpkgs.nixlore.dev>
-References: <523364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: 0.15.11 -> 0.16.0
+Date: Sat, 23 May 2026 13:49:42 +0000
+Message-ID: <523353.closed.1779544182@nixpkgs.nixlore.dev>
+In-Reply-To: <523353@nixpkgs.nixlore.dev>
+References: <523353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523364/commits/a82f26a2cd84dec124a9008994af7b9450f6f536
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523353
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_net.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-index 9cd8c3925dfe..364bace2d7dc 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_net.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg_net";
--  version = "0.20.2";
-+  version = "0.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "pg_net";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8xhk3WPONVjB2JIIRDBJP9fmtlMx0ld2t9GFYIzTYyQ=";
-+    hash = "sha256-uOy/ESRKXngAyDTLHEQ81ZxZCfdtqoP9OxsqzyQJdEY=";
-   };
- 
-   buildInputs = [ curl ];
+Closed without merging.
