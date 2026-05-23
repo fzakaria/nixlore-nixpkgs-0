@@ -1,38 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] openrct2: 0.5.0 -> 0.5.1
-Date: Sat, 23 May 2026 23:02:04 +0000
-Message-ID: <523480.patch.5fca87544f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] filebrowser: 2.63.3 -> 2.63.5
+Date: Sat, 23 May 2026 23:02:05 +0000
+Message-ID: <523480.patch.98eb541c2695@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/5fca87544f4c4b695e4b9114496ed7191f3d374a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/98eb541c26953fcfec2a18bcaba2fd0d549b3e5a
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openrct2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fi/filebrowser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
-index 5d404ea33877..53d351df43f7 100644
---- a/pkgs/by-name/op/openrct2/package.nix
-+++ b/pkgs/by-name/op/openrct2/package.nix
-@@ -64,13 +64,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openrct2";
--  version = "0.5.0";
-+  version = "0.5.1";
+diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
+index 24bc2247e3bc..d44983cc8e8a 100644
+--- a/pkgs/by-name/fi/filebrowser/package.nix
++++ b/pkgs/by-name/fi/filebrowser/package.nix
+@@ -12,13 +12,13 @@
+ }:
+ 
+ let
+-  version = "2.63.3";
++  version = "2.63.5";
  
    src = fetchFromGitHub {
-     owner = "OpenRCT2";
-     repo = "OpenRCT2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sGdtiEUmZux6FCXuxefRulfIEO8FY7wYfIBOhdSYtF8=";
-+    hash = "sha256-5GPepF013XhymzlgfYjlB/XPE2/w18/kv3IDgJ4vPuY=";
+     owner = "filebrowser";
+     repo = "filebrowser";
+     rev = "v${version}";
+-    hash = "sha256-v3cC8opClvt91MqUIKNZdvCv0hPeCvWPi0IlOMHlWbQ=";
++    hash = "sha256-/X/TztbZDC1hkRL97jkm6Ak8QmKFDMycekLl6NVPS0k=";
    };
  
-   nativeBuildInputs = [
+   frontend = buildNpmPackage rec {
+@@ -41,7 +41,7 @@ let
+         ;
+       fetcherVersion = 3;
+       pnpm = pnpm_10;
+-      hash = "sha256-g8BWDEymQNOkLYBws0ii4iLnpjB7X4EQl0OzR3GXeq0=";
++      hash = "sha256-UwTA7Eogp2GrvmXDbdfGBTJS3DuOTJ42e6fHlQxSHoA=";
+     };
+ 
+     installPhase = ''
