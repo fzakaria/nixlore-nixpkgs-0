@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.aiodns: 4.0.3 -> 4.0.4
-Date: Sat, 23 May 2026 17:11:39 +0000
-Message-ID: <523413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiodns: 4.0.3 -> 4.0.4
+Date: Sat, 23 May 2026 17:11:40 +0000
+Message-ID: <523413.patch.10cf133bbf1f@nixpkgs.nixlore.dev>
+In-Reply-To: <523413@nixpkgs.nixlore.dev>
+References: <523413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523413/commits/10cf133bbf1f994932c9544c80c0efd62be8203e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #523102.
+Diff: https://github.com/saghul/aiodns/compare/v4.0.3...v4.0.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/saghul/aiodns/releases/tag/v4.0.4
+(cherry picked from commit a53c6a389758b5517c67c2481d49656191a20880)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523413
-base-commit: f29396cdda706047be141714af07aee24323f523
+ pkgs/development/python-modules/aiodns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
+index 1a147d54fa04..21251500362e 100644
+--- a/pkgs/development/python-modules/aiodns/default.nix
++++ b/pkgs/development/python-modules/aiodns/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiodns";
+-  version = "4.0.3";
++  version = "4.0.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "saghul";
+     repo = "aiodns";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-a26n8n/nxq/LxgPCQJNFjU4yVSCL7YK1lBkiDdVDo2w=";
++    hash = "sha256-TLiiSRhZaEbHeyrQPk8uvj10VEttRanYEgkBy7DxH4Y=";
+   };
+ 
+   build-system = [ setuptools ];
