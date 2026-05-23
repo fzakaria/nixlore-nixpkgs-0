@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.90.122 -> 1.90.124
-Date: Sat, 23 May 2026 04:15:20 +0000
-Message-ID: <522331.merged.1779509720@nixpkgs.nixlore.dev>
-In-Reply-To: <522331@nixpkgs.nixlore.dev>
-References: <522331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2026.40.0 -> 2026.42.0
+Date: Sat, 23 May 2026 04:16:53 +0000
+Message-ID: <522412.merged.1779509813@nixpkgs.nixlore.dev>
+In-Reply-To: <522412@nixpkgs.nixlore.dev>
+References: <522412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522412
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7bbd8c017160703912e780199fbc0834a43b2b2.
+Merged into master as be5b12efcb849e7382497e3c948c14d47515f806.
