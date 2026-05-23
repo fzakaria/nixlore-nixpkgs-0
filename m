@@ -1,15 +1,15 @@
-From: "apetrovic6" <apetrovic6@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapina-cli: Init at 0.11.0
-Date: Sat, 23 May 2026 17:23:30 +0000
-Message-ID: <512111.closed.1779557010@nixpkgs.nixlore.dev>
-In-Reply-To: <512111@nixpkgs.nixlore.dev>
-References: <512111@nixpkgs.nixlore.dev>
+Subject: Re: Potential buffer under-read in ungetwc
+Date: Sat, 23 May 2026 21:29:23 +0000
+Message-ID: <512406.c4526573286@nixpkgs.nixlore.dev>
+In-Reply-To: <512406@nixpkgs.nixlore.dev>
+References: <512406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512111
-X-GitHub-Login: apetrovic6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512406#issuecomment-4526573286
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/523468 for 26.05
