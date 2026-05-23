@@ -1,15 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "elisaado" <elisaado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicadAddons.kikit, kicadAddons.kikit-library: fix unreproducability
-Date: Sat, 23 May 2026 20:30:32 +0000
-Message-ID: <521300.c4526455840@nixpkgs.nixlore.dev>
-In-Reply-To: <521300@nixpkgs.nixlore.dev>
-References: <521300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazaar: 0.7.15 -> 0.8.1
+Date: Sat, 23 May 2026 20:32:00 +0000
+Message-ID: <521112.r4351401864@nixpkgs.nixlore.dev>
+In-Reply-To: <521112@nixpkgs.nixlore.dev>
+References: <521112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521300#issuecomment-4526455840
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521112#pullrequestreview-4351401864
+X-GitHub-Login: elisaado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: elisaado <elisaado@users.noreply.github.com>
