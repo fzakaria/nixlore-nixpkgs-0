@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 5.5.1 -> 5.12.0
-Date: Sat, 23 May 2026 16:33:30 +0000
-Message-ID: <520217.closed.1779554010@nixpkgs.nixlore.dev>
-In-Reply-To: <520217@nixpkgs.nixlore.dev>
-References: <520217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autopush-rs: init at 1.81.3
+Date: Sat, 23 May 2026 16:56:25 +0000
+Message-ID: <520214.rc3293190599@nixpkgs.nixlore.dev>
+In-Reply-To: <520214.rc3269426765@nixpkgs.nixlore.dev>
+References: <520214@nixpkgs.nixlore.dev> <520214.rc3269426765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520217
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520214#discussion_r3293190599
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/au/autopush-rs/package.nix b/pkgs/by-name/au/autopush-rs/package.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +
+> +  env = {
+> +    #needed for bingen to find libc
+> +    BINDGEN_EXTRA_CLANG_ARGS = "-I${stdenv.cc.libc.dev}/include";
+> +    CMAKE_POLICY_VERSION_MINIMUM = "3.5";
+> +  };
+> +
+> +  #check build fails
+
+:/ sad
