@@ -1,15 +1,16 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wordpress: add new release, drop unmaintained version, upgrade packages
-Date: Sat, 23 May 2026 17:00:38 +0000
-Message-ID: <523127.reopened.1779555638@nixpkgs.nixlore.dev>
-In-Reply-To: <523127@nixpkgs.nixlore.dev>
-References: <523127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: 8.7 -> 8.8
+Date: Sat, 23 May 2026 17:08:30 +0000
+Message-ID: <523206.c4526029288@nixpkgs.nixlore.dev>
+In-Reply-To: <523206@nixpkgs.nixlore.dev>
+References: <523206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523127
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523206#issuecomment-4526029288
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+All failed builds on darwin were failing before, the change for this new version is minimal
+@NixOS/nixpkgs-merge-bot merge
