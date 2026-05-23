@@ -1,30 +1,27 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ty: add ddogfoodd to maintainers
-Date: Sat, 23 May 2026 09:27:30 +0000
-Message-ID: <523288.patch.61542c96d144@nixpkgs.nixlore.dev>
-In-Reply-To: <523288@nixpkgs.nixlore.dev>
-References: <523288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-cli: init at 1.0.2
+Date: Sat, 23 May 2026 09:29:48 +0000
+Message-ID: <523246.rc3292527184@nixpkgs.nixlore.dev>
+In-Reply-To: <523246.patch.f123c32d53be@nixpkgs.nixlore.dev>
+References: <523246@nixpkgs.nixlore.dev> <523246.patch.f123c32d53be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523288/commits/61542c96d144e59669ec2c909bc08ed308bb4a38
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523246#discussion_r3292527184
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/ty/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    inherit (source) url hash;
+> +  };
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  nativeBuildInputs = [ makeWrapper ] ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
+> +  buildInputs = lib.optionals stdenv.isLinux [ libsecret ];
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 6433db1b5d0d..8b1c65bf1be6 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -101,6 +101,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     mainProgram = "ty";
-     maintainers = with lib.maintainers; [
-       bengsparks
-+      ddogfoodd
-       figsoda
-       GaetanLepage
-     ];
+I don't think this library gets linked
