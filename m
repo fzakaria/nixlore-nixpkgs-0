@@ -1,47 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bark-server: 2.3.4 -> 2.3.5
-Date: Sat, 23 May 2026 04:39:37 +0000
-Message-ID: <523234.patch.0a4b21c747c2@nixpkgs.nixlore.dev>
-In-Reply-To: <523234@nixpkgs.nixlore.dev>
-References: <523234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher: fix aarch64-linux build
+Date: Sat, 23 May 2026 04:44:02 +0000
+Message-ID: <523233.c4524185219@nixpkgs.nixlore.dev>
+In-Reply-To: <523233@nixpkgs.nixlore.dev>
+References: <523233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523234/commits/0a4b21c747c259de727cec2543ef412c18c026ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523233#issuecomment-4524185219
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bark-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/bark-server/package.nix b/pkgs/by-name/ba/bark-server/package.nix
-index 7fb34848a4f4..1bd83a305a2f 100644
---- a/pkgs/by-name/ba/bark-server/package.nix
-+++ b/pkgs/by-name/ba/bark-server/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bark-server";
--  version = "2.3.4";
-+  version = "2.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "Finb";
-     repo = "bark-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ANOGAzm+25WUoRMGE5b70uKE4EhlGkuC4QWvpa2K7Uo=";
-+    hash = "sha256-s02nLAlKO5SGX0Nx5z/5fZBf6R0kkY4IofbGW8ica50=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-yStMk1U6FmF2Ldqnm5HKsu6Pn3xjm5pGLMWAGyYxb2c=";
-+  vendorHash = "sha256-+WyTKyWVzJAgCQ6bXbOjrJUZkw5XVrvAdgALL2eXU64=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523233`
+Commit: [`9c081c4653f7e40dd30ba88fa898891100223c36`](https://github.com/NixOS/nixpkgs/commit/9c081c4653f7e40dd30ba88fa898891100223c36) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c081c4653f7e40dd30ba88fa898891100223c36..pull/523233/head))
+Merge: [`308f640bae41a39f7a4a23f5db65f9dc326542e8`](https://github.com/NixOS/nixpkgs/commit/308f640bae41a39f7a4a23f5db65f9dc326542e8)
+
+Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/26323640189
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atlauncher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atlauncher
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
