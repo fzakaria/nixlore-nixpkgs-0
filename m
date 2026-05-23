@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] pocketbase: 0.38.0 -> 0.38.2
-Date: Sat, 23 May 2026 23:01:00 +0000
-Message-ID: <523480.patch.c72f24e355f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.unicurses: modernize and migrate to pyproject
+Date: Sat, 23 May 2026 23:01:01 +0000
+Message-ID: <523480.patch.c4f962bd1d67@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/c72f24e355f7a801672db7e9aa877db8e447a572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/c4f962bd1d672acf8c9aa22ddb7391cd5b484ac5
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pocketbase/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/unicurses/default.nix           | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
-index dab8e823c60d..74032329b167 100644
---- a/pkgs/by-name/po/pocketbase/package.nix
-+++ b/pkgs/by-name/po/pocketbase/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/unicurses/default.nix b/pkgs/development/python-modules/unicurses/default.nix
+index 0e1a767d42d6..261e219ced90 100644
+--- a/pkgs/development/python-modules/unicurses/default.nix
++++ b/pkgs/development/python-modules/unicurses/default.nix
+@@ -4,20 +4,23 @@
+   fetchPypi,
+   ncurses,
+   x256,
++  setuptools,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "pocketbase";
--  version = "0.38.0";
-+  version = "0.38.2";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "unicurses";
+   version = "3.1.2";
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = "pocketbase";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nN3yqf/CKHBTp0Dg31R1g8ZNXpinFfpkKsqYbt8EK5o=";
-+    hash = "sha256-p2cyZ1g5F2sIkhoXVPvDvy67gIJl57mX4dn5dH+E3kI=";
+   src = fetchPypi {
+-    inherit version;
++    inherit (finalAttrs) version;
+     pname = "Uni-Curses";
+     hash = "sha256-M4mjdmy2NSf5KiTVYznPy86bVgZB5u1vDi6GIH1Frc4=";
    };
  
--  vendorHash = "sha256-8YtDQLeStdUb6HXX/KEifDHiX//9cH7XCBu2LtHrCQM=";
-+  vendorHash = "sha256-TrcCWMZx9rVathC4nSLQB72SlF6pQIX1+SseSbx6UDU=";
+-  propagatedBuildInputs = [ x256 ];
++  build-system = [ setuptools ];
++
++  dependencies = [ x256 ];
  
-   # This is the released subpackage from upstream repo
-   subPackages = [ "examples/base" ];
+   # Necessary because ctypes.util.find_library does not find the ncurses libraries
+   postPatch = ''
+@@ -31,7 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Unified Curses Wrapper for Python";
+     homepage = "https://github.com/unicurses/unicurses";
++    changelog = "https://github.com/unicurses/unicurses/blob/v.${finalAttrs.version}/changelog.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ michaelBelsanti ];
+   };
+-}
++})
