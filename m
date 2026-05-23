@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netron: 8.8.2 -> 9.0.8
-Date: Sat, 23 May 2026 11:40:26 +0000
-Message-ID: <522149.merged.1779536426@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 11:41:09 +0000
+Message-ID: <522149.c4525198438@nixpkgs.nixlore.dev>
 In-Reply-To: <522149@nixpkgs.nixlore.dev>
 References: <522149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522149
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522149#issuecomment-4525198438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcdcdc34dcfb45aa2e207043a1015eaf70911ae8.
+Successfully created backport PR for `release-25.11`:
+- #523324
