@@ -1,27 +1,30 @@
-From: "loganphinney" <loganphinney@users.noreply.github.com>
+From: "pope" <pope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-signing-helper: 1.7.3 -> 1.8.3
-Date: Sat, 23 May 2026 19:17:06 +0000
-Message-ID: <523446.c4526303907@nixpkgs.nixlore.dev>
-In-Reply-To: <523446@nixpkgs.nixlore.dev>
-References: <523446@nixpkgs.nixlore.dev>
+Subject: Re: steam: setuid use of bubblewrap is not supported in this build
+Date: Sat, 23 May 2026 19:22:55 +0000
+Message-ID: <523200.c4526315438@nixpkgs.nixlore.dev>
+In-Reply-To: <523200@nixpkgs.nixlore.dev>
+References: <523200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523446#issuecomment-4526303907
-X-GitHub-Login: loganphinney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523200#issuecomment-4526315438
+X-GitHub-Login: pope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@mguerrajordao I was able to get this to work locally with a nix overlay.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+nixpkgs.overlays [
+  (_final: prev: let
+    stable = import self.inputs.nixpkgs-stable {
+      inherit (prev.stdenv.hostPlatform) system;
+      config.allowUnfree = true;
+    };
+    in {
+     inherit (stable) bubblewrap;
+    })
+];
+```
 
-Command: `nixpkgs-review pr 523446`
-Commit: `f31cca0a4d729f8db9a7338908a1edf64e62835c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- aws-signing-helper
+I'm using nix flakes and that's where the inputs comes from and steam runs for me.
