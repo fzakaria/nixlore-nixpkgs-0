@@ -1,19 +1,34 @@
-From: "elisaado" <elisaado@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: 0.7.15 -> 0.8.1
-Date: Sat, 23 May 2026 20:32:00 +0000
-Message-ID: <521112.r4351401864@nixpkgs.nixlore.dev>
-In-Reply-To: <521112@nixpkgs.nixlore.dev>
-References: <521112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicadAddons.kikit, kicadAddons.kikit-library: fix unreproducability
+Date: Sat, 23 May 2026 20:33:48 +0000
+Message-ID: <521300.c4526462724@nixpkgs.nixlore.dev>
+In-Reply-To: <521300@nixpkgs.nixlore.dev>
+References: <521300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521112#pullrequestreview-4351401864
-X-GitHub-Login: elisaado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521300#issuecomment-4526462724
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@eljamm wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: eljamm is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: elisaado <elisaado@users.noreply.github.com>
+> [!TIP]
+> Maintainers eligible to merge are:
+> - korken89
+> - ryand56
+
+:x: Pull Request could not be merged (#305350)
