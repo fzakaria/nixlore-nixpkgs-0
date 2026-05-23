@@ -1,35 +1,31 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] tests.texlive.texdoc: use withDocs to add the doc containers
-Date: Sat, 23 May 2026 23:01:22 +0000
-Message-ID: <523480.patch.96c9b622de66@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] texlive.withPackages: enable strictDeps
+Date: Sat, 23 May 2026 23:01:23 +0000
+Message-ID: <523480.patch.d40578e2b169@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/96c9b622de66e64771a019373d6afffa8b6a9a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/d40578e2b169e5396f7a2d8dfd8c458f90382c5e
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/texlive/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/build-tex-env.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index 36a5dbb9b8a6..052bfa5e6636 100644
---- a/pkgs/test/texlive/default.nix
-+++ b/pkgs/test/texlive/default.nix
-@@ -239,11 +239,7 @@ rec {
-     runCommand "texlive-test-texdoc"
-       {
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+index 35fcf111a44a..d6cd085286dd 100644
+--- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
++++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+@@ -474,6 +474,8 @@ lib.fix (
+           builtins.attrValues nonEnvOutputs
+         );
+ 
++        strictDeps = true;
++
          nativeBuildInputs = [
--          (texlive.withPackages (ps: [
--            ps.luatex
--            ps.texdoc
--            ps.texdoc.texdoc
--          ]))
-+          ((texlive.withPackages (ps: [ ps.texdoc ])).overrideAttrs { withDocs = true; })
-         ];
-       }
-       ''
+           makeWrapper
+           libfaketime
