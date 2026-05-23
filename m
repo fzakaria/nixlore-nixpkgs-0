@@ -1,33 +1,17 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdb: fix mainProgram for cross
-Date: Sat, 23 May 2026 09:17:06 +0000
-Message-ID: <523286.patch.3e2c7006a7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <523286@nixpkgs.nixlore.dev>
-References: <523286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mupen64plus: 0-unstable-2026-05-12 -> 0-unstable-2026-05-20
+Date: Sat, 23 May 2026 09:17:10 +0000
+Message-ID: <523193.r4350340627@nixpkgs.nixlore.dev>
+In-Reply-To: <523193@nixpkgs.nixlore.dev>
+References: <523193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523286/commits/3e2c7006a7edfe626e74542cf70c1f4bfa14f89d
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523193#pullrequestreview-4350340627
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the versionCheckHook, allowing
-us to build for non-native target arches.
----
- pkgs/by-name/gd/gdb/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
-index fdc6c275d733..95769211d8c2 100644
---- a/pkgs/by-name/gd/gdb/package.nix
-+++ b/pkgs/by-name/gd/gdb/package.nix
-@@ -231,7 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "GNU Project debugger";
--    mainProgram = "gdb";
-+    mainProgram = "${targetPrefix}gdb";
-     longDescription = ''
-       GDB, the GNU Project debugger, allows you to see what is going
-       on `inside' another program while it executes -- or what another
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
