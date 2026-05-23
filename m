@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mocha: 11.7.5 -> 11.7.6
-Date: Sat, 23 May 2026 15:27:17 +0000
-Message-ID: <523392.patch.36ebe4a3f6f4@nixpkgs.nixlore.dev>
-In-Reply-To: <523392@nixpkgs.nixlore.dev>
-References: <523392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xbase: unbreak
+Date: Sat, 23 May 2026 15:29:52 +0000
+Message-ID: <523385.c4525806628@nixpkgs.nixlore.dev>
+In-Reply-To: <523385@nixpkgs.nixlore.dev>
+References: <523385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523392/commits/36ebe4a3f6f4915e2c1a8301a975493ca9bc7168
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523385#issuecomment-4525806628
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mocha/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mocha/package.nix b/pkgs/by-name/mo/mocha/package.nix
-index b6fc8c731bb6..04dcea632516 100644
---- a/pkgs/by-name/mo/mocha/package.nix
-+++ b/pkgs/by-name/mo/mocha/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "mocha";
--  version = "11.7.5";
-+  version = "11.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "mochajs";
-     repo = "mocha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Bk/yF3z/DZ4h9mj1a/EG5ofC6/CIpLd81iQ1w7XkZ0A=";
-+    hash = "sha256-pY6LYMitbhOfjNf00UuUbLgdZii7Nr/8/SlBgM5pYMI=";
-   };
- 
--  npmDepsHash = "sha256-dcq6P4BB6w7GGMzW2GfF8AzDnqPV/BS5nz+dxVjnc3o=";
-+  npmDepsHash = "sha256-1uisNcDlv/EY+Mq24rM7BgA8GREKKvxX/gHt8dHlX2Q=";
- 
-   postInstall = ''
-     # Installed only for backwards compat, but should just be removed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523385`
+Commit: [`51a053ffb9c243cad09d01b0bf4af77a4a3fec00`](https://github.com/NixOS/nixpkgs/commit/51a053ffb9c243cad09d01b0bf4af77a4a3fec00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51a053ffb9c243cad09d01b0bf4af77a4a3fec00..pull/523385/head))
+Merge: [`c51c73e028f423fbfbd6f9ce5e12b5e389301c75`](https://github.com/NixOS/nixpkgs/commit/c51c73e028f423fbfbd6f9ce5e12b5e389301c75)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26336513652
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523385-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/s670y4qhfbcycpp8yh8ng30drqg96z4f-xbase-3.1.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523385-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/29xwk73rsmihk5l1qwyxrr1rcjpg6q9m-xbase-3.1.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xbase
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xbase
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
