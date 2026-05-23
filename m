@@ -1,62 +1,42 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] texlive.withPackages: replace force-output.sh with preHook
-Date: Sat, 23 May 2026 23:01:25 +0000
-Message-ID: <523480.patch.c8b654046921@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.rnginline: disable test_file_url_roundtrip on python 3.14+
+Date: Sat, 23 May 2026 23:01:26 +0000
+Message-ID: <523480.patch.924237ac6626@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/c8b6540469215daba507457cbdf48f114b8ceb26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523480/commits/924237ac6626796d2ec66281f3a83beeec7f9590
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/typesetting/tex/texlive/build-tex-env.nix | 13 ++++++-------
- pkgs/tools/typesetting/tex/texlive/default.nix      |  1 -
- 2 files changed, 6 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/rnginline/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-index 7c5e870dfdcd..17d31e0303e7 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-@@ -10,7 +10,6 @@
-   makeFontsConf,
-   makeWrapper,
-   runCommand,
--  writeShellScript,
-   toTLPkgSets,
-   perl,
+diff --git a/pkgs/development/python-modules/rnginline/default.nix b/pkgs/development/python-modules/rnginline/default.nix
+index 2903291088b6..670e068e22b6 100644
+--- a/pkgs/development/python-modules/rnginline/default.nix
++++ b/pkgs/development/python-modules/rnginline/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchPypi,
+   buildPythonPackage,
++  pythonAtLeast,
+   poetry-core,
+   lxml,
+   docopt-ng,
+@@ -43,6 +44,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-@@ -279,12 +278,12 @@ lib.fix (
-           );
-           derivationArgs = {
-             outputs = [ outName ];
--            nativeBuildInputs = [
--              # force the output to be ${outName} or nix-env will not work
--              (writeShellScript "force-output.sh" ''
--                export out="''${${outName}-}"
--              '')
--            ];
++  disabledTests = lib.optionals (pythonAtLeast "3.14") [
++    # pathname2url now emits RFC 1738 authority-prefixed file URLs for absolute paths
++    "test_file_url_roundtrip"
++  ];
 +
-+            # force the output to be ${outName} or nix-env will not work
-+            preHook = ''
-+              export out="''${${outName}}"
-+            '';
-+
-             inherit meta passthru;
-           };
-         }
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 9e1cd3913fa3..5f486f608e2a 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -243,7 +243,6 @@ let
-       makeFontsConf
-       makeWrapper
-       runCommand
--      writeShellScript
-       toTLPkgSets
-       perl
-       coreutils
+   pythonImportsCheck = [ "rnginline" ];
+ 
+   meta = {
