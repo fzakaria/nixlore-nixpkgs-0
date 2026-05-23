@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.4.14 -> 1.5.1
-Date: Sat, 23 May 2026 17:49:31 +0000
-Message-ID: <523383.r4351221143@nixpkgs.nixlore.dev>
-In-Reply-To: <523383@nixpkgs.nixlore.dev>
-References: <523383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/python: drop natsukium
+Date: Sat, 23 May 2026 17:50:31 +0000
+Message-ID: <523402.r4351222611@nixpkgs.nixlore.dev>
+In-Reply-To: <523402@nixpkgs.nixlore.dev>
+References: <523402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523383#pullrequestreview-4351221143
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523402#pullrequestreview-4351222611
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
