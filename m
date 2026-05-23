@@ -1,15 +1,15 @@
-From: "JamesGallicchio" <JamesGallicchio@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: 4.14 -> 4.15.1
-Date: Sat, 23 May 2026 08:37:10 +0000
-Message-ID: <518294.c4524848207@nixpkgs.nixlore.dev>
-In-Reply-To: <518294@nixpkgs.nixlore.dev>
-References: <518294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-2048: 3.38.2 -> 50.2
+Date: Sat, 23 May 2026 09:24:18 +0000
+Message-ID: <518206.merged.1779528258@nixpkgs.nixlore.dev>
+In-Reply-To: <518206@nixpkgs.nixlore.dev>
+References: <518206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518294#issuecomment-4524848207
-X-GitHub-Login: JamesGallicchio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518206
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The diff looks normal to me, and I've tested the new package (it seems to work as expected). I'd appreciate this getting merged, if one of the maintainers has a moment to review. Thank you!! :smile:
+Merged into master as 3649ade32e6aac75eda6f6935c7cd060ba1f4751.
