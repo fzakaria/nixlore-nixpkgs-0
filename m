@@ -1,15 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sngrep: 1.8.2 -> 1.8.3
-Date: Sat, 23 May 2026 17:55:44 +0000
-Message-ID: <519883.merged.1779558944@nixpkgs.nixlore.dev>
-In-Reply-To: <519883@nixpkgs.nixlore.dev>
-References: <519883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa-demos: split out essential utilities as mesa-utils
+Date: Sat, 23 May 2026 19:56:24 +0000
+Message-ID: <519946.rc3293409953@nixpkgs.nixlore.dev>
+In-Reply-To: <519946.rc3237985848@nixpkgs.nixlore.dev>
+References: <519946@nixpkgs.nixlore.dev> <519946.rc3237985848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519883
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519946#discussion_r3293409953
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f0ce6ba35a6038dd220df1eacac83201f416591.
+> diff --git a/pkgs/by-name/me/mesa-utils/package.nix b/pkgs/by-name/me/mesa-utils/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +stdenvNoCC.mkDerivation {
+> +  pname = "mesa-utils";
+> +  inherit (mesa-demos) version;
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  nativeBuildInputs = [ lndir ];
+
+
+You could've targeted `staging-next` while waiting for the merge into master.
+
+But it _is_ on master now.
