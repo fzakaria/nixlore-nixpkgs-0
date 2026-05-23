@@ -1,15 +1,15 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.41.0 -> 0.42.0
-Date: Sat, 23 May 2026 20:02:58 +0000
-Message-ID: <523171.merged.1779566578@nixpkgs.nixlore.dev>
-In-Reply-To: <523171@nixpkgs.nixlore.dev>
-References: <523171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.29.0 -> 1.29.1
+Date: Sat, 23 May 2026 20:05:50 +0000
+Message-ID: <523169.merged.1779566750@nixpkgs.nixlore.dev>
+In-Reply-To: <523169@nixpkgs.nixlore.dev>
+References: <523169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523169
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74312ffae3b914a9b0ad5223dea1490d959f29b5.
+Merged into master as 424c05397a1d9fca813cfe375850484484cf6e3d.
