@@ -1,25 +1,15 @@
-From: "vytskalt" <vytskalt@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.deno
-Date: Fri, 22 May 2026 20:57:52 +0000
-Message-ID: <428155.c4522651418@nixpkgs.nixlore.dev>
-In-Reply-To: <428155@nixpkgs.nixlore.dev>
-References: <428155@nixpkgs.nixlore.dev>
+Subject: Re: Modular services tracking
+Date: Sat, 23 May 2026 11:40:55 +0000
+Message-ID: <428084.c4525197772@nixpkgs.nixlore.dev>
+In-Reply-To: <428084@nixpkgs.nixlore.dev>
+References: <428084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428155#issuecomment-4522651418
-X-GitHub-Login: vytskalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428084#issuecomment-4525197772
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still doesn't work, now with a different error:
-```
-  --- stderr
-
-  thread 'main' (3926) panicked at /build/deno-2.7.9-vendor/source-registry-0/aws-lc-sys-0.38.0/builder/cc_builder.rs:702:9:
-  COMPILER: aarch64-unknown-linux-gnu-gccARGS: ["-O0", "-ffunction-sections", "-fdata-sections", "-fPIC", "-g", "-gdwarf-4", "-fno-omit-frame-pointer", "-m64", "-Wall", "-Wextra", "/build/deno-2.7.9-vendor/source-registry-0/aws-lc-sys-0.38.0/aws-lc/tests/compiler_features_tests/memcmp_invalid_stripped_check.c", "-Wno-unused-parameter", "-o", "/build/source/target/release/build/aws-lc-sys-af957892a690ce37/out/memcmp_invalid_stripped_check"]EXECUTED: trueERROR: aarch64-unknown-linux-gnu-gcc: error: unrecognized command-line option '-m64'
-  OUTPUT: Failed to compile memcmp_invalid_stripped_check
-              
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
-```
+@state-plumber while maybe a stop-gap solution, if the underlying challenge is to make compatibility layers for NixOS services consisting of multiple sets of systemd services (each with their own `pkgs.<package>.passthru.services.<service>`), i had this [poc](https://github.com/NixOS/nixpkgs/pull/506645/changes#diff-57f141e029e6c8477e9d53ff66e4ea541bc8094f525b3480b73289bce2bb4761R177-R200) on doing that for services containing sets of systemd services - which i imagine could be extended to multiple parallel sets using a `concatMapAttrs` passing names to each kind of service.
