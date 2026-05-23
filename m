@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode: 1.15.7 -> 1.15.10
-Date: Sat, 23 May 2026 11:55:45 +0000
-Message-ID: <523270.c4525261623@nixpkgs.nixlore.dev>
-In-Reply-To: <523270@nixpkgs.nixlore.dev>
-References: <523270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atril: 1.28.4 -> 1.28.5
+Date: Sat, 23 May 2026 11:56:39 +0000
+Message-ID: <523295.merged.1779537399@nixpkgs.nixlore.dev>
+In-Reply-To: <523295@nixpkgs.nixlore.dev>
+References: <523295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523270#issuecomment-4525261623
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523295
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Merged into master as 7c5a1b92183ef9641eb055049425ff0d687cd7c4.
