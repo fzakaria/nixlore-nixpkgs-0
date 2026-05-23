@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scip-go: 0.2.5 -> 0.2.6
-Date: Sat, 23 May 2026 17:10:25 +0000
-Message-ID: <523412.patch.76d6bbaf68b7@nixpkgs.nixlore.dev>
-In-Reply-To: <523412@nixpkgs.nixlore.dev>
-References: <523412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiodns: 4.0.3 -> 4.0.4
+Date: Sat, 23 May 2026 17:11:05 +0000
+Message-ID: <523102.merged.1779556265@nixpkgs.nixlore.dev>
+In-Reply-To: <523102@nixpkgs.nixlore.dev>
+References: <523102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523412/commits/76d6bbaf68b74eeef95b608a6ccb471231fbf661
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523102
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scip-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sc/scip-go/package.nix b/pkgs/by-name/sc/scip-go/package.nix
-index 9d828bc6aa37..979d4ab95983 100644
---- a/pkgs/by-name/sc/scip-go/package.nix
-+++ b/pkgs/by-name/sc/scip-go/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "scip-go";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "sourcegraph";
-     repo = "scip-go";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XRnN130UMJtf6yHytvwYBFY1yNBda3Elk2MzwfPQ9Xo=";
-+    hash = "sha256-QtfGiMRrGHgL1VHLMX9icXkY/jv567On3xe/dYmoaQI=";
-   };
- 
-   vendorHash = "sha256-aKOjU6LhixVpMW2JUkI++jjd4eQbv3w4apBjLbfqpvw=";
+Merged into staging as 86ef4085abfeb4e5a65a85033b890ccd5f143781.
