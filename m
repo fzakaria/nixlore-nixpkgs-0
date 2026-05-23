@@ -1,52 +1,38 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-pkcs11: 1.9.2 -> 1.10.0
-Date: Sat, 23 May 2026 05:54:09 +0000
-Message-ID: <523256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-pkcs11: 1.9.2 -> 1.10.0
+Date: Sat, 23 May 2026 05:54:10 +0000
+Message-ID: <523256.patch.4b9ac442e4ce@nixpkgs.nixlore.dev>
+In-Reply-To: <523256@nixpkgs.nixlore.dev>
+References: <523256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523256/commits/4b9ac442e4ce9550095edaebf8ed1178f1856230
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tpm2-software/tpm2-pkcs11/releases/tag/1.10.0
-
-Mostly bugfixes, there's a db schema update that's not backwards compatible (but should cleanly upgrade) so not backporting to 25.11.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523256
-base-commit: b29bcec04941674b8a273933caf3f3c06773566a
+ pkgs/by-name/tp/tpm2-pkcs11/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tp/tpm2-pkcs11/package.nix b/pkgs/by-name/tp/tpm2-pkcs11/package.nix
+index 1bbe78d978b5..08cb74052dce 100644
+--- a/pkgs/by-name/tp/tpm2-pkcs11/package.nix
++++ b/pkgs/by-name/tp/tpm2-pkcs11/package.nix
+@@ -46,13 +46,13 @@ let
+ in
+ chosenStdenv.mkDerivation (finalAttrs: {
+   pname = "tpm2-pkcs11";
+-  version = "1.9.2";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tpm2-software";
+     repo = "tpm2-pkcs11";
+     tag = finalAttrs.version;
+-    hash = "sha256-o0a5MiFqLH7SuHG/BEtPVGOaDoV+kCu2l1MCHt5rWFc=";
++    hash = "sha256-89lChdkheSEC0JKMKNXN11BqjeJgt1Hdk+QxjLPY72M=";
+   };
+ 
+   # Disable Java‐based tests because of missing dependencies
