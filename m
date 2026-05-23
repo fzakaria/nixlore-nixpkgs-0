@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mupen64plus: 0-unstable-2026-05-12 -> 0-unstable-2026-05-20
-Date: Sat, 23 May 2026 09:17:10 +0000
-Message-ID: <523193.r4350340627@nixpkgs.nixlore.dev>
-In-Reply-To: <523193@nixpkgs.nixlore.dev>
-References: <523193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-cli: init at 1.0.2
+Date: Sat, 23 May 2026 09:19:07 +0000
+Message-ID: <523246.rc3292517428@nixpkgs.nixlore.dev>
+In-Reply-To: <523246.patch.f123c32d53be@nixpkgs.nixlore.dev>
+References: <523246@nixpkgs.nixlore.dev> <523246.patch.f123c32d53be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523193#pullrequestreview-4350340627
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523246#discussion_r3292517428
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  nativeBuildInputs = [ makeWrapper ] ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
+> +  buildInputs = lib.optionals stdenv.isLinux [ libsecret ];
+> +
+> +  dontBuild = true;
+> +  dontConfigure = true;
+> +
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+It would make sense to run [versionCheckHook](https://nixos.org/manual/nixpkgs/stable/#versioncheckhook) imho, it might catch missing dependencies early.
