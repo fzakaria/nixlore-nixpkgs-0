@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: fix gstreamer paths
-Date: Sat, 23 May 2026 14:25:56 +0000
-Message-ID: <497732.c4525655235@nixpkgs.nixlore.dev>
-In-Reply-To: <497732@nixpkgs.nixlore.dev>
-References: <497732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty-theme: 0-unstable-2026-02-13 -> 0-unstable-2026-05-01
+Date: Sat, 23 May 2026 20:18:06 +0000
+Message-ID: <497787.merged.1779567486@nixpkgs.nixlore.dev>
+In-Reply-To: <497787@nixpkgs.nixlore.dev>
+References: <497787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497732#issuecomment-4525655235
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497787
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this change, rather than the tolerable temporary hangs, I get a permanent hang when I switch away from a slide containing a video.  Any idea why that would be?
+Merged into master as 3d9eb178bb45d78fa61e5bf06c956269873f169e.
