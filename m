@@ -1,20 +1,15 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint.plugins.fanspeedslider: init at 0.2.3
-Date: Sat, 23 May 2026 13:38:07 +0000
-Message-ID: <523357.c4525519768@nixpkgs.nixlore.dev>
-In-Reply-To: <523357@nixpkgs.nixlore.dev>
-References: <523357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "mdbook: 0.5.2 -> 0.5.3"
+Date: Sat, 23 May 2026 13:38:39 +0000
+Message-ID: <523355.merged.1779543519@nixpkgs.nixlore.dev>
+In-Reply-To: <523355@nixpkgs.nixlore.dev>
+References: <523355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523357#issuecomment-4525519768
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523355
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523357`
-Commit: `ef142ff91d3209d479dcaf07f7c0efde44f5fc6d`
+Merged into master as 19942a940b16e7e7285e3cf58f09fa1aeb2f90cd.
