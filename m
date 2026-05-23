@@ -1,15 +1,40 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Build_failure:_winboat_=E2=80=94_Go_1.26.1_fails_to_cross-c?= =?utf-8?q?ompile_for_x86=5F64-w64-mingw32?=
-Date: Sat, 23 May 2026 11:44:53 +0000
-Message-ID: <503112.c4525214855@nixpkgs.nixlore.dev>
-In-Reply-To: <503112@nixpkgs.nixlore.dev>
-References: <503112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap-{full,minimal}: refactor to by-name
+Date: Sat, 23 May 2026 12:55:33 +0000
+Message-ID: <503373.c4525415350@nixpkgs.nixlore.dev>
+In-Reply-To: <503373@nixpkgs.nixlore.dev>
+References: <503373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503112#issuecomment-4525214855
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503373#issuecomment-4525415350
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this issue stay open to track the Go 1.26 issue?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 503373`
+Commit: [`fa071647b7a586d5878a094518e9650d15810f39`](https://github.com/NixOS/nixpkgs/commit/fa071647b7a586d5878a094518e9650d15810f39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa071647b7a586d5878a094518e9650d15810f39..pull/503373/head))
+Merge: [`883c8a188eddedd8b611d475282a4b1c6e33d136`](https://github.com/NixOS/nixpkgs/commit/883c8a188eddedd8b611d475282a4b1c6e33d136)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26333170588
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
