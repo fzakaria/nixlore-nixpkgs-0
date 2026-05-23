@@ -1,34 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicadAddons.kikit, kicadAddons.kikit-library: fix unreproducability
-Date: Sat, 23 May 2026 20:33:48 +0000
-Message-ID: <521300.c4526462724@nixpkgs.nixlore.dev>
-In-Reply-To: <521300@nixpkgs.nixlore.dev>
-References: <521300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcporter: 0.10.2 -> 0.11.1
+Date: Sat, 23 May 2026 20:34:15 +0000
+Message-ID: <521065.c4526463629@nixpkgs.nixlore.dev>
+In-Reply-To: <521065@nixpkgs.nixlore.dev>
+References: <521065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521300#issuecomment-4526462724
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521065#issuecomment-4526463629
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: eljamm is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - korken89
-> - ryand56
+Command: `nixpkgs-review pr 521065`
+Commit: `226ee6a4af79db45096a66151839aac46ba4cdce`
 
-:x: Pull Request could not be merged (#305350)
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mcporter
