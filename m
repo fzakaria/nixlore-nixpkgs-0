@@ -1,60 +1,51 @@
 From: "Cameron Brown" <me@cbrxyz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] beancount: 3.2.0 -> 3.2.3
-Date: Sat, 23 May 2026 03:55:44 +0000
-Message-ID: <523226.patch.88e9b2dfd225@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fava: 1.30.12 -> 1.30.13
+Date: Sat, 23 May 2026 03:55:45 +0000
+Message-ID: <523226.patch.4b6eccb2e67d@nixpkgs.nixlore.dev>
 In-Reply-To: <523226@nixpkgs.nixlore.dev>
 References: <523226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523226/commits/88e9b2dfd225e25c25768635baedb8cfaa553b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523226/commits/4b6eccb2e67da39f84fffec6e43c60b4d0e7887c
 X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/beancount/default.nix      | 22 +++++++------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/fava/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
-index cc2b0bafc2dc..30c70abcf82b 100644
---- a/pkgs/development/python-modules/beancount/default.nix
-+++ b/pkgs/development/python-modules/beancount/default.nix
-@@ -16,7 +16,7 @@
- }:
+diff --git a/pkgs/development/python-modules/fava/default.nix b/pkgs/development/python-modules/fava/default.nix
+index 7b70181c6588..ee8579128317 100644
+--- a/pkgs/development/python-modules/fava/default.nix
++++ b/pkgs/development/python-modules/fava/default.nix
+@@ -25,17 +25,17 @@
+ let
+   src = buildNpmPackage (finalAttrs: {
+     pname = "fava-frontend";
+-    version = "1.30.12";
++    version = "1.30.13";
  
- buildPythonPackage rec {
--  version = "3.2.0";
-+  version = "3.2.3";
-   pname = "beancount";
-   pyproject = true;
+     src = fetchFromGitHub {
+       owner = "beancount";
+       repo = "fava";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-krRkcahikP0ChTCXeS/3MBq4v+VmBLViqaYSSGYt6Mc=";
++      hash = "sha256-h4mjZIINR6RLYycGl2RFIEGuPPbJYYSg1TBGlZupCMw=";
+     };
+     sourceRoot = "${finalAttrs.src.name}/frontend";
  
-@@ -24,21 +24,15 @@ buildPythonPackage rec {
-     owner = "beancount";
-     repo = "beancount";
-     tag = version;
--    hash = "sha256-XWTgaBvB4/SONL44afvprZwJUVrkoda5XLGNxad0kec=";
-+    hash = "sha256-WM8SM2ZHphafzXHyVi4Fo9tgsClAnmLsZKZUsf2Twmg=";
+-    npmDepsHash = "sha256-kZAwvyjPZUFJffYsr5917zX+0tMyydcOzfr/TDnoJKw=";
++    npmDepsHash = "sha256-DQQISV615wZjNbvZwmF/AGJyJJIIs3iBS1tJCNPpT/o=";
+     makeCacheWritable = true;
+ 
+     preBuild = ''
+@@ -108,6 +108,7 @@ buildPythonPackage {
+     maintainers = with lib.maintainers; [
+       prince213
+       sigmanificient
++      cbrxyz
+     ];
    };
- 
--  patches = [
--    (fetchpatch2 {
--      name = "accept-date-range-error-message-from-py3.14";
--      url = "https://salsa.debian.org/python-team/packages/beancount/-/raw/debian/sid/debian/patches/0003-Accept-date-range-error-message-from-py3.14.patch";
--      hash = "sha256-wqMTGSi4Gn5VADjV4MjZhFNWB3ThUhxvLYK7sentScQ=";
--    })
--    (fetchpatch2 {
--      name = "skip-ref-count-test-with-py3.14";
--      url = "https://salsa.debian.org/python-team/packages/beancount/-/raw/debian/sid/debian/patches/0004-Skip-refcount-test-with-py3.14.patch";
--      hash = "sha256-6P9xe15WBGaWpVYB2HfGfFHLMMmGkfnDwdjdktlSNxk=";
--    })
--  ];
-+  postPatch = ''
-+    # We don't need the python binary wrappers, since we provide them via nativeBuildInputs
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "'flex-bin ; sys_platform == \"linux\" or sys_platform == \"darwin\"'," "" \
-+      --replace-fail "'bison-bin ; sys_platform == \"linux\" or sys_platform == \"darwin\"'," ""
-+  '';
- 
-   build-system = [
-     meson
+ }
