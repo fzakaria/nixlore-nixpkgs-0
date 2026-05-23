@@ -1,15 +1,15 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vrcx: 2026.02.11 -> 2026.05.03
-Date: Sat, 23 May 2026 21:48:25 +0000
-Message-ID: <523191.c4526611657@nixpkgs.nixlore.dev>
-In-Reply-To: <523191@nixpkgs.nixlore.dev>
-References: <523191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turingdb: 1.31 -> 1.32
+Date: Sat, 23 May 2026 21:48:30 +0000
+Message-ID: <523414.merged.1779572910@nixpkgs.nixlore.dev>
+In-Reply-To: <523414@nixpkgs.nixlore.dev>
+References: <523414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523191#issuecomment-4526611657
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523414
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Third time's the charm i guess
+Merged into master as 4bf4fa53e7640b8d269988100fd20e59d7422bef.
