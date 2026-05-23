@@ -1,31 +1,44 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cosmic-greeter: add cosmic icons
-Date: Sat, 23 May 2026 05:34:24 +0000
-Message-ID: <523250.patch.178a6acd19e5@nixpkgs.nixlore.dev>
-In-Reply-To: <523250@nixpkgs.nixlore.dev>
-References: <523250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-lsp: add `$OCAMLFIND_DESTDIR` to wrapper `OCAMLPATH`
+Date: Sat, 23 May 2026 05:34:28 +0000
+Message-ID: <523243.c4524289737@nixpkgs.nixlore.dev>
+In-Reply-To: <523243@nixpkgs.nixlore.dev>
+References: <523243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523250/commits/178a6acd19e528a70a356941bd92c2ce4182ea52
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523243#issuecomment-4524289737
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this icons don't show up after the recent update.
----
- nixos/modules/services/display-managers/cosmic-greeter.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/display-managers/cosmic-greeter.nix b/nixos/modules/services/display-managers/cosmic-greeter.nix
-index c908ff3e3de1..cc5df6c9ac36 100644
---- a/nixos/modules/services/display-managers/cosmic-greeter.nix
-+++ b/nixos/modules/services/display-managers/cosmic-greeter.nix
-@@ -26,6 +26,7 @@ in
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [
-       pkgs.cosmic-comp
-+      pkgs.cosmic-icons
-       cfg.package
-     ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523243`
+Commit: [`5319be66952711a42be8ad027e9b0681a122efcd`](https://github.com/NixOS/nixpkgs/commit/5319be66952711a42be8ad027e9b0681a122efcd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5319be66952711a42be8ad027e9b0681a122efcd..pull/523243/head))
+Merge: [`bb1d771458a697506a34c97356881cf3844b1a51`](https://github.com/NixOS/nixpkgs/commit/bb1d771458a697506a34c97356881cf3844b1a51)
+
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/26324156036
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coqPackages.coq-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coqPackages.coq-lsp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- coqPackages.coq-lsp
