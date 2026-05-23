@@ -1,63 +1,56 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-fibers: 1.3.1 -> 1.4.3
-Date: Sat, 23 May 2026 12:48:57 +0000
-Message-ID: <523340.c4525401009@nixpkgs.nixlore.dev>
-In-Reply-To: <523340@nixpkgs.nixlore.dev>
-References: <523340@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] texlive: merge withDocs, tlDeps updates and remove texlive.combine from the documentation
+Date: Sat, 23 May 2026 12:49:10 +0000
+Message-ID: <523350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523340#issuecomment-4525401009
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523350
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is the combination of:
+- #506700 (`.overrideAttrs { withDocs = true; }` and `texliveFullWithDocs`)
+- #502036 (make `.tlDeps` into a function, in preparation for a future `texliveUnstable`
+- removal of `texlive.combine` from the documentation (with the plan to deprecate it soon after the 26.05 release)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Both PRs were tested and approved, but they have a tiny conflict so this is the properly merged version, and the documentation was not fully updated. I'll run nixpkgs-review momentarily.
 
-Command: `nixpkgs-review pr 523340`
-Commit: [`1e5ea0a2b9a642bad16dfd500a7c50861ec96810`](https://github.com/NixOS/nixpkgs/commit/1e5ea0a2b9a642bad16dfd500a7c50861ec96810) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e5ea0a2b9a642bad16dfd500a7c50861ec96810..pull/523340/head))
-Merge: [`f5baf244daf693e568ee1de0ac3f5f6047ffb670`](https://github.com/NixOS/nixpkgs/commit/f5baf244daf693e568ee1de0ac3f5f6047ffb670)
+I know I know, this is way too close to the actual release...
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26332814123
+## Things done
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- gnu-shepherd
-- guile-fibers
-- guile-goblins
-- guile-hoot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- gnu-shepherd
-- guile-fibers
-- guile-goblins
-- guile-hoot
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- gnu-shepherd
-- guile-fibers
-- guile-goblins
-- guile-hoot
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- gnu-shepherd
-- guile-fibers
-- guile-goblins
-- guile-hoot
+GitHub: https://github.com/NixOS/nixpkgs/pull/523350
+base-commit: 55532ed09e74a950eb4bf1390cdc5e9d4549f2fb
