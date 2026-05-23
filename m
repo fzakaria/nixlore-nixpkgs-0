@@ -1,17 +1,46 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Tom Oostveen" <tomoostveen.06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-test-driver: drop unneeded qemu dep
+Subject: [PATCH 2/2] github-desktop: 3.5.8 -> 3.5.10
 Date: Sat, 23 May 2026 19:39:25 +0000
-Message-ID: <523313.r4351350631@nixpkgs.nixlore.dev>
-In-Reply-To: <523313@nixpkgs.nixlore.dev>
-References: <523313@nixpkgs.nixlore.dev>
+Message-ID: <523449.patch.e728f8675e73@nixpkgs.nixlore.dev>
+In-Reply-To: <523449@nixpkgs.nixlore.dev>
+References: <523449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523313#pullrequestreview-4351350631
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523449/commits/e728f8675e73438d1ee70aed2a64f6a3f699c089
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+---
+ pkgs/by-name/gi/github-desktop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Please target `master` instead.
+diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
+index d28c0abee563..afce9672250e 100644
+--- a/pkgs/by-name/gi/github-desktop/package.nix
++++ b/pkgs/by-name/gi/github-desktop/package.nix
+@@ -29,19 +29,19 @@
+ 
+ let
+   inherit (stdenv.hostPlatform.node) arch platform;
+-  cacheRootHash = "sha256-mR5geiPPAv+oK1efT3pMfnUT1keOxB8Ge1yiq4hLtj0=";
+-  cacheAppHash = "sha256-Th3I9IPiHXEvj3FTCg3gefClnX1jDT8EPb/FzIVpjiY=";
++  cacheRootHash = "sha256-OJDxq1Yep3swLU87YyJz7WfpPzpxo5ISukB4pIwxJBA=";
++  cacheAppHash = "sha256-DYUlLNxWn4sn7PBir/miJUoDVAQ2/nbOVGWSGN+IPxw=";
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "github-desktop";
+-  version = "3.5.8";
++  version = "3.5.10";
+ 
+   src = fetchFromGitHub {
+     owner = "desktop";
+     repo = "desktop";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-K3+YpdSheeXMRehkWy044OFO9jpzfBjWOK39uXAqrsE=";
++    hash = "sha256-AG5YiX8Jyi3ebgPSU4he2UamEdxgTjEYjezh2WkZjC8=";
+     fetchSubmodules = true;
+     postCheckout = "git -C $out rev-parse HEAD > $out/.gitrev";
+   };
