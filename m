@@ -1,23 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fence: update upstream repo
-Date: Sat, 23 May 2026 16:37:21 +0000
-Message-ID: <523390.rc3293149278@nixpkgs.nixlore.dev>
-In-Reply-To: <523390.patch.7111b53c5c9d@nixpkgs.nixlore.dev>
-References: <523390@nixpkgs.nixlore.dev> <523390.patch.7111b53c5c9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katex: pin yarn-berry nodejs to 22 to dodge rollup 2.x require.extensions break
+Date: Sat, 23 May 2026 16:37:59 +0000
+Message-ID: <523240.c4525961389@nixpkgs.nixlore.dev>
+In-Reply-To: <523240@nixpkgs.nixlore.dev>
+References: <523240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523390#discussion_r3293149278
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523240#issuecomment-4525961389
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fence/package.nix b/pkgs/by-name/fe/fence/package.nix
-> @@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
->    version = "0.1.58";
->  
->    src = fetchFromGitHub {
-> -    owner = "Use-Tusk";
-> +    owner = "jy-tan";
+## `nixpkgs-review` result
 
-omg i read "jia tan" for a second 😭
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523240`
+Commit: `b71bb0420af49b180b061daed103738a9b974e57`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- katex
+- tests.writers.bin.js
+- tests.writers.simple.js
