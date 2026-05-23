@@ -1,8 +1,8 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.obstore: drop removed --mypy-only-local-stub pytest flag
-Date: Sat, 23 May 2026 14:47:15 +0000
-Message-ID: <523376.closed.1779547635@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 14:47:18 +0000
+Message-ID: <523376.reopened.1779547638@nixpkgs.nixlore.dev>
 In-Reply-To: <523376@nixpkgs.nixlore.dev>
 References: <523376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
