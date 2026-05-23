@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fotema: fix build with ffmpeg 8.1
-Date: Sat, 23 May 2026 05:09:40 +0000
-Message-ID: <523237.c4524238998@nixpkgs.nixlore.dev>
-In-Reply-To: <523237@nixpkgs.nixlore.dev>
-References: <523237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] larswm: drop
+Date: Sat, 23 May 2026 05:10:13 +0000
+Message-ID: <523242.c4524239950@nixpkgs.nixlore.dev>
+In-Reply-To: <523242@nixpkgs.nixlore.dev>
+References: <523242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523237#issuecomment-4524238998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523242#issuecomment-4524239950
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 523237`
-Commit: [`c268f3ff1ebc84a21ce98d0fd12aee2332b0a2f7`](https://github.com/NixOS/nixpkgs/commit/c268f3ff1ebc84a21ce98d0fd12aee2332b0a2f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c268f3ff1ebc84a21ce98d0fd12aee2332b0a2f7..pull/523237/head))
-Merge: [`2e9f274533cf18804f52e19be5067b3db1bc7aa4`](https://github.com/NixOS/nixpkgs/commit/2e9f274533cf18804f52e19be5067b3db1bc7aa4)
+Command: `nixpkgs-review pr 523242`
+Commit: [`437eeaa60f045868253ca1effe0c6682ba0c55d3`](https://github.com/NixOS/nixpkgs/commit/437eeaa60f045868253ca1effe0c6682ba0c55d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/437eeaa60f045868253ca1effe0c6682ba0c55d3..pull/523242/head))
+Merge: [`c83320ba4229ba8ad3fe9a2cfab99ca243e9a9d7`](https://github.com/NixOS/nixpkgs/commit/c83320ba4229ba8ad3fe9a2cfab99ca243e9a9d7)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26323967199
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26324048897
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- fotema
+- larswm
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- fotema
+- larswm
 
 ---
 ### `x86_64-darwin`
