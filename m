@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] azure-cli: 2.85.0 -> 2.86.0
-Date: Sat, 23 May 2026 15:25:19 +0000
-Message-ID: <520038.merged.1779549919@nixpkgs.nixlore.dev>
-In-Reply-To: <520038@nixpkgs.nixlore.dev>
-References: <520038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sngrep: 1.8.2 -> 1.8.3
+Date: Sat, 23 May 2026 17:55:44 +0000
+Message-ID: <519883.merged.1779558944@nixpkgs.nixlore.dev>
+In-Reply-To: <519883@nixpkgs.nixlore.dev>
+References: <519883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520038
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519883
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd04fb469544cc95961b7767186e810bc415cad8.
+Merged into master as 5f0ce6ba35a6038dd220df1eacac83201f416591.
