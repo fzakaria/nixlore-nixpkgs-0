@@ -1,70 +1,39 @@
 From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ivpn-service: support quantum resistance
-Date: Sat, 23 May 2026 20:50:40 +0000
-Message-ID: <523461.patch.26e668a09ab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ivpn-service: drop redundant update script
+Date: Sat, 23 May 2026 20:50:41 +0000
+Message-ID: <523461.patch.d633cae73b72@nixpkgs.nixlore.dev>
 In-Reply-To: <523461@nixpkgs.nixlore.dev>
 References: <523461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523461/commits/26e668a09ab3bb0ca6d2a6e70afac733ccf49c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523461/commits/d633cae73b72cf70737f5f78db3e755dbd83f884
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/iv/ivpn-service/package.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ pkgs/by-name/iv/ivpn-service/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/iv/ivpn-service/package.nix b/pkgs/by-name/iv/ivpn-service/package.nix
-index e62ed995af50..2a012785f548 100644
+index 2a012785f548..5756d53a9da3 100644
 --- a/pkgs/by-name/iv/ivpn-service/package.nix
 +++ b/pkgs/by-name/iv/ivpn-service/package.nix
-@@ -13,13 +13,17 @@
-   iptables,
+@@ -14,7 +14,6 @@
    gawk,
    util-linux,
-+  liboqs,
-   nix-update-script,
+   liboqs,
+-  nix-update-script,
  }:
  buildGoModule (finalAttrs: {
    pname = "ivpn-service";
-   version = "3.15.6";
- 
--  buildInputs = [ wirelesstools ];
-+  buildInputs = [
-+    wirelesstools
-+    liboqs
-+  ];
-   nativeBuildInputs = [ makeWrapper ];
- 
-   src = fetchFromGitHub {
-@@ -62,7 +66,9 @@ buildGoModule (finalAttrs: {
-       --replace-fail 'dnscryptproxyBinPath = path.Join(installDir, "dnscrypt-proxy/dnscrypt-proxy")' \
-       'dnscryptproxyBinPath = "${dnscrypt-proxy}/bin/dnscrypt-proxy"' \
-       --replace-fail 'v2rayBinaryPath = path.Join(installDir, "v2ray/v2ray")' \
--      'v2rayBinaryPath = "${v2ray}/bin/v2ray"'
-+      'v2rayBinaryPath = "${v2ray}/bin/v2ray"' \
-+      --replace-fail 'kemHelperBinaryPath = path.Join(installDir, "kem/kem-helper")' \
-+      'kemHelperBinaryPath = "${placeholder "out"}/bin/kem-helper"'
+@@ -109,8 +108,6 @@ buildGoModule (finalAttrs: {
+       }
    '';
  
-   ldflags = [
-@@ -72,8 +78,17 @@ buildGoModule (finalAttrs: {
-     "-X github.com/ivpn/desktop-app/daemon/version._time=1970-01-01"
-   ];
- 
-+  postBuild = ''
-+    $CC -O2 -pthread \
-+        References/common/kem-helper/main.c \
-+        References/common/kem-helper/base64.c \
-+        -loqs -Wl,-z,stack-size=5242880 \
-+        -o kem-helper
-+  '';
-+
-   postInstall = ''
-     mv $out/bin/{daemon,ivpn-service}
-+    install -Dm755 kem-helper $out/bin/kem-helper
-   '';
- 
-   postFixup = ''
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Official IVPN Desktop app service daemon";
+     homepage = "https://www.ivpn.net/apps";
