@@ -1,36 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fossil: move install flags to the dedicated attr, manual and completion - to `postInstall`
-Date: Sat, 23 May 2026 19:10:36 +0000
-Message-ID: <523445.patch.cac360f6c632@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fossil: install both Bash and Zsh completions
+Date: Sat, 23 May 2026 19:10:37 +0000
+Message-ID: <523445.patch.c7b99aaff939@nixpkgs.nixlore.dev>
 In-Reply-To: <523445@nixpkgs.nixlore.dev>
 References: <523445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523445/commits/cac360f6c632f3fa8be109fd8042529aa44ea2ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523445/commits/c7b99aaff9393e9ed257ef89a1447a860e61828d
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also that `mkdir` was redundant, `make install` already does it
 ---
- pkgs/applications/version-management/fossil/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/version-management/fossil/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index d39d347770e0..ed1a637a0e22 100644
+index ed1a637a0e22..d38710a98822 100644
 --- a/pkgs/applications/version-management/fossil/default.nix
 +++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -55,10 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
-     export USER=nonexistent-but-specified-user
-   '';
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  installPhase = ''
--    mkdir -p $out/bin
--    INSTALLDIR=$out/bin make install
-+  installFlags = [ "INSTALLDIR=$(out)/bin" ];
- 
-+  postInstall = ''
+   postInstall = ''
      installManPage fossil.1
-     installShellCompletion --name fossil.bash tools/fossil-autocomplete.bash
+-    installShellCompletion --name fossil.bash tools/fossil-autocomplete.bash
++    installShellCompletion --cmd fossil tools/fossil-autocomplete.{bash,zsh}
    '';
+ 
+   meta = {
