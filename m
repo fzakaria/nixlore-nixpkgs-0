@@ -1,15 +1,48 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] boringssl: 0.20260413.0 -> 0.20260508.0
-Date: Sat, 23 May 2026 15:57:13 +0000
-Message-ID: <521246.merged.1779551833@nixpkgs.nixlore.dev>
-In-Reply-To: <521246@nixpkgs.nixlore.dev>
-References: <521246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppitertools: 2.1 -> 2.3
+Date: Sat, 23 May 2026 16:42:35 +0000
+Message-ID: <521316.c4525971799@nixpkgs.nixlore.dev>
+In-Reply-To: <521316@nixpkgs.nixlore.dev>
+References: <521316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521246
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521316#issuecomment-4525971799
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2c1a6bd414f00c07ec77a52506ca6568765f747f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521316`
+Commit: `786e381e7d18d5562af6634ca3d23c5fafd5cfb0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cppitertools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cppitertools
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cppitertools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cppitertools
