@@ -1,8 +1,8 @@
 From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] wordpress: add new release, drop unmaintained version, upgrade packages
-Date: Sat, 23 May 2026 17:00:36 +0000
-Message-ID: <523127.closed.1779555636@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 17:00:38 +0000
+Message-ID: <523127.reopened.1779555638@nixpkgs.nixlore.dev>
 In-Reply-To: <523127@nixpkgs.nixlore.dev>
 References: <523127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
