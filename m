@@ -1,15 +1,27 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.99.0 -> 1.100.0
-Date: Sat, 23 May 2026 19:44:47 +0000
-Message-ID: <523296.c4526360691@nixpkgs.nixlore.dev>
-In-Reply-To: <523296@nixpkgs.nixlore.dev>
-References: <523296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.markitdown: update to 0.1.5
+Date: Sat, 23 May 2026 19:46:26 +0000
+Message-ID: <523451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523296#issuecomment-4526360691
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523451
+X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## Summary
+- Bump `python3Packages.markitdown` from 0.1.4 to 0.1.5.
+- Refresh the GitHub source hash for the `v0.1.5` release tarball.
+
+## Validation
+- `nix build .#python3Packages.markitdown.src --no-link --print-out-paths`
+- `nix eval --raw .#python3Packages.markitdown.version`
+- Attempted `nix build .#python3Packages.markitdown -L`, but it exceeded the 10 minute tool limit while building the dependency-heavy onnxruntime chain.
+
+## Risk
+- Low. This is a version/hash bump only; the source layout remains `packages/markitdown`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523451
+base-commit: 265c93e151a8a3226f4541d48be67bcfa6f7c065
