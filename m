@@ -1,42 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202605221 -> 0.1.202605231
-Date: Sat, 23 May 2026 12:34:45 +0000
-Message-ID: <523347.patch.ee362b0cb1ed@nixpkgs.nixlore.dev>
-In-Reply-To: <523347@nixpkgs.nixlore.dev>
-References: <523347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kulala-fmt: 1.4.0 -> 2.11.0
+Date: Sat, 23 May 2026 12:35:42 +0000
+Message-ID: <523348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523347/commits/ee362b0cb1ed3283afa40c5c596471fd96309a3b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523348
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202605221...v0.1.202605231
+## Description
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202605231
+Updates `kulala-fmt` from `1.4.0` to `2.11.0`.
+
+Supersedes #391575 and #468879:
+
+- uses #468879's version target, `2.11.0`
+- uses #391575's build-system correction: upstream is now a JavaScript/Bun project, not the old Go project
+- avoids adding a generated `package-lock.json`
+
+## Things done
+
+- Built on platform:
+  - [x] `aarch64-darwin`
+  - [x] `x86_64-darwin`
+  - [x] `aarch64-linux`
+  - [x] `x86_64-linux`
+- Tested basic functionality:
+  - [x] `kulala-fmt --version` returns `2.11.0` on all four platforms above
+- Ran `nixpkgs-review rev HEAD`.
+  - Result: `1 package updated: kulala-fmt (1.4.0 -> 2.11.0)`
+
+Used AI for help in preparing PR
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 06a9a9b491e0..c516379c834b 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202605221";
-+  version = "0.1.202605231";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GstgvzhYFTFTUIXXajfcSYDYlGcoZCftUzHlJYhrbbo=";
-+    hash = "sha256-j2JUMNy2rPKcVnOeoCy1zr0k976QC+Ajs1hYJhQMsg8=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/523348
+base-commit: 74312ffae3b914a9b0ad5223dea1490d959f29b5
