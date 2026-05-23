@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] openssh_hpn: 10.2p1 -> 10.3p1
-Date: Sat, 23 May 2026 06:17:33 +0000
-Message-ID: <522467.merged.1779517053@nixpkgs.nixlore.dev>
-In-Reply-To: <522467@nixpkgs.nixlore.dev>
-References: <522467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skills: 1.5.1 -> 1.5.7
+Date: Sat, 23 May 2026 08:58:17 +0000
+Message-ID: <522290.c4524891532@nixpkgs.nixlore.dev>
+In-Reply-To: <522290@nixpkgs.nixlore.dev>
+References: <522290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522467
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522290#issuecomment-4524891532
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 63ec6699e426863863e065730574a1f336e4925a.
+@NixOS/nixpkgs-merge-bot merge
