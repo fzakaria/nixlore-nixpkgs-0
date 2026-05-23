@@ -1,63 +1,43 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-jupyterbook-latex: fix build with sphinx 9
-Date: Sat, 23 May 2026 14:52:57 +0000
-Message-ID: <523369.c4525725246@nixpkgs.nixlore.dev>
-In-Reply-To: <523369@nixpkgs.nixlore.dev>
-References: <523369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
+Date: Sat, 23 May 2026 14:53:21 +0000
+Message-ID: <523349.c4525726137@nixpkgs.nixlore.dev>
+In-Reply-To: <523349@nixpkgs.nixlore.dev>
+References: <523349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523369#issuecomment-4525725246
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#issuecomment-4525726137
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> This doesn't make sense.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I'm not making things up.
 
-Command: `nixpkgs-review pr 523369`
-Commit: [`8f9fbd20ef74ebf0d8bbc2a0da690e9039b42e62`](https://github.com/NixOS/nixpkgs/commit/8f9fbd20ef74ebf0d8bbc2a0da690e9039b42e62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f9fbd20ef74ebf0d8bbc2a0da690e9039b42e62..pull/523369/head))
-Merge: [`5bb6efa3bf5f2d5682828164823ddf31023895a6`](https://github.com/NixOS/nixpkgs/commit/5bb6efa3bf5f2d5682828164823ddf31023895a6)
+```sh
+$ systemctl stop --user 'home-paulg-Google\\x20Drive.mount'
+Job failed. See "journalctl -xe" for details.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26335698177
+$ journalctl -b --user -u 'home-paulg-Google\\x20Drive.mount'
+May 23 15:06:37 nixos-g1a systemd[4024]: Mounting Mount Google Drive with rclone on fuse...
+May 23 15:06:39 nixos-g1a systemd[4024]: Mounted Mount Google Drive with rclone on fuse.
+May 23 16:47:09 nixos-g1a systemd[4024]: Unmounting Mount Google Drive with rclone on fuse...
+May 23 16:47:09 nixos-g1a umount[19156]: umount: /home/paulg/Google Drive: must be superuser to unmount.
+May 23 16:47:09 nixos-g1a systemd[4024]: home-paulg-Google\x20Drive.mount: Mount process exited, code=exited, status=32/n/a
+May 23 16:47:09 nixos-g1a systemd[4024]: Failed unmounting Mount Google Drive with rclone on fuse.
 
----
-### `x86_64-linux`
+$ sudo strings /run/wrappers/bin/umount|rg umount
+/nix/store/zca0hp2i6c5yxbaxpl6x76mxc2b0aiqm-util-linux-2.42-bin/bin/umount
 
-  :white_check_mark: 4 packages built:
+$ /nix/store/zca0hp2i6c5yxbaxpl6x76mxc2b0aiqm-util-linux-2.42-bin/bin/umount /home/paulg/Google\ Drive
+umount: /home/paulg/Google Drive: must be superuser to unmount.
 
-- python313Packages.sphinx-jupyterbook-latex
-- python313Packages.sphinx-jupyterbook-latex.dist
-- python314Packages.sphinx-jupyterbook-latex
-- python314Packages.sphinx-jupyterbook-latex.dist
+$ /run/wrappers/bin/umount /home/paulg/Google\ Drive
+# success
+```
 
----
-### `aarch64-linux`
+Maybe `util-linux`'s solution is horrible, I didn't look at it.
 
-  :white_check_mark: 4 packages built:
-
-- python313Packages.sphinx-jupyterbook-latex
-- python313Packages.sphinx-jupyterbook-latex.dist
-- python314Packages.sphinx-jupyterbook-latex
-- python314Packages.sphinx-jupyterbook-latex.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.sphinx-jupyterbook-latex
-- python313Packages.sphinx-jupyterbook-latex.dist
-- python314Packages.sphinx-jupyterbook-latex
-- python314Packages.sphinx-jupyterbook-latex.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.sphinx-jupyterbook-latex
-- python313Packages.sphinx-jupyterbook-latex.dist
-- python314Packages.sphinx-jupyterbook-latex
-- python314Packages.sphinx-jupyterbook-latex.dist
+@LordGrimmauld so you recommend I try to patch `util-linux` ?
