@@ -1,74 +1,93 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dontgo403: drop
-Date: Sun, 24 May 2026 18:40:40 +0000
-Message-ID: <523716.patch.28a11848558a@nixpkgs.nixlore.dev>
-In-Reply-To: <523716@nixpkgs.nixlore.dev>
-References: <523716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dontgo403: 1.0.2 -> 2.0.1
+Date: Sun, 24 May 2026 18:40:51 +0000
+Message-ID: <523709.c4529640369@nixpkgs.nixlore.dev>
+In-Reply-To: <523709@nixpkgs.nixlore.dev>
+References: <523709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523716/commits/28a11848558af775cfe94bfa573bc17d13f2501a
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523709#issuecomment-4529640369
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dontgo403 is a duplicate of nomore403
+## `nixpkgs-review` result
 
-https://github.com/devploit/nomore403/commit/b02ba0f2a31f9ff05f64601a46b40a60d0f0c173
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523709`
+Commit: [`f6f091de9d701e9d4f88085c67b7dc16f39654a1`](https://github.com/NixOS/nixpkgs/commit/f6f091de9d701e9d4f88085c67b7dc16f39654a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6f091de9d701e9d4f88085c67b7dc16f39654a1..pull/523709/head))
+Merge: [`92bbe63943bca0f9c2e2be88c2d3c73670686f93`](https://github.com/NixOS/nixpkgs/commit/92bbe63943bca0f9c2e2be88c2d3c73670686f93)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26369440110
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523709-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/pwa655s77m4571m4rnyfhpzfcw3ramxs-dontgo403-2.0.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523709-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/dcnyind9fp7cnj85p3055mhdsa6jvcr7-dontgo403-2.0.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523709-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/flhx6h7hq68dz918av38454jivr1f3r3-dontgo403-2.0.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523709-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/2545cxaxydpcwpgpafhq7rdb8xmx6053-dontgo403-2.0.1
+```
 ---
- pkgs/by-name/do/dontgo403/package.nix | 33 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- 2 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/by-name/do/dontgo403/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/do/dontgo403/package.nix b/pkgs/by-name/do/dontgo403/package.nix
-deleted file mode 100644
-index b5e9a32b1fbe..000000000000
---- a/pkgs/by-name/do/dontgo403/package.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--}:
--
--buildGoModule (finalAttrs: {
--  pname = "dontgo403";
--  version = "1.0.2";
--
--  src = fetchFromGitHub {
--    owner = "devploit";
--    repo = "dontgo403";
--    tag = finalAttrs.version;
--    hash = "sha256-qA1i8l2oBQQ5IF8ho3K2k+TAndUTFGwb2NfhyFqfKzU=";
--  };
--
--  vendorHash = "sha256-IGnTbuaQH8A6aKyahHMd2RyFRh4WxZ3Vx/A9V3uelRg=";
--
--  ldflags = [
--    "-w"
--    "-s"
--  ];
--
--  meta = {
--    description = "Tool to bypass 40X response codes";
--    mainProgram = "nomore403";
--    homepage = "https://github.com/devploit/dontgo403";
--    changelog = "https://github.com/devploit/dontgo403/releases/tag/${finalAttrs.version}";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ fab ];
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7bd18913e86f..e9ca54781a0e 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -629,6 +629,7 @@ mapAliases {
-   dogdns = throw "'dogdns' has been removed as it is unmaintained upstream and vendors insecure dependencies. Consider switching to 'doggo', a similar tool."; # Added 2025-12-31
-   dolphin-emu-beta = throw "'dolphin-emu-beta' has been renamed to/replaced by 'dolphin-emu'"; # Converted to throw 2025-10-27
-   done = throw "'done' has been removed as it was marked discontinued upstream since April 2024"; # Added 2026-02-07
-+  dontgo403 = throw "`dontgo403` has been renamed to `nomore403`"; # Added 2026-05-24
-   dontRecurseIntoAttrs = warnAlias "dontRecurseIntoAttrs has been removed from pkgs, use `lib.dontRecurseIntoAttrs` instead" lib.dontRecurseIntoAttrs; # Added 2025-10-30
-   dotnetenv = throw "'dotnetenv' has been removed because it was unmaintained in Nixpkgs"; # Added 2025-07-11
-   dotnetfx35 = throw "'dotnetfx35' has been removed because it was unmaintained in Nixpkgs"; # Added 2026-01-27
+  :white_check_mark: 1 package built:
+
+- dontgo403
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dontgo403
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dontgo403
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dontgo403
