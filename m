@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuv: fix kqueue assertion crash on Darwin
-Date: Sun, 24 May 2026 16:50:16 +0000
-Message-ID: <523677.r4353137552@nixpkgs.nixlore.dev>
-In-Reply-To: <523677@nixpkgs.nixlore.dev>
-References: <523677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-codspeed: 4.6.0 -> 4.7.0
+Date: Sun, 24 May 2026 16:52:06 +0000
+Message-ID: <523648.merged.1779641526@nixpkgs.nixlore.dev>
+In-Reply-To: <523648@nixpkgs.nixlore.dev>
+References: <523648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523677#pullrequestreview-4353137552
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523648
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 37992 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into release-26.05 as 77d41323e7a7f6a3635a2272d2fcc6af4f3c120a.
