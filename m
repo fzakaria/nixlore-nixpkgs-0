@@ -1,96 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kulala-core: init at 0.6.0; vimPlugins.kulala-nvim: 5.3.4 -> 6.1.0
-Date: Sun, 24 May 2026 19:52:05 +0000
-Message-ID: <523733.c4529794445@nixpkgs.nixlore.dev>
-In-Reply-To: <523733@nixpkgs.nixlore.dev>
-References: <523733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luarocks-packages-updater: normalize license metadata
+Date: Sun, 24 May 2026 19:54:31 +0000
+Message-ID: <523736.rc3295218653@nixpkgs.nixlore.dev>
+In-Reply-To: <523736.patch.5412d1d2918e@nixpkgs.nixlore.dev>
+References: <523736@nixpkgs.nixlore.dev> <523736.patch.5412d1d2918e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523733#issuecomment-4529794445
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523736#discussion_r3295218653
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+> @@ -105,6 +135,19 @@ def extract_rev(nix_expr: str) -> str | None:
+> [...]
+> +    def replace(match: re.Match[str]) -> str:
+> +        license_full_name = match.group("license")
+> +        license_spdx_id = SPDX_LICENSE_NORMALIZATION.get(license_full_name)
+> +        if license_spdx_id is None:
+> +            return match.group(0)
+> +        indent = match.group("indent")
+> +        spdx_id = json.dumps(license_spdx_id)
+> +        return f"{indent}license = lib.meta.getLicenseFromSpdxId {spdx_id};"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523733`
-Commit: `21c9f9eb1b382fbc1df7e4ad2e262fbaf76d04a1`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- kulala-core
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- kulala-core
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kulala-core
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kulala-core
-
----
-
-kulala-core
-<pre>source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-  [67ms]  bundle  207 modules
- [412ms] compile  dist/kulala-core
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-Running phase: fixupPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
-shrinking RPATHs of ELF executables and libraries in /nix/store/5w4s0z8cyfx2frs9n739f5d5wq7d43gx-kulala-core-0.6.0
-shrinking /nix/store/5w4s0z8cyfx2frs9n739f5d5wq7d43gx-kulala-core-0.6.0/bin/.kulala-core-wrapped
-checking for references to /build/ in /nix/store/5w4s0z8cyfx2frs9n739f5d5wq7d43gx-kulala-core-0.6.0...
-patching script interpreter paths in /nix/store/5w4s0z8cyfx2frs9n739f5d5wq7d43gx-kulala-core-0.6.0
-stripping (with command strip and flags -S -p) in  /nix/store/5w4s0z8cyfx2frs9n739f5d5wq7d43gx-kulala-core-0.6.0/bin
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }</pre>
-
----
-
-kulala-core
-<pre>source root is source
-Running phase: patchPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;patchPhase&quot;}
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;updateAutotoolsGnuConfigScriptsPhase&quot;}
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
- [103ms]  bundle  207 modules
- [291ms] compile  dist/kulala-core
-Running phase: installPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;installPhase&quot;}
-Running phase: fixupPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;fixupPhase&quot;}
-shrinking RPATHs of ELF executables and libraries in /nix/store/ar2k8cvwapd7jpjdip4gvcpgybwb671n-kulala-core-0.6.0
-shrinking /nix/store/ar2k8cvwapd7jpjdip4gvcpgybwb671n-kulala-core-0.6.0/bin/.kulala-core-wrapped
-checking for references to /build/ in /nix/store/ar2k8cvwapd7jpjdip4gvcpgybwb671n-kulala-core-0.6.0...
-patching script interpreter paths in /nix/store/ar2k8cvwapd7jpjdip4gvcpgybwb671n-kulala-core-0.6.0
-stripping (with command strip and flags -S -p) in  /nix/store/ar2k8cvwapd7jpjdip4gvcpgybwb671n-kulala-core-0.6.0/bin
-Running phase: installCheckPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;installCheckPhase&quot;}</pre>
+why go through `getLicenseFromSpdxId` when you hardcoded the map ? wouldn't it be better to reference the final license to avoid some lookups ?
