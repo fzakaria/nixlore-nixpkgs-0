@@ -1,22 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3packages.braintree: 4.41.0 -> 4.43.0
-Date: Sat, 23 May 2026 21:49:11 +0000
-Message-ID: <520215.r4351472041@nixpkgs.nixlore.dev>
-In-Reply-To: <520215@nixpkgs.nixlore.dev>
-References: <520215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gam: 7.21.01 -> 7.43.04
+Date: Sun, 24 May 2026 00:42:22 +0000
+Message-ID: <520536.r4351617308@nixpkgs.nixlore.dev>
+In-Reply-To: <520536@nixpkgs.nixlore.dev>
+References: <520536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520215#pullrequestreview-4351472041
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520536#pullrequestreview-4351617308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-- Diff LGTM
-- Verified that all of `python3{13,14}Packages.braintree` build on `x86_64-linux`
+Change looks good to me.
 
-Thanks!
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
