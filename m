@@ -1,15 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: fix ASAN detection (unbreaks aarch64-darwin)
-Date: Sun, 24 May 2026 01:39:34 +0000
-Message-ID: <523139.c4527057804@nixpkgs.nixlore.dev>
-In-Reply-To: <523139@nixpkgs.nixlore.dev>
-References: <523139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.8-unstable-2026-05-14 -> 11.8-unstable-2026-05-22
+Date: Sun, 24 May 2026 02:14:32 +0000
+Message-ID: <523164.c4527123058@nixpkgs.nixlore.dev>
+In-Reply-To: <523164@nixpkgs.nixlore.dev>
+References: <523164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139#issuecomment-4527057804
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523164#issuecomment-4527123058
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed upstream, see https://github.com/NixOS/nixpkgs/issues/523460#issuecomment-4527056976. We could `fetchpatch` that commit, although ideally we’d just bump the stack.
+@rc-zb wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rc-zb is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
