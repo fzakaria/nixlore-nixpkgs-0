@@ -1,31 +1,46 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] kando: remove usage of CSC_IDENTITY_AUTO_DISCOVERY
-Date: Sun, 24 May 2026 13:58:00 +0000
-Message-ID: <523621.patch.eac6f84bdc31@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] mqtt-explorer: remove usage of CSC_IDENTITY_AUTO_DISCOVERY
+Date: Sun, 24 May 2026 13:58:01 +0000
+Message-ID: <523621.patch.0d9c3cc57e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <523621@nixpkgs.nixlore.dev>
 References: <523621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523621/commits/eac6f84bdc31200d76282bdcfe8c04e91c01c2d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523621/commits/0d9c3cc57e8e9ac471f541c29cffba62865f37ea
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/kando/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/mq/mqtt-explorer/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ka/kando/package.nix b/pkgs/by-name/ka/kando/package.nix
-index 86a4d4d372f8..d4963a5d5eeb 100644
---- a/pkgs/by-name/ka/kando/package.nix
-+++ b/pkgs/by-name/ka/kando/package.nix
-@@ -69,8 +69,6 @@ buildNpmPackage.override { inherit nodejs; } rec {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-     # use our own node headers since we skip downloading them
-     NIX_CFLAGS_COMPILE = "-I${nodejs}/include/node";
--    # disable code signing on Darwin
--    CSC_IDENTITY_AUTO_DISCOVERY = lib.optionalString stdenv.hostPlatform.isDarwin "false";
-   };
+diff --git a/pkgs/by-name/mq/mqtt-explorer/package.nix b/pkgs/by-name/mq/mqtt-explorer/package.nix
+index 1f09774684f6..8471ece5d4a7 100644
+--- a/pkgs/by-name/mq/mqtt-explorer/package.nix
++++ b/pkgs/by-name/mq/mqtt-explorer/package.nix
+@@ -56,12 +56,6 @@ stdenv.mkDerivation rec {
  
-   postConfigure = ''
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+-  # disable code signing on macos
+-  # https://github.com/electron-userland/electron-builder/blob/77f977435c99247d5db395895618b150f5006e8f/docs/code-signing.md#how-to-disable-code-signing-during-the-build-process-on-macos
+-  postConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    export CSC_IDENTITY_AUTO_DISCOVERY=false
+-  '';
+-
+   configurePhase = ''
+     runHook preConfigure
+ 
+@@ -100,7 +94,9 @@ stdenv.mkDerivation rec {
+ 
+     yarn --offline run electron-builder --dir \
+       -c.electronDist="$electron_dist" \
+-      -c.electronVersion=${electron.version}
++      -c.electronVersion=${electron.version} \
++      -c.mac.identity=null
++    # ^ disable code signing on macos
+ 
+     runHook postBuild
+   '';
