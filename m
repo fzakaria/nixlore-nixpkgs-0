@@ -1,20 +1,22 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sso-cli: 2.1.0 -> 2.2.4
-Date: Sun, 24 May 2026 16:39:14 +0000
-Message-ID: <522281.c4529365136@nixpkgs.nixlore.dev>
-In-Reply-To: <522281@nixpkgs.nixlore.dev>
-References: <522281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {vscode-extensions.Google.gemini-cli-vscode-ide-companion,gemini-cli,gemini-cli-bin}: add warning
+Date: Sun, 24 May 2026 16:41:40 +0000
+Message-ID: <522364.rc3294983140@nixpkgs.nixlore.dev>
+In-Reply-To: <522364.rc3293401242@nixpkgs.nixlore.dev>
+References: <522364@nixpkgs.nixlore.dev> <522364.rc3293401242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522281#issuecomment-4529365136
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#discussion_r3294983140
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems on darwin with sandbox relaxed `__darwinAllowLocalNetworking = true;` is needed to build.
+> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+> @@ -112,6 +112,7 @@ buildNpmPackage (finalAttrs: {
+>      homepage = "https://github.com/google-gemini/gemini-cli";
+>      license = lib.licenses.asl20;
+>      sourceProvenance = with lib.sourceTypes; [ fromSource ];
+> +    knownVulnerabilities = [ "gemini-cli will be deprecated and removed in a future release." ];
 
-https://discourse.nixos.org/t/darwin-attempt-to-bind-to-random-port-via-port-0-fails/76493/3
-
----
-with that being said, I still think it is good to go. It improves isolation on darwin but hydra builds successfully as its current stands https://hydra.nixos.org/build/329256526 so this should not be a breakage.
+Is there any "clear" guidelines ? I did not find any.
