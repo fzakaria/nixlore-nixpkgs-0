@@ -1,98 +1,91 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opendrop: drop
-Date: Sun, 24 May 2026 20:02:25 +0000
-Message-ID: <523747.patch.192ef8c70d48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] owl: drop
+Date: Sun, 24 May 2026 20:02:26 +0000
+Message-ID: <523747.patch.7244c725a05c@nixpkgs.nixlore.dev>
 In-Reply-To: <523747@nixpkgs.nixlore.dev>
 References: <523747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523747/commits/192ef8c70d48b1f7582d5fb1a2a2f39a2ca27aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523747/commits/7244c725a05cd163ca6ed60a92f2d2968aba1080
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opendrop has seen no upstream activity since June 2024 [1] and its last
-release was in April 2021 [2].
+owl is broken [1] and has seen no upstream activity since
+January 2022 [2].
 
-[1] https://github.com/seemoo-lab/opendrop
-[2] https://github.com/seemoo-lab/opendrop/releases/tag/v0.13.0
+[1] https://hydra.nixos.org/build/329616536
+[2] https://github.com/seemoo-lab/owl
 ---
- pkgs/by-name/op/opendrop/package.nix | 55 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 55 deletions(-)
- delete mode 100644 pkgs/by-name/op/opendrop/package.nix
+ pkgs/by-name/ow/owl/package.nix | 48 ---------------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ 2 files changed, 1 insertion(+), 48 deletions(-)
+ delete mode 100644 pkgs/by-name/ow/owl/package.nix
 
-diff --git a/pkgs/by-name/op/opendrop/package.nix b/pkgs/by-name/op/opendrop/package.nix
+diff --git a/pkgs/by-name/ow/owl/package.nix b/pkgs/by-name/ow/owl/package.nix
 deleted file mode 100644
-index 1e2d1cb28e6e..000000000000
---- a/pkgs/by-name/op/opendrop/package.nix
+index a71b8bc050b3..000000000000
+--- a/pkgs/by-name/ow/owl/package.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
+@@ -1,48 +0,0 @@
 -{
+-  stdenv,
 -  lib,
--  python3Packages,
 -  fetchFromGitHub,
--  writableTmpDirAsHomeHook,
--  openssl,
+-  cmake,
+-  libev,
+-  libnl,
+-  libpcap,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "opendrop";
--  version = "0.13.0";
--  format = "setuptools";
+-stdenv.mkDerivation {
+-  pname = "owl";
+-  version = "0-unstable-2022-01-30";
 -
 -  src = fetchFromGitHub {
 -    owner = "seemoo-lab";
--    repo = "opendrop";
--    tag = "v${version}";
--    hash = "sha256-4FeVQO7Z6t9mjIgesdjKx4Mi+Ro5EVGJpEFjCvB2SlA=";
+-    repo = "owl";
+-    rev = "8e4e840b212ae5a09a8a99484be3ab18bad22fa7";
+-    hash = "sha256-kFk+JFLGWGBu5FPH3qp/Bxa6t04f1kpeHz3H8GNF3fg=";
+-    fetchSubmodules = true;
 -  };
 -
--  nativeBuildInputs = [
--    # Tests fail if I put it on buildInputs
--    openssl
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [
+-    libev
+-    libnl
+-    libpcap
 -  ];
 -
--  dependencies = with python3Packages; [
--    fleep
--    ifaddr
--    libarchive-c
--    pillow
--    requests-toolbelt
--    setuptools
--    zeroconf
--  ];
+-  postPatch = ''
+-    substituteInPlace googletest/CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 2.8.8)" "cmake_minimum_required(VERSION 3.10)"
+-    substituteInPlace googletest/{googlemock,googletest}/CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 2.6.4)" "cmake_minimum_required(VERSION 3.10)"
 -
--  makeWrapperArgs = [
--    "--prefix PATH : ${lib.makeBinPath nativeBuildInputs}"
--  ];
--
--  checkInputs = with python3Packages; [
--    pytestCheckHook
--  ];
--
--  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+-    # https://gcc.gnu.org/gcc-15/porting_to.html#header-dep-changes
+-    sed -e '1i #include <cstdint>' -i googletest/googletest/src/gtest-death-test.cc
+-  '';
 -
 -  meta = {
--    description = "Open Apple AirDrop implementation written in Python";
+-    description = "Open Apple Wireless Direct Link (AWDL) implementation written in C";
 -    homepage = "https://owlink.org/";
--    changelog = "https://github.com/seemoo-lab/opendrop/releases/tag/${src.rev}";
 -    license = lib.licenses.gpl3Only;
 -    maintainers = [ ];
--    mainProgram = "opendrop";
 -    platforms = [ "x86_64-linux" ];
+-    mainProgram = "owl";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index dd04ac39ad95..8357ab09d3f9 100644
+index 8357ab09d3f9..06d3cb853b79 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1732,6 +1732,7 @@ mapAliases {
-   opencollada-blender = throw "opencollada-blender has been removed, as it is unmaintained upstream"; # Added 2026-04-26
-   opencolorio_1 = throw "'opencolorio_1' has been removed. Use opencolorio instead"; # Added 2026-01-03
-   openconnect_gnutls = throw "'openconnect_gnutls' has been renamed to/replaced by 'openconnect'"; # Converted to throw 2025-10-27
-+  opendrop = throw "'opendrop' has been removed as it was unmaintained upstream"; # Added 2026-05-24
-   openexr_3 = throw "'openexr_3' has been renamed to/replaced by 'openexr'"; # Converted to throw 2025-10-27
-   opengfw = throw "'opengfw' has been removed because the upstream repository was deleted"; # Added 2026-03-16
-   openhmd = throw "'openhmd' has been removed due to being unmaintained upstream"; # Added 2025-11-05
+@@ -1763,6 +1763,7 @@ mapAliases {
+   ossec-server = throw "'ossec-server' has been removed due to lack of maintenance"; # Added 2025-11-08
+   overrideLibcxx = throw "overrideLibcxx has been removed, as it was no longer used and Darwin now uses libc++ from the latest SDK; see the Nixpkgs 25.11 release notes for details"; # Added 2025-09-15
+   overrideSDK = throw "overrideSDK has been removed as it was a legacy compatibility stub. See <https://nixos.org/manual/nixpkgs/stable/#sec-darwin-legacy-frameworks-overrides> for migration instructions"; # Added 2025-08-04
++  owl = throw "'owl' has been removed as it was broken and unmaintained upstream"; # Added 2026-05-24
+   pactorio = throw "'pactorio' has been removed, as it has been unmaintained upstream since February 2024"; # Added 2026-01-01
+   pacup = throw "'pacup' has been renamed to/replaced by 'perlPackages.pacup'"; # Converted to throw 2025-10-27
+   PageEdit = throw "'PageEdit' has been renamed to/replaced by 'pageedit'"; # Converted to throw 2025-10-27
