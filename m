@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Badjowk" <Badjowk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-codspeed: 4.6.0 -> 4.7.0
-Date: Sun, 24 May 2026 15:25:01 +0000
-Message-ID: <523205.c4529151395@nixpkgs.nixlore.dev>
-In-Reply-To: <523205@nixpkgs.nixlore.dev>
-References: <523205@nixpkgs.nixlore.dev>
+Subject: Re: nixos/steam: fails to launch
+Date: Sun, 24 May 2026 15:32:42 +0000
+Message-ID: <523427.c4529173677@nixpkgs.nixlore.dev>
+In-Reply-To: <523427@nixpkgs.nixlore.dev>
+References: <523427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523205#issuecomment-4529151395
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4529173677
+X-GitHub-Login: Badjowk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #523648
+> > I spent like 45 mins pouring over this issue with claude and asked it to summarize what was learned. hope it helps.
+> 
+> I know you're trying to be helpful which I appreciate but pasting all that stuff here is just making the thread harder to read. Save your tokens.
+> 
+> Setting gamescopeSession=false does indeed work for me in the meantime, though Steam only seems to launch for me when run from a terminal.
+> 
+> Another very dirty temporary workaround, you can remove the setuid bit from bwrap manually: sudo chmod u-s [path to bwrap here] as I needed to for joining up with some friends last minute. 
+
+Sorry. Deleted.
