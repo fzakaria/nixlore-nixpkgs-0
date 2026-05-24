@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-proxy: init at 0.71.4
-Date: Sun, 24 May 2026 18:19:57 +0000
-Message-ID: <520039.merged.1779646797@nixpkgs.nixlore.dev>
-In-Reply-To: <520039@nixpkgs.nixlore.dev>
-References: <520039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: supported structuredAttrs with subPackages
+Date: Sun, 24 May 2026 18:56:12 +0000
+Message-ID: <519903.rc3295149849@nixpkgs.nixlore.dev>
+In-Reply-To: <519903.rc3293556164@nixpkgs.nixlore.dev>
+References: <519903@nixpkgs.nixlore.dev> <519903.rc3293556164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520039
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519903#discussion_r3295149849
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as debc92f2055b6717652b77b54fccb14a4473b71c.
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -320,10 +320,15 @@ lib.extendMkDerivation {
+> [...]
+> +
+> +                # Support strucuredAttrs, they are not space seperated
+> +                local -a subPackagesArray
+> +                concatTo subPackagesArray subPackages
+> +
+> +                # Outputs each element prefixed with './' if the array is not empty
+> +                if [[ ''${#subPackagesArray[@]} -gt 0 ]]; then
+> +                  echo "''${subPackagesArray[*]/#/./}"
+
+I am told by a Gopher I know that spaces are not allowed anyways. 
+https://go.dev/ref/mod#go-mod-file-ident
