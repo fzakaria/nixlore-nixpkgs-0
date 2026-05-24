@@ -1,15 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
-Date: Sun, 24 May 2026 18:58:32 +0000
-Message-ID: <523349.c4529677934@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 19:00:37 +0000
+Message-ID: <523349.c4529682079@nixpkgs.nixlore.dev>
 In-Reply-To: <523349@nixpkgs.nixlore.dev>
 References: <523349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#issuecomment-4529677934
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#issuecomment-4529682079
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco thanks for the extra explanations! `mount`/`umount` being asymmetrical in terms of whether they call to fuse is unfortunate, and really unintuitive, i didn't know about that detail. Would making suid-less `umount` calling to `fusermount3 -u` (and thus making the two similar) be a viable (upstream at util-linux) fix? I don't see the value in creating mounts with an unprivileged `mount` you can't unmount without privileged `umount`....
+To add small correction to @ElvishJerricco comment, `umount` actually does try to call "umount helpers" similarly to `mount`'s "mount helpers".
+
+It didn't feel like a solution to me as we would need one `umount` helper for each filesystem types, and those would need to be SUID or be shims calling `/run/wrappers/bin/fusermount -s`.
+
+Maybe it's not actually that bad, I let you judge.
+
+EDIT: @LordGrimmauld that answers your question about the symmetry of mount/umount.
