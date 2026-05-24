@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.38.0 -> 0.38.2
-Date: Sun, 24 May 2026 16:22:16 +0000
-Message-ID: <523114.merged.1779639736@nixpkgs.nixlore.dev>
-In-Reply-To: <523114@nixpkgs.nixlore.dev>
-References: <523114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: add cosmic icons
+Date: Sun, 24 May 2026 16:26:35 +0000
+Message-ID: <523250.merged.1779639995@nixpkgs.nixlore.dev>
+In-Reply-To: <523250@nixpkgs.nixlore.dev>
+References: <523250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523114
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523250
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95e0eee1bbaca46ed99ba1be6e39acc9badd59e2.
+Merged into master as 4e7dbff92bb925a6d49c386816a20b2b451abbbe.
