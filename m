@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Sun, 24 May 2026 05:40:30 +0000
-Message-ID: <522847.r4351862339@nixpkgs.nixlore.dev>
-In-Reply-To: <522847@nixpkgs.nixlore.dev>
-References: <522847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moosefs: 4.59.1 -> 4.59.2
+Date: Sun, 24 May 2026 08:16:58 +0000
+Message-ID: <522949.merged.1779610618@nixpkgs.nixlore.dev>
+In-Reply-To: <522949@nixpkgs.nixlore.dev>
+References: <522949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#pullrequestreview-4351862339
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522949
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much for this, this does seem to fix the local build, and should fix the hydra build as it no longer requires the xcode cli tools installed. Just a few questions I had regarding the implementation. Sadly, I can't seem to run a nixpkgs-review session. Gonna have a further look at this tonight to see if there's something I'm missing.
+Merged into master as d473c5f8e1d054da087b3dbb66ea5015d42d2e67.
