@@ -1,54 +1,67 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/85] ci: xzar install, upload to xzar
-Date: Sun, 24 May 2026 16:40:27 +0000
-Message-ID: <523674.patch.873b65794e9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/85] docs: add PLANAI.md with repo setup and rebase workflow
+Date: Sun, 24 May 2026 16:40:28 +0000
+Message-ID: <523674.patch.719cf940f984@nixpkgs.nixlore.dev>
 In-Reply-To: <523674@nixpkgs.nixlore.dev>
 References: <523674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/873b65794e9ccd664b4d7eca8b13702c8d781b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/719cf940f98454c4fbc3b4a4edb867a9394c1f5f
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
- .gitlab-ci.yml  |  2 ++
- xzar-install.sh | 15 +++++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 xzar-install.sh
+ PLANAI.md | 41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 PLANAI.md
 
-diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
-index 6de5da596bbc..6b713a227045 100644
---- a/.gitlab-ci.yml
-+++ b/.gitlab-ci.yml
-@@ -3,6 +3,8 @@ build:
-   - nix
-   script:
-     - bash build.sh
-+    - bash xzar-install.sh
-+    - bash xzar.sh
-   stage: build
-   artifacts:
-     paths:
-diff --git a/xzar-install.sh b/xzar-install.sh
+diff --git a/PLANAI.md b/PLANAI.md
 new file mode 100644
-index 000000000000..29f25d8dc526
+index 000000000000..1d8db0391449
 --- /dev/null
-+++ b/xzar-install.sh
-@@ -0,0 +1,15 @@
-+#!/usr/bin/env bash
++++ b/PLANAI.md
+@@ -0,0 +1,41 @@
++# Plan AI nixpkgs setup
 +
-+set -euo pipefail
++## Clone & configure remotes
 +
-+nix-shell -p rustc cargo gcc pkg-config openssl --run "cargo install --git https://github.com/mkg20001/xzar xzar-client --bin xzar"
-+~/.cargo/bin/xzar config add-server planai https://xzar.plan.ai "$XZAR_TOKEN"
++```bash
++# Clone upstream nixpkgs as origin
++git clone git@github.com:NixOS/nixpkgs.git
++cd nixpkgs
 +
-+cp -L /etc/nix/nix.conf /etc/nix/nix.conf.
-+rm /etc/nix/nix.conf
-+mv /etc/nix/nix.conf. /etc/nix/nix.conf
++# Add plan-ai remote
++git remote add planai git@git.plan.ai:plan-ai/nixpkgs
 +
-+echo "substituters = https://cache.nixos.org/ https://xzar.plan.ai" | tee -a /etc/nix/nix.conf
-+echo "trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= xzar.plan.ai:KUE66pjr6UX5HHCn9kedN1DJ2J5nSlBrKmE7tUjXewE=" | tee -a /etc/nix/nix.conf
++# Fetch everything
++git fetch --all
++```
 +
-+systemctl restart nix-daemon
++## Switch to the plan-ai branch
++
++```bash
++git checkout -b plan-ai planai/plan-ai
++```
++
++## Rebase onto upstream master
++
++```bash
++# Fetch latest upstream
++git fetch origin
++
++# Rebase plan-ai on top of origin/master
++git rebase origin/master
++```
++
++Resolve any conflicts as they come up, then `git rebase --continue`.
++
++## Force push the rebased branch
++
++```bash
++git push planai plan-ai --force-with-lease
++```
++
++Use `--force-with-lease` instead of `--force` to avoid overwriting changes pushed by someone else since your last fetch.
