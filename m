@@ -1,17 +1,15 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sage
-Date: Sun, 24 May 2026 18:19:36 +0000
-Message-ID: <523163.c4529592115@nixpkgs.nixlore.dev>
-In-Reply-To: <523163@nixpkgs.nixlore.dev>
-References: <523163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.magic-wormhole-mailbox-server: 0.7.0 -> 0.8.0
+Date: Sun, 24 May 2026 18:25:09 +0000
+Message-ID: <523231.merged.1779647109@nixpkgs.nixlore.dev>
+In-Reply-To: <523231@nixpkgs.nixlore.dev>
+References: <523231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523163#issuecomment-4529592115
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523231
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau @7c6f434c @collares 
-
-Caused by https://github.com/NixOS/nixpkgs/pull/502465, which by the looks of it got merged without realising that it breaks `sage`.
+Merged into master as 6baf1264cd9a8b21d756a33560aaec959ccf87f0.
