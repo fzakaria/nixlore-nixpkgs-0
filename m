@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mesalon" <mesalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vite-plus: init at 0.1.18
-Date: Sat, 23 May 2026 12:40:47 +0000
-Message-ID: <500492.c4525379563@nixpkgs.nixlore.dev>
-In-Reply-To: <500492@nixpkgs.nixlore.dev>
-References: <500492@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: Missing dependency causes Windows Build Support to fail installing
+Date: Sun, 24 May 2026 14:54:06 +0000
+Message-ID: <500218.c4529072122@nixpkgs.nixlore.dev>
+In-Reply-To: <500218@nixpkgs.nixlore.dev>
+References: <500218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500492#issuecomment-4525379563
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500218#issuecomment-4529072122
+X-GitHub-Login: mesalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/vite-in-a-flake-nix/76562/7
+Same issue here, when installing Windows build support. Fixed by launching from `nix-shell -p p7zip --run "unityhub"`
