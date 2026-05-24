@@ -1,37 +1,30 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvpn3: 25 -> 27
-Date: Sun, 24 May 2026 20:14:24 +0000
-Message-ID: <503803.c4529846113@nixpkgs.nixlore.dev>
-In-Reply-To: <503803@nixpkgs.nixlore.dev>
-References: <503803@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 20:22:23 +0000
+Message-ID: <503803.rc3295251618@nixpkgs.nixlore.dev>
+In-Reply-To: <503803.patch.4c6f13b25944@nixpkgs.nixlore.dev>
+References: <503803@nixpkgs.nixlore.dev> <503803.patch.4c6f13b25944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503803#issuecomment-4529846113
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503803#discussion_r3295251618
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
+> @@ -23,29 +25,42 @@
+> [...]
+> +  version = "27";
+>  
+>    src = fetchFromGitHub {
+>      owner = "OpenVPN";
+>      repo = "openvpn3-linux";
+>      tag = "v${version}";
+> -    hash = "sha256-Fme8OT49h2nZw5ypyeKdHlqv2Hk92LW2KVisd0jC66s=";
+> +    hash = "sha256-H+QF0Z1IUKx2U0+V7KHaAd/AKbuJEKLIwqyK2srD8DM=";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 503803`
-Commit: [`4c6f13b25944ab8283e046d9f627b6b538b652ee`](https://github.com/NixOS/nixpkgs/commit/4c6f13b25944ab8283e046d9f627b6b538b652ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c6f13b25944ab8283e046d9f627b6b538b652ee..pull/503803/head))
-Merge: [`7a1691742dcf08cf880cb86136aa683af74882f3`](https://github.com/NixOS/nixpkgs/commit/7a1691742dcf08cf880cb86136aa683af74882f3)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/26371552912
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- openvpn3
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openvpn3
+```suggestion
+    hash = "sha256-sEPjPKyDGOeo5X1zfuiAFdXIO/JYFH6Fc0pK/YxpltI=";
+```
+CI says this is no longer valid
