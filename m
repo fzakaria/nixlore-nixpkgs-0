@@ -1,15 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_19/51]_maintainers/haskell/eval-pkg-sets.sh:_add_script_?= =?utf-8?q?for_checking_eval_(#=E2=80=A6?=
+Subject: Re: [PATCH 00/51] Haskell updates
 Date: Sun, 24 May 2026 16:55:28 +0000
-Message-ID: <523682.patch.9db26c0d7833@nixpkgs.nixlore.dev>
+Message-ID: <523682.r4353142490@nixpkgs.nixlore.dev>
 In-Reply-To: <523682@nixpkgs.nixlore.dev>
 References: <523682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523682/commits/9db26c0d78332cf31d816e4691e1e8f61d2bd565
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523682#pullrequestreview-4353142490
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9db26c0d78332cf31d816e4691e1e8f61d2bd565 is a merge and has no patch of its own.]
+Changes requested.
+
+The PR's base branch is set to `staging`, but 51 commits from the `haskell-updates` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `haskell-updates` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/haskell-updates HEAD)
+  git rebase --onto 89afca31a77b6850e7335d60e3d35cd742e772cb c990defdc15448d90b3a34901e6deec2dc53077b
+  git push --force-with-lease
+  ```
