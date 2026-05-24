@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.itables: 2.7.3 -> 2.8.0
-Date: Sun, 24 May 2026 19:38:21 +0000
-Message-ID: <523737.patch.a5a1ac098492@nixpkgs.nixlore.dev>
-In-Reply-To: <523737@nixpkgs.nixlore.dev>
-References: <523737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk2: set meta.problems
+Date: Sun, 24 May 2026 19:40:41 +0000
+Message-ID: <523738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523737/commits/a5a1ac098492338475ccb20697775f6f72bb638d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523738
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/itables/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- see #410814
+- Blocked by: https://github.com/NixOS/nixpkgs/issues/523712
 
-diff --git a/pkgs/development/python-modules/itables/default.nix b/pkgs/development/python-modules/itables/default.nix
-index 7b75a05e5e76..b367545cb49b 100644
---- a/pkgs/development/python-modules/itables/default.nix
-+++ b/pkgs/development/python-modules/itables/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "itables";
--  version = "2.7.3";
-+  version = "2.8.0";
- 
-   # itables has 4 different node packages, each with their own
-   # package-lock.json, and partially depending on each other.
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   # the source tarball from pypi, which includes the javascript bundle already.
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-epaA2iCqZJWGgmXTl/GozAPY/bxZJ2DT3bELTWCB/3M=";
-+    hash = "sha256-uDJfvb0GEATyHqYkJZROXnGmTCpkhJlk4KSwAM3nA2I=";
-   };
- 
-   pyproject = true;
+Let use this release as a motivation to *finally* get rid of gtk2. This warning is intended to trigger for every sub packages and alert possible maintainer to find a solution.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523738
+base-commit: d80ba2f1408115a14b3cffae3c399bbe1d7d9c9e
