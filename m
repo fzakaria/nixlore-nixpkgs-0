@@ -1,33 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.volkovlabs-variable-panel: 5.1.3 -> 5.2.0
-Date: Sun, 24 May 2026 19:44:09 +0000
-Message-ID: <523739.patch.25de8530fd0e@nixpkgs.nixlore.dev>
-In-Reply-To: <523739@nixpkgs.nixlore.dev>
-References: <523739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resync-rs: init at v0.3.0
+Date: Sun, 24 May 2026 19:44:55 +0000
+Message-ID: <523740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523739/commits/25de8530fd0e05165e81d02e98ad0b8f44cf0c88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523740
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/volkovlabs-variable-panel/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- modern rsync re-implementation with valid major improvements over classic rsync
+  => mmap + copy_file_range(2), FastCDC (Gear hash), BLAKE3 (256-bit, SIMD), TLS, ...
+  => https://vedlinuxian.github.io/resync-rs/
+- valid codebase, just stiching some well known popular libs together
+- project check into github are fresh and single (visible) developer only, but seems mostly ai-free code and stable
+- pls verify, 2nd opinion are welcome: https://github.com/vedLinuxian/resync-rs
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-variable-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-variable-panel/default.nix
-index 3dc1aadadf96..da5e64159391 100644
---- a/pkgs/servers/monitoring/grafana/plugins/volkovlabs-variable-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/volkovlabs-variable-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "volkovlabs-variable-panel";
--  version = "5.1.3";
--  zipHash = "sha256-oNTTvNelEKENDJ7xsjbtwGg2rsKZn9iy52l1zZWE26I=";
-+  version = "5.2.0";
-+  zipHash = "sha256-MzxKOJhDc0qogIPCnhf5bG/GcSzT6RbwYxU81Qj/NO8=";
-   meta = {
-     description = "Variable panel allows you to have dashboard filters in a separate panel which you can place anywhere on the dashboard";
-     license = lib.licenses.asl20;
+Would like to give it a try and a push. The advantages over classic rsync are real.
+With positive feedback would like to integrate backend as server into services.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523740
+base-commit: f66b2aa4f546554404e1b8ee74a55d5c029660a4
