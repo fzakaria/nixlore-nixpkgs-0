@@ -1,17 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.upnpclient: init at 2.0.3
-Date: Sun, 24 May 2026 19:01:14 +0000
-Message-ID: <521843.r4353273296@nixpkgs.nixlore.dev>
-In-Reply-To: <521843@nixpkgs.nixlore.dev>
-References: <521843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tfenv: fix darwin `ggrep` lookup and writable config dir
+Date: Sun, 24 May 2026 20:11:31 +0000
+Message-ID: <521878.rc3295238290@nixpkgs.nixlore.dev>
+In-Reply-To: <521878.patch.f412499a6259@nixpkgs.nixlore.dev>
+References: <521878@nixpkgs.nixlore.dev> <521878.patch.f412499a6259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521843#pullrequestreview-4353273296
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521878#discussion_r3295238290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/tf/tfenv/package.nix b/pkgs/by-name/tf/tfenv/package.nix
+> @@ -43,26 +57,26 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    postFixup = ''
+> +    mkdir -p $out/share/tfenv/bin-extra
+> +    ln -s ${gnugrep}/bin/grep $out/share/tfenv/bin-extra/ggrep
 
-Please rebase to make the CI pass (your maintainer pr was merged) :D
+```suggestion
+    ln -s ${lib.getExe gnugrep} $out/share/tfenv/bin-extra/ggrep
+```
+nit
