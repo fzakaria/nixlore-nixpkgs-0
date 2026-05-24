@@ -1,46 +1,60 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easyeffects: hide `x42-plugins` behind `isx86`
-Date: Sun, 24 May 2026 16:14:37 +0000
-Message-ID: <523664.patch.820de37604f5@nixpkgs.nixlore.dev>
-In-Reply-To: <523664@nixpkgs.nixlore.dev>
-References: <523664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-codspeed: 4.6.0 -> 4.7.0
+Date: Sun, 24 May 2026 16:17:33 +0000
+Message-ID: <523648.r4353096237@nixpkgs.nixlore.dev>
+In-Reply-To: <523648@nixpkgs.nixlore.dev>
+References: <523648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523664/commits/820de37604f513da5438ba765ec53a5a7752c117
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523648#pullrequestreview-4353096237
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/easyeffects/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
-index dc10fe8e2d91..ad1fe21927ec 100644
---- a/pkgs/by-name/ea/easyeffects/package.nix
-+++ b/pkgs/by-name/ea/easyeffects/package.nix
-@@ -114,8 +114,10 @@ stdenv.mkDerivation (finalAttrs: {
-     speexdsp'
-     onetbb
-     webrtc-audio-processing
--    x42-plugins
-     zita-convolver
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isx86 [
-+    x42-plugins
-   ];
- 
-   preFixup =
-@@ -124,8 +126,10 @@ stdenv.mkDerivation (finalAttrs: {
-         calf # compressor exciter, bass enhancer and others
-         lsp-plugins # delay, limiter, multiband compressor
-         mda_lv2 # loudness
--        x42-plugins # autotune
-         zam-plugins # maximizer
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isx86 [
-+        x42-plugins # autotune
-       ];
- 
-       ladspaPlugins = [
+Derivation is same as on master.
+
+@NixOS/nixpkgs-merge-bot merge
+
+nixpkgs-review
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523648`
+Commit: [`3ad8c3222defd4b247938e3a74030be0bbabc3e9`](https://github.com/NixOS/nixpkgs/commit/3ad8c3222defd4b247938e3a74030be0bbabc3e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ad8c3222defd4b247938e3a74030be0bbabc3e9..pull/523648/head))
+Merge: [`ff71836adc1a7e613c543f6559f0080bf04c36ba`](https://github.com/NixOS/nixpkgs/commit/ff71836adc1a7e613c543f6559f0080bf04c36ba)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26365377362
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cargo-codspeed
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
