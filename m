@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gamescope: refactor option `capSysNice` using `lib.mkEnableOption`
-Date: Sun, 24 May 2026 11:04:18 +0000
-Message-ID: <523400.rc3294311278@nixpkgs.nixlore.dev>
-In-Reply-To: <523400.patch.22cd0278eeac@nixpkgs.nixlore.dev>
-References: <523400@nixpkgs.nixlore.dev> <523400.patch.22cd0278eeac@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 11:06:01 +0000
+Message-ID: <523400.rc3294313629@nixpkgs.nixlore.dev>
+In-Reply-To: <523400.rc3294311278@nixpkgs.nixlore.dev>
+References: <523400@nixpkgs.nixlore.dev> <523400.rc3294311278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523400#discussion_r3294311278
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523400#discussion_r3294313629
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    };
 > +    capSysNice = lib.mkEnableOption "cap_sys_nice capability on the GameScope binary so that it may renice itself";
 
-Prefixing `Whether to enable` here reads weird
+a little indeed, but I didn't have any better inspiration 
+
+do you have a suggestion?
