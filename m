@@ -1,15 +1,17 @@
-From: "jtamagnan" <jtamagnan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render-cli: 2.17.0 -> 2.18.0
-Date: Sun, 24 May 2026 23:34:50 +0000
-Message-ID: <523817.c4530518546@nixpkgs.nixlore.dev>
-In-Reply-To: <523817@nixpkgs.nixlore.dev>
-References: <523817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netboxPlugins.netbox-lifecycle: init at 1.1.9, python3Packages.pydriller: init at 2.9, netboxPlugins.netbox-config-backup: init at 2.2.2, netboxPlugins.netbox-lists: init at 4.0.4, netboxPlugins.netbox-security: init at 1.4.5
+Date: Sun, 24 May 2026 23:35:26 +0000
+Message-ID: <523753.r4353591461@nixpkgs.nixlore.dev>
+In-Reply-To: <523753@nixpkgs.nixlore.dev>
+References: <523753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523817#issuecomment-4530518546
-X-GitHub-Login: jtamagnan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753#pullrequestreview-4353591461
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
