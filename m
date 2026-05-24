@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hysteria: 2.9.1 -> 2.11.0
-Date: Sun, 24 May 2026 12:03:08 +0000
-Message-ID: <523604.patch.deb94d60a636@nixpkgs.nixlore.dev>
-In-Reply-To: <523604@nixpkgs.nixlore.dev>
-References: <523604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.2.16 -> 3.2.17
+Date: Sun, 24 May 2026 12:07:17 +0000
+Message-ID: <523579.c4528556869@nixpkgs.nixlore.dev>
+In-Reply-To: <523579@nixpkgs.nixlore.dev>
+References: <523579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523604/commits/deb94d60a636a3ffbe21569bca81652345f87dea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523579#issuecomment-4528556869
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hysteria/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @Hythera I was experiencing the same thing, but I was seeing it on this and older versions (3.2.15 & 3.2.16) and I couldn't find people reporting the same bug happening so I had assumed that was just me having the issue. 
 
-diff --git a/pkgs/by-name/hy/hysteria/package.nix b/pkgs/by-name/hy/hysteria/package.nix
-index c287967061b7..2e5fb4c8b31f 100644
---- a/pkgs/by-name/hy/hysteria/package.nix
-+++ b/pkgs/by-name/hy/hysteria/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "hysteria";
--  version = "2.9.1";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "apernet";
-     repo = "hysteria";
-     rev = "app/v${finalAttrs.version}";
--    hash = "sha256-pWiEY1H9iX5aX2nR/K8fNKeAbzLOCZhEe5KLk4arot4=";
-+    hash = "sha256-9G+kbYLfrucZ9WhLRZmenZUGDXuMjtwR8a91deCAzGk=";
-   };
- 
--  vendorHash = "sha256-IFC/LMI28cGfUTtgTYf045OAEaMdPgd1bzhdSngQlrA=";
-+  vendorHash = "sha256-oQBdrolZLliesWQ9uqqKp5gXLU/Ze8+b2QTGOamTLjQ=";
-   proxyVendor = true;
- 
-   ldflags =
+It's seems like I've missed the issue. Presumably because I still had those files cached and therefor didn't experience the error.
+
+> I can add that patch to the PR if that's what you want.
+
+Yes, please. This is an issue that is probably affects all users. I'm still unsure if this is just a `nixpkgs` packaging issue or if this is also present for other linux users. I'll have to look more into this.
