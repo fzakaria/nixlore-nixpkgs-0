@@ -1,32 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: =?utf-8?q?L=C6=B0=C6=A1ng_Vi=E1=BB=87t_Ho=C3=A0ng?= <tcm4095@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.resend: 2.23.0 -> 2.30.1
+Subject: [PATCH 1/1] nixos/kmscon: spawn kmscon on tty1 only if the display manager is disabled
 Date: Sun, 24 May 2026 08:56:17 +0000
-Message-ID: <523560.c4527898965@nixpkgs.nixlore.dev>
-In-Reply-To: <523560@nixpkgs.nixlore.dev>
-References: <523560@nixpkgs.nixlore.dev>
+Message-ID: <523569.patch.2582edbf66bc@nixpkgs.nixlore.dev>
+In-Reply-To: <523569@nixpkgs.nixlore.dev>
+References: <523569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523560#issuecomment-4527898965
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523569/commits/2582edbf66bcddee914471a7d1e9c567989c8bb6
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523560`
-Commit: `60f68d3536bd056d896efea07b81e40e0af9d4b3`
-
+ #513042 tried to do this, but used `systemd.services."getty.target"` instead of
+ `systemd.targets.getty`, leading to kmscon being disabled unconditionally
 ---
-### `x86_64-linux`
+ nixos/modules/services/ttys/kmscon.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-  :white_check_mark: 6 packages built:
-
-- litellm
-- litellm.dist
-- python313Packages.resend
-- python313Packages.resend.dist
-- python314Packages.resend
-- python314Packages.resend.dist
+diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+index 85b47e1b62ce..664e6e70badc 100644
+--- a/nixos/modules/services/ttys/kmscon.nix
++++ b/nixos/modules/services/ttys/kmscon.nix
+@@ -154,9 +154,14 @@ in
+       aliases = [ "autovt@.service" ];
+     };
+ 
++    systemd.additionalUpstreamSystemUnits = [
++      "getty.target"
++      "getty-pre.target"
++    ];
++
+     # tty1 is special: logind does not spawn autovt@tty1, it expects a static
+     # pull-in via getty.target. With getty@ suppressed, we must replace it.
+-    systemd.services."getty.target".wants = lib.mkIf (!config.services.displayManager.enable) [
++    systemd.targets.getty.wants = lib.mkIf (!config.services.displayManager.enable) [
+       "kmsconvt@tty1.service"
+     ];
+ 
