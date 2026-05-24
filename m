@@ -1,26 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/music-assistant: disable MemoryDenyWriteExecute
-Date: Sun, 24 May 2026 16:03:10 +0000
-Message-ID: <523654.rc3294927203@nixpkgs.nixlore.dev>
-In-Reply-To: <523654.rc3294920003@nixpkgs.nixlore.dev>
-References: <523654@nixpkgs.nixlore.dev> <523654.rc3294920003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] .github: Add release-26.05 CI config
+Date: Sun, 24 May 2026 16:03:15 +0000
+Message-ID: <523662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523654#discussion_r3294927203
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523662
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
-> @@ -155,7 +155,6 @@ in
->          CapabilityBoundingSet = [ "" ];
->          DevicePolicy = "closed";
->          LockPersonality = true;
-> -        MemoryDenyWriteExecute = !useYTMusic;
+Bot-based backport to `release-26.05`, triggered by a label in #523610.
 
-I would go for
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-> breaks pyopenssl's cffi calls, used in remote access feature
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-And then update the commit message accordingly, because we are now disabling the setting, not unsetting it.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523662
+base-commit: 5c1be167564b8e665e8612028bd0b7fd445949e3
