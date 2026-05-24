@@ -1,17 +1,21 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] manifold: 3.4.1 -> 3.5.0
-Date: Sun, 24 May 2026 15:21:29 +0000
-Message-ID: <523640.r4353027860@nixpkgs.nixlore.dev>
-In-Reply-To: <523640@nixpkgs.nixlore.dev>
-References: <523640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 150.0.3-1 -> 151.0.1-2
+Date: Sun, 24 May 2026 15:21:37 +0000
+Message-ID: <523628.r4353027989@nixpkgs.nixlore.dev>
+In-Reply-To: <523628@nixpkgs.nixlore.dev>
+References: <523628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523640#pullrequestreview-4353027860
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523628#pullrequestreview-4353027989
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
+Derivation is the same as on master since the branch off was just now. Therefor there shouldn't be any issues.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
