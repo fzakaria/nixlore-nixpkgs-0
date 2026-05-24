@@ -1,31 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-notebook: fix build with pytest 9
-Date: Sun, 24 May 2026 20:16:20 +0000
-Message-ID: <523374.rc3295245072@nixpkgs.nixlore.dev>
-In-Reply-To: <523374.patch.81a7ca2c6dfd@nixpkgs.nixlore.dev>
-References: <523374@nixpkgs.nixlore.dev> <523374.patch.81a7ca2c6dfd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kin-openapi: 0.138.0 -> 0.139.0
+Date: Sun, 24 May 2026 20:17:17 +0000
+Message-ID: <523387.c4529852354@nixpkgs.nixlore.dev>
+In-Reply-To: <523387@nixpkgs.nixlore.dev>
+References: <523387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523374#discussion_r3295245072
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523387#issuecomment-4529852354
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-notebook/pytest9-collect-hook.patch b/pkgs/development/python-modules/pytest-notebook/pytest9-collect-hook.patch
-> @@ -0,0 +1,32 @@
-> [...]
-> +-def pytest_collect_file(path, parent):
-> ++def pytest_collect_file(file_path, parent):
-> +     """Collect Jupyter notebooks using the specified pytest hook."""
-> +     kwargs, other_args = gather_config_options(parent.config)
-> +     if other_args.get("nb_test_files", False) and any(
-> +-        path.fnmatch(pat) for pat in other_args.get("nb_file_fnmatch", ["*.ipynb"])
-> ++        fnmatch(file_path.name, pat)
-> ++        for pat in other_args.get("nb_file_fnmatch", ["*.ipynb"])
+@6543 wants to merge this PR.
 
-Shouldn't this be on one line?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: 6543 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 6543 is a maintainer of all touched packages on the master branch.
 
-```suggestion
-+        fnmatch(file_path.name, pat) for pat in other_args.get("nb_file_fnmatch", ["*.ipynb"])
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
