@@ -1,35 +1,48 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] auto-multiple-choice: remove legacy tlType, pkgs attributes
-Date: Sun, 24 May 2026 16:33:22 +0000
-Message-ID: <523671.patch.5909aede31e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] eukleides: remove legacy tlType, pkgs attributes
+Date: Sun, 24 May 2026 16:33:23 +0000
+Message-ID: <523671.patch.978486f83921@nixpkgs.nixlore.dev>
 In-Reply-To: <523671@nixpkgs.nixlore.dev>
 References: <523671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523671/commits/5909aede31e54ccb81121622da620d814c53669f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523671/commits/978486f83921021eecb6230f153bd17ac33c2a66
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aaf6a1e1f4911bb3be2d469538411774f356b7ca)
+(cherry picked from commit 27f106cf12ff7e5af90bb279ee2e3af5b08942bf)
 ---
- pkgs/by-name/au/auto-multiple-choice/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/eu/eukleides/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/au/auto-multiple-choice/package.nix b/pkgs/by-name/au/auto-multiple-choice/package.nix
-index 9c754efdfb61..1dd15b5b40c1 100644
---- a/pkgs/by-name/au/auto-multiple-choice/package.nix
-+++ b/pkgs/by-name/au/auto-multiple-choice/package.nix
-@@ -145,11 +145,6 @@ stdenv.mkDerivation (finalAttrs: {
-     perlWithPackages
+diff --git a/pkgs/by-name/eu/eukleides/package.nix b/pkgs/by-name/eu/eukleides/package.nix
+index 9d43405c6a4b..f8ef0b20da27 100644
+--- a/pkgs/by-name/eu/eukleides/package.nix
++++ b/pkgs/by-name/eu/eukleides/package.nix
+@@ -91,17 +91,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "tex"
    ];
  
 -  passthru = {
 -    tlType = "run";
--    pkgs = [ finalAttrs.finalPackage ];
+-    # packages needed by euktoeps, euktopdf and eukleides.sty
+-    tlDeps = with texlive; [
+-      collection-pstricks
+-      epstopdf
+-      iftex
+-      moreverb
+-    ];
+-    pkgs = [ finalAttrs.finalPackage.tex ];
 -  };
--
-   meta = {
-     description = "Create and manage multiple choice questionnaires with automated marking";
-     mainProgram = "auto-multiple-choice";
++  # packages needed by euktoeps, euktopdf and eukleides.sty
++  passthru.tlDeps = with texlive; [
++    collection-pstricks
++    epstopdf
++    iftex
++    moreverb
++  ];
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
