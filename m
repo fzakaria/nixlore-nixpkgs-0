@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.54.0 -> 2.56.0
-Date: Sun, 24 May 2026 03:11:11 +0000
-Message-ID: <521971.r4351736503@nixpkgs.nixlore.dev>
-In-Reply-To: <521971@nixpkgs.nixlore.dev>
-References: <521971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Contracts for file backups
+Date: Sun, 24 May 2026 03:17:01 +0000
+Message-ID: <522054.c4527254425@nixpkgs.nixlore.dev>
+In-Reply-To: <522054@nixpkgs.nixlore.dev>
+References: <522054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521971#pullrequestreview-4351736503
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522054#issuecomment-4527254425
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+For #506343 what the plan for that PR now with this?
