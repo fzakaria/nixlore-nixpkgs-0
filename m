@@ -1,29 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-codspeed: 4.6.0 -> 4.7.0
-Date: Sun, 24 May 2026 16:46:37 +0000
-Message-ID: <523648.c4529381270@nixpkgs.nixlore.dev>
-In-Reply-To: <523648@nixpkgs.nixlore.dev>
-References: <523648@nixpkgs.nixlore.dev>
+Subject: Which optional features should be enabled by default?
+Date: Sun, 24 May 2026 16:46:41 +0000
+Message-ID: <523678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523648#issuecomment-4529381270
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523678
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+There are a number of packages where enabling an optional feature requires bringing in a nontrivial library, such as `gpsd` or `avahi` ([Example 1](https://github.com/NixOS/nixpkgs/blob/f5e0041fc9b35ee7e086fa79baf388afba48d7a1/pkgs/by-name/di/direwolf/package.nix#L1-L22); [Example 2](https://github.com/NixOS/nixpkgs/blob/ab1436b980e30e768eb8fc386c978ee49e7c9247/pkgs/by-name/mo/monado/package.nix#L1-L63)). For things like CUDA or ROCm, following the `config` value is obviously the right way to go, but for the vast majority of packages right now, it's up to individual package maintainers to determine which dependencies to have installed by default and/or which combinations to expose as variants. However, this leaves users with no good model for what features they can expect when installing a package from nixpkgs, and can lead to disagreements between package maintainers that lead to PRs stalling (e.g. https://github.com/NixOS/nixpkgs/pull/498631/changes#r2915406526). Thoughts?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/523678
