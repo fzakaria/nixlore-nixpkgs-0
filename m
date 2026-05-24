@@ -1,24 +1,37 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] Haskell updates
-Date: Sun, 24 May 2026 16:55:28 +0000
-Message-ID: <523682.r4353142490@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/51] haskell.packages.ghc914: drop obsolete package upgrades
+Date: Sun, 24 May 2026 16:55:29 +0000
+Message-ID: <523682.patch.e78b52efb284@nixpkgs.nixlore.dev>
 In-Reply-To: <523682@nixpkgs.nixlore.dev>
 References: <523682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523682#pullrequestreview-4353142490
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523682/commits/e78b52efb284b0cc55d1b038dfc33dfee7d8c044
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+We use these version by default now.
+---
+ .../haskell-modules/configuration-ghc-9.14.x.nix            | 6 ------
+ 1 file changed, 6 deletions(-)
 
-The PR's base branch is set to `staging`, but 51 commits from the `haskell-updates` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `haskell-updates` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/haskell-updates HEAD)
-  git rebase --onto 89afca31a77b6850e7335d60e3d35cd742e772cb c990defdc15448d90b3a34901e6deec2dc53077b
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+index 4c77db4e6016..f31f2c0325f7 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+@@ -81,13 +81,7 @@ with haskellLib;
+   #
+ 
+   ghc-exactprint = doDistribute self.ghc-exactprint_1_14_0_0;
+-  hedgehog = doDistribute self.hedgehog_1_7;
+   hie-bios = doDistribute (dontCheck self.hie-bios_0_19_0); # Tests access homeless-shelter.
+-  lifted-async = doDistribute self.lifted-async_0_11_0;
+-  parallel = doDistribute self.parallel_3_3_0_0;
+-  tagged = doDistribute self.tagged_0_8_10;
+-  unordered-containers = doDistribute self.unordered-containers_0_2_21;
+-  HTTP = doDistribute self.HTTP_4000_5_0;
+ 
+   #
+   # Jailbreaks
