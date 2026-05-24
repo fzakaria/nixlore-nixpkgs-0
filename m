@@ -1,22 +1,51 @@
-From: "skorpy2009" <skorpy2009@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluetooth: broken by unrelated commit
-Date: Sat, 23 May 2026 20:34:46 +0000
-Message-ID: <521528.c4526464704@nixpkgs.nixlore.dev>
-In-Reply-To: <521528@nixpkgs.nixlore.dev>
-References: <521528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] siyuan: support darwin
+Date: Sun, 24 May 2026 11:22:59 +0000
+Message-ID: <521546.c4528351547@nixpkgs.nixlore.dev>
+In-Reply-To: <521546@nixpkgs.nixlore.dev>
+References: <521546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521528#issuecomment-4526464704
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521546#issuecomment-4528351547
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is there:
-6.18:
-https://github.com/NixOS/nixpkgs/commit/8bd16a6891b63143c89e67fec71d39be32dfcc7e
-https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/drivers/bluetooth/btmtk.c?id=v6.18.33&id2=v6.18.32
+## `nixpkgs-review` result
 
-7.0:
-https://github.com/NixOS/nixpkgs/commit/60084bc78f912b0d8ad2eb440cdc8d2562756e05
-https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/drivers/bluetooth/btmtk.c?id=v7.0.10&id2=v7.0.9
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 521546`
+Commit: [`062581ebdc8c71d5e1065aeb2005f9b19770fd32`](https://github.com/NixOS/nixpkgs/commit/062581ebdc8c71d5e1065aeb2005f9b19770fd32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/062581ebdc8c71d5e1065aeb2005f9b19770fd32..pull/521546/head))
+Merge: [`7af2cdc56dea8f2a71e6a05969551c47284ef865`](https://github.com/NixOS/nixpkgs/commit/7af2cdc56dea8f2a71e6a05969551c47284ef865)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/26359325161
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- siyuan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- siyuan
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- siyuan
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- siyuan
