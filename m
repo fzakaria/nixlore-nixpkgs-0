@@ -1,27 +1,33 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut: init at 3.68.0
-Date: Sun, 24 May 2026 08:36:39 +0000
-Message-ID: <519226.rc3294137514@nixpkgs.nixlore.dev>
-In-Reply-To: <519226.rc3255867411@nixpkgs.nixlore.dev>
-References: <519226@nixpkgs.nixlore.dev> <519226.rc3255867411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhd2vl: 0-unstable-2022-12-26 -> 0-unstable-2026-02-16
+Date: Sun, 24 May 2026 09:25:13 +0000
+Message-ID: <519221.c4527962482@nixpkgs.nixlore.dev>
+In-Reply-To: <519221@nixpkgs.nixlore.dev>
+References: <519221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519226#discussion_r3294137514
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519221#issuecomment-4527962482
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +    inherit (finalAttrs) src missingHashes patches;
-> +    hash = "sha256-o0u9dAoo0sTEV+kjQg8TjRNAIcx8fqfk79HsDwAXriA=";
-> +  };
-> +
-> +  postConfigure = ''
-> +    cp -r ${electron.dist} electron-dist
-> +    chmod u+w -R electron-dist
-> +  '';
+@felixsinger wants to merge this PR.
 
-`rg electron-dist` over all of nixpkgs: the packages which `cp -r ${electron.dist} electron-dist` & chmod it nearly all go on to use `electron-builder -c.electronDist=electron-dist` -- not `electron-builder -c.electronDist=${electron.dist}`. i would think that detail is significant, otherwise what's the code path that uses your `electron-dist` copy?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: felixsinger is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - matthuszagh
+
+:x: Pull Request could not be merged (#305350)
