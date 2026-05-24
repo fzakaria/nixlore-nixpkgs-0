@@ -1,43 +1,49 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pgcopydb: 0.17 -> 0.17-unstable-2026-05-21
-Date: Sun, 24 May 2026 21:39:31 +0000
-Message-ID: <523786.patch.6e3f57e4db27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pgcopydb: propagate postgresql's buildInputs
+Date: Sun, 24 May 2026 21:39:32 +0000
+Message-ID: <523786.patch.6afef1c80a05@nixpkgs.nixlore.dev>
 In-Reply-To: <523786@nixpkgs.nixlore.dev>
 References: <523786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523786/commits/6e3f57e4db27a98f0d9e7de6f91f3040722333b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523786/commits/6afef1c80a05389c7e96bc78c4341fd70fe18179
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest commit from main, where a build failure with PostgreSQL
-18 was recently fixed.
+Some of the build inputs required here are required because this links
+against internals of PostgreSQL. The latter might be configured with
+different dependencies on different platforms and such, so it's easier
+to just depend on postgresql's build inputs.
 
-The last release is from 2024, so it's time.
+This fixes the build with PostgreSQL 18, which added libnuma as a new
+dependency.
 ---
- pkgs/by-name/pg/pgcopydb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pg/pgcopydb/package.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/pg/pgcopydb/package.nix b/pkgs/by-name/pg/pgcopydb/package.nix
-index 906bab8156dc..d55a72b2a7d3 100644
+index d55a72b2a7d3..f9ba308e0b30 100644
 --- a/pkgs/by-name/pg/pgcopydb/package.nix
 +++ b/pkgs/by-name/pg/pgcopydb/package.nix
-@@ -17,13 +17,13 @@
+@@ -31,18 +31,11 @@ clangStdenv.mkDerivation (finalAttrs: {
+     postgresql.pg_config
+   ];
  
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "pgcopydb";
--  version = "0.17";
-+  version = "0.17-unstable-2026-05-21";
+-  buildInputs = [
++  buildInputs = postgresql.buildInputs ++ [
+     boehmgc
+-    libkrb5
+-    openssl
+     postgresql
+-    readline
+     sqlite
+-    zlib
+     python3Packages.sphinxHook
+-  ]
+-  ++ lib.optionals clangStdenv.hostPlatform.isLinux [
+-    pam
+   ];
  
-   src = fetchFromGitHub {
-     owner = "dimitri";
-     repo = "pgcopydb";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-g5MC4F0BYgTimpJZDX+PepFLXv1QuH7XGlzV66xM11M=";
-+    rev = "984269274ccdaf0d297ed82db635e6746be55b75";
-+    hash = "sha256-qTtziRdsge4YtQTTfWQ5KD8SQn2HYnj3rDMcrbI56SY=";
-   };
- 
-   nativeBuildInputs = [
+   hardeningDisable = [ "format" ];
