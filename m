@@ -1,40 +1,54 @@
-From: =?utf-8?q?L=C6=B0=C6=A1ng_Vi=E1=BB=87t_Ho=C3=A0ng?= <tcm4095@gmail.com>
+From: "hmih" <hmih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kmscon: spawn kmscon on tty1 only if the display manager is disabled
-Date: Sun, 24 May 2026 08:56:17 +0000
-Message-ID: <523569.patch.2582edbf66bc@nixpkgs.nixlore.dev>
-In-Reply-To: <523569@nixpkgs.nixlore.dev>
-References: <523569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openfpgaloader: 1.0.0 -> 1.1.1
+Date: Sun, 24 May 2026 08:56:45 +0000
+Message-ID: <523570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523569/commits/2582edbf66bcddee914471a7d1e9c567989c8bb6
-X-GitHub-Login: player131007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523570
+X-GitHub-Login: hmih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- #513042 tried to do this, but used `systemd.services."getty.target"` instead of
- `systemd.targets.getty`, leading to kmscon being disabled unconditionally
----
- nixos/modules/services/ttys/kmscon.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+I want to bump openfpgaloader to get support for my board. I used pi + deepseek for this.
 
-diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
-index 85b47e1b62ce..664e6e70badc 100644
---- a/nixos/modules/services/ttys/kmscon.nix
-+++ b/nixos/modules/services/ttys/kmscon.nix
-@@ -154,9 +154,14 @@ in
-       aliases = [ "autovt@.service" ];
-     };
- 
-+    systemd.additionalUpstreamSystemUnits = [
-+      "getty.target"
-+      "getty-pre.target"
-+    ];
-+
-     # tty1 is special: logind does not spawn autovt@tty1, it expects a static
-     # pull-in via getty.target. With getty@ suppressed, we must replace it.
--    systemd.services."getty.target".wants = lib.mkIf (!config.services.displayManager.enable) [
-+    systemd.targets.getty.wants = lib.mkIf (!config.services.displayManager.enable) [
-       "kmsconvt@tty1.service"
-     ];
- 
+Release notes:
+  * v1.0.0 - https://github.com/trabucayre/openFPGALoader/releases/tag/v1.1.0
+  * v1.1.1 - https://github.com/trabucayre/openFPGALoader/releases/tag/v1.1.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523570
+base-commit: bc81b2085f1ed3d93e13b58aafcf26f246975f12
