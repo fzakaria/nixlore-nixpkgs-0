@@ -1,19 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx{Stable,Mainline}: add patch for CVE-2026-9256
-Date: Sun, 24 May 2026 00:49:29 +0000
-Message-ID: <523267.r4351622465@nixpkgs.nixlore.dev>
-In-Reply-To: <523267@nixpkgs.nixlore.dev>
-References: <523267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uncover: 1.1.0 -> 1.2.1
+Date: Sun, 24 May 2026 00:52:44 +0000
+Message-ID: <523477.merged.1779583964@nixpkgs.nixlore.dev>
+In-Reply-To: <523477@nixpkgs.nixlore.dev>
+References: <523477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523267#pullrequestreview-4351622465
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523477
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Diff is identical to my testing earlier, where everything looked good, and `nginx`, `nginx.tests`, `nginxMainline`, and `nginxMainline.tests` build on x86_64-linux and aarch64-linux (with the exception of `nixosTests.nginx-etag`, which times out on aarch64-linux, but I think that's just because my builder is a pi).
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Merged into master as 2b9a54ffbdfb5e7cf2d064ddf1224ac8c4d5b547.
