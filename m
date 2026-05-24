@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] planify: 4.19.3 -> 4.19.4
-Date: Sun, 24 May 2026 15:25:24 +0000
-Message-ID: <523649.patch.10a1b0fa886d@nixpkgs.nixlore.dev>
-In-Reply-To: <523649@nixpkgs.nixlore.dev>
-References: <523649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.5.1 -> 2.6.0
+Date: Sun, 24 May 2026 15:26:07 +0000
+Message-ID: <523624.c4529154959@nixpkgs.nixlore.dev>
+In-Reply-To: <523624@nixpkgs.nixlore.dev>
+References: <523624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523649/commits/10a1b0fa886dae72d05419160c2f2a287b908471
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523624#issuecomment-4529154959
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/planify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/planify/package.nix b/pkgs/by-name/pl/planify/package.nix
-index 0c7fb926911b..3ececb7f0c93 100644
---- a/pkgs/by-name/pl/planify/package.nix
-+++ b/pkgs/by-name/pl/planify/package.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "planify";
--  version = "4.19.3";
-+  version = "4.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "alainm23";
-     repo = "planify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-811T28jvPTHwNDlR03Ym2f6RPq0N3FLZFqnThBIW1CU=";
-+    hash = "sha256-TUtaz0dYy4j6WBcHCLJR5+Rh6PwcU51PfxvdgEUM+vU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523624`
+Commit: `e9ea113abd9a5fd1595e6caa2df54bb43f0044f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- fluffychat
+- fluffychat-web
+- fluffychat-web.pubcache
+- fluffychat.debug
+- fluffychat.pubcache
