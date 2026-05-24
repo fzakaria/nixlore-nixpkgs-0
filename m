@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libass: remove libiconv dependency on darwin
-Date: Sun, 24 May 2026 18:45:15 +0000
-Message-ID: <523719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libass: remove libiconv dependency on darwin
+Date: Sun, 24 May 2026 18:45:16 +0000
+Message-ID: <523719.patch.dd411ee50591@nixpkgs.nixlore.dev>
+In-Reply-To: <523719@nixpkgs.nixlore.dev>
+References: <523719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523719/commits/dd411ee50591dd1784732c29082a384bac99a166
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #521620.
+This is already in stdenv.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f6172a101fe458c28e6d70de9e530b2699693d0d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523719
-base-commit: 354c383d32a5854e9cf0aa993242265169bcc34f
+ pkgs/by-name/li/libass/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libass/package.nix b/pkgs/by-name/li/libass/package.nix
+index 61b8611327f0..045b0d926bdb 100644
+--- a/pkgs/by-name/li/libass/package.nix
++++ b/pkgs/by-name/li/libass/package.nix
+@@ -44,9 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fribidi
+     harfbuzz
+   ]
+-  ++ lib.optional fontconfigSupport fontconfig
+-  # TODO: remove dep after branchoff (in darwin stdenv)
+-  ++ lib.optional stdenv.hostPlatform.isDarwin libiconv.out;
++  ++ lib.optional fontconfigSupport fontconfig;
+ 
+   meta = {
+     description = "Portable ASS/SSA subtitle renderer";
