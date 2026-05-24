@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: 6.5.1 -> 6.5.2
-Date: Sun, 24 May 2026 20:47:58 +0000
-Message-ID: <523763.merged.1779655678@nixpkgs.nixlore.dev>
-In-Reply-To: <523763@nixpkgs.nixlore.dev>
-References: <523763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.dissect-hypervisor: disable failing test
+Date: Sun, 24 May 2026 20:48:56 +0000
+Message-ID: <523773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523773
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f0a3f261676527acf72f671bfa9f5a729b901d49.
+Bot-based backport to `release-26.05`, triggered by a label in #523752.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523773
+base-commit: 88ce442adc39da9f585ce9d535ef34e7da981697
