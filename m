@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pcc" <pcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: 1.0.3 -> 1.1.0
-Date: Sat, 23 May 2026 18:27:18 +0000
-Message-ID: <518852.merged.1779560838@nixpkgs.nixlore.dev>
-In-Reply-To: <518852@nixpkgs.nixlore.dev>
-References: <518852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arm-trusted-firmware: add dtc to build dependencies
+Date: Sun, 24 May 2026 11:11:37 +0000
+Message-ID: <518985.c4528303790@nixpkgs.nixlore.dev>
+In-Reply-To: <518985@nixpkgs.nixlore.dev>
+References: <518985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518852
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518985#issuecomment-4528303790
+X-GitHub-Login: pcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88c9dbcbdd58dd3e3d033a5bf578cef74bc9d4f0.
+@lopsided98 ping
