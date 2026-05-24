@@ -1,31 +1,36 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] texliveFullWithDocs: init at 2025-r78234-final
-Date: Sun, 24 May 2026 16:33:15 +0000
-Message-ID: <523671.patch.995debc65c59@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] tests.texlive.texdoc: use withDocs to add the doc containers
+Date: Sun, 24 May 2026 16:33:16 +0000
+Message-ID: <523671.patch.be4b75107f07@nixpkgs.nixlore.dev>
 In-Reply-To: <523671@nixpkgs.nixlore.dev>
 References: <523671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523671/commits/995debc65c59457b26c6c1ccdf26eea67097b652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523671/commits/be4b75107f07e8e1b91c99c75221340a603bf3b5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 38a19e2d2f6fc4e4c688485e404b64dd01c5b0bf)
+(cherry picked from commit 96c9b622de66e64771a019373d6afffa8b6a9a85)
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/test/texlive/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1de407b42f0f..a7b3727254e1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1737,6 +1737,7 @@ with pkgs;
-     texliveSmall
-     texliveTeTeX
-     ;
-+  texliveFullWithDocs = texliveFull.overrideAttrs { withDocs = true; };
-   texlivePackages = recurseIntoAttrs (lib.mapAttrs (_: v: v.build) texlive.pkgs);
- 
-   futhark = haskell.lib.compose.justStaticExecutables haskellPackages.futhark;
+diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
+index 36a5dbb9b8a6..052bfa5e6636 100644
+--- a/pkgs/test/texlive/default.nix
++++ b/pkgs/test/texlive/default.nix
+@@ -239,11 +239,7 @@ rec {
+     runCommand "texlive-test-texdoc"
+       {
+         nativeBuildInputs = [
+-          (texlive.withPackages (ps: [
+-            ps.luatex
+-            ps.texdoc
+-            ps.texdoc.texdoc
+-          ]))
++          ((texlive.withPackages (ps: [ ps.texdoc ])).overrideAttrs { withDocs = true; })
+         ];
+       }
+       ''
