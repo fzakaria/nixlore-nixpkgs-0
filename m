@@ -1,50 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.diffusers: 0.36.0 -> 0.38.0
-Date: Sun, 24 May 2026 18:00:45 +0000
-Message-ID: <523702.patch.94a8a565c041@nixpkgs.nixlore.dev>
-In-Reply-To: <523702@nixpkgs.nixlore.dev>
-References: <523702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.abjad: drop
+Date: Sun, 24 May 2026 18:01:28 +0000
+Message-ID: <523703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523702/commits/94a8a565c0418a10e4a2a4eb474cd243ad34915a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523703
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/diffusers/compare/v0.36.0...v0.38.0
+- https://github.com/NixOS/nixpkgs/issues/515974
 
-Changelog: https://github.com/huggingface/diffusers/releases/tag/v0.38.0
+I also noticed that i mention python support added in 3.20 while the package is 3.31... And that required a bunch of fixes
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/diffusers/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
-index ff7c61692b96..34a5b3ae63a6 100644
---- a/pkgs/development/python-modules/diffusers/default.nix
-+++ b/pkgs/development/python-modules/diffusers/default.nix
-@@ -45,18 +45,22 @@
- 
- buildPythonPackage rec {
-   pname = "diffusers";
--  version = "0.36.0";
-+  version = "0.38.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "diffusers";
-     tag = "v${version}";
--    hash = "sha256-bDGiY1PR3JilEzkynUGE5IwDA+bgVQWW1jpGEfftI3U=";
-+    hash = "sha256-FyXQJh4i/m9lAD2Sz45YWc+KIFMA+xQLb3ErudO9voY=";
-   };
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [
-+    "safetensors"
-+  ];
-+
-   dependencies = [
-     filelock
-     huggingface-hub
+GitHub: https://github.com/NixOS/nixpkgs/pull/523703
+base-commit: 04960e51b0053b99aad88bcf7d475fd0da9ef961
