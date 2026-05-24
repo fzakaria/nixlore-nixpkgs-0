@@ -1,25 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dramatiq-abort: fix tests with dramatiq 2.0
-Date: Sun, 24 May 2026 14:56:03 +0000
-Message-ID: <523523.rc3294837094@nixpkgs.nixlore.dev>
-In-Reply-To: <523523.rc3294834727@nixpkgs.nixlore.dev>
-References: <523523@nixpkgs.nixlore.dev> <523523.rc3294834727@nixpkgs.nixlore.dev>
+Subject: Re: scx_full: scx_lavd and scx_bpfland fail to load BPF program on Linux 7.0.10
+Date: Sun, 24 May 2026 15:11:10 +0000
+Message-ID: <523534.c4529111117@nixpkgs.nixlore.dev>
+In-Reply-To: <523534@nixpkgs.nixlore.dev>
+References: <523534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523523#discussion_r3294837094
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523534#issuecomment-4529111117
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dramatiq-abort/default.nix b/pkgs/development/python-modules/dramatiq-abort/default.nix
-> @@ -22,6 +22,11 @@ buildPythonPackage rec {
->      hash = "sha256-i5vL9yjQQambG8m6RDByr7/j8+PhDdLsai3pDrH1A4Q=";
->    };
->  
-> +  patches = [
-> +    # https://github.com/Flared/dramatiq-abort/pull/38
-> +    ./dramatiq-2.0-stub-broker-fail-fast.patch
-> +  ];
+I tested `scx_lavd` and `scx_bpfland`, they both work on the current `nixos-unstable` (2991645) with linux `7.0.9`. Can you confirm the same so we can know if it's a regression with `7.0.10`?
 
-It is an unmerged PR and the hash can later change (if you update that PR). Should I just fetch it anyway?
+Also, please ping the relevant maintainers when opening an issue.
+
+CC @JohnRTitor
