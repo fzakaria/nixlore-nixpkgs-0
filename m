@@ -1,15 +1,15 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt: 3.3.0 -> 3.3.1
-Date: Sun, 24 May 2026 13:07:34 +0000
-Message-ID: <523401.c4528779631@nixpkgs.nixlore.dev>
-In-Reply-To: <523401@nixpkgs.nixlore.dev>
-References: <523401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.gitlabhq_gitlab: 18.11.0 -> 19.0.0
+Date: Sun, 24 May 2026 13:29:19 +0000
+Message-ID: <523204.merged.1779629359@nixpkgs.nixlore.dev>
+In-Reply-To: <523204@nixpkgs.nixlore.dev>
+References: <523204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523401#issuecomment-4528779631
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523204
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 2549e16bf07e1f404ba7fe833ab8dd2f63015143.
