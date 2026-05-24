@@ -1,34 +1,31 @@
 From: "ArikRahman" <arik@tamu.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] Update default.nix
-Date: Sun, 24 May 2026 04:19:39 +0000
-Message-ID: <523533.patch.99b51da4431b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] Update default.nix
+Date: Sun, 24 May 2026 04:19:40 +0000
+Message-ID: <523533.patch.279af9a8e2b8@nixpkgs.nixlore.dev>
 In-Reply-To: <523533@nixpkgs.nixlore.dev>
 References: <523533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523533/commits/99b51da4431bf5862887be8cb9aac851f67331dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523533/commits/279af9a8e2b82a409bf2418845692e8c9721d981
 X-GitHub-Login: ArikRahman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/jank/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/jank/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/jank/default.nix b/pkgs/development/compilers/jank/default.nix
-index 6e8bdb0eed53..3f427fe7e8df 100644
+index 3f427fe7e8df..e148f4ba8d19 100644
 --- a/pkgs/development/compilers/jank/default.nix
 +++ b/pkgs/development/compilers/jank/default.nix
-@@ -97,8 +97,9 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
- 
+@@ -98,7 +98,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
    hardeningDisable = [ "fortify" ];
  
--  cmakeBuildDir = "./compiler+runtime/build";
--  cmakeDir = "../compiler+runtime";
-+  cmakeBuildDir = "compiler+runtime/build";
-+  cmakeDir = "compiler+runtime";
-+
+   cmakeBuildDir = "compiler+runtime/build";
+-  cmakeDir = "compiler+runtime";
++  cmakeDir = "..";
+ 
    cmakeFlags = [
      "-DCMAKE_SKIP_RPATH=ON"
-     "-DFETCHCONTENT_SOURCE_DIR_LIBDWARF=${libdwarf-lite-src}"
