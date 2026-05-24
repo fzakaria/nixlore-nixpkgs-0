@@ -1,17 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.volkovlabs-variable-panel: 5.1.3 -> 5.2.0
-Date: Sun, 24 May 2026 19:46:33 +0000
-Message-ID: <523739.r4353318212@nixpkgs.nixlore.dev>
-In-Reply-To: <523739@nixpkgs.nixlore.dev>
-References: <523739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] qbz: wrap pactl and pw-metadata into PATH
+Date: Sun, 24 May 2026 19:47:37 +0000
+Message-ID: <523629.c4529784962@nixpkgs.nixlore.dev>
+In-Reply-To: <523629@nixpkgs.nixlore.dev>
+References: <523629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523739#pullrequestreview-4353318212
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523629#issuecomment-4529784962
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagisa <nagisa@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
