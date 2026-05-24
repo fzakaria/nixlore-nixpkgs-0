@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages.otter-grader: init at 6.1.6; python3Packages.fica: init at 0.4.1
-Date: Sun, 24 May 2026 20:54:56 +0000
-Message-ID: <523764.merged.1779656096@nixpkgs.nixlore.dev>
-In-Reply-To: <523764@nixpkgs.nixlore.dev>
-References: <523764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.frigidaire: 0.18.44 -> 0.18.45
+Date: Sun, 24 May 2026 20:55:00 +0000
+Message-ID: <523722.merged.1779656100@nixpkgs.nixlore.dev>
+In-Reply-To: <523722@nixpkgs.nixlore.dev>
+References: <523722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523764
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 31e79603d1ef79873e0db1ded4a7debd7c0ef18d.
+Merged into master as 7bc01158a0be40b1fe2b9c83d7ac1fbdb65daa8f.
