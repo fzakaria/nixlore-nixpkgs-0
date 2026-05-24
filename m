@@ -1,51 +1,53 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.leidenalg: 0.11.0 -> 0.12.0
-Date: Sun, 24 May 2026 20:01:44 +0000
-Message-ID: <523746.patch.64f2ef6bd045@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.leidenalg: use finalAttrs
+Date: Sun, 24 May 2026 20:01:45 +0000
+Message-ID: <523746.patch.f0159ae36cdd@nixpkgs.nixlore.dev>
 In-Reply-To: <523746@nixpkgs.nixlore.dev>
 References: <523746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523746/commits/64f2ef6bd0458cd03fe24670987124299695135e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523746/commits/f0159ae36cddab2bc4bc851faec64dbe10615dae
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vtraag/leidenalg/compare/0.11.0...0.12.0
-
-Changelog: https://github.com/vtraag/leidenalg/blob/0.12.0/CHANGELOG
 ---
- pkgs/development/python-modules/leidenalg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/leidenalg/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/leidenalg/default.nix b/pkgs/development/python-modules/leidenalg/default.nix
-index 85f25ad082f2..1d8063d8fed5 100644
+index 1d8063d8fed5..edbe61a65fd2 100644
 --- a/pkgs/development/python-modules/leidenalg/default.nix
 +++ b/pkgs/development/python-modules/leidenalg/default.nix
-@@ -12,14 +12,14 @@
+@@ -10,7 +10,7 @@
+   unittestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "leidenalg";
--  version = "0.11.0";
-+  version = "0.12.0";
+   version = "0.12.0";
    pyproject = true;
- 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "vtraag";
      repo = "leidenalg";
-     tag = version;
--    hash = "sha256-u4xW1gsWDpbsFVLlOIiPZtpw9t4iFBC7fzwn04flev8=";
-+    hash = "sha256-E8mFzEVzff3BEt5sPDXy8/ofZgVfzgiUyIqT59/Trd0=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-E8mFzEVzff3BEt5sPDXy8/ofZgVfzgiUyIqT59/Trd0=";
    };
  
-   build-system = [ setuptools-scm ];
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     libleidenalg
-   ];
+@@ -39,10 +39,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "leidenalg" ];
  
--  propagatedBuildInputs = [ igraph ];
-+  dependencies = [ igraph ];
- 
-   nativeCheckInputs = [
-     ddt
+   meta = {
+-    changelog = "https://github.com/vtraag/leidenalg/blob/${src.tag}/CHANGELOG";
++    changelog = "https://github.com/vtraag/leidenalg/blob/${finalAttrs.src.tag}/CHANGELOG";
+     description = "Implementation of the Leiden algorithm for various quality functions to be used with igraph in Python";
+     homepage = "https://github.com/vtraag/leidenalg";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ jboy ];
+   };
+-}
++})
