@@ -1,12 +1,12 @@
 From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {vscode-extensions.Google.gemini-cli-vscode-ide-companion,gemini-cli,gemini-cli-bin}: add warning
-Date: Sun, 24 May 2026 16:41:40 +0000
-Message-ID: <522364.rc3294983140@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 16:43:34 +0000
+Message-ID: <522364.rc3294985392@nixpkgs.nixlore.dev>
 In-Reply-To: <522364.rc3293401242@nixpkgs.nixlore.dev>
 References: <522364@nixpkgs.nixlore.dev> <522364.rc3293401242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#discussion_r3294983140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#discussion_r3294985392
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      sourceProvenance = with lib.sourceTypes; [ fromSource ];
 > +    knownVulnerabilities = [ "gemini-cli will be deprecated and removed in a future release." ];
 
-Is there any "clear" guidelines ? I did not find any.
+And I can't find anything about `meta.problems` here: https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes
