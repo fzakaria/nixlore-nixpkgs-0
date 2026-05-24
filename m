@@ -1,37 +1,32 @@
 From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/51] git-annex: remove tasty workaround
-Date: Sun, 24 May 2026 16:55:13 +0000
-Message-ID: <523682.patch.5498d6a4febb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/51] git-annex: parallelize test suite
+Date: Sun, 24 May 2026 16:55:14 +0000
+Message-ID: <523682.patch.3b2f54505e86@nixpkgs.nixlore.dev>
 In-Reply-To: <523682@nixpkgs.nixlore.dev>
 References: <523682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523682/commits/5498d6a4febb924a13d57b0a17165727277153b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523682/commits/3b2f54505e8696cd06f6ceb8733643810704e962
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been fixed upstream
+Uses git-annex custom mechanism which deals global state correctly
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2cd0a70e57c9..c760829510ff 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -704,13 +704,6 @@ with haskellLib;
-           --replace-fail 'InstallDesktopFile $(PREFIX)/bin/git-annex' \
-                          'InstallDesktopFile git-annex'
-       '';
--
--      # Work around race condition in test suite exposed by tasty-1.5.4
--      # TODO(@sternenseemann): make testFlags arg usable with git-annex
--      preCheck = ''
--        ${drv.preCheck or ""}
--        appendToVar checkFlags -j1
--      '';
-     }))
-   ];
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index eae4e1c104f6..ab279e0a1a63 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1272,6 +1272,8 @@ builtins.intersectAttrs super {
+           ln -sf git-annex git-remote-tor-annex
+           PATH+=":$PWD"
  
++          checkFlagsArray+=("-J$NIX_BUILD_CORES")
++
+           echo checkFlags: $checkFlags ''${checkFlagsArray:+"''${checkFlagsArray[@]}"}
+ 
+           # Doesn't use Cabal's test mechanism
