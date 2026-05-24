@@ -1,74 +1,27 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netboxPlugins.netbox-lifecycle: init at 1.1.9, python3Packages.pydriller: init at 2.9, netboxPlugins.netbox-config-backup: init at 2.2.2, netboxPlugins.netbox-lists: init at 4.0.4, netboxPlugins.netbox-security: init at 1.4.5
-Date: Sun, 24 May 2026 20:38:07 +0000
-Message-ID: <523753.c4529899918@nixpkgs.nixlore.dev>
-In-Reply-To: <523753@nixpkgs.nixlore.dev>
-References: <523753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luarocks-packages-updater: normalize license metadata
+Date: Sun, 24 May 2026 20:38:53 +0000
+Message-ID: <523736.rc3295270347@nixpkgs.nixlore.dev>
+In-Reply-To: <523736.patch.5412d1d2918e@nixpkgs.nixlore.dev>
+References: <523736@nixpkgs.nixlore.dev> <523736.patch.5412d1d2918e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753#issuecomment-4529899918
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523736#discussion_r3295270347
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The majority of tests for python3Packages.pydriller fail (104 failed, 45 passed, 153 errors), because the test cannot access internet (github.com). 
+> diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+> @@ -105,6 +151,21 @@ def extract_rev(nix_expr: str) -> str | None:
+> [...]
+>  
+> +def normalize_license_metadata(nix_expr: str) -> str:
+> +    def replace(match: re.Match[str]) -> str:
+> +        license_full_name = match.group("license")
+> +        license_spdx_id = SPDX_LICENSE_NORMALIZATION.get(license_full_name)
+> +        if license_spdx_id is None:
+> +            return match.group(0)
+> +        license_attr = SPDX_LICENSE_ATTRS.get(license_spdx_id)
 
-> fatal: unable to access 'https://github.com/ishepard/pydriller/': Could not resolve host: github.com
-
-I've tried to fix this by replacing urls with paths to fixed-output-derivations, but this didn't work either, especially there are certain checks which would need to be bypassed as well:
-
-> python3.13-pydriller> >           assert Repository._get_repo_name_from_url(url) == "[academicpages.github.io](https://academicpages.github.io/)"
-> python3.13-pydriller> E           AssertionError: assert 'c9amx7ma3h03...y9mqiv-source' == '[academicpages.github.io](https://academicpages.github.io/)'
-> python3.13-pydriller> E             
-> python3.13-pydriller> E             - [academicpages.github.io](https://academicpages.github.io/)
-> python3.13-pydriller> E             + c9amx7ma3h032yn9263kj0wfxyy9mqiv-source
-
-```diff
---- a/pkgs/development/python-modules/pydriller/default.nix
-+++ b/pkgs/development/python-modules/pydriller/default.nix
-@@ -10,6 +10,10 @@
-   pytz,
-   types-pytz,
-   lizard,
-+
-+  # test dependencies
-+  psutil,
-+  mock,
- }:
- 
- buildPythonPackage rec {
-@@ -26,9 +30,6 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  # require internet access
--  doChecks = false;
--
-   dependencies = [
-     gitpython
-     pytz
-@@ -36,6 +37,20 @@ buildPythonPackage rec {
-     lizard
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace tests/test_repository.py \
-+      --replace "https://github.com/ishepard/pydriller" "$src" \
-+      --replace "https://github.com/ishepard/pydriller.git" "$src" \
-+      --replace "https://github.com/mauricioaniche/repodriller.git" "$src" \
-+      --replace "https://github.com/academicpages/academicpages.github.io" "$src"
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    psutil
-+    mock
-+  ];
-+
-   meta = {
-     description = "Python Framework to analyse Git repositories";
-     homepage = "https://pydriller.readthedocs.io/en/latest/";
-```
-
-What should we do? Creating exception for these tests seams to be a lot of work, mocking all the broken functions, seams to be very tedious as well, especially when they change something in the future...
+cant we map directly in SPDX_LICENSE_NORMALIZATION ? what's the advantage of an indirection via SPDX_LICENSE_ATTRS ?
