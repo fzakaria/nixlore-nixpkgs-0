@@ -1,39 +1,35 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/boot.tmp: also clean /var/tmp on boot when cleanOnBoot is set
-Date: Sun, 24 May 2026 11:42:39 +0000
-Message-ID: <523600.patch.2639d77f7b4f@nixpkgs.nixlore.dev>
-In-Reply-To: <523600@nixpkgs.nixlore.dev>
-References: <523600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.2.16 -> 3.2.17
+Date: Sun, 24 May 2026 11:45:29 +0000
+Message-ID: <523579.r4352386681@nixpkgs.nixlore.dev>
+In-Reply-To: <523579@nixpkgs.nixlore.dev>
+References: <523579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523600/commits/2639d77f7b4f27451a07706319b26931478c6985
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523579#pullrequestreview-4352386681
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously only /tmp got a `D!` rule overriding systemd's upstream
-tmp.conf on boot, while /var/tmp kept systemd's default `q` rule
-(age-based cleanup every 30d). Add a matching `D!` rule for /var/tmp so
-it is also cleared on boot, consistent with the cleanOnBoot promise.
+I am currently unable to launch any games due to the wrapper files not being able to be copied correctly. The launcher just hangs when clicking on any of the games. Could you verify if this is also the case for you? 
 
-Assisted-by: claude-code with claude-opus-4-8[1m]
----
- nixos/modules/system/boot/tmp.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+In the end they aren't going to work anyway but the launcher still expects them to be there. This patch below fixed the issue for me and allowed me to use the launcher as expected.
 
-diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
-index c8286979ff41..73c7cfd7ce84 100644
---- a/nixos/modules/system/boot/tmp.nix
-+++ b/nixos/modules/system/boot/tmp.nix
-@@ -82,6 +82,9 @@ in
-       }
-     ];
- 
--    systemd.tmpfiles.rules = lib.optional cfg.cleanOnBoot "D! /tmp 1777 root root";
-+    systemd.tmpfiles.rules = lib.optionals cfg.cleanOnBoot [
-+      "D! /tmp 1777 root root"
-+      "D! /var/tmp 1777 root root"
-+    ];
-   };
- }
+```patch
+diff --git a/src/pages/Splash.vue b/src/pages/Splash.vue
+index a3d16f16..36d77fb1 100644
+--- a/src/pages/Splash.vue
++++ b/src/pages/Splash.vue
+@@ -188,8 +188,8 @@ async function ensureWrapperInGameFolder(wrapperName: WrapperScript) {
+         if (await FsProvider.instance.exists(path.join(PathResolver.MOD_ROOT, wrapperName))) {
+             await FsProvider.instance.unlink(path.join(PathResolver.MOD_ROOT, wrapperName));
+         }
+-        const wrapperFileResult = await fetch(ProtocolProvider.getPublicAssetUrl(`/${wrapperName}`)).then(res => res.arrayBuffer());
+-        const wrapperFileContent = Buffer.from(wrapperFileResult);
++        const wrapperFilePath = path.join(staticsDirectory, wrapperName);
++        const wrapperFileContent = await FsProvider.instance.readFile(wrapperFilePath);
+         await FsProvider.instance.writeFile(path.join(PathResolver.MOD_ROOT, wrapperName), wrapperFileContent);
+         await FsProvider.instance.writeFile(path.join(PathResolver.MOD_ROOT, wrapperName), wrapperFileContent);
+     }
+```
