@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.fastly_fastly: 9.1.1 -> 9.2.0
-Date: Sun, 24 May 2026 13:32:51 +0000
-Message-ID: <523615.merged.1779629571@nixpkgs.nixlore.dev>
-In-Reply-To: <523615@nixpkgs.nixlore.dev>
-References: <523615@nixpkgs.nixlore.dev>
+Subject: Issue displaying the icons from cosmic-icons with standalone use of cosmic-greeter
+Date: Sun, 24 May 2026 13:33:48 +0000
+Message-ID: <523617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523615
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523617
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 058b87331f775be753e963d553e58e5eb6466e86.
+Related: #523250
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/523617
