@@ -1,53 +1,54 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.blink-pairs: 0.4.1 -> 0.5.0
-Date: Sun, 24 May 2026 09:26:48 +0000
-Message-ID: <523577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.blink-pairs: 0.4.1 -> 0.5.0
+Date: Sun, 24 May 2026 09:26:49 +0000
+Message-ID: <523577.patch.c70c207e6fc6@nixpkgs.nixlore.dev>
+In-Reply-To: <523577@nixpkgs.nixlore.dev>
+References: <523577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523577/commits/c70c207e6fc670d9b67c55296fa8d01fe631d06a
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/Saghen/blink.pairs/compare/v0.4.1...v0.5.0
+
 Changelog: https://github.com/Saghen/blink.pairs/blob/v0.5.0/CHANGELOG.md
-
-closes https://github.com/NixOS/nixpkgs/issues/510620
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523577
-base-commit: 8c65cc9e0f6d19feda272be37fe205ef50d4383f
+ .../vim/plugins/non-generated/blink-pairs/default.nix  | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
+index 43a2bbc54c0b..e5bd0c366c31 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
+@@ -8,13 +8,13 @@
+   nix-update-script,
+ }:
+ let
+-  version = "0.4.1";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Saghen";
+     repo = "blink.pairs";
+     tag = "v${version}";
+-    hash = "sha256-IfnFSusQMm6LujE1AmihK9wEF2RSGfKYwpV2fedg0fc=";
++    hash = "sha256-PTbj6jlXNRUOmwFSplvRDDiyyGqkBzUKtuBrvZm9kzM=";
+   };
+ 
+   blink-pairs-lib = rustPlatform.buildRustPackage {
+@@ -51,6 +51,12 @@ vimUtils.buildVimPlugin {
+       ln -s ${blink-pairs-lib}/lib/libblink_pairs${ext} target/release/
+     '';
+ 
++  nvimSkipModules = [
++    # a module to quickly setup a minimal reproduction environment for testing
++    # bugs. therefore mostly useless from a consumer side
++    "repro"
++  ];
++
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = "vimPlugins.blink-pairs.blink-pairs-lib";
