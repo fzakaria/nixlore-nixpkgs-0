@@ -1,26 +1,24 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
-Date: Sun, 24 May 2026 20:32:58 +0000
-Message-ID: <523729.rc3295263340@nixpkgs.nixlore.dev>
-In-Reply-To: <523729.patch.fb957e8b7c00@nixpkgs.nixlore.dev>
-References: <523729@nixpkgs.nixlore.dev> <523729.patch.fb957e8b7c00@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linux-wallpaperengine: 0-unstable-2026-03-01 -> 0-unstable-2026-05-12
+Date: Sun, 24 May 2026 20:33:38 +0000
+Message-ID: <523759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#discussion_r3295263340
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
-> @@ -32,6 +32,20 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
->    )
->    ```
->  
-> +- To exclude a package from a collection, use
+Bot-based backport to `release-26.05`, triggered by a label in #520760.
 
-Good idea, thanks! What do you think about documenting this approach instead?
-https://github.com/NixOS/nixpkgs/blob/db1afdd80869a08217dff49fb27f11b537e3e6ac/pkgs/tools/typesetting/tex/texlive/bin.nix#L809-L814
-i.e. passing an attribute set with the same pname, but no content. That will effectively remove the package from the package set.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-The subtle issue is that the fake package must appear early in the list, so that the dependency resolution sees the fake package first.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523759
+base-commit: 88ce442adc39da9f585ce9d535ef34e7da981697
