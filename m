@@ -1,15 +1,15 @@
-From: "7591yj" <7591yj@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gexiv2_0_16: fix cross compilation
-Date: Sun, 24 May 2026 07:18:32 +0000
-Message-ID: <523489.c4527698777@nixpkgs.nixlore.dev>
-In-Reply-To: <523489@nixpkgs.nixlore.dev>
-References: <523489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fop: use finalAttrs
+Date: Sun, 24 May 2026 07:21:56 +0000
+Message-ID: <523516.merged.1779607316@nixpkgs.nixlore.dev>
+In-Reply-To: <523516@nixpkgs.nixlore.dev>
+References: <523516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523489#issuecomment-4527698777
-X-GitHub-Login: 7591yj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523516
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late reply, but thank you. I really appreciate the detailed explanation.
+Merged into master as e10731e55f432d6364134bf2099cffed8c123109.
