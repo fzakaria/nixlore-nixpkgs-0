@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nacno-toporiame" <nacno-toporiame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seconlay: 0-unstable-2026-04-30 -> 0-unstable-2026-05-21
-Date: Sun, 24 May 2026 21:11:07 +0000
-Message-ID: <523779.patch.7b9d80ef9581@nixpkgs.nixlore.dev>
-In-Reply-To: <523779@nixpkgs.nixlore.dev>
-References: <523779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
+Date: Sun, 24 May 2026 21:12:58 +0000
+Message-ID: <523729.rc3295311382@nixpkgs.nixlore.dev>
+In-Reply-To: <523729.rc3295263340@nixpkgs.nixlore.dev>
+References: <523729@nixpkgs.nixlore.dev> <523729.rc3295263340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523779/commits/7b9d80ef9581c6870cdd4b398ac3ea3683dcfc1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#discussion_r3295311382
+X-GitHub-Login: nacno-toporiame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seconlay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+> @@ -32,6 +32,20 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+>    )
+>    ```
+>  
+> +- To exclude a package from a collection, use
 
-diff --git a/pkgs/by-name/se/seconlay/package.nix b/pkgs/by-name/se/seconlay/package.nix
-index 96f91cf3e929..405a92cad0f3 100644
---- a/pkgs/by-name/se/seconlay/package.nix
-+++ b/pkgs/by-name/se/seconlay/package.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "seconlay";
--  version = "0-unstable-2026-04-30";
-+  version = "0-unstable-2026-05-21";
- 
-   src = fetchFromGitLab {
-     group = "alasca.cloud";
-     owner = "scl";
-     repo = "scl-management";
--    rev = "a2020efbbc950d037e17a3ae8d628e3205a80447";
--    hash = "sha256-/m2HUdyT/euFVvWPZAHjPGsBH9XeUMuNGlfJFfH/A8Y=";
-+    rev = "3ebeeda26e919750790c24899320ac1f6ba82904";
-+    hash = "sha256-+erlSKH8FBG2Ncpn6D61itTiB2IhbMefgO7EZ7NgZa8=";
-   };
- 
-   cargoHash = "sha256-pb9xqdgWrf8Lc10jSkkDb/1n0e15fMQ3AcKNPw6/vi8=";
+Thank you for pointing this out! That is a much more concise approach, and it produces the same behavior.
+
+> The subtle issue is that the fake package must appear early in the list, so that the dependency resolution sees the fake package first.
+
+For me, it doesn't appear to matter whether the fake package comes before or after the collection.
+I believe this is due to `builtins.genericClosure` always expanding the collection's dependency into the end of the list.
+
+https://github.com/NixOS/nixpkgs/blob/29916453413845e54a65b8a1cf996842300cd299/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix#L86-L92
