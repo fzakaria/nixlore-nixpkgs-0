@@ -1,15 +1,27 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Contracts for file backups
-Date: Sun, 24 May 2026 03:17:01 +0000
-Message-ID: <522054.c4527254425@nixpkgs.nixlore.dev>
-In-Reply-To: <522054@nixpkgs.nixlore.dev>
-References: <522054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: on darwin
+Date: Sun, 24 May 2026 03:28:59 +0000
+Message-ID: <521960.rc3293840809@nixpkgs.nixlore.dev>
+In-Reply-To: <521960.rc3275787566@nixpkgs.nixlore.dev>
+References: <521960@nixpkgs.nixlore.dev> <521960.rc3275787566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522054#issuecomment-4527254425
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#discussion_r3293840809
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For #506343 what the plan for that PR now with this?
+> diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
+> @@ -54,25 +57,61 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # Use 10.13 to match our SDK-minimum and avoid the sdl2-compat version check.
+> +    export MACOSX_DEPLOYMENT_TARGET=10.13
+> +  '';
+> +
+> +  preBuild = ''
+> +    export NIX_LDFLAGS="$NIX_LDFLAGS ${
+> +      lib.concatMapStringsSep " " (x: "-rpath ${lib.getLib x}/lib") sharedLibs
+> +    }"
+
+ssh client issues!
