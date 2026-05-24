@@ -1,27 +1,15 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut: init at 3.68.0
-Date: Sun, 24 May 2026 08:02:15 +0000
-Message-ID: <519226.rc3294099260@nixpkgs.nixlore.dev>
-In-Reply-To: <519226.rc3255867411@nixpkgs.nixlore.dev>
-References: <519226@nixpkgs.nixlore.dev> <519226.rc3255867411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhd2vl: 0-unstable-2022-12-26 -> 0-unstable-2026-02-16
+Date: Sun, 24 May 2026 08:31:52 +0000
+Message-ID: <519221.c4527850054@nixpkgs.nixlore.dev>
+In-Reply-To: <519221@nixpkgs.nixlore.dev>
+References: <519221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519226#discussion_r3294099260
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519221#issuecomment-4527850054
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +    inherit (finalAttrs) src missingHashes patches;
-> +    hash = "sha256-o0u9dAoo0sTEV+kjQg8TjRNAIcx8fqfk79HsDwAXriA=";
-> +  };
-> +
-> +  postConfigure = ''
-> +    cp -r ${electron.dist} electron-dist
-> +    chmod u+w -R electron-dist
-> +  '';
-
-sorry, i meant search is all of nixpkgs
+@NixOS/nixpkgs-merge-bot merge
