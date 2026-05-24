@@ -1,13 +1,13 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chatzone-desktop: migrate from bundled Electron to packaged
-Date: Sun, 24 May 2026 20:29:47 +0000
-Message-ID: <522724.rc3295260038@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 20:56:47 +0000
+Message-ID: <522724.rc3295292866@nixpkgs.nixlore.dev>
 In-Reply-To: <522724.rc3295234395@nixpkgs.nixlore.dev>
 References: <522724@nixpkgs.nixlore.dev> <522724.rc3295234395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#discussion_r3295260038
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#discussion_r3295292866
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    wrapProgram $out/bin/chatzone-desktop \
 > -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
 
-@RossSmyth has suggested here that it can be removed for current version of electron:
-
-https://github.com/NixOS/nixpkgs/pull/522724#discussion_r3283302420
+Yeah they don't do anything in Electron 38+
