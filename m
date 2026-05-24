@@ -1,17 +1,15 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scx-loader: init at 1.1.1, add nixos module and test
-Date: Sun, 24 May 2026 16:20:13 +0000
-Message-ID: <523462.r4353099597@nixpkgs.nixlore.dev>
-In-Reply-To: <523462@nixpkgs.nixlore.dev>
-References: <523462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: add cosmic icons
+Date: Sun, 24 May 2026 16:21:53 +0000
+Message-ID: <523250.c4529321914@nixpkgs.nixlore.dev>
+In-Reply-To: <523250@nixpkgs.nixlore.dev>
+References: <523250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523462#pullrequestreview-4353099597
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523250#issuecomment-4529321914
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bokicoder <bokicoder@users.noreply.github.com>
+Merging this for now. Feel free to revert this later.
