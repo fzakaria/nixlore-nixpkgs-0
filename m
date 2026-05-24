@@ -1,40 +1,38 @@
-From: "Eduardo Fortes" <eduardofortesr@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irpf: 2026-1.2 -> 2026-1.3
-Date: Sun, 24 May 2026 19:59:57 +0000
-Message-ID: <523745.patch.fa9569b67f46@nixpkgs.nixlore.dev>
-In-Reply-To: <523745@nixpkgs.nixlore.dev>
-References: <523745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udev-gothic: use installFonts
+Date: Sun, 24 May 2026 20:01:39 +0000
+Message-ID: <523743.r4353331248@nixpkgs.nixlore.dev>
+In-Reply-To: <523743@nixpkgs.nixlore.dev>
+References: <523743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523745/commits/fa9569b67f46d9e8eec53bedc64b55718b228526
-X-GitHub-Login: eduardofortesr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523743#pullrequestreview-4353331248
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irpf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
-index c0f62e8f5ce5..219d98f0d49b 100644
---- a/pkgs/by-name/ir/irpf/package.nix
-+++ b/pkgs/by-name/ir/irpf/package.nix
-@@ -17,7 +17,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "irpf";
--  version = "2026-1.2";
-+  version = "2026-1.3";
- 
-   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
-   # Para outros sistemas operacionais -> Multi
-@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     in
-     fetchzip {
-       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
--      hash = "sha256-Zw/QtmbINCV1VPz52KCxam+WFgkh8Kjz1v0e7oVeZCs=";
-+      hash = "sha256-5CX+HaIfQRoeWQHvXTGBhqRAaCM7UH2Duq8+6+3Ai7o=";
-     };
- 
-   nativeBuildInputs = [
+```
+--- result-local
++++ result-remote
+├── stat {}
+│ @@ -1,7 +1,7 @@
+│  
+│    Size: 61        	Blocks: 8          IO Block: 4096   symbolic link
+│  Device: 259,3	Access: (0777/lrwxrwxrwx)  Uid: ( 1000/sigmanificient)   Gid: (  100/   users)
+│  
+│ -Modify: 2026-05-24 19:59:46.108084861 +0000
+│ +Modify: 2026-05-24 20:00:10.828981156 +0000
+│   --- result-local/share
+├── +++ result-remote/share
+│ │   --- result-local/share/fonts
+│ ├── +++ result-remote/share/fonts
+│ │ ├── file list
+│ │ │ @@ -1 +1 @@
+│ │ │ -udev-gothic
+│ │ │ +truetype
+```
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
