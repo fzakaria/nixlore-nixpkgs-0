@@ -1,50 +1,36 @@
-From: "fabiob" <fabiob@users.noreply.github.com>
+From: "Fabio Batista" <fabio@atelie.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jetbrains-toolbox: add fabiob as maintainer
-Date: Sun, 24 May 2026 22:16:35 +0000
-Message-ID: <523794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add fabiob
+Date: Sun, 24 May 2026 22:16:36 +0000
+Message-ID: <523794.patch.314caac6bd37@nixpkgs.nixlore.dev>
+In-Reply-To: <523794@nixpkgs.nixlore.dev>
+References: <523794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523794/commits/314caac6bd378c84a1ff3d37161b616616f5369c
 X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a heavy NixOS and JetBrains user, I would like to help testing new automated updates for `jetbrains-toolbox` and approve them for the merge bot.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523794
-base-commit: fa813fd9aee52875c6a0b2818b17ceb7418ac3fe
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d76df1c0daa5..4e0d3e6d6fe7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8669,6 +8669,13 @@
+     githubId = 88741530;
+     name = "Fabian Rigoll";
+   };
++  fabiob = {
++    email = "fabio@atelie.dev.br";
++    github = "fabiob";
++    githubId = 140875;
++    name = "Fábio Batista";
++    keys = [ { fingerprint = "D2D8 69D8 5EEC 30AD D327  B4A5 6CD5 5257 DB01 8B72"; } ];
++  };
+   fallenbagel = {
+     name = "fallenbagel";
+     github = "fallenbagel";
