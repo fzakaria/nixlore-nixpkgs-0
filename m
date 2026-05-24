@@ -1,65 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny{-unwrapped,-desktop}: 4.12.1 -> 4.12.2
-Date: Sun, 24 May 2026 02:31:33 +0000
-Message-ID: <523518.patch.0c81de6eb3e8@nixpkgs.nixlore.dev>
-In-Reply-To: <523518@nixpkgs.nixlore.dev>
-References: <523518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gexiv2_0_16: fix cross compilation
+Date: Sun, 24 May 2026 02:38:00 +0000
+Message-ID: <523489.merged.1779590280@nixpkgs.nixlore.dev>
+In-Reply-To: <523489@nixpkgs.nixlore.dev>
+References: <523489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523518/commits/0c81de6eb3e8be55c05038b64cf413a5735b5c6f
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523489
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cinnyapp/cinny/compare/v4.12.1...v4.12.2
----
- pkgs/by-name/ci/cinny-desktop/package.nix   | 4 ++--
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index e794f0f49d2b..c37b2a3b6025 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -21,13 +21,13 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cinny-desktop";
-   # We have to be using the same version as cinny-web or this isn't going to work.
--  version = "4.12.1";
-+  version = "4.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SRtnib5C9YlNOC1YgXZVFgO2dIHSmk+I20Ltf4XkJ6E=";
-+    hash = "sha256-gaTgNTn0/HHzULHRL03+t73MEUOGdqcEyqaIt8CWA0k=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src-tauri";
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index bddf77db30db..add2f7191cc7 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -7,17 +7,17 @@
- buildNpmPackage (finalAttrs: {
-   pname = "cinny-unwrapped";
-   # Remember to update cinny-desktop when bumping this version.
--  version = "4.12.1";
-+  version = "4.12.2";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s9nu6hYe0OvRcp8n2cOJnhEzIV+nyjnfwTrY477XDT8=";
-+    hash = "sha256-UF5MwV02G0oYIXtvyzHn+DifYM8PFlyb9DZ4w1fuyDE=";
-   };
- 
--  npmDepsHash = "sha256-e37tSrqrEXGH2uInFAiikHNwJ13gXlG50SeYF/HO0z4=";
-+  npmDepsHash = "sha256-8SyUFv1wgnqfSyBlykmeGI8RAmFt5Q5uS6OFLi+qPPY=";
- 
-   # Skip rebuilding native modules since they're not needed for the web app
-   npmRebuildFlags = [
+Merged into master as 92d12885efc6fa76e6500b3753749f7df38d0381.
