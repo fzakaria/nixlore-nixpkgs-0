@@ -1,28 +1,15 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openclaw: 2026.5.7 -> 2026.5.12
-Date: Sun, 24 May 2026 15:43:32 +0000
-Message-ID: <521248.c4529200635@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 15:49:03 +0000
+Message-ID: <521248.merged.1779637743@nixpkgs.nixlore.dev>
 In-Reply-To: <521248@nixpkgs.nixlore.dev>
 References: <521248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248#issuecomment-4529200635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521248
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521248`
-Commit: `bd3d40429589f2c6459da6d1b88d4f1d7b4f5cab`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- openclaw
-- rolldown
+Merged into master as 015c1c04c8662a542cc5e65bdaa526d03123a5c3.
