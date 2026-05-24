@@ -1,15 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quota-tracker: init at 0.1.35
-Date: Sun, 24 May 2026 19:45:21 +0000
-Message-ID: <520142.r4353308011@nixpkgs.nixlore.dev>
-In-Reply-To: <520142@nixpkgs.nixlore.dev>
-References: <520142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.55.1 -> 0.57.1
+Date: Sun, 24 May 2026 21:41:18 +0000
+Message-ID: <520240.closed.1779658878@nixpkgs.nixlore.dev>
+In-Reply-To: <520240@nixpkgs.nixlore.dev>
+References: <520240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520142#pullrequestreview-4353308011
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520240
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.
