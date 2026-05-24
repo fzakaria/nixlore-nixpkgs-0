@@ -1,27 +1,29 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: on darwin
-Date: Sun, 24 May 2026 03:31:21 +0000
-Message-ID: <521960.rc3293842665@nixpkgs.nixlore.dev>
-In-Reply-To: <521960.rc3277448264@nixpkgs.nixlore.dev>
-References: <521960@nixpkgs.nixlore.dev> <521960.rc3277448264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbz: wrap pactl and pw-metadata into PATH
+Date: Sun, 24 May 2026 03:32:29 +0000
+Message-ID: <522039.c4527285295@nixpkgs.nixlore.dev>
+In-Reply-To: <522039@nixpkgs.nixlore.dev>
+References: <522039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#discussion_r3293842665
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522039#issuecomment-4527285295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
-> @@ -54,25 +57,61 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    let
-> -      items = lib.concatMapStringsSep " " (x: "-rpath ${lib.getLib x}/lib") sharedLibs;
-> -    in
-> -    ''
-> -      export NIX_LDFLAGS="$NIX_LDFLAGS ${items}"
-> -    '';
-> +  preConfigure = lib.optionalString stdenv.isDarwin ''
-> +    # Homebrew is not available in the Nix sandbox; strip it so the configure
+@felixsinger wants to merge this PR.
 
-Great tip!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
