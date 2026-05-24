@@ -1,52 +1,40 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] n8n: 2.20.6 -> 2.22.5
-Date: Sun, 24 May 2026 12:43:59 +0000
-Message-ID: <523609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] n8n: fix update script
+Date: Sun, 24 May 2026 12:44:00 +0000
+Message-ID: <523609.patch.1c03a3fb2318@nixpkgs.nixlore.dev>
+In-Reply-To: <523609@nixpkgs.nixlore.dev>
+References: <523609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523609/commits/1c03a3fb23189a22771953a3b0e4e557a0c83944
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://nixpkgs-update-logs.nix-community.org/n8n/2026-05-20.log.
-
-Release: https://github.com/n8n-io/n8n/releases/tag/n8n%402.22.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream added versions with -exp-\d suffix which broke the script.
+Instead of adding another filter to the current query, let's try getting
+the latest stable version instead.
+IIRC previously they didn't correctly mark stable releases which is why
+we didn't use this method.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523609
-base-commit: 701c3561a4c36b295b30800ba1ab6407554cca88
+ pkgs/by-name/n8/n8n/update.sh | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/n8/n8n/update.sh b/pkgs/by-name/n8/n8n/update.sh
+index 74ce4a18986d..501aecf308f0 100755
+--- a/pkgs/by-name/n8/n8n/update.sh
++++ b/pkgs/by-name/n8/n8n/update.sh
+@@ -2,9 +2,7 @@
+ #!nix-shell --pure -i bash -p bash curl jq nix-update cacert git
+ set -euo pipefail
+ 
+-new_version="$(curl -s 'https://api.github.com/repos/n8n-io/n8n/releases?per_page=30' | \
+-  jq -r '
+-    map(select(.prerelease | not) | .tag_name | select(startswith("n8n@")) | sub("^n8n@"; ""))
+-    | sort_by(split(".") | map(tonumber)) | last
+-    ')"
++new_version="$(curl -s ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
++  'https://api.github.com/repos/n8n-io/n8n/releases/latest' |
++  jq -r '.tag_name | sub("^n8n@"; "")')"
+ nix-update n8n --version "$new_version"
