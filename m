@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdgpu_top: 0.11.4 -> 0.11.5
-Date: Sun, 24 May 2026 13:47:12 +0000
-Message-ID: <523508.merged.1779630432@nixpkgs.nixlore.dev>
-In-Reply-To: <523508@nixpkgs.nixlore.dev>
-References: <523508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutecosmic: 0.1-unstable-2026-03-25 -> 0-unstable-2026-03-25
+Date: Sun, 24 May 2026 13:49:37 +0000
+Message-ID: <523544.c4528923894@nixpkgs.nixlore.dev>
+In-Reply-To: <523544@nixpkgs.nixlore.dev>
+References: <523544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523508
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523544#issuecomment-4528923894
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68ac0b94b449482d8a90f3e3791d61a8ee186f07.
+No change in source.
