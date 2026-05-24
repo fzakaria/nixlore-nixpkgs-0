@@ -1,24 +1,27 @@
-From: "Badjowk" <Badjowk@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/steam: fails to launch
-Date: Sun, 24 May 2026 18:07:38 +0000
-Message-ID: <523427.c4529565571@nixpkgs.nixlore.dev>
-In-Reply-To: <523427@nixpkgs.nixlore.dev>
-References: <523427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.56.0 -> 2.57.0
+Date: Sun, 24 May 2026 18:12:24 +0000
+Message-ID: <523334.c4529576278@nixpkgs.nixlore.dev>
+In-Reply-To: <523334@nixpkgs.nixlore.dev>
+References: <523334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4529565571
-X-GitHub-Login: Badjowk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523334#issuecomment-4529576278
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > I spent like 45 mins pouring over this issue with claude and asked it to summarize what was learned. hope it helps.
-> > 
-> > 
-> > I know you're trying to be helpful which I appreciate but pasting all that stuff here is just making the thread harder to read. Save your tokens.
-> > Setting gamescopeSession=false does indeed work for me in the meantime, though Steam only seems to launch for me when run from a terminal.
-> > Another very dirty temporary workaround, you can remove the setuid bit from bwrap manually: sudo chmod u-s [path to bwrap here] as I needed to for joining up with some friends last minute.
-> 
-> Sorry. Deleted.
+## `nixpkgs-review` result
 
-worked for me as well. launches fine for me from my application launcher as well. not sure what I did different.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523334`
+Commit: `39c9142f837a4393ec8954fd4a0a0d5fb0da08b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kimai
