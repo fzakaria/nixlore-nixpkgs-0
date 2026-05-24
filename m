@@ -1,15 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.marimo: relax jedi bound
-Date: Sun, 24 May 2026 11:00:40 +0000
-Message-ID: <523410.merged.1779620440@nixpkgs.nixlore.dev>
-In-Reply-To: <523410@nixpkgs.nixlore.dev>
-References: <523410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-gamble: 2.14.2 -> 2.14.4
+Date: Sun, 24 May 2026 11:02:11 +0000
+Message-ID: <523453.rc3294308432@nixpkgs.nixlore.dev>
+In-Reply-To: <523453.patch.d855cc16b5eb@nixpkgs.nixlore.dev>
+References: <523453@nixpkgs.nixlore.dev> <523453.patch.d855cc16b5eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523410
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523453#discussion_r3294308432
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5eeda83247393b419d04e0f28839cca912028157.
+> diff --git a/pkgs/by-name/gi/git-gamble/package.nix b/pkgs/by-name/gi/git-gamble/package.nix
+> @@ -21,23 +22,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    gitMinimal
+> +    bash
+> +  ];
+>    preCheck = ''
+> -    patchShebangs tests/editor/fake_editor.sh
+> +    patchShebangs \
+> +      ./tests/editor/fake_editor.sh \
+> +      ./.config/git/hooks/*.sh
+
+Are those copied into git repos? If so we could not patch them as they are probably not being updated and the old bash come be garbage collected.
