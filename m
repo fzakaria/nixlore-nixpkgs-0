@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "znaniye" <zn4niye@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] python3Packages.paramiko: invoke is a required dependency
-Date: Sun, 24 May 2026 16:28:56 +0000
-Message-ID: <523668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.paramiko: invoke is a required dependency
+Date: Sun, 24 May 2026 16:28:57 +0000
+Message-ID: <523668.patch.f5ae9c36bfc6@nixpkgs.nixlore.dev>
+In-Reply-To: <523668@nixpkgs.nixlore.dev>
+References: <523668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523668/commits/f5ae9c36bfc691af8af70232640a43b0a703e067
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #452656.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9088b3d1674994911e0d24c851fb46cca48871a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523668
-base-commit: 354c383d32a5854e9cf0aa993242265169bcc34f
+ pkgs/development/python-modules/paramiko/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+index 156fae9d96d0..6350ba2e5a8a 100644
+--- a/pkgs/development/python-modules/paramiko/default.nix
++++ b/pkgs/development/python-modules/paramiko/default.nix
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
+   dependencies = [
+     bcrypt
+     cryptography
++    invoke
+     pynacl
+   ];
+ 
+@@ -39,7 +40,6 @@ buildPythonPackage rec {
+       gssapi
+     ];
+     ed25519 = [ ];
+-    invoke = [ invoke ];
+   };
+ 
+   nativeCheckInputs = [
