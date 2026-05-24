@@ -1,15 +1,21 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 7.1.0 -> 7.2.0
-Date: Sun, 24 May 2026 08:10:33 +0000
-Message-ID: <523512.merged.1779610233@nixpkgs.nixlore.dev>
-In-Reply-To: <523512@nixpkgs.nixlore.dev>
-References: <523512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mystmd: 1.9.0 -> 1.9.1
+Date: Sun, 24 May 2026 08:11:51 +0000
+Message-ID: <523547.r4352009348@nixpkgs.nixlore.dev>
+In-Reply-To: <523547@nixpkgs.nixlore.dev>
+References: <523547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523512
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523547#pullrequestreview-4352009348
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b78f77a70ce9b7feb313c22b55d1ec12ac22dbc.
+Changes requested.
+
+it's missing a runtime dep - myst can't find nodejs
+
+fixing in #523564 
+
+not sure how to ask r-ryantm to close this MR
