@@ -1,29 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tlrc: 1.13.0 -> 1.13.1
-Date: Sun, 24 May 2026 23:09:46 +0000
-Message-ID: <523807.c4530457603@nixpkgs.nixlore.dev>
-In-Reply-To: <523807@nixpkgs.nixlore.dev>
-References: <523807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: mark insecure
+Date: Sun, 24 May 2026 23:11:32 +0000
+Message-ID: <523800.r4353556841@nixpkgs.nixlore.dev>
+In-Reply-To: <523800@nixpkgs.nixlore.dev>
+References: <523800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523807#issuecomment-4530457603
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523800#pullrequestreview-4353556841
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acuteenvy wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: acuteenvy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: acuteenvy is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Thanks for giving it a try.
+The last bump has proven to be very cumbersome.
+@CertainLach has been working on it for several weeks on https://github.com/NixOS/nixpkgs/pull/498040, so we might want to keep the effort there.
+Have you looked into bumping the CUDA deps? I'd be very surprised if none of them has changed.
