@@ -1,48 +1,70 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/85] python3Packages.xformers: fix build on Darwin and with torch 2.11
-Date: Sun, 24 May 2026 16:41:15 +0000
-Message-ID: <523674.patch.d8af96a1122f@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/85] python3Packages.unsloth-zoo: make triton and cut-cross-entropy Linux-only
+Date: Sun, 24 May 2026 16:41:16 +0000
+Message-ID: <523674.patch.7282ca52573d@nixpkgs.nixlore.dev>
 In-Reply-To: <523674@nixpkgs.nixlore.dev>
 References: <523674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/d8af96a1122f88d0ebcb5a4efba52d1f4c899ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/7282ca52573d676447f112acb2c403d98de30863
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make triton test dependency Linux-only since triton is not available on
-Darwin. Disable test_env_vars which uses torch._C._set_print_stack_traces_on_fatal_signal
-removed in torch 2.11.
+Both triton and cut-cross-entropy require Linux (triton is GPU-only).
+Make them conditional dependencies and remove them from wheel metadata
+on non-Linux platforms so unsloth-zoo (and unsloth) can build on Darwin.
 
 Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
 ---
- pkgs/development/python-modules/xformers/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/unsloth-zoo/default.nix            | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-index 323159a80690..1c539187fd20 100644
---- a/pkgs/development/python-modules/xformers/default.nix
-+++ b/pkgs/development/python-modules/xformers/default.nix
-@@ -122,6 +122,8 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-     scipy
-     timm
+diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
+index 016b7b155ff3..72704e384309 100644
+--- a/pkgs/development/python-modules/unsloth-zoo/default.nix
++++ b/pkgs/development/python-modules/unsloth-zoo/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchPypi,
+ 
+@@ -65,6 +66,11 @@ buildPythonPackage (finalAttrs: {
+     "transformers"
+   ];
+ 
++  pythonRemoveDeps = lib.optionals (!stdenv.hostPlatform.isLinux) [
++    "cut_cross_entropy"
++    "triton"
++  ];
++
+   patches = [
+     # Avoid circular dependency in Nix, since `unsloth` depends on `unsloth-zoo`.
+     ./dont-require-unsloth.patch
+@@ -77,7 +83,6 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [
+     accelerate
+-    cut-cross-entropy
+     datasets
+     filelock
+     hf-transfer
+@@ -93,12 +98,14 @@ buildPythonPackage (finalAttrs: {
+     sentencepiece
+     torch
+     torchao
+-    triton
+     tqdm
      transformers
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     triton
+     trl
+     tyro
+     typing-extensions
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    cut-cross-entropy
++    triton
    ];
  
-@@ -147,7 +149,10 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-     "tests/test_fwbw_overlap.py"
-   ];
- 
--  disabledTests =
-+  disabledTests = [
-+    # torch._C._set_print_stack_traces_on_fatal_signal removed in torch 2.11
-+    "test_env_vars"
-+  ] ++
-     # The following tests fail without cudaSupport
-     lib.optionals (!cudaSupport) [
-       # AssertionError: Torch not compiled with CUDA enabled
+   # No tests
