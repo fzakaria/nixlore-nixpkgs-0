@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocm-cli: init at 0.42.0
-Date: Sun, 24 May 2026 04:54:57 +0000
-Message-ID: <523457.rc3293919801@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 04:55:25 +0000
+Message-ID: <523457.rc3293920221@nixpkgs.nixlore.dev>
 In-Reply-To: <523457.patch.c2b4997d4de8@nixpkgs.nixlore.dev>
 References: <523457@nixpkgs.nixlore.dev> <523457.patch.c2b4997d4de8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523457#discussion_r3293919801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523457#discussion_r3293920221
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/oc/ocm-cli/package.nix b/pkgs/by-name/oc/ocm-cli/package.nix
 > @@ -0,0 +1,62 @@
 > [...]
-> +      The specification is also used to express metadata needed for security, compliance, and certification purpose.
-> +    '';
-> +    homepage = "https://ocm.software";
-> +    changelog = "https://github.com/open-component-model/ocm/releases/tag/v${version}";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ h0nIg ];
-> +    mainProgram = "ocm";
-> +    platforms = platforms.unix;
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +  ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/open-component-model/ocm/pkg/version.version=${version}"
 
 ```suggestion
-    platforms = lib.platforms.unix;
+    "-X github.com/open-component-model/ocm/pkg/version.version=${finalAttrs.version}"
 ```
