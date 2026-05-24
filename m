@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luarocks-packages-updater: normalize license metadata
-Date: Sun, 24 May 2026 20:57:50 +0000
-Message-ID: <523736.r4353391485@nixpkgs.nixlore.dev>
-In-Reply-To: <523736@nixpkgs.nixlore.dev>
-References: <523736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: fix updates for aarch64-linux
+Date: Sun, 24 May 2026 21:01:18 +0000
+Message-ID: <523774.merged.1779656478@nixpkgs.nixlore.dev>
+In-Reply-To: <523774@nixpkgs.nixlore.dev>
+References: <523774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523736#pullrequestreview-4353391485
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523774
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Merged into release-25.11 as 7d95ef5b9e247748ad67a49dab6f833701523943.
