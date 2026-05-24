@@ -1,35 +1,38 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/85] accelerate: disable test_env_var_device on Darwin
-Date: Sun, 24 May 2026 16:41:28 +0000
-Message-ID: <523674.patch.d3af9b654d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/85] ci: add resource group
+Date: Sun, 24 May 2026 16:41:29 +0000
+Message-ID: <523674.patch.a4e57e569558@nixpkgs.nixlore.dev>
 In-Reply-To: <523674@nixpkgs.nixlore.dev>
 References: <523674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/d3af9b654d244c7066a562f6ad5d5d1def8d2c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/a4e57e569558e9b42eb9dede342a5e37b7e6e25e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-torch.mps lacks the set_device attribute, causing this test to fail on macOS.
-
-Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
 ---
- pkgs/development/python-modules/accelerate/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .gitlab-ci.yml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index a97f2498d6e2..2475e1bafa99 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -181,6 +181,9 @@ buildPythonPackage (finalAttrs: {
+diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
+index 42deb472a801..1e1943a0806a 100644
+--- a/.gitlab-ci.yml
++++ b/.gitlab-ci.yml
+@@ -10,6 +10,8 @@ build_x86_64-linux:
+   artifacts:
+     paths:
+       - nixpkgs.tar.xz
++  environment: production_linux
++  resource_group: production_linux
  
-     # ImportError: cannot import name 'PretrainedConfig' from 'transformers.modeling_utils'
-     "test_nested_hook"
+ build_aarch64-darwin:
+   timeout: 10h
+@@ -25,3 +27,6 @@ build_aarch64-darwin:
+   artifacts:
+     paths:
+       - nixpkgs.tar.xz
++  environment: production_mac
++  resource_group: production_mac
 +
-+    # torch.mps does not have set_device attribute
-+    "test_env_var_device"
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-     # RuntimeError: torch_shm_manager: execl failed: Permission denied
