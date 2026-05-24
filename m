@@ -1,13 +1,13 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
-Date: Sun, 24 May 2026 18:25:33 +0000
-Message-ID: <523349.rc3295113527@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 18:28:06 +0000
+Message-ID: <523349.rc3295116786@nixpkgs.nixlore.dev>
 In-Reply-To: <523349.rc3295105932@nixpkgs.nixlore.dev>
 References: <523349@nixpkgs.nixlore.dev> <523349.rc3295105932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#discussion_r3295113527
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#discussion_r3295116786
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +    in lib.mesonOption "umount-path" "${umount-wrapped}")
 
-I agree with you that a cheap shim is inelegant.
-
-@eclairevoyant was concerned that hardcoding `/run/wrappers/bin/umount` would make systemd stop working on non-NixOS systems.
+The `${systemd}/lib/systemd/systemd` binary we produce for nixos *already* doesn't work on other distros because of hard coding some `/run/current-system` things, like `SYSTEMD_BINARY_PATH`. Trying to fix that is certainly out of scope.
