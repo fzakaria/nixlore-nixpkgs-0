@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dissect-hypervisor: fix build with python 3.13.13
-Date: Sun, 24 May 2026 09:33:39 +0000
-Message-ID: <523525.r4352095307@nixpkgs.nixlore.dev>
-In-Reply-To: <523525@nixpkgs.nixlore.dev>
-References: <523525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dnsight: relax cryptography bound
+Date: Sun, 24 May 2026 09:38:15 +0000
+Message-ID: <523524.merged.1779615495@nixpkgs.nixlore.dev>
+In-Reply-To: <523524@nixpkgs.nixlore.dev>
+References: <523524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523525#pullrequestreview-4352095307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523524
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 70ceec60c5b8e9d22d663c9e24cebd3a4ffb16ea.
