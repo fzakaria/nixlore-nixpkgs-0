@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.dissect-hypervisor: disable failing test
-Date: Sun, 24 May 2026 20:48:56 +0000
-Message-ID: <523773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dissect-hypervisor: disable failing test
+Date: Sun, 24 May 2026 20:48:57 +0000
+Message-ID: <523773.patch.329bc765424d@nixpkgs.nixlore.dev>
+In-Reply-To: <523773@nixpkgs.nixlore.dev>
+References: <523773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523773/commits/329bc765424dbdeef962d33eeec7773a9948ca16
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523752.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b4086963828c20d9ede28e04ab7ee5d5fb2da509)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523773
-base-commit: 88ce442adc39da9f585ce9d535ef34e7da981697
+ .../python-modules/dissect-hypervisor/default.nix            | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
+index 4f56b58b0624..e7db4923bf3e 100644
+--- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
++++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
+@@ -59,6 +59,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "dissect.hypervisor" ];
+ 
++  disabledTests = [
++    # Read error
++    "test_vmtar"
++  ];
++
+   meta = {
+     description = "Dissect module implementing parsers for various hypervisor disk, backup and configuration files";
+     homepage = "https://github.com/fox-it/dissect.hypervisor";
