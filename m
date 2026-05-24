@@ -1,75 +1,63 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] texlive.withPackages: add withDocs, withSources to default attributes
-Date: Sun, 24 May 2026 16:33:18 +0000
-Message-ID: <523671.patch.51cbf2738dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] texlive.withPackages: replace force-output.sh with preHook
+Date: Sun, 24 May 2026 16:33:19 +0000
+Message-ID: <523671.patch.4b682b2ce74d@nixpkgs.nixlore.dev>
 In-Reply-To: <523671@nixpkgs.nixlore.dev>
 References: <523671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523671/commits/51cbf2738dbff481668d5caa229d74c19539b44c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523671/commits/4b682b2ce74d9ba5e5897cee42801eab556bbbf3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27da8a373793dc584b31038fb28c488abb9e152b)
+(cherry picked from commit c8b6540469215daba507457cbdf48f114b8ceb26)
 ---
- .../typesetting/tex/texlive/build-tex-env.nix | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ .../tools/typesetting/tex/texlive/build-tex-env.nix | 13 ++++++-------
+ pkgs/tools/typesetting/tex/texlive/default.nix      |  1 -
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-index d6cd085286dd..7c5e870dfdcd 100644
+index 7c5e870dfdcd..17d31e0303e7 100644
 --- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-@@ -40,9 +40,6 @@ lib.fix (
-     finalAttrs:
+@@ -10,7 +10,6 @@
+   makeFontsConf,
+   makeWrapper,
+   runCommand,
+-  writeShellScript,
+   toTLPkgSets,
+   perl,
  
-     let
--      withDocs = finalAttrs.withDocs or false;
--      withSources = finalAttrs.withSources or false;
--
-       # if necessary, convert old style { pkgs = [ ... ]; } packages to attribute sets
-       isOldPkgList = p: !p.outputSpecified or false && p ? pkgs && builtins.all (p: p ? tlType) p.pkgs;
-       ensurePkgSets =
-@@ -133,13 +130,13 @@ lib.fix (
-                 lib.concatMap (
-                   p:
-                   lib.optional (p ? tex) p.tex
--                  ++ lib.optional ((withDocs || p ? man) && p ? texdoc) p.texdoc
--                  ++ lib.optional (withSources && p ? texsource) p.texsource
-+                  ++ lib.optional ((finalAttrs.withDocs || p ? man) && p ? texdoc) p.texdoc
-+                  ++ lib.optional (finalAttrs.withSources && p ? texsource) p.texsource
-                 ) specified.wrong
-               else
-                 otherOutputs.tex or [ ]
--                ++ lib.optionals withDocs (otherOutputs.texdoc or [ ])
--                ++ lib.optionals withSources (otherOutputs.texsource or [ ])
-+                ++ lib.optionals finalAttrs.withDocs (otherOutputs.texdoc or [ ])
-+                ++ lib.optionals finalAttrs.withSources (otherOutputs.texsource or [ ])
-             )
-             ++ specifiedOutputs.tex or [ ]
-             ++ specifiedOutputs.texdoc or [ ]
-@@ -260,9 +257,9 @@ lib.fix (
-       meta = {
-         description =
-           "TeX Live environment"
--          + lib.optionalString withDocs " with documentation"
--          + lib.optionalString (withDocs && withSources) " and"
--          + lib.optionalString withSources " with sources";
-+          + lib.optionalString finalAttrs.withDocs " with documentation"
-+          + lib.optionalString (finalAttrs.withDocs && finalAttrs.withSources) " and"
-+          + lib.optionalString finalAttrs.withSources " with sources";
-         platforms = lib.platforms.all;
-         longDescription =
-           "Contains the following packages and their transitive dependencies:\n - "
-@@ -509,6 +506,10 @@ lib.fix (
- 
-         postactionScripts = builtins.catAttrs "postactionScript" pkgList.tlpkg;
- 
-+        # whethe to include doc, source containers
-+        withDocs = false;
-+        withSources = false;
+@@ -279,12 +278,12 @@ lib.fix (
+           );
+           derivationArgs = {
+             outputs = [ outName ];
+-            nativeBuildInputs = [
+-              # force the output to be ${outName} or nix-env will not work
+-              (writeShellScript "force-output.sh" ''
+-                export out="''${${outName}-}"
+-              '')
+-            ];
 +
-         allowSubstitutes = true;
-         preferLocalBuild = false;
- 
++            # force the output to be ${outName} or nix-env will not work
++            preHook = ''
++              export out="''${${outName}}"
++            '';
++
+             inherit meta passthru;
+           };
+         }
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 9e1cd3913fa3..5f486f608e2a 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -243,7 +243,6 @@ let
+       makeFontsConf
+       makeWrapper
+       runCommand
+-      writeShellScript
+       toTLPkgSets
+       perl
+       coreutils
