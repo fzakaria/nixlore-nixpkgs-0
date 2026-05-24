@@ -1,57 +1,24 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knewave: use installFonts
-Date: Sun, 24 May 2026 22:21:16 +0000
-Message-ID: <523796.patch.59394490a316@nixpkgs.nixlore.dev>
-In-Reply-To: <523796@nixpkgs.nixlore.dev>
-References: <523796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] kernel updates for 2026-05-23 (part 2)
+Date: Sun, 24 May 2026 22:22:36 +0000
+Message-ID: <523797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523796/commits/59394490a316a80b0f42245d0f509b3745c9c1ec
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523797
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kn/knewave/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #523528.
 
-diff --git a/pkgs/by-name/kn/knewave/package.nix b/pkgs/by-name/kn/knewave/package.nix
-index 6127db35e770..3f42503893c8 100644
---- a/pkgs/by-name/kn/knewave/package.nix
-+++ b/pkgs/by-name/kn/knewave/package.nix
-@@ -2,12 +2,18 @@
-   lib,
-   fetchFromGitHub,
-   stdenvNoCC,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-   pname = "knewave";
-   version = "2012-07-30";
- 
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "theleagueof";
-     repo = "knewave";
-@@ -15,14 +21,7 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-SaJU2GlxU7V3iJNQzFKg1YugaPsiJuSZpC8NCqtWyz0=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -D -m444 -t $out/share/fonts/truetype $src/*.ttf
--    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Bold, painted face for the rocker within";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523797
+base-commit: 7d95ef5b9e247748ad67a49dab6f833701523943
