@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Thu, 21 May 2026 20:21:22 +0000
-Message-ID: <486412.merged.1779394882@nixpkgs.nixlore.dev>
-In-Reply-To: <486412@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] efitools: Fix cross-compile
+Date: Sun, 24 May 2026 21:16:25 +0000
+Message-ID: <486185.rc3295315175@nixpkgs.nixlore.dev>
+In-Reply-To: <486185.patch.c7d0f5d1100c@nixpkgs.nixlore.dev>
+References: <486185@nixpkgs.nixlore.dev> <486185.patch.c7d0f5d1100c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486185#discussion_r3295315175
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ba16e24411253074e2adf266d649d5d73ae7d89.
+> diff --git a/pkgs/by-name/ef/efitools/package.nix b/pkgs/by-name/ef/efitools/package.nix
+> @@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      perl
+>      perlPackages.FileSlurp
+>      help2man
+> +    buildPackages.openssl
+> +    buildPackages.sbsigntool
+
+```suggestion
+    openssl
+    sbsigntool
+```
+
+or does splicing not work here?
