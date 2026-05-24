@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: parametrize cpu features
-Date: Sun, 24 May 2026 15:09:22 +0000
-Message-ID: <521031.c4529107060@nixpkgs.nixlore.dev>
-In-Reply-To: <521031@nixpkgs.nixlore.dev>
-References: <521031@nixpkgs.nixlore.dev>
+Subject: Re: Traefik: Gateway API TraefikService backend accepts rest@internal, allowing unauthorized exposure of the REST provider despite providers.rest.insecure=false
+Date: Sun, 24 May 2026 17:58:36 +0000
+Message-ID: <520842.closed.1779645516@nixpkgs.nixlore.dev>
+In-Reply-To: <520842@nixpkgs.nixlore.dev>
+References: <520842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521031#issuecomment-4529107060
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520842
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #523644
+Closed.
