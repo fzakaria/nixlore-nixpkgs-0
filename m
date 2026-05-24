@@ -1,23 +1,31 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onnxruntime: 1.24.4 -> 1.26.0
-Date: Sun, 24 May 2026 20:02:29 +0000
-Message-ID: <523244.rc3295227579@nixpkgs.nixlore.dev>
-In-Reply-To: <523244.rc3294786672@nixpkgs.nixlore.dev>
-References: <523244@nixpkgs.nixlore.dev> <523244.rc3294786672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-notebook: fix build with pytest 9
+Date: Sun, 24 May 2026 20:16:20 +0000
+Message-ID: <523374.rc3295245072@nixpkgs.nixlore.dev>
+In-Reply-To: <523374.patch.81a7ca2c6dfd@nixpkgs.nixlore.dev>
+References: <523374@nixpkgs.nixlore.dev> <523374.patch.81a7ca2c6dfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523244#discussion_r3295227579
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523374#discussion_r3295245072
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-> @@ -269,7 +269,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->    cmakeFlags = [
->      (lib.cmakeBool "ABSL_ENABLE_INSTALL" true)
->      # leads to failing builds, which isn't particularly useful for Nixpkgs
-> -    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=unused-variable")
-> +    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=unused-variable -Wno-error=deprecated -Wno-error=unused-result -Wno-error=sign-compare")
+> diff --git a/pkgs/development/python-modules/pytest-notebook/pytest9-collect-hook.patch b/pkgs/development/python-modules/pytest-notebook/pytest9-collect-hook.patch
+> @@ -0,0 +1,32 @@
+> [...]
+> +-def pytest_collect_file(path, parent):
+> ++def pytest_collect_file(file_path, parent):
+> +     """Collect Jupyter notebooks using the specified pytest hook."""
+> +     kwargs, other_args = gather_config_options(parent.config)
+> +     if other_args.get("nb_test_files", False) and any(
+> +-        path.fnmatch(pat) for pat in other_args.get("nb_file_fnmatch", ["*.ipynb"])
+> ++        fnmatch(file_path.name, pat)
+> ++        for pat in other_args.get("nb_file_fnmatch", ["*.ipynb"])
 
-It did not work, but I could reduce the list a little bit.
+Shouldn't this be on one line?
+
+```suggestion
++        fnmatch(file_path.name, pat) for pat in other_args.get("nb_file_fnmatch", ["*.ipynb"])
+```
