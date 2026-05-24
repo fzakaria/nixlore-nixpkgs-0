@@ -1,35 +1,62 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] darwin.PowerManagement: 1846.81.1 -> 1846.101.2
-Date: Sun, 24 May 2026 18:36:25 +0000
-Message-ID: <523715.patch.4c2f526b97ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] darwin.remote_cmds: 306 -> 308
+Date: Sun, 24 May 2026 18:36:26 +0000
+Message-ID: <523715.patch.48b3fd08c694@nixpkgs.nixlore.dev>
 In-Reply-To: <523715@nixpkgs.nixlore.dev>
 References: <523715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523715/commits/4c2f526b97ac4419a3254db405792dcf75e4cc4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523715/commits/48b3fd08c694b8c8d66157b386347ef96a4ed625
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/PowerManagement/compare/PowerManagement-1846.81.1...PowerManagement-1846.101.2
-(cherry picked from commit 68030807a152264bfedb00dafacdc71a3ded0874)
+https://github.com/apple-oss-distributions/remote_cmds/compare/remote_cmds-306...remote_cmds-308
+(cherry picked from commit b850d4728a31bb7922d3e912a95712dbe18bef2a)
 ---
- pkgs/os-specific/darwin/sourceRelease/versions.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/by-name/re/remote_cmds/meson.build.in | 1 +
+ pkgs/os-specific/darwin/by-name/re/remote_cmds/package.nix    | 2 +-
+ pkgs/os-specific/darwin/sourceRelease/versions.json           | 4 ++--
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/os-specific/darwin/by-name/re/remote_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/re/remote_cmds/meson.build.in
+index 137397b3abbc..646143084e2c 100644
+--- a/pkgs/os-specific/darwin/by-name/re/remote_cmds/meson.build.in
++++ b/pkgs/os-specific/darwin/by-name/re/remote_cmds/meson.build.in
+@@ -53,6 +53,7 @@ executable(
+         '-DCOLLATE_DEBUG',
+         '-DYY_NO_UNPUT',
+     ],
++    include_directories: [ 'wall' ],
+     install : true,
+     sources : [
+         'talkd/announce.c',
+diff --git a/pkgs/os-specific/darwin/by-name/re/remote_cmds/package.nix b/pkgs/os-specific/darwin/by-name/re/remote_cmds/package.nix
+index 8029d2982acd..523c67f88645 100644
+--- a/pkgs/os-specific/darwin/by-name/re/remote_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/re/remote_cmds/package.nix
+@@ -14,7 +14,7 @@ mkAppleDerivation {
+     "man"
+   ];
+ 
+-  xcodeHash = "sha256-+hC3yJwwwXr01Aa47K5dv4gL0+IlTQZU9YYgygXkTSI=";
++  xcodeHash = "sha256-SdeF6Jp+KuVTUawJdvpw53qr3gIPEhVzqgQxAau19C0=";
+ 
+   postPatch = ''
+     # Avoid a conflict with the definition in SDK’s headers.
 diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
-index e475e820ec8f..088a6f64dc15 100644
+index 088a6f64dc15..ad26933183ea 100644
 --- a/pkgs/os-specific/darwin/sourceRelease/versions.json
 +++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
-@@ -116,8 +116,8 @@
-     "version": "146"
+@@ -252,8 +252,8 @@
+     "version": "1025"
    },
-   "PowerManagement": {
--    "hash": "sha256-KqpAUjwqENbx3qPxhkK6OFARjBGSMEpaGz5ozo9vtSY=",
--    "version": "1846.81.1"
-+    "hash": "sha256-2vtld72nBFzgqh3vAh8L0PR3RORaXRojQZDc4OH4MVQ=",
-+    "version": "1846.101.2"
+   "remote_cmds": {
+-    "hash": "sha256-8c/NgQZ+K6jJ3aoYK78/BsEkM1gmRS+9z0437+SvcCw=",
+-    "version": "306"
++    "hash": "sha256-aTcoaFbKhVrhGQyVRvqb/Iwm0sqUn5HMO19sBpdt428=",
++    "version": "308"
    },
-   "Security": {
-     "hash": "sha256-1ka7ws6POwm+WKwB/VYZX/uQTQccJe5r9tYDHgoqHp0=",
+   "removefile": {
+     "hash": "sha256-Z5UD0mk/s80CQB0PZWDzSl2JWXmnVmwUvlNb28+hR3k=",
