@@ -1,19 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/92] vimPlugins.{BufOnly-vim, caw-vim, colorizer, Colour-Sampler-Pack, ...}: override license
-Date: Sun, 24 May 2026 19:51:26 +0000
-Message-ID: <522003.r4353322464@nixpkgs.nixlore.dev>
-In-Reply-To: <522003@nixpkgs.nixlore.dev>
-References: <522003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: render default settings in option search, disable sign up per default
+Date: Sun, 24 May 2026 20:37:59 +0000
+Message-ID: <522041.c4529899603@nixpkgs.nixlore.dev>
+In-Reply-To: <522041@nixpkgs.nixlore.dev>
+References: <522041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003#pullrequestreview-4353322464
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522041#issuecomment-4529899603
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Are you using pangolin as rev proxy?
 
-Change LGTM and seems to be accurate. Not sure what's going on with CI though.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+A friend of mine wants to use it and we set it up together.
