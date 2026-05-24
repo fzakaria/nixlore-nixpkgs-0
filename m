@@ -1,55 +1,39 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "eduardofortesr" <eduardofortesr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udev-gothic-nf: use installFonts
-Date: Sun, 24 May 2026 19:59:29 +0000
-Message-ID: <523744.patch.fca183d36b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <523744@nixpkgs.nixlore.dev>
-References: <523744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] irpf: 2026-1.2 -> 2026-1.3
+Date: Sun, 24 May 2026 19:59:56 +0000
+Message-ID: <523745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523744/commits/fca183d36b5de2005bc83cb4420cabea0c9596b6
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523745
+X-GitHub-Login: eduardofortesr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ud/udev-gothic-nf/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ud/udev-gothic-nf/package.nix b/pkgs/by-name/ud/udev-gothic-nf/package.nix
-index cde9ed1084ea..af73bbfacbb6 100644
---- a/pkgs/by-name/ud/udev-gothic-nf/package.nix
-+++ b/pkgs/by-name/ud/udev-gothic-nf/package.nix
-@@ -2,22 +2,19 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  installFonts,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "udev-gothic-nf";
-   version = "2.2.0";
- 
-   src = fetchzip {
--    url = "https://github.com/yuru7/udev-gothic/releases/download/v${version}/UDEVGothic_NF_v${version}.zip";
-+    url = "https://github.com/yuru7/udev-gothic/releases/download/v${finalAttrs.version}/UDEVGothic_NF_v${finalAttrs.version}.zip";
-     hash = "sha256-pX62FnoHTB6LmwI1wDHvjWsko82b8jOet3MzQrn/CXI=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
--    install -Dm644 *.ttf -t $out/share/fonts/udev-gothic-nf
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Programming font that combines BIZ UD Gothic, JetBrains Mono and nerd-fonts";
-@@ -26,4 +23,4 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = with lib.maintainers; [ haruki7049 ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For new packages: please use `nix-shell -p nixpkgs-review --run "nixpkgs-review pr"` (n/a — version bump, but local `nix-build -A irpf` succeeded and the resulting binary launches normally)
+- [x] Tested, as applicable:
+  - [x] `nix-build -A irpf` from this branch (builds and installs cleanly)
+  - [x] Launched the resulting `irpf` binary
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` (n/a — leaf package, no reverse dependencies)
+- [x] Determined the impact on package closure size (no meaningful change — same upstream layout, just a newer zip)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits CONTRIBUTING.md
+
+## Summary
+
+Atualiza o pacote `irpf` (Imposto de Renda Pessoa Física, da Receita Federal do Brasil) da versão `2026-1.2` para `2026-1.3`, a versão mais recente publicada em https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf.
+
+Apenas mudaram `version` e o `hash` do `fetchzip` — nenhuma outra alteração no derivation foi necessária.
+
+cc @rafaelrc (maintainer)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523745
+base-commit: ca0aed114590b1bd8ec2879b02698759ec9e4df4
