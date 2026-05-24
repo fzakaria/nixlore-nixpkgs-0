@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moosefs: 4.59.1 -> 4.59.2
-Date: Sun, 24 May 2026 08:16:58 +0000
-Message-ID: <522949.merged.1779610618@nixpkgs.nixlore.dev>
-In-Reply-To: <522949@nixpkgs.nixlore.dev>
-References: <522949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wslink: 2.5.0 -> 2.5.7
+Date: Sun, 24 May 2026 09:18:36 +0000
+Message-ID: <522665.merged.1779614316@nixpkgs.nixlore.dev>
+In-Reply-To: <522665@nixpkgs.nixlore.dev>
+References: <522665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522949
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522665
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d473c5f8e1d054da087b3dbb66ea5015d42d2e67.
+Merged into master as fbc78de68aec6495d95736614b8cebe9f17b785f.
