@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Revert: llfuse removal
-Date: Sun, 24 May 2026 16:55:10 +0000
-Message-ID: <523480.closed.1779641710@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 16:55:12 +0000
+Message-ID: <523480.reopened.1779641712@nixpkgs.nixlore.dev>
 In-Reply-To: <523480@nixpkgs.nixlore.dev>
 References: <523480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
