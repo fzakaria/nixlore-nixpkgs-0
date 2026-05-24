@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherrytree: 1.6.3 -> 1.7.1
-Date: Sun, 24 May 2026 00:50:33 +0000
-Message-ID: <523498.patch.4bf3bbfcdb0c@nixpkgs.nixlore.dev>
-In-Reply-To: <523498@nixpkgs.nixlore.dev>
-References: <523498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.sankey-chart: 5.0.1 -> 6.0.0
+Date: Sun, 24 May 2026 00:54:04 +0000
+Message-ID: <523497.merged.1779584044@nixpkgs.nixlore.dev>
+In-Reply-To: <523497@nixpkgs.nixlore.dev>
+References: <523497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523498/commits/4bf3bbfcdb0cfe8cb233e7485d202c9141904c7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523497
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/cherrytree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ch/cherrytree/package.nix b/pkgs/by-name/ch/cherrytree/package.nix
-index b02866241749..1c767652cd42 100644
---- a/pkgs/by-name/ch/cherrytree/package.nix
-+++ b/pkgs/by-name/ch/cherrytree/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cherrytree";
--  version = "1.6.3";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "giuspen";
-     repo = "cherrytree";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9wqn9fAo9FKrhTAyMM4rg9gpvtH6t+NSAGga2RScz4Y=";
-+    hash = "sha256-7s2x8bTWljI+UF1z4lBkuTCXuBOCqyt/pOJYWGwXTp8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 7187ab1fdea9daa9ed0267b791ac5837f123c5e2.
