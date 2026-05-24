@@ -1,27 +1,15 @@
-From: "loganphinney" <loganphinney@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.rose-pine: unstable-2024-01-08 -> 0-unstable-2026-03-24
-Date: Sun, 24 May 2026 15:21:57 +0000
-Message-ID: <522102.c4529143417@nixpkgs.nixlore.dev>
-In-Reply-To: <522102@nixpkgs.nixlore.dev>
-References: <522102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314Packages.django-valkey: fix python version conditions in optional dependencies, cleanup; python314Packages.django-vcache: 1.0.0 -> 2.1.1; python314Packages.django-vtasks: 1.0.3 -> 2.1.1
+Date: Sun, 24 May 2026 22:22:23 +0000
+Message-ID: <522067.c4530230780@nixpkgs.nixlore.dev>
+In-Reply-To: <522067@nixpkgs.nixlore.dev>
+References: <522067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522102#issuecomment-4529143417
-X-GitHub-Login: loganphinney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522067#issuecomment-4530230780
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522102`
-Commit: `480a9e3c4a4f9b30b36af41d15b0680db05e619d`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tmuxPlugins.rose-pine
+The commit message links are now all correct.
