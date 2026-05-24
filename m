@@ -1,15 +1,19 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.54.0 -> 1.55.0
-Date: Sun, 24 May 2026 17:29:15 +0000
-Message-ID: <523687.c4529477533@nixpkgs.nixlore.dev>
-In-Reply-To: <523687@nixpkgs.nixlore.dev>
-References: <523687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimap2: 2.30 -> 2.31
+Date: Sun, 24 May 2026 17:31:06 +0000
+Message-ID: <523675.r4353176541@nixpkgs.nixlore.dev>
+In-Reply-To: <523675@nixpkgs.nixlore.dev>
+References: <523675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523687#issuecomment-4529477533
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523675#pullrequestreview-4353176541
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Tested, ready to merge.
+
+Reviewed-by: arcadio <arcadio@users.noreply.github.com>
