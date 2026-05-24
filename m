@@ -1,27 +1,16 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.ziglang: init at 0.16.0, python3Packages.scrapli: init at 2.0.0-rc.7, python3Packages.scrapli-netconf: init at 2026.01.12, python3Packages.dimi: init at 1.5.0, netboxPlugins.netbox-validity: init at 3.5.0
-Date: Sun, 24 May 2026 23:41:30 +0000
-Message-ID: <523812.rc3295525591@nixpkgs.nixlore.dev>
-In-Reply-To: <523812.rc3295516420@nixpkgs.nixlore.dev>
-References: <523812@nixpkgs.nixlore.dev> <523812.rc3295516420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: mark insecure
+Date: Sun, 24 May 2026 23:41:47 +0000
+Message-ID: <523800.c4530546143@nixpkgs.nixlore.dev>
+In-Reply-To: <523800@nixpkgs.nixlore.dev>
+References: <523800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523812#discussion_r3295525591
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523800#issuecomment-4530546143
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-validity/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-validity/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  ttp,
-> +  xmltodict,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "netbox-validity";
-> +  version = "3.5.0";
-> +  pyproject = true;
-
-thx fixed
+I'm not interested in doing any work on this. I only opened the PR to fix those three issues.
+Also, everything builds just fine here.
