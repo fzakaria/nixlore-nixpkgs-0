@@ -1,26 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.23.0 -> 0.23.4
-Date: Sun, 24 May 2026 16:49:58 +0000
-Message-ID: <523189.rc3294993204@nixpkgs.nixlore.dev>
-In-Reply-To: <523189.patch.999528404428@nixpkgs.nixlore.dev>
-References: <523189@nixpkgs.nixlore.dev> <523189.patch.999528404428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
+Date: Sun, 24 May 2026 16:52:21 +0000
+Message-ID: <523349.c4529394000@nixpkgs.nixlore.dev>
+In-Reply-To: <523349@nixpkgs.nixlore.dev>
+References: <523349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523189#discussion_r3294993204
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#issuecomment-4529394000
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
-> @@ -1,6 +1,6 @@
->  {
->    buildPgrxExtension,
-> -  cargo-pgrx_0_17_0,
-> +  cargo-pgrx, # 0.18.0
+Here's my thoughts on the available solutions I mentioned earlier:
 
-When you depend on it, please add the pinned attribute name explicitly in `cargo-pgrx/pinned.nix`, even though it is available as the default.
+1. build 2 different systemd pkgs, one for stage1, one for stage2
 
-Essentially the `cargo-pgrx` attribute is the one we provide for users, while the versioned attributes are the ones we use for postgres extensions internally in Nixpkgs.
+I really don't like the idea of duplicating the package for such a simple issue, and we would even need a 3rd one to target `/usr/bin/umount` on non-NixOS systems.
 
-This avoids breaking pg_search when the default attribute updates.
+2. create those suid wrappers in stage1
+
+Not of fan of messing around with stage1 and won't solve the issue if the systemd pkg is use outside of NixOS anyway.
+
+3. patch systemd
+
+A patch could be created to dynamically choose the correct `umount` binary depending on the situation, root vs user, NixOS vs other OS, stage1 vs stage2.
+
+But I think no one will be happy with having to maintain yet another nixpkgs-specific patch.
+
+4. create wrappers on (u)mount that try /run/wrappers/run/ first and nix store's util-linux as a fallback for stage1 (and other OSes)
+
+That the least bad solution in my opinion. It works for all use cases (stage1 and other OSes) and basically costs no maintenance burden.
