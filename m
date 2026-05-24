@@ -1,37 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Hartmnt" <Hartmnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: document desktopToDarwinBundle hook
-Date: Sun, 24 May 2026 10:29:41 +0000
-Message-ID: <522725.r4352171531@nixpkgs.nixlore.dev>
-In-Reply-To: <522725@nixpkgs.nixlore.dev>
-References: <522725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: 1.5.857 -> 1.5.901
+Date: Sun, 24 May 2026 10:39:32 +0000
+Message-ID: <523052.c4528161499@nixpkgs.nixlore.dev>
+In-Reply-To: <523052@nixpkgs.nixlore.dev>
+References: <523052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522725#pullrequestreview-4352171531
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523052#issuecomment-4528161499
+X-GitHub-Login: Hartmnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approving: structure and grammar wise this looks good.
-
-Also note that https://github.com/nixos/nixpkgs/issues/120998 is still open.
-Meaning a lot of people will not understand "how to use a setup hook"
-
-I would add a clarifying comment:
-
-```nix
-  nativeBuildInputs = [
-    # See: copyDesktopItems hook
-    copyDesktopItems 
-    # Register the desktopToDarwinBundle hooks
-    desktopToDarwinBundle
-  ];
-``` 
-
-It seems: copyDesktopItems hook is not documented though. :) So maybe leave that comment out for now.
-
-only open question: why does this require `__structuredAttrs` ?
-
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+Hi, dropping in to say that even though I did not explicitly mention it in the changelog, the ``use-timestamps`` cmake flag was backported to 1.5.901 :)
