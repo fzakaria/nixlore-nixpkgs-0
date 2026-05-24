@@ -1,30 +1,29 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scx-loader: init at 1.1.1, add nixos module and test
-Date: Sun, 24 May 2026 09:24:14 +0000
-Message-ID: <523462.rc3294196054@nixpkgs.nixlore.dev>
-In-Reply-To: <523462.patch.472e7bfd454d@nixpkgs.nixlore.dev>
-References: <523462@nixpkgs.nixlore.dev> <523462.patch.472e7bfd454d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-language-server: 5.2.0 -> 5.3.0
+Date: Sun, 24 May 2026 09:25:40 +0000
+Message-ID: <523178.c4527963382@nixpkgs.nixlore.dev>
+In-Reply-To: <523178@nixpkgs.nixlore.dev>
+References: <523178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523462#discussion_r3294196054
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523178#issuecomment-4527963382
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/scheduling/scx-loader.nix b/nixos/modules/services/scheduling/scx-loader.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +      }
-> +      {
-> +        assertion = lib.all (sched: lib.elem sched schedulers) (lib.attrNames cfg.schedsCfg);
-> +        message = "All schedulers in the configuration must be provided by the selected scx package.";
-> +      }
-> +    ];
-> +
-> +    environment.systemPackages = [ cfg.package ] ++ cfg.schedsPackages;
+@MarcelCoding wants to merge this PR.
 
-```suggestion
-    environment.systemPackages = [ cfg.package ];
-```
-I think people will only use the `scxctl` command
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MarcelCoding is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MarcelCoding is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
