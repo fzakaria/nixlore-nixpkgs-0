@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_net: 0.20.2 -> 0.20.3
-Date: Sun, 24 May 2026 16:52:55 +0000
-Message-ID: <523364.merged.1779641575@nixpkgs.nixlore.dev>
-In-Reply-To: <523364@nixpkgs.nixlore.dev>
-References: <523364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: fix riscv64-linux build
+Date: Sun, 24 May 2026 16:54:12 +0000
+Message-ID: <523194.r4353141266@nixpkgs.nixlore.dev>
+In-Reply-To: <523194@nixpkgs.nixlore.dev>
+References: <523194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523364
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523194#pullrequestreview-4353141266
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5a75ff28d5d58500656c6aa00572d888934cb32.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
