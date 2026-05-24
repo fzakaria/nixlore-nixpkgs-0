@@ -1,84 +1,29 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] engrampa: 1.28.2 -> 1.28.3
-Date: Sun, 24 May 2026 15:40:03 +0000
-Message-ID: <523655.patch.6f5dda2bdd9f@nixpkgs.nixlore.dev>
-In-Reply-To: <523655@nixpkgs.nixlore.dev>
-References: <523655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 150.0.3-1 -> 151.0.1-2
+Date: Sun, 24 May 2026 15:49:25 +0000
+Message-ID: <523628.c4529214552@nixpkgs.nixlore.dev>
+In-Reply-To: <523628@nixpkgs.nixlore.dev>
+References: <523628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523655/commits/6f5dda2bdd9f4046954b76f916538c36142e34f3
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523628#issuecomment-4529214552
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/engrampa/compare/v1.28.2...v1.28.3
----
- pkgs/by-name/en/engrampa/package.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/en/engrampa/package.nix b/pkgs/by-name/en/engrampa/package.nix
-index ecb5a343fcd9..1bf70a46bda3 100644
---- a/pkgs/by-name/en/engrampa/package.nix
-+++ b/pkgs/by-name/en/engrampa/package.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-+  autoconf-archive,
-+  autoreconfHook,
-   pkg-config,
-   gettext,
-   itstool,
-@@ -10,8 +12,10 @@
-   gtk3,
-   hicolor-icon-theme,
-   json-glib,
-+  mate-common,
-   mate-desktop,
-   wrapGAppsHook3,
-+  yelp-tools,
-   gitUpdater,
-   # can be defaulted to true once switch to meson
-   withMagic ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-@@ -20,19 +24,26 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "engrampa";
--  version = "1.28.2";
-+  version = "1.28.3";
- 
--  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/engrampa-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Hpl3wjdFv4hDo38xUXHZr5eBSglxrqw9d08BdlCsCe8=";
-+  src = fetchFromGitHub {
-+    owner = "mate-desktop";
-+    repo = "engrampa";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-bmqCsbGz49wda1sMiAvG3XTGpFEwMvDx8ojuzxZ9MAI=";
-   };
- 
-   nativeBuildInputs = [
-+    autoconf-archive
-+    autoreconfHook
-     pkg-config
-     gettext
-     itstool
-     libxml2 # for xmllint
-+    mate-common # mate-common.m4 macros
-     wrapGAppsHook3
-+    yelp-tools
-   ];
- 
-   buildInputs = [
-@@ -56,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
- 
-   passthru.updateScript = gitUpdater {
--    url = "https://git.mate-desktop.org/engrampa";
-     odd-unstable = true;
-     rev-prefix = "v";
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
