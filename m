@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Sun, 24 May 2026 21:14:59 +0000
-Message-ID: <453557.rc3295313623@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 21:18:40 +0000
+Message-ID: <453557.rc3295317685@nixpkgs.nixlore.dev>
 In-Reply-To: <453557.rc3295223926@nixpkgs.nixlore.dev>
 References: <453557@nixpkgs.nixlore.dev> <453557.rc3295223926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r3295313623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r3295317685
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # covered by account-utils via pwaccess socket-activated service
 
-Shadow gives `mount`/`umount`, which is independent of `account-utils` here. That is a whole mess of its own, especially in connection with fuse things, see e.g. https://github.com/NixOS/nixpkgs/pull/523349. As much as it pains me to say, i do not see a clear way of removing that any time soon, and as such a global toggle for `util-linux` suid bits likely makes little sense.
+Crap i can't read, i threw stuff together.
 
-Edit: Threw too much stuff together, context switches are hard. I somehow missed we were talking about shadow, sorry
+Shadow, maybe. But we'd still need `unix_chkpwd` from PAM in its own thing, as well as `su`/`sg` from `util-linux` in the future. I do see your point. It is currently under `security.shadow.enable`, but that may not be fine-grained enough.
