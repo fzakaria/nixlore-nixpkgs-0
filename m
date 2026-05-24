@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocm-cli: init at 0.42.0
-Date: Sun, 24 May 2026 04:53:27 +0000
-Message-ID: <523457.rc3293917120@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 04:53:51 +0000
+Message-ID: <523457.rc3293917717@nixpkgs.nixlore.dev>
 In-Reply-To: <523457.patch.c2b4997d4de8@nixpkgs.nixlore.dev>
 References: <523457@nixpkgs.nixlore.dev> <523457.patch.c2b4997d4de8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523457#discussion_r3293917120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523457#discussion_r3293917717
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/oc/ocm-cli/package.nix b/pkgs/by-name/oc/ocm-cli/package.nix
 > @@ -0,0 +1,62 @@
 > [...]
-> +    homepage = "https://ocm.software";
-> +    changelog = "https://github.com/open-component-model/ocm/releases/tag/v${version}";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ h0nIg ];
-> +    mainProgram = "ocm";
-> +    platforms = platforms.unix;
-> +  };
-> +}
+> +  postInstall = ''
+> +    installShellCompletion --cmd ocm \
+> +      --bash <($out/bin/ocm completion bash) \
+> +      --zsh <($out/bin/ocm completion zsh) \
+> +      --fish <($out/bin/ocm completion fish)
+> +  '';
+> +
+> +  meta = with lib; {
 
 ```suggestion
-})
+  meta = {
 ```
