@@ -1,52 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.twisted: 25.5.0 -> 26.4.0
-Date: Sun, 24 May 2026 19:05:05 +0000
-Message-ID: <523727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.twisted: 25.5.0 -> 26.4.0
+Date: Sun, 24 May 2026 19:05:06 +0000
+Message-ID: <523727.patch.9305bbec01cd@nixpkgs.nixlore.dev>
+In-Reply-To: <523727@nixpkgs.nixlore.dev>
+References: <523727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523727/commits/9305bbec01cdd5c5b08f076b0fe136b267596786
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/twisted/twisted/blob/twisted-26.4.0/NEWS.rst
-
-fixes CVE-2026-42304
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523727
-base-commit: 2c5487ea1b90f5b21d119338607db3dcade6a38f
+ .../python-modules/twisted/default.nix        | 29 +++++--------------
+ 1 file changed, 7 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index a886c3576a41..f96bed372e06 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -4,8 +4,7 @@
+   buildPythonPackage,
+   pythonAtLeast,
+   pythonOlder,
+-  fetchPypi,
+-  fetchpatch,
++  fetchFromGitHub,
+   python,
+ 
+   # build-system
+@@ -56,30 +55,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "twisted";
+-  version = "25.5.0";
++  version = "26.4.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    extension = "tar.gz";
+-    hash = "sha256-HesnI1jLa+Hj6PxvnIs2946w+nwiM9Lb4R7G/uBOoxY=";
++  src = fetchFromGitHub {
++    owner = "twisted";
++    repo = "twisted";
++    tag = "twisted-${version}";
++    hash = "sha256-D6vDa+8qwjryKnElPBZgXCNokMX2l3i2bMdtk4FhEp4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/twisted/twisted/pull/12508
+-      url = "https://github.com/twisted/twisted/commit/ef6160aa2595adfba0c71da6db65b7a7252f23e9.patch";
+-      hash = "sha256-zHkEWT0lvWf86RlkzU5Wx6R5ear04cfpxB7wjgdpw5c=";
+-    })
+-    # https://github.com/twisted/twisted/pull/12511
+-    ./python314-urljoin-compat.patch
+-    (fetchpatch {
+-      # https://github.com/twisted/twisted/pull/12551
+-      url = "https://github.com/twisted/twisted/commit/b1173fa307a9752eedd63890113eb610c3cca4a0.patch";
+-      hash = "sha256-DWEygdo1b8uQOeFLy0/zcRNuuKJdSsF7cQM7RH04Puw=";
+-    })
+-  ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   build-system = [
