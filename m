@@ -1,27 +1,19 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: on darwin
-Date: Sun, 24 May 2026 03:56:55 +0000
-Message-ID: <521960.rc3293864965@nixpkgs.nixlore.dev>
-In-Reply-To: <521960.rc3274984024@nixpkgs.nixlore.dev>
-References: <521960@nixpkgs.nixlore.dev> <521960.rc3274984024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Contracts for file backups
+Date: Sun, 24 May 2026 04:07:39 +0000
+Message-ID: <522054.c4527346672@nixpkgs.nixlore.dev>
+In-Reply-To: <522054@nixpkgs.nixlore.dev>
+References: <522054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#discussion_r3293864965
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522054#issuecomment-4527346672
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
-> @@ -54,25 +57,61 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  patches = [
-> +    # FPC 3.2.4 Darwin: USkins.pas <-> UIni.pas form a circular implementation-uses
-> +    # dependency; UIni re-exports UCommon's symbols through its own interface, so the
-> +    # unqualified TUTF8StringDynArray in the method implementation resolves to a
-> +    # different type node than the one stored in the class interface declaration.
-> +    ./fpc324-out-param-fix.patch
-> +  ];
-> +
+@nyabinary:
 
-https://github.com/UltraStar-Deluxe/USDX/pull/1315 is the relevant PR! again, was running some uncomitted FPC patches that need to be merged as well: https://github.com/NixOS/nixpkgs/pull/523511
+> For #506343 what the plan for that PR now with this?
+
+as per https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-4484975687, while we managed to get a sense of where to go there, we feel reviewers deserve more sensible chunking than such a big bang PR. This PR would make for a start to a more layered approach.
