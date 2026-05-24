@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "u3kkasha" <u3kkasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-language-server: 5.2.0 -> 5.3.0
-Date: Sun, 24 May 2026 09:30:13 +0000
-Message-ID: <523178.merged.1779615013@nixpkgs.nixlore.dev>
-In-Reply-To: <523178@nixpkgs.nixlore.dev>
-References: <523178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-cli: init at 1.0.2
+Date: Sun, 24 May 2026 09:31:57 +0000
+Message-ID: <523246.c4527975333@nixpkgs.nixlore.dev>
+In-Reply-To: <523246@nixpkgs.nixlore.dev>
+References: <523246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523178
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523246#issuecomment-4527975333
+X-GitHub-Login: u3kkasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3e16c1f4841db9fcd50adbaf28fcdd131333a28.
+Thank you so much for the detailed feedback, @drupol! I've implemented all of your suggestions:
+
+- Switched to `fetchzip` and removed the manual `unpackPhase`.
+- Simplified the `installPhase` using a single `install` command.
+- Renamed the binary to `agy` (and updated `mainProgram`). I initially hesitated on renaming, but after checking, I realized this is necessary to avoid a direct filename collision with the existing `pkgs.antigravity` (the GUI app) which also provides an `antigravity` binary.
+- Cleaned up the `meta` block and `nativeBuildInputs`.
+- Enabled `__structuredAttrs = true;` to satisfy the Nixpkgs policy (NPV-166).
+
+I'm still very much learning the Nixpkgs conventions, so I truly appreciate your patience and guidance in helping me get this right!
