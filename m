@@ -1,180 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ty: 0.0.38 -> 0.0.40; add ddogfoodd to maintainers
-Date: Sun, 24 May 2026 19:26:11 +0000
-Message-ID: <523288.c4529738483@nixpkgs.nixlore.dev>
-In-Reply-To: <523288@nixpkgs.nixlore.dev>
-References: <523288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: fix ASAN detection (unbreaks aarch64-darwin)
+Date: Sun, 24 May 2026 19:29:20 +0000
+Message-ID: <523139.rc3295188469@nixpkgs.nixlore.dev>
+In-Reply-To: <523139.r4353300216@nixpkgs.nixlore.dev>
+References: <523139@nixpkgs.nixlore.dev> <523139.r4353300216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523288#issuecomment-4529738483
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139#discussion_r3295188469
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fo/folly/fmt-trailing-dot-zero.patch b/pkgs/by-name/fo/folly/fmt-trailing-dot-zero.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/folly/json/test/JsonTest.cpp
+> ++++ b/folly/json/test/JsonTest.cpp
+> +@@ -1442,7 +1442,7 @@ TEST(Json, FloatFormatField) {
+> +   EXPECT_EQ(R"({"a":1.5,"b":1})", folly::json::serialize(v, opts));
+> + 
+> +   opts.float_format = FloatFormat::SHORTEST_TRAILING_DOT_ZERO;
+> +-  EXPECT_EQ(R"({"a":1.5,"b":1.0})", folly::json::serialize(v, opts));
+> ++  EXPECT_EQ(R"({"a":1.5,"b":1.})", folly::json::serialize(v, opts));
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This seems like a bug, given `FloatFormat::SHORTEST_TRAILING_DOT_ZERO`?
 
-Command: `nixpkgs-review pr 523288`
-Commit: `7c7404af7bb383a869cc91c9fa7275dd46f0491c`
+We can switch the `fmt` version if upstream expects it and it’s one we have in‐tree.
 
----
-### `x86_64-linux`
-
-  :x: 7 packages failed to build:
-
-- nixos-test-driver
-- nixosTests.simple-container
-- nixosTests.simple-vm
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.ty
-- python314Packages.ty
-- ty
-
----
-### `aarch64-linux`
-
-  :x: 7 packages failed to build:
-
-- nixos-test-driver
-- nixosTests.simple-container
-- nixosTests.simple-vm
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.ty
-- python314Packages.ty
-- ty
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- nixos-test-driver
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.ty
-- python314Packages.ty
-- ty
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- nixos-test-driver
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.ty
-- python314Packages.ty
-- ty
-
----
-
-nixos-test-driver
-<pre>     |
-info: type `list[socket | None]` is not assignable to protocol `Iterable[Never]`
-info: └── protocol member `__iter__` is incompatible
-info:     └── incompatible return types: `Iterator[socket | None]` is not assignable to `Iterator[Never]`
-info:         └── protocol `Iterator[socket | None]` is not assignable to protocol `Iterator[Never]`
-info:             └── protocol member `__next__` is incompatible
-info:                 └── incompatible return types: `socket | None` is not assignable to `Never`
-info:                     └── element `socket` of union `socket | None` is not assignable to `Never`
-info:                         └── element `socket` of union `socket | None` is not assignable to `Never`
-info:                             └── element `socket` of union `socket | None` is not assignable to `Never`
-info: Function defined here
-  --&gt; stdlib/select.pyi:51:5
-   |
-51 | def select(
-   |     ^^^^^^
-52 |     rlist: Iterable[_R], wlist: Iterable[_W], xlist: Iterable[_X], timeout: float | None = None, /
-   |     ------------------- Parameter declared here
-   |
-
-Found 1 diagnostic</pre>
-
----
-
-nixos-test-driver
-<pre>     |
-info: type `list[socket | None]` is not assignable to protocol `Iterable[Never]`
-info: └── protocol member `__iter__` is incompatible
-info:     └── incompatible return types: `Iterator[socket | None]` is not assignable to `Iterator[Never]`
-info:         └── protocol `Iterator[socket | None]` is not assignable to protocol `Iterator[Never]`
-info:             └── protocol member `__next__` is incompatible
-info:                 └── incompatible return types: `socket | None` is not assignable to `Never`
-info:                     └── element `socket` of union `socket | None` is not assignable to `Never`
-info:                         └── element `socket` of union `socket | None` is not assignable to `Never`
-info:                             └── element `socket` of union `socket | None` is not assignable to `Never`
-info: Function defined here
-  --&gt; stdlib/select.pyi:51:5
-   |
-51 | def select(
-   |     ^^^^^^
-52 |     rlist: Iterable[_R], wlist: Iterable[_W], xlist: Iterable[_X], timeout: float | None = None, /
-   |     ------------------- Parameter declared here
-   |
-
-Found 1 diagnostic</pre>
-
----
-
-nixos-test-driver
-<pre>     |
-info: type `list[socket | None]` is not assignable to protocol `Iterable[Never]`
-info: └── protocol member `__iter__` is incompatible
-info:     └── incompatible return types: `Iterator[socket | None]` is not assignable to `Iterator[Never]`
-info:         └── protocol `Iterator[socket | None]` is not assignable to protocol `Iterator[Never]`
-info:             └── protocol member `__next__` is incompatible
-info:                 └── incompatible return types: `socket | None` is not assignable to `Never`
-info:                     └── element `socket` of union `socket | None` is not assignable to `Never`
-info:                         └── element `socket` of union `socket | None` is not assignable to `Never`
-info:                             └── element `socket` of union `socket | None` is not assignable to `Never`
-info: Function defined here
-  --&gt; stdlib/select.pyi:51:5
-   |
-51 | def select(
-   |     ^^^^^^
-52 |     rlist: Iterable[_R], wlist: Iterable[_W], xlist: Iterable[_X], timeout: float | None = None, /
-   |     ------------------- Parameter declared here
-   |
-
-Found 1 diagnostic</pre>
-
----
-
-nixos-test-driver
-<pre>     |
-info: type `list[socket | None]` is not assignable to protocol `Iterable[Never]`
-info: └── protocol member `__iter__` is incompatible
-info:     └── incompatible return types: `Iterator[socket | None]` is not assignable to `Iterator[Never]`
-info:         └── protocol `Iterator[socket | None]` is not assignable to protocol `Iterator[Never]`
-info:             └── protocol member `__next__` is incompatible
-info:                 └── incompatible return types: `socket | None` is not assignable to `Never`
-info:                     └── element `socket` of union `socket | None` is not assignable to `Never`
-info:                         └── element `socket` of union `socket | None` is not assignable to `Never`
-info:                             └── element `socket` of union `socket | None` is not assignable to `Never`
-info: Function defined here
-  --&gt; stdlib/select.pyi:51:5
-   |
-51 | def select(
-   |     ^^^^^^
-52 |     rlist: Iterable[_R], wlist: Iterable[_W], xlist: Iterable[_X], timeout: float | None = None, /
-   |     ------------------- Parameter declared here
-   |
-
-Found 1 diagnostic</pre>
+In the worst case, I’d rather skip the test if necessary than patch it for an incorrect result.
