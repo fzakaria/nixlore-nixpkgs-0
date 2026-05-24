@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamulus: 3.11.0 -> 3.12.0
-Date: Sun, 24 May 2026 15:53:48 +0000
-Message-ID: <516094.merged.1779638028@nixpkgs.nixlore.dev>
-In-Reply-To: <516094@nixpkgs.nixlore.dev>
-References: <516094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.msgpack-numpy-opentensor: init at 0.5.0
+Date: Sun, 24 May 2026 17:01:53 +0000
+Message-ID: <516293.rc3295007929@nixpkgs.nixlore.dev>
+In-Reply-To: <516293.patch.0da76b186587@nixpkgs.nixlore.dev>
+References: <516293@nixpkgs.nixlore.dev> <516293.patch.0da76b186587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516094
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516293#discussion_r3295007929
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3973d61d444fb27e75d2924cf979bbbecc38585.
+> diff --git a/pkgs/development/python-modules/msgpack-numpy-opentensor/default.nix b/pkgs/development/python-modules/msgpack-numpy-opentensor/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  numpy,
+> +  python,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "msgpack-numpy-opentensor";
+> +  version = "0.5.0";
+> +  format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```
