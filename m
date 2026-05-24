@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: document desktopToDarwinBundle hook
-Date: Sun, 24 May 2026 15:52:27 +0000
-Message-ID: <522725.c4529223622@nixpkgs.nixlore.dev>
-In-Reply-To: <522725@nixpkgs.nixlore.dev>
-References: <522725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.26.3 -> 0.27.1
+Date: Sun, 24 May 2026 16:35:14 +0000
+Message-ID: <522998.merged.1779640514@nixpkgs.nixlore.dev>
+In-Reply-To: <522998@nixpkgs.nixlore.dev>
+References: <522998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522725#issuecomment-4529223622
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522998
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> only open question: why does this require __structuredAttrs ?
-
-It does not, but since there it is required in Nixpkgs now, and also a very good idea to just always have enabled, I think enabling it in examples is a good thing for leading by example.
+Merged into master as 554b454a251e5b822d0d75f651b0962802423749.
