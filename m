@@ -1,48 +1,58 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wqy_zenhei: use installFonts
-Date: Sun, 24 May 2026 20:55:12 +0000
-Message-ID: <523776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wqy_zenhei: use installFonts
+Date: Sun, 24 May 2026 20:55:13 +0000
+Message-ID: <523776.patch.34650ea46eea@nixpkgs.nixlore.dev>
+In-Reply-To: <523776@nixpkgs.nixlore.dev>
+References: <523776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523776/commits/34650ea46eea5473975890c3c77cd5371ca9031f
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523776
-base-commit: 7bc01158a0be40b1fe2b9c83d7ac1fbdb65daa8f
+ pkgs/by-name/wq/wqy_zenhei/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/wq/wqy_zenhei/package.nix b/pkgs/by-name/wq/wqy_zenhei/package.nix
+index 18828c63561c..32fdc285e8c5 100644
+--- a/pkgs/by-name/wq/wqy_zenhei/package.nix
++++ b/pkgs/by-name/wq/wqy_zenhei/package.nix
+@@ -2,22 +2,24 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "wqy-zenhei";
+   version = "0.9.45";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/wqy/wqy-zenhei-${version}.tar.gz";
++    url = "mirror://sourceforge/wqy/wqy-zenhei-${finalAttrs.version}.tar.gz";
+     hash = "sha256-5LfjBkdb+UJ9F1dXjw5FKJMMhMROqj8WfUxC8RDuddY=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [ installFonts ];
+ 
+-    install -Dm644 *.ttc -t $out/share/fonts/
++  dontBuild = true;
+ 
++  installPhase = ''
++    runHook preInstall
+     runHook postInstall
+   '';
+ 
+@@ -28,4 +30,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ lib.maintainers.pkmx ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
