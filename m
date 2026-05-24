@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wesnoth-devel: 1.19.23 -> 1.19.24
-Date: Sun, 24 May 2026 21:39:21 +0000
-Message-ID: <523785.patch.7acb2d19b5e6@nixpkgs.nixlore.dev>
-In-Reply-To: <523785@nixpkgs.nixlore.dev>
-References: <523785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] postgresql: 17 -> 18
+Date: Sun, 24 May 2026 21:39:30 +0000
+Message-ID: <523786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523785/commits/7acb2d19b5e6fba5d68513169155af3ad8a8da15
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523786
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2378e087dc636ac4329fec1f42680d07df7cd759)
----
- pkgs/by-name/we/wesnoth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Now that 26.05 is branched off, we should bump PostgreSQL's default version to v18.
 
-diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
-index 4232683213ec..5f07b6c6f07d 100644
---- a/pkgs/by-name/we/wesnoth/package.nix
-+++ b/pkgs/by-name/we/wesnoth/package.nix
-@@ -39,7 +39,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wesnoth${suffix}";
--  version = if enableDevel then "1.19.23" else "1.18.7";
-+  version = if enableDevel then "1.19.24" else "1.18.7";
- 
-   src = fetchFromGitHub {
-     owner = "wesnoth";
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = finalAttrs.version;
-     hash =
-       if enableDevel then
--        "sha256-iqL7sXcvAeyewB0nSFvXETgODaHtB2IaP26Yx1x1i6I="
-+        "sha256-q6gdzHDPkG/RqpJxIHqWsxD0n8dzKajDhAT49bjmq78="
-       else
-         "sha256-fODkyn4tyWL3PUVjXS4d7OW7VnQSL+fPaytvS8iigXg=";
-   };
+## Things done
+
+- Built on platform:
+  - [x] aarch64-linux
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- NixOS Release Notes
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523786
+base-commit: 46cc485e7e2e8dd20ff8a4537f9c2b23ccf0049f
