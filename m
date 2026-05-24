@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kulala-core: init at 0.6.0; vimPlugins.kulala-nvim: 5.3.4 -> 6.1.0
-Date: Sun, 24 May 2026 19:55:09 +0000
-Message-ID: <523733.c4529800762@nixpkgs.nixlore.dev>
-In-Reply-To: <523733@nixpkgs.nixlore.dev>
-References: <523733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luarocks-packages-updater: normalize license metadata
+Date: Sun, 24 May 2026 19:55:25 +0000
+Message-ID: <523736.rc3295219761@nixpkgs.nixlore.dev>
+In-Reply-To: <523736.rc3295218653@nixpkgs.nixlore.dev>
+References: <523736@nixpkgs.nixlore.dev> <523736.rc3295218653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523733#issuecomment-4529800762
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523736#discussion_r3295219761
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm taking a look. Built on my mac, didn't test build on my nixos desktop.
+> diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+> @@ -105,6 +135,19 @@ def extract_rev(nix_expr: str) -> str | None:
+> [...]
+> +    def replace(match: re.Match[str]) -> str:
+> +        license_full_name = match.group("license")
+> +        license_spdx_id = SPDX_LICENSE_NORMALIZATION.get(license_full_name)
+> +        if license_spdx_id is None:
+> +            return match.group(0)
+> +        indent = match.group("indent")
+> +        spdx_id = json.dumps(license_spdx_id)
+> +        return f"{indent}license = lib.meta.getLicenseFromSpdxId {spdx_id};"
+
+e.g. update SPDX_LICENSE_NORMALIZATION to { "mit": "lib.licenses.mit" }
