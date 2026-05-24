@@ -1,86 +1,92 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.scrapli-netconf: init at 2026.01.12
-Date: Sun, 24 May 2026 23:18:08 +0000
-Message-ID: <523812.patch.e69e3af664ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.dimi: init at 1.5.0
+Date: Sun, 24 May 2026 23:18:09 +0000
+Message-ID: <523812.patch.81b70ae20a38@nixpkgs.nixlore.dev>
 In-Reply-To: <523812@nixpkgs.nixlore.dev>
 References: <523812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523812/commits/e69e3af664ac6d79119b5170914ca473e474f61e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523812/commits/81b70ae20a387f14a4d19a201192c21191df1af5
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../scrapli-netconf/default.nix               | 47 +++++++++++++++++++
+ .../python-modules/dimi/default.nix           | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/scrapli-netconf/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dimi/default.nix
 
-diff --git a/pkgs/development/python-modules/scrapli-netconf/default.nix b/pkgs/development/python-modules/scrapli-netconf/default.nix
+diff --git a/pkgs/development/python-modules/dimi/default.nix b/pkgs/development/python-modules/dimi/default.nix
 new file mode 100644
-index 000000000000..4dca080ee0de
+index 000000000000..4ee3c33c7ada
 --- /dev/null
-+++ b/pkgs/development/python-modules/scrapli-netconf/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/dimi/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  setuptools,
 +  pytestCheckHook,
-+  lxml,
-+  scrapli,
++  anyio,
++  pytest-asyncio,
++  pytest-tornasync,
++  pytest-trio,
++  pytest-twisted,
++  twisted,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "scrapli-netconf";
-+  version = "2026.01.12";
-+  pyproject = true;
++  pname = "dimi";
++  version = "1.5.0";
++  format = "pyproject";
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "scrapli";
-+    repo = "scrapli_netconf";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ob4CBNF5gIJsSdMRosNA7temkPNVQRT7winFq3ghejo";
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-eJ9y1gGx3aCqJ1Q5+/7PPvJ9oiUYB6HyggK63bK/DTw=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonRemoveDeps = [ "scrapli" ];
++  pythonImportsCheck = [ "dimi" ];
 +
-+  dependencies = [
-+    scrapli
-+    lxml
++  nativeCheckInputs = [
++    pytestCheckHook
++    anyio
++    pytest-asyncio
++    pytest-tornasync
++    pytest-trio
++    pytest-twisted
++    twisted
 +  ];
 +
-+  pythonImportCheck = [ "scrapli_netconf" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  # TODO investigate
-+  doCheck = false;
++  # TODO investigate, seams to require some fixtures, not sure where to get them from
++  disabledTestPaths = [
++    "tests/test_di.py"
++    "tests/test_integrations.py"
++    "tests/test_use_cases.py"
++    "tests/test_utils.py"
++  ];
 +
 +  meta = {
-+    description = "Fast and flexible Python 3.7+ netconf client specifically for network devices";
-+    homepage = "https://scrapli.github.io/scrapli_netconf/";
-+    changelog = "https://github.com/scrapli/scrapli_netconf/releases/tag/${finalAttrs.version}";
++    description = "Minimalistic Dependency Injection for Python";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3cb912aad358..473f0cf08182 100644
+index 473f0cf08182..b24591a11baf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18689,6 +18689,8 @@ self: super: with self; {
+@@ -4404,6 +4404,8 @@ self: super: with self; {
  
-   scrapli = callPackage ../development/python-modules/scrapli { };
+   dill = callPackage ../development/python-modules/dill { };
  
-+  scrapli-netconf = callPackage ../development/python-modules/scrapli-netconf { };
++  dimi = callPackage ../development/python-modules/dimi { };
 +
-   scrapy = callPackage ../development/python-modules/scrapy { };
+   dinghy = callPackage ../development/python-modules/dinghy { };
  
-   scrapy-deltafetch = callPackage ../development/python-modules/scrapy-deltafetch { };
+   dingz = callPackage ../development/python-modules/dingz { };
