@@ -1,38 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tmuxp: 1.67.0 -> 1.70.0
-Date: Sun, 24 May 2026 16:25:49 +0000
-Message-ID: <523667.patch.2aee8a8fb027@nixpkgs.nixlore.dev>
-In-Reply-To: <523667@nixpkgs.nixlore.dev>
-References: <523667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] python3Packages.paramiko: invoke is a required dependency
+Date: Sun, 24 May 2026 16:28:56 +0000
+Message-ID: <523668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523667/commits/2aee8a8fb0274a4c939a2a76543a04032d5db859
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tmux-python/tmuxp/raw/v1.70.0/CHANGES
----
- pkgs/by-name/tm/tmuxp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #452656.
 
-diff --git a/pkgs/by-name/tm/tmuxp/package.nix b/pkgs/by-name/tm/tmuxp/package.nix
-index 83713ad161a9..1eca86be3018 100644
---- a/pkgs/by-name/tm/tmuxp/package.nix
-+++ b/pkgs/by-name/tm/tmuxp/package.nix
-@@ -7,12 +7,12 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tmuxp";
--  version = "1.67.0";
-+  version = "1.70.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-mQcg2fpab0dYeQrswgHS0prwrZrYxHtYrCCssOipTxI=";
-+    hash = "sha256-XanIOOlZjN5K4hTyd/n0mFotB7GAreQhp6UimdQp+Vw=";
-   };
- 
-   build-system = with python3Packages; [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523668
+base-commit: 354c383d32a5854e9cf0aa993242265169bcc34f
