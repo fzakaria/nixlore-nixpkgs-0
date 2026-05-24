@@ -1,27 +1,24 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scx-loader: init at 1.1.1, add nixos module and test
-Date: Sun, 24 May 2026 10:24:04 +0000
-Message-ID: <523462.rc3294259764@nixpkgs.nixlore.dev>
-In-Reply-To: <523462.patch.472e7bfd454d@nixpkgs.nixlore.dev>
-References: <523462@nixpkgs.nixlore.dev> <523462.patch.472e7bfd454d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.qtile{,-extras}: 0.35.0 -> 0.36.0
+Date: Sun, 24 May 2026 10:28:24 +0000
+Message-ID: <523156.rc3294264775@nixpkgs.nixlore.dev>
+In-Reply-To: <523156.patch.f69ebe0945b1@nixpkgs.nixlore.dev>
+References: <523156@nixpkgs.nixlore.dev> <523156.patch.f69ebe0945b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523462#discussion_r3294259764
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523156#discussion_r3294264775
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/scheduling/scx-loader.nix b/nixos/modules/services/scheduling/scx-loader.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +            }
-> +          );
-> +        }
-> +      );
-> +      description = ''
-> +        The custom flags for a specific scheduler.
-> +      '';
-> +    };
+> diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
+> @@ -84,6 +84,11 @@ buildPythonPackage (finalAttrs: {
+>      "test/widget/test_strava.py"
+>    ];
+>  
+> +  pytestFlags = [
+> +    "--reruns 3"
+> +    "--reruns-delay 5"
 
-This does not comply with [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#part-2-balancing-module-option-count). In practice, only a single settings or config option is needed. Having to convert the structure of the `scx_loader.toml` config file into the configuration structure you defined means I need to understand two sets of configurations. This is completely unreasonable.
+That's nice to know these flags exist - could be helpful for many flaky tests issues in Nixpkgs :). Did you check if this helps with `test_visualiser` test disabled above?
