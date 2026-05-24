@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dissect-hypervisor: disable failing test
-Date: Sun, 24 May 2026 20:30:13 +0000
-Message-ID: <523752.merged.1779654613@nixpkgs.nixlore.dev>
-In-Reply-To: <523752@nixpkgs.nixlore.dev>
-References: <523752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.wasmtime: fix darwin shared library path
+Date: Sun, 24 May 2026 20:30:35 +0000
+Message-ID: <523758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523752
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 709c9a8dc4338279ee38570785b854d3c46e00c2.
+Bot-based backport to `release-26.05`, triggered by a label in #521114.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523758
+base-commit: 88ce442adc39da9f585ce9d535ef34e7da981697
