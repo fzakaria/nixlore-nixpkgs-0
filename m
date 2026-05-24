@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.std-uritemplate: 2.0.8 -> 2.0.10
-Date: Sun, 24 May 2026 09:37:58 +0000
-Message-ID: <523575.merged.1779615478@nixpkgs.nixlore.dev>
-In-Reply-To: <523575@nixpkgs.nixlore.dev>
-References: <523575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-pairs: 0.4.1 -> 0.5.0
+Date: Sun, 24 May 2026 09:39:36 +0000
+Message-ID: <523577.rc3294211991@nixpkgs.nixlore.dev>
+In-Reply-To: <523577.patch.c70c207e6fc6@nixpkgs.nixlore.dev>
+References: <523577@nixpkgs.nixlore.dev> <523577.patch.c70c207e6fc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523575
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523577#discussion_r3294211991
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0786da06e252b1c5bd69b391f5f38afd3ea24dc5.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
+> @@ -51,6 +51,10 @@ vimUtils.buildVimPlugin {
+>        ln -s ${blink-pairs-lib}/lib/libblink_pairs${ext} target/release/
+>      '';
+>  
+> +  nvimSkipModules = [
+> +    "repro"
+
+Can you please add a short comment with the error message and/or an explanation for why we skip this module?
