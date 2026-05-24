@@ -1,15 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] embedxpl: init at 3.1.0
-Date: Sun, 24 May 2026 18:35:05 +0000
-Message-ID: <523134.merged.1779647705@nixpkgs.nixlore.dev>
-In-Reply-To: <523134@nixpkgs.nixlore.dev>
-References: <523134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
+Date: Sun, 24 May 2026 18:40:05 +0000
+Message-ID: <523349.rc3295130138@nixpkgs.nixlore.dev>
+In-Reply-To: <523349.rc3295105932@nixpkgs.nixlore.dev>
+References: <523349@nixpkgs.nixlore.dev> <523349.rc3295105932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523134
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#discussion_r3295130138
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47e4ab83f94d99c916feb32b2c0ba3e6fc2006fd.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -433,8 +434,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    (let
+> +      umount-wrapped = writeScript "umount-wrapped" ''
+> +        #!/bin/sh
+> +        [ -k /run/wrappers/bin/umount ] && exec /run/wrappers/bin/umount "$@"
+> +        [ -k /usr/bin/umount ] && exec /usr/bin/umount "$@"
+> +        exec "${lib.getOutput "mount" util-linux}/bin/umount" "$@"
+> +    '';
+> +    in lib.mesonOption "umount-path" "${umount-wrapped}")
+
+Great, so that settles this issue!
+
+So, what's your feeling on this?
+
+Hardcoding "/run/wrappers/bin/umount" and introducing SUID wrappers to stage1?
+
+I would be happy to experiment on this if you wish.
