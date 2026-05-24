@@ -1,17 +1,16 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protols: 0.13.4 -> 0.14.0
-Date: Sun, 24 May 2026 15:24:56 +0000
-Message-ID: <523377.r4353031408@nixpkgs.nixlore.dev>
-In-Reply-To: <523377@nixpkgs.nixlore.dev>
-References: <523377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 4.6.0 -> 4.7.0
+Date: Sun, 24 May 2026 15:25:01 +0000
+Message-ID: <523205.c4529151395@nixpkgs.nixlore.dev>
+In-Reply-To: <523205@nixpkgs.nixlore.dev>
+References: <523205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523377#pullrequestreview-4353031408
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523205#issuecomment-4529151395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #523648
