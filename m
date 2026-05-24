@@ -1,22 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/music-assistant: disable MemoryDenyWriteExecute
-Date: Sun, 24 May 2026 15:57:28 +0000
-Message-ID: <523654.rc3294920003@nixpkgs.nixlore.dev>
-In-Reply-To: <523654.patch.6b53fc13e37b@nixpkgs.nixlore.dev>
-References: <523654@nixpkgs.nixlore.dev> <523654.patch.6b53fc13e37b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 150.0.3-1 -> 151.0.1-2
+Date: Sun, 24 May 2026 15:57:42 +0000
+Message-ID: <523628.merged.1779638262@nixpkgs.nixlore.dev>
+In-Reply-To: <523628@nixpkgs.nixlore.dev>
+References: <523628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523654#discussion_r3294920003
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
-> @@ -155,7 +155,6 @@ in
->          CapabilityBoundingSet = [ "" ];
->          DevicePolicy = "closed";
->          LockPersonality = true;
-> -        MemoryDenyWriteExecute = !useYTMusic;
-
-We'd rather stay explicit over implicit.
+Merged into release-26.05 as 5c1be167564b8e665e8612028bd0b7fd445949e3.
