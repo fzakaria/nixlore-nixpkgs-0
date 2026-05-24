@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tmp: allow customizing tmpfs options
-Date: Sat, 23 May 2026 22:13:26 +0000
-Message-ID: <495404.rc3293550761@nixpkgs.nixlore.dev>
-In-Reply-To: <495404.patch.b9f991e3ae23@nixpkgs.nixlore.dev>
-References: <495404@nixpkgs.nixlore.dev> <495404.patch.b9f991e3ae23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonzo: 0.3.0 -> 0.4.2
+Date: Sun, 24 May 2026 08:33:33 +0000
+Message-ID: <495174.c4527853639@nixpkgs.nixlore.dev>
+In-Reply-To: <495174@nixpkgs.nixlore.dev>
+References: <495174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495404#discussion_r3293550761
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495174#issuecomment-4527853639
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
-> @@ -60,25 +60,52 @@ in
-> [...]
-> +        '';
-> +      };
->      };
->    };
->  
->    config = {
-> -    # When changing remember to update /tmp mount in virtualisation/qemu-vm.nix
-> +    boot.tmp.tmpfsFinalOptions = [
-
-```suggestion
-    boot.tmp.tmpfsOptions = options.boot.tmp.tmpfsOptions.default ++ [
-```
-I think this would be nicer to avoud the tmpfsFinalOptions.
+Closed in favor of #523567, that adds additional changes.
