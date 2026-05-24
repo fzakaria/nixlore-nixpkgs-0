@@ -1,15 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scanf %mc off-by-one heap buffer overflow
-Date: Sat, 23 May 2026 21:29:35 +0000
-Message-ID: <512409.c4526573739@nixpkgs.nixlore.dev>
-In-Reply-To: <512409@nixpkgs.nixlore.dev>
-References: <512409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.otter-grader: init at 6.1.6; python3Packages.fica: init at 0.4.1
+Date: Sun, 24 May 2026 20:33:34 +0000
+Message-ID: <512278.r4353366744@nixpkgs.nixlore.dev>
+In-Reply-To: <512278@nixpkgs.nixlore.dev>
+References: <512278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512409#issuecomment-4526573739
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512278#pullrequestreview-4353366744
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/523468 for 26.05
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
