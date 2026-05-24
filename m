@@ -1,49 +1,58 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add section for writableTmpDirAsHomeHook
-Date: Sun, 24 May 2026 16:18:14 +0000
-Message-ID: <523665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add section for writableTmpDirAsHomeHook
+Date: Sun, 24 May 2026 16:18:15 +0000
+Message-ID: <523665.patch.2643cf7817ee@nixpkgs.nixlore.dev>
+In-Reply-To: <523665@nixpkgs.nixlore.dev>
+References: <523665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523665/commits/2643cf7817ee4fd5e8d63eb058a9f754811fe534
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Added the above section. No AI was used.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523665
-base-commit: 61c388735c4be4f785773a6d715a0985079551f1
+ doc/hooks/index.md                                | 1 +
+ doc/hooks/writable-tmpdir-as-home-hook.section.md | 5 +++++
+ doc/redirects.json                                | 3 +++
+ 3 files changed, 9 insertions(+)
+ create mode 100644 doc/hooks/writable-tmpdir-as-home-hook.section.md
+
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+index bac8306ff10e..18f66a7ddc05 100644
+--- a/doc/hooks/index.md
++++ b/doc/hooks/index.md
+@@ -48,6 +48,7 @@ unzip.section.md
+ validatePkgConfig.section.md
+ versionCheckHook.section.md
+ waf.section.md
++writable-tmpdir-as-home-hook.section.md
+ zig.section.md
+ xcbuild.section.md
+ xfce4-dev-tools.section.md
+diff --git a/doc/hooks/writable-tmpdir-as-home-hook.section.md b/doc/hooks/writable-tmpdir-as-home-hook.section.md
+new file mode 100644
+index 000000000000..2e530ff12e2a
+--- /dev/null
++++ b/doc/hooks/writable-tmpdir-as-home-hook.section.md
+@@ -0,0 +1,5 @@
++# writableTmpDirAsHomeHook {#writableTmpDirAsHomeHook}
++
++This setup hook provides a writable home directory for packages that require it.
++
++To use, just add the hook to the `nativeBuildInputs` of the package.
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 646b12a5a077..7c43a439ce01 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -1016,6 +1016,9 @@
+   "tar-files": [
+     "index.html#tar-files"
+   ],
++  "writableTmpDirAsHomeHook": [
++    "index.html#writableTmpDirAsHomeHook"
++  ],
+   "x86_64-darwin-26.05": [
+     "release-notes.html#x86_64-darwin-26.05"
+   ],
