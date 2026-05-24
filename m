@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: add cosmic icons
-Date: Sun, 24 May 2026 16:26:35 +0000
-Message-ID: <523250.merged.1779639995@nixpkgs.nixlore.dev>
-In-Reply-To: <523250@nixpkgs.nixlore.dev>
-References: <523250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] texlive: merge withDocs, tlDeps updates and remove texlive.combine from the documentation
+Date: Sun, 24 May 2026 16:30:23 +0000
+Message-ID: <523350.rc3294966715@nixpkgs.nixlore.dev>
+In-Reply-To: <523350.patch.3a6bafbdf591@nixpkgs.nixlore.dev>
+References: <523350@nixpkgs.nixlore.dev> <523350.patch.3a6bafbdf591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523250
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523350#discussion_r3294966715
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e7dbff92bb925a6d49c386816a20b2b451abbbe.
+> diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
+> @@ -41,448 +34,494 @@ lib.fix (
+> [...]
+> -          args
+> -          // {
+> -            requiredTeXPackages = ps: reqs ps ++ requiredTeXPackages ps;
+> -            __fromCombineWrapper = false;
+> -          }
+> +
+> +      postBuild = ''
+> +        . "${./build-tex-env.sh}"
+
+For overridability, better to not interpolate things like this, but set an attribute.
