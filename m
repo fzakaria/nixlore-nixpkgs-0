@@ -1,19 +1,24 @@
-From: "x7c2d" <x7c2d@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/polkit: add `packages` option
-Date: Wed, 20 May 2026 21:32:57 +0000
-Message-ID: <481862.c4502822011@nixpkgs.nixlore.dev>
-In-Reply-To: <481862@nixpkgs.nixlore.dev>
-References: <481862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: 0.13.0 -> 0.14.0
+Date: Sun, 24 May 2026 22:08:10 +0000
+Message-ID: <481897.c4530158296@nixpkgs.nixlore.dev>
+In-Reply-To: <481897@nixpkgs.nixlore.dev>
+References: <481897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481862#issuecomment-4502822011
-X-GitHub-Login: x7c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481897#issuecomment-4530158296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On further reflection I think I should just be patient and wait until this PR gets merged.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-> Validation of polkit rule files would be nice, though doing that is somewhat more complicated. Maybe just some JS linter?
-
-At the easier end yes. Or a more involved (and hacky) approach would be to "mock" the rules API (it's quite small) in Javascript and test whether the rules conform to the API. Of course this wouldn't test whether actions, groups, etc. are valid. While waiting for this PR I'll explore this validation side a bit more.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-481897-to-release-25.11 origin/release-25.11
+cd .worktree/backport-481897-to-release-25.11
+git switch --create backport-481897-to-release-25.11
+git cherry-pick -x 0bddd2163a358ef3d135c34b6c7cb7e3f79f3dbb
+```
