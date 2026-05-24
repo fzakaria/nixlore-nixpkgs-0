@@ -1,39 +1,43 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] postgresql: 17 -> 18
-Date: Sun, 24 May 2026 21:39:30 +0000
-Message-ID: <523786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pgcopydb: 0.17 -> 0.17-unstable-2026-05-21
+Date: Sun, 24 May 2026 21:39:31 +0000
+Message-ID: <523786.patch.6e3f57e4db27@nixpkgs.nixlore.dev>
+In-Reply-To: <523786@nixpkgs.nixlore.dev>
+References: <523786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523786/commits/6e3f57e4db27a98f0d9e7de6f91f3040722333b7
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that 26.05 is branched off, we should bump PostgreSQL's default version to v18.
+Update to latest commit from main, where a build failure with PostgreSQL
+18 was recently fixed.
 
-## Things done
-
-- Built on platform:
-  - [x] aarch64-linux
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- NixOS Release Notes
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The last release is from 2024, so it's time.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523786
-base-commit: 46cc485e7e2e8dd20ff8a4537f9c2b23ccf0049f
+ pkgs/by-name/pg/pgcopydb/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pg/pgcopydb/package.nix b/pkgs/by-name/pg/pgcopydb/package.nix
+index 906bab8156dc..d55a72b2a7d3 100644
+--- a/pkgs/by-name/pg/pgcopydb/package.nix
++++ b/pkgs/by-name/pg/pgcopydb/package.nix
+@@ -17,13 +17,13 @@
+ 
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "pgcopydb";
+-  version = "0.17";
++  version = "0.17-unstable-2026-05-21";
+ 
+   src = fetchFromGitHub {
+     owner = "dimitri";
+     repo = "pgcopydb";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-g5MC4F0BYgTimpJZDX+PepFLXv1QuH7XGlzV66xM11M=";
++    rev = "984269274ccdaf0d297ed82db635e6746be55b75";
++    hash = "sha256-qTtziRdsge4YtQTTfWQ5KD8SQn2HYnj3rDMcrbI56SY=";
+   };
+ 
+   nativeBuildInputs = [
