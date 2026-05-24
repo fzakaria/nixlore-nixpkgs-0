@@ -1,42 +1,41 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/85] xzar: add unsloth
-Date: Sun, 24 May 2026 16:41:13 +0000
-Message-ID: <523674.patch.d76ff9d6b093@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/85] python3Packages.cut-cross-entropy: make triton dep Linux-only
+Date: Sun, 24 May 2026 16:41:14 +0000
+Message-ID: <523674.patch.7590b3bc0c8f@nixpkgs.nixlore.dev>
 In-Reply-To: <523674@nixpkgs.nixlore.dev>
 References: <523674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/d76ff9d6b093b2603c023b16b49a0bb57b3a9efd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/7590b3bc0c8f5ca0c0e84b4720f590f107d74f65
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- xzar.sh                         | 2 ++
- 2 files changed, 4 insertions(+)
+triton is only available on Linux. Making it conditional allows
+cut-cross-entropy to evaluate and build on Darwin.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4ecea237155..4a3a798ba554 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1045,6 +1045,8 @@ with pkgs;
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
+---
+ pkgs/development/python-modules/cut-cross-entropy/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+index 6b7ecf81b715..fdef1fff6534 100644
+--- a/pkgs/development/python-modules/cut-cross-entropy/default.nix
++++ b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
  
-   dehinter = with python3Packages; toPythonApplication dehinter;
+@@ -43,6 +44,7 @@ buildPythonPackage {
  
-+  unsloth = with python3Packages; toPythonApplication unsloth;
-+  
-   gamescope-wsi = callPackage ../by-name/ga/gamescope/package.nix {
-     enableExecutable = false;
-     enableWsi = true;
-diff --git a/xzar.sh b/xzar.sh
-index edec806ccc7a..6f1ec253fa7b 100644
---- a/xzar.sh
-+++ b/xzar.sh
-@@ -32,3 +32,5 @@ if [ "$(uname)" != "Darwin" ]; then
- fi
- build lmstudio
- upload lmstudio
-+build unsloth
-+upload unsloth
+   dependencies = [
+     torch
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+     triton
+   ];
+ 
