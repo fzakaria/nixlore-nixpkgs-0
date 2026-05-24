@@ -1,99 +1,59 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.obspec: skip pytest-mypy-plugins test under sandbox
-Date: Sun, 24 May 2026 12:25:59 +0000
-Message-ID: <523365.c4528619652@nixpkgs.nixlore.dev>
-In-Reply-To: <523365@nixpkgs.nixlore.dev>
-References: <523365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scx-loader: init at 1.1.1, add nixos module and test
+Date: Sun, 24 May 2026 12:32:58 +0000
+Message-ID: <523462.rc3294503917@nixpkgs.nixlore.dev>
+In-Reply-To: <523462.patch.472e7bfd454d@nixpkgs.nixlore.dev>
+References: <523462@nixpkgs.nixlore.dev> <523462.patch.472e7bfd454d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523365#issuecomment-4528619652
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523462#discussion_r3294503917
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/scheduling/scx-loader.nix b/nixos/modules/services/scheduling/scx-loader.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      type = settingsFormat.type;
+> +      default = { };
+> +      description = ''
+> +        Configuration for `scx_loader`.
+> +
+> +        See <https://github.com/sched-ext/scx-loader/blob/main/crates/scx_loader/configuration.md> for the full list of options.
+> +      '';
+> +    };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```suggestion
 
-Command: `nixpkgs-review pr 523365`
-Commit: [`83d906581b81dc6b164435e7457ca47765693ae2`](https://github.com/NixOS/nixpkgs/commit/83d906581b81dc6b164435e7457ca47765693ae2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83d906581b81dc6b164435e7457ca47765693ae2..pull/523365/head))
-Merge: [`0d61a279d4b99b57a87c1646905f08f345d91a69`](https://github.com/NixOS/nixpkgs/commit/0d61a279d4b99b57a87c1646905f08f345d91a69)
+    config = lib.mkOption {
+      type = lib.types.submodule {
+        freeformType = settingsFormat.type;
+        
+        options = {
+          default_sched = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+      	    default = null;
+            example = "scx_bpfland";
+            description = ''
+              Default scheduler that will be started automatically when `scx_loader` starts.
+              If not set or set to an empty string, `scx_loader` will not start any scheduler by default.
+            '';
+          };
+          default_mode = lib.mkOption {
+            type = lib.types.nullOr (lib.types.enum modes);
+            default = null;
+            description = ''
+              Default scheduler mode that will be used when starting a scheduler.
+            '';
+          };
+        };
+      };
+      default = { };
+      description = ''
+        Configuration for `scx_loader`.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26360786448
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.async-geotiff
-- python313Packages.async-geotiff.dist
-- python313Packages.async-tiff
-- python313Packages.async-tiff.dist
-- python313Packages.obspec
-- python313Packages.obspec.dist
-- python313Packages.rio-tiler
-- python313Packages.rio-tiler.dist
-- python314Packages.async-geotiff
-- python314Packages.async-geotiff.dist
-- python314Packages.async-tiff
-- python314Packages.async-tiff.dist
-- python314Packages.obspec
-- python314Packages.obspec.dist
-- python314Packages.rio-tiler
-- python314Packages.rio-tiler.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.async-geotiff
-- python313Packages.async-geotiff.dist
-- python313Packages.async-tiff
-- python313Packages.async-tiff.dist
-- python313Packages.obspec
-- python313Packages.obspec.dist
-- python313Packages.rio-tiler
-- python313Packages.rio-tiler.dist
-- python314Packages.async-geotiff
-- python314Packages.async-geotiff.dist
-- python314Packages.async-tiff
-- python314Packages.async-tiff.dist
-- python314Packages.obspec
-- python314Packages.obspec.dist
-- python314Packages.rio-tiler
-- python314Packages.rio-tiler.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.obspec
-- python313Packages.obspec.dist
-- python314Packages.obspec
-- python314Packages.obspec.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.async-geotiff
-- python313Packages.async-geotiff.dist
-- python313Packages.async-tiff
-- python313Packages.async-tiff.dist
-- python313Packages.obspec
-- python313Packages.obspec.dist
-- python313Packages.rio-tiler
-- python313Packages.rio-tiler.dist
-- python314Packages.async-geotiff
-- python314Packages.async-geotiff.dist
-- python314Packages.async-tiff
-- python314Packages.async-tiff.dist
-- python314Packages.obspec
-- python314Packages.obspec.dist
-- python314Packages.rio-tiler
-- python314Packages.rio-tiler.dist
+        See <https://github.com/sched-ext/scx-loader/blob/main/crates/scx_loader/configuration.md> for the full list of options.
+      '';
+    };
+```
