@@ -1,71 +1,87 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] netboxPlugins.netbox-lifecycle: init at 1.1.9
-Date: Sun, 24 May 2026 20:21:06 +0000
-Message-ID: <523753.patch.65a27d720a46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.pydriller: init at 2.9
+Date: Sun, 24 May 2026 20:21:07 +0000
+Message-ID: <523753.patch.ff58fc0279c8@nixpkgs.nixlore.dev>
 In-Reply-To: <523753@nixpkgs.nixlore.dev>
 References: <523753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753/commits/65a27d720a467977ea25c39f89c8106220299a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753/commits/ff58fc0279c8051ac8f3695d40abc348337f0077
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/netbox-lifecycle/package.nix      | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox_4_5/plugins/netbox-lifecycle/package.nix
+ .../python-modules/pydriller/default.nix      | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydriller/default.nix
 
-diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-lifecycle/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-lifecycle/package.nix
+diff --git a/pkgs/development/python-modules/pydriller/default.nix b/pkgs/development/python-modules/pydriller/default.nix
 new file mode 100644
-index 000000000000..e23fdd81a696
+index 000000000000..c5c5c38a438f
 --- /dev/null
-+++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-lifecycle/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/pydriller/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  netbox,
 +  pytestCheckHook,
-+  python,
-+  django-polymorphic,
++
++  # dependencies
++  gitpython,
++  pytz,
++  types-pytz,
++  lizard,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "netbox-lifecycle";
-+  version = "1.1.9";
++  pname = "pydriller";
++  version = "2.9";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "DanSheps";
-+    repo = "netbox-lifecycle";
-+    tag = "v${version}";
-+    hash = "sha256-iCBlwhaf6IFdni7FQyRPtRJVwt04w0Jc4R0CeQlIWCY=";
++    owner = "ishepard";
++    repo = "pydriller";
++    tag = version;
++    hash = "sha256-Al81olowYgN/8xIh6ForQHibgy4qy5ivh7YJGm+lGIE=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [ netbox ];
++  dependencies = [
++    gitpython
++    pytz
++    types-pytz
++    lizard
++  ];
 +
-+  preFixup = ''
-+    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-+  '';
++  # require internet access
++  doChecks = false;
 +
-+  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
-+
-+  pythonImportsCheck = [ "netbox_lifecycle" ];
-+
-+  dependencies = [ django-polymorphic ];
++  pythonImportsCheck = [ "pydriller" ];
 +
 +  meta = {
-+    description = "NetBox plugin for managing Hardware EOL/EOS, and Support Contracts";
-+    homepage = "https://github.com/DanSheps/netbox-lifecycle";
-+    changelog = "https://github.com/DanSheps/netbox-lifecycle/releases/tag/${src.tag}";
++    description = "Python Framework to analyse Git repositories";
++    homepage = "https://pydriller.readthedocs.io/en/latest/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index be58860beaa4..988c9512f348 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13855,6 +13855,8 @@ self: super: with self; {
+ 
+   pydrawise = callPackage ../development/python-modules/pydrawise { };
+ 
++  pydriller = callPackage ../development/python-modules/pydriller { };
++
+   pydrive2 = callPackage ../development/python-modules/pydrive2 { };
+ 
+   pydroid-ipcam = callPackage ../development/python-modules/pydroid-ipcam { };
