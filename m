@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kulala-core: init at 0.6.0; vimPlugins.kulala-nvim: 5.3.4 -> 6.1.0
-Date: Sun, 24 May 2026 22:31:54 +0000
-Message-ID: <523733.c4530297962@nixpkgs.nixlore.dev>
-In-Reply-To: <523733@nixpkgs.nixlore.dev>
-References: <523733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] kernel updates for 2026-05-23 (part 2)
+Date: Sun, 24 May 2026 22:32:05 +0000
+Message-ID: <523797.merged.1779661925@nixpkgs.nixlore.dev>
+In-Reply-To: <523797@nixpkgs.nixlore.dev>
+References: <523797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523733#issuecomment-4530297962
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523797
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you test it? I still have the same error
+Merged into release-25.11 as c31418833046d891903d6d7d4377fe207ce371fe.
