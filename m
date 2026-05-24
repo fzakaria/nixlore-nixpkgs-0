@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cargo-codspeed: 4.6.0 -> 4.7.0
-Date: Sun, 24 May 2026 15:25:00 +0000
-Message-ID: <523648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-codspeed: 4.6.0 -> 4.7.0
+Date: Sun, 24 May 2026 15:25:01 +0000
+Message-ID: <523648.patch.3ad8c3222def@nixpkgs.nixlore.dev>
+In-Reply-To: <523648@nixpkgs.nixlore.dev>
+References: <523648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523648/commits/3ad8c3222defd4b247938e3a74030be0bbabc3e9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523205.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8487ffb9d799a80262300380eb9874dde3c9a7b0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523648
-base-commit: 148c1057f2d3b3a4d4ac5ee33be0b4a0a752d7ff
+ pkgs/by-name/ca/cargo-codspeed/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
+index 4e60813d2ec8..98be35c90296 100644
+--- a/pkgs/by-name/ca/cargo-codspeed/package.nix
++++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-codspeed";
+-  version = "4.6.0";
++  version = "4.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "CodSpeedHQ";
+     repo = "codspeed-rust";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Hfqh9kKTiRTWhKbsdXAK/DqBeAKxXQaYdWoZN55lcLo=";
++    hash = "sha256-6XSKAPLcxgnshkMuiSmw13tsE4keJ9h5DpxwidqMLbg=";
+   };
+ 
+-  cargoHash = "sha256-ix8Q+GbazKC5HIIUUVYjLTlufOQLxppqmVGznbTAXEI=";
++  cargoHash = "sha256-1AjODDI114CL/L8ZDFWDfPwxxxY9vgT/miSVsMLLSgE=";
+ 
+   nativeBuildInputs = [
+     curl
