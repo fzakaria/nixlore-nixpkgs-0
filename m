@@ -1,54 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mysql-shell: fix build on darwin
-Date: Sun, 24 May 2026 21:25:52 +0000
-Message-ID: <523285.c4530002723@nixpkgs.nixlore.dev>
-In-Reply-To: <523285@nixpkgs.nixlore.dev>
-References: <523285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/periodic-merge: update haskell-updates PR's base branch
+Date: Sun, 24 May 2026 21:34:15 +0000
+Message-ID: <523160.rc3295334937@nixpkgs.nixlore.dev>
+In-Reply-To: <523160.rc3291740642@nixpkgs.nixlore.dev>
+References: <523160@nixpkgs.nixlore.dev> <523160.rc3291740642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523285#issuecomment-4530002723
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523160#discussion_r3295334937
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+> @@ -49,3 +49,32 @@ jobs:
+> [...]
+> +    needs: periodic-merge
+> +    runs-on: ubuntu-slim
+> +    steps:
+> +      - name: Find PR and update target branch
+> +        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+> +        with:
+> +          script: |
+> +            // There can be a maximum of one open PR from the same branch anyway, so no need to paginate.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523285`
-Commit: `5c8553d66bb2463a362e4c73daf62a691dfa7c81`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mysql-shell-innovation
-- mysql-shell_9
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mysql-shell-innovation
-- mysql-shell_9
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- mysql-shell (mysql-shell_8)
-- mysql-shell-innovation
-- mysql-shell_9
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- mysql-shell (mysql-shell_8)
-- mysql-shell-innovation
-- mysql-shell_9
+Right, rewrote that slightly.
