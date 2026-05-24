@@ -1,27 +1,23 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.obspec: skip pytest-mypy-plugins test under sandbox
-Date: Sun, 24 May 2026 12:06:25 +0000
-Message-ID: <523365.rc3294407180@nixpkgs.nixlore.dev>
-In-Reply-To: <523365.rc3294321547@nixpkgs.nixlore.dev>
-References: <523365@nixpkgs.nixlore.dev> <523365.rc3294321547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: add cosmic icons
+Date: Sun, 24 May 2026 12:08:28 +0000
+Message-ID: <523250.c4528560390@nixpkgs.nixlore.dev>
+In-Reply-To: <523250@nixpkgs.nixlore.dev>
+References: <523250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523365#discussion_r3294407180
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523250#issuecomment-4528560390
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/obspec/default.nix b/pkgs/development/python-modules/obspec/default.nix
-> @@ -33,16 +27,11 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> -  pythonImportsCheck = [ "obspec" ];
-> -
-> -  nativeCheckInputs = [
-> -    pytestCheckHook
-> -    mypy
-> -  ];
-> +  # only test is a pytest-mypy-plugins case whose mypy subprocess
-> +  # cannot find the installed obspec module under the build sandbox
+Sure.
 
-I think it's `MYPYPATH`. I got it working just now.
+Before:
+https://github.com/user-attachments/assets/d7d81fcb-6b97-4cd5-b8aa-2e643f1d264b
+
+After:
+https://github.com/user-attachments/assets/aa58577e-c616-463f-9ace-db8d4d22fa03
+
+Timestamps are different because I rebuilt the system just a while ago.
