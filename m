@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gdsfactory: 9.39.3 -> 9.44.0
-Date: Sat, 16 May 2026 06:23:15 +0000
-Message-ID: <452522.c4465987740@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 04:56:19 +0000
+Message-ID: <452522.c4527442321@nixpkgs.nixlore.dev>
 In-Reply-To: <452522@nixpkgs.nixlore.dev>
 References: <452522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452522#issuecomment-4465987740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452522#issuecomment-4527442321
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.gdsfactory is: Python library to generate G
 
 meta.homepage for python3Packages.gdsfactory is: https://github.com/gdsfactory/gdsfactory
 
-meta.changelog for python3Packages.gdsfactory is: https://github.com/gdsfactory/gdsfactory/blob/v9.42.0/CHANGELOG.md
+meta.changelog for python3Packages.gdsfactory is: https://github.com/gdsfactory/gdsfactory/blob/v9.43.0/CHANGELOG.md
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for python3Packages.gdsfactory is: https://github.com/gdsfactory/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 9.42.0 with grep in /nix/store/6apm1xd05f9n46cc49fkzr52jgmqmj32-python3.13-gdsfactory-9.42.0
-- found 9.42.0 in filename of file in /nix/store/6apm1xd05f9n46cc49fkzr52jgmqmj32-python3.13-gdsfactory-9.42.0
+- found 9.43.0 with grep in /nix/store/kp2ix7c2g1bw2ayh8xdpv1fbp94zvrbc-python3.13-gdsfactory-9.43.0
+- found 9.43.0 in filename of file in /nix/store/kp2ix7c2g1bw2ayh8xdpv1fbp94zvrbc-python3.13-gdsfactory-9.43.0
 
 ---
 
@@ -54,7 +54,7 @@ python313Packages.gdsfactory
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/6apm1xd05f9n46cc49fkzr52jgmqmj32-python3.13-gdsfactory-9.42.0 \
+nix-store -r /nix/store/kp2ix7c2g1bw2ayh8xdpv1fbp94zvrbc-python3.13-gdsfactory-9.43.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.gdsfactory https://github.com/r-ryantm/nixpkgs/archive/9117ebbdcceae99af9742067d32c40b0f37e98b9.tar.gz
+nix-build -A python3Packages.gdsfactory https://github.com/r-ryantm/nixpkgs/archive/b8614445ca69cf955019a9b8eea101653f953f24.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/9117ebbdcceae99af9742067d32c40b0f37e98b9#python3Packages.gdsfactory
+nix build github:r-ryantm/nixpkgs/b8614445ca69cf955019a9b8eea101653f953f24#python3Packages.gdsfactory
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/6apm1xd05f9n46cc49fkzr52jgmqmj32-python3.13-gdsfactory-9.42.0
-ls -la /nix/store/6apm1xd05f9n46cc49fkzr52jgmqmj32-python3.13-gdsfactory-9.42.0/bin
+ls -la /nix/store/kp2ix7c2g1bw2ayh8xdpv1fbp94zvrbc-python3.13-gdsfactory-9.43.0
+ls -la /nix/store/kp2ix7c2g1bw2ayh8xdpv1fbp94zvrbc-python3.13-gdsfactory-9.43.0/bin
 ```
 ---
 
@@ -93,7 +93,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `9117ebbdcceae99af9742067d32c40b0f37e98b9`
+Commit: `b8614445ca69cf955019a9b8eea101653f953f24`
 
 ---
 ### `x86_64-linux`
