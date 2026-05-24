@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbiton: 2.74.0 -> 2.74.2
-Date: Sun, 24 May 2026 14:19:18 +0000
-Message-ID: <523212.merged.1779632358@nixpkgs.nixlore.dev>
-In-Reply-To: <523212@nixpkgs.nixlore.dev>
-References: <523212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.1.5 -> 8.1.8
+Date: Sun, 24 May 2026 14:20:34 +0000
+Message-ID: <523443.merged.1779632434@nixpkgs.nixlore.dev>
+In-Reply-To: <523443@nixpkgs.nixlore.dev>
+References: <523443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523212
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523443
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6802527b57643f26175a1342a6c274477afd30b3.
+Merged into master as ded3cab4176d23475dcb749eed3d30ba0f444831.
