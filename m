@@ -1,79 +1,157 @@
-From: "ArikRahman" <ArikRahman@users.noreply.github.com>
+From: "ArikRahman" <arik@tamu.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] jank: init at 0.1
-Date: Sun, 24 May 2026 19:55:29 +0000
-Message-ID: <523741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Add: package.nix
+Date: Sun, 24 May 2026 19:55:30 +0000
+Message-ID: <523741.patch.a31ae31d7a7e@nixpkgs.nixlore.dev>
+In-Reply-To: <523741@nixpkgs.nixlore.dev>
+References: <523741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523741/commits/a31ae31d7a7e4c931b18a2398f8b700bcae3079d
 X-GitHub-Login: ArikRahman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New package that successfully builds on NixOS into the result folder with working REPL.
-
-Confirm the package works with strictDeps and structuredAttrs. Also works on MacOS on an M2 chip.
-
-Additionally, used built-in health check:
-```
-~/Documents/jj/nixpkgs> ./result/bin/jank check-health
-─ system ───────────────────────────────────────────────────────────────────────────────────────────
-─ ✅ operating system: linux
-─ ✅ default triple: x86_64-unknown-linux-gnu
-
-─ jank install ─────────────────────────────────────────────────────────────────────────────────────
-─ ✅ jank version: jank-0.1-alpha
-─ ✅ jank resource dir: ../lib/jank/0.1
-─ ✅ jank resolved resource dir: /nix/store/1k4l445gqbyqfwqgy3y1bnw92irr373r-jank-unstable-0.1-alpha-2026-05-22/bin/../lib/jank/0.1 (found)
-─ ✅ jank user cache dir: /home/arik/.cache/jank/x86_64-unknown-linux-gnu-59ca8112712f2aff60d4783cd69118342d54e3049479948477b3f76a069525ba (not found)
-
-─ clang install ────────────────────────────────────────────────────────────────────────────────────
-─ ✅ configured clang path: /nix/store/5vnqv7z65pp1wqlbhmfjb8hgz3zapzly-clang-wrapper-22.1.5/bin/clang++ (found)
-─ ✅ configured clang resource dir: /nix/store/5vnqv7z65pp1wqlbhmfjb8hgz3zapzly-clang-wrapper-22.1.5/resource-root (found)
-
-─ jank runtime ─────────────────────────────────────────────────────────────────────────────────────
-Note: Looks like your first run with these flags. Building pre-compiled header… done!
-─ ✅ jank runtime initialized
-─ ✅ jank pch path: /home/arik/.cache/jank/x86_64-unknown-linux-gnu-59ca8112712f2aff60d4783cd69118342d54e3049479948477b3f76a069525ba (found)
-─ ✅ jank can jit compile c++
-─ ✅ jank can aot compile working binaries
-
-─ support ──────────────────────────────────────────────────────────────────────────────────────────
-If you're having issues with jank, please either ask the jank community on the Clojurians Slack or report the issue on Github.
-```
-## Things done
-
-- Built on platform:
-  - [ ✅  ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ✅ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ✅ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ✅ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ✅ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+New package that successfully builds on NixOS into the result folder
+with working REPL
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523741
-base-commit: da4539aca3430b355361970968ccf8a7514d1a16
+ pkgs/by-name/ja/jank/package.nix | 130 +++++++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ create mode 100644 pkgs/by-name/ja/jank/package.nix
+
+diff --git a/pkgs/by-name/ja/jank/package.nix b/pkgs/by-name/ja/jank/package.nix
+new file mode 100644
+index 000000000000..8c5f23907c3d
+--- /dev/null
++++ b/pkgs/by-name/ja/jank/package.nix
+@@ -0,0 +1,130 @@
++{
++  lib,
++  fetchFromGitHub,
++  llvmPackages_22,
++  cmake,
++  ninja,
++  git,
++  bzip2,
++  openssl,
++  zstd,
++  zlib,
++  libedit,
++  libxml2,
++  boost,
++  glibcLocales,
++}:
++
++let
++  llvmPackages = llvmPackages_22;
++
++  libdwarf-lite-src = fetchFromGitHub {
++    owner = "jeremy-rifkin";
++    repo = "libdwarf-lite";
++    rev = "5e71a74491dddc231664bbcd6a8cf8a8643918e9";
++    hash = "sha256-qHikjAG5xuuHquqqKGuiDHXVZSlg/MbNp9JNSAKM/Hs=";
++  };
++
++  zstd-src = fetchFromGitHub {
++    owner = "facebook";
++    repo = "zstd";
++    rev = "v1.5.7";
++    hash = "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44=";
++  };
++
++  cmakeCxxFlags = lib.concatStringsSep " " [
++    (lib.trim (lib.readFile "${llvmPackages.clang}/nix-support/cc-cflags"))
++    (lib.trim (lib.readFile "${llvmPackages.clang}/nix-support/libc-crt1-cflags"))
++  ];
++
++  cmakeLinkerFlags = lib.concatStringsSep " " [
++    (lib.trim (lib.readFile "${llvmPackages.clang}/nix-support/cc-ldflags"))
++    "-Wl,-rpath,${llvmPackages.stdenv.cc.libc}/lib"
++    "-L${lib.getLib llvmPackages.libllvm}/lib"
++    "-L${lib.getLib bzip2}/lib"
++    "-L${lib.getLib openssl}/lib"
++    "-L${lib.getLib zlib}/lib"
++    "-L${lib.getLib zstd}/lib"
++    "-L${lib.getLib libedit}/lib"
++    "-L${lib.getLib libxml2}/lib"
++  ];
++in
++llvmPackages.stdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  strictDeps = true;
++  pname = "jank";
++  version = "unstable-0.1-alpha-2026-05-22";
++
++  src = fetchFromGitHub {
++    owner = "jank-lang";
++    repo = "jank";
++    rev = "86cd33b8edb7504209719f43391a185b84211a0c";
++    hash = "sha256-+AN13Njo7SRynfYuskkS5QSvnRCsjq/DWl3XG4fXit0=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    llvmPackages.clang
++    llvmPackages.libclang.dev
++    cmake
++    git
++    ninja
++    glibcLocales
++  ];
++
++  buildInputs = [
++    llvmPackages.libllvm.dev
++    bzip2
++    openssl
++    zstd
++    libedit
++    libxml2
++    boost
++  ];
++
++  # checkInputs = [
++  #   glibcLocales
++  # ];
++
++  postPatch = ''
++    patchShebangs ./compiler+runtime/bin/ar-merge
++  '';
++
++  hardeningDisable = [ "fortify" ];
++
++  cmakeBuildDir = "compiler+runtime/build";
++  cmakeDir = "..";
++
++  cmakeFlags = [
++    "-DCMAKE_SKIP_RPATH=ON"
++    "-DFETCHCONTENT_SOURCE_DIR_LIBDWARF=${libdwarf-lite-src}"
++    "-DFETCHCONTENT_SOURCE_DIR_ZSTD=${zstd-src}"
++    (lib.cmakeBool "jank_unity_build" true)
++    (lib.cmakeBool "jank_test" finalAttrs.doCheck)
++    (lib.cmakeBool "jank_force_phase_2" true)
++    "-DCMAKE_CXX_FLAGS=${cmakeCxxFlags}"
++    "-DCMAKE_EXE_LINKER_FLAGS=${cmakeLinkerFlags}"
++    "-DCMAKE_SHARED_LINKER_FLAGS=${cmakeLinkerFlags}"
++    "-DCMAKE_MODULE_LINKER_FLAGS=${cmakeLinkerFlags}"
++  ];
++
++  env = {
++    LC_ALL = "C.UTF-8";
++  };
++
++  doCheck = true;
++  checkPhase = ''
++    pushd ..
++    ./build/jank-test
++    popd
++  '';
++
++  meta = with lib; {
++    description = "The native Clojure dialect hosted on LLVM with seamless C++ interop";
++    homepage = "https://jank-lang.org";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ arik ];
++    platforms = platforms.linux ++ platforms.darwin;
++    mainProgram = "jank";
++  };
++})
