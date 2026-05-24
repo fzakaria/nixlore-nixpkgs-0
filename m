@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freefont_ttf: use installFonts
-Date: Sun, 24 May 2026 21:36:21 +0000
-Message-ID: <523782.r4353426800@nixpkgs.nixlore.dev>
-In-Reply-To: <523782@nixpkgs.nixlore.dev>
-References: <523782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth-devel: 1.19.23 -> 1.19.24
+Date: Sun, 24 May 2026 21:38:47 +0000
+Message-ID: <523765.merged.1779658727@nixpkgs.nixlore.dev>
+In-Reply-To: <523765@nixpkgs.nixlore.dev>
+References: <523765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523782#pullrequestreview-4353426800
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523765
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 18998 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as ac2d9da6a0b1274a4b7c5b4a5fd398cf3aaee580.
