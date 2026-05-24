@@ -1,15 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java 25 Support Tracking Issue
-Date: Fri, 22 May 2026 05:45:09 +0000
-Message-ID: <430389.c4515444842@nixpkgs.nixlore.dev>
-In-Reply-To: <430389@nixpkgs.nixlore.dev>
-References: <430389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mprime: fix fatal error with -march=znver1
+Date: Sun, 24 May 2026 12:23:03 +0000
+Message-ID: <430411.r4352534287@nixpkgs.nixlore.dev>
+In-Reply-To: <430411@nixpkgs.nixlore.dev>
+References: <430411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/430389#issuecomment-4515444842
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430411#pullrequestreview-4352534287
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased PR #443523. I'll probably change sweethome3d to use `zulu21` and update the PR.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
