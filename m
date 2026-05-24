@@ -1,42 +1,53 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] ld64: 956.6 -> 957.1
-Date: Sun, 24 May 2026 18:36:31 +0000
-Message-ID: <523715.patch.a49dbf9ed6bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] xar: 501 -> 503
+Date: Sun, 24 May 2026 18:36:32 +0000
+Message-ID: <523715.patch.4d68ae0575e7@nixpkgs.nixlore.dev>
 In-Reply-To: <523715@nixpkgs.nixlore.dev>
 References: <523715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523715/commits/a49dbf9ed6bd9b8068cf680d43e3e43e36ad68d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523715/commits/4d68ae0575e7ff91428467c13dea5e6471d6dc0e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/ld64/compare/ld64-956.6...ld64-957.1
-(cherry picked from commit 127450a4fc9134531b214aa72d467232fc7e4e0f)
+https://github.com/apple-oss-distributions/xar/compare/xar-501...xar-503
+(cherry picked from commit 516deee1c136242d983d0f510ecb7ca42d885aff)
 ---
- pkgs/by-name/ld/ld64/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xa/xar/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
-index 8699a4132d4a..f21f90a37929 100644
---- a/pkgs/by-name/ld/ld64/package.nix
-+++ b/pkgs/by-name/ld/ld64/package.nix
-@@ -47,7 +47,7 @@ let
- in
+diff --git a/pkgs/by-name/xa/xar/package.nix b/pkgs/by-name/xa/xar/package.nix
+index 53583b24caf3..b9e477ca6194 100644
+--- a/pkgs/by-name/xa/xar/package.nix
++++ b/pkgs/by-name/xa/xar/package.nix
+@@ -31,13 +31,13 @@
+ }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ld64";
--  version = "956.6";
-+  version = "957.1";
+   pname = "xar${lib.optionalString (e2fsprogs == null) "-minimal"}";
+-  version = "501";
++  version = "503";
  
-   outputs = [
-     "out"
-@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "apple-oss-distributions";
-     repo = "ld64";
-     tag = "ld64-${finalAttrs.version}";
--    hash = "sha256-2VlBjlCZ+ZPKGZ0f5UuG3jJTLZIBXf8IZOiD6snheh4=";
-+    hash = "sha256-KUkEKz2jQq815ls25u0JMYmad4cN9PS/nC3E5eV19co=";
+     repo = "xar";
+     rev = "xar-${finalAttrs.version}";
+-    hash = "sha256-Fq+Re0LCBIGhW2FR+pgV8SWtaDOEFgTh+rQ8JFWK/k0=";
++    hash = "sha256-QdK7NTN3A/EWr+vdfT5ZLTdX+wOmfnqvL5yJeiiPwtM=";
    };
  
-   patches = [
+   # Update patch set with
+@@ -48,11 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   #   # …
+   #   rm -r ../pkgs/by-name/xa/xar/patches
+   #   git format-patch --zero-commit --output-directory ../pkgs/by-name/xa/xar/patches main
+-  patches =
+-    # Avoid Darwin rebuilds on staging-next
+-    lib.filter (
+-      p: stdenv.hostPlatform.isDarwin -> baseNameOf p != "0020-Fall-back-to-readlink-on-Linux.patch"
+-    ) (lib.filesystem.listFilesRecursive ./patches);
++  patches = lib.filesystem.listFilesRecursive ./patches;
+ 
+   # We do not use or modify files outside of the xar subdirectory.
+   patchFlags = [ "-p2" ];
