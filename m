@@ -1,27 +1,15 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.command-not-found: init
-Date: Sun, 24 May 2026 14:17:19 +0000
-Message-ID: <512785.rc3294789116@nixpkgs.nixlore.dev>
-In-Reply-To: <512785.rc3294249939@nixpkgs.nixlore.dev>
-References: <512785@nixpkgs.nixlore.dev> <512785.rc3294249939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mistral-common: 1.8.8 -> 1.11.0
+Date: Sun, 24 May 2026 17:40:06 +0000
+Message-ID: <512667.c4529501701@nixpkgs.nixlore.dev>
+In-Reply-To: <512667@nixpkgs.nixlore.dev>
+References: <512667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512785#discussion_r3294789116
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512667#issuecomment-4529501701
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
-> @@ -61,7 +61,14 @@ in
-> [...]
->      {
->        programs.command-not-found = {
-> -        enable = lib.mkDefault (builtins.pathExists cfg.dbPath);
-> +        /*
-> +          - command-not-found itself defaults to false (priority 1500).
-> +          - Minimal profile uses mkDefault (priority 1000).
-> +
-> +          We want this option to take precedence over command-not-found's option default (<1500),
-
-Thank you, I didn't know this is possible! I'll try it out.
+@SuperSandro2000 I added them since they were listed in the `pyroject.toml`'s `build-system.requires`, but you're right. It builds without both of those so I've removed them.
