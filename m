@@ -1,8 +1,8 @@
 From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] everest: 6286 -> 6305
-Date: Sun, 24 May 2026 00:19:02 +0000
-Message-ID: <523289.closed.1779581942@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 00:20:08 +0000
+Message-ID: <523289.reopened.1779582008@nixpkgs.nixlore.dev>
 In-Reply-To: <523289@nixpkgs.nixlore.dev>
 References: <523289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
