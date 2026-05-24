@@ -1,55 +1,29 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openclaw: use pnpm_11 with default nodejs
-Date: Sun, 24 May 2026 16:45:35 +0000
-Message-ID: <523677.patch.a28ca67290bf@nixpkgs.nixlore.dev>
-In-Reply-To: <523677@nixpkgs.nixlore.dev>
-References: <523677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-codspeed: 4.6.0 -> 4.7.0
+Date: Sun, 24 May 2026 16:46:37 +0000
+Message-ID: <523648.c4529381270@nixpkgs.nixlore.dev>
+In-Reply-To: <523648@nixpkgs.nixlore.dev>
+References: <523648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523677/commits/a28ca67290bf1ab74e89191806fe26d437b2db38
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523648#issuecomment-4529381270
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that libuv's kqueue assertion is fixed, openclaw no longer needs
-the nodejs_22 workaround for pnpm and can use pnpm_11 with its default
-Node.js (24.15.0).
+@Hythera wants to merge this PR.
 
-Assisted-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
----
- pkgs/by-name/op/openclaw/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
-index 943708f53a6a..0201d51abc79 100644
---- a/pkgs/by-name/op/openclaw/package.nix
-+++ b/pkgs/by-name/op/openclaw/package.nix
-@@ -13,9 +13,6 @@
-   installShellFiles,
-   version ? "2026.5.12",
- }:
--let
--  pnpm = pnpm_11.override { nodejs = nodejs_22; };
--in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openclaw";
-   version = version;
-@@ -31,7 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    inherit pnpm;
-+    pnpm = pnpm_11;
-     fetcherVersion = 4;
-     hash = finalAttrs.pnpmDepsHash;
-   };
-@@ -40,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pnpmConfigHook
--    pnpm
-+    pnpm_11
-     nodejs_22
-     makeWrapper
-     installShellFiles
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
