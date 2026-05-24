@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] larswm: drop
-Date: Sun, 24 May 2026 14:54:04 +0000
-Message-ID: <523242.c4529072067@nixpkgs.nixlore.dev>
-In-Reply-To: <523242@nixpkgs.nixlore.dev>
-References: <523242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metadata: fix build with ffmpeg 8.1
+Date: Sun, 24 May 2026 14:58:44 +0000
+Message-ID: <523282.merged.1779634724@nixpkgs.nixlore.dev>
+In-Reply-To: <523282@nixpkgs.nixlore.dev>
+References: <523282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523242#issuecomment-4529072067
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523282
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #523636
+Merged into master as f9d097cefe19512ea56b4948b83168a68455403b.
