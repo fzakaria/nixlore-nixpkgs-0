@@ -1,23 +1,27 @@
-From: "Badjowk" <Badjowk@users.noreply.github.com>
+From: "loganphinney" <loganphinney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/steam: fails to launch
-Date: Sun, 24 May 2026 15:32:42 +0000
-Message-ID: <523427.c4529173677@nixpkgs.nixlore.dev>
-In-Reply-To: <523427@nixpkgs.nixlore.dev>
-References: <523427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-signing-helper: 1.7.3 -> 1.8.3
+Date: Sun, 24 May 2026 15:36:29 +0000
+Message-ID: <523446.c4529184030@nixpkgs.nixlore.dev>
+In-Reply-To: <523446@nixpkgs.nixlore.dev>
+References: <523446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4529173677
-X-GitHub-Login: Badjowk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523446#issuecomment-4529184030
+X-GitHub-Login: loganphinney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I spent like 45 mins pouring over this issue with claude and asked it to summarize what was learned. hope it helps.
-> 
-> I know you're trying to be helpful which I appreciate but pasting all that stuff here is just making the thread harder to read. Save your tokens.
-> 
-> Setting gamescopeSession=false does indeed work for me in the meantime, though Steam only seems to launch for me when run from a terminal.
-> 
-> Another very dirty temporary workaround, you can remove the setuid bit from bwrap manually: sudo chmod u-s [path to bwrap here] as I needed to for joining up with some friends last minute. 
+## `nixpkgs-review` result
 
-Sorry. Deleted.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523446`
+Commit: `f31cca0a4d729f8db9a7338908a1edf64e62835c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aws-signing-helper
