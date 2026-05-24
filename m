@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-pce-fast: 0-unstable-2026-05-16 -> 0-unstable-2026-05-22
-Date: Sun, 24 May 2026 16:53:14 +0000
-Message-ID: <523680.patch.8199c69f3184@nixpkgs.nixlore.dev>
-In-Reply-To: <523680@nixpkgs.nixlore.dev>
-References: <523680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.11] postfix: 3.10.7 -> 3.10.10
+Date: Sun, 24 May 2026 16:53:38 +0000
+Message-ID: <523681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523680/commits/8199c69f31842ae281be977d28ef9bf513bc0301
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523681
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/libretro/cores/beetle-pce-fast.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog:
+https://www.postfix.org/announcements/postfix-3.11.2.html
+https://www.postfix.org/announcements/postfix-3.11.3.html
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix b/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-index 347fa8d84d48..bdc76f293079 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-pce-fast";
--  version = "0-unstable-2026-05-16";
-+  version = "0-unstable-2026-05-22";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-pce-fast-libretro";
--    rev = "82cbe149648969fa55d60b955d455f15fd125b1d";
--    hash = "sha256-odOMCxLl2fCBdalnW/ykOeVmB+G8N/lGbZqCTr2mdow=";
-+    rev = "b4de121a733a57ce825a7fd7543206ca96af8a18";
-+    hash = "sha256-0V6w9F2T2ROkPvH6K5mKltblogn9mAtvb/JGrWMk4CQ=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523681
+base-commit: 8f1a929182715fe16752f707580cbfb54a6283d4
