@@ -1,27 +1,27 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode-extensions: add optional Marketplace signature verification
-Date: Sun, 24 May 2026 17:05:54 +0000
-Message-ID: <482821.rc3295012684@nixpkgs.nixlore.dev>
-In-Reply-To: <482821.rc3177297214@nixpkgs.nixlore.dev>
-References: <482821@nixpkgs.nixlore.dev> <482821.rc3177297214@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 17:08:11 +0000
+Message-ID: <482821.rc3295015469@nixpkgs.nixlore.dev>
+In-Reply-To: <482821.patch.ad71265d353c@nixpkgs.nixlore.dev>
+References: <482821@nixpkgs.nixlore.dev> <482821.patch.ad71265d353c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#discussion_r3295012684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#discussion_r3295015469
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-> @@ -88,6 +135,25 @@ let
+> diff --git a/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py b/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py
+> @@ -160,6 +166,40 @@ def _get_nix_vscode_extension_src_hash(self, system: str) -> str:
 > [...]
-> +    if signatureHash != "" then
-> +      fetchurl {
-> +        url = "${baseUrl}/Microsoft.VisualStudio.Services.VsixSignature${archurl}";
-> +        name = "${publisher}-${name}.sigzip";
-> +        hash = signatureHash;
-> +      }
-> +    else
-> +      null;
+> +        url = self.execute_command([
+> +            "nix",
+> +            "--extra-experimental-features",
+> +            "nix-command",
+> +            "eval",
+> +            "--raw",
+> +            "-f",
+> +            ".",
 
-Ideally we'd consolidate these two functions, but I agree it is beyond the scope of this PR.
+I believe this depends on the current working directory. Ideally we'd use a fixed path, relative to the current `Path(__file__)`
