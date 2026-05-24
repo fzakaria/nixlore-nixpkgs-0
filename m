@@ -1,32 +1,24 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] formats.toml: don't merge with json format
-Date: Sun, 24 May 2026 22:41:09 +0000
-Message-ID: <523802.patch.3740ca57323d@nixpkgs.nixlore.dev>
-In-Reply-To: <523802@nixpkgs.nixlore.dev>
-References: <523802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_zen: 7.0.9-zen2 -> 7.0.10-zen1
+Date: Sun, 24 May 2026 22:43:05 +0000
+Message-ID: <523803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523802/commits/3740ca57323dee09611cd0e920a6032b45df6660
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/formats.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #523444.
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 8c87c868de75..cfe95417ac31 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -460,8 +460,7 @@ optionalAttrs allowAliases aliases
- 
-   toml =
-     { }:
--    json { }
--    // {
-+    {
-       type = types.toml;
- 
-       generate =
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523803
+base-commit: c31418833046d891903d6d7d4377fe207ce371fe
