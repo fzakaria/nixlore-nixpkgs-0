@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mcdreforged
-Date: Sat, 23 May 2026 11:01:15 +0000
-Message-ID: <504548.closed.1779534075@nixpkgs.nixlore.dev>
-In-Reply-To: <504548@nixpkgs.nixlore.dev>
-References: <504548@nixpkgs.nixlore.dev>
+Subject: Re: Traefik Vulnerable to BasicAuth/DigestAuth Identity Spoofing via Non-Canonical headerField
+Date: Sun, 24 May 2026 17:59:16 +0000
+Message-ID: <504459.closed.1779645556@nixpkgs.nixlore.dev>
+In-Reply-To: <504459@nixpkgs.nixlore.dev>
+References: <504459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504548
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504459
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
