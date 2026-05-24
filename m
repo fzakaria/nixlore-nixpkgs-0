@@ -1,70 +1,87 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.ziglang: init at 0.16.0
-Date: Sun, 24 May 2026 23:18:06 +0000
-Message-ID: <523812.patch.f90db52e472a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.scrapli: init at 2.0.0-rc.7
+Date: Sun, 24 May 2026 23:18:07 +0000
+Message-ID: <523812.patch.3e574a18864e@nixpkgs.nixlore.dev>
 In-Reply-To: <523812@nixpkgs.nixlore.dev>
 References: <523812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523812/commits/f90db52e472a44ff104b4fd3b53a6945ff7797a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523812/commits/3e574a18864e7bd46d72aa8596d8bdddc836f94e
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ziglang/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/ziglang/default.nix
+ .../python-modules/scrapli/default.nix        | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scrapli/default.nix
 
-diff --git a/pkgs/development/python-modules/ziglang/default.nix b/pkgs/development/python-modules/ziglang/default.nix
+diff --git a/pkgs/development/python-modules/scrapli/default.nix b/pkgs/development/python-modules/scrapli/default.nix
 new file mode 100644
-index 000000000000..a0b8c163cd85
+index 000000000000..b8ead51359c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/ziglang/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/scrapli/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
++  pytestCheckHook,
++  ziglang,
++  pytest-asyncio,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "ziglang";
-+  version = "0.16.0";
-+  format = "wheel";
++buildPythonPackage (finalAttrs: {
++  pname = "scrapli";
++  version = "2.0.0-rc.7";
++  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  # not sure how to build this from source: https://codeberg.org/ziglang/zig https://codeberg.org/ziglang/zig-pypi
-+  src = fetchPypi {
-+    inherit pname version format;
-+    hash = "sha256-n82nP2K4Ud1ypUtxCtQKIJiW2xTPsTZJ5iGRJDVWNCs=";
-+    dist = "py3";
-+    python = "py3";
-+    platform = "manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64";
++  src = fetchFromGitHub {
++    owner = "carlmontanari";
++    repo = "scrapli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Yq06QxeFxr1A2cqetmIw/MRVvcwM6h7BBKr4ehzVk9o=";
 +  };
++
++  preBuild = ''
++    substituteInPlace setup.py --replace-fail '"bdist_wheel": LibscrapliBdist,' ""
++  '';
 +
 +  build-system = [ setuptools ];
 +
++  dependencies = [ ziglang ];
++
++  pythonImportCheck = "scrapli";
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  # TODO investigate
++  doCheck = false;
++
 +  meta = {
-+    description = "Zig is a general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
-+    homepage = "https://ziglang.org/";
++    description = "Fast, flexible, sync/async, Python 3.10+ screen scraping client specifically for network devices";
++    homepage = "https://github.com/carlmontanari/scrapli";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f26aea5146bf..80b5a5230a33 100644
+index 80b5a5230a33..3cb912aad358 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -23109,6 +23109,8 @@ self: super: with self; {
+@@ -18687,6 +18687,8 @@ self: super: with self; {
  
-   zict = callPackage ../development/python-modules/zict { };
+   scrap-engine = callPackage ../development/python-modules/scrap-engine { };
  
-+  ziglang = callPackage ../development/python-modules/ziglang { };
++  scrapli = callPackage ../development/python-modules/scrapli { };
 +
-   ziggo-mediabox-xl = callPackage ../development/python-modules/ziggo-mediabox-xl { };
+   scrapy = callPackage ../development/python-modules/scrapy { };
  
-   zigpy = callPackage ../development/python-modules/zigpy { };
+   scrapy-deltafetch = callPackage ../development/python-modules/scrapy-deltafetch { };
