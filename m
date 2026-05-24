@@ -1,27 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
-Date: Sun, 24 May 2026 18:54:32 +0000
-Message-ID: <523349.rc3295147827@nixpkgs.nixlore.dev>
-In-Reply-To: <523349.rc3295105932@nixpkgs.nixlore.dev>
-References: <523349@nixpkgs.nixlore.dev> <523349.rc3295105932@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 18:58:32 +0000
+Message-ID: <523349.c4529677934@nixpkgs.nixlore.dev>
+In-Reply-To: <523349@nixpkgs.nixlore.dev>
+References: <523349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#discussion_r3295147827
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#issuecomment-4529677934
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -433,8 +434,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (let
-> +      umount-wrapped = writeScript "umount-wrapped" ''
-> +        #!/bin/sh
-> +        [ -k /run/wrappers/bin/umount ] && exec /run/wrappers/bin/umount "$@"
-> +        [ -k /usr/bin/umount ] && exec /usr/bin/umount "$@"
-> +        exec "${lib.getOutput "mount" util-linux}/bin/umount" "$@"
-> +    '';
-> +    in lib.mesonOption "umount-path" "${umount-wrapped}")
-
-Honestly I'm not sure. I'd like to get the rest of the @NixOS/systemd team's thoughts on what we should do about systemd needing an suid mount for user mount units. AFAICT that requirement is essentially non-negotiable for correct behavior, but I'm really not sure how best to fulfill it.
+@ElvishJerricco thanks for the extra explanations! `mount`/`umount` being asymmetrical in terms of whether they call to fuse is unfortunate, and really unintuitive, i didn't know about that detail. Would making suid-less `umount` calling to `fusermount3 -u` (and thus making the two similar) be a viable (upstream at util-linux) fix? I don't see the value in creating mounts with an unprivileged `mount` you can't unmount without privileged `umount`....
