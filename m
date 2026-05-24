@@ -1,50 +1,109 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] darwin.network_cmds: 730.80.3 -> 741.100.2
-Date: Sun, 24 May 2026 18:36:23 +0000
-Message-ID: <523715.patch.fa3f4140fc68@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] darwin.patch_cmds: 72 -> 75
+Date: Sun, 24 May 2026 18:36:24 +0000
+Message-ID: <523715.patch.1cec965ac73c@nixpkgs.nixlore.dev>
 In-Reply-To: <523715@nixpkgs.nixlore.dev>
 References: <523715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523715/commits/fa3f4140fc680348ef1dfca72d90c6610b6b024a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523715/commits/1cec965ac73c9a9e0a9d6f49b0ab561f9d74bc63
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/network_cmds/compare/network_cmds-730.80.3...network_cmds-741.100.2
-(cherry picked from commit 362d374daf44df736ebbbd86288f66669476cd4f)
+https://github.com/apple-oss-distributions/patch_cmds/compare/patch_cmds-72...patch_cmds-75
+(cherry picked from commit 857fccfb375188654f8947495860739c4e898dd9)
 ---
- pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix | 3 +++
- pkgs/os-specific/darwin/sourceRelease/versions.json         | 4 ++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ .../darwin/by-name/pa/patch_cmds/package.nix  | 12 +++++--
+ .../patches/0001-Fall-back-to-scandir.patch   | 32 +++++++++++++++++++
+ .../darwin/sourceRelease/versions.json        |  4 +--
+ 3 files changed, 44 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/os-specific/darwin/by-name/pa/patch_cmds/patches/0001-Fall-back-to-scandir.patch
 
-diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
-index 1504ebf59590..51455f86897f 100644
---- a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
-@@ -119,6 +119,9 @@ let
-       #include <${xnuHeaders}/include/netinet6/nd6.h>
-       EOF
+diff --git a/pkgs/os-specific/darwin/by-name/pa/patch_cmds/package.nix b/pkgs/os-specific/darwin/by-name/pa/patch_cmds/package.nix
+index 30f1eef87c27..5be1753d589a 100644
+--- a/pkgs/os-specific/darwin/by-name/pa/patch_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/pa/patch_cmds/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  apple-sdk,
++  apple-sdk_26,
+   libutil,
+   mkAppleDerivation,
+   pkg-config,
+@@ -14,11 +14,19 @@ mkAppleDerivation {
+     "man"
+   ];
  
-+      install -D -t "$out/include/netkey" \
-+        '${xnuHeaders}/include/netkey/keysock_private.h'
++  patches = [
++    # Use `scandir` on versions of macOS older than 26.4.
++    ./patches/0001-Fall-back-to-scandir.patch
++  ];
 +
-       install -D -t "$out/include/os" \
-         '${xnuHeaders}/Library/Frameworks/Kernel.framework/PrivateHeaders/os/atomic_private.h' \
-         '${xnuHeaders}/Library/Frameworks/Kernel.framework/PrivateHeaders/os/atomic_private_arch.h' \
+   xcodeHash = "sha256-Ox8Ii2sUuledUttZ64DaHC0iFlUybs3lNZ23IDeziPM=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ libutil ];
++  buildInputs = [
++    apple-sdk_26
++    libutil
++  ];
+ 
+   meta = {
+     description = "BSD patch commands for Darwin";
+diff --git a/pkgs/os-specific/darwin/by-name/pa/patch_cmds/patches/0001-Fall-back-to-scandir.patch b/pkgs/os-specific/darwin/by-name/pa/patch_cmds/patches/0001-Fall-back-to-scandir.patch
+new file mode 100644
+index 000000000000..bcc6279d081e
+--- /dev/null
++++ b/pkgs/os-specific/darwin/by-name/pa/patch_cmds/patches/0001-Fall-back-to-scandir.patch
+@@ -0,0 +1,32 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Fri, 8 May 2026 19:34:31 -0400
++Subject: [PATCH] Fall-back-to-scandir
++
++---
++ diff/diffdir.c | 9 +++++++--
++ 1 file changed, 7 insertions(+), 2 deletions(-)
++
++diff --git a/diff/diffdir.c b/diff/diffdir.c
++index 7583f98..cc476bc 100644
++--- a/diff/diffdir.c
+++++ b/diff/diffdir.c
++@@ -92,8 +92,13 @@ vscandir(struct inodetree *tree, const char *path, struct dirent ***dirp,
++ 		*dirp = NULL;
++ 		return (0);
++ 	}
++-	if ((ret = fdscandir(fd, dirp, select, compar)) < 0)
++-		goto fail;
+++	if (__builtin_available(macOS 26.4, *)) {
+++		if ((ret = fdscandir(fd, dirp, select, compar)) < 0)
+++			goto fail;
+++	} else {
+++		if ((ret = scandir(path, dirp, select, compar)) < 0)
+++			goto fail;
+++	}
++ 	RB_INSERT(inodetree, tree, ino);
++ 	close(fd);
++ 	return (ret);
++-- 
++2.51.2
++
 diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
-index 6e4f2b81be0d..39acfc776ad4 100644
+index 39acfc776ad4..e475e820ec8f 100644
 --- a/pkgs/os-specific/darwin/sourceRelease/versions.json
 +++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
-@@ -236,8 +236,8 @@
-     "version": "45"
+@@ -244,8 +244,8 @@
+     "version": "951.7"
    },
-   "network_cmds": {
--    "hash": "sha256-WlO668xfWOJk9QkTDJBqBVfXK52yg2Ofdjcdk6pQvIo=",
--    "version": "730.80.3"
-+    "hash": "sha256-GXtGhkmTrpYHZj5ufpx2aOMRTMjCe8/H425OWBluKeU=",
-+    "version": "741.100.2"
+   "patch_cmds": {
+-    "hash": "sha256-fDY2NOT3DnU5pm06cHSs+JJcA/EFP8Lxjg7sErUerJ0=",
+-    "version": "72"
++    "hash": "sha256-XoLEVrvu9pfHPalkBQDH0IfzcX8FLkcEBmW03cq2jQY=",
++    "version": "75"
    },
-   "objc4": {
-     "hash": "sha256-vonl+pqJurD7ozdZ8AQokvtlgKXCk+BP/vFfoyGJiUQ=",
+   "ppp": {
+     "hash": "sha256-syc0tbDPACswBNNrTaOsC6Lyix6d7O9634PBCjnuqOs=",
