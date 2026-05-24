@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: 8.2.1 -> 8.2.2
-Date: Sun, 24 May 2026 20:35:13 +0000
-Message-ID: <523761.patch.52c5fd181318@nixpkgs.nixlore.dev>
-In-Reply-To: <523761@nixpkgs.nixlore.dev>
-References: <523761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] learn6502: 0.6.3 -> 0.6.5
+Date: Sun, 24 May 2026 20:35:25 +0000
+Message-ID: <523762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523761/commits/52c5fd181318fb3fbefa43d59e9edd19baba77ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #520767.
 
-diff --git a/pkgs/by-name/fl/fly/package.nix b/pkgs/by-name/fl/fly/package.nix
-index f891f6d5fab9..ab577cab9e0e 100644
---- a/pkgs/by-name/fl/fly/package.nix
-+++ b/pkgs/by-name/fl/fly/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fly";
--  version = "8.2.1";
-+  version = "8.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YKa1hGqmmwFNcPX6N7iJUjUL6FnPJLi9DZTkcujzVkY=";
-+    hash = "sha256-eqzrrbIpX6hS56SQe24gWlnBPMlLH1lz+NwxdNZ3OoE=";
-   };
- 
--  vendorHash = "sha256-dvE5rtJX3MIuYyswLgcwojd5LIkhD4WnPEL3HNfmhkA=";
-+  vendorHash = "sha256-ZNhGt+nyl7zmQIHT+5f/c2hixyZ8kLmCWO5qa7CAGuY=";
- 
-   subPackages = [ "fly" ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523762
+base-commit: 88ce442adc39da9f585ce9d535ef34e7da981697
