@@ -1,37 +1,37 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: fix ASAN detection (unbreaks aarch64-darwin)
-Date: Sun, 24 May 2026 18:47:21 +0000
-Message-ID: <523139.c4529654074@nixpkgs.nixlore.dev>
-In-Reply-To: <523139@nixpkgs.nixlore.dev>
-References: <523139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ladybird: fix wrong icu error
+Date: Sun, 24 May 2026 18:52:11 +0000
+Message-ID: <523175.c4529664510@nixpkgs.nixlore.dev>
+In-Reply-To: <523175@nixpkgs.nixlore.dev>
+References: <523175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139#issuecomment-4529654074
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523175#issuecomment-4529664510
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 523139`
-Commit: `3698fdf92f2213721271f38b701eefd3dc0fe17c`
+Command: `nixpkgs-review pr 523175`
+Commit: [`5db64038cbb3872ec078b061c5580db9abcee37d`](https://github.com/NixOS/nixpkgs/commit/5db64038cbb3872ec078b061c5580db9abcee37d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5db64038cbb3872ec078b061c5580db9abcee37d..pull/523175/head))
+Merge: [`990abd4017556db76b8423b4d994568098c2a109`](https://github.com/NixOS/nixpkgs/commit/990abd4017556db76b8423b4d994568098c2a109)
+
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/26368365998
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 1 package built:
 
-- edencommon
-- fb303
-- fbthrift
-- fizz
-- folly
-- mvfst
-- python313Packages.pywatchman
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-- watchman
+- ladybird
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ladybird
