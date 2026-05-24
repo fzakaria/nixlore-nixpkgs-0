@@ -1,35 +1,15 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-gamble: 2.14.2 -> 2.14.4
-Date: Sun, 24 May 2026 12:44:35 +0000
-Message-ID: <523453.rc3294548684@nixpkgs.nixlore.dev>
-In-Reply-To: <523453.rc3294308432@nixpkgs.nixlore.dev>
-References: <523453@nixpkgs.nixlore.dev> <523453.rc3294308432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 4.6.0 -> 4.7.0
+Date: Sun, 24 May 2026 12:53:38 +0000
+Message-ID: <523205.c4528721261@nixpkgs.nixlore.dev>
+In-Reply-To: <523205@nixpkgs.nixlore.dev>
+References: <523205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523453#discussion_r3294548684
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523205#issuecomment-4528721261
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-gamble/package.nix b/pkgs/by-name/gi/git-gamble/package.nix
-> @@ -21,23 +22,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +    gitMinimal
-> +    bash
-> +  ];
->    preCheck = ''
-> -    patchShebangs tests/editor/fake_editor.sh
-> +    patchShebangs \
-> +      ./tests/editor/fake_editor.sh \
-> +      ./.config/git/hooks/*.sh
-
-I asked for help on Matrix
-
-You are right ! Nice spot !
-
-These scripts are copied to final users repositories
-
-I was thinking it was needed to patch script because it was failing, then i changed others stuff, and now it is enough
-
-I removed it
+@NixOS/nixpkgs-merge-bot merge
