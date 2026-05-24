@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filebrowser: 2.63.3 -> 2.63.5
-Date: Sun, 24 May 2026 10:48:02 +0000
-Message-ID: <523590.patch.98eb541c2695@nixpkgs.nixlore.dev>
-In-Reply-To: <523590@nixpkgs.nixlore.dev>
-References: <523590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.5.0 -> 0.5.1
+Date: Sun, 24 May 2026 10:54:03 +0000
+Message-ID: <523582.r4352237536@nixpkgs.nixlore.dev>
+In-Reply-To: <523582@nixpkgs.nixlore.dev>
+References: <523582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523590/commits/98eb541c26953fcfec2a18bcaba2fd0d549b3e5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523582#pullrequestreview-4352237536
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filebrowser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
-index 24bc2247e3bc..d44983cc8e8a 100644
---- a/pkgs/by-name/fi/filebrowser/package.nix
-+++ b/pkgs/by-name/fi/filebrowser/package.nix
-@@ -12,13 +12,13 @@
- }:
- 
- let
--  version = "2.63.3";
-+  version = "2.63.5";
- 
-   src = fetchFromGitHub {
-     owner = "filebrowser";
-     repo = "filebrowser";
-     rev = "v${version}";
--    hash = "sha256-v3cC8opClvt91MqUIKNZdvCv0hPeCvWPi0IlOMHlWbQ=";
-+    hash = "sha256-/X/TztbZDC1hkRL97jkm6Ak8QmKFDMycekLl6NVPS0k=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -41,7 +41,7 @@ let
-         ;
-       fetcherVersion = 3;
-       pnpm = pnpm_10;
--      hash = "sha256-g8BWDEymQNOkLYBws0ii4iLnpjB7X4EQl0OzR3GXeq0=";
-+      hash = "sha256-UwTA7Eogp2GrvmXDbdfGBTJS3DuOTJ42e6fHlQxSHoA=";
-     };
- 
-     installPhase = ''
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
