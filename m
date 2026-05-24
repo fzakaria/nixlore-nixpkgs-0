@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.solidpython2: skip example 18 with missing reference fixture
-Date: Sun, 24 May 2026 11:16:38 +0000
-Message-ID: <523370.merged.1779621398@nixpkgs.nixlore.dev>
-In-Reply-To: <523370@nixpkgs.nixlore.dev>
-References: <523370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-cli: init at 1.0.2
+Date: Sun, 24 May 2026 11:17:05 +0000
+Message-ID: <523246.c4528328532@nixpkgs.nixlore.dev>
+In-Reply-To: <523246@nixpkgs.nixlore.dev>
+References: <523246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523370
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523246#issuecomment-4528328532
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3bb8a97d97c5da8c24c5dab90c1c74e6f26aa46.
+Please now read the contribution guide and get some inspiration from other PRs to learn how to structure the commit.
