@@ -1,54 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.paramiko: 4.0.0 -> 5.0.0
-Date: Sun, 24 May 2026 16:38:50 +0000
-Message-ID: <523673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tunnelgraf: mark insecure
+Date: Sun, 24 May 2026 16:38:51 +0000
+Message-ID: <523673.patch.c146bd085598@nixpkgs.nixlore.dev>
+In-Reply-To: <523673@nixpkgs.nixlore.dev>
+References: <523673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523673/commits/c146bd0855981393886d773bf056bc0039bcd64b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/paramiko/paramiko/compare/4.0.0...5.0.0
-
-Changelog: https://github.com/paramiko/paramiko/blob/5.0.0/sites/www/changelog.rst
-
-fixes CVE-2026-44405
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523673
-base-commit: b0f921c994f1c7cd50f425e837175872dc0813d7
+ pkgs/by-name/tu/tunnelgraf/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/tu/tunnelgraf/package.nix b/pkgs/by-name/tu/tunnelgraf/package.nix
+index 3f08a1565e1f..82b297401714 100644
+--- a/pkgs/by-name/tu/tunnelgraf/package.nix
++++ b/pkgs/by-name/tu/tunnelgraf/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchPypi,
+   python3,
+ }:
+ 
+@@ -12,12 +11,18 @@ let
+       # Doesn't work with latest paramiko
+       paramiko = super.paramiko.overridePythonAttrs (oldAttrs: rec {
+         version = "3.4.0";
+-        src = fetchPypi {
+-          pname = "paramiko";
+-          inherit version;
+-          hash = "sha256-qsCPJqMdxN/9koIVJ9FoLZnVL572hRloEUqHKPPCdNM=";
++        src = fetchFromGitHub {
++          owner = "paramiko";
++          repo = "paramiko";
++          tag = version;
++          hash = "sha256-V0s9IoRmqXvzYQzzBsWmovYWwXnNC0x1phyiyjbejGA=";
+         };
+         doCheck = false;
++        meta = oldAttrs.meta // {
++          knownVulnerabilities = [
++            "CVE-2026-44405"
++          ];
++        };
+       });
+     };
+   };
