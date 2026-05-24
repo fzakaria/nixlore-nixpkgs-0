@@ -1,16 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netboxPlugins.netbox-lifecycle: init at 1.1.9, python3Packages.pydriller: init at 2.9, netboxPlugins.netbox-config-backup: init at 2.2.2, netboxPlugins.netbox-lists: init at 4.0.4, netboxPlugins.netbox-security: init at 1.4.5
-Date: Sun, 24 May 2026 21:56:37 +0000
-Message-ID: <523753.c4530072209@nixpkgs.nixlore.dev>
-In-Reply-To: <523753@nixpkgs.nixlore.dev>
-References: <523753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.shd101wyy.markdown-preview-enhanced: 0.8.26 -> 0.8.27
+Date: Sun, 24 May 2026 22:02:58 +0000
+Message-ID: <523772.merged.1779660178@nixpkgs.nixlore.dev>
+In-Reply-To: <523772@nixpkgs.nixlore.dev>
+References: <523772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753#issuecomment-4530072209
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523772
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-netbox-lists does also work:
-https://github.com/user-attachments/assets/bc387be9-3131-4d96-9b76-bbee91b3dc56
+Merged into master as d30e720ca6f9c9c748a56ca27031a65b105d05ca.
