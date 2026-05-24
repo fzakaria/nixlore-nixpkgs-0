@@ -1,54 +1,71 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.blink-pairs: 0.4.1 -> 0.5.0
-Date: Sun, 24 May 2026 09:26:49 +0000
-Message-ID: <523577.patch.c70c207e6fc6@nixpkgs.nixlore.dev>
-In-Reply-To: <523577@nixpkgs.nixlore.dev>
-References: <523577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.std-uritemplate: 2.0.8 -> 2.0.10
+Date: Sun, 24 May 2026 09:32:19 +0000
+Message-ID: <523575.c4527976179@nixpkgs.nixlore.dev>
+In-Reply-To: <523575@nixpkgs.nixlore.dev>
+References: <523575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523577/commits/c70c207e6fc670d9b67c55296fa8d01fe631d06a
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523575#issuecomment-4527976179
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Saghen/blink.pairs/compare/v0.4.1...v0.5.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Saghen/blink.pairs/blob/v0.5.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523575`
+Commit: `c7db1ec6547cde507207d96f6b94e16f8661b13a`
+
 ---
- .../vim/plugins/non-generated/blink-pairs/default.nix  | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
-index 43a2bbc54c0b..e5bd0c366c31 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
-@@ -8,13 +8,13 @@
-   nix-update-script,
- }:
- let
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "Saghen";
-     repo = "blink.pairs";
-     tag = "v${version}";
--    hash = "sha256-IfnFSusQMm6LujE1AmihK9wEF2RSGfKYwpV2fedg0fc=";
-+    hash = "sha256-PTbj6jlXNRUOmwFSplvRDDiyyGqkBzUKtuBrvZm9kzM=";
-   };
- 
-   blink-pairs-lib = rustPlatform.buildRustPackage {
-@@ -51,6 +51,12 @@ vimUtils.buildVimPlugin {
-       ln -s ${blink-pairs-lib}/lib/libblink_pairs${ext} target/release/
-     '';
- 
-+  nvimSkipModules = [
-+    # a module to quickly setup a minimal reproduction environment for testing
-+    # bugs. therefore mostly useless from a consumer side
-+    "repro"
-+  ];
-+
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = "vimPlugins.blink-pairs.blink-pairs-lib";
+  :white_check_mark: 45 packages built:
+
+- authentik
+- parsedmarc
+- parsedmarc.dist
+- prowler
+- prowler.dist
+- python313Packages.microsoft-kiota-abstractions
+- python313Packages.microsoft-kiota-abstractions.dist
+- python313Packages.microsoft-kiota-authentication-azure
+- python313Packages.microsoft-kiota-authentication-azure.dist
+- python313Packages.microsoft-kiota-http
+- python313Packages.microsoft-kiota-http.dist
+- python313Packages.microsoft-kiota-serialization-form
+- python313Packages.microsoft-kiota-serialization-form.dist
+- python313Packages.microsoft-kiota-serialization-json
+- python313Packages.microsoft-kiota-serialization-json.dist
+- python313Packages.microsoft-kiota-serialization-multipart
+- python313Packages.microsoft-kiota-serialization-multipart.dist
+- python313Packages.microsoft-kiota-serialization-text
+- python313Packages.microsoft-kiota-serialization-text.dist
+- python313Packages.msgraph-core
+- python313Packages.msgraph-core.dist
+- python313Packages.msgraph-sdk
+- python313Packages.msgraph-sdk.dist
+- python313Packages.std-uritemplate
+- python313Packages.std-uritemplate.dist
+- python314Packages.microsoft-kiota-abstractions
+- python314Packages.microsoft-kiota-abstractions.dist
+- python314Packages.microsoft-kiota-authentication-azure
+- python314Packages.microsoft-kiota-authentication-azure.dist
+- python314Packages.microsoft-kiota-http
+- python314Packages.microsoft-kiota-http.dist
+- python314Packages.microsoft-kiota-serialization-form
+- python314Packages.microsoft-kiota-serialization-form.dist
+- python314Packages.microsoft-kiota-serialization-json
+- python314Packages.microsoft-kiota-serialization-json.dist
+- python314Packages.microsoft-kiota-serialization-multipart
+- python314Packages.microsoft-kiota-serialization-multipart.dist
+- python314Packages.microsoft-kiota-serialization-text
+- python314Packages.microsoft-kiota-serialization-text.dist
+- python314Packages.msgraph-core
+- python314Packages.msgraph-core.dist
+- python314Packages.msgraph-sdk
+- python314Packages.msgraph-sdk.dist
+- python314Packages.std-uritemplate
+- python314Packages.std-uritemplate.dist
