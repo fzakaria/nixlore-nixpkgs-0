@@ -1,39 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.plone-testing: 9.0.7 -> 10.0.0
-Date: Sun, 24 May 2026 20:17:36 +0000
-Message-ID: <523751.patch.5fad168d0d6d@nixpkgs.nixlore.dev>
-In-Reply-To: <523751@nixpkgs.nixlore.dev>
-References: <523751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libleidenalg: 0.12.0 -> 0.13.0
+Date: Sun, 24 May 2026 20:17:56 +0000
+Message-ID: <523746.c4529854529@nixpkgs.nixlore.dev>
+In-Reply-To: <523746@nixpkgs.nixlore.dev>
+References: <523746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523751/commits/5fad168d0d6d3bde6f8cc2f7c403b7f984b0f264
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523746#issuecomment-4529854529
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plone-testing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/plone-testing/default.nix b/pkgs/development/python-modules/plone-testing/default.nix
-index 75b1b83e77c5..f7cd06dc8a8a 100644
---- a/pkgs/development/python-modules/plone-testing/default.nix
-+++ b/pkgs/development/python-modules/plone-testing/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "plone-testing";
--  version = "9.0.7";
-+  version = "10.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "plone";
-     repo = "plone.testing";
-     tag = version;
--    hash = "sha256-5DaN0o/EaWwdMvmLW12zdNXJ3p6dowALJ10zrhUT3dA=";
-+    hash = "sha256-6QjjshFIfV/w8cT63D/1RVIVauDsGJdy1PRncOYKxHY=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523746`
+Commit: `f0159ae36cddab2bc4bc851faec64dbe10615dae`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- python313Packages.leidenalg
+- python313Packages.textnets
+- python314Packages.leidenalg
+
+  :white_check_mark: 1 package built:
+
+- libleidenalg
+
+---
+
+python313Packages.leidenalg
+<pre>        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        msg=&quot;After optimising partition (max_comm_size=10) failed to find different components with CPMVertexPartition(resolution_parameter=0)&quot;)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [100] != [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+
+First differing element 0:
+100
+10
+
+Second list contains 9 additional elements.
+First extra element 1:
+10
+
+- [100]
++ [10, 10, 10, 10, 10, 10, 10, 10, 10, 10] : After optimising partition (max_comm_size=10) failed to find different components with CPMVertexPartition(resolution_parameter=0)
+
+----------------------------------------------------------------------
+Ran 686 tests in 0.620s
+
+FAILED (failures=4, skipped=28)</pre>
+
+python314Packages.leidenalg
+<pre>First differing element 0:
+100
+17
+
+Second list contains 5 additional elements.
+First extra element 1:
+17
+
+- [100]
++ [17, 17, 17, 17, 17, 15] : CPMVertexPartition(resolution_parameter=0.5) of complete graph after merge nodes (max_comm_size=17) incorrect.
+
+======================================================================
+FAIL: test_move_nodes_with_max_comm_size (tests.test_Optimiser.OptimiserTest.test_move_nodes_with_max_comm_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;/build/source/tests/test_Optimiser.py&quot;, line 25, in test_move_nodes_with_max_comm_size
+    self.assertListEqual(
+    ~~~~~~~~~~~~~~~~~~~~^
+        partition.sizes(), [17, 17, 17, 17, 17, 15],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
