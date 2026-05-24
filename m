@@ -1,41 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplex-chat-desktop: 6.5.1 -> 6.5.2
-Date: Sun, 24 May 2026 20:37:31 +0000
-Message-ID: <523763.patch.364704a35403@nixpkgs.nixlore.dev>
-In-Reply-To: <523763@nixpkgs.nixlore.dev>
-References: <523763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netboxPlugins.netbox-lifecycle: init at 1.1.9, python3Packages.pydriller: init at 2.9, netboxPlugins.netbox-config-backup: init at 2.2.2, netboxPlugins.netbox-lists: init at 4.0.4, netboxPlugins.netbox-security: init at 1.4.5
+Date: Sun, 24 May 2026 20:38:07 +0000
+Message-ID: <523753.c4529899918@nixpkgs.nixlore.dev>
+In-Reply-To: <523753@nixpkgs.nixlore.dev>
+References: <523753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523763/commits/364704a35403696e562a9c179544e79d1e1213db
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753#issuecomment-4529899918
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11ee6a459f256804d8b551fa50c8a971955d8a63)
----
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The majority of tests for python3Packages.pydriller fail (104 failed, 45 passed, 153 errors), because the test cannot access internet (github.com). 
 
-diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index b371758d3073..b2da687765b7 100644
---- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
-+++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -8,7 +8,7 @@
+> fatal: unable to access 'https://github.com/ishepard/pydriller/': Could not resolve host: github.com
+
+I've tried to fix this by replacing urls with paths to fixed-output-derivations, but this didn't work either, especially there are certain checks which would need to be bypassed as well:
+
+> python3.13-pydriller> >           assert Repository._get_repo_name_from_url(url) == "[academicpages.github.io](https://academicpages.github.io/)"
+> python3.13-pydriller> E           AssertionError: assert 'c9amx7ma3h03...y9mqiv-source' == '[academicpages.github.io](https://academicpages.github.io/)'
+> python3.13-pydriller> E             
+> python3.13-pydriller> E             - [academicpages.github.io](https://academicpages.github.io/)
+> python3.13-pydriller> E             + c9amx7ma3h032yn9263kj0wfxyy9mqiv-source
+
+```diff
+--- a/pkgs/development/python-modules/pydriller/default.nix
++++ b/pkgs/development/python-modules/pydriller/default.nix
+@@ -10,6 +10,10 @@
+   pytz,
+   types-pytz,
+   lizard,
++
++  # test dependencies
++  psutil,
++  mock,
+ }:
  
- let
-   pname = "simplex-chat-desktop";
--  version = "6.5.1";
-+  version = "6.5.2";
+ buildPythonPackage rec {
+@@ -26,9 +30,6 @@ buildPythonPackage rec {
  
-   sources = {
-     "aarch64-linux" = fetchurl {
-@@ -17,7 +17,7 @@ let
-     };
-     "x86_64-linux" = fetchurl {
-       url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
--      hash = "sha256-xRHMdHaV+ppxAm1BDOP743N53oDnVPt8b7H+cRqzuZE=";
-+      hash = "sha256-caRL09PKJ33XHRReZ5qSpfgKH0wpJxGSHXfA83sz5UE=";
-     };
-   };
+   build-system = [ setuptools ];
  
+-  # require internet access
+-  doChecks = false;
+-
+   dependencies = [
+     gitpython
+     pytz
+@@ -36,6 +37,20 @@ buildPythonPackage rec {
+     lizard
+   ];
+ 
++  postPatch = ''
++    substituteInPlace tests/test_repository.py \
++      --replace "https://github.com/ishepard/pydriller" "$src" \
++      --replace "https://github.com/ishepard/pydriller.git" "$src" \
++      --replace "https://github.com/mauricioaniche/repodriller.git" "$src" \
++      --replace "https://github.com/academicpages/academicpages.github.io" "$src"
++  '';
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    psutil
++    mock
++  ];
++
+   meta = {
+     description = "Python Framework to analyse Git repositories";
+     homepage = "https://pydriller.readthedocs.io/en/latest/";
+```
+
+What should we do? Creating exception for these tests seams to be a lot of work, mocking all the broken functions, seams to be very tedious as well, especially when they change something in the future...
