@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rusty-path-of-building: 0.2.16 -> 0.2.17
-Date: Sun, 24 May 2026 09:15:54 +0000
-Message-ID: <523576.patch.439d2b244782@nixpkgs.nixlore.dev>
-In-Reply-To: <523576@nixpkgs.nixlore.dev>
-References: <523576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] theharvester: 4.10.1 -> 4.11.0
+Date: Sun, 24 May 2026 09:22:40 +0000
+Message-ID: <523574.c4527957036@nixpkgs.nixlore.dev>
+In-Reply-To: <523574@nixpkgs.nixlore.dev>
+References: <523574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523576/commits/439d2b2447824c8ac1e8fb938fa4f894d0a80687
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523574#issuecomment-4527957036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rusty-path-of-building/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rusty-path-of-building/package.nix b/pkgs/by-name/ru/rusty-path-of-building/package.nix
-index d6838f59b3c8..ada194ad395d 100644
---- a/pkgs/by-name/ru/rusty-path-of-building/package.nix
-+++ b/pkgs/by-name/ru/rusty-path-of-building/package.nix
-@@ -19,16 +19,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rusty-path-of-building";
--  version = "0.2.16";
-+  version = "0.2.17";
- 
-   src = fetchFromGitHub {
-     owner = "meehl";
-     repo = "rusty-path-of-building";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2pXT9Wyn49sGHDqjlmlCRUyIIAEERAKNK6cDTUwwjGM=";
-+    hash = "sha256-Yfx81we74Ovt7RitEYH8Ez3cPykU75tteM7wqiIs63U=";
-   };
- 
--  cargoHash = "sha256-VZfwk6Yf4JPkjC9XY93t1jXTJCrwwfkRFFgqNYWx8HE=";
-+  cargoHash = "sha256-kMPjPABquLKTuund8JJZTM1igfwmcVoUjtKXCNwbRgo=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523574`
+Commit: `9391f599b8e3d282b8d52bf1e1c93ab2dbd36098`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- theharvester
+- theharvester.dist
