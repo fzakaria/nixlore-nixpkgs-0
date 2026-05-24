@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qpwgraph: 1.0.1 -> 1.0.2
-Date: Sun, 24 May 2026 14:54:31 +0000
-Message-ID: <523637.patch.ca68ffba1e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <523637@nixpkgs.nixlore.dev>
-References: <523637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] luaPackages: update on 2026-05-24
+Date: Sun, 24 May 2026 14:56:06 +0000
+Message-ID: <523633.rc3294837173@nixpkgs.nixlore.dev>
+In-Reply-To: <523633.patch.f41a9deb0534@nixpkgs.nixlore.dev>
+References: <523633@nixpkgs.nixlore.dev> <523633.patch.f41a9deb0534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523637/commits/ca68ffba1e8cb9c36a1565f634b02fe8830ac30f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523633#discussion_r3294837173
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qp/qpwgraph/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -25,7 +25,7 @@ final: prev: {
+>        version = "0.8.0-2";
+>        knownRockspec =
+>          (fetchurl {
+> -          url = "mirror://luarocks/alt-getopt-0.8.0-2.rockspec";
+> +          url = "https://loadk.com/luarocks/alt-getopt-0.8.0-2.rockspec";
 
-diff --git a/pkgs/by-name/qp/qpwgraph/package.nix b/pkgs/by-name/qp/qpwgraph/package.nix
-index e04ced767cfa..c11000e8c3cb 100644
---- a/pkgs/by-name/qp/qpwgraph/package.nix
-+++ b/pkgs/by-name/qp/qpwgraph/package.nix
-@@ -11,14 +11,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qpwgraph";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "rncbc";
-     repo = "qpwgraph";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-RU6FD8/H4Z/IxaP+eTHNqkcP63nJ1Tos4PXpZE+i9d4=";
-+    sha256 = "sha256-mCsjNkQw4yalwZvkMzEmK/NVviVZCLxkROtaNrgEAUo=";
-   };
- 
-   nativeBuildInputs = [
+probably a fluke ?
