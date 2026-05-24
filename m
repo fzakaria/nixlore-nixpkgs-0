@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastapi-versionizer: disable openapi schema tests
-Date: Sun, 24 May 2026 10:59:45 +0000
-Message-ID: <523522.merged.1779620385@nixpkgs.nixlore.dev>
-In-Reply-To: <523522@nixpkgs.nixlore.dev>
-References: <523522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] microsoft-edge: 148.0.3967.54 -> 148.0.3967.70
+Date: Sun, 24 May 2026 10:59:55 +0000
+Message-ID: <523541.merged.1779620395@nixpkgs.nixlore.dev>
+In-Reply-To: <523541@nixpkgs.nixlore.dev>
+References: <523541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523522
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523541
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9a18e5dd3fb4d894b741f067b593302d85e28ca.
+Merged into release-25.11 as cb5c38c8a829dc475a2d2ca11824782644efdc95.
