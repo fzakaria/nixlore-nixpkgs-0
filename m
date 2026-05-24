@@ -1,15 +1,15 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metadata: fix build with ffmpeg 8.1
-Date: Sun, 24 May 2026 10:59:57 +0000
-Message-ID: <523282.r4352253663@nixpkgs.nixlore.dev>
-In-Reply-To: <523282@nixpkgs.nixlore.dev>
-References: <523282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.marimo: relax jedi bound
+Date: Sun, 24 May 2026 11:00:40 +0000
+Message-ID: <523410.merged.1779620440@nixpkgs.nixlore.dev>
+In-Reply-To: <523410@nixpkgs.nixlore.dev>
+References: <523410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523282#pullrequestreview-4352253663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523410
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it maybe preferable to use `cargoPatches` instead of vendoring the entire 1k loc Cargo.lock
+Merged into master as 5eeda83247393b419d04e0f28839cca912028157.
