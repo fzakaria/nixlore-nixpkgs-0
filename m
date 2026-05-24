@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistral-common: 1.8.8 -> 1.11.0
-Date: Sun, 24 May 2026 14:13:54 +0000
-Message-ID: <512667.rc3294784663@nixpkgs.nixlore.dev>
-In-Reply-To: <512667.patch.0d16f3ccd602@nixpkgs.nixlore.dev>
-References: <512667@nixpkgs.nixlore.dev> <512667.patch.0d16f3ccd602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.command-not-found: init
+Date: Sun, 24 May 2026 14:17:19 +0000
+Message-ID: <512785.rc3294789116@nixpkgs.nixlore.dev>
+In-Reply-To: <512785.rc3294249939@nixpkgs.nixlore.dev>
+References: <512785@nixpkgs.nixlore.dev> <512785.rc3294249939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512667#discussion_r3294784663
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512785#discussion_r3294789116
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mistral-common/default.nix b/pkgs/development/python-modules/mistral-common/default.nix
-> @@ -5,118 +5,131 @@
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+> @@ -61,7 +61,14 @@ in
 > [...]
-> +    hash = "sha256-DejbLY2i6Hp1J+spxMut5RKugj7rDyrZmp6v+5wqyWY=";
->    };
->  
-> -  build-system = [ setuptools ];
-> +  build-system = [
-> +    setuptools
-> +    wheel
-> +    build
+>      {
+>        programs.command-not-found = {
+> -        enable = lib.mkDefault (builtins.pathExists cfg.dbPath);
+> +        /*
+> +          - command-not-found itself defaults to false (priority 1500).
+> +          - Minimal profile uses mkDefault (priority 1000).
+> +
+> +          We want this option to take precedence over command-not-found's option default (<1500),
 
-```suggestion
-```
-This could also not be required
+Thank you, I didn't know this is possible! I'll try it out.
