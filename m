@@ -1,27 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update on 2026-05-24
-Date: Sun, 24 May 2026 16:04:28 +0000
-Message-ID: <523651.rc3294928758@nixpkgs.nixlore.dev>
-In-Reply-To: <523651@nixpkgs.nixlore.dev>
-References: <523651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] manifold: 3.4.1 -> 3.5.0
+Date: Sun, 24 May 2026 16:07:20 +0000
+Message-ID: <523640.merged.1779638840@nixpkgs.nixlore.dev>
+In-Reply-To: <523640@nixpkgs.nixlore.dev>
+References: <523640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523651#discussion_r3294928758
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523640
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1946,16 +1946,12 @@ assertNoAdditions {
-> [...]
->      {
->        dependencies = [ kulala-http-grammar ];
-> -      buildInputs = [ curl ];
-> -
-> -      postPatch = ''
-> -        substituteInPlace lua/kulala/config/defaults.lua \
-> -          --replace-fail 'curl_path = "curl"' 'curl_path = "${lib.getExe curl}"'
-> -      '';
-
-Looks like they moved all logic to https://github.com/mistweaverco/kulala-core, which is downloaded automatically on startup. Makes me wonder if we should package kulala-core (anyway, out of scope for this PR)
+Merged into release-26.05 as ebdb5acac5ed863cd4860a994e499edb2760dae1.
