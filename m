@@ -1,13 +1,13 @@
-From: "player131007" <player131007@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.command-not-found: init
-Date: Sun, 24 May 2026 10:15:52 +0000
-Message-ID: <512785.rc3294249939@nixpkgs.nixlore.dev>
-In-Reply-To: <512785@nixpkgs.nixlore.dev>
-References: <512785@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 11:32:43 +0000
+Message-ID: <512785.rc3294361611@nixpkgs.nixlore.dev>
+In-Reply-To: <512785.rc3294249939@nixpkgs.nixlore.dev>
+References: <512785@nixpkgs.nixlore.dev> <512785.rc3294249939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512785#discussion_r3294249939
-X-GitHub-Login: player131007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512785#discussion_r3294361611
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          We want this option to take precedence over command-not-found's option default (<1500),
 
-Why not replace `programs.command-not-found.enable`'s default value?
+Do you mean setting this value in `mkOption`'s default attribute? I can't because this references to `config` and will break documentation generation.
