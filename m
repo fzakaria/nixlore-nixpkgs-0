@@ -1,30 +1,93 @@
-From: "tsrk." <tsrk@tsrk.me>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unofficial-homestuck-collection: upgrade Electron requirement to 14
-Date: Sun, 24 May 2026 04:22:36 +0000
-Message-ID: <523535.patch.7b38b2c0ded6@nixpkgs.nixlore.dev>
-In-Reply-To: <523535@nixpkgs.nixlore.dev>
-References: <523535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 17.5.0 -> 17.5.1
+Date: Sun, 24 May 2026 04:28:09 +0000
+Message-ID: <523490.c4527383513@nixpkgs.nixlore.dev>
+In-Reply-To: <523490@nixpkgs.nixlore.dev>
+References: <523490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523535/commits/7b38b2c0ded6b3f4068071432d2860b63c5dc82e
-X-GitHub-Login: ItsShamed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523490#issuecomment-4527383513
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: tsrk. <tsrk@tsrk.me>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523490`
+Commit: [`3415124bf018f43ac014df4ec29eb11a96ff6d66`](https://github.com/NixOS/nixpkgs/commit/3415124bf018f43ac014df4ec29eb11a96ff6d66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3415124bf018f43ac014df4ec29eb11a96ff6d66..pull/523490/head))
+Merge: [`f37562dbb8d9e652ff6c3973716d494dd8d392cb`](https://github.com/NixOS/nixpkgs/commit/f37562dbb8d9e652ff6c3973716d494dd8d392cb)
+
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/26351627618
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523490-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/ri4qf6gvzy3wmnqbzdzhip1c91kcbqx3-topgrade-17.5.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523490-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/1cq24am8sn9zwv5zgizlsdxmqff0mwjq-topgrade-17.5.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523490-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/gz1ks23lq3bkdgwm02x0v4jad1jqiba3-topgrade-17.5.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523490-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/1j4by7h66gg5w9smag6h503z3d41fa3q-topgrade-17.5.1
+```
 ---
- ...14-to-force-removal-of-remote-module.patch |    40 +
- .../package.nix                               |     8 +-
- .../unofficial-homestuck-collection/yarn.lock | 15326 ++++++++++++++++
- 3 files changed, 15372 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
- create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+### `x86_64-linux`
 
-[nixlore: this patch is 711796 bytes, so its hunks are left out. The file headers below are complete.]
+  :white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch b/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock b/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+- topgrade
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/7b38b2c0ded6b3f4068071432d2860b63c5dc82e.patch
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topgrade
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- topgrade
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- topgrade
