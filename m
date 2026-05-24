@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] manifold: 3.4.1 -> 3.5.0
-Date: Sun, 24 May 2026 14:59:25 +0000
-Message-ID: <523640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manifold: 3.4.1 -> 3.5.0
+Date: Sun, 24 May 2026 14:59:26 +0000
+Message-ID: <523640.patch.4c0cad3482de@nixpkgs.nixlore.dev>
+In-Reply-To: <523640@nixpkgs.nixlore.dev>
+References: <523640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523640/commits/4c0cad3482de26a8b2c7ce5627067e7331427e7b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523248.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8499fe1164a13591376038a54d11a25afa5a7b58)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523640
-base-commit: ef218436892ac80f9537831a5e65d81d062c6115
+ pkgs/by-name/ma/manifold/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/manifold/package.nix b/pkgs/by-name/ma/manifold/package.nix
+index 0650714c07bf..eb7176d107fe 100644
+--- a/pkgs/by-name/ma/manifold/package.nix
++++ b/pkgs/by-name/ma/manifold/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "manifold";
+-  version = "3.4.1";
++  version = "3.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elalish";
+     repo = "manifold";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QcsyX1YwjqNaPAMJy6LtfHxocbBrqVGaRpZ2kxE4xXQ=";
++    hash = "sha256-4TFS4toHzZsNO/vf3r2dW9QCpnHi2p0BAGSCZVswlYk=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
