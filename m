@@ -1,27 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luarocks-packages-updater: normalize license metadata
-Date: Sun, 24 May 2026 20:55:51 +0000
-Message-ID: <523736.rc3295291619@nixpkgs.nixlore.dev>
-In-Reply-To: <523736.rc3295270347@nixpkgs.nixlore.dev>
-References: <523736@nixpkgs.nixlore.dev> <523736.rc3295270347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: fix updates for aarch64-linux
+Date: Sun, 24 May 2026 20:56:20 +0000
+Message-ID: <523774.c4529939580@nixpkgs.nixlore.dev>
+In-Reply-To: <523774@nixpkgs.nixlore.dev>
+References: <523774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523736#discussion_r3295291619
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523774#issuecomment-4529939580
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
-> @@ -105,6 +151,21 @@ def extract_rev(nix_expr: str) -> str | None:
-> [...]
->  
-> +def normalize_license_metadata(nix_expr: str) -> str:
-> +    def replace(match: re.Match[str]) -> str:
-> +        license_full_name = match.group("license")
-> +        license_spdx_id = SPDX_LICENSE_NORMALIZATION.get(license_full_name)
-> +        if license_spdx_id is None:
-> +            return match.group(0)
-> +        license_attr = SPDX_LICENSE_ATTRS.get(license_spdx_id)
+@TerryGarcia wants to merge this PR.
 
-sorry, i had a local set of changes i dropped and then applied a stash too that reapplied some old logic.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: TerryGarcia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TerryGarcia is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
