@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 1.0.25 -> 1.0.26
-Date: Sun, 24 May 2026 03:10:52 +0000
-Message-ID: <523447.c4527243139@nixpkgs.nixlore.dev>
-In-Reply-To: <523447@nixpkgs.nixlore.dev>
-References: <523447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direwolf: Fix on Darwin
+Date: Sun, 24 May 2026 03:32:00 +0000
+Message-ID: <523473.c4527284364@nixpkgs.nixlore.dev>
+In-Reply-To: <523473@nixpkgs.nixlore.dev>
+References: <523473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523447#issuecomment-4527243139
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523473#issuecomment-4527284364
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@sarcasticadmin oh dear, I hadn't noticed that! sorry for the noise. Thanks!
