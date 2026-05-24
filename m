@@ -1,17 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kulala-core: init at 0.6.0; vimPlugins.kulala-nvim: 5.3.4 -> 6.1.0
-Date: Sun, 24 May 2026 23:06:33 +0000
-Message-ID: <523733.c4530449895@nixpkgs.nixlore.dev>
-In-Reply-To: <523733@nixpkgs.nixlore.dev>
-References: <523733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gamemode: add package option
+Date: Sun, 24 May 2026 23:07:13 +0000
+Message-ID: <523641.r4353552704@nixpkgs.nixlore.dev>
+In-Reply-To: <523641@nixpkgs.nixlore.dev>
+References: <523641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523733#issuecomment-4530449895
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523641#pullrequestreview-4353552704
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you add `###` at the start of your document it seems to work... their code seems to depend on it... 
+Approved.
 
-https://github.com/mistweaverco/kulala-core/issues/44 filed
+Thanks @nmetschke!
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
