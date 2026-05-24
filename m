@@ -1,27 +1,27 @@
-From: "u3kkasha" <u3kkasha@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antigravity-cli: init at 1.0.2
-Date: Sun, 24 May 2026 09:44:54 +0000
-Message-ID: <523246.rc3294217601@nixpkgs.nixlore.dev>
-In-Reply-To: <523246.rc3294211535@nixpkgs.nixlore.dev>
-References: <523246@nixpkgs.nixlore.dev> <523246.rc3294211535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scx-loader: init at 1.1.1, add nixos module and test
+Date: Sun, 24 May 2026 09:48:17 +0000
+Message-ID: <523462.rc3294220977@nixpkgs.nixlore.dev>
+In-Reply-To: <523462.rc3294196054@nixpkgs.nixlore.dev>
+References: <523462@nixpkgs.nixlore.dev> <523462.rc3294196054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523246#discussion_r3294217601
-X-GitHub-Login: u3kkasha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523462#discussion_r3294220977
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/nixos/modules/services/scheduling/scx-loader.nix b/nixos/modules/services/scheduling/scx-loader.nix
+> @@ -0,0 +1,127 @@
 > [...]
+> +      }
+> +      {
+> +        assertion = lib.all (sched: lib.elem sched schedulers) (lib.attrNames cfg.schedsCfg);
+> +        message = "All schedulers in the configuration must be provided by the selected scx package.";
+> +      }
+> +    ];
 > +
-> +  dontBuild = true;
-> +  dontConfigure = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm755 antigravity $out/bin/agy
+> +    environment.systemPackages = [ cfg.package ] ++ cfg.schedsPackages;
 
-Done! I've gone with `antigravity-cli` for the binary name to avoid the collision with the GUI app.
+That makes sense.
