@@ -1,23 +1,36 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtree: 1.13.5 -> 1.13.6
-Date: Sun, 24 May 2026 09:18:38 +0000
-Message-ID: <523548.r4352080216@nixpkgs.nixlore.dev>
-In-Reply-To: <523548@nixpkgs.nixlore.dev>
-References: <523548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dissect-hypervisor: fix build with python 3.13.13
+Date: Sun, 24 May 2026 09:21:52 +0000
+Message-ID: <523525.c4527955414@nixpkgs.nixlore.dev>
+In-Reply-To: <523525@nixpkgs.nixlore.dev>
+References: <523525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523548#pullrequestreview-4352080216
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523525#issuecomment-4527955414
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-diff:https://github.com/ddddddO/gtree/compare/v1.13.5...v1.13.6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Changes only seem to be dependency updates. LGTM.
+Command: `nixpkgs-review pr 523525`
+Commit: `25cc5927e6750ffcaf8edfbce25b0b2ef2dd8662`
 
-@NixOS/nixpkgs-merge-bot merge
+---
+### `x86_64-linux`
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+  :white_check_mark: 10 packages built:
+
+- acquire (python313Packages.acquire)
+- acquire.dist (python313Packages.acquire.dist)
+- python313Packages.dissect
+- python313Packages.dissect-hypervisor
+- python313Packages.dissect-hypervisor.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect.dist
+- python314Packages.dissect-hypervisor
+- python314Packages.dissect-hypervisor.dist
