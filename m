@@ -1,34 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_5_10: 5.10.256 -> 5.10.257
-Date: Sun, 24 May 2026 22:22:39 +0000
-Message-ID: <523797.patch.f53acaf82cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <523797@nixpkgs.nixlore.dev>
-References: <523797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] kernel updates for 2026-05-23 (part 2)
+Date: Sun, 24 May 2026 22:22:52 +0000
+Message-ID: <523798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523797/commits/f53acaf82cbce73b67d050bc980c8b7661837bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523798
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fdee877a17958fbcd05df6d31dbfac30953c147d)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523528.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 24ce17c18eac..fd9cf5dac790 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.256",
--        "hash": "sha256:0pwf9nsr7clqm0bxvyrp3k79d5i6f9xqq58i31xvvra1xk4dmsgi",
-+        "version": "5.10.257",
-+        "hash": "sha256:1lghcrxc1fqarvym03jrcda2a3labc887ci9yjqgbmv3nphzvc88",
-         "lts": true
-     },
-     "6.6": {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523798
+base-commit: 9e308aa8c06ec5fc7354cd61921ada712f8b960f
