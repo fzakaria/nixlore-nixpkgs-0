@@ -1,27 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: use (u)mount binaries from /run/wrappers/bin/
-Date: Sun, 24 May 2026 18:28:06 +0000
-Message-ID: <523349.rc3295116786@nixpkgs.nixlore.dev>
-In-Reply-To: <523349.rc3295105932@nixpkgs.nixlore.dev>
-References: <523349@nixpkgs.nixlore.dev> <523349.rc3295105932@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sage
+Date: Sun, 24 May 2026 18:30:29 +0000
+Message-ID: <523163.c4529616929@nixpkgs.nixlore.dev>
+In-Reply-To: <523163@nixpkgs.nixlore.dev>
+References: <523163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523349#discussion_r3295116786
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523163#issuecomment-4529616929
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -433,8 +434,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (let
-> +      umount-wrapped = writeScript "umount-wrapped" ''
-> +        #!/bin/sh
-> +        [ -k /run/wrappers/bin/umount ] && exec /run/wrappers/bin/umount "$@"
-> +        [ -k /usr/bin/umount ] && exec /usr/bin/umount "$@"
-> +        exec "${lib.getOutput "mount" util-linux}/bin/umount" "$@"
-> +    '';
-> +    in lib.mesonOption "umount-path" "${umount-wrapped}")
-
-The `${systemd}/lib/systemd/systemd` binary we produce for nixos *already* doesn't work on other distros because of hard coding some `/run/current-system` things, like `SYSTEMD_BINARY_PATH`. Trying to fix that is certainly out of scope.
+Hi folks, thanks for the ping! I'm working on updating Sage to 10.9, which is compatible with mpmath 1.4. If I don't manage to get it done by tomorrow, we could add an override to use an older version of mpmath for Sage as a stopgap for 26.05.
