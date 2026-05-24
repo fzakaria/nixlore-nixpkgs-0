@@ -1,79 +1,76 @@
 From: "Admin" <admin@plan.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/85] ollama: 0.20.4 -> 0.20.5
-Date: Sun, 24 May 2026 16:40:57 +0000
-Message-ID: <523674.patch.1efba2b39786@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/85] rebase-nixpkgs: push per-package update branches to mkg20001/nixpkgs
+Date: Sun, 24 May 2026 16:40:58 +0000
+Message-ID: <523674.patch.81327a994d1d@nixpkgs.nixlore.dev>
 In-Reply-To: <523674@nixpkgs.nixlore.dev>
 References: <523674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/1efba2b39786f61661085d43ff1f7fe8c76b0a92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/81327a994d1d32056a5b726135906b8f2957932b
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+After each package update, cherry-pick the commit into a worktree on
+upstream/master, push as <pkg>-<version> branch, and keep the worktree
+for the user. Report worktree paths in the final summary.
+
 Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
 ---
- .../ol/ollama/interactive-launch-fix.patch    | 19 +++----------------
- pkgs/by-name/ol/ollama/package.nix            |  2 ++
- 2 files changed, 5 insertions(+), 16 deletions(-)
+ .claude/skills/rebase-nixpkgs/SKILL.md | 36 +++++++++++++++++++++++++-
+ 1 file changed, 35 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ol/ollama/interactive-launch-fix.patch b/pkgs/by-name/ol/ollama/interactive-launch-fix.patch
-index e04e57e857c2..5af85e1c8a26 100644
---- a/pkgs/by-name/ol/ollama/interactive-launch-fix.patch
-+++ b/pkgs/by-name/ol/ollama/interactive-launch-fix.patch
-@@ -1,15 +1,5 @@
--From 42337e6c3b794b4b212a0a924856d116fab33a42 Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
--Date: Sun, 5 Apr 2026 01:29:56 +0200
--Subject: [PATCH] bla
--
-----
-- cmd/launch/launch.go      |  32 +++++++++---
-- cmd/launch/launch_test.go | 106 ++++++++++++++++++++++++++++++++++++++
-- 2 files changed, 130 insertions(+), 8 deletions(-)
--
- diff --git a/cmd/launch/launch.go b/cmd/launch/launch.go
--index a44569ad..f6865a4f 100644
-+index dd65466..994dc3a 100644
- --- a/cmd/launch/launch.go
- +++ b/cmd/launch/launch.go
- @@ -459,11 +459,19 @@ func (c *launcherClient) launchSingleIntegration(ctx context.Context, name strin
-@@ -61,7 +51,7 @@ index a44569ad..f6865a4f 100644
-  		if err := c.ensureModelsReady(ctx, models[:1]); err != nil {
-  			return err
- diff --git a/cmd/launch/launch_test.go b/cmd/launch/launch_test.go
--index 98c64cf9..1b370460 100644
-+index a9bd53c..ca2de6f 100644
- --- a/cmd/launch/launch_test.go
- +++ b/cmd/launch/launch_test.go
- @@ -1966,6 +1966,112 @@ func TestLaunchIntegration_HeadlessSelectorFlowFailsWithoutPrompt(t *testing.T)
-@@ -86,7 +76,7 @@ index 98c64cf9..1b370460 100644
- +		return nil, nil
- +	}
- +
--+	DefaultConfirmPrompt = func(prompt string) (bool, error) {
-++	DefaultConfirmPrompt = func(prompt string, options ConfirmOptions) (bool, error) {
- +		return true, nil
- +	}
- +
-@@ -177,6 +167,3 @@ index 98c64cf9..1b370460 100644
-  type apiShowRequest struct {
-  	Model string `json:"model"`
-  }
---- 
--2.53.0
--
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index ad2af1ccce96..e5e8aedf9cba 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -285,6 +285,8 @@ goBuild (finalAttrs: {
-       skippedTests = [
-         "TestPushHandler/unauthorized_push" # Writes to $HOME, see https://github.com/ollama/ollama/pull/12307#pullrequestreview-3249128660
-         "TestPiRun_InstallAndWebSearchLifecycle" # Requires network access to install npm packages
-+        "TestOpenclawRun_ChannelSetupHappensBeforeGatewayRestart" # Uses hardcoded /bin/mkdir and /bin/cat
-+        "TestOpenclawChannelSetupPreflight" # Uses hardcoded /bin/mkdir and /bin/cat
-       ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+diff --git a/.claude/skills/rebase-nixpkgs/SKILL.md b/.claude/skills/rebase-nixpkgs/SKILL.md
+index a9ee95cdc005..23e995521170 100644
+--- a/.claude/skills/rebase-nixpkgs/SKILL.md
++++ b/.claude/skills/rebase-nixpkgs/SKILL.md
+@@ -170,6 +170,39 @@ Use the raw package name from `xzar.sh` (e.g. `openclaw`, `ollama`, `nexa`). For
+ 
+ Do **not** batch multiple package updates into a single commit — one commit per package.
+ 
++### 4.9 Push update to a per-package branch
++
++After committing a package update, push the commit to a dedicated branch on the `mkg20001/nixpkgs` fork so it can be used for upstream PRs or independent testing.
++
++1. Record the commit hash of the update you just made:
++   ```bash
++   UPDATE_COMMIT=$(git rev-parse HEAD)
++   ```
++2. Create a git worktree based on `upstream/master` (or `origin/master` if upstream doesn't exist):
++   ```bash
++   git worktree add /tmp/wt-<pkg-name> upstream/master
++   ```
++3. In the worktree, create a branch named `<pkg-name>-<new-version>` and cherry-pick the commit:
++   ```bash
++   cd /tmp/wt-<pkg-name>
++   git checkout -b <pkg-name>-<new-version>
++   git cherry-pick $UPDATE_COMMIT
++   ```
++   If the cherry-pick has conflicts, resolve them — the intent is to land the same change cleanly on top of upstream master.
++4. Push the branch:
++   ```bash
++   git push git@github.com:mkg20001/nixpkgs.git <pkg-name>-<new-version>
++   ```
++   If the branch already exists on the remote (from a previous run), force-push with `--force-with-lease`.
++5. Return to the main tree but **keep the worktree** — do **not** remove it:
++   ```bash
++   cd /root/nixpkgs
++   ```
++
++Use the raw package name and new version for the branch name (e.g. `ollama-0.21.0`, `openclaw-2026.5.0`).
++
++Skip this step for packages that were **not** updated (i.e. already at latest version).
++
+ ## 5. Build every package in xzar.sh
+ 
+ Read `xzar.sh` and extract the list of attribute names passed to `nix-build -A`. As of writing that includes:
+@@ -217,6 +250,7 @@ When all packages build, summarise to the user:
+ - which packages were updated to newer versions (old → new),
+ - which packages were skipped for version updates and why (e.g. fork pin, already latest, update broke build),
+ - which patches you had to rebase,
+-- any package whose fix was non-trivial.
++- any package whose fix was non-trivial,
++- for each updated package: the worktree path (`/tmp/wt-<pkg-name>`), the branch name (`<pkg-name>-<version>`), and the remote it was pushed to (`git@github.com:mkg20001/nixpkgs`).
+ 
+ Then stop. Pushing and running `xzar.sh` for real is the user's call.
