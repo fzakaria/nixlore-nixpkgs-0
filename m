@@ -1,27 +1,66 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] losslesscut: init at 3.68.0
-Date: Sat, 23 May 2026 23:24:36 +0000
-Message-ID: <519226.rc3293615918@nixpkgs.nixlore.dev>
-In-Reply-To: <519226.rc3255895182@nixpkgs.nixlore.dev>
-References: <519226@nixpkgs.nixlore.dev> <519226.rc3255895182@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 03:32:10 +0000
+Message-ID: <519226.rc3293843244@nixpkgs.nixlore.dev>
+In-Reply-To: <519226.rc3255867411@nixpkgs.nixlore.dev>
+References: <519226@nixpkgs.nixlore.dev> <519226.rc3255867411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519226#discussion_r3293615918
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519226#discussion_r3293843244
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/losslesscut/disable-update-check.patch b/pkgs/by-name/lo/losslesscut/disable-update-check.patch
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+> @@ -0,0 +1,186 @@
 > [...]
-> +@@ -371,14 +370,6 @@ async function init() {
-> +     createWindow();
-> +     // will also updateMenu and set about panel options
-> +     await changeLanguage(language);
-> +-
-> +-    const enableUpdateCheck = configStore.get('enableUpdateCheck');
-> +-
-> +-    if (!disableNetworking && enableUpdateCheck && !isStoreBuild) {
+> +    inherit (finalAttrs) src missingHashes patches;
+> +    hash = "sha256-o0u9dAoo0sTEV+kjQg8TjRNAIcx8fqfk79HsDwAXriA=";
+> +  };
+> +
+> +  postConfigure = ''
+> +    cp -r ${electron.dist} electron-dist
+> +    chmod u+w -R electron-dist
+> +  '';
 
-also isStoreBuild will mean it doesn't show the Donate link. I have ambivalent feelings on removing the donate link. nixpkgs official guidance on such things does not exist. I'm sure upstream would love me to keep it. If I'm going to remove it I'd want to do so explicitly.
+```sh
+$ rg -C5 electron.dist pkgs/by-name/lo/losslesscut/
+pkgs/by-name/lo/losslesscut/package.nix
+48-    done
+49-  '';
+50-
+51-  env = {
+52-    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+53:    ELECTRON_OVERRIDE_DIST_PATH = electron.dist;
+54-    NODE_ENV = "production";
+55-  };
+56-
+57-  strictDeps = true;
+58-
+--
+124-    inherit (finalAttrs) src missingHashes patches;
+125-    hash = "sha256-o0u9dAoo0sTEV+kjQg8TjRNAIcx8fqfk79HsDwAXriA=";
+126-  };
+127-
+128-  postConfigure = ''
+129:    cp -r ${electron.dist} electron-dist
+130:    chmod u+w -R electron-dist
+131-  '';
+132-
+133-  buildPhase = ''
+134-    runHook preBuild
+135-
+136-    yarn build
+137-
+138-    yarn electron-builder \
+139-      --dir \
+140:      -c.electronDist=${electron.dist} \
+141-      -c.electronVersion=${electron.version}
+142-
+143-    runHook postBuild
+144-  '';
+145-
+```
+
+assuming this is what you meant (?): `electron.dist` (the nix expression) is used. `electron-dist` is not.
