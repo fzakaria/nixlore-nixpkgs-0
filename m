@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: 2.1.0 -> 2.1.2
-Date: Sun, 24 May 2026 21:56:15 +0000
-Message-ID: <523653.c4530071449@nixpkgs.nixlore.dev>
-In-Reply-To: <523653@nixpkgs.nixlore.dev>
-References: <523653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netboxPlugins.netbox-lifecycle: init at 1.1.9, python3Packages.pydriller: init at 2.9, netboxPlugins.netbox-config-backup: init at 2.2.2, netboxPlugins.netbox-lists: init at 4.0.4, netboxPlugins.netbox-security: init at 1.4.5
+Date: Sun, 24 May 2026 21:56:37 +0000
+Message-ID: <523753.c4530072209@nixpkgs.nixlore.dev>
+In-Reply-To: <523753@nixpkgs.nixlore.dev>
+References: <523753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523653#issuecomment-4530071449
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753#issuecomment-4530072209
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #523792
+netbox-lists does also work:
+https://github.com/user-attachments/assets/bc387be9-3131-4d96-9b76-bbee91b3dc56
