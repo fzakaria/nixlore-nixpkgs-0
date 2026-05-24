@@ -1,17 +1,15 @@
-From: "woile" <woile@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/llama-cpp: add multi-instance support
-Date: Wed, 20 May 2026 06:49:16 +0000
-Message-ID: <488117.c4495407708@nixpkgs.nixlore.dev>
-In-Reply-To: <488117@nixpkgs.nixlore.dev>
-References: <488117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mistral-common: 1.8.8 -> 1.10.0
+Date: Sun, 24 May 2026 14:13:16 +0000
+Message-ID: <488111.closed.1779631996@nixpkgs.nixlore.dev>
+In-Reply-To: <488111@nixpkgs.nixlore.dev>
+References: <488111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488117#issuecomment-4495407708
-X-GitHub-Login: woile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488111
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not use `GGML_BACKEND_DL` to support both AMD ROCm + NVIDIA CUDA?
-
-#518204
+Closed without merging.
