@@ -1,27 +1,24 @@
-From: "myypo" <myypo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-language-server: 0.24.0 -> 0.25.0
-Date: Sun, 24 May 2026 18:08:06 +0000
-Message-ID: <523700.c4529566686@nixpkgs.nixlore.dev>
-In-Reply-To: <523700@nixpkgs.nixlore.dev>
-References: <523700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] simdjson: 4.6.0 -> 4.6.4
+Date: Sun, 24 May 2026 18:09:17 +0000
+Message-ID: <523704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523700#issuecomment-4529566686
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #509080.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 523700`
-Commit: `dc7328331d80522a715f05a0c5f19bdca6a25a9a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- postgres-language-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/523704
+base-commit: 354c383d32a5854e9cf0aa993242265169bcc34f
