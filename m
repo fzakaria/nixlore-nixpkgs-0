@@ -1,15 +1,33 @@
-From: "vimlinuz" <vimlinuz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mdwatch: 0.2.2 -> 0.2.3
-Date: Sun, 24 May 2026 03:27:47 +0000
-Message-ID: <522937.c4527277452@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 03:32:24 +0000
+Message-ID: <522937.c4527285122@nixpkgs.nixlore.dev>
 In-Reply-To: <522937@nixpkgs.nixlore.dev>
 References: <522937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522937#issuecomment-4527277452
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522937#issuecomment-4527285122
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@vimlinuz wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: vimlinuz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: vimlinuz is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - x123
+
+:x: Pull Request could not be merged (#305350)
