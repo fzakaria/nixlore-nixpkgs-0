@@ -1,33 +1,33 @@
 From: "ArikRahman" <arik@tamu.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] Update default.nix
-Date: Sun, 24 May 2026 04:19:42 +0000
-Message-ID: <523533.patch.a574796c0a6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] Update default.nix
+Date: Sun, 24 May 2026 04:19:43 +0000
+Message-ID: <523533.patch.7c83a8c3effd@nixpkgs.nixlore.dev>
 In-Reply-To: <523533@nixpkgs.nixlore.dev>
 References: <523533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523533/commits/a574796c0a6c8b94411976250a8e58f829de5da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523533/commits/7c83a8c3effd86d4cce4faa8de8199f4518a1e46
 X-GitHub-Login: ArikRahman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/jank/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/compilers/jank/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/jank/default.nix b/pkgs/development/compilers/jank/default.nix
-index d5c39eae0caf..c7057db12773 100644
+index c7057db12773..208f3b435601 100644
 --- a/pkgs/development/compilers/jank/default.nix
 +++ b/pkgs/development/compilers/jank/default.nix
-@@ -113,9 +113,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+@@ -113,7 +113,9 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
  
    doCheck = true;
    checkPhase = ''
--    pushd compiler+runtime
--    ./build/jank-test
--    popd
-+      ./jank-test
+-      ./jank-test
++      pushd ..
++      ./build/jank-test
++      popd
    '';
  
    meta = with lib; {
