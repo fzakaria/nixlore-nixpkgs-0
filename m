@@ -1,42 +1,34 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] darwin.adv_cmds: fix build after 26.4 source release update
-Date: Sun, 24 May 2026 18:36:11 +0000
-Message-ID: <523715.patch.a11c6800090f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] darwin.AvailabilityVersions: 155 -> 157.2
+Date: Sun, 24 May 2026 18:36:12 +0000
+Message-ID: <523715.patch.0171ef3245b4@nixpkgs.nixlore.dev>
 In-Reply-To: <523715@nixpkgs.nixlore.dev>
 References: <523715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523715/commits/a11c6800090f2c29c52ef4dc849f18c34f731e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523715/commits/0171ef3245b4e8368a2678ad0586a50de94c7de2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5663b16973445e8f1c58057f55599b3c9882cbc7)
+https://github.com/apple-oss-distributions/AvailabilityVersions/compare/AvailabilityVersions-155...AvailabilityVersions-157.2
+(cherry picked from commit 63d7cdac01939aa8fd7dd5561a63b152dc2d63aa)
 ---
- pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/os-specific/darwin/sourceRelease/versions.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix
-index 3ded625c156b..3f0e13b38f2a 100644
---- a/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix
-@@ -14,7 +14,7 @@
- let
-   Libc = sourceRelease "Libc";
-   libplatform = sourceRelease "libplatform";
--  xnu = sourceRelease "xnu";
-+  xnu = sourceRelease "xnu"; # Can’t use xnuHeaders because adv_cmds is a transitive dependency of xnuHeaders.
- 
-   privateHeaders = stdenvNoCC.mkDerivation {
-     name = "adv_cmds-deps-private-headers";
-@@ -27,6 +27,9 @@ let
-       install -D -m644 -t "$out/include/System/sys" \
-         '${xnu}/bsd/sys/persona.h' \
-         '${xnu}/bsd/sys/proc.h'
-+
-+      install -D -m644 -t "$out/include/sys" \
-+        '${xnu}/bsd/sys/proc_private.h'
-     '';
-   };
- in
+diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
+index d51fffa33a75..0f3e475e2d53 100644
+--- a/pkgs/os-specific/darwin/sourceRelease/versions.json
++++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
+@@ -1,7 +1,7 @@
+ {
+   "AvailabilityVersions": {
+-    "hash": "sha256-WcRJx/dt4DdEZ+lQBGgLwRYv1zlSwyNeKUTtuKH1fzE=",
+-    "version": "155"
++    "hash": "sha256-v+ikUET6ByNEBRbPbl7ivqTJKJkZQDGG7Q20tIMt8pU=",
++    "version": "157.2"
+   },
+   "CarbonHeaders": {
+     "hash": "sha256-nIPXnLr21yVnpBhx9K5q3l/nPARA6JL/dED08MeyhP8=",
