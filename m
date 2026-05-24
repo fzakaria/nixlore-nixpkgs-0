@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metadata: fix build with ffmpeg 8.1
-Date: Sun, 24 May 2026 14:59:18 +0000
-Message-ID: <523282.c4529083475@nixpkgs.nixlore.dev>
-In-Reply-To: <523282@nixpkgs.nixlore.dev>
-References: <523282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manifold: 3.4.1 -> 3.5.0
+Date: Sun, 24 May 2026 14:59:26 +0000
+Message-ID: <523248.c4529083776@nixpkgs.nixlore.dev>
+In-Reply-To: <523248@nixpkgs.nixlore.dev>
+References: <523248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523282#issuecomment-4529083475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523248#issuecomment-4529083776
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Successfully created backport PR for `release-26.05`:
-- #523639
+- #523640
