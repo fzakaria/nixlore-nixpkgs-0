@@ -1,27 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Sun, 24 May 2026 20:01:19 +0000
-Message-ID: <453557.rc3295226369@nixpkgs.nixlore.dev>
-In-Reply-To: <453557.patch.ebc1d390ed9e@nixpkgs.nixlore.dev>
-References: <453557@nixpkgs.nixlore.dev> <453557.patch.ebc1d390ed9e@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 21:14:59 +0000
+Message-ID: <453557.rc3295313623@nixpkgs.nixlore.dev>
+In-Reply-To: <453557.rc3295223926@nixpkgs.nixlore.dev>
+References: <453557@nixpkgs.nixlore.dev> <453557.rc3295223926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r3295226369
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r3295313623
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/login-nosuid.nix b/nixos/tests/login-nosuid.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/nixos/modules/security/pwaccess.nix b/nixos/modules/security/pwaccess.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  };
+> +    systemd.sockets.pwupdd.wantedBy = lib.optional config.users.mutableUsers "sockets.target"; # immutable users do not need password updating
+> +    systemd.sockets.newidmapd.wantedBy = [ "sockets.target" ];
 > +
-> +  node.pkgsReadOnly = false;
+> +    environment.systemPackages = [ cfg.package ];
 > +
-> +  nodes.machine =
-> +    { pkgs, lib, ... }:
-> +    {
-> +      boot.kernelPackages = lib.mkIf latestKernel pkgs.linuxPackages_latest;
+> +    security.pam.services.pwupd-passwd = { };
+> +
+> +    # covered by account-utils via pwaccess socket-activated service
 
-Do we need to test multiple kernels here, by the way? I shouldn’t think it’d be very kernel‐dependent.
+Shadow gives `mount`/`umount`, which is independent of `account-utils` here. That is a whole mess of its own, especially in connection with fuse things, see e.g. https://github.com/NixOS/nixpkgs/pull/523349. As much as it pains me to say, i do not see a clear way of removing that any time soon, and as such a global toggle for `util-linux` suid bits likely makes little sense.
+
+Edit: Threw too much stuff together, context switches are hard. I somehow missed we were talking about shadow, sorry
