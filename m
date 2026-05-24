@@ -1,48 +1,71 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] netboxPlugins.netbox-lifecycle: init at 1.1.9, python3Packages.pydriller: init at 2.9, netboxPlugins.netbox-config-backup: init at 2.2.2, netboxPlugins.netbox-lists: init at 4.0.4, netboxPlugins.netbox-security: init at 1.4.5
-Date: Sun, 24 May 2026 20:21:05 +0000
-Message-ID: <523753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] netboxPlugins.netbox-lifecycle: init at 1.1.9
+Date: Sun, 24 May 2026 20:21:06 +0000
+Message-ID: <523753.patch.65a27d720a46@nixpkgs.nixlore.dev>
+In-Reply-To: <523753@nixpkgs.nixlore.dev>
+References: <523753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523753/commits/65a27d720a467977ea25c39f89c8106220299a47
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523753
-base-commit: 43fb1ea56ff94844bca19a5c198281c20d79ea0f
+ .../plugins/netbox-lifecycle/package.nix      | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox_4_5/plugins/netbox-lifecycle/package.nix
+
+diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-lifecycle/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-lifecycle/package.nix
+new file mode 100644
+index 000000000000..e23fdd81a696
+--- /dev/null
++++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-lifecycle/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  netbox,
++  pytestCheckHook,
++  python,
++  django-polymorphic,
++}:
++
++buildPythonPackage rec {
++  pname = "netbox-lifecycle";
++  version = "1.1.9";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "DanSheps";
++    repo = "netbox-lifecycle";
++    tag = "v${version}";
++    hash = "sha256-iCBlwhaf6IFdni7FQyRPtRJVwt04w0Jc4R0CeQlIWCY=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ netbox ];
++
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++
++  pythonImportsCheck = [ "netbox_lifecycle" ];
++
++  dependencies = [ django-polymorphic ];
++
++  meta = {
++    description = "NetBox plugin for managing Hardware EOL/EOS, and Support Contracts";
++    homepage = "https://github.com/DanSheps/netbox-lifecycle";
++    changelog = "https://github.com/DanSheps/netbox-lifecycle/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ felbinger ];
++  };
++}
