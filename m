@@ -1,36 +1,24 @@
-From: "twoneis" <git@chpu.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osmium: 0.0.19-alpha -> 0.0.26-alpha
-Date: Sun, 24 May 2026 14:21:45 +0000
-Message-ID: <523626.patch.d345fce5e1d9@nixpkgs.nixlore.dev>
-In-Reply-To: <523626@nixpkgs.nixlore.dev>
-References: <523626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 150.0.3-1 -> 151.0.1-2
+Date: Sun, 24 May 2026 14:23:22 +0000
+Message-ID: <523627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523626/commits/d345fce5e1d9ef17ef35391ae73be2ab160c11ac
-X-GitHub-Login: twoneis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523627
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osmium/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #522154.
 
-diff --git a/pkgs/by-name/os/osmium/package.nix b/pkgs/by-name/os/osmium/package.nix
-index f089ea9b23b8..e65514e26170 100644
---- a/pkgs/by-name/os/osmium/package.nix
-+++ b/pkgs/by-name/os/osmium/package.nix
-@@ -32,11 +32,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "osmium";
--  version = "0.0.19-alpha";
-+  version = "0.0.26-alpha";
- 
-   src = fetchurl {
-     url = "https://updater.osmium.chat/Osmium-${version}-x64.tar.gz";
--    hash = "sha256-Qwh6K2QlJJapqR0BkaA0LvwLEsqktnLzOnyJg+7sMFo=";
-+    hash = "sha256-6hsXZ9ykM7x4RNqixolK3/C9K0OBjMuUNIWYjjj8uCs=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523627
+base-commit: 536d595431d414413cce082d2a59bcac4eb798d3
