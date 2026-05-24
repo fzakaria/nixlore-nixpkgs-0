@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] texlive: merge withDocs, tlDeps updates and remove texlive.combine from the documentation
-Date: Sun, 24 May 2026 20:37:42 +0000
-Message-ID: <523350.c4529899050@nixpkgs.nixlore.dev>
-In-Reply-To: <523350@nixpkgs.nixlore.dev>
-References: <523350@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.displayManager.gdm: GDM shows black screen after updating to 50.0
+Date: Sun, 24 May 2026 21:06:13 +0000
+Message-ID: <523332.c4529960976@nixpkgs.nixlore.dev>
+In-Reply-To: <523332@nixpkgs.nixlore.dev>
+References: <523332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523350#issuecomment-4529899050
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523332#issuecomment-4529960976
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everybody! Now 6 months to do the rest of the work...
+I think @nekowinston said the fix for this is in transit?
