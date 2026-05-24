@@ -1,48 +1,84 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] j2cli: drop
-Date: Sun, 24 May 2026 17:20:08 +0000
-Message-ID: <523688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yadm: remove j2cli
+Date: Sun, 24 May 2026 17:20:09 +0000
+Message-ID: <523688.patch.d0607e86fb5a@nixpkgs.nixlore.dev>
+In-Reply-To: <523688@nixpkgs.nixlore.dev>
+References: <523688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523688/commits/d0607e86fb5a570433fdb0e12f8473659849e919
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523688
-base-commit: d4515b58d7089b2e5d84adb424604a0f578dae16
+ pkgs/by-name/ya/yadm/package.nix        | 7 +------
+ pkgs/by-name/ya/yadmMinimal/package.nix | 1 -
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yadm/package.nix b/pkgs/by-name/ya/yadm/package.nix
+index 09a35130fb86..0cd7e549a370 100644
+--- a/pkgs/by-name/ya/yadm/package.nix
++++ b/pkgs/by-name/ya/yadm/package.nix
+@@ -18,7 +18,6 @@
+   */
+   # git-crypt,
+   # transcrypt,
+-  j2cli,
+   esh,
+   gnupg,
+   coreutils,
+@@ -30,7 +29,6 @@
+   # Templates:
+   withAwk ? true,
+   withEsh ? true,
+-  withJ2 ? true,
+ 
+   # Encryption:
+   withGpg ? true,
+@@ -86,7 +84,6 @@ resholve.mkDerivation (finalAttrs: {
+       ++ lib.optional withGpg gnupg
+       ++ lib.optional withOpenssl openssl
+       ++ lib.optional withAwk gawk
+-      ++ lib.optional withJ2 j2cli
+       ++ lib.optional withEsh esh
+       ++ lib.optional withTar gnutar;
+       fake = {
+@@ -100,7 +97,6 @@ resholve.mkDerivation (finalAttrs: {
+         # see head comment
+         # "$GIT_CRYPT_PROGRAM" = [ "git-crypt" ];
+         # "$TRANSCRYPT_PROGRAM" = [ "transcrypt" ];
+-        "$J2CLI_PROGRAM" = lib.optional withJ2 "j2";
+         "$ESH_PROGRAM" = lib.optional withEsh "esh";
+         # not in nixpkgs (yet)
+         # "$ENVTPL_PROGRAM" = [ "envtpl" ];
+@@ -117,7 +113,7 @@ resholve.mkDerivation (finalAttrs: {
+         "$GPG_PROGRAM" = !withGpg;
+         "$OPENSSL_PROGRAM" = !withOpenssl;
+         "$AWK_PROGRAM" = !withAwk;
+-        "$J2CLI_PROGRAM" = !withJ2;
++        "$J2CLI_PROGRAM" = true;
+         "$ESH_PROGRAM" = !withEsh;
+ 
+         # not in nixpkgs
+@@ -129,7 +125,6 @@ resholve.mkDerivation (finalAttrs: {
+               with properly in binlore and/or resholve.
+       */
+       execer = [
+-        "cannot:${j2cli}/bin/j2"
+         "cannot:${esh}/bin/esh"
+         "cannot:${git}/bin/git"
+         "cannot:${gnupg}/bin/gpg"
+diff --git a/pkgs/by-name/ya/yadmMinimal/package.nix b/pkgs/by-name/ya/yadmMinimal/package.nix
+index 7554c12469d1..8e212ac9722d 100644
+--- a/pkgs/by-name/ya/yadmMinimal/package.nix
++++ b/pkgs/by-name/ya/yadmMinimal/package.nix
+@@ -4,7 +4,6 @@
+ yadm.override {
+   withAwk = false;
+   withEsh = false;
+-  withJ2 = false;
+   withGpg = false;
+   withOpenssl = false;
+ }
