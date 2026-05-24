@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] goperf: 0-unstable-2026-04-09 -> 0-unstable-2026-05-12
-Date: Sun, 24 May 2026 15:08:28 +0000
-Message-ID: <523643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goperf: 0-unstable-2026-04-09 -> 0-unstable-2026-05-12
+Date: Sun, 24 May 2026 15:08:29 +0000
+Message-ID: <523643.patch.9c1ff69fc2ce@nixpkgs.nixlore.dev>
+In-Reply-To: <523643@nixpkgs.nixlore.dev>
+References: <523643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523643/commits/9c1ff69fc2ceb4aa4ac731324f8196b21297e11d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #522398.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1e61ab15a6424f6dcbfa86ce584099a03ac5ac9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523643
-base-commit: ef218436892ac80f9537831a5e65d81d062c6115
+ pkgs/by-name/go/goperf/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/goperf/package.nix b/pkgs/by-name/go/goperf/package.nix
+index 0953b98791b9..72e33364d2c9 100644
+--- a/pkgs/by-name/go/goperf/package.nix
++++ b/pkgs/by-name/go/goperf/package.nix
+@@ -9,15 +9,15 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "goperf";
+-  version = "0-unstable-2026-04-09";
++  version = "0-unstable-2026-05-12";
+ 
+   src = fetchgit {
+     url = "https://go.googlesource.com/perf";
+-    rev = "8e83ce0f7b1c6c5d6eab4763f10b9322cbe4cecb";
+-    hash = "sha256-JIR+ytMsZaiQ5w4vTmLG4JHg6tz3/sAs24C3m5//hy4=";
++    rev = "3cf34090a3db6bb64df2259e30021db7ff5d9595";
++    hash = "sha256-2dz8GCzmyS8LkN1zzyCO8cn/NBKmPhIqFRfILc9/lVo=";
+   };
+ 
+-  vendorHash = "sha256-5WnH49NE1OUaTFuan3DZYhm0uJxIf7i5pgXK1PuqhA0=";
++  vendorHash = "sha256-H9aP7PGzq5gmFvlYrkrOFfqCSdlpoQkIkTwKMgwr2hs=";
+ 
+   passthru.updateScript = writeShellScript "update-goperf" ''
+     export UPDATE_NIX_ATTR_PATH=goperf
