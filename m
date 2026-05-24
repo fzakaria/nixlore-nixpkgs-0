@@ -1,15 +1,24 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue displaying the icons from cosmic-icons with standalone use of cosmic-greeter
-Date: Sun, 24 May 2026 13:34:12 +0000
-Message-ID: <523617.c4528888841@nixpkgs.nixlore.dev>
-In-Reply-To: <523617@nixpkgs.nixlore.dev>
-References: <523617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] netease-cloud-music-gtk: 2.5.2 -> 2.5.3
+Date: Sun, 24 May 2026 13:40:50 +0000
+Message-ID: <523618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523617#issuecomment-4528888841
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523618
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably needs a reiteration of `libcosmicAppHook`.
+Bot-based backport to `release-26.05`, triggered by a label in #521409.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523618
+base-commit: 705e9929918b43bd7b715dc0a878ac870449bb03
