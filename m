@@ -1,47 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.10.2 -> 4.16.0
-Date: Sun, 24 May 2026 18:31:31 +0000
-Message-ID: <514199.c4529619493@nixpkgs.nixlore.dev>
+Date: Sun, 24 May 2026 18:38:46 +0000
+Message-ID: <514199.r4353251726@nixpkgs.nixlore.dev>
 In-Reply-To: <514199@nixpkgs.nixlore.dev>
 References: <514199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514199#issuecomment-4529619493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514199#pullrequestreview-4353251726
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 514199`
-Commit: `fd8f24d2b71527eaae4d4d16efc480fe959a63ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- ark-pixel-font
-- connect-box
-- gh-cherry-pick
-- ha-mcp
-- mcp-nixos
-- oterm
-- past-time
-- prefect (python313Packages.prefect)
-- python313Packages.connect-box3
-- python313Packages.cyclopts
-- python313Packages.fast-simplification
-- python313Packages.fastmcp
-- python313Packages.gstools
-- python313Packages.pykrige
-- python313Packages.pyvista
-- python314Packages.connect-box3
-- python314Packages.cyclopts
-- python314Packages.fast-simplification
-- python314Packages.gstools
-- python314Packages.pykrige
-- python314Packages.pyvista
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
