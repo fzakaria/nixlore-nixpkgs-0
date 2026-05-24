@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.triton: 3.6.0 -> 3.7.0; python3Packages.torch: 2.11.0 -> 2.12.0
-Date: Sun, 24 May 2026 20:59:23 +0000
-Message-ID: <519925.c4529945788@nixpkgs.nixlore.dev>
-In-Reply-To: <519925@nixpkgs.nixlore.dev>
-References: <519925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva1,libva1-minimal: drop
+Date: Sun, 24 May 2026 21:59:11 +0000
+Message-ID: <519971.merged.1779659951@nixpkgs.nixlore.dev>
+In-Reply-To: <519971@nixpkgs.nixlore.dev>
+References: <519971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#issuecomment-4529945788
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519971
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ROCm needs some work :c
-
-New deps rocprofiler-sdk and amdsmi to add to the rocmtoolkit join, and a gnarly OMP symbol conflict with something librocprofiler-sdk.so exports that I'm not yet sure what to do about.
+Merged into master as a1faaa0cba2b2271cf20902d4cebc2454fe3bd30.
