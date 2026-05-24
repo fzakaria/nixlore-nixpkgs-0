@@ -1,110 +1,54 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/85] ollama: fix interactive launch
-Date: Sun, 24 May 2026 16:40:26 +0000
-Message-ID: <523674.patch.9e597fac7ef8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/85] ci: xzar install, upload to xzar
+Date: Sun, 24 May 2026 16:40:27 +0000
+Message-ID: <523674.patch.873b65794e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <523674@nixpkgs.nixlore.dev>
 References: <523674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/9e597fac7ef86d42f3f546430c33a3c772236c63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/873b65794e9ccd664b4d7eca8b13702c8d781b2b
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ol/ollama/interactive-launch-fix.patch    | 72 +++++++++++++++++++
- pkgs/by-name/ol/ollama/package.nix            |  1 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/ol/ollama/interactive-launch-fix.patch
+ .gitlab-ci.yml  |  2 ++
+ xzar-install.sh | 15 +++++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 xzar-install.sh
 
-diff --git a/pkgs/by-name/ol/ollama/interactive-launch-fix.patch b/pkgs/by-name/ol/ollama/interactive-launch-fix.patch
+diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
+index 6de5da596bbc..6b713a227045 100644
+--- a/.gitlab-ci.yml
++++ b/.gitlab-ci.yml
+@@ -3,6 +3,8 @@ build:
+   - nix
+   script:
+     - bash build.sh
++    - bash xzar-install.sh
++    - bash xzar.sh
+   stage: build
+   artifacts:
+     paths:
+diff --git a/xzar-install.sh b/xzar-install.sh
 new file mode 100644
-index 000000000000..280d3b3d6ca1
+index 000000000000..29f25d8dc526
 --- /dev/null
-+++ b/pkgs/by-name/ol/ollama/interactive-launch-fix.patch
-@@ -0,0 +1,72 @@
-+From e1a18fe294f6f088641edd69b54804e8d842903d Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
-+Date: Tue, 24 Mar 2026 12:03:05 +0100
-+Subject: [PATCH] launch: skip interactive model picker in non-interactive
-+ auto-approve mode
++++ b/xzar-install.sh
+@@ -0,0 +1,15 @@
++#!/usr/bin/env bash
 +
-+When --yes --config --model are all provided, the launcher would still
-+try to show the interactive model picker because --config sets
-+ForceConfigure unconditionally. Now both launchSingleIntegration and
-+launchEditorIntegration check for auto-approve policy with a model
-+already resolved and skip the picker, using ensureModelsReady directly.
++set -euo pipefail
 +
-+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
-+---
-+ cmd/launch/launch.go | 32 ++++++++++++++++++++++++--------
-+ 1 file changed, 24 insertions(+), 8 deletions(-)
++nix-shell -p rustc cargo gcc pkg-config openssl --run "cargo install --git https://github.com/mkg20001/xzar xzar-client --bin xzar"
++~/.cargo/bin/xzar config add-server planai https://xzar.plan.ai "$XZAR_TOKEN"
 +
-+diff --git a/cmd/launch/launch.go b/cmd/launch/launch.go
-+index 0734bf31..b563826c 100644
-+--- a/cmd/launch/launch.go
-++++ b/cmd/launch/launch.go
-+@@ -458,11 +458,19 @@ func (c *launcherClient) launchSingleIntegration(ctx context.Context, name strin
-+ 	}
-+ 
-+ 	if needsConfigure {
-+-		selected, err := c.selectSingleModelWithSelector(ctx, fmt.Sprintf("Select model for %s:", runner), target, DefaultSingleSelector)
-+-		if err != nil {
-+-			return err
-++		if c.policy.Confirm == LaunchConfirmAutoApprove && target != "" {
-++			// Non-interactive auto-approve with a model already specified:
-++			// skip the interactive picker and use the target directly.
-++			if err := c.ensureModelsReady(ctx, []string{target}); err != nil {
-++				return err
-++			}
-++		} else {
-++			selected, err := c.selectSingleModelWithSelector(ctx, fmt.Sprintf("Select model for %s:", runner), target, DefaultSingleSelector)
-++			if err != nil {
-++				return err
-++			}
-++			target = selected
-+ 		}
-+-		target = selected
-+ 	} else if err := c.ensureModelsReady(ctx, []string{target}); err != nil {
-+ 		return err
-+ 	}
-+@@ -484,11 +492,19 @@ func (c *launcherClient) launchEditorIntegration(ctx context.Context, name strin
-+ 	models, needsConfigure := c.resolveEditorLaunchModels(ctx, saved, req)
-+ 
-+ 	if needsConfigure {
-+-		selected, err := c.selectMultiModelsForIntegration(ctx, runner, models)
-+-		if err != nil {
-+-			return err
-++		if c.policy.Confirm == LaunchConfirmAutoApprove && len(models) > 0 {
-++			// Non-interactive auto-approve with models already resolved:
-++			// skip the interactive picker and use the resolved models directly.
-++			if err := c.ensureModelsReady(ctx, models); err != nil {
-++				return err
-++			}
-++		} else {
-++			selected, err := c.selectMultiModelsForIntegration(ctx, runner, models)
-++			if err != nil {
-++				return err
-++			}
-++			models = selected
-+ 		}
-+-		models = selected
-+ 	} else if err := c.ensureModelsReady(ctx, models); err != nil {
-+ 		return err
-+ 	}
-+-- 
-+2.53.0
++cp -L /etc/nix/nix.conf /etc/nix/nix.conf.
++rm /etc/nix/nix.conf
++mv /etc/nix/nix.conf. /etc/nix/nix.conf
 +
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 9aedee3abb14..ad2af1ccce96 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -145,6 +145,7 @@ goBuild (finalAttrs: {
- 
-   patches = [
-     ./ollama-no-openclaw-daemon.patch
-+    ./interactive-launch-fix.patch
-   ];
- 
-   src = fetchFromGitHub {
++echo "substituters = https://cache.nixos.org/ https://xzar.plan.ai" | tee -a /etc/nix/nix.conf
++echo "trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= xzar.plan.ai:KUE66pjr6UX5HHCn9kedN1DJ2J5nSlBrKmE7tUjXewE=" | tee -a /etc/nix/nix.conf
++
++systemctl restart nix-daemon
