@@ -1,27 +1,23 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nacno-toporiame" <nacno-toporiame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth-devel: 1.19.23 -> 1.19.24
-Date: Sun, 24 May 2026 21:33:55 +0000
-Message-ID: <523765.c4530019978@nixpkgs.nixlore.dev>
-In-Reply-To: <523765@nixpkgs.nixlore.dev>
-References: <523765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
+Date: Sun, 24 May 2026 21:35:50 +0000
+Message-ID: <523729.rc3295336510@nixpkgs.nixlore.dev>
+In-Reply-To: <523729.rc3295263340@nixpkgs.nixlore.dev>
+References: <523729@nixpkgs.nixlore.dev> <523729.rc3295263340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523765#issuecomment-4530019978
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#discussion_r3295336510
+X-GitHub-Login: nacno-toporiame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+> @@ -32,6 +32,20 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+>    )
+>    ```
+>  
+> +- To exclude a package from a collection, use
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523765`
-Commit: `2378e087dc636ac4329fec1f42680d07df7cd759`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wesnoth-devel
+I will need some sleep and come back to document this approach tomorrow.
+Maybe I'll understand why only the first one of the duplicates ends up in the resulting derivation (I have yet to find the spot in the code which guarantees this.)
