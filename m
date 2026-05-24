@@ -1,28 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: supported structuredAttrs with subPackages
-Date: Sun, 24 May 2026 18:56:12 +0000
-Message-ID: <519903.rc3295149849@nixpkgs.nixlore.dev>
-In-Reply-To: <519903.rc3293556164@nixpkgs.nixlore.dev>
-References: <519903@nixpkgs.nixlore.dev> <519903.rc3293556164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.triton: 3.6.0 -> 3.7.0; python3Packages.torch: 2.11.0 -> 2.12.0
+Date: Sun, 24 May 2026 20:59:23 +0000
+Message-ID: <519925.c4529945788@nixpkgs.nixlore.dev>
+In-Reply-To: <519925@nixpkgs.nixlore.dev>
+References: <519925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519903#discussion_r3295149849
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#issuecomment-4529945788
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -320,10 +320,15 @@ lib.extendMkDerivation {
-> [...]
-> +
-> +                # Support strucuredAttrs, they are not space seperated
-> +                local -a subPackagesArray
-> +                concatTo subPackagesArray subPackages
-> +
-> +                # Outputs each element prefixed with './' if the array is not empty
-> +                if [[ ''${#subPackagesArray[@]} -gt 0 ]]; then
-> +                  echo "''${subPackagesArray[*]/#/./}"
+ROCm needs some work :c
 
-I am told by a Gopher I know that spaces are not allowed anyways. 
-https://go.dev/ref/mod#go-mod-file-ident
+New deps rocprofiler-sdk and amdsmi to add to the rocmtoolkit join, and a gnarly OMP symbol conflict with something librocprofiler-sdk.so exports that I'm not yet sure what to do about.
