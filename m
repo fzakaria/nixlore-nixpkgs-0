@@ -1,36 +1,34 @@
 From: "Fabio Batista" <fabio@atelie.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add fabiob
-Date: Sun, 24 May 2026 22:16:36 +0000
-Message-ID: <523794.patch.314caac6bd37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jetbrains-toolbox: add maintainer fabiob
+Date: Sun, 24 May 2026 22:16:37 +0000
+Message-ID: <523794.patch.e15c9e3344c5@nixpkgs.nixlore.dev>
 In-Reply-To: <523794@nixpkgs.nixlore.dev>
 References: <523794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523794/commits/314caac6bd378c84a1ff3d37161b616616f5369c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523794/commits/e15c9e3344c53c3b6a4b9d132f6d8e200f5c3321
 X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/je/jetbrains-toolbox/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d76df1c0daa5..4e0d3e6d6fe7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8669,6 +8669,13 @@
-     githubId = 88741530;
-     name = "Fabian Rigoll";
-   };
-+  fabiob = {
-+    email = "fabio@atelie.dev.br";
-+    github = "fabiob";
-+    githubId = 140875;
-+    name = "Fábio Batista";
-+    keys = [ { fingerprint = "D2D8 69D8 5EEC 30AD D327  B4A5 6CD5 5257 DB01 8B72"; } ];
-+  };
-   fallenbagel = {
-     name = "fallenbagel";
-     github = "fallenbagel";
+diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+index e883a994d56c..171ec283590d 100644
+--- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
++++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+@@ -19,7 +19,10 @@ let
+     homepage = "https://www.jetbrains.com/toolbox-app";
+     license = lib.licenses.unfree;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ ners ];
++    maintainers = with lib.maintainers; [
++      ners
++      fabiob
++    ];
+     platforms = [
+       "aarch64-linux"
+       "aarch64-darwin"
