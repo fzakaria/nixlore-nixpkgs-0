@@ -1,48 +1,52 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github: Add release-26.05 CI config
-Date: Sun, 24 May 2026 12:52:27 +0000
-Message-ID: <523610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github: Add release-26.05 CI config
+Date: Sun, 24 May 2026 12:52:28 +0000
+Message-ID: <523610.patch.41a5348c155a@nixpkgs.nixlore.dev>
+In-Reply-To: <523610@nixpkgs.nixlore.dev>
+References: <523610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523610/commits/41a5348c155a7a521ef782716317d9481a98908e
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523610
-base-commit: 6dce29a1d5bafbe5f8aaff0aa5e9dc2b65ca73a8
+ .github/labeler-no-sync.yml              | 11 +++++++++++
+ .github/workflows/periodic-merge-24h.yml |  2 +-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
+index 6bdfd28328a3..77d09a0ef8c0 100644
+--- a/.github/labeler-no-sync.yml
++++ b/.github/labeler-no-sync.yml
+@@ -33,4 +33,15 @@
+               - maintainers/github-teams.json
+       - base-branch: ['master']
+ 
++"backport release-26.05":
++  - all:
++      - changed-files:
++          - any-glob-to-any-file:
++              - .github/actions/**/*
++              - .github/workflows/*
++              - .github/labeler*.yml
++              - ci/**/*.*
++              - maintainers/github-teams.json
++      - base-branch: ['master']
++
+ # keep-sorted end
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index 696089df9bc2..0455c9f5a5e1 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -35,7 +35,7 @@ jobs:
+             into: staging-next-25.11
+           - from: staging-next-25.11
+             into: staging-25.11
+-          - from: master
++          - from: release-26.05
+             into: staging-next-26.05
+           - from: staging-next-26.05
+             into: staging-26.05
