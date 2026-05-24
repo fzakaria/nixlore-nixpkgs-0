@@ -1,47 +1,79 @@
 From: "Admin" <admin@plan.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/85] rebase-nixpkgs: add auto-update step and use gh CLI
-Date: Sun, 24 May 2026 16:40:56 +0000
-Message-ID: <523674.patch.1ec71fc97def@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/85] ollama: 0.20.4 -> 0.20.5
+Date: Sun, 24 May 2026 16:40:57 +0000
+Message-ID: <523674.patch.1efba2b39786@nixpkgs.nixlore.dev>
 In-Reply-To: <523674@nixpkgs.nixlore.dev>
 References: <523674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/1ec71fc97def28cf1e61759f38f126be1230193d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523674/commits/1efba2b39786f61661085d43ff1f7fe8c76b0a92
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add step 4 to check and update packages to latest upstream versions
-before building. Switch GitHub API calls from curl to gh CLI.
-
 Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
 ---
- .claude/skills/rebase-nixpkgs/SKILL.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../ol/ollama/interactive-launch-fix.patch    | 19 +++----------------
+ pkgs/by-name/ol/ollama/package.nix            |  2 ++
+ 2 files changed, 5 insertions(+), 16 deletions(-)
 
-diff --git a/.claude/skills/rebase-nixpkgs/SKILL.md b/.claude/skills/rebase-nixpkgs/SKILL.md
-index 89de4110e5b5..a9ee95cdc005 100644
---- a/.claude/skills/rebase-nixpkgs/SKILL.md
-+++ b/.claude/skills/rebase-nixpkgs/SKILL.md
-@@ -63,16 +63,16 @@ Read the package's nix expression and find its `fetchFromGitHub` (or equivalent)
- 
- ### 4.2 Find the latest release version
- 
--Use the GitHub API to find the latest release tag:
-+Use the `gh` CLI to find the latest release tag:
- 
- ```bash
--curl -sL "https://api.github.com/repos/<owner>/<repo>/releases/latest" | jq -r '.tag_name'
-+gh release view --repo <owner>/<repo> --json tagName -q '.tagName'
- ```
- 
--If the repo doesn't use GitHub Releases (the above returns `null`), fall back to the latest tag:
-+If the repo doesn't use GitHub Releases (the above errors), fall back to the latest tag:
- 
- ```bash
--curl -sL "https://api.github.com/repos/<owner>/<repo>/tags?per_page=1" | jq -r '.[0].name'
-+gh api repos/<owner>/<repo>/tags --jq '.[0].name'
- ```
- 
- Strip the leading `v` prefix if the nix expression's `version` field doesn't include one (most don't).
+diff --git a/pkgs/by-name/ol/ollama/interactive-launch-fix.patch b/pkgs/by-name/ol/ollama/interactive-launch-fix.patch
+index e04e57e857c2..5af85e1c8a26 100644
+--- a/pkgs/by-name/ol/ollama/interactive-launch-fix.patch
++++ b/pkgs/by-name/ol/ollama/interactive-launch-fix.patch
+@@ -1,15 +1,5 @@
+-From 42337e6c3b794b4b212a0a924856d116fab33a42 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
+-Date: Sun, 5 Apr 2026 01:29:56 +0200
+-Subject: [PATCH] bla
+-
+----
+- cmd/launch/launch.go      |  32 +++++++++---
+- cmd/launch/launch_test.go | 106 ++++++++++++++++++++++++++++++++++++++
+- 2 files changed, 130 insertions(+), 8 deletions(-)
+-
+ diff --git a/cmd/launch/launch.go b/cmd/launch/launch.go
+-index a44569ad..f6865a4f 100644
++index dd65466..994dc3a 100644
+ --- a/cmd/launch/launch.go
+ +++ b/cmd/launch/launch.go
+ @@ -459,11 +459,19 @@ func (c *launcherClient) launchSingleIntegration(ctx context.Context, name strin
+@@ -61,7 +51,7 @@ index a44569ad..f6865a4f 100644
+  		if err := c.ensureModelsReady(ctx, models[:1]); err != nil {
+  			return err
+ diff --git a/cmd/launch/launch_test.go b/cmd/launch/launch_test.go
+-index 98c64cf9..1b370460 100644
++index a9bd53c..ca2de6f 100644
+ --- a/cmd/launch/launch_test.go
+ +++ b/cmd/launch/launch_test.go
+ @@ -1966,6 +1966,112 @@ func TestLaunchIntegration_HeadlessSelectorFlowFailsWithoutPrompt(t *testing.T)
+@@ -86,7 +76,7 @@ index 98c64cf9..1b370460 100644
+ +		return nil, nil
+ +	}
+ +
+-+	DefaultConfirmPrompt = func(prompt string) (bool, error) {
+++	DefaultConfirmPrompt = func(prompt string, options ConfirmOptions) (bool, error) {
+ +		return true, nil
+ +	}
+ +
+@@ -177,6 +167,3 @@ index 98c64cf9..1b370460 100644
+  type apiShowRequest struct {
+  	Model string `json:"model"`
+  }
+--- 
+-2.53.0
+-
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index ad2af1ccce96..e5e8aedf9cba 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -285,6 +285,8 @@ goBuild (finalAttrs: {
+       skippedTests = [
+         "TestPushHandler/unauthorized_push" # Writes to $HOME, see https://github.com/ollama/ollama/pull/12307#pullrequestreview-3249128660
+         "TestPiRun_InstallAndWebSearchLifecycle" # Requires network access to install npm packages
++        "TestOpenclawRun_ChannelSetupHappensBeforeGatewayRestart" # Uses hardcoded /bin/mkdir and /bin/cat
++        "TestOpenclawChannelSetupPreflight" # Uses hardcoded /bin/mkdir and /bin/cat
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
