@@ -1,79 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libleidenalg: 0.12.0 -> 0.13.0
-Date: Sun, 24 May 2026 20:17:56 +0000
-Message-ID: <523746.c4529854529@nixpkgs.nixlore.dev>
-In-Reply-To: <523746@nixpkgs.nixlore.dev>
-References: <523746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.dissect-hypervisor: disable failing test
+Date: Sun, 24 May 2026 20:18:21 +0000
+Message-ID: <523752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523746#issuecomment-4529854529
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523752
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 523746`
-Commit: `f0159ae36cddab2bc4bc851faec64dbe10615dae`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- python313Packages.leidenalg
-- python313Packages.textnets
-- python314Packages.leidenalg
-
-  :white_check_mark: 1 package built:
-
-- libleidenalg
-
----
-
-python313Packages.leidenalg
-<pre>        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        msg=&quot;After optimising partition (max_comm_size=10) failed to find different components with CPMVertexPartition(resolution_parameter=0)&quot;)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Lists differ: [100] != [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
-
-First differing element 0:
-100
-10
-
-Second list contains 9 additional elements.
-First extra element 1:
-10
-
-- [100]
-+ [10, 10, 10, 10, 10, 10, 10, 10, 10, 10] : After optimising partition (max_comm_size=10) failed to find different components with CPMVertexPartition(resolution_parameter=0)
-
-----------------------------------------------------------------------
-Ran 686 tests in 0.620s
-
-FAILED (failures=4, skipped=28)</pre>
-
-python314Packages.leidenalg
-<pre>First differing element 0:
-100
-17
-
-Second list contains 5 additional elements.
-First extra element 1:
-17
-
-- [100]
-+ [17, 17, 17, 17, 17, 15] : CPMVertexPartition(resolution_parameter=0.5) of complete graph after merge nodes (max_comm_size=17) incorrect.
-
-======================================================================
-FAIL: test_move_nodes_with_max_comm_size (tests.test_Optimiser.OptimiserTest.test_move_nodes_with_max_comm_size)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File &quot;/build/source/tests/test_Optimiser.py&quot;, line 25, in test_move_nodes_with_max_comm_size
-    self.assertListEqual(
-    ~~~~~~~~~~~~~~~~~~~~^
-        partition.sizes(), [17, 17, 17, 17, 17, 15],
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/523752
+base-commit: d17bdfaa4e018a8614181decef1087478f4bc0a8
