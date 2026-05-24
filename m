@@ -1,48 +1,52 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invidious: unpin crystal version
-Date: Sun, 24 May 2026 17:31:13 +0000
-Message-ID: <523693.patch.85ff4f4eb15d@nixpkgs.nixlore.dev>
-In-Reply-To: <523693@nixpkgs.nixlore.dev>
-References: <523693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: boot.initrd.luks.devices.<name>: add skipIfMissing option
+Date: Sun, 24 May 2026 17:34:28 +0000
+Message-ID: <523694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523693/commits/85ff4f4eb15d0301e5d43da6fbdae0df2531f545
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523694
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/invidious/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Add option to kkip optional/removable LUKS devices that are absent at boot instead of aborting.
 
-diff --git a/pkgs/by-name/in/invidious/package.nix b/pkgs/by-name/in/invidious/package.nix
-index af7b702691ea..e32b5816a5e9 100644
---- a/pkgs/by-name/in/invidious/package.nix
-+++ b/pkgs/by-name/in/invidious/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   callPackage,
--  crystal_1_16,
-+  crystal,
-   fetchFromGitHub,
-   librsvg,
-   pkg-config,
-@@ -27,7 +27,6 @@
- let
-   # normally video.js is downloaded at build time
-   videojs = callPackage ./videojs.nix { inherit versions; };
--  crystal = crystal_1_16;
- in
- crystal.buildCrystalPackage rec {
-   pname = "invidious";
-@@ -69,7 +68,7 @@ crystal.buildCrystalPackage rec {
- 
-       # Patch the assets and locales paths to be absolute
-       substituteInPlace src/invidious.cr \
--          --replace-fail 'public_folder "assets"' 'public_folder "${placeholder "out"}/share/invidious/assets"'
-+          --replace-fail 'StaticAssetsHandler.new("assets"' 'StaticAssetsHandler.new("${placeholder "out"}/share/invidious/assets"'
-       substituteInPlace src/invidious/helpers/i18n.cr \
-           --replace-fail 'File.read("locales/' 'File.read("${placeholder "out"}/share/invidious/locales/'
- 
+This adds a per-device `skipIfMissing` option (default `false`) that replaces the fatal `die` with a warning when the device or its detached header is not found after the wait period.
+
+I personally have a server with two LUKS devices and ontop an btrfs raid1, the raid1 is mounted so if one is missing it still can go on, but when i needed it, i had an outage due to luks not skipping the missing drive.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523694
+base-commit: ecf26afe7e1561fd29830c222a20e24c91b94911
