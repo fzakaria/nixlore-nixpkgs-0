@@ -1,86 +1,85 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.scrapli: init at 2.0.0-rc.7
-Date: Sun, 24 May 2026 23:18:07 +0000
-Message-ID: <523812.patch.3e574a18864e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.scrapli-netconf: init at 2026.01.12
+Date: Sun, 24 May 2026 23:18:08 +0000
+Message-ID: <523812.patch.e69e3af664ac@nixpkgs.nixlore.dev>
 In-Reply-To: <523812@nixpkgs.nixlore.dev>
 References: <523812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523812/commits/3e574a18864e7bd46d72aa8596d8bdddc836f94e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523812/commits/e69e3af664ac6d79119b5170914ca473e474f61e
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scrapli/default.nix        | 48 +++++++++++++++++++
+ .../scrapli-netconf/default.nix               | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/scrapli/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scrapli-netconf/default.nix
 
-diff --git a/pkgs/development/python-modules/scrapli/default.nix b/pkgs/development/python-modules/scrapli/default.nix
+diff --git a/pkgs/development/python-modules/scrapli-netconf/default.nix b/pkgs/development/python-modules/scrapli-netconf/default.nix
 new file mode 100644
-index 000000000000..b8ead51359c3
+index 000000000000..4dca080ee0de
 --- /dev/null
-+++ b/pkgs/development/python-modules/scrapli/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/scrapli-netconf/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  pytestCheckHook,
-+  ziglang,
-+  pytest-asyncio,
++  lxml,
++  scrapli,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "scrapli";
-+  version = "2.0.0-rc.7";
++  pname = "scrapli-netconf";
++  version = "2026.01.12";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "carlmontanari";
-+    repo = "scrapli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Yq06QxeFxr1A2cqetmIw/MRVvcwM6h7BBKr4ehzVk9o=";
++    owner = "scrapli";
++    repo = "scrapli_netconf";
++    tag = finalAttrs.version;
++    hash = "sha256-ob4CBNF5gIJsSdMRosNA7temkPNVQRT7winFq3ghejo";
 +  };
-+
-+  preBuild = ''
-+    substituteInPlace setup.py --replace-fail '"bdist_wheel": LibscrapliBdist,' ""
-+  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ ziglang ];
++  pythonRemoveDeps = [ "scrapli" ];
 +
-+  pythonImportCheck = "scrapli";
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
++  dependencies = [
++    scrapli
++    lxml
 +  ];
++
++  pythonImportCheck = [ "scrapli_netconf" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  # TODO investigate
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Fast, flexible, sync/async, Python 3.10+ screen scraping client specifically for network devices";
-+    homepage = "https://github.com/carlmontanari/scrapli";
++    description = "Fast and flexible Python 3.7+ netconf client specifically for network devices";
++    homepage = "https://scrapli.github.io/scrapli_netconf/";
++    changelog = "https://github.com/scrapli/scrapli_netconf/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 80b5a5230a33..3cb912aad358 100644
+index 3cb912aad358..473f0cf08182 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18687,6 +18687,8 @@ self: super: with self; {
+@@ -18689,6 +18689,8 @@ self: super: with self; {
  
-   scrap-engine = callPackage ../development/python-modules/scrap-engine { };
+   scrapli = callPackage ../development/python-modules/scrapli { };
  
-+  scrapli = callPackage ../development/python-modules/scrapli { };
++  scrapli-netconf = callPackage ../development/python-modules/scrapli-netconf { };
 +
    scrapy = callPackage ../development/python-modules/scrapy { };
  
