@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.nodriver: 0.48.1 -> 0.50.3
-Date: Sun, 24 May 2026 02:52:04 +0000
-Message-ID: <523425.reopened.1779591124@nixpkgs.nixlore.dev>
-In-Reply-To: <523425@nixpkgs.nixlore.dev>
-References: <523425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.90.122 -> 1.90.124
+Date: Sun, 24 May 2026 02:55:15 +0000
+Message-ID: <523230.merged.1779591315@nixpkgs.nixlore.dev>
+In-Reply-To: <523230@nixpkgs.nixlore.dev>
+References: <523230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523230
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-25.11 as 13bda199fdd8c3d416644726346a42535c61f716.
