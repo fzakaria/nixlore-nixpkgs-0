@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] doctest: 2.5.0 -> 2.5.2
-Date: Sun, 24 May 2026 08:40:41 +0000
-Message-ID: <523568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doctest: 2.5.0 -> 2.5.2
+Date: Sun, 24 May 2026 08:40:42 +0000
+Message-ID: <523568.patch.be6ec5992276@nixpkgs.nixlore.dev>
+In-Reply-To: <523568@nixpkgs.nixlore.dev>
+References: <523568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523568/commits/be6ec59922761c1318c13a9721e1dcd8ef9655ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #514727.
+Diff: https://github.com/doctest/doctest/compare/v2.5.0...v2.5.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/doctest/doctest/releases/tag/v2.5.2
+(cherry picked from commit 7bd3d8daf2081be2a6a0aa44b54f0df58f95c7d4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523568
-base-commit: 5442dac131b68ce7f4a3fd3365ca8da9836561a0
+ pkgs/by-name/do/doctest/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/do/doctest/package.nix b/pkgs/by-name/do/doctest/package.nix
+index f6ffd1b9e559..cbea1dcba749 100644
+--- a/pkgs/by-name/do/doctest/package.nix
++++ b/pkgs/by-name/do/doctest/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "doctest";
+-  version = "2.5.0";
++  version = "2.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "doctest";
+     repo = "doctest";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7t/eknv7VtHoBgcuJmI07x//HIyqzE9HUuH5u2y7X8A=";
++    hash = "sha256-4jW6xPFCFxk1l47EkSUVojhycrtluPhOc5Adf/25R7M=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+ 
+   meta = {
++    changelog = "https://github.com/doctest/doctest/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/doctest/doctest";
+     description = "Fastest feature-rich C++11/14/17/20 single-header testing framework";
+     platforms = lib.platforms.all;
