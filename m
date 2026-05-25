@@ -1,71 +1,32 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.volatile: migrate to pyproject
-Date: Mon, 25 May 2026 20:49:22 +0000
-Message-ID: <524185.c4537147199@nixpkgs.nixlore.dev>
-In-Reply-To: <524185@nixpkgs.nixlore.dev>
-References: <524185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.submitit: cleanup, skip failing test on darwin
+Date: Mon, 25 May 2026 20:52:21 +0000
+Message-ID: <524088.rc3299910176@nixpkgs.nixlore.dev>
+In-Reply-To: <524088.patch.b6a8be65c46c@nixpkgs.nixlore.dev>
+References: <524088@nixpkgs.nixlore.dev> <524088.patch.b6a8be65c46c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524185#issuecomment-4537147199
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524088#discussion_r3299910176
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/submitit/default.nix b/pkgs/development/python-modules/submitit/default.nix
+> @@ -40,13 +48,18 @@ buildPythonPackage rec {
+>    disabledTests = [
+>      # These tests are broken
+>      "test_setup"
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # Fails in the sandbox:
+> +    #   AssertionError: Should have resumed from a checkpoint
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+this passes for me 
+```
+nix-build -A python3Packages.submitit
+/nix/store/nz96qc25kqji0l8pbyma1cq6yb3hcm7g-python3.13-submitit-1.5.4
+```
+on latest master d764fde73368f5da731a9813b7cde8d205eb2931
 
-Command: `nixpkgs-review pr 524185`
-Commit: [`5344c83c4e05ca3925418e554b8bd2f34ddf7cc3`](https://github.com/NixOS/nixpkgs/commit/5344c83c4e05ca3925418e554b8bd2f34ddf7cc3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5344c83c4e05ca3925418e554b8bd2f34ddf7cc3..pull/524185/head))
-Merge: [`c03e1c4ca07ae16cefe6522836e35665a3f28c9d`](https://github.com/NixOS/nixpkgs/commit/c03e1c4ca07ae16cefe6522836e35665a3f28c9d)
-
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/26418814031
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ufmt (python313Packages.ufmt)
-- usort (python313Packages.usort)
-- python313Packages.volatile
-- python314Packages.ufmt
-- python314Packages.usort
-- python314Packages.volatile
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- ufmt (python313Packages.ufmt)
-- usort (python313Packages.usort)
-- python313Packages.volatile
-- python314Packages.ufmt
-- python314Packages.usort
-- python314Packages.volatile
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- ufmt (python313Packages.ufmt)
-- usort (python313Packages.usort)
-- python313Packages.volatile
-- python314Packages.ufmt
-- python314Packages.usort
-- python314Packages.volatile
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- ufmt (python313Packages.ufmt)
-- usort (python313Packages.usort)
-- python313Packages.volatile
-- python314Packages.ufmt
-- python314Packages.usort
-- python314Packages.volatile
+on aarch64-darwin
