@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqalculate: 5.10.0 -> 5.11.0
-Date: Mon, 25 May 2026 18:34:14 +0000
-Message-ID: <524129.patch.10f06bfbb0e1@nixpkgs.nixlore.dev>
-In-Reply-To: <524129@nixpkgs.nixlore.dev>
-References: <524129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixosTests.pam-zfs-key: fix dataset mounting
+Date: Mon, 25 May 2026 18:34:51 +0000
+Message-ID: <524130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524129/commits/10f06bfbb0e1f07462e5185b37ece546b8f3cf91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524130
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libqalculate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #521699.
 
-diff --git a/pkgs/by-name/li/libqalculate/package.nix b/pkgs/by-name/li/libqalculate/package.nix
-index 323bb2243bd4..d4618b54cecb 100644
---- a/pkgs/by-name/li/libqalculate/package.nix
-+++ b/pkgs/by-name/li/libqalculate/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libqalculate";
--  version = "5.10.0";
-+  version = "5.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "libqalculate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s5K0VPpfx0/3lGgEKJDFXdPelidpqVTNpsDolEAmKvM=";
-+    hash = "sha256-lwA2faLYUb02FL9lOX+vuv/8pfKbkHWRlS1VnrV+sk4=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524130
+base-commit: 9dde6d68886971020b7304e19ea94ee8568b07c2
