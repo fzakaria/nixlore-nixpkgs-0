@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: 1.23.0 -> 1.29.0
-Date: Mon, 25 May 2026 20:41:15 +0000
-Message-ID: <524122.merged.1779741675@nixpkgs.nixlore.dev>
-In-Reply-To: <524122@nixpkgs.nixlore.dev>
-References: <524122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mago: 1.23.0 -> 1.29.0
+Date: Mon, 25 May 2026 20:41:50 +0000
+Message-ID: <524187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524122
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e03f4dab60dd099813afa0d3c153c2549b9c517.
+Bot-based backport to `release-26.05`, triggered by a label in #524122.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524187
+base-commit: 5ee9ad1b7cc8f1d7fcb14f0ef6812168a1d55324
