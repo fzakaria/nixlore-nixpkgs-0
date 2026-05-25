@@ -1,15 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "victorjacobs" <victorjacobs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protols: 0.13.4 -> 0.14.0
-Date: Mon, 25 May 2026 06:29:14 +0000
-Message-ID: <523377.c4532060548@nixpkgs.nixlore.dev>
-In-Reply-To: <523377@nixpkgs.nixlore.dev>
-References: <523377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] jellyfin: 10.11.8 -> 10.11.9
+Date: Mon, 25 May 2026 06:29:56 +0000
+Message-ID: <523137.closed.1779690596@nixpkgs.nixlore.dev>
+In-Reply-To: <523137@nixpkgs.nixlore.dev>
+References: <523137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523377#issuecomment-4532060548
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523137
+X-GitHub-Login: victorjacobs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
