@@ -1,32 +1,48 @@
-From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/vsftpd: enable vsftpd pam service to fix/workaround 5aa9012 regression
-Date: Mon, 25 May 2026 20:17:05 +0000
-Message-ID: <524171.patch.f6ebec3edc2d@nixpkgs.nixlore.dev>
-In-Reply-To: <524171@nixpkgs.nixlore.dev>
-References: <524171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbz: 1.2.13 -> 1.2.14
+Date: Mon, 25 May 2026 20:17:14 +0000
+Message-ID: <524172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524171/commits/f6ebec3edc2d20b41b3696ba4119a8b18e9bdf76
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524172
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4fc18e625503348d321e2ae4819f8205ae6e8e69)
----
- nixos/tests/vsftpd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Things done
 
-diff --git a/nixos/tests/vsftpd.nix b/nixos/tests/vsftpd.nix
-index f3bd182a3748..543510f26281 100644
---- a/nixos/tests/vsftpd.nix
-+++ b/nixos/tests/vsftpd.nix
-@@ -4,6 +4,8 @@
- 
-   nodes = {
-     server = {
-+      security.pam.services.vsftpd.enable = true;
-+
-       services.vsftpd = {
-         enable = true;
-         userlistDeny = false;
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524172
+base-commit: 430ce36b375f397ad75fad1d82d6c1254cdd8a6c
