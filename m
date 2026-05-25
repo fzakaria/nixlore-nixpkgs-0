@@ -1,44 +1,35 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] curlMinimal: 8.19.0 -> 8.20.0
-Date: Mon, 25 May 2026 13:21:01 +0000
-Message-ID: <524014.patch.113894b49677@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] mbedtls: 3.6.5 -> 3.6.6
+Date: Mon, 25 May 2026 13:21:02 +0000
+Message-ID: <524014.patch.238424aefa27@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/113894b496771eed5a896a51aceaf96e1c306fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/238424aefa27b5b3a221dfb0a9c730e41e65f759
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/curl/curl/releases/curl-8_20_0
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit d67855994d6cac386faaf6c33adf084d896dcdbc)
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit dde2aba74fff3c283e845f3899e864c1493574d6)
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
+ pkgs/development/libraries/mbedtls/3.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index e49cc075b43a..a101fc50ed42 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -86,7 +86,7 @@ assert
+diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
+index f9ddbfd83d82..44fde80fa51d 100644
+--- a/pkgs/development/libraries/mbedtls/3.nix
++++ b/pkgs/development/libraries/mbedtls/3.nix
+@@ -1,8 +1,8 @@
+ { callPackage, fetchurl }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.19.0";
-+  version = "8.20.0";
+ callPackage ./generic.nix {
+-  version = "3.6.5";
+-  hash = "sha256-CAMksh7i4mg5zVTYLB/SZWFVmgQBMhPnislLCD9j7+o=";
++  version = "3.6.6";
++  hash = "sha256-+PW41/c8M/Yz0EVWM4Gt4HTNBMUTU5MayaKVZ+upLIo=";
  
-   src = fetchurl {
-     urls = [
-@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-       }/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-TrQUiXkNGeGQ16x+GOgoV83Wivj05mspLO1WLTM/Ed8=";
-+    hash = "sha256-Y/4twUi6DOromSLvg49+XJRicsLni3xZ+rS3nTziuJY=";
-   };
- 
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+   patches = [
+     # Fixes the build with GCC 14 on aarch64.
