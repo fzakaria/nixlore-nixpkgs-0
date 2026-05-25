@@ -1,23 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mattermost: add .patch files for user limit and banner removal
-Date: Mon, 25 May 2026 15:15:31 +0000
-Message-ID: <522925.rc3298878416@nixpkgs.nixlore.dev>
-In-Reply-To: <522925.rc3298872169@nixpkgs.nixlore.dev>
-References: <522925@nixpkgs.nixlore.dev> <522925.rc3298872169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qidi-studio: 2.05.02.50 > 2.06.00.51
+Date: Mon, 25 May 2026 15:25:16 +0000
+Message-ID: <522977.merged.1779722716@nixpkgs.nixlore.dev>
+In-Reply-To: <522977@nixpkgs.nixlore.dev>
+References: <522977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522925#discussion_r3298878416
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522977
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-> @@ -13,7 +13,8 @@
->    nixosTests,
->  
->    latestVersionInfo ? null,
-> -  versionInfo ? {
-> +  versionInfo ? ,
-
-We should also make sure they are true in nixos/tests/mattermost
+Merged into master as 487ebd2cc2838c39fae570f27cec620842dbbb54.
