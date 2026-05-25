@@ -1,41 +1,59 @@
-From: "crertel" <chris@kedagital.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.4.13.1 -> 0.4.14.4
-Date: Mon, 25 May 2026 02:24:49 +0000
-Message-ID: <523843.patch.1609924c6738@nixpkgs.nixlore.dev>
-In-Reply-To: <523843@nixpkgs.nixlore.dev>
-References: <523843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mini-httpd: fix build with boost 1.89
+Date: Mon, 25 May 2026 02:25:31 +0000
+Message-ID: <523832.c4531054054@nixpkgs.nixlore.dev>
+In-Reply-To: <523832@nixpkgs.nixlore.dev>
+References: <523832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523843/commits/1609924c67382e435b48a9070b753a71d2ace824
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523832#issuecomment-4531054054
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 74b61d9b83a2..39b4bd8c9719 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,12 +7,12 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-linux = "0.4.13-1";
--  hash_aarch64-linux = "sha256-3Z+wt8H8QdFiz190Pa+33fkKHf1Df7nzWoUNYz2TrYw=";
--  version_aarch64-darwin = "0.4.13-1";
--  hash_aarch64-darwin = "sha256-cj1KqM55iyJzg7O6SuQmUn2RHUZpE9fzljft8tYWHUE=";
--  version_x86_64-linux = "0.4.13-1";
--  hash_x86_64-linux = "sha256-IHhqAsYVi1XCaryxrEyhakDyye2vehbsJ77eF68KaIg=";
-+  version_aarch64-linux = "0.4.14-4";
-+  hash_aarch64-linux = "sha256-mlPeSTPUVJ8C7zheuX7ZJnDFQtg9oTg/LBqXJrbPfMs=";
-+  version_aarch64-darwin = "0.4.14-4";
-+  hash_aarch64-darwin = "sha256-9Kcj+IA5DhJuxSetKCHCPJ5GECCpnjnZlYPXD9jafy0=";
-+  version_x86_64-linux = "0.4.14-4";
-+  hash_x86_64-linux = "sha256-oDPL/m1Ghutxmi3iumsy2/Hs6Bp8UDWsJeup1Vlu/i8=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523832`
+Commit: [`3f913b77efd4d4c74e33898319f74c61560e7280`](https://github.com/NixOS/nixpkgs/commit/3f913b77efd4d4c74e33898319f74c61560e7280) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f913b77efd4d4c74e33898319f74c61560e7280..pull/523832/head))
+Merge: [`a0eae440fb6218cc1f852a0b9b27d30669fc1a2f`](https://github.com/NixOS/nixpkgs/commit/a0eae440fb6218cc1f852a0b9b27d30669fc1a2f)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/26379920215
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523832-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/mrihf4510cvkwl44ay75j5ia305wlqjc-mini-httpd-1.7
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523832-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/zk0m17yx9ybrbpqlvzzn5nx8nfnidv3k-mini-httpd-1.7
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mini-httpd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mini-httpd
