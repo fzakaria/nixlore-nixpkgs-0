@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] podofo{_1_0,}: remove wrong version from name
-Date: Mon, 25 May 2026 00:30:57 +0000
-Message-ID: <520658.closed.1779669057@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 00:30:59 +0000
+Message-ID: <520658.reopened.1779669059@nixpkgs.nixlore.dev>
 In-Reply-To: <520658@nixpkgs.nixlore.dev>
 References: <520658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
