@@ -1,38 +1,44 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] SDL2_image: 2.8.8 -> 2.8.10
-Date: Mon, 25 May 2026 13:20:22 +0000
-Message-ID: <524014.patch.f39a87c78653@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] tzdata: 2026a -> 2026b
+Date: Mon, 25 May 2026 13:20:23 +0000
+Message-ID: <524014.patch.7900c8248c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/f39a87c786530afecb9c71c375c017415b9c5ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/7900c8248c9de3cda0b90486b1a5a073589048e5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
-(cherry picked from commit af8ed54e68b17685d4b11e2790a0ea1322472251)
+Changes: https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/VX2Z3CBO6KHTYZNBBKFFWM7ZCI6TVCXP/
+(cherry picked from commit 28f2c00b143150689ef0220a07bca5b02c754797)
 ---
- pkgs/by-name/sd/SDL2_image/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tz/tzdata/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
-index 4b60b11eecc4..7c8c2263efb0 100644
---- a/pkgs/by-name/sd/SDL2_image/package.nix
-+++ b/pkgs/by-name/sd/SDL2_image/package.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
+index 7c03fb60b296..b110696273a1 100644
+--- a/pkgs/by-name/tz/tzdata/package.nix
++++ b/pkgs/by-name/tz/tzdata/package.nix
+@@ -8,16 +8,16 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL2_image";
--  version = "2.8.8";
-+  version = "2.8.10";
+   pname = "tzdata";
+-  version = "2026a";
++  version = "2026b";
  
-   src = fetchurl {
-     url = "https://www.libsdl.org/projects/SDL_image/release/SDL2_image-${finalAttrs.version}.tar.gz";
--    hash = "sha256-IhO1b9r/IiDQ44yOQgy+GoPIc3QZDLqMcK8hVgl84wo=";
-+    hash = "sha256-68BZ0BwAemL0sE8Qz4WFJ8h1BiUyKWlDF035qAJk/WU=";
-   };
+   srcs = [
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
+-      hash = "sha256-d7VBclk3u1O9kr1ITAtDvshUXi00Me4B8E748iA7orc=";
++      hash = "sha256-EUVD2fGaa/61vKQ2hq6hc9OHVaPbHy7sESZHrpLG9UQ=";
+     })
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
+-      hash = "sha256-+AoXou3dK1QEH5yY11sKqAOLAW18XecokqFG2ZOHQOE=";
++      hash = "sha256-N+nthCf101IcIvxY4pPL+wQ9cO7fEAOHCzPzY/Yco0Q=";
+     })
+   ];
  
-   nativeBuildInputs = [
