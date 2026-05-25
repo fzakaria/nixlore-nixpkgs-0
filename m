@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.112.2 -> 0.113.0
-Date: Mon, 25 May 2026 07:58:32 +0000
-Message-ID: <523915.patch.c8272f5d4cbb@nixpkgs.nixlore.dev>
-In-Reply-To: <523915@nixpkgs.nixlore.dev>
-References: <523915@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_h2o:_2.3.0-rolling-2026-05-15_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-06-04?=
+Date: Mon, 25 May 2026 08:04:27 +0000
+Message-ID: <523916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523915/commits/c8272f5d4cbb3061510a48aac27ad075c4d0c995
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523916
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nushell/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/nu/nushell/package.nix b/pkgs/by-name/nu/nushell/package.nix
-index 342f64aa4af0..82f6c4a939eb 100644
---- a/pkgs/by-name/nu/nushell/package.nix
-+++ b/pkgs/by-name/nu/nushell/package.nix
-@@ -24,16 +24,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # NOTE: when updating this to a new non-patch version, please also try to
-   # update the plugins. Plugins only work if they are compiled for the same
-   # major/minor version.
--  version = "0.112.2";
-+  version = "0.113.0";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nushell";
-     tag = finalAttrs.version;
--    hash = "sha256-wc7mfbwkJO5gq9mwsiTVx74+btqU6Ox8tPhnXkfmXRU=";
-+    hash = "sha256-qIiPEW2XO2gf9pMDHhGEvCfSU5iiOKMwi+9wAQEfjjw=";
-   };
- 
--  cargoHash = "sha256-KBDgICbdYcqgMLtUXWQsMPe1fO7zT4NcavAyS2i0cDc=";
-+  cargoHash = "sha256-E7xO6oTw4uWh41g92AqkQ5iIr/uD6RCc2kBAYUP3Flg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523916
+base-commit: ed4cc7b67115acfac5139378cfe7cfcc51a2ccd0
