@@ -1,17 +1,25 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mattermost: add .patch files for user limit and banner removal
-Date: Mon, 25 May 2026 03:10:39 +0000
-Message-ID: <522925.rc3295878090@nixpkgs.nixlore.dev>
-In-Reply-To: <522925.patch.fc9f1c91b2a2@nixpkgs.nixlore.dev>
-References: <522925@nixpkgs.nixlore.dev> <522925.patch.fc9f1c91b2a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
+Date: Mon, 25 May 2026 03:17:38 +0000
+Message-ID: <522847.rc3295890853@nixpkgs.nixlore.dev>
+In-Reply-To: <522847.rc3293946886@nixpkgs.nixlore.dev>
+References: <522847@nixpkgs.nixlore.dev> <522847.rc3293946886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522925#discussion_r3295878090
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#discussion_r3295890853
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mattermost/mattermost-remove-free-banner.patch b/pkgs/by-name/ma/mattermost/mattermost-remove-free-banner.patch
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -799,6 +800,10 @@ stdenvNoCC.mkDerivation {
+>      + optionalString (!nativeTools && !isArocc) ''
+>        ccLDFlags=()
+>        ccCFlags=()
+> +    ''
+> +    # Injecting CFlags and LDFlags causes duplicate rpath at linking
+> +    # stage for Alire GNAT. Skip adding flags here.
+> +    + optionalString (!nativeTools && !isArocc && !isAlireGNAT) ''
 
-Is there a smaller patch we can do here that will be easier to maintain, like a display: none !important?
+Ah, sorry, I misread the patches in the email. Yes, squashing the commits would be good, thanks!
