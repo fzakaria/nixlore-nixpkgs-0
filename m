@@ -1,32 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.submitit: cleanup, skip failing test on darwin
-Date: Mon, 25 May 2026 20:52:21 +0000
-Message-ID: <524088.rc3299910176@nixpkgs.nixlore.dev>
-In-Reply-To: <524088.patch.b6a8be65c46c@nixpkgs.nixlore.dev>
-References: <524088@nixpkgs.nixlore.dev> <524088.patch.b6a8be65c46c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso: 0.6.0 -> 0.6.1
+Date: Mon, 25 May 2026 20:52:27 +0000
+Message-ID: <524061.c4537161200@nixpkgs.nixlore.dev>
+In-Reply-To: <524061@nixpkgs.nixlore.dev>
+References: <524061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524088#discussion_r3299910176
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524061#issuecomment-4537161200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/submitit/default.nix b/pkgs/development/python-modules/submitit/default.nix
-> @@ -40,13 +48,18 @@ buildPythonPackage rec {
->    disabledTests = [
->      # These tests are broken
->      "test_setup"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Fails in the sandbox:
-> +    #   AssertionError: Should have resumed from a checkpoint
+@nartsisss wants to merge this PR.
 
-this passes for me 
-```
-nix-build -A python3Packages.submitit
-/nix/store/nz96qc25kqji0l8pbyma1cq6yb3hcm7g-python3.13-submitit-1.5.4
-```
-on latest master d764fde73368f5da731a9813b7cde8d205eb2931
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nartsisss is a maintainer of all touched packages on the master branch.
 
-on aarch64-darwin
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
