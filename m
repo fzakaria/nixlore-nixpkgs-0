@@ -1,12 +1,12 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
-Date: Mon, 25 May 2026 18:57:37 +0000
-Message-ID: <487711.rc3299594730@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 19:01:17 +0000
+Message-ID: <487711.rc3299605466@nixpkgs.nixlore.dev>
 In-Reply-To: <487711.rc3296596975@nixpkgs.nixlore.dev>
 References: <487711@nixpkgs.nixlore.dev> <487711.rc3296596975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r3299594730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r3299605466
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    electron.electronWrapHook
 
-1. Why should it be separate? This logically connects the Electron that is being used to the hook. We are not, and cannot, execute Electron in this hook from PATH so there's not a great way of searching for the Electron to wrap without making the user provide the Electron via a function. 
-2. This makes it so that splicing selects the correct Electron. There are other frameworks that do their host hooks this way.
+I think it makes sense to pnpm as you can just slap down the pnpm you want in `nativeBuildInputs` and it just works because it is added to PATH. For this we cannot do such a thing. So the alternative is something like:
+```
+electronWrapHook {
+  electron = electron_38;
+};
+```
+which just seems ugly to me.
+
+For the hook in `buildInputs` vs. in `nativeBuildInputs`, I think it's just easier conceptually to place it in `buildInputs` since this is a host->host hook, and so splicing takes care of the Electron selected.
