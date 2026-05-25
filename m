@@ -1,43 +1,97 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libadwaita: 1.9.0 -> 1.9.1
-Date: Mon, 25 May 2026 02:28:41 +0000
-Message-ID: <523844.patch.d2a5f7f0cafe@nixpkgs.nixlore.dev>
-In-Reply-To: <523844@nixpkgs.nixlore.dev>
-References: <523844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.aiotarfile: skip tests on python 3.14
+Date: Mon, 25 May 2026 02:29:08 +0000
+Message-ID: <523836.c4531064363@nixpkgs.nixlore.dev>
+In-Reply-To: <523836@nixpkgs.nixlore.dev>
+References: <523836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523844/commits/d2a5f7f0cafe93df429883d62a6365ec7f4db78c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523836#issuecomment-4531064363
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.9.0...1.9.1
+## `nixpkgs-review` result
 
-Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.1/NEWS
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523836`
+Commit: [`0d3b353aaf7a9cb1b7f0237c28dd346b6b9eff73`](https://github.com/NixOS/nixpkgs/commit/0d3b353aaf7a9cb1b7f0237c28dd346b6b9eff73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d3b353aaf7a9cb1b7f0237c28dd346b6b9eff73..pull/523836/head))
+Merge: [`ccb147b13626341791fd4b3e595740132a27aa13`](https://github.com/NixOS/nixpkgs/commit/ccb147b13626341791fd4b3e595740132a27aa13)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/26379884839
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523836-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/q17q3l0hp789sssg70j92293rb2zjs2z-python3.14-aiotarfile-0.5.2 \
+  /nix/store/r0fxwpmqavkqsfdb4cl6ipx7jbnqrvkq-python3.14-aiotarfile-0.5.2-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523836-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/d74qwzfxnb2g1227vz7lzv50l0nzxsfz-python3.14-aiotarfile-0.5.2 \
+  /nix/store/88hlqxb2l3d2i8xy9xaa7jx6lhcrjc8a-python3.14-aiotarfile-0.5.2-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523836-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/is7q9rhyhszfmxmw1y4h2b1gsp8yaby7-python3.14-aiotarfile-0.5.2 \
+  /nix/store/2b5a4ihxlncp13y4pvakfd71dhmafnz8-python3.14-aiotarfile-0.5.2-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523836-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/9vy4dm1a7yyaap7r0c39cnvw7wbfpva1-python3.14-aiotarfile-0.5.2 \
+  /nix/store/8miz2w0v23v6s2mhp784h8k49b8rqvkc-python3.14-aiotarfile-0.5.2-dist
+```
 ---
- pkgs/by-name/li/libadwaita/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
-index 0d1ed0da7e85..8f289c6e4977 100644
---- a/pkgs/by-name/li/libadwaita/package.nix
-+++ b/pkgs/by-name/li/libadwaita/package.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libadwaita";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   outputs = [
-     "out"
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libadwaita";
-     tag = finalAttrs.version;
--    hash = "sha256-JAKP8CjLCKGZvHoB26ih/J3xAru4wiVf/ObG0L8r4pY=";
-+    hash = "sha256-Oy3WcsymNbbmAacm5hEOrorI1wKXjSp063mh4jCJRAE=";
-   };
- 
-   depsBuildBuild = [
+  :white_check_mark: 1 package built:
+
+- python314Packages.aiotarfile
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python314Packages.aiotarfile
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- python314Packages.aiotarfile
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- python314Packages.aiotarfile
