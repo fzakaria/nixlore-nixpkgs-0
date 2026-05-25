@@ -1,12 +1,12 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/28] rPackages.robust2sls: fix hash
-Date: Mon, 25 May 2026 00:23:17 +0000
-Message-ID: <523821.patch.6f46fbd12c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/28] rPackages.sjSDM: fix hash
+Date: Mon, 25 May 2026 00:23:18 +0000
+Message-ID: <523821.patch.1d7a5c4a40ab@nixpkgs.nixlore.dev>
 In-Reply-To: <523821@nixpkgs.nixlore.dev>
 References: <523821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/6f46fbd12c3c4ab22e2ba0bb4cd60c429b1d2262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/1d7a5c4a40ab67955984905541139256ad25a062
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 3dee87b29460..29c1131a2ca1 100644
+index 29c1131a2ca1..97c27794b83d 100644
 --- a/pkgs/development/r-modules/cran-packages.json
 +++ b/pkgs/development/r-modules/cran-packages.json
-@@ -117670,7 +117670,7 @@
-     "robust2sls": {
-       "name": "robust2sls",
-       "version": "0.2.3",
--      "sha256": "1c6snijxijc3pkfi2372xvif3yd0716dkcxcdfwba6ajzxa1rm3x",
-+      "sha256": "0sizp63ygqigavcs55n6a5lpk3qskx2sk2sl6wjbrjan8v4dj29n",
-       "depends": ["MASS", "exactci", "foreach", "ivreg", "mathjaxr", "pracma"]
+@@ -125110,7 +125110,7 @@
+     "sjSDM": {
+       "name": "sjSDM",
+       "version": "1.0.7",
+-      "sha256": "1jx24w0rga63vfz6jkym48kzbd27ix64kk830d1kbmpradr1xgwl",
++      "sha256": "0h88z6z072b57l2z55c81wkwry511cbff9brsjs5bya7sjihy10v",
+       "depends": ["Metrics", "abind", "beeswarm", "checkmate", "cli", "crayon", "ggplot2", "mathjaxr", "mgcv", "mvtnorm", "qgam", "reticulate", "rstudioapi", "scales", "viridis"]
      },
-     "robustDA": {
+     "sjdbc": {
