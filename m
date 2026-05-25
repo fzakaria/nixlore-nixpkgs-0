@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeline: 4.0.2 -> 4.0.3
-Date: Mon, 25 May 2026 11:31:34 +0000
-Message-ID: <523249.c4533906641@nixpkgs.nixlore.dev>
-In-Reply-To: <523249@nixpkgs.nixlore.dev>
-References: <523249@nixpkgs.nixlore.dev>
+Subject: Re: nixos/steam: fails to launch
+Date: Mon, 25 May 2026 11:41:22 +0000
+Message-ID: <523427.c4533967295@nixpkgs.nixlore.dev>
+In-Reply-To: <523427@nixpkgs.nixlore.dev>
+References: <523427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523249#issuecomment-4533906641
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4533967295
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #523971
+Just to be 100% sure (I didn't upgrade my setup yet), are you guys hitting this issue with OUR bwrap (the one that assembles the FHS for Steam), or SteamRT3's bwrap (you have Steam Beta and enabled the SteamRT3 in the Interface settings page)?
+
+EDIT: You can check this last one with:
+```
+ls ~/.local/share/Steam/.steam-enable-steamrt64-client
+```
+If the file exists, you have it enabled.
