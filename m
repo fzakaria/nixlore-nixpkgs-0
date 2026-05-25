@@ -1,43 +1,29 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.ghc-typelits-natnormalise: fix tests
-Date: Mon, 25 May 2026 16:57:54 +0000
-Message-ID: <524100.patch.1912d2465830@nixpkgs.nixlore.dev>
-In-Reply-To: <524100@nixpkgs.nixlore.dev>
-References: <524100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] buildbox: 1.4.6 -> 1.4.7
+Date: Mon, 25 May 2026 17:00:21 +0000
+Message-ID: <524068.c4535875832@nixpkgs.nixlore.dev>
+In-Reply-To: <524068@nixpkgs.nixlore.dev>
+References: <524068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524100/commits/1912d246583067bf68ca30d3b9455228610c68a5
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524068#issuecomment-4535875832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests spawn ghc with -fplugin and need the package's in-place package database in NIX_GHC_PACKAGE_PATH_FOR_TEST.
+@shymega wants to merge this PR.
 
-Put the override in configuration-nix.nix so it applies across GHC package sets.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shymega is a maintainer of all touched packages on the release-25.11 branch.
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- pkgs/development/haskell-modules/configuration-nix.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index ab279e0a1a63..865968f1077b 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1663,6 +1663,15 @@ builtins.intersectAttrs super {
-     (disableCabalFlag "icu")
-   ];
- 
-+  # Tests spawn ghc with -fplugin and need this package's in-place package db.
-+  # The trailing colon keeps GHC's default package db in the package path.
-+  # https://hydra.nixos.org/build/329190094
-+  ghc-typelits-natnormalise = overrideCabal (drv: {
-+    preCheck = (drv.preCheck or "") + ''
-+      export NIX_GHC_PACKAGE_PATH_FOR_TEST=$PWD/dist/package.conf.inplace/:$packageConfDir:
-+    '';
-+  }) super.ghc-typelits-natnormalise;
-+
-   # based on https://github.com/gibiansky/IHaskell/blob/aafeabef786154d81ab7d9d1882bbcd06fc8c6c4/release.nix
-   ihaskell = overrideCabal (drv: {
-     # ihaskell's cabal file forces building a shared executable, which we need
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
