@@ -1,15 +1,16 @@
-From: "jacobkoziej" <jacobkoziej@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boring: 0.13.0 -> 0.14.0
-Date: Mon, 25 May 2026 00:33:30 +0000
-Message-ID: <523801.c4530685279@nixpkgs.nixlore.dev>
-In-Reply-To: <523801@nixpkgs.nixlore.dev>
-References: <523801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] j2cli: drop
+Date: Mon, 25 May 2026 00:34:20 +0000
+Message-ID: <523688.c4530687922@nixpkgs.nixlore.dev>
+In-Reply-To: <523688@nixpkgs.nixlore.dev>
+References: <523688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523801#issuecomment-4530685279
-X-GitHub-Login: jacobkoziej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523688#issuecomment-4530687922
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+To save @SandaruKasa further conflicts, would prefer if this can follow:
+- #516675
