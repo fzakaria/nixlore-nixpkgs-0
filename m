@@ -1,46 +1,31 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/28] rPackages.lpsymphony: fix build
-Date: Mon, 25 May 2026 00:23:06 +0000
-Message-ID: <523821.patch.208a93bc945a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/28] rPackages.GOCompare: fix hash
+Date: Mon, 25 May 2026 00:23:07 +0000
+Message-ID: <523821.patch.22ffe0a4bacd@nixpkgs.nixlore.dev>
 In-Reply-To: <523821@nixpkgs.nixlore.dev>
 References: <523821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/208a93bc945a3062b10a8c3d0ef8b47ba4393e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/22ffe0a4bacd77cec52cd274712694498215fb2d
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/r-modules/cran-packages.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index eff48f4b193b..78cfcb1a8470 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1242,6 +1242,11 @@ let
-     fftw = [ pkgs.pkg-config ];
-     gdtools = [ pkgs.pkg-config ];
-     archive = [ pkgs.libarchive ];
-+    lpsymphony = with pkgs; [
-+      symphony
-+      cgl
-+      clp
-+    ];
-     gdalcubes = with pkgs; [
-       proj.dev
-       gdal
-@@ -2981,7 +2986,10 @@ let
-     );
- 
-     lpsymphony = old.lpsymphony.overrideAttrs (attrs: {
--      preConfigure = ''
-+      postPatch = ''
-+        substituteInPlace configure \
-+          --replace-fail '--libs SYMPHONY' '--libs symphony' \
-+          --replace-fail '--cflags SYMPHONY' '--cflags symphony'
-         patchShebangs configure
-       '';
-     });
+diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
+index 89815ee7ad36..61d5ec8a5bef 100644
+--- a/pkgs/development/r-modules/cran-packages.json
++++ b/pkgs/development/r-modules/cran-packages.json
+@@ -13732,7 +13732,7 @@
+     "GOCompare": {
+       "name": "GOCompare",
+       "version": "1.0.2.2",
+-      "sha256": "05kwdsh0mynavdwmm95vbsx4sy81814ml3fjmk2d3l9y862lmnjk",
++      "sha256": "1ryp1cbd8ix1vkc1zxn76xk84xapxxbd58m8bj7y3bfn072npjyl",
+       "depends": ["ape", "ggplot2", "ggrepel", "igraph", "mathjaxr", "stringr", "vegan"]
+     },
+     "GOFShiny": {
