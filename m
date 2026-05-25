@@ -1,48 +1,36 @@
-From: "wolfram444" <wolfram444@users.noreply.github.com>
+From: "wolfram444" <kamiltox2006@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e-imzo: 6.3.7 -> 6.4.7
-Date: Mon, 25 May 2026 07:41:12 +0000
-Message-ID: <523911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e-imzo: 6.3.7 -> 6.4.7
+Date: Mon, 25 May 2026 07:41:13 +0000
+Message-ID: <523911.patch.3b877f97fdc0@nixpkgs.nixlore.dev>
+In-Reply-To: <523911@nixpkgs.nixlore.dev>
+References: <523911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523911/commits/3b877f97fdc03d51653643dcafd538c4203ab816
 X-GitHub-Login: wolfram444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523911
-base-commit: dcb0fb5c5573f128d90575d54fed773a5dd24eb0
+ pkgs/by-name/e-/e-imzo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
+index 7a785e43dc0d..e423398390c0 100644
+--- a/pkgs/by-name/e-/e-imzo/package.nix
++++ b/pkgs/by-name/e-/e-imzo/package.nix
+@@ -9,11 +9,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "e-imzo";
+-  version = "6.3.7";
++  version = "6.4.7";
+ 
+   src = fetchurl {
+     url = "https://cdn.xinux.uz/e-imzo/E-IMZO-v${finalAttrs.version}.tar.gz";
+-    hash = "sha256-XjS9FAIqMc9tV1aeO8D6dP9hg7ppPE/iRHX/pmzfZmM=";
++    hash = "sha256-wHcVIGTNRMit5LqHcXcGGi7foDmiwHVXUcxl4ZlhGnY=";
+   };
+ 
+   nativeBuildInputs = [
