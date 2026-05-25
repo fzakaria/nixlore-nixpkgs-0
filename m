@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] easyeffects: hide `x42-plugins` behind `isx86`
-Date: Mon, 25 May 2026 13:41:22 +0000
-Message-ID: <524022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyeffects: hide `x42-plugins` behind `isx86`
+Date: Mon, 25 May 2026 13:41:23 +0000
+Message-ID: <524022.patch.15e630ca3570@nixpkgs.nixlore.dev>
+In-Reply-To: <524022@nixpkgs.nixlore.dev>
+References: <524022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524022/commits/15e630ca3570469327c803f8fd077f0674c7f07b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523664.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 820de37604f513da5438ba765ec53a5a7752c117)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524022
-base-commit: 99cbef28881b9010db654dab474bbb1625cc01a5
+ pkgs/by-name/ea/easyeffects/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
+index dc10fe8e2d91..ad1fe21927ec 100644
+--- a/pkgs/by-name/ea/easyeffects/package.nix
++++ b/pkgs/by-name/ea/easyeffects/package.nix
+@@ -114,8 +114,10 @@ stdenv.mkDerivation (finalAttrs: {
+     speexdsp'
+     onetbb
+     webrtc-audio-processing
+-    x42-plugins
+     zita-convolver
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isx86 [
++    x42-plugins
+   ];
+ 
+   preFixup =
+@@ -124,8 +126,10 @@ stdenv.mkDerivation (finalAttrs: {
+         calf # compressor exciter, bass enhancer and others
+         lsp-plugins # delay, limiter, multiband compressor
+         mda_lv2 # loudness
+-        x42-plugins # autotune
+         zam-plugins # maximizer
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isx86 [
++        x42-plugins # autotune
+       ];
+ 
+       ladspaPlugins = [
