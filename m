@@ -1,51 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adguardhome: 0.107.74 -> 0.107.76
-Date: Mon, 25 May 2026 17:05:27 +0000
-Message-ID: <524102.patch.a0d03c9ddc9d@nixpkgs.nixlore.dev>
-In-Reply-To: <524102@nixpkgs.nixlore.dev>
-References: <524102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monophony: drop quadradical from maintainers
+Date: Mon, 25 May 2026 17:07:29 +0000
+Message-ID: <524103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524102/commits/a0d03c9ddc9dd935ebf3a1dcbfbab9a3783bc63b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524103
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49b3abff508a2e3916856a1a694929b109e325a2)
----
- pkgs/by-name/ad/adguardhome/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I no longer use Monophony, and therefore would like to be dropped from maintainers for it :)
 
-diff --git a/pkgs/by-name/ad/adguardhome/package.nix b/pkgs/by-name/ad/adguardhome/package.nix
-index dd3a819e9880..8380edda58cf 100644
---- a/pkgs/by-name/ad/adguardhome/package.nix
-+++ b/pkgs/by-name/ad/adguardhome/package.nix
-@@ -9,15 +9,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "adguardhome";
--  version = "0.107.74";
-+  version = "0.107.76";
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "AdGuardHome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cAuthACY/rBVRTSv/UIarhScm+EoTUhnkQ0RUtvhAFg=";
-+    hash = "sha256-CF1Ieu7oCnzvXwoHzX5126gQGcgXL+giMtUciKBZ2ZU=";
-   };
- 
--  vendorHash = "sha256-o4hpiqQEt8gkYFeAkxPDisvLWbi7WOBZ7xMXrPt6Cdo=";
-+  vendorHash = "sha256-tHabP5I7PZtDkVucF95StRyXGEsfbuc6Z3AhQZ/g2f8=";
- 
-   dashboard = buildNpmPackage {
-     inherit (finalAttrs) src version;
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-     postPatch = ''
-       cd client
-     '';
--    npmDepsHash = "sha256-SOHmXvGLpjs8h0X+AJ6/jAYpxzoizhwRjIzx4SqJOCo=";
-+    npmDepsHash = "sha256-Yyv8dTKhZ9IlIW/x/57cl/+cpvjjycaFLSyOR0IiIPk=";
-     npmBuildScript = "build-prod";
-     postBuild = ''
-       mkdir -p $out/build/
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524103
+base-commit: 7670a9fe5e162083fcc9d5e0965790f6b95d8080
