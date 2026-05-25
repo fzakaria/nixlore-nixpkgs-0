@@ -1,153 +1,51 @@
-From: "Skye Soss" <skye@soss.website>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docker-sbx: init at 0.34.0
-Date: Mon, 25 May 2026 20:59:44 +0000
-Message-ID: <524195.patch.d8dbd33a5ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <524195@nixpkgs.nixlore.dev>
-References: <524195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis: 8.6.3 -> 8.8.0
+Date: Mon, 25 May 2026 21:00:06 +0000
+Message-ID: <524196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524195/commits/d8dbd33a5ef038dc051f675634d0fa6192ba165f
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524196
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-sbx/package.nix | 128 +++++++++++++++++++++++++
- 1 file changed, 128 insertions(+)
- create mode 100644 pkgs/by-name/do/docker-sbx/package.nix
+changelog: https://github.com/redis/redis/releases/tag/8.8.0
+diff: https://github.com/redis/redis/compare/8.6.3...8.8.0
 
-diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
-new file mode 100644
-index 000000000000..74cecebba681
---- /dev/null
-+++ b/pkgs/by-name/do/docker-sbx/package.nix
-@@ -0,0 +1,128 @@
-+{
-+  lib,
-+  fetchurl,
-+  stdenvNoCC,
-+  installShellFiles,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  gccForLibs,
-+  e2fsprogs,
-+  lz4,
-+  xxhash,
-+  zlib,
-+  zstd,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "docker-sbx";
-+  version = "0.34.0";
-+  src =
-+    if stdenvNoCC.hostPlatform.system == "x86_64-linux" then
-+      fetchurl {
-+        url = "https://github.com/docker/sbx-releases/releases/download/v${finalAttrs.version}/DockerSandboxes-linux-amd64.tar.gz";
-+        hash = "sha256-5H9LOyKi0/SBVJ0ld6OkcP1h9r9eHrAb4fsVVVdMusg=";
-+      }
-+    else if stdenvNoCC.hostPlatform.system == "aarch64-linux" then
-+      fetchurl {
-+        url = "https://github.com/docker/sbx-releases/releases/download/v${finalAttrs.version}/DockerSandboxes-linux-arm64.tar.gz";
-+        hash = "sha256-dZ/ttnmaf62rA5Cs8YSmZGHVQoy9PQh3Ok/AnIjCqZ4=";
-+      }
-+    else if stdenvNoCC.hostPlatform.system == "aarch64-darwin" then
-+      fetchurl {
-+        url = "https://github.com/docker/sbx-releases/releases/download/v${finalAttrs.version}/DockerSandboxes-darwin.tar.gz";
-+        hash = "sha256-aBh6NbtQ5o2zxuR+d1U1gZpm2bch/J3Y8GZ73DeUBUk=";
-+      }
-+    else
-+      throw "Unsupported host platform ${stdenvNoCC.hostPlatform.system}";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  sourceRoot = if stdenvNoCC.hostPlatform.isDarwin then "." else null;
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    versionCheckHook
-+  ]
-+  ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    autoPatchelfHook
-+    makeWrapper
-+    e2fsprogs
-+  ];
-+
-+  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    lz4
-+    zlib
-+    zstd
-+    xxhash
-+    gccForLibs
-+  ];
-+
-+  dontBuild = true;
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+  preVersionCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  installPhase =
-+    if stdenvNoCC.hostPlatform.isLinux then
-+      ''
-+        runHook preInstall
-+
-+        PREFIX=$out bash ./install.sh
-+
-+        wrapProgram $out/bin/sbx \
-+          --prefix PATH : ${lib.makeBinPath [ e2fsprogs ]}
-+
-+        ${lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
-+          export HOME=$TMPDIR
-+          $out/bin/sbx completion bash > sbx.bash
-+          $out/bin/sbx completion fish > sbx.fish
-+          $out/bin/sbx completion zsh  > sbx.zsh
-+          installShellCompletion sbx.{bash,fish,zsh}
-+        ''}
-+
-+        runHook postInstall
-+      ''
-+    else
-+      ''
-+        runHook preInstall
-+
-+        mkdir -pv $out
-+        cp -rv bin libexec $out
-+
-+        installShellCompletion \
-+          --bash --name sbx.bash completions/bash/sbx \
-+          --zsh  --name _sbx     completions/zsh/_sbx \
-+          --fish --name sbx.fish completions/fish/sbx.fish
-+
-+        runHook postInstall
-+      '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Safe environments for agents";
-+    longDescription = ''
-+      Docker Sandboxes provides sandboxes with controlled access to your
-+      filesystem, network, and tools. This means your agents can work
-+      autonomously without putting your machine or data at risk.
-+    '';
-+    homepage = "https://docs.docker.com/reference/cli/sbx/";
-+    changelog = "https://github.com/docker/sbx-releases/releases/tag/v${finalAttrs.version}";
-+    mainProgram = "sbx";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+    ];
-+    license = lib.licenses.unfree;
-+    maintainers = [
-+      lib.maintainers.skyesoss
-+      lib.maintainers.erics118
-+    ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524196
+base-commit: 52c50bd2c58cff6acfe3adad9a91aec94a667673
