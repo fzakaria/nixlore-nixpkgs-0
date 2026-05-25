@@ -1,27 +1,27 @@
 From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer: add Darwin app bundle support
-Date: Mon, 25 May 2026 21:05:38 +0000
-Message-ID: <521962.rc3299945826@nixpkgs.nixlore.dev>
-In-Reply-To: <521962.rc3299077571@nixpkgs.nixlore.dev>
-References: <521962@nixpkgs.nixlore.dev> <521962.rc3299077571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] flightgear: flightgear: 2024.1.5 -> 2024.1.6-rc1; modernization
+Date: Mon, 25 May 2026 21:12:16 +0000
+Message-ID: <522052.rc3299964020@nixpkgs.nixlore.dev>
+In-Reply-To: <522052.rc3299891453@nixpkgs.nixlore.dev>
+References: <522052@nixpkgs.nixlore.dev> <522052.rc3299891453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521962#discussion_r3299945826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522052#discussion_r3299964020
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-> @@ -70,20 +76,41 @@ buildDotnetModule rec {
+> diff --git a/pkgs/by-name/fl/flightgear/package.nix b/pkgs/by-name/fl/flightgear/package.nix
+> @@ -127,17 +107,41 @@ stdenv.mkDerivation rec {
 > [...]
-> -      ${lib.optionalString nativeWayland "--set SDL_VIDEODRIVER wayland"} \
-> +      ${
-> +        lib.optionalString (
-> +          nativeWayland && stdenvNoCC.hostPlatform.isLinux
-> +        ) "--set SDL_VIDEODRIVER wayland"
-> +      } \
->        --set OSU_EXTERNAL_UPDATE_PROVIDER 1 \
->        --set OSU_DISABLE_ERROR_REPORTING 1
+> +    };
+> +  };
+>  
+>    meta = {
+> -    description = "Flight simulator";
+> +    description = "A free and highly sophisticated flight simulator";
+> +    homepage = "https://www.flightgear.org/";
+> +    changelog = "https://wiki.flightgear.org/Changelog";
 
-Got it, missed this.
+Odd okay I found it linked somewhere but it seems [longgg deleted ](https://web.archive.org/web/20130606023321/https://wiki.flightgear.org/Changelog).
