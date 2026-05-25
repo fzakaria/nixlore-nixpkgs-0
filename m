@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.60.6 -> 0.64.0
-Date: Mon, 25 May 2026 05:32:37 +0000
-Message-ID: <523264.c4531809381@nixpkgs.nixlore.dev>
-In-Reply-To: <523264@nixpkgs.nixlore.dev>
-References: <523264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygreat: 2024.0.5 -> 2026.0.0
+Date: Mon, 25 May 2026 06:28:29 +0000
+Message-ID: <523486.c4532057160@nixpkgs.nixlore.dev>
+In-Reply-To: <523486@nixpkgs.nixlore.dev>
+References: <523486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523264#issuecomment-4531809381
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523486#issuecomment-4532057160
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed, should be good
+superseeded by https://github.com/NixOS/nixpkgs/pull/523899
