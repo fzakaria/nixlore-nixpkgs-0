@@ -1,40 +1,29 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.143.0 -> 1.144.0
-Date: Mon, 25 May 2026 13:59:26 +0000
-Message-ID: <524029.patch.7dfad65ff7b4@nixpkgs.nixlore.dev>
-In-Reply-To: <524029@nixpkgs.nixlore.dev>
-References: <524029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mystmd: 1.9.0 -> 1.9.1
+Date: Mon, 25 May 2026 13:59:28 +0000
+Message-ID: <523946.c4534829845@nixpkgs.nixlore.dev>
+In-Reply-To: <523946@nixpkgs.nixlore.dev>
+References: <523946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524029/commits/7dfad65ff7b47b3eb0282593da7f67a5625e5895
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523946#issuecomment-4534829845
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.144.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.143.0...v1.144.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@tbutter wants to merge this PR.
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 0e65b7c55092..3c091d8e69b8 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.143.0";
-+  version = "1.144.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K5NsQQ+r1XoOCfeYzZP3+2wdDpGNqWZLpe1hGqx11jA=";
-+    hash = "sha256-K8RCFHVL+E8w0webp6Bg3dma7I32iGXx9gCKnFp4d0g=";
-   };
- 
-   vendorHash = null;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tbutter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tbutter is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
