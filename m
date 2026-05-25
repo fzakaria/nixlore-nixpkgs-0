@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nextcloud-notify_push: 1.3.1 -> 1.3.3
-Date: Mon, 25 May 2026 22:56:35 +0000
-Message-ID: <523944.merged.1779749795@nixpkgs.nixlore.dev>
-In-Reply-To: <523944@nixpkgs.nixlore.dev>
-References: <523944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dfhack: move env variables into env for structuredAttrs
+Date: Mon, 25 May 2026 23:03:21 +0000
+Message-ID: <524001.r4359140885@nixpkgs.nixlore.dev>
+In-Reply-To: <524001@nixpkgs.nixlore.dev>
+References: <524001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523944
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524001#pullrequestreview-4359140885
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 636542dce19f4731f2ab0a8a7a14c357362344ff.
+Approved.
+
+Thanks, fixed the hash while I was at it.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
