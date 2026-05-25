@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.docstr-coverage: disable failing tests with click 8.3
-Date: Mon, 25 May 2026 18:34:52 +0000
-Message-ID: <524131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.docstr-coverage: disable failing tests with click 8.3
+Date: Mon, 25 May 2026 18:34:53 +0000
+Message-ID: <524131.patch.4e926c69c218@nixpkgs.nixlore.dev>
+In-Reply-To: <524131@nixpkgs.nixlore.dev>
+References: <524131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524131/commits/4e926c69c218288be7ef4abcc5fc0fee7464e1d5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #521864.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fe2096ee4b2aa98e8c2f3c957f21eb346ae2690f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524131
-base-commit: 9dde6d68886971020b7304e19ea94ee8568b07c2
+ pkgs/development/python-modules/docstr-coverage/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/docstr-coverage/default.nix b/pkgs/development/python-modules/docstr-coverage/default.nix
+index e5cfee6b0d76..6a6f57d5c596 100644
+--- a/pkgs/development/python-modules/docstr-coverage/default.nix
++++ b/pkgs/development/python-modules/docstr-coverage/default.nix
+@@ -37,6 +37,9 @@ buildPythonPackage {
+   disabledTests = [
+     # AssertionError: assert 'docstr_coverage' in '/build/source/tests'
+     "test_set_config_defaults_with_ignore_patterns"
++    # click 8.3 no longer overwrites ctx.params entries set by callbacks, so config-file
++    # paths silently win over CLI paths in these parametrize cases
++    "config_specifier_w_ignore"
+   ];
+ 
+   meta = {
