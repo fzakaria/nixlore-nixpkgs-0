@@ -1,15 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.5.2 -> 0.5.3
-Date: Mon, 25 May 2026 17:51:41 +0000
-Message-ID: <523735.merged.1779731501@nixpkgs.nixlore.dev>
-In-Reply-To: <523735@nixpkgs.nixlore.dev>
-References: <523735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oshu: init at 2.0.3
+Date: Mon, 25 May 2026 18:31:54 +0000
+Message-ID: <523713.rc3299515503@nixpkgs.nixlore.dev>
+In-Reply-To: <523713.patch.37e17c1e2986@nixpkgs.nixlore.dev>
+References: <523713@nixpkgs.nixlore.dev> <523713.patch.37e17c1e2986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523735
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523713#discussion_r3299515503
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1b231bee0ea495ee46a1400873e56dc1d01f2feb.
+> diff --git a/pkgs/by-name/os/oshu/package.nix b/pkgs/by-name/os/oshu/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "oshu";
+> +  version = "2.0.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "fmang";
+> +    repo = "oshu";
+> +    tag = "${finalAttrs.version}";
+
+```suggestion
+    tag = finalAttrs.version;
+```
