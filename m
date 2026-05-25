@@ -1,61 +1,25 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "brokenglasszero" <brokenglasszero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/steam: fails to launch
-Date: Mon, 25 May 2026 11:46:49 +0000
-Message-ID: <523427.c4534000608@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 12:05:15 +0000
+Message-ID: <523427.c4534114029@nixpkgs.nixlore.dev>
 In-Reply-To: <523427@nixpkgs.nixlore.dev>
 References: <523427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4534000608
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4534114029
+X-GitHub-Login: brokenglasszero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4533967295 from @PedroHLC :
+> Just to be 100% sure (I didn't upgrade my setup yet), are you guys hitting this issue with OUR bwrap (the one that assembles the FHS for Steam), or SteamRT3's bwrap (you have Steam Beta and enabled the SteamRT3 in the Interface settings page)?
+> 
+> EDIT: You can check this last one with:
+> 
+> ```
+> ls ~/.local/share/Steam/.steam-enable-steamrt64-client
+> ```
+> 
+> If the file exists, you have it enabled.
 
-With this configuration :
-
-```nix
-{ pkgs, ... }:
-{
-   programs = {
-     steam = {
-       enable = true;
-       # gamescopeSession.enable = true; # hotfix for https://github.com/NixOS/nixpkgs/issues/523427
-       protontricks.enable = true;
-       extest.enable = true;
-       remotePlay.openFirewall = true;
-       localNetworkGameTransfers.openFirewall = true;
-     };
- 
-     gamescope = {
-       enable = true;
-       capSysNice = true;
-     };
- 
-     gamemode.enable = true;
-   };
- 
-   environment.systemPackages = with pkgs; [
-     gamescope-wsi
-   ];
-}
-
-```
-
-Here is what I got :
-
-```console
-❯ ls "~/.local/share/Steam/.steam-enable-steamrt64-client"
-Error: nu::shell::io::not_found
-
-  × Not found
-   ╭─[repl_entry #2:1:4]
- 1 │ ls "~/.local/share/Steam/.steam-enable-steamrt64-client"
-   ·    ──────────────────────────┬──────────────────────────
-   ·                              ╰── Not found
-   ╰────
-  help: '/home/malix/~/.local/share/Steam/.steam-enable-steamrt64-client' does
-        not exist
-```
+Not using the Steam beta/SteamRT3 and running the ls comes back with no such file or directory.
