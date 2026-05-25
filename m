@@ -1,17 +1,31 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.brotlicffi: 1.2.0.0 -> 1.2.0.1
-Date: Mon, 25 May 2026 20:47:03 +0000
-Message-ID: <524188.r4358710003@nixpkgs.nixlore.dev>
-In-Reply-To: <524188@nixpkgs.nixlore.dev>
-References: <524188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-netapp: 15.0.0 -> 16.0.0
+Date: Mon, 25 May 2026 20:47:07 +0000
+Message-ID: <524178.c4537135356@nixpkgs.nixlore.dev>
+In-Reply-To: <524178@nixpkgs.nixlore.dev>
+References: <524178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524188#pullrequestreview-4358710003
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524178#issuecomment-4537135356
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 8811 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524178`
+Commit: `9f53bbe1fd85fc93dccc97fe0a71876fb5f5f0b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- aks-mcp-server
+- azure-cli
+- python313Packages.azure-mgmt-netapp
+- python314Packages.azure-mgmt-netapp
+- vscode-extensions.ms-azuretools.vscode-bicep
