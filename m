@@ -1,19 +1,24 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 16:14:31 +0000
-Message-ID: <524071.r4357810638@nixpkgs.nixlore.dev>
-In-Reply-To: <524071@nixpkgs.nixlore.dev>
-References: <524071@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_llvmPackages=5Fgit:_23.0.0?= =?utf-8?q?-unstable-2026-05-17_->_23.0.0-unstable-2026-=E2=80=A6?=
+Date: Mon, 25 May 2026 16:15:39 +0000
+Message-ID: <524085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524071#pullrequestreview-4357810638
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524085
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #523822.
 
-Thanks for picking these up!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524085
+base-commit: 92335cb4ae8c5debfc03e7c47453ff4a4376da2b
