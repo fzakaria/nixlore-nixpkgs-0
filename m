@@ -1,43 +1,50 @@
-From: "notaclementine" <notaclementine@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazyspotify: init at 0.5.1
+Subject: [PATCH 0/2] octavePackages.miscellaneous: Fix build/tests & 1.3.2 -> 1.3.3
 Date: Mon, 25 May 2026 15:45:28 +0000
-Message-ID: <524059.c4535489983@nixpkgs.nixlore.dev>
-In-Reply-To: <524059@nixpkgs.nixlore.dev>
-References: <524059@nixpkgs.nixlore.dev>
+Message-ID: <524066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524059#issuecomment-4535489983
-X-GitHub-Login: notaclementine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524066
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Miscellaneous has C++ files that Octave needs to compile when building its tarball. I don't know why this wasn't an issue before, but it made tests fail in #523897.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 524059`
-Commit: `fe642efebaa86d860c309aad84fd772fafa16195`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazyspotify
-
----
-
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lazyspotify
-
----
-
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazyspotify
+GitHub: https://github.com/NixOS/nixpkgs/pull/524066
+base-commit: ace7fd364b2d252995277bce7ed3678c9a022963
