@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinact: 3.9.2 -> 4.0.0
-Date: Mon, 25 May 2026 21:21:51 +0000
-Message-ID: <524206.patch.ac6013ee2d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <524206@nixpkgs.nixlore.dev>
-References: <524206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 5.10.0 -> 5.11.0
+Date: Mon, 25 May 2026 21:24:08 +0000
+Message-ID: <524129.c4537326296@nixpkgs.nixlore.dev>
+In-Reply-To: <524129@nixpkgs.nixlore.dev>
+References: <524129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524206/commits/ac6013ee2d9bbb7ade3caf4223fb3999671268d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524129#issuecomment-4537326296
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pinact/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The updateScript is not needed at all. Clearly r-ryantm is updating these packages right on time very soon after upstream releases new versions. See also:
 
-diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
-index a8970748c5fa..1c729b9dc239 100644
---- a/pkgs/by-name/pi/pinact/package.nix
-+++ b/pkgs/by-name/pi/pinact/package.nix
-@@ -13,16 +13,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "pinact";
--  version = "3.9.2";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "suzuki-shunsuke";
-     repo = "pinact";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wbonAugeAgN4drlndazoypQKH5vQNqmZj0Pbkmiygr0=";
-+    hash = "sha256-aY/M9sv3XxYQf/MrDnMGq5RCUA8XK9XgxzHD1l3UkAQ=";
-   };
- 
--  vendorHash = "sha256-FEZ0F/6gmWMKE5iNfBONbeEIGVwTrBgDFa7q7knrfK8=";
-+  vendorHash = "sha256-+AdS/+oDsOYG9F39IFd7bShRuCFYR9e4Vi6dRxeY82Q=";
- 
-   env.CGO_ENABLED = 0;
- 
+<https://github.com/NixOS/nixpkgs/pull/502056>
+
+I won't mind merging your PR, but I strongly prefer there wouldn't be an updateScript here since it has no value.
+
+P.S I didn't get an email notification from nixpkgs-ci[bot] requesting me to review your PR. I think this is due to the usage of curly braces in the commit messages. Ideally the bot should have notified me, but it is worth mentioning.
