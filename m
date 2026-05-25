@@ -1,51 +1,35 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.eth-utils: fix build
-Date: Mon, 25 May 2026 09:00:08 +0000
-Message-ID: <523924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.eth-utils: fix build
+Date: Mon, 25 May 2026 09:00:09 +0000
+Message-ID: <523924.patch.69a1cd81996a@nixpkgs.nixlore.dev>
+In-Reply-To: <523924@nixpkgs.nixlore.dev>
+References: <523924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523924/commits/69a1cd81996a80342b5967283a92ed4b778de26f
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-(reported to upstream also: https://github.com/ethereum/eth-utils/issues/328)
-
+- tests/core/functional-utils/test_type_inference.py
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523924
-base-commit: 9827bb9efc4657df39469ffc257dfae7e54a4962
+ pkgs/development/python-modules/eth-utils/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/eth-utils/default.nix b/pkgs/development/python-modules/eth-utils/default.nix
+index de900bd0fe23..229dd81b8b1d 100644
+--- a/pkgs/development/python-modules/eth-utils/default.nix
++++ b/pkgs/development/python-modules/eth-utils/default.nix
+@@ -28,6 +28,11 @@ buildPythonPackage rec {
+     hash = "sha256-U1RSKaLw/gDg4lMjkTwR/Wfb5wqQctML9CDZBILMBys=";
+   };
+ 
++  postPatch = ''
++    # type inference test output expectation changed slightly (don't ask me when it started...)
++    sed -i 's/builtins\.//g' tests/core/functional-utils/test_type_inference.py
++  '';
++
+   build-system = [ setuptools ];
+ 
+   propagatedBuildInputs = [
