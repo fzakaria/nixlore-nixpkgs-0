@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librashader: 0.10.1 -> 0.11.0
-Date: Mon, 25 May 2026 18:56:06 +0000
-Message-ID: <524146.patch.f7b16c5e12a1@nixpkgs.nixlore.dev>
-In-Reply-To: <524146@nixpkgs.nixlore.dev>
-References: <524146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.eth-utils: disable failing typing tests
+Date: Mon, 25 May 2026 18:57:14 +0000
+Message-ID: <524147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524146/commits/f7b16c5e12a14e19e689750b49775391c356cb36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librashader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523103.
 
-diff --git a/pkgs/by-name/li/librashader/package.nix b/pkgs/by-name/li/librashader/package.nix
-index fad26c37245a..63e2932d0a14 100644
---- a/pkgs/by-name/li/librashader/package.nix
-+++ b/pkgs/by-name/li/librashader/package.nix
-@@ -8,20 +8,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "librashader";
--  version = "0.10.1";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "SnowflakePowered";
-     repo = "librashader";
-     tag = "librashader-v${finalAttrs.version}";
--    hash = "sha256-02ZWu5kllTmQsFqQFbT8ckzhWgWkjH5YsD6mf4j0ySg=";
-+    hash = "sha256-ZkmaPv7cy2qj1I8hBiLBAIgbATS6Ooe/Y52cjKNYyCw=";
-   };
- 
-   patches = [
-     ./patches/fix-optional-dep-syntax.patch
-   ];
- 
--  cargoHash = "sha256-8F7Rl1sC3UW01HFGVp9nu83sUXrigB2URyOFSiQ6Fqs=";
-+  cargoHash = "sha256-zEHvhjFGcZ9eFWfmJfrRpbjnHPqQhZ0G3OMHBWKQBzQ=";
- 
-   buildPhase = ''
-     runHook preBuild
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524147
+base-commit: aac45e7c5ddeaec1b30430ac38b7d13fe40a25b2
