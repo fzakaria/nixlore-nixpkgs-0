@@ -1,29 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome2.libglade: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 14:57:52 +0000
-Message-ID: <524052.patch.3c879e9d1580@nixpkgs.nixlore.dev>
-In-Reply-To: <524052@nixpkgs.nixlore.dev>
-References: <524052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] invidious: unpin crystal version
+Date: Mon, 25 May 2026 14:58:16 +0000
+Message-ID: <524053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524052/commits/3c879e9d158061f58ddfd4a1751e6fc360294366
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-2/platform/libglade/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523693.
 
-diff --git a/pkgs/desktops/gnome-2/platform/libglade/default.nix b/pkgs/desktops/gnome-2/platform/libglade/default.nix
-index 73a947414794..4287dc2bf946 100644
---- a/pkgs/desktops/gnome-2/platform/libglade/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/libglade/default.nix
-@@ -38,5 +38,5 @@ stdenv.mkDerivation rec {
-       --replace "pkg-config" "$PKG_CONFIG"
-   '';
- 
--  NIX_LDFLAGS = "-lgmodule-2.0";
-+  env.NIX_LDFLAGS = "-lgmodule-2.0";
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524053
+base-commit: b8d260dd14e1d2c196ec17d79e3d36c06fa59a24
