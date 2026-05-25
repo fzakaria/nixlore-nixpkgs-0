@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bezier: unbreak on Darwin
-Date: Mon, 25 May 2026 16:16:09 +0000
-Message-ID: <523842.c4535650291@nixpkgs.nixlore.dev>
-In-Reply-To: <523842@nixpkgs.nixlore.dev>
-References: <523842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcping-rs: 1.2.26 -> 1.2.27
+Date: Mon, 25 May 2026 16:20:02 +0000
+Message-ID: <524041.c4535668300@nixpkgs.nixlore.dev>
+In-Reply-To: <524041@nixpkgs.nixlore.dev>
+References: <524041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523842#issuecomment-4535650291
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524041#issuecomment-4535668300
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524087
+@NixOS/nixpkgs-merge-bot merge
