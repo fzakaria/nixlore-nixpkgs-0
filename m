@@ -1,34 +1,54 @@
-From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
+From: "BadPseudonym" <BadPseudonym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fence: remove development only tool from bin
-Date: Mon, 25 May 2026 21:02:23 +0000
-Message-ID: <524198.patch.dde36afcea71@nixpkgs.nixlore.dev>
-In-Reply-To: <524198@nixpkgs.nixlore.dev>
-References: <524198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubootOrangePi5Ultra: init
+Date: Mon, 25 May 2026 21:03:09 +0000
+Message-ID: <524199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524198/commits/dde36afcea71595c2bd88820c5ba91c82eec0add
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524199
+X-GitHub-Login: BadPseudonym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5c63ea7297c8643c842dac22348cd4701b50b67)
----
- pkgs/by-name/fe/fence/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Adds U-Boot for the Orange Pi 5 Ultra (RK3588).
 
-diff --git a/pkgs/by-name/fe/fence/package.nix b/pkgs/by-name/fe/fence/package.nix
-index afc276324a40..11da542a8b4b 100644
---- a/pkgs/by-name/fe/fence/package.nix
-+++ b/pkgs/by-name/fe/fence/package.nix
-@@ -25,6 +25,10 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-sEGLnYC4gMo5jPCZxBXra3pmRigaq4bDcVFd52ru7rQ=";
- 
-+  subPackages = [
-+    "cmd/fence"
-+  ];
-+
-   ldflags = [
-     "-s"
-     "-w"
+Built and output files verified (u-boot.itb, idbloader.img,
+u-boot-rockchip.bin, u-boot-rockchip-spi.bin). Tested by booting
+on physical hardware (Orange Pi 5 Ultra).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524199
+base-commit: 9d8c7e18512ad14b2ce36914b653a44d9f1e9015
