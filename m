@@ -1,63 +1,50 @@
-From: "Conor" <conorbhoyle@gmail.com>
+From: "blokyk" <blokyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.braintree: 4.41.0 -> 4.43.0
-Date: Mon, 25 May 2026 01:50:23 +0000
-Message-ID: <523837.patch.bbde42c80f11@nixpkgs.nixlore.dev>
-In-Reply-To: <523837@nixpkgs.nixlore.dev>
-References: <523837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picoshare: 1.5.1 -> 1.5.2
+Date: Mon, 25 May 2026 01:51:09 +0000
+Message-ID: <523838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523837/commits/bbde42c80f11e0f6bfb2c3a6ec9757960b394331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523838
+X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fab38f96a88a01b591d63a4f0d2a3c244efa725b)
----
- .../python-modules/braintree/default.nix          | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Update to v1.5.2 for `mtlynch/picoshare`, which, [among other things](https://github.com/mtlynch/picoshare/releases/tag/1.5.2), includes several security fixes.
 
-diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
-index 13b06a77544e..8f35bed97761 100644
---- a/pkgs/development/python-modules/braintree/default.nix
-+++ b/pkgs/development/python-modules/braintree/default.nix
-@@ -7,16 +7,18 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "braintree";
--  version = "4.41.0";
-+  version = "4.43.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "braintree";
-     repo = "braintree_python";
--    rev = version;
--    hash = "sha256-5rTYRzlx/XueL6vF0/kM73bgN/QjvM55ZSLIWNI8YiQ=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-4qLi6MplXaIT8+Us3Yb9fTph74XntagBNzyS//4K5Fk=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -27,9 +29,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "braintree" ];
- 
-+  # Most integration tests require a running Braintree gateway.
-   enabledTestPaths = [
--    "tests/"
--    "tests/fixtures"
-     "tests/unit"
-     "tests/integration/test_credentials_parser.py"
-   ];
-@@ -40,4 +41,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523838
+base-commit: 250e9be4d610f5dbbbf3dfa279245d090a9d2bfc
