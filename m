@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: 1.69.0 -> 1.70.0
-Date: Mon, 25 May 2026 20:23:11 +0000
-Message-ID: <524175.patch.cbd08798ce7a@nixpkgs.nixlore.dev>
-In-Reply-To: <524175@nixpkgs.nixlore.dev>
-References: <524175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/tests/vsftpd: enable vsftpd pam service
+Date: Mon, 25 May 2026 20:23:12 +0000
+Message-ID: <524171.c4537002688@nixpkgs.nixlore.dev>
+In-Reply-To: <524171@nixpkgs.nixlore.dev>
+References: <524171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524175/commits/cbd08798ce7a36e92f56ee1b97848b128563a401
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524171#issuecomment-4537002688
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
-index 33e733fdd90d..9cf5f276fa98 100644
---- a/pkgs/by-name/bu/buf/package.nix
-+++ b/pkgs/by-name/bu/buf/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "buf";
--  version = "1.69.0";
-+  version = "1.70.0";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "buf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-x8Dj4xl67Jq0ViWu+Tz+3lAnfIpE926dIr+oe4ul0gI=";
-+    hash = "sha256-C06/5a4icjgI35ADQKvlZ6JmCCyW/9e0aF9VIpLCqn0=";
-   };
- 
--  vendorHash = "sha256-zhXpWpYd/bim5f4EQJujVm072LPgBusjCFGYAwK10HE=";
-+  vendorHash = "sha256-Vveg7rBno66IPinVs9RJtzVJdtAJE55QZfWA3WIXGDQ=";
- 
-   patches = [
-     # Skip a test that requires networking to be available to work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524171 --package nixosTests.vsftpd`
+Commit: `f6ebec3edc2d20b41b3696ba4119a8b18e9bdf76`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.vsftpd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.vsftpd
