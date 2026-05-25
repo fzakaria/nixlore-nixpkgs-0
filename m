@@ -1,15 +1,16 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: 2.33.0 -> 2.34.0
-Date: Mon, 25 May 2026 09:31:34 +0000
-Message-ID: <521905.merged.1779701494@nixpkgs.nixlore.dev>
-In-Reply-To: <521905@nixpkgs.nixlore.dev>
-References: <521905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.3.1 -> 1.3.3
+Date: Mon, 25 May 2026 10:23:01 +0000
+Message-ID: <521766.c4533491272@nixpkgs.nixlore.dev>
+In-Reply-To: <521766@nixpkgs.nixlore.dev>
+References: <521766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521905
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521766#issuecomment-4533491272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 170e319c435f5e7f3b697fa3581ae78590ae4682.
+Successfully created backport PR for `release-26.05`:
+- #523944
