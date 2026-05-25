@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Georgy Charkseliani" <giordano2407@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] corkscrew: fix build on Darwin
-Date: Mon, 25 May 2026 18:49:24 +0000
-Message-ID: <524140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corkscrew: fix build on Darwin
+Date: Mon, 25 May 2026 18:49:25 +0000
+Message-ID: <524140.patch.0cb195e65344@nixpkgs.nixlore.dev>
+In-Reply-To: <524140@nixpkgs.nixlore.dev>
+References: <524140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524140/commits/0cb195e65344223d61da55836a85455f50428cbc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #522729.
+Define ANSI_FUNC so corkscrew uses ANSI C function definitions instead of legacy K&R definitions rejected by modern Clang/C23.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: OpenCode (openai/gpt-5.5)
+(cherry picked from commit 47eb5f6f4d53cdc559004807c11574b169d17455)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524140
-base-commit: aac45e7c5ddeaec1b30430ac38b7d13fe40a25b2
+ pkgs/by-name/co/corkscrew/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/co/corkscrew/package.nix b/pkgs/by-name/co/corkscrew/package.nix
+index ac48fa7ee387..314c8767c9e4 100644
+--- a/pkgs/by-name/co/corkscrew/package.nix
++++ b/pkgs/by-name/co/corkscrew/package.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+ 
++  env.NIX_CFLAGS_COMPILE = "-DANSI_FUNC";
++
+   meta = {
+     homepage = "https://github.com/bryanpkc/corkscrew";
+     description = "Tool for tunneling SSH through HTTP proxies";
