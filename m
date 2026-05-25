@@ -1,27 +1,21 @@
 From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mhalo: init at 0-unstable-2024-09-14
-Date: Mon, 25 May 2026 21:05:30 +0000
-Message-ID: <521851.c4537222032@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 21:08:59 +0000
+Message-ID: <521851.r4358775313@nixpkgs.nixlore.dev>
 In-Reply-To: <521851@nixpkgs.nixlore.dev>
 References: <521851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521851#issuecomment-4537222032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521851#pullrequestreview-4358775313
 X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM! Builds, runs.
 
-Command: `nixpkgs-review pr 521851`
-Commit: `826cc2936ddea87891f980cde0062fbff63249d2`
+Although on my system (Plasma 6.6.5, catppuccin cursors) the highlight works but the pointer is hidden. This could be caused by any number of things which I personally don't have time to look into.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mhalo
+Reviewed-by: GiggleSquid <GiggleSquid@users.noreply.github.com>
