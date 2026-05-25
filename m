@@ -1,54 +1,89 @@
-From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
+From: "Nidhish Chauhan" <solemnsquire@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dustracing2d: init at 2.2.0
-Date: Mon, 25 May 2026 15:05:35 +0000
-Message-ID: <524055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dustracing2d: init at 2.2.0
+Date: Mon, 25 May 2026 15:05:36 +0000
+Message-ID: <524055.patch.dc9479162bc0@nixpkgs.nixlore.dev>
+In-Reply-To: <524055@nixpkgs.nixlore.dev>
+References: <524055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524055/commits/dc9479162bc0f3adcb190b35c3dcd3f611f285c5
 X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #380688
-
-Add a package of [dustracing2d](https://github.com/juzzlin/DustRacing2D) which is a top-down car racing game.
-
-Note: The game currently fails to create an OpenGL 2.1 context on my Fedora KDE Wayland. This appears to be an upstream Qt6/OpenGL compatibility issue rather than a packaging issue, as the application builds and starts successfully. Additional testing on other platforms would be appreciated.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524055
-base-commit: 98f5b893ada6475a812ce8c850d58c944d61c6e2
+ pkgs/by-name/du/dustracing2d/package.nix | 64 ++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/du/dustracing2d/package.nix
+
+diff --git a/pkgs/by-name/du/dustracing2d/package.nix b/pkgs/by-name/du/dustracing2d/package.nix
+new file mode 100644
+index 000000000000..6576222888cb
+--- /dev/null
++++ b/pkgs/by-name/du/dustracing2d/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  qt6Packages,
++  openal,
++  libvorbis,
++  libogg,
++  libGL,
++  libGLU,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dustracing2d";
++  version = "2.2.0";
++
++  src = fetchFromGitHub {
++    owner = "juzzlin";
++    repo = "DustRacing2D";
++    tag = finalAttrs.version;
++    hash = "sha256-1+oKSO0pjUBgnlM9J2BB7Xyqbk8liebzUqxKY5M82qg=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt6Packages.wrapQtAppsHook
++    qt6Packages.qttools
++  ];
++
++  buildInputs = [
++    qt6Packages.qtbase
++    qt6Packages.qtsvg
++    qt6Packages.qtwayland
++    openal
++    libvorbis
++    libogg
++    libGL
++    libGLU
++  ];
++
++  cmakeFlags = [
++    "-DReleaseBuild=ON"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Top-down 2D racing game with split-screen multiplayer";
++    homepage = "https://juzzlin.github.io/DustRacing2D/index.html";
++    downloadPage = "https://github.com/juzzlin/DustRacing2D";
++    changelog = "https://github.com/juzzlin/DustRacing2D/releases/tag/${finalAttrs.version}";
++    mainProgram = "dustrac-game";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ castorNova2 ];
++  };
++})
