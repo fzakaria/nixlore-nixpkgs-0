@@ -1,19 +1,19 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcape: unstable-2018-03-01 -> 1.2
-Date: Mon, 25 May 2026 12:34:16 +0000
-Message-ID: <523983.r4356664148@nixpkgs.nixlore.dev>
-In-Reply-To: <523983@nixpkgs.nixlore.dev>
-References: <523983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mystmd: 1.9.0 -> 1.9.1
+Date: Mon, 25 May 2026 12:34:25 +0000
+Message-ID: <523946.r4356665108@nixpkgs.nixlore.dev>
+In-Reply-To: <523946@nixpkgs.nixlore.dev>
+References: <523946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523983#pullrequestreview-4356664148
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523946#pullrequestreview-4356665108
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+checked if binary works and ran nixpkgs-review
 
-Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
+Reviewed-by: tbutter <tbutter@users.noreply.github.com>
