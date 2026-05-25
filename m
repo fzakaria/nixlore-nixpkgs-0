@@ -1,13 +1,13 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Mon, 25 May 2026 03:21:11 +0000
-Message-ID: <522847.rc3295897758@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 03:24:21 +0000
+Message-ID: <522847.rc3295903237@nixpkgs.nixlore.dev>
 In-Reply-To: <522847.rc3293330697@nixpkgs.nixlore.dev>
 References: <522847@nixpkgs.nixlore.dev> <522847.rc3293330697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#discussion_r3295897758
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#discussion_r3295903237
+X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    # stage for Alire GNAT. Skip adding flags here.
 > +    + optionalString (!nativeTools && !isArocc && !isAlireGNAT) ''
 
-Yeah, the build just failed for me. Did you mention that the build did succeed without the bintoolsDualAs though? I'll check it myself as well, including x86_64-darwin
+> Yeah, the build just failed for me. Did you mention that the build did succeed without the bintoolsDualAs though? I'll check it myself as well, including x86_64-darwin
+
+Yes, I have successful builds with `bintoolsDualAs` removed.
