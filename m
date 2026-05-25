@@ -1,54 +1,58 @@
-From: "BadPseudonym" <BadPseudonym@users.noreply.github.com>
+From: "BadPseudonym" <44095640+BadPseudonym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootOrangePi5Ultra: init
-Date: Mon, 25 May 2026 21:03:09 +0000
-Message-ID: <524199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootOrangePi5Ultra: init
+Date: Mon, 25 May 2026 21:03:10 +0000
+Message-ID: <524199.patch.5713ca11959f@nixpkgs.nixlore.dev>
+In-Reply-To: <524199@nixpkgs.nixlore.dev>
+References: <524199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524199/commits/5713ca11959fa18556ef22107791202ff7a2f18b
 X-GitHub-Login: BadPseudonym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds U-Boot for the Orange Pi 5 Ultra (RK3588).
-
-Built and output files verified (u-boot.itb, idbloader.img,
-u-boot-rockchip.bin, u-boot-rockchip-spi.bin). Tested by booting
-on physical hardware (Orange Pi 5 Ultra).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524199
-base-commit: 9d8c7e18512ad14b2ce36914b653a44d9f1e9015
+ pkgs/misc/uboot/default.nix     | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix |  1 +
+ 2 files changed, 17 insertions(+)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index d154e7054ef6..734beeefb443 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -558,6 +558,22 @@ in
+     ];
+   };
+ 
++  ubootOrangePi5Ultra = buildUBoot {
++    defconfig = "orangepi-5-ultra-rk3588_defconfig";
++    extraMeta.platforms = [ "aarch64-linux" ];
++    strictDeps = true;
++    env = {
++      BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++      ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    };
++    filesToInstall = [
++      "u-boot.itb"
++      "idbloader.img"
++      "u-boot-rockchip.bin"
++      "u-boot-rockchip-spi.bin"
++    ];
++  };
++
+   ubootOrangePiPc = buildUBoot {
+     defconfig = "orangepi_pc_defconfig";
+     extraMeta.platforms = [ "armv7l-linux" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 40a7918d215f..abccc3e128c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8670,6 +8670,7 @@ with pkgs;
+     ubootOrangePi5
+     ubootOrangePi5Max
+     ubootOrangePi5Plus
++    ubootOrangePi5Ultra
+     ubootOrangePiPc
+     ubootOrangePiZeroPlus2H5
+     ubootOrangePiZero
