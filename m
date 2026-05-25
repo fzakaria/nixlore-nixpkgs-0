@@ -1,15 +1,286 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistral-common: 1.8.8 -> 1.11.0
-Date: Mon, 25 May 2026 00:08:16 +0000
-Message-ID: <512667.merged.1779667696@nixpkgs.nixlore.dev>
-In-Reply-To: <512667@nixpkgs.nixlore.dev>
-References: <512667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add missing meta.homepage with source git repository
+Date: Mon, 25 May 2026 11:34:30 +0000
+Message-ID: <512901.r4356364375@nixpkgs.nixlore.dev>
+In-Reply-To: <512901@nixpkgs.nixlore.dev>
+References: <512901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512667
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512901#pullrequestreview-4356364375
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e46eadc43c969a1cb171b8ab7bcff4bef291a71.
+A few `301` & 404` that could be resolved:
+
+```sh
+curl -sSL https://github.com/NixOS/nixpkgs/pull/512901.patch \
+    | grep "+.*homepage =" \
+    | grep -Po "https://[^\"]+" \
+    | xargs -i sh -c 'echo -e "{}: $(curl -sS -I {} | head -n 1)"'
+```
+
+```
+https://git.sr.ht/~nabijaczleweli/archivemount-ng: HTTP/2 200 
+https://git.tvdr.de/?p=vdr.git: HTTP/1.1 200 OK
+https://invent.kde.org/office/alkimia: HTTP/2 200 
+https://github.com/mopidy/mopidy-soundcloud: HTTP/2 200 
+https://github.com/wastis/BluetoothManager: HTTP/2 200 
+https://github.com/kodi-game/peripheral.steamcontroller: HTTP/2 200 
+https://github.com/xbmc/kodi-platform: HTTP/2 200 
+https://github.com/keith/edit-weechat: HTTP/2 200 
+https://github.com/Grumbel/argpp: HTTP/2 200 
+https://github.com/carlobaldassi/gimp-lqr-plugin: HTTP/2 200 
+https://github.com/Attempto/Clex: HTTP/2 200 
+https://github.com/lmanul/gimp-texturize: HTTP/2 200 
+https://github.com/chan-sccp/chan-sccp: HTTP/2 200 
+https://github.com/xbmc/vfs.sftp: HTTP/2 200 
+https://github.com/xbmc/vfs.rar: HTTP/2 200 
+https://github.com/ambrop72/badvpn: HTTP/2 200 
+https://github.com/xbmc/vfs.libarchive: HTTP/2 200 
+https://github.com/7c6f434c/monotone-mirror: HTTP/2 200 
+https://github.com/SimonLarsen/90-Second-Portraits: HTTP/2 200 
+https://github.com/bacnet-stack/bacnet-stack: HTTP/2 200 
+https://github.com/mdk97/aitrack-linux: HTTP/2 200 
+https://github.com/xbmc/peripheral.joystick: HTTP/2 200 
+https://github.com/jakcron/Project_CTR: HTTP/2 301 
+https://github.com/matricks/bam: HTTP/2 200 
+https://github.com/Gottox/bgs: HTTP/2 200 
+https://github.com/mxgmn/ConvChain: HTTP/2 200 
+https://github.com/contour-terminal/boxed-cpp: HTTP/2 200 
+https://github.com/dell/biosdevname: HTTP/2 200 
+https://github.com/SteamRE/DepotDownloader: HTTP/2 200 
+https://github.com/bash-unit/bash_unit: HTTP/2 200 
+https://github.com/voldikss/coc-extensions: HTTP/2 200 
+https://github.com/nix-community/crystal2nix: HTTP/2 200 
+https://salsa.debian.org/debian/devscripts: HTTP/2 200 
+https://github.com/tjol/ckdl: HTTP/2 200 
+https://git.FreeBSD.org/ports: HTTP/1.1 302 Moved Temporarily
+https://salsa.debian.org/reproducible-builds/disorderfs: HTTP/2 200 
+https://github.com/dellytools/delly: HTTP/2 200 
+https://github.com/tomdoherty/cidrgrep: HTTP/2 200 
+https://github.com/Azure/azure-storage-fuse: HTTP/2 200 
+https://gitlab.freedesktop.org/libevdev/evtest: HTTP/2 200 
+https://github.com/chaos/diod: HTTP/2 200 
+https://github.com/breitburg/domine: HTTP/2 200 
+https://github.com/dnsviz/dnsviz: HTTP/2 200 
+https://github.com/SimonLarsen/duckmarines: HTTP/2 200 
+https://github.com/harness/drone-cli: HTTP/2 200 
+https://gitlab.com/flightgear/flightgear: HTTP/2 200 
+https://github.com/humblepenguinn/envio: HTTP/2 200 
+https://github.com/svanderburg/dydisnix: HTTP/2 200 
+https://github.com/manojkarthick/expenses: HTTP/2 200 
+https://gitlab.com/gitlab-org/container-registry: HTTP/2 200 
+https://github.com/irungentoo/filter_audio: HTTP/2 200 
+https://github.com/NVlabs/flip: HTTP/2 200 
+https://gitlab.com/gitlab-org/gitlab-elasticsearch-indexer: HTTP/2 200 
+https://github.com/fplll/fplll: HTTP/2 200 
+https://github.com/fplll/fplll: HTTP/2 200 
+https://gitlab.com/postmarketOS/gnss-share: HTTP/2 200 
+https://github.com/mmitch/gbsplay: HTTP/2 200 
+https://github.com/falconpl/falcon: HTTP/2 200 
+https://github.com/Grumbel/geomcpp: HTTP/2 200 
+https://github.com/rfc2822/GfxTablet: HTTP/2 200 
+https://github.com/GoldenCheetah/GoldenCheetah: HTTP/2 200 
+https://github.com/libglui/glui: HTTP/2 200 
+https://github.com/coveooss/gotemplate: HTTP/2 200 
+https://github.com/juchem/gopro-tool: HTTP/2 200 
+https://github.com/hyprwm/contrib: HTTP/2 200 
+https://github.com/hyprwm/contrib: HTTP/2 200 
+https://github.com/elazarl/go-bindata-assetfs: HTTP/2 200 
+https://github.com/linux-usb-gadgets/gt: HTTP/2 200 
+https://github.com/wmww/gtk4-layer-shell: HTTP/2 200 
+https://github.com/mono/gtk-sharp-beans: HTTP/2 200 
+https://github.com/glaubitz/hfs: HTTP/2 200 
+https://github.com/lukaswrz/hiraeth: HTTP/2 200 
+https://github.com/notpeelz/gtkclipblock: HTTP/2 200 
+https://github.com/aktau/hhpc: HTTP/2 200 
+https://git.sr.ht/~woffs/loadwatch: HTTP/2 200 
+https://github.com/aarond10/https_dns_proxy: HTTP/2 200 
+https://github.com/jedisct1/ipgrep: HTTP/2 200 
+https://github.com/Intel-Media-SDK/MediaSDK: HTTP/2 200 
+https://github.com/redpanda-data/kminion: HTTP/2 200 
+https://github.com/lschulz/ioq3-scion: HTTP/2 200 
+https://github.com/cbednarski/hostess: HTTP/2 200 
+https://github.com/guysherman/jack-passthrough: HTTP/2 200 
+https://github.com/Lora-net/gateway_2g4_hal: HTTP/2 200 
+https://github.com/rra/kstart: HTTP/2 200 
+https://github.com/fetchinson/kwakd: HTTP/2 200 
+https://github.com/contour-terminal/libunicode: HTTP/2 200 
+https://github.com/brocaar/sx1302_hal: HTTP/2 200 
+https://github.com/dgarage/NBXplorer: HTTP/2 301 
+https://github.com/linux-usb-gadgets/libusbgx: HTTP/2 200 
+https://github.com/minio/certgen: HTTP/2 200 
+https://github.com/Juniper/libxo: HTTP/2 200 
+https://github.com/chkr1011/mqttMultimeter: HTTP/2 200 
+https://github.com/logmich/logmich: HTTP/2 200 
+https://github.com/ydlr/mix2nix: HTTP/2 200 
+https://github.com/Stabyourself/mari0: HTTP/2 200 
+https://github.com/pali/mvebu64boot: HTTP/2 200 
+https://github.com/stapelberg/mscompress: HTTP/2 200 
+https://github.com/Chinachu/Mirakurun: HTTP/2 200 
+https://gitlab.gnome.org/GNOME/network-manager-iodine: HTTP/2 200 
+https://github.com/SimonLarsen/mrrescue: HTTP/2 200 
+https://github.com/naclander/netris: HTTP/2 200 
+https://github.com/dun/munge: HTTP/2 200 
+https://github.com/muennich/physlock: HTTP/2 301 
+https://github.com/intel/msr-tools: HTTP/2 200 
+https://github.com/Draradech/NewtonWars: HTTP/2 200 
+https://github.com/nilfs-dev/nilfs-utils: HTTP/2 200 
+https://github.com/matthewbauer/NSPlist: HTTP/2 200 
+https://github.com/vernnobile/oxygenFont: HTTP/2 200 
+https://github.com/hardkernel/u-boot: HTTP/2 200 
+https://github.com/rg3/numlockx: HTTP/2 200 
+https://github.com/fernandotcl/pa-applet: HTTP/2 200 
+https://github.com/wgois/OIS: HTTP/2 200 
+https://github.com/Stabyourself/orthorobot: HTTP/2 200 
+https://github.com/arrufat/pdftag: HTTP/2 200 
+https://gitlab.freedesktop.org/xorg/app/quartz-wm: HTTP/2 200 
+https://github.com/NiklasRosenstein/pbzx: HTTP/2 200 
+https://codeberg.org/annaaurora/seehecht: HTTP/2 200 
+https://github.com/amyipdev/pwalarmd: HTTP/2 200 
+https://github.com/amyipdev/pwalarmd: HTTP/2 200 
+https://github.com/matthewbauer/PlistCpp: HTTP/2 200 
+https://github.com/pypa/pipenv: HTTP/2 200 
+https://github.com/Grumbel/priocpp: HTTP/2 200 
+https://github.com/PowerShellMafia/PowerSploit: HTTP/2 200 
+https://github.com/vasi/pixz: HTTP/2 200 
+https://github.com/powercap/powercap: HTTP/2 200 
+https://github.com/dlbeer/quirc: HTTP/2 200 
+https://github.com/bestpractical/rt: HTTP/2 200 
+https://github.com/leahneukirchen/rwc: HTTP/2 200 
+https://github.com/vlm/zip-fix-filename-encoding: HTTP/2 200 
+https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard: HTTP/2 200 
+https://github.com/mxgmn/SynTex: HTTP/2 301 
+https://github.com/Realtek-OpenSource/android_hardware_realtek: HTTP/2 200 
+https://github.com/raphael/linux-samus: HTTP/2 200 
+https://github.com/lispparser/sexp-cpp: HTTP/2 200 
+https://github.com/cr-marcstevens/sha1collisiondetection: HTTP/2 200 
+https://gitlab.com/rezozer/forks/sympow: HTTP/2 200 
+https://github.com/alebastr/sway-systemd: HTTP/2 200 
+https://github.com/stlink-org/stlink: HTTP/2 200 
+https://github.com/leahneukirchen/snooze: HTTP/2 200 
+https://github.com/resurrecting-open-source-projects/stress: HTTP/2 200 
+https://github.com/rockymadden/slack-cli: HTTP/2 200 
+https://github.com/sineemore/stw: HTTP/2 200 
+https://github.com/Grumbel/strutcpp: HTTP/2 200 
+https://github.com/tbvdm/sigtop: HTTP/2 200 
+https://github.com/microsoft/hcsshim: HTTP/2 200 
+https://gitlab.com/blinry/wireworld: HTTP/2 200 
+https://github.com/zevv/termtekst: HTTP/2 200 
+https://github.com/contour-terminal/termbench-pro: HTTP/2 200 
+https://github.com/OceanSprint/tesh: HTTP/2 200 
+https://github.com/Grumbel/tinycmmc: HTTP/2 200 
+https://github.com/tinygettext/tinygettext: HTTP/2 200 
+https://git.suckless.org/xssstate/file/README.html: HTTP/1.1 200 OK
+https://github.com/mxgmn/WaveFunctionCollapse: HTTP/2 200 
+https://github.com/teleshoes/tpacpi-bat: HTTP/2 200 
+https://github.com/Grumbel/uitest: HTTP/2 200 
+https://github.com/Drewol/unnamed-sdvx-clone: HTTP/2 200 
+https://github.com/SpacingBat3/WebCord: HTTP/2 200 
+https://github.com/WindstilleTeam/wstsound: HTTP/2 200 
+https://github.com/xorg62/wmfs: HTTP/2 200 
+https://github.com/matthewbauer/xib2nib: HTTP/2 200 
+https://github.com/jcs/xbanish: HTTP/2 200 
+https://github.com/flatpak/xdg-desktop-portal-gtk: HTTP/2 200 
+https://github.com/Mystro256/xsensors: HTTP/2 200 
+https://github.com/Grumbel/xdgcpp: HTTP/2 200 
+https://github.com/xdbob/xss-lock: HTTP/2 200 
+https://github.com/eriklax/xva-img: HTTP/2 200 
+https://github.com/llvm/llvm-project: HTTP/2 200 
+https://github.com/llvm/llvm-project: HTTP/2 200 
+https://github.com/llvm/llvm-project: HTTP/2 200 
+https://github.com/fogti/zs-apc-spdu-ctl: HTTP/2 200 
+https://github.com/ayoy/qoauth: HTTP/2 200 
+https://github.com/thoughtpolice/yosys-bluespec: HTTP/2 200 
+https://github.com/joaotavora/sly: HTTP/2 200 
+https://github.com/SahilKang/cl-avro: HTTP/2 200 
+https://github.com/brocaar/lora_gateway: HTTP/2 200 
+https://github.com/bohonghuang/cl-gtk4: HTTP/2 200 
+https://github.com/bohonghuang/cl-gtk4: HTTP/2 200 
+https://github.com/bohonghuang/cl-gtk4: HTTP/2 200 
+https://github.com/soulthreads/xwinmosaic: HTTP/2 200 
+https://github.com/kaveh808/kons-9: HTTP/2 200 
+https://github.com/kaveh808/kons-9: HTTP/2 200 
+https://gitlab.com/nomadic-labs/ringo: HTTP/2 200 
+https://gitlab.com/nomadic-labs/ringo: HTTP/2 200 
+https://gitlab.com/irill/camlbz2: HTTP/2 200 
+https://github.com/openwebos/novacomd: HTTP/2 200 
+https://github.com/fukamachi/qlot: HTTP/2 200 
+https://github.com/openwebos/novacom: HTTP/2 200 
+https://github.com/openwebos/cmake-modules-webos: HTTP/2 200 
+https://github.com/itszor/newlib-vc4: HTTP/2 200 
+https://github.com/openrisc/newlib: HTTP/2 200 
+https://github.com/backtracking/ocaml-hashcons: HTTP/2 200 
+https://gitlab.com/nomadic-labs/lwt-exit: HTTP/2 200 
+https://github.com/flh/ocaml-fontconfig: HTTP/2 200 
+https://gitlab.com/nomadic-labs/lwt-watcher: HTTP/2 200 
+https://github.com/ocaml/camlp-streams: HTTP/2 200 
+https://github.com/kimgr/asn1ate: HTTP/2 301 
+https://gitlab.com/nomadic-labs/ocaml-secp256k1-internal: HTTP/2 200 
+https://gitlab.com/nomadic-labs/ringo: HTTP/2 200 
+https://github.com/rbardou/clap: HTTP/2 200 
+https://gitlab.com/nomadic-labs/tezt: HTTP/2 200 
+https://github.com/reasonml/reason-native: HTTP/2 200 
+https://github.com/reasonml/reason-native: HTTP/2 200 
+https://github.com/reasonml/reason-native: HTTP/2 200 
+https://github.com/reasonml/reason-native: HTTP/2 200 
+https://github.com/reasonml/reason-native: HTTP/2 200 
+https://github.com/reasonml/reason-native: HTTP/2 200 
+https://github.com/reasonml/reason-native: HTTP/2 200 
+https://github.com/reasonml/reason-native: HTTP/2 200 
+https://github.com/paypal/Checkout-Python-SDK: HTTP/2 404 
+https://github.com/anthony-tuininga/cx_Logging: HTTP/2 200 
+https://github.com/juergenhoetzel/ocaml-systemd: HTTP/2 200 
+https://github.com/nolar/kmock: HTTP/2 200 
+https://github.com/marcelotduarte/freeze-core: HTTP/2 200 
+https://github.com/jazzband/django-auditlog: HTTP/2 200 
+https://github.com/radude/mdx_truly_sane_lists: HTTP/2 200 
+https://github.com/henningkerstan/enocean-async: HTTP/2 200 
+https://github.com/trag1c/outspin: HTTP/2 200 
+https://github.com/trag1c/paperbush: HTTP/2 200 
+https://github.com/cpcloud/protoletariat: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-battery: HTTP/2 200 
+https://github.com/eraserhd/tmux-ctrlw: HTTP/2 200 
+https://github.com/ilotoki0804/tstr: HTTP/2 200 
+https://github.com/microsoft/mscclpp: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-cpu: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-copycat: HTTP/2 200 
+https://github.com/nix-community/luarocks-nix: HTTP/2 200 
+https://github.com/umlaeute/pyftgl: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-fpp: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-maildir-counter: HTTP/2 200 
+https://github.com/luarocks/luarocks: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-logging: HTTP/2 200 
+https://github.com/odedlaz/tmux-onedark-theme: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-net-speed: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-online-status: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-sensible: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-pain-control: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-open: HTTP/2 200 
+https://github.com/eraserhd/tmux-plumb: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-sessionist: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-prefix-highlight: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-sidebar: HTTP/2 200 
+https://github.com/joshmedeski/t-smart-tmux-session-manager: HTTP/2 200 
+https://github.com/seebi/tmux-colors-solarized: HTTP/2 200 
+https://github.com/mtorromeo/r8168: HTTP/2 200 
+https://github.com/christoomey/vim-tmux-navigator: HTTP/2 200 
+https://github.com/samoshkin/tmux-plugin-sysstat: HTTP/2 200 
+https://gitlab.com/odfplugfest/xmlmirror.git: HTTP/2 302 
+https://github.com/Morantron/tmux-fingers: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-yank: HTTP/2 200 
+https://github.com/liquidat/nagios-icinga-openvpn: HTTP/2 200 
+https://gitlab.com/federicomenaquintero/bzip2: HTTP/2 200 
+https://github.com/michelp/pgjwt: HTTP/2 200 
+https://github.com/oh-my-fish/plugin-grc: HTTP/2 200 
+https://github.com/tmux-plugins/tmux-urlview: HTTP/2 200 
+https://github.com/apple-oss-distributions/adv_cmds: HTTP/2 200 
+https://github.com/kanjitalk755/macemu: HTTP/2 200 
+https://github.com/eulerto/pg_similarity: HTTP/2 200 
+https://github.com/oh-my-fish/plugin-foreign-env: HTTP/2 200 
+https://github.com/ibus/ibus-pinyin: HTTP/2 200 
+https://github.com/libpinyin/ibus-libpinyin: HTTP/2 200 
+https://github.com/archlinux/svntogit-packages: HTTP/2 200
+```
