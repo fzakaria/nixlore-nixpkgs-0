@@ -1,15 +1,15 @@
-From: "mesalon" <mesalon@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unityhub: Missing dependency causes Windows Build Support to fail installing
-Date: Sun, 24 May 2026 14:54:06 +0000
-Message-ID: <500218.c4529072122@nixpkgs.nixlore.dev>
-In-Reply-To: <500218@nixpkgs.nixlore.dev>
-References: <500218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: add p7zip as dependency to allow Unity Hub to extract Windows Build Support
+Date: Mon, 25 May 2026 20:20:31 +0000
+Message-ID: <500431.c4536988698@nixpkgs.nixlore.dev>
+In-Reply-To: <500431@nixpkgs.nixlore.dev>
+References: <500431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500218#issuecomment-4529072122
-X-GitHub-Login: mesalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500431#issuecomment-4536988698
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here, when installing Windows build support. Fixed by launching from `nix-shell -p p7zip --run "unityhub"`
+@ToasterUwU it seems that @SuperSandro2000 might've missed this PR... perhaps we can post again for visiblity, or maybe we can just merge the p7zip dep first and see if that catches their attention.
