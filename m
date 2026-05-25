@@ -1,49 +1,48 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] faiss: fix cmake CUDA logic to fix downstream consumers
-Date: Mon, 25 May 2026 20:17:41 +0000
-Message-ID: <524173.patch.3dbdf4f0555b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] colmap: fix CUDA support
+Date: Mon, 25 May 2026 20:17:42 +0000
+Message-ID: <524173.patch.bcb2907c6261@nixpkgs.nixlore.dev>
 In-Reply-To: <524173@nixpkgs.nixlore.dev>
 References: <524173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173/commits/3dbdf4f0555b819fc086b37ddc5ca2b07181fa30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173/commits/bcb2907c6261eaa8ac7a836e377ac853e0d39043
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/faiss/package.nix | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ pkgs/by-name/co/colmap/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/fa/faiss/package.nix b/pkgs/by-name/fa/faiss/package.nix
-index b4b74a815cfc..2f1d23c5089e 100644
---- a/pkgs/by-name/fa/faiss/package.nix
-+++ b/pkgs/by-name/fa/faiss/package.nix
-@@ -97,10 +97,22 @@ stdenv.mkDerivation (finalAttrs: {
-      python -m pip wheel --verbose --no-index --no-deps --no-clean --no-build-isolation --wheel-dir dist .)
-   '';
+diff --git a/pkgs/by-name/co/colmap/package.nix b/pkgs/by-name/co/colmap/package.nix
+index b0349d0173a2..fdee6db0126a 100644
+--- a/pkgs/by-name/co/colmap/package.nix
++++ b/pkgs/by-name/co/colmap/package.nix
+@@ -62,14 +62,12 @@ let
+     onnxruntime
+   ]
+   ++ lib.optionals cudaSupport [
+-    cudatoolkit
+-    (lib.getOutput "static" cudaPackages.cuda_cudart)
++    cudaPackages.cuda_cudart # CUDA::cudart, used by COLMAP and faiss
++    cudaPackages.libcublas # CUDA::cublas, propagated by faiss' exported targets
++    cudaPackages.libcurand # CUDA::curand, used by COLMAP
+   ]
+   ++ lib.optional stdenv'.cc.isClang llvmPackages.openmp;
  
--  postInstall = lib.optionalString pythonSupport ''
--    mkdir "$dist"
--    cp faiss/python/dist/*.whl "$dist/"
--  '';
-+  postInstall =
-+    lib.optionalString pythonSupport ''
-+      mkdir "$dist"
-+      cp faiss/python/dist/*.whl "$dist/"
-+    ''
-+    # The GPU targets in faiss-targets.cmake reference CUDA imported targets
-+    # (CUDA::cudart, CUDA::cublas), but faiss-config.cmake never finds them.
-+    # Declare the dependency so downstream find_package(faiss) resolves them.
-+    + lib.optionalString cudaSupport ''
-+      substituteInPlace "$out/share/faiss/faiss-config.cmake" \
-+        --replace-fail \
-+          'include("''${CMAKE_CURRENT_LIST_DIR}/faiss-targets.cmake")' \
-+          'include(CMakeFindDependencyMacro)
-+      find_dependency(CUDAToolkit)
-+      include("''${CMAKE_CURRENT_LIST_DIR}/faiss-targets.cmake")'
-+    '';
+-  # TODO: migrate to redist packages
+-  inherit (cudaPackages) cudatoolkit;
+-
+   # COLMAP needs these model files to run the ONNX tests
+   # Based on: https://github.com/colmap/colmap/blob/79efc74b2b614935a3c69b1f983f2bad23a836a1/src/colmap/feature/resources.h#L36
+   modelsForTesting = [
+@@ -179,6 +177,7 @@ stdenv'.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals cudaSupport [
+     autoAddDriverRunpath
++    cudaPackages.cuda_nvcc
+   ];
  
-   passthru = {
-     inherit cudaSupport cudaPackages pythonSupport;
+   doCheck = enableTests;
