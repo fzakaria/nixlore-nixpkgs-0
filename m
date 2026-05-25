@@ -1,15 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: substitute pname for strings (pkgs/development/)
-Date: Mon, 25 May 2026 11:18:55 +0000
-Message-ID: <511828.r4356277986@nixpkgs.nixlore.dev>
-In-Reply-To: <511828@nixpkgs.nixlore.dev>
-References: <511828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zellijPlugins: init
+Date: Mon, 25 May 2026 12:41:11 +0000
+Message-ID: <511825.r4356699841@nixpkgs.nixlore.dev>
+In-Reply-To: <511825@nixpkgs.nixlore.dev>
+References: <511825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511828#pullrequestreview-4356277986
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511825#pullrequestreview-4356699841
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds Can you rebase this? :D
+Approved.
+
+LGTM.
+
+Test building right now. If everyone else approves, I am very happy to merge this!
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
