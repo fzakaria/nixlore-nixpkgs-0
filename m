@@ -1,72 +1,33 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygreat: 2024.0.5 -> 2026.0.0
-Date: Mon, 25 May 2026 06:53:04 +0000
-Message-ID: <523899.c4532191254@nixpkgs.nixlore.dev>
-In-Reply-To: <523899@nixpkgs.nixlore.dev>
-References: <523899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] age-plugin-fido2prf: fix darwin build by patching hardcoded Homebrew paths
+Date: Mon, 25 May 2026 06:54:48 +0000
+Message-ID: <523860.c4532201520@nixpkgs.nixlore.dev>
+In-Reply-To: <523860@nixpkgs.nixlore.dev>
+References: <523860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523899#issuecomment-4532191254
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523860#issuecomment-4532201520
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@delafthi wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: delafthi is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 523899`
-Commit: `e04b73aa6a7a2e8c634ee2b2a3bb6d75c651d001`
+> [!TIP]
+> Maintainers eligible to merge are:
+> - claraphyll
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- cynthion (python313Packages.cynthion)
-- cynthion.dist (python313Packages.cynthion.dist)
-- python313Packages.pygreat
-- python313Packages.pygreat.dist
-- python314Packages.cynthion
-- python314Packages.cynthion.dist
-- python314Packages.pygreat
-- python314Packages.pygreat.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- cynthion (python313Packages.cynthion)
-- cynthion.dist (python313Packages.cynthion.dist)
-- python313Packages.pygreat
-- python313Packages.pygreat.dist
-- python314Packages.cynthion
-- python314Packages.cynthion.dist
-- python314Packages.pygreat
-- python314Packages.pygreat.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pygreat
-- python313Packages.pygreat.dist
-- python314Packages.pygreat
-- python314Packages.pygreat.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- cynthion (python313Packages.cynthion)
-- cynthion.dist (python313Packages.cynthion.dist)
-- python313Packages.pygreat
-- python313Packages.pygreat.dist
-- python314Packages.cynthion
-- python314Packages.cynthion.dist
-- python314Packages.pygreat
-- python314Packages.pygreat.dist
+:x: Pull Request could not be merged (#305350)
