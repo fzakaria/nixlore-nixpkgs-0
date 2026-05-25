@@ -1,40 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: 2.60.1 -> 2.60.4
-Date: Mon, 25 May 2026 04:36:42 +0000
-Message-ID: <523880.patch.eb99a6994385@nixpkgs.nixlore.dev>
-In-Reply-To: <523880@nixpkgs.nixlore.dev>
-References: <523880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.4.13.1 -> 0.4.14.4
+Date: Mon, 25 May 2026 04:37:56 +0000
+Message-ID: <523843.r4354244239@nixpkgs.nixlore.dev>
+In-Reply-To: <523843@nixpkgs.nixlore.dev>
+References: <523843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523880/commits/eb99a699438577d486d66e3d860c3ba67facbb1b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523843#pullrequestreview-4354244239
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
-index dd5e8f9e4ce1..c20443184374 100644
---- a/pkgs/by-name/at/at-spi2-core/package.nix
-+++ b/pkgs/by-name/at/at-spi2-core/package.nix
-@@ -29,7 +29,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "at-spi2-core";
--  version = "2.60.1";
-+  version = "2.60.4";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
--    hash = "sha256-+ZuH48FnT1+8QXzJwdniYcDymqsFUK1jaYBQMdEvaFI=";
-+    hash = "sha256-Gh9bqYBZF/QfxqpoI9z4h6KR1gekJ+LVr7a136ZQcMc=";
-   };
- 
-   nativeBuildInputs = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523843`
+Commit: `1609924c67382e435b48a9070b753a71d2ace824`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmstudio
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
