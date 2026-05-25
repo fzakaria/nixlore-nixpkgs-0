@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: 2.14.2 -> 2.14.3
-Date: Mon, 25 May 2026 12:55:12 +0000
-Message-ID: <516047.c4534413888@nixpkgs.nixlore.dev>
-In-Reply-To: <516047@nixpkgs.nixlore.dev>
-References: <516047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] speed-cloudflare-cli: 2.0.3-unstable-2024-05-15 -> 2.0.3-unstable-2025-07-31
+Date: Mon, 25 May 2026 15:29:27 +0000
+Message-ID: <515616.c4535389220@nixpkgs.nixlore.dev>
+In-Reply-To: <515616@nixpkgs.nixlore.dev>
+References: <515616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516047#issuecomment-4534413888
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515616#issuecomment-4535389220
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 25.11 is using freetype-2.13.3 right now, so it might not be as easy as picking the upgrade.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515616`
+Commit: `0f56ae0e57e46bf1eeb8503addc940f9982bdaf7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- speed-cloudflare-cli
