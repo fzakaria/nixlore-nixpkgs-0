@@ -1,33 +1,37 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] lib.attrsets.getAttrFromPath: beta reduce
-Date: Mon, 25 May 2026 03:59:24 +0000
-Message-ID: <523872.patch.411e96cfa251@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] lib.attrsets.recurseIntoAttrs: only create attrset once
+Date: Mon, 25 May 2026 03:59:25 +0000
+Message-ID: <523872.patch.75cf72544421@nixpkgs.nixlore.dev>
 In-Reply-To: <523872@nixpkgs.nixlore.dev>
 References: <523872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523872/commits/411e96cfa2518135fd9efb2df37cc2f21c5ca70b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523872/commits/75cf72544421a0767ff9c7f3e6cfa215bf0b0da4
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/attrsets.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/attrsets.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index e9a4fdeb1dce..547384335b73 100644
+index 547384335b73..c6cbce1fa674 100644
 --- a/lib/attrsets.nix
 +++ b/lib/attrsets.nix
-@@ -332,8 +332,8 @@ rec {
+@@ -2203,7 +2203,13 @@ rec {
+ 
      :::
    */
-   getAttrFromPath =
--    attrPath: set:
--    attrByPath attrPath (abort ("cannot find attribute '" + concatStringsSep "." attrPath + "'")) set;
-+    attrPath:
-+    attrByPath attrPath (abort ("cannot find attribute '" + concatStringsSep "." attrPath + "'"));
+-  recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
++  recurseIntoAttrs =
++    let
++      doRecurse = {
++        recurseForDerivations = true;
++      };
++    in
++    attrs: attrs // doRecurse;
  
    /**
-     Map each attribute in the given set and merge them into a new attribute set.
+     Undo the effect of `recurseIntoAttrs`.
