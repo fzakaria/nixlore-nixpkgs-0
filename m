@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.authlib: 1.7.0 -> 1.7.2
-Date: Mon, 25 May 2026 10:55:25 +0000
-Message-ID: <523956.patch.9f1e6fd49c09@nixpkgs.nixlore.dev>
-In-Reply-To: <523956@nixpkgs.nixlore.dev>
-References: <523956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-inventory: init at 2.5.1
+Date: Mon, 25 May 2026 10:57:24 +0000
+Message-ID: <523949.c4533711289@nixpkgs.nixlore.dev>
+In-Reply-To: <523949@nixpkgs.nixlore.dev>
+References: <523949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523956/commits/9f1e6fd49c090f99c61b646366ea4d485fbd0bcc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523949#issuecomment-4533711289
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lepture/authlib/compare/v1.7.0...v1.7.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/lepture/authlib/blob/v1.7.2/docs/upgrades/changelog.rst
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523949`
+Commit: [`df41096c609bfd821e8dd392e62f50e8e5f5ecbc`](https://github.com/NixOS/nixpkgs/commit/df41096c609bfd821e8dd392e62f50e8e5f5ecbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df41096c609bfd821e8dd392e62f50e8e5f5ecbc..pull/523949/head))
+Merge: [`1d27a61e268b73cc871f2c6308138256416e2d34`](https://github.com/NixOS/nixpkgs/commit/1d27a61e268b73cc871f2c6308138256416e2d34)
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26396767100
+
 ---
- pkgs/development/python-modules/authlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
-index bb69ffc60a94..046403a7001b 100644
---- a/pkgs/development/python-modules/authlib/default.nix
-+++ b/pkgs/development/python-modules/authlib/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "authlib";
--  version = "1.7.0";
-+  version = "1.7.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lepture";
-     repo = "authlib";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vy1IOhwLkETSLSSHCWEgDOq79eZW+qEU9CJOHFMrBWE=";
-+    hash = "sha256-FLSe9piZoFlOAutzoMcgygbsJsR8uSlZWqdNBU6D+aE=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-inventory
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-inventory
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-inventory
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-inventory
