@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.307.0 -> 0.307.1
-Date: Mon, 25 May 2026 13:31:00 +0000
-Message-ID: <524013.c4534653211@nixpkgs.nixlore.dev>
-In-Reply-To: <524013@nixpkgs.nixlore.dev>
-References: <524013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: route warnings through handleEvalIssue
+Date: Mon, 25 May 2026 13:31:22 +0000
+Message-ID: <523892.r4356952480@nixpkgs.nixlore.dev>
+In-Reply-To: <523892@nixpkgs.nixlore.dev>
+References: <523892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524013#issuecomment-4534653211
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523892#pullrequestreview-4356952480
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524018
+Yeah, this needs to be solved for us to start making full use of the problems machinery.
+
+I see you haven't ticked the automation policy box in the PR checklist - have you looked over it? All contributions are required to follow it.
