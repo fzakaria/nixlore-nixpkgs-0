@@ -1,15 +1,27 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "ItsShamed" <ItsShamed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpc: add Darwin support
-Date: Mon, 25 May 2026 23:43:32 +0000
-Message-ID: <523511.c4538094526@nixpkgs.nixlore.dev>
-In-Reply-To: <523511@nixpkgs.nixlore.dev>
-References: <523511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unofficial-homestuck-collection: upgrade Electron requirement to 14
+Date: Mon, 25 May 2026 23:46:58 +0000
+Message-ID: <523535.c4538123267@nixpkgs.nixlore.dev>
+In-Reply-To: <523535@nixpkgs.nixlore.dev>
+References: <523535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523511#issuecomment-4538094526
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523535#issuecomment-4538123267
+X-GitHub-Login: ItsShamed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c just a heads-up I'm switching patch approaches, as [per this suggestion](https://gitlab.com/freepascal.org/fpc/source/-/merge_requests/1466).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523535`
+Commit: `7b38b2c0ded6b3f4068071432d2860b63c5dc82e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unofficial-homestuck-collection
