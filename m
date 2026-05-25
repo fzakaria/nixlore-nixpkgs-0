@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tfenv.tests: fix the eval
-Date: Mon, 25 May 2026 18:14:45 +0000
-Message-ID: <524121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tfenv.tests: fix the eval
+Date: Mon, 25 May 2026 18:14:46 +0000
+Message-ID: <524121.patch.9efc4173ed84@nixpkgs.nixlore.dev>
+In-Reply-To: <524121@nixpkgs.nixlore.dev>
+References: <524121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524121/commits/9efc4173ed84b2f497f9ff59935762a4ec906049
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,40 +41,20 @@ Without the change the eval fails as:
              |                 ^
            77|     };
        Did you mean one of env or stdenv?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524121
-base-commit: b1547990a604359d363395ad3772ef4a2315b047
+ pkgs/by-name/tf/tfenv/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tf/tfenv/package.nix b/pkgs/by-name/tf/tfenv/package.nix
+index c716d38d6fe3..3f12a0818672 100644
+--- a/pkgs/by-name/tf/tfenv/package.nix
++++ b/pkgs/by-name/tf/tfenv/package.nix
+@@ -73,7 +73,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   passthru = {
+     updateScript = nix-update-script { };
+     tests.version = testers.testVersion {
+-      package = finalAttrs.finalPackage.tfenv;
++      package = finalAttrs.finalPackage;
+     };
+   };
+ 
