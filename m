@@ -1,27 +1,19 @@
 From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jextract: fix build on Darwin
-Date: Mon, 25 May 2026 07:42:32 +0000
-Message-ID: <519643.c4532487036@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 07:44:14 +0000
+Message-ID: <519643.r4355013255@nixpkgs.nixlore.dev>
 In-Reply-To: <519643@nixpkgs.nixlore.dev>
 References: <519643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519643#issuecomment-4532487036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519643#pullrequestreview-4355013255
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works on x86_64-linux
 
-Command: `nixpkgs-review pr 519643`
-Commit: `6f2c0a34f359f019a961a8b63d92c70c4995ff5f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jextract
+Reviewed-by: britter <britter@users.noreply.github.com>
