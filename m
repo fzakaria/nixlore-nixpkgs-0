@@ -1,223 +1,109 @@
-From: "Vadim Suharnikov" <vsuharnikov@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mojo: init at 1.0.0b2.dev2026052421
-Date: Mon, 25 May 2026 02:30:47 +0000
-Message-ID: <523845.patch.1e3a0ccb0fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <523845@nixpkgs.nixlore.dev>
-References: <523845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bezier: unbreak on Darwin
+Date: Mon, 25 May 2026 02:31:06 +0000
+Message-ID: <523842.c4531070099@nixpkgs.nixlore.dev>
+In-Reply-To: <523842@nixpkgs.nixlore.dev>
+References: <523842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523845/commits/1e3a0ccb0fb78814835793bc081917f5540584e1
-X-GitHub-Login: vadim-su
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523842#issuecomment-4531070099
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-5.5)
----
- pkgs/by-name/mo/mojo/package.nix | 197 +++++++++++++++++++++++++++++++
- 1 file changed, 197 insertions(+)
- create mode 100644 pkgs/by-name/mo/mojo/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mojo/package.nix b/pkgs/by-name/mo/mojo/package.nix
-new file mode 100644
-index 000000000000..508ab1adb629
---- /dev/null
-+++ b/pkgs/by-name/mo/mojo/package.nix
-@@ -0,0 +1,197 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  unzip,
-+  python3,
-+  zlib,
-+  ncurses,
-+  libxml2,
-+  libffi,
-+  libbsd,
-+}:
-+
-+let
-+  version = "1.0.0b2.dev2026052421";
-+  mblackVersion = "26.4.0.dev2026052421";
-+
-+  pythonEnv = python3.withPackages (
-+    ps: with ps; [
-+      click
-+      mypy-extensions
-+      pathspec
-+      platformdirs
-+    ]
-+  );
-+
-+  pythonPath = lib.makeSearchPath python3.sitePackages [
-+    pythonEnv
-+  ];
-+
-+  ncursesCompat = ncurses.override {
-+    abiVersion = "6";
-+    unicodeSupport = false;
-+    withTermlib = true;
-+  };
-+
-+  wheelBaseUrl = "https://us-central1-python.pkg.dev/distribution-prod-0a7c7b3/nightly";
-+in
-+stdenv.mkDerivation {
-+  pname = "mojo";
-+  inherit version;
-+
-+  __structuredAttrs = true;
-+
-+  srcs = [
-+    (fetchurl {
-+      name = "mojo-${version}-py3-none-manylinux_2_34_x86_64.whl";
-+      url = "${wheelBaseUrl}/mojo/mojo-${version}-py3-none-manylinux_2_34_x86_64.whl";
-+      hash = "sha256-u2WXCFJPRGZ8YgXYQaD2hSTRMAx/qa1zU1KRIihKIyE=";
-+    })
-+    (fetchurl {
-+      name = "mojo_compiler-${version}-py3-none-manylinux_2_34_x86_64.whl";
-+      url = "${wheelBaseUrl}/mojo-compiler/mojo_compiler-${version}-py3-none-manylinux_2_34_x86_64.whl";
-+      hash = "sha256-trOhIvHdW84AlqiT8FYQYCrKLJ18snJWYcYW431Lqwg=";
-+    })
-+    (fetchurl {
-+      name = "mojo_compiler_mojo_libs-${version}-py3-none-any.whl";
-+      url = "${wheelBaseUrl}/mojo-compiler-mojo-libs/mojo_compiler_mojo_libs-${version}-py3-none-any.whl";
-+      hash = "sha256-EOzd1SCAl2YhoLyT32YDbE5koxeKV1fsIklEc9dLz5g=";
-+    })
-+    (fetchurl {
-+      name = "mblack-${mblackVersion}-py3-none-any.whl";
-+      url = "${wheelBaseUrl}/mblack/mblack-${mblackVersion}-py3-none-any.whl";
-+      hash = "sha256-MY25pYON+GgarAIHyEBb5zs0spWqwSqfMT0zCS7lz7c=";
-+    })
-+    (fetchurl {
-+      name = "mojo_lldb_libs-${version}-py3-none-manylinux_2_34_x86_64.whl";
-+      url = "${wheelBaseUrl}/mojo-lldb-libs/mojo_lldb_libs-${version}-py3-none-manylinux_2_34_x86_64.whl";
-+      hash = "sha256-aTlnF98uBYMwpvkJaiKZonGJlcL7m0P9xA9NjEkqLHY=";
-+    })
-+  ];
-+
-+  dontUnpack = true;
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+    unzip
-+  ];
-+
-+  buildInputs = [
-+    stdenv.cc.cc.lib
-+    zlib
-+    ncursesCompat
-+    libxml2
-+    libffi
-+    libbsd
-+  ];
-+
-+  appendRunpaths = [ "${placeholder "out"}/${python3.sitePackages}/modular/lib" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    sitePackages="$out/${python3.sitePackages}"
-+    mkdir -p "$sitePackages" "$out/bin"
-+
-+    for wheel in "''${srcs[@]}"; do
-+      unzip -q "$wheel" -d "$sitePackages"
-+    done
-+
-+    for dataDir in "$sitePackages"/*.data/platlib; do
-+      if [ -d "$dataDir" ]; then
-+        cp -R "$dataDir"/* "$sitePackages/"
-+      fi
-+    done
-+
-+    rm -rf "$sitePackages"/*.data
-+    chmod -R u+w "$sitePackages"
-+
-+    modularRoot="$sitePackages/modular"
-+    wrapperArgs=(
-+      --prefix PYTHONPATH : "$sitePackages:${pythonPath}"
-+      --set MODULAR_MAX_PACKAGE_ROOT "$modularRoot"
-+      --set MODULAR_MOJO_MAX_PACKAGE_ROOT "$modularRoot"
-+      --set MODULAR_MOJO_MAX_DRIVER_PATH "$modularRoot/bin/mojo"
-+      --set MODULAR_MOJO_MAX_IMPORT_PATH "$modularRoot/lib/mojo"
-+      --set MODULAR_MOJO_MAX_MBLACK_PATH "$out/bin/mblack"
-+      --set MODULAR_MOJO_MAX_LLDB_PLUGIN_PATH "$modularRoot/lib/libMojoLLDB.so"
-+      --set MODULAR_MOJO_MAX_LLDB_VISUALIZERS_PATH "$modularRoot/lib/lldb-visualizers"
-+    )
-+
-+    find "$modularRoot/bin" -type f -exec chmod +x {} +
-+    find "$modularRoot/lib" -type f -name '*.so*' -exec chmod +x {} +
-+
-+    makeBinaryEntrypoint() {
-+      local name="$1"
-+      local target="$2"
-+
-+      makeWrapper "$target" "$out/bin/$name" "''${wrapperArgs[@]}"
-+    }
-+
-+    makePythonEntrypoint() {
-+      local name="$1"
-+      local module="$2"
-+      local function="$3"
-+
-+      printf '%s\n' \
-+        "#!${pythonEnv}/bin/python" \
-+        "import sys" \
-+        "from $module import $function" \
-+        "sys.exit($function())" \
-+        > "$out/bin/$name"
-+      chmod +x "$out/bin/$name"
-+
-+      wrapProgram "$out/bin/$name" "''${wrapperArgs[@]}"
-+    }
-+
-+    makeBinaryEntrypoint mojo "$modularRoot/bin/mojo"
-+    makeBinaryEntrypoint lld "$modularRoot/bin/lld"
-+    makeBinaryEntrypoint modular-crashpad-handler "$modularRoot/bin/modular-crashpad-handler"
-+    makePythonEntrypoint mblack mblack patched_main
-+    makePythonEntrypoint gpu-query _mojo._entrypoints exec_gpu_query
-+    makePythonEntrypoint lldb-argdumper _mojo._entrypoints exec_lldb_argdumper
-+    makePythonEntrypoint lldb-dap _mojo._entrypoints exec_lldb_dap
-+    makePythonEntrypoint lldb-server _mojo._entrypoints exec_lldb_server
-+    makePythonEntrypoint llvm-symbolizer _mojo._entrypoints exec_llvm_symbolizer
-+    makePythonEntrypoint mojo-lldb _mojo._entrypoints exec_mojo_lldb
-+    makePythonEntrypoint mojo-lsp-server _mojo._entrypoints exec_mojo_lsp_server
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+        runHook preInstallCheck
-+
-+        "$out/bin/mojo" --version
-+        cat > hello.mojo <<'EOF'
-+    def main():
-+        print("Hello, Mojo")
-+    EOF
-+        export HOME="$PWD/home"
-+        export XDG_CACHE_HOME="$HOME/.cache"
-+        export XDG_DATA_HOME="$HOME/.local/share"
-+        mkdir -p "$XDG_CACHE_HOME" "$XDG_DATA_HOME"
-+        "$out/bin/mojo" hello.mojo
-+        "$out/bin/mojo-lldb" --version
-+
-+        runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "Programming language for AI developers";
-+    homepage = "https://mojolang.org";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    mainProgram = "mojo";
-+    maintainers = with lib.maintainers; [ vadim-su ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523842`
+Commit: [`3bb9a2d4e5a88c7ae233359e67c4b77517e1ec24`](https://github.com/NixOS/nixpkgs/commit/3bb9a2d4e5a88c7ae233359e67c4b77517e1ec24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bb9a2d4e5a88c7ae233359e67c4b77517e1ec24..pull/523842/head))
+Merge: [`7f1d15e53c344933fb99f41f2d72cdf45c60afea`](https://github.com/NixOS/nixpkgs/commit/7f1d15e53c344933fb99f41f2d72cdf45c60afea)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/26379897882
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523842-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/6x4lq4b9xblia66zbw1166d7m0dc00f8-python3.13-bezier-2024.6.20 \
+  /nix/store/5sfn702n5x6ibjlm5rv7ljs8sjyi10kf-python3.13-bezier-2024.6.20-dist \
+  /nix/store/aq1fm3pgb33zaaqwm33af00d9bp83gfb-python3.14-bezier-2024.6.20 \
+  /nix/store/xs554lw5jq7gp6x6gnylxm16gk3ql8rj-python3.14-bezier-2024.6.20-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523842-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/ac1raq846r24a6mv1d4di20amqz66l30-python3.13-bezier-2024.6.20 \
+  /nix/store/id4qrwg2nwy7iz3rjcppk5s2ykkiqh4v-python3.13-bezier-2024.6.20-dist \
+  /nix/store/m4dbw8azycj3fjihsmhm58k1r3fn8qwq-python3.14-bezier-2024.6.20 \
+  /nix/store/lyszgmh75f7sj4xa3ri1wdfji68nqhbh-python3.14-bezier-2024.6.20-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523842-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/xgwksxbdhxjbpg680qdm6vygy5ngsqqq-python3.13-bezier-2024.6.20 \
+  /nix/store/rcd72fwg1n6svjhjmn650b5dawcyf8ir-python3.13-bezier-2024.6.20-dist \
+  /nix/store/f167wkdzbn5s3c21yyflpihjygs1mc81-python3.14-bezier-2024.6.20 \
+  /nix/store/7qanq27rz7yn94pswhswp4njndsnv23s-python3.14-bezier-2024.6.20-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523842-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/gni07fcx7pmdh8vr8qa38h4hfhn85g10-python3.13-bezier-2024.6.20 \
+  /nix/store/q24zh801mjlhjlljpnm56bss1g7xcziv-python3.13-bezier-2024.6.20-dist \
+  /nix/store/vwfng4dq2gx635q7qp98jplyn12w1pi9-python3.14-bezier-2024.6.20 \
+  /nix/store/41l8m8grc164dimj3vvydsvjaaardcza-python3.14-bezier-2024.6.20-dist
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.bezier
+- python314Packages.bezier
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.bezier
+- python314Packages.bezier
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.bezier
+- python314Packages.bezier
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.bezier
+- python314Packages.bezier
