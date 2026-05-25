@@ -1,67 +1,35 @@
 From: "c6rg0" <gdrozbik08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sway-unwrapped: 1.11 -> 1.12
-Date: Mon, 25 May 2026 18:59:00 +0000
-Message-ID: <524152.patch.45a9efde0c13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add c6rg0
+Date: Mon, 25 May 2026 18:59:01 +0000
+Message-ID: <524152.patch.0c8db608c9bc@nixpkgs.nixlore.dev>
 In-Reply-To: <524152@nixpkgs.nixlore.dev>
 References: <524152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524152/commits/45a9efde0c13baf9ea159a84c63dd1828ef687cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524152/commits/0c8db608c9bc75c7d263a070eb7fc83e538410ad
 X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/sway-unwrapped/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/sw/sway-unwrapped/package.nix b/pkgs/by-name/sw/sway-unwrapped/package.nix
-index 904ab5f8784b..3a83dac0c015 100644
---- a/pkgs/by-name/sw/sway-unwrapped/package.nix
-+++ b/pkgs/by-name/sw/sway-unwrapped/package.nix
-@@ -20,7 +20,7 @@
-   libinput,
-   gdk-pixbuf,
-   librsvg,
--  wlroots_0_19,
-+  wlroots_0_20,
-   wayland-protocols,
-   libdrm,
-   evdev-proto,
-@@ -36,7 +36,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sway-unwrapped";
--  version = "1.11";
-+  version = "1.12";
- 
-   inherit
-     enableXWayland
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "swaywm";
-     repo = "sway";
-     rev = finalAttrs.version;
--    hash = "sha256-xMrexVDpgkGnvAAglshsh7HjvcbU2/Q6JLUd5J487qg=";
-+    hash = "sha256-OcF7jOOHhFPhM5APn5riy8S5jsEr9jALCVh9nBtD7Nk=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 510a5f057e8d..200fcbdd6662 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4282,6 +4282,12 @@
+       { fingerprint = "D088 A5AF C45B 78D1 CD4F  457C 6957 B3B6 46F2 BB4E"; }
+     ];
    };
- 
-   patches = [
-@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-     librsvg
-     wayland-protocols
-     libdrm
--    (wlroots_0_19.override { inherit (finalAttrs) enableXWayland; })
-+    (wlroots_0_20.override { inherit (finalAttrs) enableXWayland; })
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-     evdev-proto
-@@ -139,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/swaywm/sway/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux ++ lib.platforms.freebsd;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ c6rg0 ];
-     mainProgram = "sway";
-   };
- })
++  c6rg0 = {
++    email = "c6rg0@protonmail.com";
++    github = "c6rg0";
++    githubId = 64259221;
++    name = "c6rg0";
++  };
+   caarlos0 = {
+     name = "Carlos A Becker";
+     email = "carlos@becker.software";
