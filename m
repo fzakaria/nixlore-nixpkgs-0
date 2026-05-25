@@ -1,49 +1,86 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] workflows/periodic-merge: allow testing in forks
+Subject: [PATCH 1/1] ci/eval/compare: show performance comparison even when package sets differ
 Date: Mon, 25 May 2026 08:06:06 +0000
-Message-ID: <523918.patch.3dc0105541ff@nixpkgs.nixlore.dev>
-In-Reply-To: <523918@nixpkgs.nixlore.dev>
-References: <523918@nixpkgs.nixlore.dev>
+Message-ID: <523919.patch.25f9394b8a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <523919@nixpkgs.nixlore.dev>
+References: <523919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523918/commits/3dc0105541ff7601ac808d4705ef6b1aae3f4046
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523919/commits/25f9394b8a6cb5273d8650bfea949e8f690dc12d
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually dispatching in your fork should still trigger the workflow to
-test.
+Previously the eval comparison was skipped entirely when packages were
+added or removed between revisions, leaving only a "stats were skipped"
+message. cmp-stats already joins on the stats chunks present in both
+revisions, so a comparison can still be produced. Always run it and add
+a GitHub note caveating that the figures are approximate when the
+package sets differ.
 
-(cherry picked from commit fe5cea9c90b5cfbc35eb75d8e29db8ac93521f3a)
+Assisted-by: claude-code with claude-opus-4-7[1m]-xhigh
 ---
- .github/workflows/periodic-merge-24h.yml | 2 +-
- .github/workflows/periodic-merge-6h.yml  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ ci/eval/compare/default.nix | 43 ++++++++++++++++++-------------------
+ 1 file changed, 21 insertions(+), 22 deletions(-)
 
-diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
-index 0455c9f5a5e1..fcd3b7ca1e6b 100644
---- a/.github/workflows/periodic-merge-24h.yml
-+++ b/.github/workflows/periodic-merge-24h.yml
-@@ -22,7 +22,7 @@ defaults:
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index e596b6d1994f..856969ee8695 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -238,34 +238,33 @@ runCommand "compare"
+       jq -r -f ${./generate-step-summary.jq} < ${changed-paths}
+     } >> $out/step-summary.md
  
- jobs:
-   periodic-merge:
--    if: github.repository_owner == 'NixOS'
-+    if: github.repository_owner == 'NixOS' || github.event_name == 'workflow_dispatch'
-     strategy:
-       # don't fail fast, so that all pairs are tried
-       fail-fast: false
-diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
-index edd4cb0b2df6..ad81eb6c9a3b 100644
---- a/.github/workflows/periodic-merge-6h.yml
-+++ b/.github/workflows/periodic-merge-6h.yml
-@@ -22,7 +22,7 @@ defaults:
+-    if jq -e '(.attrdiff.added | length == 0) and (.attrdiff.removed | length == 0)' "${changed-paths}" > /dev/null; then
+-      # Chunks have changed between revisions
+-      # We cannot generate a performance comparison
+-      {
+-        echo
+-        echo "# Performance comparison"
+-        echo
+-        echo "This compares the performance of this branch against its pull request base branch (e.g., 'master')"
+-        echo
+-        echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
+-        echo
+-      } >> $out/step-summary.md
+-
+-      cmp-stats --explain ${combined}/before/stats ${combined}/after/stats >> $out/step-summary.md
++    {
++      echo
++      echo "# Performance comparison"
++      echo
++      echo "This compares the performance of this branch against its pull request base branch (e.g., 'master')"
++      echo
++    } >> $out/step-summary.md
  
- jobs:
-   periodic-merge:
--    if: github.repository_owner == 'NixOS'
-+    if: github.repository_owner == 'NixOS' || github.event_name == 'workflow_dispatch'
-     strategy:
-       # don't fail fast, so that all pairs are tried
-       fail-fast: false
+-    else
+-      # Package chunks are the same in both revisions
+-      # We can use the to generate a performance comparison
++    # cmp-stats only compares the stats chunks present in both revisions, so the
++    # comparison is still produced when packages were added/removed. The paired
++    # chunks may cover different attrs in that case, so caveat the figures.
++    if ! jq -e '(.attrdiff.added | length == 0) and (.attrdiff.removed | length == 0)' "${changed-paths}" > /dev/null; then
+       {
++        echo "> [!NOTE]"
++        echo "> The package sets differ between the two revisions. This comparison only"
++        echo "> covers packages evaluated in both, so treat the figures as approximate."
+         echo
+-        echo "# Performance Comparison"
+-        echo
+-        echo "Performance stats were skipped because the package sets differ between the two revisions."
+-        echo
+-        echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
+       } >> $out/step-summary.md
+     fi
+ 
++    {
++      echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
++      echo
++    } >> $out/step-summary.md
++
++    cmp-stats --explain ${combined}/before/stats ${combined}/after/stats >> $out/step-summary.md
++
+     jq -r '.[]' "${touchedFilesJson}" > ./touched-files
+     readarray -t touchedFiles < ./touched-files
+     echo "This PR touches ''${#touchedFiles[@]} files"
