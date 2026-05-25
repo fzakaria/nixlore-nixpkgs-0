@@ -1,52 +1,50 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium-xorg-conf: drop
-Date: Mon, 25 May 2026 21:55:55 +0000
-Message-ID: <524214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium-xorg-conf: drop
+Date: Mon, 25 May 2026 21:55:56 +0000
+Message-ID: <524214.patch.116c3a4a700f@nixpkgs.nixlore.dev>
+In-Reply-To: <524214@nixpkgs.nixlore.dev>
+References: <524214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524214/commits/116c3a4a700fa3eee0726048c3a0d85e81e7202d
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only used by / useful to the `cmt` NixOS module (`services.xserver.cmt`), which was removed in https://github.com/NixOS/nixpkgs/pull/518434.
+Only used by the `cmt` NixOS module (`services.xserver.cmt`), which was
+removed [1].
 
-Follow-up to https://github.com/NixOS/nixpkgs/pull/518434, where we didn't drop chromium-xorg-conf as that would have been a breaking change because the package still built (and breaking changes were not allowed at the time of merge).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://github.com/NixOS/nixpkgs/pull/518434
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524214
-base-commit: 7486fce4e1e46532edc43f5cc72c1a37437aa309
+ pkgs/by-name/ch/chromium-xorg-conf/package.nix | 8 --------
+ pkgs/top-level/aliases.nix                     | 1 +
+ 2 files changed, 1 insertion(+), 8 deletions(-)
+ delete mode 100644 pkgs/by-name/ch/chromium-xorg-conf/package.nix
+
+diff --git a/pkgs/by-name/ch/chromium-xorg-conf/package.nix b/pkgs/by-name/ch/chromium-xorg-conf/package.nix
+deleted file mode 100644
+index d9608650ed9d..000000000000
+--- a/pkgs/by-name/ch/chromium-xorg-conf/package.nix
++++ /dev/null
+@@ -1,8 +0,0 @@
+-{ fetchFromGitiles }:
+-
+-fetchFromGitiles {
+-  name = "chromium-xorg-conf";
+-  url = "https://chromium.googlesource.com/chromiumos/platform/xorg-conf";
+-  rev = "26fb9d57e195c7e467616b35b17e2b5d279c1514";
+-  sha256 = "0643y3l3hjk4mv4lm3h9z56h990q6k11hcr10lcqppgsii0d3zcf";
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c498269dad82..555570dbd7da 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -471,6 +471,7 @@ mapAliases {
+   ChowPhaser = throw "'ChowPhaser' has been renamed to/replaced by 'chow-phaser'"; # Converted to throw 2025-10-27
+   CHOWTapeModel = throw "'CHOWTapeModel' has been renamed to/replaced by 'chow-tape-model'"; # Converted to throw 2025-10-27
+   chrome-gnome-shell = throw "'chrome-gnome-shell' has been renamed to/replaced by 'gnome-browser-connector'"; # Converted to throw 2025-10-27
++  chromium-xorg-conf = throw "'chromium-xorg-conf' has been removed as it was only used by the 'cmt' NixOS module, which was removed"; # Added 2026-05-25
+   ci-edit = throw "'ci-edit' has been removed due to lack of maintenance upstream"; # Added 2025-08-26
+   cinnamon-common = cinnamon; # Added 2025-08-06
+   cisco-packet-tracer_8 = throw "'cisco-packet-tracer_8' has been removed as it vendored qt5 webengine. Consider updating to 'cisco-packet-tracer_9' instead."; # Added 2026-04-26
