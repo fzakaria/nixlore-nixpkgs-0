@@ -1,29 +1,72 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.openrazer: 3.12.2 -> 3.12.3
-Date: Mon, 25 May 2026 10:04:32 +0000
-Message-ID: <523308.r4355843886@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 10:04:37 +0000
+Message-ID: <523308.c4533380089@nixpkgs.nixlore.dev>
 In-Reply-To: <523308@nixpkgs.nixlore.dev>
 References: <523308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523308#pullrequestreview-4355843886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523308#issuecomment-4533380089
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result for [#523308](https://github.com/NixOS/nixpkgs/pull/523308)
 
-Upstream changelog: https://github.com/openrazer/openrazer/releases/tag/v3.12.3
-Upstream diff: https://github.com/openrazer/openrazer/compare/v3.12.2...v3.12.3
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- PR diff LGTM
-- This fixes the build of the openrazer driver with Linux 6.18.33 and 7.0.10
-- Verified that all of `linuxKernel.packages.linux_{6_18,7_0}.openrazer` build on `x86_64-linux` (rebased on 170e319c435f5e7f3b697fa3581ae78590ae4682 to get the new kernels)
-- CI failures look unrelated
+Command: `nixpkgs-review pr 523308`
+Commit: [`99643def59501d1eabb1ca01ef701b66d41908fe`](https://github.com/NixOS/nixpkgs/commit/99643def59501d1eabb1ca01ef701b66d41908fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99643def59501d1eabb1ca01ef701b66d41908fe..pull/523308/head))
+Merge: [`6efd83ce01a9aee40d086fb757167acccb929985`](https://github.com/NixOS/nixpkgs/commit/6efd83ce01a9aee40d086fb757167acccb929985)
 
-Hydra (6.18): https://hydra.nixos.org/build/329746187
-Hydra (7.0): https://hydra.nixos.org/build/329746608
-ZHF: https://github.com/NixOS/nixpkgs/issues/516381
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/26394430785
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- linuxKernel.packages.linux_5_10.openrazer
+- linuxKernel.packages.linux_5_15.openrazer
+- linuxKernel.packages.linux_6_1.openrazer
+- linuxKernel.packages.linux_6_12.openrazer
+- linuxPackages.openrazer (linuxKernel.packages.linux_6_18.openrazer)
+- linuxKernel.packages.linux_6_6.openrazer
+- linuxPackages_latest.openrazer (linuxKernel.packages.linux_7_0.openrazer)
+- linuxPackages_xanmod.openrazer (linuxKernel.packages.linux_xanmod.openrazer)
+- linuxPackages_xanmod_latest.openrazer (linuxKernel.packages.linux_xanmod_latest.openrazer, linuxPackages_xanmod_stable.openrazer)
+- linuxPackages_zen.openrazer (linuxKernel.packages.linux_zen.openrazer)
+- openrazer-daemon (python313Packages.openrazer-daemon)
+- polychromatic
+- python313Packages.openrazer
+- python314Packages.openrazer
+- python314Packages.openrazer-daemon
+- razer-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- linuxKernel.packages.linux_5_10.openrazer
+- linuxKernel.packages.linux_5_15.openrazer
+- linuxKernel.packages.linux_6_1.openrazer
+- linuxKernel.packages.linux_6_12.openrazer
+- linuxPackages.openrazer (linuxKernel.packages.linux_6_18.openrazer)
+- linuxKernel.packages.linux_6_6.openrazer
+- linuxPackages_latest.openrazer (linuxKernel.packages.linux_7_0.openrazer)
+- openrazer-daemon (python313Packages.openrazer-daemon)
+- polychromatic
+- python313Packages.openrazer
+- python314Packages.openrazer
+- python314Packages.openrazer-daemon
+- razer-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
