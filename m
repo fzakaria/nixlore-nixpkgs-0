@@ -1,50 +1,73 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.adb-shell: switch to pyproject
-Date: Mon, 25 May 2026 20:43:26 +0000
-Message-ID: <524191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adb-shell: switch to pyproject
+Date: Mon, 25 May 2026 20:43:27 +0000
+Message-ID: <524191.patch.2efc072e2502@nixpkgs.nixlore.dev>
+In-Reply-To: <524191@nixpkgs.nixlore.dev>
+References: <524191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524191/commits/2efc072e2502eb3de4bd9942d7cdafaceedc0a45
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524191
-base-commit: 229c9d8ec26ed0d4765a582f390dbc78ee6424b5
+ .../python-modules/adb-shell/default.nix          | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+index 03a1c76eff89..514264325329 100644
+--- a/pkgs/development/python-modules/adb-shell/default.nix
++++ b/pkgs/development/python-modules/adb-shell/default.nix
+@@ -4,6 +4,7 @@
+   aiofiles,
+   async-timeout,
+   buildPythonPackage,
++  setuptools,
+   cryptography,
+   fetchFromGitHub,
+   isPy3k,
+@@ -15,21 +16,23 @@
+   rsa,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "adb-shell";
+   version = "0.4.4";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "JeffLIrion";
+     repo = "adb_shell";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-pOkFUh3SEu/ch9R1lVoQn50nufQp8oI+D4/+Ybal5CA=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     cryptography
+     pyasn1
+     rsa
+@@ -50,7 +53,7 @@ buildPythonPackage rec {
+     pycryptodome
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.optional-dependencies;
+ 
+   pythonImportsCheck = [ "adb_shell" ];
+ 
+@@ -60,4 +63,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ jamiemagee ];
+   };
+-}
++})
