@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@3ds.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] libcaca: apply patch for CVE-2026-42046
-Date: Mon, 25 May 2026 12:50:48 +0000
-Message-ID: <523999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcaca: apply patch for CVE-2026-42046
+Date: Mon, 25 May 2026 12:50:49 +0000
+Message-ID: <523999.patch.0c76ded5a714@nixpkgs.nixlore.dev>
+In-Reply-To: <523999@nixpkgs.nixlore.dev>
+References: <523999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523999/commits/0c76ded5a714231787f27efdabf21bc408e339d0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #519401.
+Fixes https://github.com/NixOS/nixpkgs/issues/519387
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 00cd8e646c7da669125ae26acf4b47079826e1f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523999
-base-commit: 766f7b4ce7a311afb25f0c8d7ed2ab5cf94a0864
+ pkgs/by-name/li/libcaca/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
+index 848f7c7d3060..31648cfd2e75 100644
+--- a/pkgs/by-name/li/libcaca/package.nix
++++ b/pkgs/by-name/li/libcaca/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   autoreconfHook,
+   imlib2,
+   xorg,
+@@ -22,6 +23,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-N0Lfi0d4kjxirEbIjdeearYWvStkKMyV6lgeyNKXcVw=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-42046.patch";
++      url = "https://github.com/cacalabs/libcaca/commit/fb77acff9ba6bb01d53940da34fb10f20b156a23.patch";
++      hash = "sha256-AdpiE5Gw/CVET//7TTYZCb0glW5HY+T8xZkYs1XCBvY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
