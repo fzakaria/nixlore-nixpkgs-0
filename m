@@ -1,22 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
-Date: Mon, 25 May 2026 13:05:20 +0000
-Message-ID: <523729.rc3298304488@nixpkgs.nixlore.dev>
-In-Reply-To: <523729.rc3297306010@nixpkgs.nixlore.dev>
-References: <523729@nixpkgs.nixlore.dev> <523729.rc3297306010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oshu: init at 2.0.3
+Date: Mon, 25 May 2026 13:12:19 +0000
+Message-ID: <523713.rc3298336639@nixpkgs.nixlore.dev>
+In-Reply-To: <523713.patch.37e17c1e2986@nixpkgs.nixlore.dev>
+References: <523713@nixpkgs.nixlore.dev> <523713.patch.37e17c1e2986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#discussion_r3298304488
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523713#discussion_r3298336639
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
-> @@ -32,6 +32,16 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
->    )
->    ```
->  
-> +- To exclude a package from a collection, use a dummy package as below
+> diff --git a/pkgs/by-name/os/oshu/package.nix b/pkgs/by-name/os/oshu/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = true;
+> +  checkTarget = "check";
+> +
+> +  doInstallCheck = true;
+> +
+> +  versionCheckProgram = "${placeholder "out"}/bin/oshu";
 
-Yes, 'empty override' sounds good!
+This shouldnt be needed, no?
