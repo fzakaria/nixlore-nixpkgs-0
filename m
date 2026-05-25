@@ -1,22 +1,21 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Awesome
-Date: Mon, 25 May 2026 15:24:11 +0000
-Message-ID: <523345.c4535356416@nixpkgs.nixlore.dev>
-In-Reply-To: <523345@nixpkgs.nixlore.dev>
-References: <523345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: 2.4.7 -> 2.5.1
+Date: Mon, 25 May 2026 15:34:30 +0000
+Message-ID: <523235.c4535430353@nixpkgs.nixlore.dev>
+In-Reply-To: <523235@nixpkgs.nixlore.dev>
+References: <523235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523345#issuecomment-4535356416
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523235#issuecomment-4535430353
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bisected this, as my personal some-package broke.
+> [https://github.com/clash-verge-rev/clash-verge-rev/blob/dev/package.json](url) The official clash-verge-rev repository now uses pnpm 10 instead of pnpm 9（ #524006
 
-Find my bisetion logs in 
+https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.1/pnpm-lock.yaml#L1
 
-- `--first-parent`: https://github.com/trip-zip/somewm/issues/588#issuecomment-4527882711
-- staging: https://github.com/trip-zip/somewm/issues/588#issuecomment-4534805891
+The latest version still uses pnpm 9, isn't it?
 
-So yes, it is `glib` update, see also upstream issue lgi-devs/lgi#358
+Ps: I reverted changing to pnpm 9, so nixpkgs-review result should be the same.
