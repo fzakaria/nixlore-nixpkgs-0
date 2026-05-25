@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djgpp: fix build by setting `-std=gnu89`
-Date: Mon, 25 May 2026 20:16:39 +0000
-Message-ID: <521799.c4536965079@nixpkgs.nixlore.dev>
-In-Reply-To: <521799@nixpkgs.nixlore.dev>
-References: <521799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mhalo: init at 0-unstable-2024-09-14
+Date: Mon, 25 May 2026 21:05:30 +0000
+Message-ID: <521851.c4537222032@nixpkgs.nixlore.dev>
+In-Reply-To: <521851@nixpkgs.nixlore.dev>
+References: <521851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521799#issuecomment-4536965079
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521851#issuecomment-4537222032
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hughobrien wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: hughobrien is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 521851`
+Commit: `826cc2936ddea87891f980cde0062fbff63249d2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mhalo
