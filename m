@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
-Date: Mon, 25 May 2026 13:30:05 +0000
-Message-ID: <521460.c4534647435@nixpkgs.nixlore.dev>
-In-Reply-To: <521460@nixpkgs.nixlore.dev>
-References: <521460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse2: drop
+Date: Mon, 25 May 2026 17:39:44 +0000
+Message-ID: <521536.rc3299356439@nixpkgs.nixlore.dev>
+In-Reply-To: <521536@nixpkgs.nixlore.dev>
+References: <521536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-4534647435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521536#discussion_r3299356439
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I used the appimage instead of the source because when trying to package it from source (it's a yarn package) I kept running into issues of hashes being incorrect for a required dependancy, which at least to seem after digging through things seemed to be stemming from the yarn.lock file of the available source code and the dependancy it was fetching, in which it didnt seem that there was anything I personally would've been able to do about it without directly modifying the source code instead of fetching it, which wasn't feasible from what I understood.
+> diff --git a/pkgs/by-name/sw/swtpm/package.nix b/pkgs/by-name/sw/swtpm/package.nix
+> @@ -27,20 +28,28 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "swtpm";
+> -  version = "0.10.1";
+> +  version = "0.10.1-unstable-05-06-2026"; # fuse3 support, switch to openssl, but does not yet require libtpms >= 0.11
 
-Do you still have the logs for that? We only want to use prebuilt binaries if really necessary.
+```suggestion
+  version = "0.10.1-unstable-2026-05-06"; # fuse3 support, switch to openssl, but does not yet require libtpms >= 0.11
+```
