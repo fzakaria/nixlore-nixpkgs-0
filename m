@@ -1,51 +1,66 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] weaviate-client: 4.20.5 -> 4.21.0; fix darwin build
-Date: Mon, 25 May 2026 17:03:06 +0000
-Message-ID: <524101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] weaviate-client: fix darwin build
+Date: Mon, 25 May 2026 17:03:07 +0000
+Message-ID: <524101.patch.7f868b78f967@nixpkgs.nixlore.dev>
+In-Reply-To: <524101@nixpkgs.nixlore.dev>
+References: <524101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524101/commits/7f868b78f96749d36f895f0c235a48dd99429d8d
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Update version
-- Disable failing tests
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524101
-base-commit: 2777e4bf79fb877f2af8fc29f2af2eb2317aefc8
+ .../python-modules/weaviate-client/default.nix       | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
+index 86d56facfead..a053f091a3a3 100644
+--- a/pkgs/development/python-modules/weaviate-client/default.nix
++++ b/pkgs/development/python-modules/weaviate-client/default.nix
+@@ -21,8 +21,10 @@
+   pytestCheckHook,
+   pythonOlder,
+   requests,
++  stdenv,
+   setuptools-scm,
+   validators,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -72,10 +74,10 @@ buildPythonPackage rec {
+     pytest-httpserver
+     pytest-asyncio
+     pytestCheckHook
++    writableTmpDirAsHomeHook
+   ];
+ 
+   preCheck = ''
+-    export HOME=$(mktemp -d)
+     sed -i '/raw.githubusercontent.com/,+1d' test/test_util.py
+     substituteInPlace pytest.ini \
+       --replace-fail "--benchmark-skip" ""
+@@ -97,7 +99,9 @@ buildPythonPackage rec {
+ 
+   enabledTestPaths = [
+     "test"
+-    "mock_tests"
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    "mock_tests" # mock gRPC/HTTP servers fail to bind ports in the Darwin sandbox
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -110,9 +114,5 @@ buildPythonPackage rec {
+     changelog = "https://github.com/weaviate/weaviate-python-client/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ happysalada ];
+-    badPlatforms = [
+-      # weaviate.exceptions.WeaviateGRPCUnavailableError
+-      lib.systems.inspect.patterns.isDarwin
+-    ];
+   };
+ }
