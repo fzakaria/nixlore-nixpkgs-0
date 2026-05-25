@@ -1,96 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.osxphotos: 0.75.1 -> 0.75.9
-Date: Mon, 25 May 2026 20:42:45 +0000
-Message-ID: <524189.patch.27c0a2e26a9a@nixpkgs.nixlore.dev>
-In-Reply-To: <524189@nixpkgs.nixlore.dev>
-References: <524189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luaPackages.{readline,image-nvim}: use `lib.licenses`
+Date: Mon, 25 May 2026 20:43:13 +0000
+Message-ID: <524190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524189/commits/27c0a2e26a9a7d29823083d3937ff2e7cca0c86a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524190
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/RhetTbull/osxphotos/blob/v0.75.9/CHANGELOG.md
----
- .../python-modules/osxphotos/default.nix      | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/osxphotos/default.nix b/pkgs/development/python-modules/osxphotos/default.nix
-index 6b1c02676856..cd42a619f65f 100644
---- a/pkgs/development/python-modules/osxphotos/default.nix
-+++ b/pkgs/development/python-modules/osxphotos/default.nix
-@@ -17,6 +17,7 @@
-   pathvalidate,
-   pip,
-   ptpython,
-+  psutil,
-   pytimeparse2,
-   pyyaml,
-   requests,
-@@ -41,17 +42,29 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "osxphotos";
--  version = "0.75.1";
-+  version = "0.75.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "RhetTbull";
-     repo = "osxphotos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aX+4wgjqWxoIez/pJ7ioes5OTHFijztSFTvTxdND6Eo=";
-+    hash = "sha256-9oQ9yLNHACLgOegNRcuysGIo8cbYLhlkNa41Y+YHFTM=";
-   };
- 
-+  pythonRelaxDeps = [
-+    "bitmath"
-+    "mako"
-+    "more-itertools"
-+    "objexplore"
-+    "rich"
-+    "textx"
-+    "tenacity"
-+    "whenever"
-+  ];
-+
-   build-system = [ setuptools ];
-+
-   dependencies = [
-     beautifulsoup4
-     bitmath
-@@ -64,12 +77,13 @@ buildPythonPackage (finalAttrs: {
-     packaging
-     pathvalidate
-     pip
-+    psutil
-     ptpython
-     pytimeparse2
-     pyyaml
-     requests
--    rich-theme-manager
-     rich
-+    rich-theme-manager
-     shortuuid
-     strpdatetime
-     tenacity
-@@ -83,16 +97,8 @@ buildPythonPackage (finalAttrs: {
-     xdg-base-dirs
-   ];
- 
--  pythonRelaxDeps = [
--    "mako"
--    "more-itertools"
--    "objexplore"
--    "rich"
--    "textx"
--    "tenacity"
--  ];
--
-   pythonImportsCheck = [ "osxphotos" ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-mock
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524190
+base-commit: 413ccd9c1eed873bf475eca40e0f8119a5d19944
