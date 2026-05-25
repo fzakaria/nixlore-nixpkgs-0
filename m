@@ -1,51 +1,57 @@
-From: "cbrxyz" <cbrxyz@users.noreply.github.com>
+From: "Cameron Brown" <me@cbrxyz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doit: 0.36.0 -> 0.37.0
-Date: Mon, 25 May 2026 19:14:08 +0000
-Message-ID: <524157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doit: 0.36.0 -> 0.37.0
+Date: Mon, 25 May 2026 19:14:09 +0000
+Message-ID: <524157.patch.36ca45c3181a@nixpkgs.nixlore.dev>
+In-Reply-To: <524157@nixpkgs.nixlore.dev>
+References: <524157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524157/commits/36ca45c3181ac3f23273d9efc788d58154107d29
 X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tag: https://github.com/pydoit/doit/releases/tag/0.37.0 (released on 2/9/26)
-Diff: https://github.com/pydoit/doit/compare/0.36.0...0.37.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524157
-base-commit: 89194fdc21c9da7240f9b832ba6b8c87a1d83342
+ pkgs/development/python-modules/doit/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/doit/default.nix b/pkgs/development/python-modules/doit/default.nix
+index bbd8018ee2d3..f44826346973 100644
+--- a/pkgs/development/python-modules/doit/default.nix
++++ b/pkgs/development/python-modules/doit/default.nix
+@@ -15,19 +15,20 @@
+   pyflakes,
+   configclass,
+   mergedict,
++  setuptools,
+ }:
+ 
+ let
+   doit = buildPythonPackage rec {
+     pname = "doit";
+-    version = "0.36.0";
+-    format = "setuptools";
++    version = "0.37.0";
++    pyproject = true;
+ 
+     disabled = !isPy3k;
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      hash = "sha256-cdB8zJUUyyL+WdmJmVd2ZeqrV+FvZE0EM2rgtLriNLw=";
++      hash = "sha256-08cuDkao+h3avqj4MHYkAt7gkMrzPDDCKVrHAQ248Jw=";
+     };
+ 
+     propagatedBuildInputs = [
+@@ -38,6 +39,10 @@ let
+     ++ lib.optional stdenv.hostPlatform.isLinux pyinotify
+     ++ lib.optional stdenv.hostPlatform.isDarwin macfsevents;
+ 
++    build-system = [
++      setuptools
++    ];
++
+     nativeCheckInputs = [
+       configclass
+       doit-py
