@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit: non-deterministic builds
-Date: Mon, 25 May 2026 22:51:31 +0000
-Message-ID: <524215.c4537781852@nixpkgs.nixlore.dev>
-In-Reply-To: <524215@nixpkgs.nixlore.dev>
-References: <524215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gdb: fix mainProgram for cross
+Date: Mon, 25 May 2026 22:51:44 +0000
+Message-ID: <524229.r4359096544@nixpkgs.nixlore.dev>
+In-Reply-To: <524229@nixpkgs.nixlore.dev>
+References: <524229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524215#issuecomment-4537781852
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524229#pullrequestreview-4359096544
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem seems to be that the new output contains files like `.git/modules/src/libshared/objects/pack/tmp_rev_Gp8OD8`. The file names are random, so the output isn't even consistent from one build to the next.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
