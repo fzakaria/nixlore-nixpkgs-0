@@ -1,39 +1,40 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] blahtexml: change --replace into --replace-fail
-Date: Mon, 25 May 2026 22:16:32 +0000
-Message-ID: <524218.patch.e25f81495e19@nixpkgs.nixlore.dev>
-In-Reply-To: <524218@nixpkgs.nixlore.dev>
-References: <524218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea-actions-runner: 1.0.3 -> 1.0.6
+Date: Mon, 25 May 2026 22:16:41 +0000
+Message-ID: <524219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524218/commits/e25f81495e19ba9e90a08cc9cfddec226b099cd1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524219
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 72b5b9ee5c2a5af9bf06c4a9d0cda4e0846ae243)
----
- pkgs/by-name/bl/blahtexml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://gitea.com/gitea/runner/releases/tag/v1.0.6
+https://gitea.com/gitea/runner/releases/tag/v1.0.5
+https://gitea.com/gitea/runner/releases/tag/v1.0.4
 
-diff --git a/pkgs/by-name/bl/blahtexml/package.nix b/pkgs/by-name/bl/blahtexml/package.nix
-index 860fd4abbaa6..b4992424228d 100644
---- a/pkgs/by-name/bl/blahtexml/package.nix
-+++ b/pkgs/by-name/bl/blahtexml/package.nix
-@@ -22,13 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch =
-     lib.optionalString stdenv.cc.isClang ''
-       substituteInPlace makefile \
--        --replace "\$(CXX)" "\$(CXX) -std=c++98"
-+        --replace-fail "\$(CXX)" "\$(CXX) -std=c++98"
-     ''
-     +
-     # fix the doc build on TeX Live 2023
-     ''
-       substituteInPlace Documentation/manual.tex \
--        --replace '\usepackage[utf8x]{inputenc}' '\usepackage[utf8]{inputenc}'
-+        --replace-fail '\usepackage[utf8x]{inputenc}' '\usepackage[utf8]{inputenc}'
-     '';
- 
-   outputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [x] Package tests at passthru.tests.
+  - [ ] Tests in lib/tests or pkgs/test for functions and core functionality.
+- [x] Ran nixpkgs-review on this PR.
+- [ ] Tested basic functionality of all binary files, usually in ./result/bin/.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+- [x] Follows the automation/AI policy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524219
+base-commit: 7a52b76f318ad786ed53a0662c7d4a049cf667f7
