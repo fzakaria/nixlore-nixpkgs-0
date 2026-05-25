@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renode: bump dotnet 9 -> 10
-Date: Mon, 25 May 2026 14:54:47 +0000
-Message-ID: <524027.r4357425427@nixpkgs.nixlore.dev>
-In-Reply-To: <524027@nixpkgs.nixlore.dev>
-References: <524027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sabnzbd: 5.0.1 -> 5.0.3
+Date: Mon, 25 May 2026 14:55:38 +0000
+Message-ID: <524035.merged.1779720938@nixpkgs.nixlore.dev>
+In-Reply-To: <524035@nixpkgs.nixlore.dev>
+References: <524035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524027#pullrequestreview-4357425427
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524035
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into release-26.05 as b8d260dd14e1d2c196ec17d79e3d36c06fa59a24.
