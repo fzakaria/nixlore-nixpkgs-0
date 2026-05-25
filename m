@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dalfox: 2.13.0 -> 3.0.0
-Date: Mon, 25 May 2026 20:49:33 +0000
-Message-ID: <517730.merged.1779742173@nixpkgs.nixlore.dev>
-In-Reply-To: <517730@nixpkgs.nixlore.dev>
-References: <517730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzpfms: init
+Date: Mon, 25 May 2026 23:09:03 +0000
+Message-ID: <517991.c4537867636@nixpkgs.nixlore.dev>
+In-Reply-To: <517991@nixpkgs.nixlore.dev>
+References: <517991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517730
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#issuecomment-4537867636
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d764fde73368f5da731a9813b7cde8d205eb2931.
+I agree with the plain systemd approach, FWIW. I previously did this with a script in postDeviceCommands and this is a much nicer interface than what I tried
