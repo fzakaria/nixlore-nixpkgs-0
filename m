@@ -1,29 +1,30 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/28] rPackages: CRAN and BioC update
-Date: Mon, 25 May 2026 00:22:53 +0000
-Message-ID: <523821.patch.c8c8e732c76c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/28] rPackages.fs: fix build
+Date: Mon, 25 May 2026 00:22:54 +0000
+Message-ID: <523821.patch.8ee070ca0c41@nixpkgs.nixlore.dev>
 In-Reply-To: <523821@nixpkgs.nixlore.dev>
 References: <523821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/c8c8e732c76ce068fb033b29e47855698904aabf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/8ee070ca0c41823a08bec4559d199cba23aabfb9
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../r-modules/bioc-annotation-packages.json   |    66 +-
- .../r-modules/bioc-experiment-packages.json   |  1857 +-
- pkgs/development/r-modules/bioc-packages.json | 10431 +++----
- pkgs/development/r-modules/cran-packages.json | 23667 ++++++++++------
- 4 files changed, 20974 insertions(+), 15047 deletions(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-[nixlore: this patch is 2995548 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-annotation-packages.json b/pkgs/development/r-modules/bioc-annotation-packages.json
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.json b/pkgs/development/r-modules/bioc-experiment-packages.json
-diff --git a/pkgs/development/r-modules/bioc-packages.json b/pkgs/development/r-modules/bioc-packages.json
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c8c8e732c76ce068fb033b29e47855698904aabf.patch
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 0eb36b2bf7a4..35eb05809f2b 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1227,6 +1227,7 @@ let
+       xz.dev
+       zlib.dev
+     ];
++    fs = [ pkgs.libuv ];
+     pgenlibr = [ pkgs.zlib.dev ];
+     fftw = [ pkgs.pkg-config ];
+     gdtools = [ pkgs.pkg-config ];
