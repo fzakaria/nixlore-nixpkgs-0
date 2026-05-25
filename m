@@ -1,46 +1,48 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.vincenty: migrate to pyproject
-Date: Mon, 25 May 2026 20:31:56 +0000
-Message-ID: <524180.patch.6dd3bba5512e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.vincenty: modernize
+Date: Mon, 25 May 2026 20:31:57 +0000
+Message-ID: <524180.patch.9da8bac7067e@nixpkgs.nixlore.dev>
 In-Reply-To: <524180@nixpkgs.nixlore.dev>
 References: <524180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524180/commits/6dd3bba5512eda0b1380525517932bb2249d4072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524180/commits/9da8bac7067e5e5053fd095485217ee445fc50a7
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vincenty/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/vincenty/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/vincenty/default.nix b/pkgs/development/python-modules/vincenty/default.nix
-index 2f0fc2fd5d2b..698da065cd40 100644
+index 698da065cd40..439e9249fbff 100644
 --- a/pkgs/development/python-modules/vincenty/default.nix
 +++ b/pkgs/development/python-modules/vincenty/default.nix
-@@ -2,12 +2,13 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
+@@ -5,7 +5,7 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "vincenty";
    version = "0.1.4";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -13,8 +13,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "maurycyp";
-@@ -16,6 +17,8 @@ buildPythonPackage rec {
-     sha256 = "1li8gv0zb1pdbxdybgaykm38lqbkb5dr7rph6zs1k4k3sh15ldw3";
+     repo = "vincenty";
+-    rev = version;
+-    sha256 = "1li8gv0zb1pdbxdybgaykm38lqbkb5dr7rph6zs1k4k3sh15ldw3";
++    tag = finalAttrs.version;
++    hash = "sha256-gzdaAtRjkhn0N/Dmk1tZc2GKRp1eveVbX+2G9cF+KNI=";
    };
  
-+  build-system = [ setuptools ];
-+
-   # no tests implemented
-   doCheck = false;
- 
+   build-system = [ setuptools ];
+@@ -30,4 +30,4 @@ buildPythonPackage rec {
+     license = lib.licenses.unlicense;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
