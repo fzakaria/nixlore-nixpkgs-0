@@ -1,35 +1,28 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 13:49:32 +0000
-Message-ID: <524025.patch.dc7d0407b777@nixpkgs.nixlore.dev>
-In-Reply-To: <524025@nixpkgs.nixlore.dev>
-References: <524025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 8.2.2 -> 8.2.4
+Date: Mon, 25 May 2026 13:49:42 +0000
+Message-ID: <524023.c4534770038@nixpkgs.nixlore.dev>
+In-Reply-To: <524023@nixpkgs.nixlore.dev>
+References: <524023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524025/commits/dc7d0407b777b1165fad3cb754a2f0a771eba2be
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524023#issuecomment-4534770038
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/generic.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 4b5136bfbd03..7e37b0dab5bd 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -255,8 +255,10 @@ let
-             ++ lib.optional systemdSupport systemdLibs
-             ++ lib.optional valgrindSupport valgrind;
- 
--          CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
--          SKIP_PERF_SENSITIVE = 1;
-+          env = {
-+            CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
-+            SKIP_PERF_SENSITIVE = 1;
-+          };
- 
-           configureFlags =
-             # Disable all extensions
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524023`
+Commit: `20680deac9552ba2621cc31207c54383708a31d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- easyeffects
+- gnomeExtensions.easyeffects-preset-selector
