@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] simgrid: fix build with pybind11 3.x
-Date: Mon, 25 May 2026 20:28:35 +0000
-Message-ID: <524165.merged.1779740915@nixpkgs.nixlore.dev>
-In-Reply-To: <524165@nixpkgs.nixlore.dev>
-References: <524165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso: 0.6.0 -> 0.6.1
+Date: Mon, 25 May 2026 20:29:24 +0000
+Message-ID: <524061.c4537042336@nixpkgs.nixlore.dev>
+In-Reply-To: <524061@nixpkgs.nixlore.dev>
+References: <524061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524165
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524061#issuecomment-4537042336
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4d9189447a0822106802aa4c9e14f95dd2b0cba9.
+@NixOS/nixpkgs-merge-bot merge
