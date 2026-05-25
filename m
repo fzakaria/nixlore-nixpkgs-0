@@ -1,21 +1,19 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/steam: fails to launch
-Date: Mon, 25 May 2026 11:41:22 +0000
-Message-ID: <523427.c4533967295@nixpkgs.nixlore.dev>
-In-Reply-To: <523427@nixpkgs.nixlore.dev>
-References: <523427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-branchless: 0.10.0 -> 0.11.0
+Date: Mon, 25 May 2026 11:43:34 +0000
+Message-ID: <523251.r4356407785@nixpkgs.nixlore.dev>
+In-Reply-To: <523251@nixpkgs.nixlore.dev>
+References: <523251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4533967295
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523251#pullrequestreview-4356407785
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to be 100% sure (I didn't upgrade my setup yet), are you guys hitting this issue with OUR bwrap (the one that assembles the FHS for Steam), or SteamRT3's bwrap (you have Steam Beta and enabled the SteamRT3 in the Interface settings page)?
+Approved.
 
-EDIT: You can check this last one with:
-```
-ls ~/.local/share/Steam/.steam-enable-steamrt64-client
-```
-If the file exists, you have it enabled.
+Built and tested on aarch64-darwin, looks good to me!
+
+Reviewed-by: bryango <bryango@users.noreply.github.com>
