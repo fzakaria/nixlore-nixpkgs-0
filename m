@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beancount: 3.2.0 -> 3.2.3, fava: 1.30.12 -> 1.30.13
-Date: Mon, 25 May 2026 19:21:40 +0000
-Message-ID: <523226.c4536653381@nixpkgs.nixlore.dev>
-In-Reply-To: <523226@nixpkgs.nixlore.dev>
-References: <523226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byobu: 6.13 -> 6.15
+Date: Mon, 25 May 2026 19:29:01 +0000
+Message-ID: <523438.rc3299679932@nixpkgs.nixlore.dev>
+In-Reply-To: <523438.patch.e2e2418e6028@nixpkgs.nixlore.dev>
+References: <523438@nixpkgs.nixlore.dev> <523438.patch.e2e2418e6028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523226#issuecomment-4536653381
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523438#discussion_r3299679932
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/by/byobu/package.nix b/pkgs/by-name/by/byobu/package.nix
+> @@ -18,13 +18,13 @@ let
+> [...]
+>    pname = "byobu";
+> -  version = "6.13";
+> +  version = "6.15";
+>  
+>    src = fetchFromGitHub {
+>      owner = "dustinkirkland";
+>      repo = "byobu";
+>      rev = finalAttrs.version;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3035
+```suggestion
+    tag = finalAttrs.version;
+```
