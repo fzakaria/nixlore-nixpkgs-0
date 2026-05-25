@@ -1,21 +1,28 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "Ratakor" <Ratakor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lgi: Backport fix for GLib 2.88
-Date: Mon, 25 May 2026 15:40:41 +0000
-Message-ID: <523825.c4535464335@nixpkgs.nixlore.dev>
-In-Reply-To: <523825@nixpkgs.nixlore.dev>
-References: <523825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gajim: fix spell checking
+Date: Mon, 25 May 2026 15:41:22 +0000
+Message-ID: <524017.c4535467865@nixpkgs.nixlore.dev>
+In-Reply-To: <524017@nixpkgs.nixlore.dev>
+References: <524017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523825#issuecomment-4535464335
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524017#issuecomment-4535467865
+X-GitHub-Login: Ratakor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd say this is one of those cases where we should just use the `scm-1` rockspec until they figure out how to publish new releases.
+## `nixpkgs-review` result
 
-As stated in the commit message, I think that's out-of-scope for this PR.
-Since 26.05 has branched off it would be nice if we could get this (which is basically a minimal fix AFAICT) merged and backported to fix the builds, and then do implement any changes to the source repository in a second PR targeting only *master*.
-That'd allow any potential changes (of the past 8 or so years) to first be tested via *nixos-unstable* and then either end up in a release in 26.11 or via a backport if *glib* compatibility (or something else) breaks before the next release.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-That's just my opinion tho ^^
+Command: `nixpkgs-review pr 524017`
+Commit: `5bba640bac91417f8406f4bc3470af37706d9d54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gajim
+- gajim.dist
