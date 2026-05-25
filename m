@@ -1,44 +1,47 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] python3Packages.verspec: modernize
-Date: Mon, 25 May 2026 15:41:33 +0000
-Message-ID: <524064.patch.7b35520b8883@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] python3Packages.veryprettytable: migrate to pyproject
+Date: Mon, 25 May 2026 15:41:34 +0000
+Message-ID: <524064.patch.a036928358ad@nixpkgs.nixlore.dev>
 In-Reply-To: <524064@nixpkgs.nixlore.dev>
 References: <524064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524064/commits/7b35520b8883c5342c70e8b270461b9618b06f27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524064/commits/a036928358ad7a6ed2daba2f10e4e46d1e0c51ae
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/verspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/veryprettytable/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/verspec/default.nix b/pkgs/development/python-modules/verspec/default.nix
-index afbf4134a5ec..dff56cebdb5e 100644
---- a/pkgs/development/python-modules/verspec/default.nix
-+++ b/pkgs/development/python-modules/verspec/default.nix
-@@ -7,13 +7,13 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/veryprettytable/default.nix b/pkgs/development/python-modules/veryprettytable/default.nix
+index 596bb2b30a35..c27262969824 100644
+--- a/pkgs/development/python-modules/veryprettytable/default.nix
++++ b/pkgs/development/python-modules/veryprettytable/default.nix
+@@ -4,19 +4,22 @@
+   fetchPypi,
+   termcolor,
+   colorama,
++  setuptools,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "verspec";
-   version = "0.1.0";
-   pyproject = true;
+ buildPythonPackage rec {
+   pname = "veryprettytable";
+   version = "0.8.1";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-xFBMppeyBWzbS/pxIUYfWg6BgJJVtBwD3aS6gjY3wB4=";
+     inherit pname version;
+     sha256 = "1k1rifz8x6qcicmx2is9vgxcj0qb2f5pvzrp7zhmvbmci3yack3f";
    };
  
-@@ -40,4 +40,4 @@ buildPythonPackage rec {
-     ];
-     maintainers = [ ];
-   };
--}
-+})
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     termcolor
+     colorama
+   ];
