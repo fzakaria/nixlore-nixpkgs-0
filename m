@@ -1,45 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipeline: 4.0.2 -> 4.0.3
-Date: Mon, 25 May 2026 11:31:34 +0000
-Message-ID: <523971.patch.f33699863506@nixpkgs.nixlore.dev>
-In-Reply-To: <523971@nixpkgs.nixlore.dev>
-References: <523971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.1.6 -> 1.1.9
+Date: Mon, 25 May 2026 11:33:50 +0000
+Message-ID: <523835.c4533921539@nixpkgs.nixlore.dev>
+In-Reply-To: <523835@nixpkgs.nixlore.dev>
+References: <523835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523971/commits/f3369986350609681c11b5311fd154f0606df813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523835#issuecomment-4533921539
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64c21a0dd87679f531b831a2bb67dad9182b164d)
----
- pkgs/by-name/pi/pipeline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/pi/pipeline/package.nix b/pkgs/by-name/pi/pipeline/package.nix
-index a09ef1f3ff0f..15510de413f6 100644
---- a/pkgs/by-name/pi/pipeline/package.nix
-+++ b/pkgs/by-name/pi/pipeline/package.nix
-@@ -32,18 +32,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pipeline";
--  version = "4.0.2";
-+  version = "4.0.3";
- 
-   src = fetchFromGitLab {
-     owner = "schmiddi-on-mobile";
-     repo = "pipeline";
-     tag = finalAttrs.version;
--    hash = "sha256-JdAixbzq6cpnT5bxBxm1tnFnH9hhgSzULm+0hiH6bnw=";
-+    hash = "sha256-sSs3fr95oERsswPGZxbCyTLZnur89DMIdtbZjY1+vGE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-7DNhJ1qNP0uUrPXRc3BCWHst2uX4KqMbVWRqAfK0kzE=";
-+    hash = "sha256-HpFxhApmRSIVzR5ON1rF4P5gODAa538p14MaipxeS3Y=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
