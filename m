@@ -1,34 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] simgrid: fix build with pybind11 3.x
-Date: Mon, 25 May 2026 20:23:32 +0000
-Message-ID: <524165.c4537004096@nixpkgs.nixlore.dev>
-In-Reply-To: <524165@nixpkgs.nixlore.dev>
-References: <524165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rlottie: fix build on darwin
+Date: Mon, 25 May 2026 20:24:30 +0000
+Message-ID: <524176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524165#issuecomment-4537004096
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524176
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #520951.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 524165`
-Commit: `04e78b40652029b5d77e3f3c1daf71ad33699221`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- simgrid
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- simgrid
+GitHub: https://github.com/NixOS/nixpkgs/pull/524176
+base-commit: 0936562f093241e127db73c38940ba740665ea9b
