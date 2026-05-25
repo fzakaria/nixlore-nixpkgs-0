@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tzpfms: init
-Date: Mon, 25 May 2026 04:56:26 +0000
-Message-ID: <517991.r4354298211@nixpkgs.nixlore.dev>
-In-Reply-To: <517991@nixpkgs.nixlore.dev>
-References: <517991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sylkserver: 6.5.0 -> 6.6.0
+Date: Mon, 25 May 2026 07:12:00 +0000
+Message-ID: <517960.rc3296617127@nixpkgs.nixlore.dev>
+In-Reply-To: <517960.rc3295225660@nixpkgs.nixlore.dev>
+References: <517960@nixpkgs.nixlore.dev> <517960.rc3295225660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#pullrequestreview-4354298211
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517960#discussion_r3296617127
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is looking good, pending @ElvishJerricco's comments.
+> diff --git a/pkgs/by-name/sy/sylkserver/package.nix b/pkgs/by-name/sy/sylkserver/package.nix
+> @@ -3,41 +3,36 @@
+> [...]
+> +  build-system = with python3Packages; [
+> +    setuptools
+>    ];
+>  
+> -  build-system = [ python3Packages.setuptools ];
+> -
+>    dependencies = with python3Packages; [
+>      autobahn
+
+Thanks, added.
