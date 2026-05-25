@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcx: 0.2.14 -> 0.2.16
-Date: Mon, 25 May 2026 20:46:36 +0000
-Message-ID: <524193.patch.fc66be20b34a@nixpkgs.nixlore.dev>
-In-Reply-To: <524193@nixpkgs.nixlore.dev>
-References: <524193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brotlicffi: 1.2.0.0 -> 1.2.0.1
+Date: Mon, 25 May 2026 20:47:03 +0000
+Message-ID: <524188.r4358710003@nixpkgs.nixlore.dev>
+In-Reply-To: <524188@nixpkgs.nixlore.dev>
+References: <524188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524193/commits/fc66be20b34ac57b7bd3210367661b9eee00d03a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524188#pullrequestreview-4358710003
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gc/gcx/package.nix b/pkgs/by-name/gc/gcx/package.nix
-index 88da0dc672bb..945f3a4ae6ae 100644
---- a/pkgs/by-name/gc/gcx/package.nix
-+++ b/pkgs/by-name/gc/gcx/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gcx";
--  version = "0.2.14";
-+  version = "0.2.16";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "gcx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gN3l45wFpZSUnhprei/Ca1/4ptmOFtpNmNUpy6sn0aU=";
-+    hash = "sha256-IQbtTEhHttJ/i8VOf6g+bulIzjltZDC6+VPjI+YdZjs=";
-   };
- 
--  vendorHash = "sha256-uxFYKMJgAYlj43Uri6T6vaXsv/UmYk4zfCSkvu0A6RM=";
-+  vendorHash = "sha256-DJmInygabXTK6mnDlugjAAz86HEBpfCm1HQOIsg3Q/Y=";
- 
-   subPackages = [ "cmd/gcx" ];
- 
+The PR's base branch is set to `master`, but this PR causes 8811 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
