@@ -1,48 +1,45 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/24] python3Packages.vincenty: modernize
-Date: Mon, 25 May 2026 15:41:42 +0000
-Message-ID: <524064.patch.92a93779e324@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/24] python3Packages.vine: migrate to pyproject
+Date: Mon, 25 May 2026 15:41:43 +0000
+Message-ID: <524064.patch.b298ce6e926a@nixpkgs.nixlore.dev>
 In-Reply-To: <524064@nixpkgs.nixlore.dev>
 References: <524064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524064/commits/92a93779e32412f6f180fbfbd85f9b98342c086e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524064/commits/b298ce6e926a54d264524465624f338ccfb3a881
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vincenty/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/vine/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/vincenty/default.nix b/pkgs/development/python-modules/vincenty/default.nix
-index 698da065cd40..439e9249fbff 100644
---- a/pkgs/development/python-modules/vincenty/default.nix
-+++ b/pkgs/development/python-modules/vincenty/default.nix
-@@ -5,7 +5,7 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/vine/default.nix b/pkgs/development/python-modules/vine/default.nix
+index 5072646b9bc1..221e6c018d7c 100644
+--- a/pkgs/development/python-modules/vine/default.nix
++++ b/pkgs/development/python-modules/vine/default.nix
+@@ -3,18 +3,21 @@
+   buildPythonPackage,
+   fetchPypi,
+   pytestCheckHook,
++  setuptools,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "vincenty";
-   version = "0.1.4";
-   pyproject = true;
-@@ -13,8 +13,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "maurycyp";
-     repo = "vincenty";
--    rev = version;
--    sha256 = "1li8gv0zb1pdbxdybgaykm38lqbkb5dr7rph6zs1k4k3sh15ldw3";
-+    tag = finalAttrs.version;
-+    hash = "sha256-gzdaAtRjkhn0N/Dmk1tZc2GKRp1eveVbX+2G9cF+KNI=";
+ buildPythonPackage rec {
+   pname = "vine";
+   version = "5.1.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-i2LpgdNcQQSSEc9ioKEkLYwe6b0Vuxls44rv1nmeYeA=";
    };
  
-   build-system = [ setuptools ];
-@@ -30,4 +30,4 @@ buildPythonPackage rec {
-     license = lib.licenses.unlicense;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
