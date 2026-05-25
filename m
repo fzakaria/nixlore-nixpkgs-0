@@ -1,42 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] imagemagick: 7.1.2-22 -> 7.1.2-23
-Date: Mon, 25 May 2026 13:21:53 +0000
-Message-ID: <524014.patch.dadb75397fe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Merge release-25.11 into staging-next-25.11
+Date: Mon, 25 May 2026 13:21:54 +0000
+Message-ID: <524014.patch.7e2458914f1b@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/dadb75397fe0875d0b618899996d90584e31ba59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/7e2458914f1b7e0baf5b45244e67f4586a1a6cc8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-22...7.1.2-23
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit 151051dc52067d1a704d212bcf6d7fc202e4fa3a)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 8d1adfb504e1..8aaf1a98b737 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -85,13 +85,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-22";
-+  version = "7.1.2-23";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-ogXN+PrWQHlQF2B+KEWIYrc6DFQ1ZuvhAHEYt90Kw+o=";
-+    hash = "sha256-zYk75q+EyWq5g/AHFU6v8a7gye0aDAEe/ZZvjqR9ZTc=";
-   };
- 
-   outputs = [
+[nixlore: commit 7e2458914f1b7e0baf5b45244e67f4586a1a6cc8 is a merge and has no patch of its own.]
