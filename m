@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd: 5.0.1 -> 5.0.3
-Date: Mon, 25 May 2026 14:14:41 +0000
-Message-ID: <522681.c4534929357@nixpkgs.nixlore.dev>
-In-Reply-To: <522681@nixpkgs.nixlore.dev>
-References: <522681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] behacked: init at 0-unstable-2018-01-04
+Date: Mon, 25 May 2026 15:00:42 +0000
+Message-ID: <522645.c4535215855@nixpkgs.nixlore.dev>
+In-Reply-To: <522645@nixpkgs.nixlore.dev>
+References: <522645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522681#issuecomment-4534929357
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522645#issuecomment-4535215855
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524035
+It's 5 stars with one file and last commit 9 years ago. I dont think it passes the popularity contest for nixpkgs inclusion.
