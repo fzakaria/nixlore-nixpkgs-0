@@ -1,86 +1,62 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/eval/compare: show performance comparison even when package sets differ
-Date: Mon, 25 May 2026 08:06:06 +0000
-Message-ID: <523919.patch.25f9394b8a6c@nixpkgs.nixlore.dev>
-In-Reply-To: <523919@nixpkgs.nixlore.dev>
-References: <523919@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] workflows/periodic-merge: update haskell-updates PR's base branch
+Date: Mon, 25 May 2026 08:06:07 +0000
+Message-ID: <523918.patch.b1619a4ef05f@nixpkgs.nixlore.dev>
+In-Reply-To: <523918@nixpkgs.nixlore.dev>
+References: <523918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523919/commits/25f9394b8a6cb5273d8650bfea949e8f690dc12d
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523918/commits/b1619a4ef05faff765b7a2a081242a7333dd7d87
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the eval comparison was skipped entirely when packages were
-added or removed between revisions, leaving only a "stats were skipped"
-message. cmp-stats already joins on the stats chunks present in both
-revisions, so a comparison can still be produced. Always run it and add
-a GitHub note caveating that the figures are approximate when the
-package sets differ.
+This gives us better UI in the PR by hiding the commits that are already
+on the base branch (mostly staging) after the periodic merge. Without
+this, the PR has 100s of commits listed after a few days.
 
-Assisted-by: claude-code with claude-opus-4-7[1m]-xhigh
+(cherry picked from commit 543917695099481eb55573957591114d619e3547)
 ---
- ci/eval/compare/default.nix | 43 ++++++++++++++++++-------------------
- 1 file changed, 21 insertions(+), 22 deletions(-)
+ .github/workflows/periodic-merge-24h.yml | 31 ++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-index e596b6d1994f..856969ee8695 100644
---- a/ci/eval/compare/default.nix
-+++ b/ci/eval/compare/default.nix
-@@ -238,34 +238,33 @@ runCommand "compare"
-       jq -r -f ${./generate-step-summary.jq} < ${changed-paths}
-     } >> $out/step-summary.md
- 
--    if jq -e '(.attrdiff.added | length == 0) and (.attrdiff.removed | length == 0)' "${changed-paths}" > /dev/null; then
--      # Chunks have changed between revisions
--      # We cannot generate a performance comparison
--      {
--        echo
--        echo "# Performance comparison"
--        echo
--        echo "This compares the performance of this branch against its pull request base branch (e.g., 'master')"
--        echo
--        echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
--        echo
--      } >> $out/step-summary.md
--
--      cmp-stats --explain ${combined}/before/stats ${combined}/after/stats >> $out/step-summary.md
-+    {
-+      echo
-+      echo "# Performance comparison"
-+      echo
-+      echo "This compares the performance of this branch against its pull request base branch (e.g., 'master')"
-+      echo
-+    } >> $out/step-summary.md
- 
--    else
--      # Package chunks are the same in both revisions
--      # We can use the to generate a performance comparison
-+    # cmp-stats only compares the stats chunks present in both revisions, so the
-+    # comparison is still produced when packages were added/removed. The paired
-+    # chunks may cover different attrs in that case, so caveat the figures.
-+    if ! jq -e '(.attrdiff.added | length == 0) and (.attrdiff.removed | length == 0)' "${changed-paths}" > /dev/null; then
-       {
-+        echo "> [!NOTE]"
-+        echo "> The package sets differ between the two revisions. This comparison only"
-+        echo "> covers packages evaluated in both, so treat the figures as approximate."
-         echo
--        echo "# Performance Comparison"
--        echo
--        echo "Performance stats were skipped because the package sets differ between the two revisions."
--        echo
--        echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
-       } >> $out/step-summary.md
-     fi
- 
-+    {
-+      echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
-+      echo
-+    } >> $out/step-summary.md
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index fcd3b7ca1e6b..34282fb2c8f9 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -49,3 +49,34 @@ jobs:
+     name: ${{ matrix.pairs.name || format('{0} → {1}', matrix.pairs.from, matrix.pairs.into) }}
+     secrets:
+       NIXPKGS_CI_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
 +
-+    cmp-stats --explain ${combined}/before/stats ${combined}/after/stats >> $out/step-summary.md
-+
-     jq -r '.[]' "${touchedFilesJson}" > ./touched-files
-     readarray -t touchedFiles < ./touched-files
-     echo "This PR touches ''${#touchedFiles[@]} files"
++  # Resets the target branch of the current haskell-updates PR.
++  # This makes GitHub hide all the commits that are already part of staging and gives us a much clearer PR view.
++  haskell-updates:
++    needs: periodic-merge
++    runs-on: ubuntu-slim
++    permissions:
++      pull-requests: write
++    steps:
++      - name: Find PR and update target branch
++        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
++        with:
++          script: |
++            // There will at most be a single haskell-updates PR anyway, so no need to paginate.
++            await Promise.all(
++              (
++                await github.rest.pulls.list({
++                  ...context.repo,
++                  state: 'open',
++                  head: `${context.repo.owner}:haskell-updates`,
++                })
++              ).data.map((pr) =>
++                github.rest.pulls.update({
++                  ...context.repo,
++                  pull_number: pr.number,
++                  // Just updating to the same branch to trigger a UI update.
++                  // This is staging most of the time, but could be staging-next in rare cases.
++                  base: pr.base.ref,
++                }),
++              ),
++            )
