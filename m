@@ -1,15 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: drop/fix packages with 404 github repo
-Date: Mon, 25 May 2026 09:33:56 +0000
-Message-ID: <523922.c4533193525@nixpkgs.nixlore.dev>
-In-Reply-To: <523922@nixpkgs.nixlore.dev>
-References: <523922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jellyfin{,-web}: 10.11.8 -> 10.11.10
+Date: Mon, 25 May 2026 09:34:37 +0000
+Message-ID: <523931.merged.1779701677@nixpkgs.nixlore.dev>
+In-Reply-To: <523931@nixpkgs.nixlore.dev>
+References: <523931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922#issuecomment-4533193525
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523931
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was I requested for review, is there something specific that needs looking at? (Seems like a lot of people were requested, is this normal?)
+Merged into release-25.11 as 58130249c94889e375f79495d41f3e3c5805049a.
