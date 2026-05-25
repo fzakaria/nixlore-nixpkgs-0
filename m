@@ -1,15 +1,21 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
-Date: Mon, 25 May 2026 10:16:47 +0000
-Message-ID: <523484.c4533453670@nixpkgs.nixlore.dev>
-In-Reply-To: <523484@nixpkgs.nixlore.dev>
-References: <523484@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.displayManager.gdm: GDM shows black screen after updating to 50.0
+Date: Mon, 25 May 2026 10:37:17 +0000
+Message-ID: <523332.c4533591104@nixpkgs.nixlore.dev>
+In-Reply-To: <523332@nixpkgs.nixlore.dev>
+References: <523332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#issuecomment-4533453670
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523332#issuecomment-4533591104
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can rebase onto the current master, @dotlambda did the update to 2025.12.5
+I went with
+```
+XDG_DATA_DIRS DEFAULT="''${XDG_DATA_DIRS}:${config.services.displayManager.generic.environment.XDG_DATA_DIRS}"
+```
+since we already define that for the display-service, we allow users to extend it, and we need the other share directories anyway (e.g. adwaita being used for the accessibility icon on the bottom right).
+
+Sway works with #523948 for me, but niri gets stuck in the VM. I'll try it on real hardware later.
