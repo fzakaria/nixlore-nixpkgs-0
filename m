@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin{,-web}: 10.11.8 -> 10.11.10
-Date: Mon, 25 May 2026 09:13:27 +0000
-Message-ID: <523908.merged.1779700407@nixpkgs.nixlore.dev>
-In-Reply-To: <523908@nixpkgs.nixlore.dev>
-References: <523908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.181 -> 0.0.188
+Date: Mon, 25 May 2026 09:13:32 +0000
+Message-ID: <523910.closed.1779700412@nixpkgs.nixlore.dev>
+In-Reply-To: <523910@nixpkgs.nixlore.dev>
+References: <523910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523908
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523910
+X-GitHub-Login: github-merge-queue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b2f39b5c4153d131877b7aad9acc5c73aa6373d.
+Closed without merging.
