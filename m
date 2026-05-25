@@ -1,62 +1,61 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Neustradamus" <Neustradamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.qtile-extras: 0.35.0 -> 0.36.0
-Date: Mon, 25 May 2026 23:50:14 +0000
-Message-ID: <524246.patch.c0ff8c5ea5f6@nixpkgs.nixlore.dev>
-In-Reply-To: <524246@nixpkgs.nixlore.dev>
-References: <524246@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_radvd_2.20_=E2=86=92_2.21?=
+Date: Mon, 25 May 2026 23:50:18 +0000
+Message-ID: <524247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524246/commits/c0ff8c5ea5f6bfb1e89506f547a29e8d6cd50f51
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524247
+X-GitHub-Login: Neustradamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f69ebe0945b17888b521aaf8abe6e704c1dac002)
----
- .../python-modules/qtile-extras/default.nix           | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-index 41646062a4c6..af7da608945f 100644
---- a/pkgs/development/python-modules/qtile-extras/default.nix
-+++ b/pkgs/development/python-modules/qtile-extras/default.nix
-@@ -23,7 +23,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "qtile-extras";
--  version = "0.35.0";
-+  version = "0.36.0";
-   # nixpkgs-update: no auto update
-   # should be updated alongside with `qtile`
-   pyproject = true;
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "elParaguayo";
-     repo = "qtile-extras";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xZ1pxe1EUnnjqz+46R4R9DWKi7M2j1pgvY4uy1dBak8=";
-+    hash = "sha256-H2A5Y+ukTkUqjQB5eQVuOMYpf7T8RgQlNlQ25wlWwr8=";
-   };
- 
-   build-system = [ setuptools-scm ];
-@@ -72,8 +72,6 @@ buildPythonPackage (finalAttrs: {
-     # AttributeError: 'NoneType' object has no attribute 'theta'
-     "test_image_size_horizontal"
-     "test_image_size_vertical"
--    # flaky, timing sensitive
--    "test_visualiser"
-   ];
- 
-   disabledTestPaths = [
-@@ -84,6 +82,11 @@ buildPythonPackage (finalAttrs: {
-     "test/widget/test_strava.py"
-   ];
- 
-+  pytestFlags = [
-+    "--reruns 3"
-+    "--reruns-delay 5"
-+  ];
-+
-   preCheck = ''
-     export HOME=$(mktemp -d)
-     export GDK_PIXBUF_MODULE_FILE=${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
+- Stable (25.11)
+
+### Package name
+
+radvd
+
+### Upstream version
+
+2.21
+
+### Nixpkgs version
+
+2.20
+
+### Changelog
+
+https://github.com/radvd-project/radvd/blob/master/CHANGES
+
+### Additional context
+
+Vulnerability fix
+
+### Notify maintainers
+
+
+@edolstra, @wkennington, @fpletz, @globin, @abbradar, @Mic92, @dtzWill, @OmnipotentEntity, @Profpatsch, @siraben, @jonringer, @fabaff, @dramforever, @mweinelt, @Aleksanaa, @pbsds, @trofi, @booxter, @wolfgangwalther
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/524247
