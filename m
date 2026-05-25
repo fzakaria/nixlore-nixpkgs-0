@@ -1,56 +1,56 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] git-ps-rs: 7.3.1 -> 7.3.3
-Date: Mon, 25 May 2026 08:24:59 +0000
-Message-ID: <523922.patch.974391085b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] hackedbox: fix repository
+Date: Mon, 25 May 2026 08:25:00 +0000
+Message-ID: <523922.patch.47984a00a803@nixpkgs.nixlore.dev>
 In-Reply-To: <523922@nixpkgs.nixlore.dev>
 References: <523922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922/commits/974391085b1fb54a863e12e17a43793942a7af2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922/commits/47984a00a8032559bd6304dba328c791cae44bda
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-old repo: https://github.com/uptech/git-ps-rs
+old repo: https://github.com/museoa/hackedbox/
 ---
- pkgs/by-name/gi/git-ps-rs/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/ha/hackedbox/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-ps-rs/package.nix b/pkgs/by-name/gi/git-ps-rs/package.nix
-index ec525361a6ba..eaa9b6e947cb 100644
---- a/pkgs/by-name/gi/git-ps-rs/package.nix
-+++ b/pkgs/by-name/gi/git-ps-rs/package.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/by-name/ha/hackedbox/package.nix b/pkgs/by-name/ha/hackedbox/package.nix
+index bce90fa612ad..9f27b2dec6ec 100644
+--- a/pkgs/by-name/ha/hackedbox/package.nix
++++ b/pkgs/by-name/ha/hackedbox/package.nix
+@@ -1,7 +1,7 @@
  {
    lib,
+   stdenv,
 -  fetchFromGitHub,
-+  fetchgit,
-   rustPlatform,
-   pkg-config,
-   dbus,
-@@ -9,16 +9,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "git-ps-rs";
--  version = "7.3.1";
-+  version = "7.3.3";
++  fetchFromCodeberg,
+   autoreconfHook,
+   freetype,
+   fribidi,
+@@ -21,10 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "hackedbox";
+   version = "0.8.5.1";
  
 -  src = fetchFromGitHub {
--    owner = "uptech";
--    repo = "git-ps-rs";
--    rev = finalAttrs.version;
--    hash = "sha256-4lk6AHquWKgDk0pBaswbVShZbUDA3wO6cPakhrvrwac=";
 +  __structuredAttrs = true;
 +
-+  src = fetchgit {
-+    url = "git://git.drewdeponte.com/git-ps-rs.git";
++  src = fetchFromCodeberg {
+     owner = "museoa";
+     repo = "hackedbox";
+-    rev = finalAttrs.version;
 +    tag = finalAttrs.version;
-+    hash = "sha256-0Umv9BaM6bPrLlCn6rnrr195UlBDNTQc9WPJNvRTPF0=";
+     hash = "sha256-hxfbEj7UxQ19xhetmdi0iyK6ceLUfUvAAyyTbNivlLQ=";
    };
  
--  cargoHash = "sha256-QYkEBqDwspdhSliwLwMWmybS9nd41DCjGNURnMzLzBM=";
-+  cargoHash = "sha256-MZwKDqUGbzRzwiTzYqzVqaAWTNq991gG9TRJubD68Cs=";
+@@ -56,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   meta = {
+     description = "Bastard hacked offspring of Blackbox";
+-    homepage = "https://github.com/museoa/hackedbox/";
++    homepage = "https://codeberg.org/museoa/hackedbox";
+     license = lib.licenses.gpl2Plus;
+     maintainers = [ ];
+     inherit (libx11.meta) platforms;
