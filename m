@@ -1,27 +1,55 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eth-utils: cleanup, skip failing test
-Date: Mon, 25 May 2026 21:30:58 +0000
-Message-ID: <524107.rc3300026916@nixpkgs.nixlore.dev>
-In-Reply-To: <524107.rc3299914465@nixpkgs.nixlore.dev>
-References: <524107@nixpkgs.nixlore.dev> <524107.rc3299914465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 8.6.3 -> 8.8.0
+Date: Mon, 25 May 2026 21:32:30 +0000
+Message-ID: <524196.c4537384820@nixpkgs.nixlore.dev>
+In-Reply-To: <524196@nixpkgs.nixlore.dev>
+References: <524196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524107#discussion_r3300026916
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524196#issuecomment-4537384820
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eth-utils/default.nix b/pkgs/development/python-modules/eth-utils/default.nix
-> @@ -47,13 +51,18 @@ buildPythonPackage rec {
-> [...]
->    pythonImportsCheck = [ "eth_utils" ];
->  
-> -  disabledTests = [ "test_install_local_wheel" ];
-> +  disabledTests = [
-> +    "test_install_local_wheel"
-> +
-> +    # AssertionError on fixture tests
-> +    "test_type_inference"
+## `nixpkgs-review` result
 
-sandbox = "relaxad" but my understanding it, should be same unless derviation modifies sandbox profile
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524196`
+Commit: [`a18536590a33229125a82df00740b51ffafaee96`](https://github.com/NixOS/nixpkgs/commit/a18536590a33229125a82df00740b51ffafaee96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a18536590a33229125a82df00740b51ffafaee96..pull/524196/head))
+Merge: [`688f8390cd646a007a08120ea25d6bbb81dc964b`](https://github.com/NixOS/nixpkgs/commit/688f8390cd646a007a08120ea25d6bbb81dc964b)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26419764962
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- discourse
+- discourseAllPlugins
+- redis
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- discourse
+- discourseAllPlugins
+- redis
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- redis
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- redis
