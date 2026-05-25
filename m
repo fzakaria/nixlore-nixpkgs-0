@@ -1,50 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet_{8,9,10,11}.vmr: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 15:47:16 +0000
-Message-ID: <524067.patch.509c59e6fc23@nixpkgs.nixlore.dev>
-In-Reply-To: <524067@nixpkgs.nixlore.dev>
-References: <524067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] buildbox: 1.4.6 -> 1.4.7
+Date: Mon, 25 May 2026 15:48:12 +0000
+Message-ID: <524068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524067/commits/509c59e6fc23ddb5bcb1e793be83e1b6750c77ad
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/dotnet/source/vmr.nix           | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #523875.
 
-diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
-index 5f7ceb2d7a15..a369ac87105a 100644
---- a/pkgs/development/compilers/dotnet/source/vmr.nix
-+++ b/pkgs/development/compilers/dotnet/source/vmr.nix
-@@ -395,15 +395,18 @@ stdenv.mkDerivation {
-   dontConfigureNuget = true; # NUGET_PACKAGES breaks the build
-   dontUseCmakeConfigure = true;
- 
--  # https://github.com/NixOS/nixpkgs/issues/38991
--  # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
--  LOCALE_ARCHIVE = lib.optionalString (
--    isLinux && glibcLocales != null
--  ) "${glibcLocales}/lib/locale/locale-archive";
--
--  # clang: error: argument unused during compilation: '-Wa,--compress-debug-sections' [-Werror,-Wunused-command-line-argument]
--  # caused by separateDebugInfo
--  NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument";
-+  env = {
-+    # https://github.com/NixOS/nixpkgs/issues/38991
-+    # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
-+    LOCALE_ARCHIVE = lib.optionalString (
-+      isLinux && glibcLocales != null
-+    ) "${glibcLocales}/lib/locale/locale-archive";
-+
-+    # clang: error: argument unused during compilation:
-+    # '-Wa,--compress-debug-sections' [-Werror,-Wunused-command-line-argument]
-+    # caused by separateDebugInfo
-+    NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument";
-+  };
- 
-   buildFlags = [
-     "--with-packages"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524068
+base-commit: 92335cb4ae8c5debfc03e7c47453ff4a4376da2b
