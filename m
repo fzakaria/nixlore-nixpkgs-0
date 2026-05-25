@@ -1,15 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] Merge staging-next-25.11 into staging-25.11
-Date: Mon, 25 May 2026 13:20:25 +0000
-Message-ID: <524014.patch.bcf602ced2d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.tzdata: 2025.2 -> 2025.3
+Date: Mon, 25 May 2026 13:20:26 +0000
+Message-ID: <524014.patch.5568b8b2c533@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/bcf602ced2d86658ae781473f18fdef66d747850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/5568b8b2c5332fe3670e12828b618d274d2e3345
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bcf602ced2d86658ae781473f18fdef66d747850 is a merge and has no patch of its own.]
+(cherry picked from commit f5d161248b32b5a2e63c8d2f3b7ee5721b2da5d0)
+---
+ pkgs/development/python-modules/tzdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
+index 889178fea5bb..a7b927bfce3e 100644
+--- a/pkgs/development/python-modules/tzdata/default.nix
++++ b/pkgs/development/python-modules/tzdata/default.nix
+@@ -11,12 +11,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "tzdata";
+-  version = "2025.2";
++  version = "2025.3";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-tgpjj8wNr/rfgv4PV+U9Br3sLzbE32YoCuebzmvW8rk=";
++    hash = "sha256-3jnCyl3HsDRPLrqG9J1hQBnSnwYPxOvIpBeJamILVqc=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
