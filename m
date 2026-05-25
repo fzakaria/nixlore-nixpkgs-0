@@ -1,19 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2026-03-09 -> 0-unstable-2026-05-29
-Date: Mon, 25 May 2026 14:07:59 +0000
-Message-ID: <522460.r4357178413@nixpkgs.nixlore.dev>
-In-Reply-To: <522460@nixpkgs.nixlore.dev>
-References: <522460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sso-cli: 2.1.0 -> 2.2.4
+Date: Mon, 25 May 2026 14:48:21 +0000
+Message-ID: <522281.merged.1779720501@nixpkgs.nixlore.dev>
+In-Reply-To: <522281@nixpkgs.nixlore.dev>
+References: <522281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522460#pullrequestreview-4357178413
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522281
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixes #521241
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+Merged into master as b401e19c7941a94b2eca2ae650690156b9e8cb2c.
