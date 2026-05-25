@@ -1,16 +1,17 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] narsil: 1.4.0-140-g962201f6f -> 1.4.0-143-g086e3b6af
-Date: Mon, 25 May 2026 18:41:36 +0000
-Message-ID: <523909.c4536433649@nixpkgs.nixlore.dev>
-In-Reply-To: <523909@nixpkgs.nixlore.dev>
-References: <523909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lgi: Backport fix for GLib 2.88
+Date: Mon, 25 May 2026 18:47:46 +0000
+Message-ID: <523825.r4358324234@nixpkgs.nixlore.dev>
+In-Reply-To: <523825@nixpkgs.nixlore.dev>
+References: <523825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523909#issuecomment-4536433649
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523825#pullrequestreview-4358324234
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works for me
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
