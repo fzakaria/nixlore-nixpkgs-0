@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Blahtexml fixes
-Date: Mon, 25 May 2026 22:16:31 +0000
-Message-ID: <523465.c4537609349@nixpkgs.nixlore.dev>
-In-Reply-To: <523465@nixpkgs.nixlore.dev>
-References: <523465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: fix security issue on stable
+Date: Mon, 25 May 2026 22:21:17 +0000
+Message-ID: <523452.r4358999908@nixpkgs.nixlore.dev>
+In-Reply-To: <523452@nixpkgs.nixlore.dev>
+References: <523452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523465#issuecomment-4537609349
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523452#pullrequestreview-4358999908
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524218
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
