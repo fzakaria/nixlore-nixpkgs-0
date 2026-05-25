@@ -1,15 +1,15 @@
-From: "shutdaun" <shutdaun@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] tcprelay: init at 0.1.0
-Date: Mon, 25 May 2026 11:41:24 +0000
-Message-ID: <517418.c4533967460@nixpkgs.nixlore.dev>
-In-Reply-To: <517418@nixpkgs.nixlore.dev>
-References: <517418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redisinsight: 2.70.0 -> 3.4.2
+Date: Mon, 25 May 2026 12:28:09 +0000
+Message-ID: <517305.c4534250264@nixpkgs.nixlore.dev>
+In-Reply-To: <517305@nixpkgs.nixlore.dev>
+References: <517305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517418#issuecomment-4533967460
-X-GitHub-Login: shutdaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517305#issuecomment-4534250264
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff, all comments addressed, updated to v0.1.3. Ready for another review
+Should be good to go now that breaking changes are unrestricted.
