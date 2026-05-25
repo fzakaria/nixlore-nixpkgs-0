@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.plover: reference to `python3Packages.plover_5` instead of `python3Packages.plover_4`
-Date: Mon, 25 May 2026 11:35:48 +0000
-Message-ID: <517601.c4533935368@nixpkgs.nixlore.dev>
-In-Reply-To: <517601@nixpkgs.nixlore.dev>
-References: <517601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2026-04-28 -> 0-unstable-2026-05-20
+Date: Mon, 25 May 2026 12:19:27 +0000
+Message-ID: <517690.c4534197155@nixpkgs.nixlore.dev>
+In-Reply-To: <517690@nixpkgs.nixlore.dev>
+References: <517690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517601#issuecomment-4533935368
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517690#issuecomment-4534197155
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 What do you think about pointing `python3Packages.plover` to `python3Packages.plover_5`?
+> @NickCao can you explain why you marked this MR as draft?
 
-I'm worried that `python3Packages.plover_4` couldn't make it through the Nixpkgs 26.05 lifecycle and would be crippled by setuptools's `pkg_resources` deprecation.
+The initial update didn't change the rev.
