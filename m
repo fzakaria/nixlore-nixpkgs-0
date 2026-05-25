@@ -1,65 +1,29 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valkey: 9.0.4 -> 9.1.0
-Date: Mon, 25 May 2026 18:19:32 +0000
-Message-ID: <524123.patch.51f6d0a44cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <524123@nixpkgs.nixlore.dev>
-References: <524123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rune: 0.14.1 -> 0.14.2
+Date: Mon, 25 May 2026 18:19:44 +0000
+Message-ID: <524095.c4536308334@nixpkgs.nixlore.dev>
+In-Reply-To: <524095@nixpkgs.nixlore.dev>
+References: <524095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524123/commits/51f6d0a44cbf2051f267b101abd331b4fd372915
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524095#issuecomment-4536308334
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/valkey-io/valkey/releases/tag/9.1.0
+@JarvisCraft wants to merge this PR.
 
-diff: https://github.com/valkey-io/valkey/compare/9.0.4...9.1.0
----
- pkgs/by-name/va/valkey/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 5898430b732d..b0b0c1065f4e 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   lua,
-   jemalloc,
-   pkg-config,
-@@ -25,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "9.0.4";
-+  version = "9.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-FDm6i6G6h9WapMTj7ke4YtOjZ4rwIJZGONunQi0v7CE=";
-+    hash = "sha256-RMZz83fycpOTPWB1dIXU0/hdh4ZGC+6JhCws8htAQ5E=";
-   };
- 
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
-@@ -94,13 +93,14 @@ stdenv.mkDerivation (finalAttrs: {
-     fi
- 
-     # Skip some more flaky tests.
--    # Skip test requiring custom jemalloc (unit/memefficiency).
-+    # Skip test requiring custom jemalloc (unit/memefficiency, unit/type/string).
-     ./runtest \
-       --no-latency \
-       --timeout 2000 \
-       --clients "$CLIENTS" \
-       --tags -leaks \
-       --skipunit unit/memefficiency \
-+      --skipunit unit/type/string \
-       --skipunit integration/failover \
-       --skipunit integration/aof-multi-part
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
