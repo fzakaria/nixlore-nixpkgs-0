@@ -1,19 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] several: unify electron-builder logic
-Date: Mon, 25 May 2026 23:37:10 +0000
-Message-ID: <524070.r4359267140@nixpkgs.nixlore.dev>
-In-Reply-To: <524070@nixpkgs.nixlore.dev>
-References: <524070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] fvs2: init at 0.1.5; bottles-unwrapped: add fvs2
+Date: Mon, 25 May 2026 23:39:00 +0000
+Message-ID: <524212.r4359273436@nixpkgs.nixlore.dev>
+In-Reply-To: <524212@nixpkgs.nixlore.dev>
+References: <524212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524070#pullrequestreview-4359267140
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524212#pullrequestreview-4359273436
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sounds good for goofcord.
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Fails to build on `x86_64-linux` due to a failing test with `openldap`, a fix has already been merged in `staging` and a PR is open for `staging-26.05` https://github.com/NixOS/nixpkgs/pull/522648.
