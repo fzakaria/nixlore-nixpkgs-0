@@ -1,26 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidhash: init at 3
-Date: Mon, 25 May 2026 13:13:41 +0000
-Message-ID: <524005.r4356883771@nixpkgs.nixlore.dev>
-In-Reply-To: <524005@nixpkgs.nixlore.dev>
-References: <524005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kulala-core: 0.6.0 -> 0.7.0; vimPlugins.kulala-nvim: 6.1.0 -> 6.2.0
+Date: Mon, 25 May 2026 13:15:48 +0000
+Message-ID: <524008.merged.1779714948@nixpkgs.nixlore.dev>
+In-Reply-To: <524008@nixpkgs.nixlore.dev>
+References: <524008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524005#pullrequestreview-4356883771
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524008
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-github ui is broken today.
-
-you'll need to add this, I'm sure CI will complain about this
-
-```suggestion
-  __structuredAttrs = true;
-  strictDeps = true;
-```
-
-I'd also use `install` instead of `mkdir`+`cp`, but, nit
+Merged into master as c7ed3cd9c69e52544cea95ccf107d279c6cc2e8b.
