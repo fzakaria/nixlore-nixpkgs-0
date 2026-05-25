@@ -1,35 +1,73 @@
 From: "yaaaarn" <30006414+yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add yarn
-Date: Mon, 25 May 2026 11:47:25 +0000
-Message-ID: <523977.patch.1cb19ef4c825@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lyricspot: init at 2.0.0
+Date: Mon, 25 May 2026 11:47:26 +0000
+Message-ID: <523977.patch.ff928226bc70@nixpkgs.nixlore.dev>
 In-Reply-To: <523977@nixpkgs.nixlore.dev>
 References: <523977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523977/commits/1cb19ef4c8255bc87010a2a2cdd8a02117c84df5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523977/commits/ff928226bc70c0425a52a54be8a4d9fcb5e9583d
 X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ly/lyricspot/package.nix | 48 +++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/ly/lyricspot/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5e0214a6f96e..a0bf7ba71b2b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30263,6 +30263,12 @@
-     github = "yarektyshchenko";
-     githubId = 185304;
-   };
-+  yarn = {
-+    name = "yarncat";
-+    github = "yaaaarn";
-+    githubId = 30006414;
-+    email = "nix@yarncat.moe";
+diff --git a/pkgs/by-name/ly/lyricspot/package.nix b/pkgs/by-name/ly/lyricspot/package.nix
+new file mode 100644
+index 000000000000..6a7eaef1388e
+--- /dev/null
++++ b/pkgs/by-name/ly/lyricspot/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  makeWrapper,
++  python3,
++  playerctl,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "lyricspot";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "vlensys";
++    repo = "lyricspot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qDXTcTlpMWW7vAQuOFBEnM26DvIdy/fvkGTL/TdDa2A=";
 +  };
-   yarny = {
-     github = "Yarny0";
-     githubId = 41838844;
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp lyricspot.py $out/bin/lyricspot
++    chmod +x $out/bin/lyricspot
++    wrapProgram $out/bin/lyricspot \
++      --prefix PATH ":" ${
++        lib.makeBinPath [
++          python3
++          playerctl
++        ]
++      }
++  '';
++
++  meta = {
++    homepage = "https://github.com/vlensys/lyricspot";
++    description = "Good old live synced lyrics in your terminal";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "lyricspot";
++    maintainers = with lib.maintainers; [
++      yarn
++    ];
++    platforms = lib.platforms.unix;
++  };
++})
