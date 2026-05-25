@@ -1,19 +1,15 @@
-From: "wilhelmines" <wilhelmines@users.noreply.github.com>
+From: "victorjacobs" <victorjacobs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versatiles: 4.1.0 -> 4.1.2
-Date: Mon, 25 May 2026 07:12:31 +0000
-Message-ID: <523214.r4354858631@nixpkgs.nixlore.dev>
-In-Reply-To: <523214@nixpkgs.nixlore.dev>
-References: <523214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] jellyfin: 10.11.8 -> 10.11.9
+Date: Mon, 25 May 2026 07:24:47 +0000
+Message-ID: <523137.c4532378985@nixpkgs.nixlore.dev>
+In-Reply-To: <523137@nixpkgs.nixlore.dev>
+References: <523137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523214#pullrequestreview-4354858631
-X-GitHub-Login: wilhelmines
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523137#issuecomment-4532378985
+X-GitHub-Login: victorjacobs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: wilhelmines <wilhelmines@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/523908
