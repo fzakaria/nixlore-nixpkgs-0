@@ -1,45 +1,21 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylyrics: 0.3.21 -> 0.4.6
-Date: Mon, 25 May 2026 11:50:18 +0000
-Message-ID: <523964.c4534020449@nixpkgs.nixlore.dev>
-In-Reply-To: <523964@nixpkgs.nixlore.dev>
-References: <523964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: don't accidentally package electron-dist into .asar file
+Date: Mon, 25 May 2026 11:50:21 +0000
+Message-ID: <523841.rc3297967573@nixpkgs.nixlore.dev>
+In-Reply-To: <523841.rc3295848944@nixpkgs.nixlore.dev>
+References: <523841@nixpkgs.nixlore.dev> <523841.rc3295848944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523964#issuecomment-4534020449
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523841#discussion_r3297967573
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+> @@ -67,17 +66,12 @@ buildNpmPackage (finalAttrs: {
+>  
+>      cp -r ${electron.dist} electron-dist
+>      chmod -R u+w electron-dist
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 523964`
-Commit: [`cb702e0c28822a8d03c59ae4481d69d65dec7097`](https://github.com/NixOS/nixpkgs/commit/cb702e0c28822a8d03c59ae4481d69d65dec7097) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb702e0c28822a8d03c59ae4481d69d65dec7097..pull/523964/head))
-Merge: [`04d77f5f9f9b008d9a6a48f358e51b30a4444f06`](https://github.com/NixOS/nixpkgs/commit/04d77f5f9f9b008d9a6a48f358e51b30a4444f06)
-
-Logs: https://github.com/ShadowRZ/nixpkgs-review-gha/actions/runs/26398522892
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waylyrics
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waylyrics
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+It's intentional: I didn't want to change the packages to use the 3-line solution, when the electron-dist was not accidentally being included. Later, in a bigger treewide, I'll probably change it everywhere. I just wanted to know for how many packages this was actually an issue, and fix them for now.
