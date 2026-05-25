@@ -1,44 +1,29 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fvs2: init at 0.1.5; bottles-unwrapped: add fvs2
-Date: Sun, 24 May 2026 17:05:19 +0000
-Message-ID: <511730.c4529425342@nixpkgs.nixlore.dev>
-In-Reply-To: <511730@nixpkgs.nixlore.dev>
-References: <511730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] funkwhale: init at 2.0.18; nixos/funkwhale: init module
+Date: Mon, 25 May 2026 07:54:13 +0000
+Message-ID: <512046.rc3296806406@nixpkgs.nixlore.dev>
+In-Reply-To: <512046.patch.4b07f5f523c6@nixpkgs.nixlore.dev>
+References: <512046@nixpkgs.nixlore.dev> <512046.patch.4b07f5f523c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511730#issuecomment-4529425342
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512046#discussion_r3296806406
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/web-apps/funkwhale/default.nix b/nixos/tests/web-apps/funkwhale/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    # Typesense integration works.
+> +    machine.succeed("sudo -u funkwhale funkwhale-manage generate_typesense_index")
+> +    machine.wait_for_console_text("typesense\\.build_canonical_index.*succeeded")
+> +  '';
+> +
+> +  # Debug interactively with:
+> +  # - nix build -f . nixosTests.funkwhale.driverInteractive
+> +  # - ./result/bin/nixos-test-driver
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 511730`
-Commit: [`450da259091ecfce1773277c69e96e75a67fbde7`](https://github.com/NixOS/nixpkgs/commit/450da259091ecfce1773277c69e96e75a67fbde7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/450da259091ecfce1773277c69e96e75a67fbde7..pull/511730/head))
-Merge: [`a64d423a242b8fa15433429b9b21a392be751fd4`](https://github.com/NixOS/nixpkgs/commit/a64d423a242b8fa15433429b9b21a392be751fd4)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/26367164668
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- bottles
-
-  :white_check_mark: 2 packages built:
-
-- bottles-unwrapped
-- fvs2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- bottles
-- bottles-unwrapped
-- fvs2
+```suggestion
+  # - nix run -f . nixosTests.funkwhale.driverInteractive
+```
