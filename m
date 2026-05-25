@@ -1,54 +1,46 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] feishin: unify electron-builder logic
-Date: Mon, 25 May 2026 15:53:05 +0000
-Message-ID: <524070.patch.a58a02b18e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] goofcord: unify electron-builder logic
+Date: Mon, 25 May 2026 15:53:06 +0000
+Message-ID: <524070.patch.eca9922ab012@nixpkgs.nixlore.dev>
 In-Reply-To: <524070@nixpkgs.nixlore.dev>
 References: <524070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524070/commits/a58a02b18e6a507224d0d1b77fac2f4ccd90ebcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524070/commits/eca9922ab01285db531c2c5a00d49300b2a2ead5
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/feishin/package.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/by-name/go/goofcord/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index a43d25c3d323..bcdb50f4a5a0 100644
---- a/pkgs/by-name/fe/feishin/package.nix
-+++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -74,20 +74,17 @@ buildNpmPackage {
-     ln -s ${dart-sass}/bin/dart-sass "$dir"/sass
+diff --git a/pkgs/by-name/go/goofcord/package.nix b/pkgs/by-name/go/goofcord/package.nix
+index 11726d250e0d..82cd5f0174f3 100644
+--- a/pkgs/by-name/go/goofcord/package.nix
++++ b/pkgs/by-name/go/goofcord/package.nix
+@@ -64,19 +64,17 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postConfigure
    '';
  
--  postBuild =
--    lib.optionalString stdenv.hostPlatform.isDarwin ''
--      # electron-builder appears to build directly on top of Electron.app, by overwriting the files in the bundle.
--      cp -r ${electron.dist}/Electron.app ./
--      find ./Electron.app -name 'Info.plist' | xargs -d '\n' chmod +rw
--    ''
--    + ''
--      npm exec electron-builder -- \
--        --dir \
--        -c.electronDist=${if stdenv.hostPlatform.isDarwin then "./" else electron.dist} \
--        -c.electronVersion=${electron.version} \
--        -c.npmRebuild=false \
--        ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"}
--    '';
-+  postBuild = ''
+-  preBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    cp -r ${electron.dist} electron-dist
+-    chmod -R u+w electron-dist
+-  '';
+-
+   buildPhase = ''
+     runHook preBuild
+ 
+     bun run build -- --skipTypecheck
+ 
 +    cp -r ${electron.dist} electron-dist
 +    chmod -R u+w electron-dist
 +
-+    npm exec electron-builder -- \
-+      --dir \
+     node node_modules/electron-builder/out/cli/cli.js \
+       --dir \
+-      -c.electronDist="${if stdenv.hostPlatform.isLinux then "electron-dist" else electron.dist}" \
 +      -c.electronDist=electron-dist \
-+      -c.electronVersion=${electron.version} \
-+      -c.npmRebuild=false \
-+      ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"}
-+  '';
+       -c.electronVersion="${electron.version}" \
+       -c.npmRebuild=false
  
-   installPhase = ''
-     runHook preInstall
