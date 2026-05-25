@@ -1,19 +1,17 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncspot: 1.3.3 -> 1.3.4
-Date: Mon, 25 May 2026 07:16:00 +0000
-Message-ID: <523809.r4354875529@nixpkgs.nixlore.dev>
-In-Reply-To: <523809@nixpkgs.nixlore.dev>
-References: <523809@nixpkgs.nixlore.dev>
+Subject: Re: Chromium 148.0.7778.178 build fails on nixos/release-25.11 (Dependency failed)
+Date: Mon, 25 May 2026 08:02:07 +0000
+Message-ID: <523780.c4532608031@nixpkgs.nixlore.dev>
+In-Reply-To: <523780@nixpkgs.nixlore.dev>
+References: <523780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523809#pullrequestreview-4354875529
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523780#issuecomment-4532608031
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I believe `chromium` itself was fine at the point the channel got bumped.  The channel can't update without it anyway, as it's in the blocker set.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: liff <liff@users.noreply.github.com>
+It failed for the first time but it succeeded before channel advanced.  Hydra is just... hard to read in this respect.  What people are running into are other failures which are _not_ in the channel-blocking set, e.g. ungoogled-chromium and some electron variants (and some other smaller builds).
