@@ -1,15 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-review: switch to pyproject
-Date: Sun, 24 May 2026 23:26:51 +0000
-Message-ID: <522900.merged.1779665211@nixpkgs.nixlore.dev>
-In-Reply-To: <522900@nixpkgs.nixlore.dev>
-References: <522900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
+Date: Mon, 25 May 2026 00:29:15 +0000
+Message-ID: <522703.c4530670612@nixpkgs.nixlore.dev>
+In-Reply-To: <522703@nixpkgs.nixlore.dev>
+References: <522703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522900
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4530670612
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7e296ee282b8eb5e5d9be2de15e675b2767ad59.
+@SuperSandro2000 I'd say we should, as pnpm v11 is the default in 26.05.
+
+Adding the label
