@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jaxtyping: 0.3.9 -> 0.3.10
-Date: Mon, 25 May 2026 22:51:56 +0000
-Message-ID: <524230.patch.d8ffaef134a3@nixpkgs.nixlore.dev>
-In-Reply-To: <524230@nixpkgs.nixlore.dev>
-References: <524230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] double-conversion: 3.3.1 -> 3.4.0
+Date: Mon, 25 May 2026 22:53:51 +0000
+Message-ID: <524231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524230/commits/d8ffaef134a30bcce8ce7c984673308607760af3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524231
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jaxtyping/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Diff: https://github.com/google/double-conversion/compare/v3.3.1...v3.4.0
 
-diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
-index 36735b912689..e388ba7b5260 100644
---- a/pkgs/development/python-modules/jaxtyping/default.nix
-+++ b/pkgs/development/python-modules/jaxtyping/default.nix
-@@ -27,14 +27,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "jaxtyping";
--  version = "0.3.9";
-+  version = "0.3.10";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "patrick-kidger";
-     repo = "jaxtyping";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ex84xtns3wtIodXdpC6/88Kn0I+33B7ScHPIc9C5tuY=";
-+    hash = "sha256-7HhStNjVKjnPfXiuXDLsvwH1efSGSMqRuCWeOtpcidw=";
-   };
- 
-   build-system = [ hatchling ];
+Changelog: https://github.com/google/double-conversion/releases/tag/v3.4.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524231
+base-commit: 977386e0022a30d6075d1b52126d6ce8654cc216
