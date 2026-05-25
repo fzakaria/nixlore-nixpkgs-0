@@ -1,15 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polarity: latest-unstable-2026-04-28 -> 0-unstable-2026-05-20
-Date: Mon, 25 May 2026 09:09:03 +0000
-Message-ID: <517690.c4533045808@nixpkgs.nixlore.dev>
-In-Reply-To: <517690@nixpkgs.nixlore.dev>
-References: <517690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzpfms: init
+Date: Mon, 25 May 2026 09:09:13 +0000
+Message-ID: <517991.c4533046507@nixpkgs.nixlore.dev>
+In-Reply-To: <517991@nixpkgs.nixlore.dev>
+References: <517991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517690#issuecomment-4533045808
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#issuecomment-4533046507
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+It has been working for me the last almost 2 weeks
