@@ -1,15 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Merge staging-next-25.11 into staging-25.11
-Date: Mon, 25 May 2026 13:21:08 +0000
-Message-ID: <524014.patch.00e253ce0349@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] go_1_25: 1.25.9 -> 1.25.10
+Date: Mon, 25 May 2026 13:21:09 +0000
+Message-ID: <524014.patch.c2188c3cc342@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/00e253ce0349f9717b1da1d3c1af4a9861fe942b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/c2188c3cc34299a5bb4dbd83057e56f7af71e088
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 00e253ce0349f9717b1da1d3c1af4a9861fe942b is a merge and has no patch of its own.]
+Changelog: https://go.dev/doc/devel/release#go1.25.minor
+(cherry picked from commit f71a37203b0c0b9af47e3f60f801bec8861a54f1)
+---
+ pkgs/development/compilers/go/1.25.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
+index ed7f243279a1..65070926dcb9 100644
+--- a/pkgs/development/compilers/go/1.25.nix
++++ b/pkgs/development/compilers/go/1.25.nix
+@@ -25,11 +25,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.25.9";
++  version = "1.25.10";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-DsnvjrzqCXqsN97K6fCachi0Uc2Wvn1u1RPY5Lz5Cc8=";
++    hash = "sha256-IM8EqS5a+ZdI40G8iZb6KAkMmsmHZfoRXsXd9B169B0=";
+   };
+ 
+   strictDeps = true;
