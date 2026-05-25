@@ -1,48 +1,33 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] lib.attrsets.collect: use recurse function to avoid passing pred
-Date: Mon, 25 May 2026 03:59:27 +0000
-Message-ID: <523872.patch.8760d9dbed99@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] lib.attrsets.getFirstOutput: inline variable
+Date: Mon, 25 May 2026 03:59:28 +0000
+Message-ID: <523872.patch.26ddb0d85727@nixpkgs.nixlore.dev>
 In-Reply-To: <523872@nixpkgs.nixlore.dev>
 References: <523872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523872/commits/8760d9dbed9900956e2390c96926dbd9ec71940b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523872/commits/26ddb0d85727164a04a8113b384b813e027230d2
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/attrsets.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ lib/attrsets.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 1eda8d83570b..7ea955263677 100644
+index 7ea955263677..712de98c6cf9 100644
 --- a/lib/attrsets.nix
 +++ b/lib/attrsets.nix
-@@ -868,13 +868,18 @@ rec {
-     :::
-   */
-   collect =
--    pred: attrs:
--    if pred attrs then
--      [ attrs ]
--    else if isAttrs attrs then
--      concatMap (collect pred) (attrValues attrs)
--    else
--      [ ];
-+    pred:
-+    let
-+      recurse =
-+        attrs:
-+        if pred attrs then
-+          [ attrs ]
-+        else if isAttrs attrs then
-+          concatMap recurse (attrValues attrs)
-+        else
-+          [ ];
-+    in
-+    recurse;
+@@ -1971,9 +1971,8 @@ rec {
+     candidates: pkg:
+     let
+       outputs = builtins.filter (name: hasAttr name pkg) candidates;
+-      output = builtins.head outputs;
+     in
+-    if pkg.outputSpecified or false || outputs == [ ] then pkg else pkg.${output};
++    if pkg.outputSpecified or false || outputs == [ ] then pkg else pkg.${head outputs};
  
    /**
-     Return the cartesian product of attribute set value combinations.
+     Get a package's `bin` output.
