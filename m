@@ -1,80 +1,24 @@
-From: "Luana" <luana@luana.dev.br>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buttui: init at a498bc38d581613ef07df74c255ba12f256c014f
-Date: Mon, 25 May 2026 18:49:14 +0000
-Message-ID: <524139.patch.7a2314d88a91@nixpkgs.nixlore.dev>
-In-Reply-To: <524139@nixpkgs.nixlore.dev>
-References: <524139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] corkscrew: fix build on Darwin
+Date: Mon, 25 May 2026 18:49:24 +0000
+Message-ID: <524140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524139/commits/7a2314d88a91fa68c9e236b78e3d9454cc0109ae
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buttui/package.nix | 55 ++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/bu/buttui/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #522729.
 
-diff --git a/pkgs/by-name/bu/buttui/package.nix b/pkgs/by-name/bu/buttui/package.nix
-new file mode 100644
-index 000000000000..0056af133f6a
---- /dev/null
-+++ b/pkgs/by-name/bu/buttui/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  fetchFromGitea,
-+  rustPlatform,
-+  lib,
-+  stdenv,
-+  cargo,
-+  pkg-config,
-+  dbus,
-+  udev,
-+  alsa-lib,
-+  pipewire,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "buttui";
-+  version = "a498bc38d581613ef07df74c255ba12f256c014f";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "derZonk";
-+    repo = "buttui";
-+    rev = finalAttrs.version;
-+    hash = "sha256-092+a/1O3xF1cgH7/p1oeFPw0ENWxqANd+F/Z+wfh40=";
-+  };
-+
-+  buildInputs = [
-+    dbus
-+    udev
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    udev
-+    alsa-lib
-+    pipewire
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-+    pipewire
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  PKG_CONFIG_PATH = "${dbus.dev}/lib/pkgconfig:";
-+
-+  cargoHash = "sha256-gMbGVQ7GxfHxLB5/TwxIjCeaQHmreTfFwFht5Sfo1UY=";
-+
-+  meta = {
-+    description = "Terminal UI for buttplug.io compatible devices";
-+    homepage = "https://buttui.de/";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = [ lib.maintainers.luNeder ];
-+    inherit (cargo.meta) platforms;
-+    mainProgram = "buttui";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524140
+base-commit: aac45e7c5ddeaec1b30430ac38b7d13fe40a25b2
