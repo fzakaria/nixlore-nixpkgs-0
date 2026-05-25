@@ -1,29 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcping-rs: 1.2.26 -> 1.2.27
-Date: Mon, 25 May 2026 17:00:20 +0000
-Message-ID: <524041.c4535875738@nixpkgs.nixlore.dev>
-In-Reply-To: <524041@nixpkgs.nixlore.dev>
-References: <524041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monophony: 4.4.6 -> 4.4.13
+Date: Mon, 25 May 2026 17:01:29 +0000
+Message-ID: <523930.c4535881107@nixpkgs.nixlore.dev>
+In-Reply-To: <523930@nixpkgs.nixlore.dev>
+References: <523930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524041#issuecomment-4535875738
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523930#issuecomment-4535881107
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@heitorPB wants to merge this PR.
+Not working:
+13:01 [E] __main__ (MainThread): Unhandled exception
+Traceback (most recent call last):
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/windows/main_window.py", line 102, in <lambda>
+    MainWindow._on_recents_changed(ref()),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/windows/main_window.py", line 593, in _on_recents_changed
+    self._home_page.update_history()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/pages/home_page.py", line 514, in update_history
+    self._history_group.update_contents(new_contents)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/row_groups/row_group.py", line 69, in update_contents
+    self.clear()
+    ~~~~~~~~~~^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/row_groups/row_group.py", line 47, in clear
+    super().remove(reference())
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TypeError: Argument 1 does not allow None as a value
+13:01 [E] __main__ (MainThread): Unhandled exception
+Traceback (most recent call last):
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/windows/main_window.py", line 108, in <lambda>
+    MainWindow._on_queue_changed(ref(), queue, i),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/windows/main_window.py", line 801, in _on_queue_changed
+    self._queue_sidebar.update_contents(queue, song_index)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/queue_sidebar.py", line 215, in update_contents
+    self._queue_group.update_contents(group.songs, song_index)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/row_groups/queue_row_group.py", line 50, in update_contents
+    super().update_contents(new_songs)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/row_groups/row_group.py", line 69, in update_contents
+    self.clear()
+    ~~~~~~~~~~^^
+  File "/nix/store/pg7maglv3izjsnshm4px0jp24lkhvqk2-monophony-4.4.7/lib/python3.13/site-packages/monophony/ui/row_groups/row_group.py", line 47, in clear
+    super().remove(reference())
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TypeError: Argument 1 does not allow None as a value
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: heitorPB is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: heitorPB is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The music plays, but the queue doesnt show correctly.
