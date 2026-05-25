@@ -1,12 +1,12 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] rPackages.NCFP: fix hash
-Date: Mon, 25 May 2026 00:23:08 +0000
-Message-ID: <523821.patch.80cfb6fe5739@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] rPackages.Path_Analysis: fix hash
+Date: Mon, 25 May 2026 00:23:09 +0000
+Message-ID: <523821.patch.6513602344d7@nixpkgs.nixlore.dev>
 In-Reply-To: <523821@nixpkgs.nixlore.dev>
 References: <523821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/80cfb6fe573914a9b10907bb5a85d7174c9f782b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/6513602344d72cc59fb982beddf09f496ff6ea1e
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 61d5ec8a5bef..2b5d21707e66 100644
+index 2b5d21707e66..c418fb36e3ad 100644
 --- a/pkgs/development/r-modules/cran-packages.json
 +++ b/pkgs/development/r-modules/cran-packages.json
-@@ -23068,7 +23068,7 @@
-     "NFCP": {
-       "name": "NFCP",
-       "version": "1.2.2",
--      "sha256": "07wxxmcvclygid88cxl0raphmc858h92dfq7gacq9gvkdcrcn022",
-+      "sha256": "15ir7xfq1b0f8idn33sgc5r1g00vdaj8i3jl4bgw2mc9bcsivxw2",
-       "depends": ["FKF_SP", "LSMRealOptions", "MASS", "Rdpack", "mathjaxr", "numDeriv", "rgenoud"]
+@@ -26590,7 +26590,7 @@
+     "Path_Analysis": {
+       "name": "Path.Analysis",
+       "version": "0.1",
+-      "sha256": "0xpr05qhlc20i2k8g61jq7grvdvlvai3fx827l77x6z1kcxcbzwa",
++      "sha256": "0dx1asn4rcfcybkpy2vlhwfnrjqpyj95vh93fp74fdim9mfrjj9l",
+       "depends": ["ComplexHeatmap", "DiagrammeR", "Hmisc", "corrplot", "corrr", "gplots", "mathjaxr", "metan", "pastecs"]
      },
-     "NFLSimulatoR": {
+     "PathwaySpace": {
