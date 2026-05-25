@@ -1,15 +1,22 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subxt: 0.44.2 -> 0.50.0
-Date: Mon, 25 May 2026 00:25:33 +0000
-Message-ID: <499444.closed.1779668733@nixpkgs.nixlore.dev>
-In-Reply-To: <499444@nixpkgs.nixlore.dev>
-References: <499444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pathplanner: init at 2026.1.2
+Date: Mon, 25 May 2026 21:39:16 +0000
+Message-ID: <499329.rc3300047564@nixpkgs.nixlore.dev>
+In-Reply-To: <499329.patch.eecf7a5821cd@nixpkgs.nixlore.dev>
+References: <499329@nixpkgs.nixlore.dev> <499329.patch.eecf7a5821cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499444
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499329#discussion_r3300047564
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/pa/pathplanner/package.nix b/pkgs/by-name/pa/pathplanner/package.nix
+> @@ -0,0 +1,51 @@
+> +{
+> +  pkgs,
+
+```suggestion
+```
+please list the packages individually
