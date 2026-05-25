@@ -1,40 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qtile: add repl dependency
-Date: Mon, 25 May 2026 23:48:38 +0000
-Message-ID: <524245.patch.028ec74da0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <524245@nixpkgs.nixlore.dev>
-References: <524245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] python3Packages.qtile{,-extras}: 0.35.0 -> 0.36.0
+Date: Mon, 25 May 2026 23:50:10 +0000
+Message-ID: <524246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524245/commits/028ec74da0d9c0d80ae7bd21962807a56e28e7c1
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524246
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qtile/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #523156.
 
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index aa4f2776b5a9..d096c7a57165 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -17,6 +17,7 @@
-   iwlib,
-   libcst,
-   mpd2,
-+  prompt-toolkit,
-   psutil,
-   pulsectl-asyncio,
-   pygobject3,
-@@ -118,6 +119,9 @@ buildPythonPackage (finalAttrs: {
-     iwlib
-     libcst
-     mpd2
-+    # prompt-toolkit used for qtile repl
-+    # see https://github.com/qtile/qtile/blob/master/libqtile/scripts/repl.py
-+    prompt-toolkit
-     psutil
-     pulsectl-asyncio
-     pygobject3
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524246
+base-commit: 14bd57aedd98cf7c32bc79723bfa05c2f3bdb08a
