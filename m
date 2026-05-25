@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.marcusolsson-dynamictext-panel: 6.2.0 -> 6.2.3
-Date: Mon, 25 May 2026 18:38:12 +0000
-Message-ID: <524133.patch.b58bb8e017b2@nixpkgs.nixlore.dev>
-In-Reply-To: <524133@nixpkgs.nixlore.dev>
-References: <524133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fauna-shell: fix build
+Date: Mon, 25 May 2026 18:39:47 +0000
+Message-ID: <524134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524133/commits/b58bb8e017b2fc1f92a9ca47f2a53ab69fa3f1d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524134
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/marcusolsson-dynamictext-panel/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #522268.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-index 7bdafecf2e50..cc50b6028da4 100644
---- a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "marcusolsson-dynamictext-panel";
--  version = "6.2.0";
--  zipHash = "sha256-pxTmylBvI73csDM6rMoUjGN9EM5zR/PfH1ZE1XKW94c=";
-+  version = "6.2.3";
-+  zipHash = "sha256-Z2R/kl6y4OaN8JRqPaKOuVLRZvPy2M43wVE+al4YquI=";
-   meta = {
-     description = "Dynamic, data-driven text panel for Grafana";
-     license = lib.licenses.asl20;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524134
+base-commit: 71698205b8e123b00207f8eb4690c6f9ed204d33
