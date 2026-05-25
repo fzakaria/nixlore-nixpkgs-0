@@ -1,193 +1,127 @@
 From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] nixos/nixops-dns, nixops-dns: drop
-Date: Mon, 25 May 2026 08:25:03 +0000
-Message-ID: <523922.patch.2548b95848b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] recapp: drop
+Date: Mon, 25 May 2026 08:25:04 +0000
+Message-ID: <523922.patch.9d5fd1cfd2c6@nixpkgs.nixlore.dev>
 In-Reply-To: <523922@nixpkgs.nixlore.dev>
 References: <523922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922/commits/2548b95848b00cf966df2675b44681830d7d359d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922/commits/9d5fd1cfd2c6502dd202d3c0000b5ef3277cb97c
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-old repo: https://github.com/museoa/nixops-dns
+old repo: https://github.com/amikha1lov/RecApp
 ---
- nixos/modules/module-list.nix                 |  1 -
- nixos/modules/rename.nix                      |  3 +
- .../services/networking/nixops-dns.nix        | 83 -------------------
- pkgs/by-name/ni/nixops-dns/package.nix        | 35 --------
- pkgs/top-level/aliases.nix                    |  1 +
- 5 files changed, 4 insertions(+), 119 deletions(-)
- delete mode 100644 nixos/modules/services/networking/nixops-dns.nix
- delete mode 100644 pkgs/by-name/ni/nixops-dns/package.nix
+ pkgs/by-name/re/recapp/package.nix | 88 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 88 deletions(-)
+ delete mode 100644 pkgs/by-name/re/recapp/package.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 00b07bed4e56..6a27b9978750 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1382,7 +1382,6 @@
-   ./services/networking/ngircd.nix
-   ./services/networking/nix-serve.nix
-   ./services/networking/nix-store-gcs-proxy.nix
--  ./services/networking/nixops-dns.nix
-   ./services/networking/nm-file-secret-agent.nix
-   ./services/networking/nmtrust.nix
-   ./services/networking/nncp.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 76c73db06d99..84868ce46ce1 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -605,6 +605,9 @@ in
-       services.castopod has been removed together with pkgs.castopod.
-     '')
-     (mkRemovedOptionModule [ "services" "scx" ] "Please migrate to services.scx-loader instead.")
-+    (mkRemovedOptionModule [ "services" "nixops-dns" ] ''
-+      services.nixops-dns has been removed together with pkgs.nixops-dns.
-+    '')
-     # Do NOT add any option renames here, see top of the file
-   ];
- }
-diff --git a/nixos/modules/services/networking/nixops-dns.nix b/nixos/modules/services/networking/nixops-dns.nix
+diff --git a/pkgs/by-name/re/recapp/package.nix b/pkgs/by-name/re/recapp/package.nix
 deleted file mode 100644
-index 55434c4fa53f..000000000000
---- a/nixos/modules/services/networking/nixops-dns.nix
+index 9a11a72a15c3..000000000000
+--- a/pkgs/by-name/re/recapp/package.nix
 +++ /dev/null
-@@ -1,83 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--
--with lib;
--let
--  pkg = pkgs.nixops-dns;
--  cfg = config.services.nixops-dns;
--in
--
--{
--  options = {
--    services.nixops-dns = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to enable the nixops-dns resolution
--          of NixOps virtual machines via dnsmasq and fake domain name.
--        '';
--      };
--
--      user = mkOption {
--        type = types.str;
--        description = ''
--          The user the nixops-dns daemon should run as.
--          This should be the user, which is also used for nixops and
--          have the .nixops directory in its home.
--        '';
--      };
--
--      domain = mkOption {
--        type = types.str;
--        description = ''
--          Fake domain name to resolve to NixOps virtual machines.
--
--          For example "ops" will resolve "vm.ops".
--        '';
--        default = "ops";
--      };
--
--      dnsmasq = mkOption {
--        type = types.bool;
--        default = true;
--        description = ''
--          Enable dnsmasq forwarding to nixops-dns. This allows to use
--          nixops-dns for `services.nixops-dns.domain` resolution
--          while forwarding the rest of the queries to original resolvers.
--        '';
--      };
--
--    };
--  };
--
--  config = mkIf cfg.enable {
--    systemd.services.nixops-dns = {
--      description = "nixops-dns: DNS server for resolving NixOps machines";
--      wantedBy = [ "multi-user.target" ];
--
--      serviceConfig = {
--        Type = "simple";
--        User = cfg.user;
--        ExecStart = "${pkg}/bin/nixops-dns --domain=.${cfg.domain}";
--      };
--    };
--
--    services.dnsmasq = mkIf cfg.dnsmasq {
--      enable = true;
--      resolveLocalQueries = true;
--      servers = [
--        "/${cfg.domain}/127.0.0.1#5300"
--      ];
--      settings = {
--        bind-interfaces = true;
--        listen-address = "127.0.0.1";
--      };
--    };
--
--  };
--}
-diff --git a/pkgs/by-name/ni/nixops-dns/package.nix b/pkgs/by-name/ni/nixops-dns/package.nix
-deleted file mode 100644
-index 1e2f1d9bf0fe..000000000000
---- a/pkgs/by-name/ni/nixops-dns/package.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,88 +0,0 @@
 -{
 -  lib,
--  buildGoModule,
+-  python3,
 -  fetchFromGitHub,
+-  appstream-glib,
+-  desktop-file-utils,
+-  gettext,
+-  glib,
+-  gobject-introspection,
+-  gtk3,
+-  gst_all_1,
+-  libnotify,
+-  librsvg,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  slop,
+-  wrapGAppsHook3,
 -}:
 -
--buildGoModule (finalAttrs: {
--  pname = "nixops-dns";
--  version = "1.0.1";
+-python3.pkgs.buildPythonApplication (finalAttrs: {
+-  pname = "recapp";
+-  version = "1.1.1";
+-
+-  pyproject = false;
 -
 -  src = fetchFromGitHub {
--    owner = "museoa";
--    repo = "nixops-dns";
+-    owner = "amikha1lov";
+-    repo = "RecApp";
 -    rev = "v${finalAttrs.version}";
--    hash = "sha256-d3vVm6YeQTOAE5HFSKI01L9ZqfbQKrdoLsMwHP5HulE=";
+-    sha256 = "08bpfcqgw0lj6j7y5b2i18kffawlzp6pfk4wdpmk29vwmgk9s9yc";
 -  };
 -
--  vendorHash = "sha256-3DVNjvW0AAdogpTi3GMnn92FqqOUWNdQvRBityyKwcI=";
+-  postPatch = ''
+-    patchShebangs build-aux/meson
+-  '';
 -
--  ldflags = [
--    "-s"
--    "-w"
+-  nativeBuildInputs = [
+-    appstream-glib
+-    desktop-file-utils
+-    gettext
+-    glib
+-    gtk3
+-    meson
+-    ninja
+-    pkg-config
+-    wrapGAppsHook3
+-    gobject-introspection
 -  ];
 -
+-  buildInputs = [
+-    libnotify
+-    librsvg
+-    gtk3
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-bad
+-    gst_all_1.gst-plugins-ugly
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    pulsectl
+-    pydbus
+-    pygobject3
+-  ];
+-
+-  dontWrapGApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}"
+-      "--prefix" "PATH" ":" "${
+-        lib.makeBinPath [
+-          gst_all_1.gstreamer.dev
+-          slop
+-        ]
+-      }"
+-    )
+-  '';
+-
 -  meta = {
--    homepage = "https://github.com/museoa/nixops-dns";
--    description = "DNS server for resolving NixOps machines";
--    mainProgram = "nixops-dns";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      kamilchm
--      sorki
--    ];
+-    description = "User friendly Open Source screencaster for Linux written in GTK";
+-    homepage = "https://github.com/amikha1lov/RecApp";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ dotlambda ];
+-    mainProgram = "recapp";
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ad6facf142eb..9d59c2e46f00 100644
+index 9d59c2e46f00..3922d49e4229 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1979,6 +1979,7 @@ mapAliases {
-   nixfmt-rfc-style = warnAlias "nixfmt-rfc-style is now the same as pkgs.nixfmt which should be used instead." nixfmt; # Added 2025-07-14
-   nixForLinking = throw "nixForLinking has been removed, use `nixVersions.nixComponents_<version>` instead"; # Added 2025-08-14
-   nixnote2 = throw "'nixnote2' has been removed as upstream has been unmaintained since 2017"; # Added 2026-04-26
-+  nixops-dns = throw "'nixops-dns' is unmaintained and has been removed"; # Added 2026-05-25
-   nixos-rebuild = nixos-rebuild-ng; # Added 2025-12-02
-   nixosTest = throw "'nixosTest' has been renamed to/replaced by 'testers.nixosTest'"; # Converted to throw 2025-10-27
-   nixStable = throw "'nixStable' has been renamed to/replaced by 'nixVersions.stable'"; # Converted to throw 2025-10-27
+@@ -2365,6 +2365,7 @@ mapAliases {
+   raycast-beta = throw "'raycast-beta' has been removed because Raycast 2.0 is out of beta. Use 'raycast' instead."; # Added 2026-08-24
+   react-native-debugger = throw "'react-native-debugger' has been removed as it was unmaintained upstream and vendoring an EOL version of Electron"; # Added 2026-09-02
+   react-static = throw "'react-static' has been removed due to lack of maintenance upstream"; # Added 2025-11-04
++  recapp = throw "'recapp' is unmaintained and has been removed"; # Added 2026-05-25
+   recurseIntoAttrs = warnAlias "'recurseIntoAttrs' has been removed from pkgs, use `lib.recurseIntoAttrs` instead" lib.recurseIntoAttrs; # Added 2025-10-30
+   redict = throw "'redict' has been removed due to lack of nixpkgs maintenance and a slow upstream development pace. Consider using 'valkey'."; # Added 2025-10-16
+   redoc-cli = throw "'redoc-cli' been removed because it has been marked as broken since at least November 2024. Consider using 'redocly' instead."; # Added 2025-10-01
