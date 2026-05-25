@@ -1,27 +1,17 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash-mpd-cli: enable sandbox feature on Linux
-Date: Fri, 22 May 2026 05:30:23 +0000
-Message-ID: <474608.c4515311294@nixpkgs.nixlore.dev>
-In-Reply-To: <474608@nixpkgs.nixlore.dev>
-References: <474608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadps4: 0.13.0 -> 0.15.0, shadps4-qtlauncher: init at 224
+Date: Mon, 25 May 2026 17:45:51 +0000
+Message-ID: <474696.c4536126721@nixpkgs.nixlore.dev>
+In-Reply-To: <474696@nixpkgs.nixlore.dev>
+References: <474696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474608#issuecomment-4515311294
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696#issuecomment-4536126721
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Successfully finished Bloodborne well before this PR has been merged. Thank you! :D
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474608`
-Commit: `3b5a03678b51174d47a3a1e8ac53c1be5420c7a8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dash-mpd-cli
+https://github.com/user-attachments/assets/435a8073-4e46-4f2e-85ef-5b32c42dceae
