@@ -1,45 +1,76 @@
-From: "winston" <hey@winston.sh>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gdm: ensure environment from display-manager.service is propagated
-Date: Mon, 25 May 2026 10:34:19 +0000
-Message-ID: <523948.patch.2b2b69cc17df@nixpkgs.nixlore.dev>
-In-Reply-To: <523948@nixpkgs.nixlore.dev>
-References: <523948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mystmd: 1.9.0 -> 1.9.1
+Date: Mon, 25 May 2026 10:40:40 +0000
+Message-ID: <523946.c4533612320@nixpkgs.nixlore.dev>
+In-Reply-To: <523946@nixpkgs.nixlore.dev>
+References: <523946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523948/commits/2b2b69cc17df9ea22c9e9c36b2655c854068855c
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523946#issuecomment-4533612320
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/display-managers/gdm.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/display-managers/gdm.nix b/nixos/modules/services/display-managers/gdm.nix
-index dd043cbf272a..b10c60436919 100644
---- a/nixos/modules/services/display-managers/gdm.nix
-+++ b/nixos/modules/services/display-managers/gdm.nix
-@@ -455,6 +455,22 @@ in
-               settings.conffile = "/etc/pam/environment";
-               settings.readenv = 0;
-             }
-+            # make sure the spawned session has the same variables as `display-manager.service`
-+            # https://github.com/NixOS/nixpkgs/issues/523332
-+            {
-+              name = "env-greeter";
-+              control = "required";
-+              modulePath = "${config.security.pam.package}/lib/security/pam_env.so";
-+              settings.conffile =
-+                let
-+                  env = config.services.displayManager.generic.environment;
-+                in
-+                pkgs.writeText "gdm-launch-environment-env-conf" ''
-+                  PATH          DEFAULT="''${PATH}:${pkgs.gnome-session}/bin"
-+                  XDG_DATA_DIRS DEFAULT="''${XDG_DATA_DIRS}:${env.XDG_DATA_DIRS}"
-+                '';
-+              settings.readenv = 0;
-+            }
-             {
-               name = "systemd";
-               control = "optional";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523946`
+Commit: [`3eb2a1b52a0c415ae4c0c933670fe32ae416e9b4`](https://github.com/NixOS/nixpkgs/commit/3eb2a1b52a0c415ae4c0c933670fe32ae416e9b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3eb2a1b52a0c415ae4c0c933670fe32ae416e9b4..pull/523946/head))
+Merge: [`2d491c958c6660562d3e31521d6d750c5c12410c`](https://github.com/NixOS/nixpkgs/commit/2d491c958c6660562d3e31521d6d750c5c12410c)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26395896628
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523946-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/4x1vrv5phcwfd62v6ngcmr0whgra0wzr-mystmd-1.9.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-523946-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/s3a9kyb2xyais8lzqc2hrgcycc058g77-mystmd-1.9.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-523946-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/0xbzza0mi8b6rvjj5rfxdsdz8pb5xmli-mystmd-1.9.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mystmd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mystmd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mystmd
