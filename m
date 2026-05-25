@@ -1,27 +1,28 @@
-From: "tmcl" <tmcl@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: add setting keepBootedSystemEntry
-Date: Sun, 24 May 2026 22:15:53 +0000
-Message-ID: <487895.rc3295399918@nixpkgs.nixlore.dev>
-In-Reply-To: <487895.rc3295260983@nixpkgs.nixlore.dev>
-References: <487895@nixpkgs.nixlore.dev> <487895.rc3295260983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
+Date: Mon, 25 May 2026 07:07:42 +0000
+Message-ID: <487711.rc3296596975@nixpkgs.nixlore.dev>
+In-Reply-To: <487711.patch.c046c0c630cf@nixpkgs.nixlore.dev>
+References: <487711@nixpkgs.nixlore.dev> <487711.patch.c046c0c630cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487895#discussion_r3295399918
-X-GitHub-Login: tmcl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r3296596975
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -641,6 +642,20 @@ in
+> diff --git a/doc/hooks/electron-wrap.section.md b/doc/hooks/electron-wrap.section.md
+> @@ -0,0 +1,149 @@
 > [...]
->        };
->  
-> +      keepBootedSystemEntry = mkOption {
-> +        default = false;
-> +        type = types.bool;
-> +        description = ''
-> +          Whether to include the currently booted system (from `/run/booted-system`) as a
-> +          in the GRUB menu. This ensures that a system known to have booted successfully is
+> +  };
+> +
+> +  npmConfigHook = pnpmConfigHook;
+> +
+> +  # Must be in buildInputs since the Electron is the
+> +  # Electron running on the host machine
+> +  buildInputs = [
+> +    electron.electronWrapHook
 
-Thanks I've added "n item" and reflowed the text, and rebased it against current.
+1. Why not as a separate electronWrapHook attribute? For pnpm we use pnpmConfigHook and in your future pnpmBuildHook as separate atributes [`8da59b8` (#487046)](https://github.com/NixOS/nixpkgs/pull/487046/changes/8da59b8f176624862ce4abf710ef51048157d377)
+2. Same question and reasoning for why in buildInputs and not in nativeBuildInputs
