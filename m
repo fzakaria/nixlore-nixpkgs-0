@@ -1,27 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3s,rke2: clean up manifests via linkFarm on config changes
-Date: Mon, 25 May 2026 19:21:46 +0000
-Message-ID: <520433.rc3299660753@nixpkgs.nixlore.dev>
-In-Reply-To: <520433.patch.7cc2e61f1c82@nixpkgs.nixlore.dev>
-References: <520433@nixpkgs.nixlore.dev> <520433.patch.7cc2e61f1c82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgrid: fix build with pybind11 3.x
+Date: Mon, 25 May 2026 19:46:36 +0000
+Message-ID: <520342.c4536800691@nixpkgs.nixlore.dev>
+In-Reply-To: <520342@nixpkgs.nixlore.dev>
+References: <520342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520433#discussion_r3299660753
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520342#issuecomment-4536800691
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
-> @@ -837,49 +840,54 @@ let
-> [...]
-> +            path = v.source;
-> +          }) enabledManifests);
-> +
-> +        # Static symlink from k3s/rke2 manifest dir to /etc:
-> +        # k3s/rke2 scan subdirectories recursively (filepath.Walk),
-> +        # so files under nixos/ are picked up. The symlink target
-> +        # never changes, only the contents at the target do.
-> +        system.activationScripts.rancher-manifest-symlink = lib.stringAfter [ "etc" ] ''
-
-This link could also be created with `systemd.tmpfiles`
+We could, but I don't think that's a blocker.
