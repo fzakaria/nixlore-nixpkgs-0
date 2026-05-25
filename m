@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.eth-utils: disable failing typing tests
-Date: Mon, 25 May 2026 18:57:14 +0000
-Message-ID: <524147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.eth-utils: disable failing typing tests
+Date: Mon, 25 May 2026 18:57:15 +0000
+Message-ID: <524147.patch.5892eeb5c6a0@nixpkgs.nixlore.dev>
+In-Reply-To: <524147@nixpkgs.nixlore.dev>
+References: <524147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524147/commits/5892eeb5c6a01c5e15080f3759dcdc174ab4d84d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523103.
+Matching on mypy output is brittle.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Hydra: https://hydra.nixos.org/build/329150192
+(cherry picked from commit d6c392b6f16abb0d81080b59b3854651007520ce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524147
-base-commit: aac45e7c5ddeaec1b30430ac38b7d13fe40a25b2
+ pkgs/development/python-modules/eth-utils/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/eth-utils/default.nix b/pkgs/development/python-modules/eth-utils/default.nix
+index de900bd0fe23..d708272873c1 100644
+--- a/pkgs/development/python-modules/eth-utils/default.nix
++++ b/pkgs/development/python-modules/eth-utils/default.nix
+@@ -49,6 +49,12 @@ buildPythonPackage rec {
+ 
+   disabledTests = [ "test_install_local_wheel" ];
+ 
++  disabledTestPaths = [
++    # Typing tests fail like:
++    #   Revealed type is "builtins.tuple[builtins.int, ...]"
++    "tests/core/functional-utils/test_type_inference.py"
++  ];
++
+   meta = {
+     changelog = "https://github.com/ethereum/eth-utils/blob/${src.rev}/docs/release_notes.rst";
+     description = "Common utility functions for codebases which interact with ethereum";
