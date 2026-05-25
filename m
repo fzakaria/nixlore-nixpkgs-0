@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-brother-hl3150cdn: init at 1.1.4-0
-Date: Sun, 24 May 2026 19:27:14 +0000
-Message-ID: <490971.merged.1779650834@nixpkgs.nixlore.dev>
-In-Reply-To: <490971@nixpkgs.nixlore.dev>
-References: <490971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
+Date: Mon, 25 May 2026 09:28:36 +0000
+Message-ID: <490985.c4533163039@nixpkgs.nixlore.dev>
+In-Reply-To: <490985@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490971
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4533163039
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de9c0194535a844d3d0014131a5f25b789b8d02.
+Sorry for radio silence on this, I need to finish switching VPS provider to finish this. Should be done in a week at most, after that this gets some attention :)
