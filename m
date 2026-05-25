@@ -1,67 +1,47 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fvs2: init at 0.1.5
-Date: Mon, 25 May 2026 21:48:41 +0000
-Message-ID: <524212.patch.1713d3aa03a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bottles-unwrapped: add fvs2
+Date: Mon, 25 May 2026 21:48:42 +0000
+Message-ID: <524212.patch.b74795eb8cb8@nixpkgs.nixlore.dev>
 In-Reply-To: <524212@nixpkgs.nixlore.dev>
 References: <524212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524212/commits/1713d3aa03a1cea8eb10e37d51f303588141a833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524212/commits/b74795eb8cb8062ef0ab5112e6bbaeb04de4c20c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ac41d890a9f8d37a3fbf0685abd24d89abb30d0d)
+(cherry picked from commit b528953e9363c3b89afda1e466149cb67f5f185d)
 ---
- pkgs/by-name/fv/fvs2/package.nix | 41 ++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/fv/fvs2/package.nix
+ pkgs/by-name/bo/bottles-unwrapped/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fv/fvs2/package.nix b/pkgs/by-name/fv/fvs2/package.nix
-new file mode 100644
-index 000000000000..2a2e310332d0
---- /dev/null
-+++ b/pkgs/by-name/fv/fvs2/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+let
-+  core = fetchFromGitHub {
-+    owner = "fvs-lab";
-+    repo = "core";
-+    tag = "v0.0.1";
-+    hash = "sha256-IBNNa5LGjtPNWhI0PC0NX8rK8z2LnfzOpKpDE1TZQhw=";
-+  };
-+in
-+buildGoModule (finalAttrs: {
-+  pname = "fvs2";
-+  version = "0.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "fvs-lab";
-+    repo = "fvs2";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YFtHWtkAPxHT2BqJyyKpPPwkrYyDoFEHq76mNPczJjI=";
-+  };
-+
-+  vendorHash = "sha256-onx9DxaDcNwDWXfSNSugOG9WoLG918b2A1KJIaeQNpI=";
-+
-+  preBuild = ''
-+    cp -r ${core} ../core
-+  '';
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Standalone CLI for FVS v2";
-+    homepage = "https://github.com/fvs-lab/fvs2";
-+    license = lib.licenses.mit;
-+    mainProgram = "fvs2";
-+    maintainers = [ lib.maintainers.Gliczy ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+diff --git a/pkgs/by-name/bo/bottles-unwrapped/package.nix b/pkgs/by-name/bo/bottles-unwrapped/package.nix
+index c242aa12aa73..9ccf2896fa6d 100644
+--- a/pkgs/by-name/bo/bottles-unwrapped/package.nix
++++ b/pkgs/by-name/bo/bottles-unwrapped/package.nix
+@@ -9,6 +9,7 @@
+   wrapGAppsHook4,
+   appstream-glib,
+   desktop-file-utils,
++  fvs2,
+   librsvg,
+   gtk4,
+   gtksourceview5,
+@@ -87,7 +88,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       icoextract
+       patool
+       pathvalidate
+-      fvs
+       orjson
+       pycairo
+       pygobject3
+@@ -110,6 +110,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       gamescope
+       mangohud
+       vmtouch
++      fvs2
+ 
+       # Undocumented (subprocess.Popen())
+       lsb-release
