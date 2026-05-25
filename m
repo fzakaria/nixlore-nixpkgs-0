@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
-Date: Sun, 24 May 2026 21:27:36 +0000
-Message-ID: <496325.c4530006350@nixpkgs.nixlore.dev>
-In-Reply-To: <496325@nixpkgs.nixlore.dev>
-References: <496325@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 01:17:21 +0000
+Message-ID: <496325.rc3295675984@nixpkgs.nixlore.dev>
+In-Reply-To: <496325.patch.f7767d001de0@nixpkgs.nixlore.dev>
+References: <496325@nixpkgs.nixlore.dev> <496325.patch.f7767d001de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#issuecomment-4530006350
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#discussion_r3295675984
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up dropping the systemd escaping. It's problematic for a few of the options and I'm not convinced it's worth the problems and ugliness. Open to feedback if you disagree.
+> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
+> @@ -0,0 +1,417 @@
+> [...]
+> +      ]
+> +    ) [ ] cfg.instances;
+> +
+> +    systemd.services =
+> +      let
+> +        mkRunnerInstance =
+> +          _: instance:
+> +          let
+
+Can we reduce this to one let scope and dissolve the function that is only used in this one place?
