@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] music-assistant: 2.8.7 -> 2.9.4
-Date: Mon, 25 May 2026 12:38:06 +0000
-Message-ID: <523179.rc3298180067@nixpkgs.nixlore.dev>
-In-Reply-To: <523179@nixpkgs.nixlore.dev>
-References: <523179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.31.0 -> 0.32.0
+Date: Mon, 25 May 2026 12:47:54 +0000
+Message-ID: <523382.c4534370192@nixpkgs.nixlore.dev>
+In-Reply-To: <523382@nixpkgs.nixlore.dev>
+References: <523382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3298180067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523382#issuecomment-4534370192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
-> @@ -223,26 +244,37 @@ async def resolve_providers(manifests) -> Set:
-> [...]
->      if errors:
->          print("\n - ", end="")
->          print("\n - ".join(errors))
-> -    return providers
->  
-> +    builtins = list()
-> +    for manifest in manifests:
-> +        if manifest.builtin:
+@matthiasbeyer wants to merge this PR.
 
-We could also check if the provider cannot be disabled (https://github.com/music-assistant/models/blob/1.1.119/music_assistant_models/provider.py#L37) but that would only remove sounddevice (https://github.com/search?q=repo%3Amusic-assistant%2Fserver%20allow_disable&type=code) so I would keep it as is.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
