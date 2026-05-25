@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.vilfo-api-client: migrate to pyproject
-Date: Mon, 25 May 2026 20:03:00 +0000
-Message-ID: <524168.rc3299776716@nixpkgs.nixlore.dev>
-In-Reply-To: <524168.patch.67c5d9ba351f@nixpkgs.nixlore.dev>
-References: <524168@nixpkgs.nixlore.dev> <524168.patch.67c5d9ba351f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-c: 0.10.19 -> 0.10.22
+Date: Mon, 25 May 2026 20:03:06 +0000
+Message-ID: <524167.closed.1779739386@nixpkgs.nixlore.dev>
+In-Reply-To: <524167@nixpkgs.nixlore.dev>
+References: <524167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524168#discussion_r3299776716
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vilfo-api-client/default.nix b/pkgs/development/python-modules/vilfo-api-client/default.nix
-> @@ -8,28 +8,31 @@
-> [...]
-> +  build-system = [ setuptools ];
-> +
->    postPatch = ''
->      substituteInPlace setup.cfg \
->        --replace "get-mac" "getmac"
->    '';
->  
->    nativeBuildInputs = [ setuptools-scm ];
-
-This should be part of `build-system`
+Closed without merging.
