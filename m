@@ -1,42 +1,27 @@
-From: "blokyk" <courvoisier.zoe@gmail.com>
+From: "blokyk" <blokyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picoshare: 1.5.1 -> 1.5.2
-Date: Mon, 25 May 2026 01:51:10 +0000
-Message-ID: <523838.patch.36f8a3d97610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picoshare: 1.5.1 -> 1.5.2
+Date: Mon, 25 May 2026 02:00:27 +0000
+Message-ID: <523838.c4530975374@nixpkgs.nixlore.dev>
 In-Reply-To: <523838@nixpkgs.nixlore.dev>
 References: <523838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523838/commits/36f8a3d976108fe5451fcba677771a5cd28af270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523838#issuecomment-4530975374
 X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picoshare/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/picoshare/package.nix b/pkgs/by-name/pi/picoshare/package.nix
-index b0663e81cf87..4edb8bc9cbfe 100644
---- a/pkgs/by-name/pi/picoshare/package.nix
-+++ b/pkgs/by-name/pi/picoshare/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "picoshare";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "mtlynch";
-     repo = "picoshare";
-     tag = finalAttrs.version;
--    hash = "sha256-8mgrwnY0Y1CggAtc7BrAqC32+Wu82FQNhoK0ijM1RKw=";
-+    hash = "sha256-iKLO0m9zPYGQB3aJxyYCs9sHSheihnKn8QWec4D+a4g=";
-   };
- 
--  vendorHash = "sha256-Wf0qKs/9XKnO2nx2KmTGPdqI0iFih30AGvOi94RPEjw=";
-+  vendorHash = "sha256-X2vrEhgEnKKNXRyLCtT+wBbunFHgkcyWZh6DMpQieQ0=";
- 
-   ldflags = [
-     # make sure build time is always set to 0 to make the build reproducible
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523838`
+Commit: `36f8a3d976108fe5451fcba677771a5cd28af270`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- picoshare
