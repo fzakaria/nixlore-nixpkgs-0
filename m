@@ -1,17 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firewalld: add reload triggers for config file changes
-Date: Mon, 25 May 2026 14:26:08 +0000
-Message-ID: <524004.r4357263124@nixpkgs.nixlore.dev>
-In-Reply-To: <524004@nixpkgs.nixlore.dev>
-References: <524004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: Fix rebuild when `compressStep = false`
+Date: Mon, 25 May 2026 14:27:35 +0000
+Message-ID: <523928.c4535009740@nixpkgs.nixlore.dev>
+In-Reply-To: <523928@nixpkgs.nixlore.dev>
+References: <523928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524004#pullrequestreview-4357263124
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523928#issuecomment-4535009740
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>
+Thank you for testing @dmitmel !
