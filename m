@@ -1,38 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.botocore-stubs: 1.42.41 -> 1.43.14
-Date: Mon, 25 May 2026 10:48:03 +0000
-Message-ID: <523951.patch.a0e1b6748451@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.boto3-stubs: 1.43.13 -> 1.43.14
+Date: Mon, 25 May 2026 10:48:04 +0000
+Message-ID: <523951.patch.e59dcfacf7e5@nixpkgs.nixlore.dev>
 In-Reply-To: <523951@nixpkgs.nixlore.dev>
 References: <523951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523951/commits/a0e1b6748451c3437fd4db7aff28a984870e29b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523951/commits/e59dcfacf7e5009e68f4fbaa9dff8a7b3c6e7f95
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 023c21b611d8..ae626cc6b894 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index 25e27be14f48..259933372b8c 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -358,13 +358,13 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "botocore-stubs";
--  version = "1.42.41";
+   pname = "boto3-stubs";
+-  version = "1.43.13";
 +  version = "1.43.14";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "botocore_stubs";
+     pname = "boto3_stubs";
      inherit (finalAttrs) version;
--    hash = "sha256-2+rC90Tfa4FM6D7D83d7KZoBXL6lei78QcM7jDgmWCU=";
-+    hash = "sha256-njvB/dUdp0c/DfcmyCdHobCukTRJ1illl2XCR/7MIDk=";
+-    hash = "sha256-bjAYJbQILdjRIc8qpKx9nGVOm7MzOz/B0QAPTsSnClE=";
++    hash = "sha256-GPPUAs+BHWOMj8s82TXQ5Fl1PbXL+j03t9Jdff3iyyA=";
    };
  
    build-system = [ setuptools ];
