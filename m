@@ -1,31 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surfpool: 1.2.1 -> 1.3.0
-Date: Mon, 25 May 2026 20:46:58 +0000
-Message-ID: <523123.r4358709768@nixpkgs.nixlore.dev>
-In-Reply-To: <523123@nixpkgs.nixlore.dev>
-References: <523123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: 1.24.4 -> 1.26.0
+Date: Mon, 25 May 2026 20:47:07 +0000
+Message-ID: <523244.rc3299896764@nixpkgs.nixlore.dev>
+In-Reply-To: <523244.rc3299725509@nixpkgs.nixlore.dev>
+References: <523244@nixpkgs.nixlore.dev> <523244.rc3299725509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523123#pullrequestreview-4358709768
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523244#discussion_r3299896764
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523123`
-Commit: `a9e2b957fb25fe60e7bddca839f7da5af1e33d5b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- surfpool
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Python support is disabled for cross compilation. I tried to enable it, but the dependency openblas faild to cross-compile. I think we should open another PR to support also cross compilation of the Python package.
