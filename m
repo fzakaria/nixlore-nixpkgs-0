@@ -1,38 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.boto3-stubs: 1.43.13 -> 1.43.14
-Date: Mon, 25 May 2026 10:48:04 +0000
-Message-ID: <523951.patch.e59dcfacf7e5@nixpkgs.nixlore.dev>
-In-Reply-To: <523951@nixpkgs.nixlore.dev>
-References: <523951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-inventory: init at 2.5.1
+Date: Mon, 25 May 2026 10:50:16 +0000
+Message-ID: <523949.c4533668903@nixpkgs.nixlore.dev>
+In-Reply-To: <523949@nixpkgs.nixlore.dev>
+References: <523949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523951/commits/e59dcfacf7e5009e68f4fbaa9dff8a7b3c6e7f95
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523949#issuecomment-4533668903
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 25e27be14f48..259933372b8c 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.43.13";
-+  version = "1.43.14";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-bjAYJbQILdjRIc8qpKx9nGVOm7MzOz/B0QAPTsSnClE=";
-+    hash = "sha256-GPPUAs+BHWOMj8s82TXQ5Fl1PbXL+j03t9Jdff3iyyA=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 523949`
+Commit: [`83c0e46e8400d68d7b31be259865b62d60d14f75`](https://github.com/NixOS/nixpkgs/commit/83c0e46e8400d68d7b31be259865b62d60d14f75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83c0e46e8400d68d7b31be259865b62d60d14f75..pull/523949/head))
+Merge: [`e92d67191d6b2596289cee46089992bfbbc1d6f4`](https://github.com/NixOS/nixpkgs/commit/e92d67191d6b2596289cee46089992bfbbc1d6f4)
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26396462575
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-inventory
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-inventory
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-inventory
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-inventory
