@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthingtray: 2.1.0 -> 2.1.1
-Date: Mon, 25 May 2026 03:01:45 +0000
-Message-ID: <523857.patch.026adadbdb1e@nixpkgs.nixlore.dev>
-In-Reply-To: <523857@nixpkgs.nixlore.dev>
-References: <523857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.irc: fix tests on python 3.14
+Date: Mon, 25 May 2026 03:03:11 +0000
+Message-ID: <523833.c4531168757@nixpkgs.nixlore.dev>
+In-Reply-To: <523833@nixpkgs.nixlore.dev>
+References: <523833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523857/commits/026adadbdb1e37e506ed6dc0f4ebc73a7c964385
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523833#issuecomment-4531168757
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncthingtray/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-index f7d020a004e9..f72a01abf46b 100644
---- a/pkgs/by-name/sy/syncthingtray/package.nix
-+++ b/pkgs/by-name/sy/syncthingtray/package.nix
-@@ -27,14 +27,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.1.0";
-+  version = "2.1.1";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-trmNK6lyKL6zNcL/FKELkLOJK9vVpFcS3uGMeMrlpPI=";
-+    hash = "sha256-JaekoeY9owh9GNR2f26Po5BoNu+sTvLPfvn/O0VBEdM=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523833`
+Commit: `5009939ae35e1e76be2f04d01e75a47d75c76e77`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- errbot
+- heisenbridge
+- python313Packages.irc
+- python314Packages.irc
