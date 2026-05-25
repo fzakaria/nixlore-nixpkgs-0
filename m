@@ -1,86 +1,81 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.scrapli: init at 2.0.0-rc.7
-Date: Mon, 25 May 2026 11:01:46 +0000
-Message-ID: <523959.patch.3bcb2a046bc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.scrapli-community: init at 2025.01.30
+Date: Mon, 25 May 2026 11:01:47 +0000
+Message-ID: <523959.patch.587b0944c431@nixpkgs.nixlore.dev>
 In-Reply-To: <523959@nixpkgs.nixlore.dev>
 References: <523959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523959/commits/3bcb2a046bc67a2e2a1f418bf39c204c60c8677d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523959/commits/587b0944c43121b0c1817ca1a8f8d107c7b75ea2
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scrapli/default.nix        | 48 +++++++++++++++++++
+ .../scrapli-community/default.nix             | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/scrapli/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scrapli-community/default.nix
 
-diff --git a/pkgs/development/python-modules/scrapli/default.nix b/pkgs/development/python-modules/scrapli/default.nix
+diff --git a/pkgs/development/python-modules/scrapli-community/default.nix b/pkgs/development/python-modules/scrapli-community/default.nix
 new file mode 100644
-index 000000000000..b8ead51359c3
+index 000000000000..47da12f33fae
 --- /dev/null
-+++ b/pkgs/development/python-modules/scrapli/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/scrapli-community/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  pytestCheckHook,
-+  ziglang,
-+  pytest-asyncio,
++  scrapli,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "scrapli";
-+  version = "2.0.0-rc.7";
++  pname = "scrapli-community";
++  version = "2025.01.30";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "carlmontanari";
-+    repo = "scrapli";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Yq06QxeFxr1A2cqetmIw/MRVvcwM6h7BBKr4ehzVk9o=";
++    owner = "scrapli";
++    repo = "scrapli_community";
++    tag = finalAttrs.version;
++    hash = "sha256-RvwMHLXk+sJs6G7qbBoesNNCJmi1y8HsEGp6Fdl/RAY=";
 +  };
-+
-+  preBuild = ''
-+    substituteInPlace setup.py --replace-fail '"bdist_wheel": LibscrapliBdist,' ""
-+  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ ziglang ];
++  dependencies = [ scrapli ];
 +
-+  pythonImportCheck = "scrapli";
++  pythonRemoveDeps = [ "scrapli" ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
++  pythonImportCheck = [ "scrapli_community" ];
 +
-+  # TODO investigate
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  # TODO investigate: ModuleNotFoundError: No module named 'scrapli.driver'
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Fast, flexible, sync/async, Python 3.10+ screen scraping client specifically for network devices";
-+    homepage = "https://github.com/carlmontanari/scrapli";
++    description = "Scrapli community platforms";
++    homepage = "https://scrapli.github.io/scrapli_community/";
++    changelog = "https://github.com/scrapli/scrapli_community/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d3ad2ab06af..94ed6ba9e250 100644
+index 94ed6ba9e250..e6ab7807cd92 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17635,6 +17635,8 @@ self: super: with self; {
+@@ -17637,6 +17637,8 @@ self: super: with self; {
  
-   scrap-engine = callPackage ../development/python-modules/scrap-engine { };
+   scrapli = callPackage ../development/python-modules/scrapli { };
  
-+  scrapli = callPackage ../development/python-modules/scrapli { };
++  scrapli-community = callPackage ../development/python-modules/scrapli-community { };
 +
    scrapy = callPackage ../development/python-modules/scrapy { };
  
