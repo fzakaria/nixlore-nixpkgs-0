@@ -1,61 +1,21 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 1.1.6 -> 1.1.9
-Date: Mon, 25 May 2026 11:59:39 +0000
-Message-ID: <523976.c4534077583@nixpkgs.nixlore.dev>
-In-Reply-To: <523976@nixpkgs.nixlore.dev>
-References: <523976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asio: 1.36.0 -> 1.38.0
+Date: Mon, 25 May 2026 12:00:04 +0000
+Message-ID: <523871.rc3298009029@nixpkgs.nixlore.dev>
+In-Reply-To: <523871.rc3297214762@nixpkgs.nixlore.dev>
+References: <523871@nixpkgs.nixlore.dev> <523871.rc3297214762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523976#issuecomment-4534077583
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523871#discussion_r3298009029
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/microsoft/garnet/compare/v1.1.6...v1.1.9
-changelog: https://github.com/microsoft/garnet/releases/tag/v1.1.9
-changelog: https://github.com/microsoft/garnet/releases/tag/v1.1.8
-changelog:  https://github.com/microsoft/garnet/releases/tag/v1.1.7
+> diff --git a/pkgs/by-name/as/asio/package.nix b/pkgs/by-name/as/asio/package.nix
+> @@ -23,11 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
+>          # Preserve 1.32.0 because some project depends on asio/io_service.hpp
+>          "1.32.0" = "sha256-PBoa4OAOOmHas9wCutjz80rWXc3zGONntb9vTQk3FNY=";
+>          "1.36.0" = "sha256-BhJpE5+t0WXsuQ5CtncU0P8Kf483uFoV+OGlFLc7TpQ=";
 
-Can't find anything breaking, just a routine update.
-
-@NixOS/nixpkgs-merge-bot merge
-
-nixpkgs-review
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 523976`
-Commit: [`3c2cac77ea4937ebd610c1a025a6d532a02e0f40`](https://github.com/NixOS/nixpkgs/commit/3c2cac77ea4937ebd610c1a025a6d532a02e0f40) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c2cac77ea4937ebd610c1a025a6d532a02e0f40..pull/523976/head))
-Merge: [`516b0bb2e32ce6d66caf0455cda74f721df99961`](https://github.com/NixOS/nixpkgs/commit/516b0bb2e32ce6d66caf0455cda74f721df99961)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26399052240
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- garnet
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- garnet
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- garnet
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- garnet
+We can remove it later but for some reason `asio_1_36_0` is a thing.
