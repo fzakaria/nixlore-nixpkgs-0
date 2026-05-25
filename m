@@ -1,15 +1,15 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "brokenglasszero" <brokenglasszero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: fix ASAN detection (unbreaks aarch64-darwin)
-Date: Mon, 25 May 2026 01:34:21 +0000
-Message-ID: <523139.c4530889074@nixpkgs.nixlore.dev>
-In-Reply-To: <523139@nixpkgs.nixlore.dev>
-References: <523139@nixpkgs.nixlore.dev>
+Subject: Re: nixos/steam: fails to launch
+Date: Mon, 25 May 2026 01:37:38 +0000
+Message-ID: <523427.c4530900275@nixpkgs.nixlore.dev>
+In-Reply-To: <523427@nixpkgs.nixlore.dev>
+References: <523427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139#issuecomment-4530889074
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4530900275
+X-GitHub-Login: brokenglasszero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for taking a look! The `fbthrift` issue on darwin should be fixed as of the last push. I'll look into the linux issues tomorrow :)
+I believe the issue I am seeing with running steam from my hyprland instance is that the .desktop file for steam is calling bwrap still as if I use the DMS function to run steam in a terminal window, it pops up complaining about bwrap, but if I just directly run steam in a terminal, it works fine.
