@@ -1,66 +1,73 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] weaviate-client: fix darwin build
-Date: Mon, 25 May 2026 17:03:07 +0000
-Message-ID: <524101.patch.7f868b78f967@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] weaviate-client: 4.20.5 -> 4.21.0
+Date: Mon, 25 May 2026 17:03:08 +0000
+Message-ID: <524101.patch.eea9d4abefc2@nixpkgs.nixlore.dev>
 In-Reply-To: <524101@nixpkgs.nixlore.dev>
 References: <524101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524101/commits/7f868b78f96749d36f895f0c235a48dd99429d8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524101/commits/eea9d4abefc2da5950ae24ca912d4c35003097bb
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/weaviate-client/default.nix       | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/weaviate-client/default.nix    | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
-index 86d56facfead..a053f091a3a3 100644
+index a053f091a3a3..0588073bf039 100644
 --- a/pkgs/development/python-modules/weaviate-client/default.nix
 +++ b/pkgs/development/python-modules/weaviate-client/default.nix
-@@ -21,8 +21,10 @@
+@@ -18,6 +18,7 @@
+   pydantic,
+   pytest-asyncio,
+   pytest-httpserver,
++  pytest-xdist,
    pytestCheckHook,
    pythonOlder,
    requests,
-+  stdenv,
-   setuptools-scm,
-   validators,
-+  writableTmpDirAsHomeHook,
- }:
+@@ -29,7 +30,7 @@
  
  buildPythonPackage rec {
-@@ -72,10 +74,10 @@ buildPythonPackage rec {
-     pytest-httpserver
-     pytest-asyncio
-     pytestCheckHook
-+    writableTmpDirAsHomeHook
+   pname = "weaviate-client";
+-  version = "4.20.5";
++  version = "4.21.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -38,7 +39,7 @@ buildPythonPackage rec {
+     owner = "weaviate";
+     repo = "weaviate-python-client";
+     tag = "v${version}";
+-    hash = "sha256-3CJLD/bew9qx2aDrIwcaMlgwCe8E4bj3ZDh5t0v8Pf8=";
++    hash = "sha256-nGYslKyIQWAwhu5Fa23jXtgBN9q4jjrmBhWv4EO3Vn8=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -71,8 +72,9 @@ buildPythonPackage rec {
    ];
  
-   preCheck = ''
--    export HOME=$(mktemp -d)
-     sed -i '/raw.githubusercontent.com/,+1d' test/test_util.py
-     substituteInPlace pytest.ini \
-       --replace-fail "--benchmark-skip" ""
-@@ -97,7 +99,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+-    pytest-httpserver
+     pytest-asyncio
++    pytest-httpserver
++    pytest-xdist
+     pytestCheckHook
+     writableTmpDirAsHomeHook
+   ];
+@@ -99,9 +101,10 @@ buildPythonPackage rec {
  
    enabledTestPaths = [
      "test"
--    "mock_tests"
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+    "mock_tests" # mock gRPC/HTTP servers fail to bind ports in the Darwin sandbox
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    "mock_tests" # mock gRPC/HTTP servers fail to bind ports in the Darwin sandbox
++  ];
++
++  disabledTestPaths = [
++    "mock_tests" # mock gRPC/HTTP servers fail to bind ports
    ];
  
    __darwinAllowLocalNetworking = true;
-@@ -110,9 +114,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/weaviate/weaviate-python-client/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ happysalada ];
--    badPlatforms = [
--      # weaviate.exceptions.WeaviateGRPCUnavailableError
--      lib.systems.inspect.patterns.isDarwin
--    ];
-   };
- }
