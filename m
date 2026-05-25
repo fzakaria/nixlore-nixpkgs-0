@@ -1,31 +1,15 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/28] rPackages.sjSDM: fix hash
-Date: Mon, 25 May 2026 00:23:18 +0000
-Message-ID: <523821.patch.1d7a5c4a40ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/28] rPackages: fix changed hashes (#527156)
+Date: Mon, 25 May 2026 00:23:19 +0000
+Message-ID: <523821.patch.476399fb3338@nixpkgs.nixlore.dev>
 In-Reply-To: <523821@nixpkgs.nixlore.dev>
 References: <523821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/1d7a5c4a40ab67955984905541139256ad25a062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821/commits/476399fb33381f22e0db46b7672ddc48a4249d07
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/cran-packages.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 29c1131a2ca1..97c27794b83d 100644
---- a/pkgs/development/r-modules/cran-packages.json
-+++ b/pkgs/development/r-modules/cran-packages.json
-@@ -125110,7 +125110,7 @@
-     "sjSDM": {
-       "name": "sjSDM",
-       "version": "1.0.7",
--      "sha256": "1jx24w0rga63vfz6jkym48kzbd27ix64kk830d1kbmpradr1xgwl",
-+      "sha256": "0h88z6z072b57l2z55c81wkwry511cbff9brsjs5bya7sjihy10v",
-       "depends": ["Metrics", "abind", "beeswarm", "checkmate", "cli", "crayon", "ggplot2", "mathjaxr", "mgcv", "mvtnorm", "qgam", "reticulate", "rstudioapi", "scales", "viridis"]
-     },
-     "sjdbc": {
+[nixlore: commit 476399fb33381f22e0db46b7672ddc48a4249d07 is a merge and has no patch of its own.]
