@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libagar: 1.5.0 -> 1.7.1
-Date: Mon, 25 May 2026 19:43:48 +0000
-Message-ID: <517095.c4536786351@nixpkgs.nixlore.dev>
-In-Reply-To: <517095@nixpkgs.nixlore.dev>
-References: <517095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] command-not-found: don't require lib.mkForce to set dbPath
+Date: Mon, 25 May 2026 20:54:05 +0000
+Message-ID: <517324.r4358729514@nixpkgs.nixlore.dev>
+In-Reply-To: <517324@nixpkgs.nixlore.dev>
+References: <517324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517095#issuecomment-4536786351
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#pullrequestreview-4358729514
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the build failure was fixed by #523040
+Approved.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
