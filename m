@@ -1,52 +1,50 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet_{8,9,10,11}.vmr: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 15:47:15 +0000
-Message-ID: <524067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet_{8,9,10,11}.vmr: move env variable into env for structuredAttrs
+Date: Mon, 25 May 2026 15:47:16 +0000
+Message-ID: <524067.patch.509c59e6fc23@nixpkgs.nixlore.dev>
+In-Reply-To: <524067@nixpkgs.nixlore.dev>
+References: <524067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524067/commits/509c59e6fc23ddb5bcb1e793be83e1b6750c77ad
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found via: https://gist.github.com/Sigmanificient/8b8858dc06a7a2efa6876a0d5cb127e8
-
-- https://github.com/NixOS/nixpkgs/issues/205690
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524067
-base-commit: 49cdb49be099cadf2f4d9bd37565f834a72b5704
+ .../compilers/dotnet/source/vmr.nix           | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
+index 5f7ceb2d7a15..a369ac87105a 100644
+--- a/pkgs/development/compilers/dotnet/source/vmr.nix
++++ b/pkgs/development/compilers/dotnet/source/vmr.nix
+@@ -395,15 +395,18 @@ stdenv.mkDerivation {
+   dontConfigureNuget = true; # NUGET_PACKAGES breaks the build
+   dontUseCmakeConfigure = true;
+ 
+-  # https://github.com/NixOS/nixpkgs/issues/38991
+-  # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-  LOCALE_ARCHIVE = lib.optionalString (
+-    isLinux && glibcLocales != null
+-  ) "${glibcLocales}/lib/locale/locale-archive";
+-
+-  # clang: error: argument unused during compilation: '-Wa,--compress-debug-sections' [-Werror,-Wunused-command-line-argument]
+-  # caused by separateDebugInfo
+-  NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument";
++  env = {
++    # https://github.com/NixOS/nixpkgs/issues/38991
++    # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
++    LOCALE_ARCHIVE = lib.optionalString (
++      isLinux && glibcLocales != null
++    ) "${glibcLocales}/lib/locale/locale-archive";
++
++    # clang: error: argument unused during compilation:
++    # '-Wa,--compress-debug-sections' [-Werror,-Wunused-command-line-argument]
++    # caused by separateDebugInfo
++    NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument";
++  };
+ 
+   buildFlags = [
+     "--with-packages"
