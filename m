@@ -1,27 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfs: init at 1.0.0-alpha.94
-Date: Mon, 25 May 2026 02:43:48 +0000
-Message-ID: <516598.rc3295826829@nixpkgs.nixlore.dev>
-In-Reply-To: <516598.rc3295808449@nixpkgs.nixlore.dev>
-References: <516598@nixpkgs.nixlore.dev> <516598.rc3295808449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.124.0 -> 0.151.0
+Date: Mon, 25 May 2026 14:56:04 +0000
+Message-ID: <516835.merged.1779720964@nixpkgs.nixlore.dev>
+In-Reply-To: <516835@nixpkgs.nixlore.dev>
+References: <516835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516598#discussion_r3295826829
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516835
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustfs/package.nix b/pkgs/by-name/ru/rustfs/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    flatbuffers
-> +    pkg-config
-> +    protobuf
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-
-It seems to be moving really quickly, I got errors without it and systemd when I first started packaging. But also down to support the module PR.
+Merged into master as b4634345e5fcbd39b33450c8ee23f7d8ebc18d02.
