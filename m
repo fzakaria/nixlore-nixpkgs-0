@@ -1,35 +1,75 @@
 From: "port22exposed" <scm@port22.exposed>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add port22exposed
-Date: Mon, 25 May 2026 20:15:05 +0000
-Message-ID: <524170.patch.f8cb01e24f61@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libeconf: init at 0.8.3
+Date: Mon, 25 May 2026 20:15:06 +0000
+Message-ID: <524170.patch.fdcfbd895c5d@nixpkgs.nixlore.dev>
 In-Reply-To: <524170@nixpkgs.nixlore.dev>
 References: <524170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524170/commits/f8cb01e24f610e946833d710b99df64c42c8e568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524170/commits/fdcfbd895c5d2770b7568c49fa80cf4462f7b3e5
 X-GitHub-Login: port22exposed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/libeconf/package.nix | 50 ++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/li/libeconf/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 510a5f057e8d..df7f2f965096 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22001,6 +22001,12 @@
-     githubId = 1601039;
-     name = "Cale Black";
-   };
-+  port22exposed = {
-+    email = "contact@port22.exposed";
-+    github = "port22exposed";
-+    githubId = 191940431;
-+    name = "charli";
+diff --git a/pkgs/by-name/li/libeconf/package.nix b/pkgs/by-name/li/libeconf/package.nix
+new file mode 100644
+index 000000000000..a66a58924616
+--- /dev/null
++++ b/pkgs/by-name/li/libeconf/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libeconf";
++  version = "0.8.3";
++
++  outputs = [
++    "bin"
++    "out"
++    "dev"
++    "man"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "openSUSE";
++    repo = "libeconf";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZXZcXQdG3hXAMwwftrIWL5GbVdPXk+AyqdhGTnaKL1I=";
 +  };
-   portothree = {
-     name = "Gustavo Porto";
-     email = "gus@p8s.co";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  postPatch = ''
++    chmod +x tests/*.sh
++    patchShebangs tests/
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++  ];
++
++  doCheck = true;
++
++  meta = {
++    description = "Enhanced config file parser which merges config files placed in several locations into one";
++    changelog = "https://github.com/openSUSE/libeconf/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/openSUSE/libeconf";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ port22exposed ];
++    mainProgram = "econftool";
++    platforms = lib.platforms.linux;
++  };
++})
