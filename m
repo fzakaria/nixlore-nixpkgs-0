@@ -1,82 +1,89 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.scrapli-cfg: init at 2025.01.30
-Date: Mon, 25 May 2026 11:01:48 +0000
-Message-ID: <523959.patch.3e89ebb34911@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] netboxPlugins.netbox-config-diff: init at 2.14.3
+Date: Mon, 25 May 2026 11:01:49 +0000
+Message-ID: <523959.patch.8e9b954603c0@nixpkgs.nixlore.dev>
 In-Reply-To: <523959@nixpkgs.nixlore.dev>
 References: <523959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523959/commits/3e89ebb349113b4c35aa970dec50df9cd3a1fc96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523959/commits/8e9b954603c043af01f91cc979b2b4b09059f8dc
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scrapli-cfg/default.nix    | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/scrapli-cfg/default.nix
+ .../plugins/netbox-config-diff/package.nix    | 64 +++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox_4_5/plugins/netbox-config-diff/package.nix
 
-diff --git a/pkgs/development/python-modules/scrapli-cfg/default.nix b/pkgs/development/python-modules/scrapli-cfg/default.nix
+diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-config-diff/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-config-diff/package.nix
 new file mode 100644
-index 000000000000..4da7afff19f8
+index 000000000000..c46db5bcbd35
 --- /dev/null
-+++ b/pkgs/development/python-modules/scrapli-cfg/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-config-diff/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  pytestCheckHook,
++  netbox,
++  python,
++  hier-config,
++  netutils,
 +  scrapli,
++  scrapli-cfg,
++  scrapli-community,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "scrapli-cfg";
-+  version = "2025.01.30";
++  pname = "netbox-config-diff";
++  version = "2.14.3";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "scrapli";
-+    repo = "scrapli_cfg";
++    owner = "miaow2";
++    repo = "netbox-config-diff";
 +    tag = finalAttrs.version;
-+    hash = "sha256-OpS0Yp/INqyDDIPyOxLRTr2XOk3fw428qT2eCrasNVc=";
++    hash = "sha256-OREnrxfEJoAXpklYPkNYHruFWgK0WflpWQxoO7MIf2g=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  pythonRemoveDeps = [ "scrapli" ];
 +
-+  dependencies = [ scrapli ];
++  pythonRelaxDeps = [
++    "hier-config"
++    "netutils"
++  ];
 +
-+  pythonImportCheck = [ "scrapli_cfg" ];
++  dependencies = [
++    hier-config
++    netutils
++    scrapli
++    scrapli-cfg
++    scrapli-community
++  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [ netbox ];
 +
-+  # TODO investigate: ModuleNotFoundError: No module named 'scrapli.driver'
-+  doCheck = false;
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++
++  pythonImportsCheck = [ "netbox_config_diff" ];
++
++  passthru.pluginName = "netbox_config_diff";
 +
 +  meta = {
-+    description = "Scrapli community platforms";
-+    homepage = "https://scrapli.github.io/scrapli_cfg/";
-+    changelog = "https://github.com/scrapli/scrapli_cfg/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "NetBox plugin to find diff, push rendered device configurations to devices and apply them";
++    homepage = "https://miaow2.github.io/netbox-config-diff/";
++    changelog = "https://github.com/miaow2/netbox-config-diff/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6ab7807cd92..d30ae3d949eb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17637,6 +17637,8 @@ self: super: with self; {
- 
-   scrapli = callPackage ../development/python-modules/scrapli { };
- 
-+  scrapli-cfg = callPackage ../development/python-modules/scrapli-cfg { };
-+
-   scrapli-community = callPackage ../development/python-modules/scrapli-community { };
- 
-   scrapy = callPackage ../development/python-modules/scrapy { };
