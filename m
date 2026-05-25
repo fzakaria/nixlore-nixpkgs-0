@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MegaManSec" <MegaManSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
-Date: Sun, 24 May 2026 01:12:53 +0000
-Message-ID: <471466.c4527008856@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 13:21:53 +0000
+Message-ID: <471466.c4534598592@nixpkgs.nixlore.dev>
 In-Reply-To: <471466@nixpkgs.nixlore.dev>
 References: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#issuecomment-4527008856
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466#issuecomment-4534598592
+X-GitHub-Login: MegaManSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt we should add a way to ignore some tests otherwise the migration will be impossible for some people as some things are intentionally (eg tailscale derper does long polling which gixy cannot know if that is handled correct)
+I'll get the bugs fixed soon-ish.
 
-I also opened multiple issues upstream as I found some issues with my config.
+Just FYI for NixOS, it seems reasonable to me that by default, it should be using the `-l` flag, in order not to display severity = informational findings. Those are currently only related to the recent CVEs in nginx, but that may change in the future.
