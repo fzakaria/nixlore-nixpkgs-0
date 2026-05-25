@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nacno-toporiame" <nacno-toporiame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiovodafone: 3.2.0 -> 3.3.0
-Date: Mon, 25 May 2026 11:02:37 +0000
-Message-ID: <523777.merged.1779706957@nixpkgs.nixlore.dev>
-In-Reply-To: <523777@nixpkgs.nixlore.dev>
-References: <523777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
+Date: Mon, 25 May 2026 11:06:27 +0000
+Message-ID: <523729.rc3297756653@nixpkgs.nixlore.dev>
+In-Reply-To: <523729.rc3297306010@nixpkgs.nixlore.dev>
+References: <523729@nixpkgs.nixlore.dev> <523729.rc3297306010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523777
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#discussion_r3297756653
+X-GitHub-Login: nacno-toporiame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3381611008b8166d7e5fd19e1fc3da46c12ccf53.
+> diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+> @@ -32,6 +32,16 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+>    )
+>    ```
+>  
+> +- To exclude a package from a collection, use a dummy package as below
+
+That seems like a good idea. We could also combine the two use cases of this mechanism.
