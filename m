@@ -1,21 +1,15 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.displayManager.gdm: GDM shows black screen after updating to 50.0
-Date: Mon, 25 May 2026 10:37:17 +0000
-Message-ID: <523332.c4533591104@nixpkgs.nixlore.dev>
-In-Reply-To: <523332@nixpkgs.nixlore.dev>
-References: <523332@nixpkgs.nixlore.dev>
+Subject: Re: nixos/steam: fails to launch
+Date: Mon, 25 May 2026 11:19:32 +0000
+Message-ID: <523427.c4533834705@nixpkgs.nixlore.dev>
+In-Reply-To: <523427@nixpkgs.nixlore.dev>
+References: <523427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523332#issuecomment-4533591104
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4533834705
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went with
-```
-XDG_DATA_DIRS DEFAULT="''${XDG_DATA_DIRS}:${config.services.displayManager.generic.environment.XDG_DATA_DIRS}"
-```
-since we already define that for the display-service, we allow users to extend it, and we need the other share directories anyway (e.g. adwaita being used for the accessibility icon on the bottom right).
-
-Sway works with #523948 for me, but niri gets stuck in the VM. I'll try it on real hardware later.
+Also adding gamescope maintainers as CC : @PedroHLC @Scrumplex @zhaofengli @K900 @Gliczy
