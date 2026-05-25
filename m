@@ -1,32 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame2015: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 14:14:27 +0000
-Message-ID: <524034.patch.ec4a8ef68a68@nixpkgs.nixlore.dev>
-In-Reply-To: <524034@nixpkgs.nixlore.dev>
-References: <524034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sabnzbd: 5.0.1 -> 5.0.3
+Date: Mon, 25 May 2026 14:14:39 +0000
+Message-ID: <524035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524034/commits/ec4a8ef68a685636b208b21291c4612cf96984b8
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/mame2015.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #522681.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/mame2015.nix b/pkgs/applications/emulators/libretro/cores/mame2015.nix
-index 6165afd0b93d..a537e03e5633 100644
---- a/pkgs/applications/emulators/libretro/cores/mame2015.nix
-+++ b/pkgs/applications/emulators/libretro/cores/mame2015.nix
-@@ -22,7 +22,8 @@ mkLibretroCore {
-   extraBuildInputs = [ alsa-lib ];
-   makefile = "Makefile";
-   # Build failures when this is set to a bigger number
--  NIX_BUILD_CORES = 8;
-+  env.NIX_BUILD_CORES = 8;
-+
-   meta = {
-     description = "Port of MAME ~2015 to libretro, compatible with MAME 0.160 sets";
-     homepage = "https://github.com/libretro/mame2015-libretro";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524035
+base-commit: 67de20220697531b6616e2571719ddd890f0e080
