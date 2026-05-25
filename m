@@ -1,39 +1,52 @@
-From: "Dmitry Voronin" <hi@voronind.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd-logind: allow service reloads to apply new configuration
-Date: Mon, 25 May 2026 12:22:30 +0000
-Message-ID: <523985.patch.be84ec22c5a2@nixpkgs.nixlore.dev>
-In-Reply-To: <523985@nixpkgs.nixlore.dev>
-References: <523985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vg: move NIX_CFLAGS_COMPILE into env for consistency
+Date: Mon, 25 May 2026 12:23:08 +0000
+Message-ID: <523986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523985/commits/be84ec22c5a24032337fc05652c0575dd293f807
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523986
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd/logind.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The rest of nixpkgs (minus some stragglers) has had this moved into env.
 
-diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
-index f81baae8813e..bdf4ab4d4873 100644
---- a/nixos/modules/system/boot/systemd/logind.nix
-+++ b/nixos/modules/system/boot/systemd/logind.nix
-@@ -64,13 +64,13 @@
-     environment.etc."systemd/logind.conf".text =
-       utils.systemdUtils.lib.settingsToSections config.services.logind.settings;
- 
--    # Restarting systemd-logind breaks X11
-+    # Restarting systemd-logind breaks X11 and other user sessions.
-+    # However, reloading the service seems to do the trick of loading new configuration without breaking anything.
-     # - upstream commit: https://cgit.freedesktop.org/xorg/xserver/commit/?id=dc48bd653c7e101
-     # - systemd announcement: https://github.com/systemd/systemd/blob/22043e4317ecd2bc7834b48a6d364de76bb26d91/NEWS#L103-L112
-     # - this might be addressed in the future by xorg
-     #systemd.services.systemd-logind.restartTriggers = [ config.environment.etc."systemd/logind.conf".source ];
--    systemd.services.systemd-logind.restartIfChanged = false;
--    systemd.services.systemd-logind.stopIfChanged = false;
-+    systemd.services.systemd-logind.reloadIfChanged = true;
- 
-     # The user-runtime-dir@ service is managed by systemd-logind we should not touch it or else we break the users' sessions.
-     systemd.services."user-runtime-dir@".stopIfChanged = false;
+This commit does actually cause a rebuild since structuredAttrs is already enabled.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523986
+base-commit: 114feaecc1064a5a36527f02267a19885bb0c748
