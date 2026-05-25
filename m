@@ -1,12 +1,12 @@
 From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.django-{settings-holder,signal-webhooks}: init
-Date: Mon, 25 May 2026 02:49:23 +0000
-Message-ID: <523852.patch.e5c18b12f770@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.sonic-client: init at 1.0.0
+Date: Mon, 25 May 2026 02:49:24 +0000
+Message-ID: <523852.patch.8c099c904e39@nixpkgs.nixlore.dev>
 In-Reply-To: <523852@nixpkgs.nixlore.dev>
 References: <523852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523852/commits/e5c18b12f77019b8b27861d01bc3c42e73475517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523852/commits/8c099c904e39a3deb3f60b531392c4381754d1b4
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,149 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Pyrox <pyrox@pyrox.dev>
 ---
- .../django-settings-holder/default.nix        | 44 +++++++++++++
- .../django-signal-webhooks/default.nix        | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 3 files changed, 114 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-settings-holder/default.nix
- create mode 100644 pkgs/development/python-modules/django-signal-webhooks/default.nix
+ .../python-modules/sonic-client/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sonic-client/default.nix
 
-diff --git a/pkgs/development/python-modules/django-settings-holder/default.nix b/pkgs/development/python-modules/django-settings-holder/default.nix
+diff --git a/pkgs/development/python-modules/sonic-client/default.nix b/pkgs/development/python-modules/sonic-client/default.nix
 new file mode 100644
-index 000000000000..b2574bf204fc
+index 000000000000..c6074fc55b3a
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-settings-holder/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/sonic-client/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  django,
-+  pytestCheckHook,
-+  pytest-django,
-+  freezegun,
++  fetchPypi,
++  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "django-settings-holder";
-+  version = "0.3.0";
++  pname = "sonic-client";
++  version = "1.0.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "MrThearMan";
-+    repo = "django-settings-holder";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tB9V7kVIO7YeaXFfjaUF3YpTRLs/co+lsU/Q9W33v8o=";
++  src = fetchPypi {
++    pname = "sonic-client";
++    inherit (finalAttrs) version;
++    hash = "sha256-/jJMc1RnBIjthIR/amcn08tfs2dcubYTltz1cg5aymY=";
 +  };
 +
 +  build-system = [
-+    poetry-core
++    setuptools
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    django
-+    pytest-django
-+    freezegun
-+  ];
++  # No tests shipped in the PyPI sdist
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "settings_holder" ];
++  pythonImportsCheck = [ "sonic" ];
 +
 +  meta = {
-+    changelog = "https://github.com/MrThearMan/django-settings-holder/releases/tag/v${finalAttrs.version}";
-+    description = "Object that allows settings to be accessed with attributes";
-+    homepage = "https://github.com/MrThearMan/django-settings-holder";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+  };
-+})
-diff --git a/pkgs/development/python-modules/django-signal-webhooks/default.nix b/pkgs/development/python-modules/django-signal-webhooks/default.nix
-new file mode 100644
-index 000000000000..214ad3614ea3
---- /dev/null
-+++ b/pkgs/development/python-modules/django-signal-webhooks/default.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  django,
-+  asgiref,
-+  httpx,
-+  cryptography,
-+  django-settings-holder,
-+  pytestCheckHook,
-+  pytest-django,
-+  freezegun,
-+  djangorestframework,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-signal-webhooks";
-+  version = "0.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "MrThearMan";
-+    repo = "django-signal-webhooks";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hCp9ELv6xbbolOjMu1l45dtUzFl3PEbcHvVV6eGylRI=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  dependencies = [
-+    asgiref
-+    cryptography
-+    django
-+    django-settings-holder
-+    httpx
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-django
-+    freezegun
-+    djangorestframework
-+  ];
-+
-+  disabledTests = [
-+    # These tests require a live network endpoint to succeed
-+    "test_webhook__single_webhook__sending_timeout"
-+    "test_webhook__multiple_webhooks__sending_timeout"
-+    "test_webhook_e2e__single_webhook__timeout"
-+    "test_webhook_e2e__single_webhook__ngrok"
-+    "test_webhook_api__exists"
-+    # TypeError: 'str' object is not callable
-+    "test_webhook__custom_setup"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/MrThearMan/django-signal-webhooks/releases/tag/v${finalAttrs.version}";
-+    description = "Add webhooks to Django using signals";
-+    homepage = "https://github.com/MrThearMan/django-signal-webhooks";
-+    license = lib.licenses.mit;
++    description = "Python client for sonic search backend";
++    homepage = "https://github.com/xmonader/python-sonic-client";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ philocalyst ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2d88a95b8368..34865296f4e5 100644
+index 34865296f4e5..284b3ef3e4da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4991,8 +4991,12 @@ self: super: with self; {
+@@ -19891,6 +19891,8 @@ self: super: with self; {
  
-   django-sesame = callPackage ../development/python-modules/django-sesame { };
+   somweb = callPackage ../development/python-modules/somweb { };
  
-+  django-settings-holder = callPackage ../development/python-modules/django-settings-holder { };
++  sonic-client = callPackage ../development/python-modules/sonic-client { };
 +
-   django-shortuuidfield = callPackage ../development/python-modules/django-shortuuidfield { };
+   sonos-websocket = callPackage ../development/python-modules/sonos-websocket { };
  
-+  django-signal-webhooks = callPackage ../development/python-modules/django-signal-webhooks { };
-+
-   django-silk = callPackage ../development/python-modules/django-silk { };
- 
-   django-simple-captcha = callPackage ../development/python-modules/django-simple-captcha { };
+   sopel = callPackage ../development/python-modules/sopel { };
