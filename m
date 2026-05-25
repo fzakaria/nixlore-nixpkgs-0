@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtr-exporter: 0.6.0 -> 0.7.0
-Date: Mon, 25 May 2026 14:06:49 +0000
-Message-ID: <524032.patch.d71b7ec9899d@nixpkgs.nixlore.dev>
-In-Reply-To: <524032@nixpkgs.nixlore.dev>
-References: <524032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bird2: 2.18.1 -> 2.19.0; bird3: 3.2.1 -> 3.3.0
+Date: Mon, 25 May 2026 14:08:52 +0000
+Message-ID: <524024.c4534894776@nixpkgs.nixlore.dev>
+In-Reply-To: <524024@nixpkgs.nixlore.dev>
+References: <524024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524032/commits/d71b7ec9899dc704f72bdae049e38c6bd2cebeba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524024#issuecomment-4534894776
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtr-exporter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mt/mtr-exporter/package.nix b/pkgs/by-name/mt/mtr-exporter/package.nix
-index 8ab9daa33484..0ba3b94baf45 100644
---- a/pkgs/by-name/mt/mtr-exporter/package.nix
-+++ b/pkgs/by-name/mt/mtr-exporter/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mtr-exporter";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "mgumz";
-     repo = "mtr-exporter";
-     rev = finalAttrs.version;
--    hash = "sha256-GkTkL72ZdxeCMG24rjGx8vWt5GQqrTXNxTDpQ81ite8=";
-+    hash = "sha256-X765/f6dnnu10dti22wXMr74MIGqOraTVVcOeQBAqeA=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524024 --additional-package nixosTests.bird2 --additional-package nixosTests.bird3`
+Commit: `2ee9c5f47540ed33734ce544ffb729e2193348e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.bird2.twoNodeOSPF
+- nixosTests.bird3.twoNodeOSPF
+
+  :white_check_mark: 2 packages built:
+
+- bird2
+- bird3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.bird2.twoNodeOSPF
+- nixosTests.bird3.twoNodeOSPF
+
+  :white_check_mark: 2 packages built:
+
+- bird2
+- bird3
