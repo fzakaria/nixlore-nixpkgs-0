@@ -1,66 +1,48 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linkerd: modernize derivation
-Date: Mon, 25 May 2026 16:34:32 +0000
-Message-ID: <524092.patch.ae027240fbb9@nixpkgs.nixlore.dev>
-In-Reply-To: <524092@nixpkgs.nixlore.dev>
-References: <524092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {libqalculate, qalculate-gtk, qalculate-qt}: 5.10.0 -> 5.11.0
+Date: Mon, 25 May 2026 16:36:08 +0000
+Message-ID: <524093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524092/commits/ae027240fbb90eb9475f5bb5ea6705767b8a3237
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524093
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linkerd/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/linkerd/package.nix b/pkgs/by-name/li/linkerd/package.nix
-index f2cc5bd1a4a4..359ff51d52d8 100644
---- a/pkgs/by-name/li/linkerd/package.nix
-+++ b/pkgs/by-name/li/linkerd/package.nix
-@@ -6,7 +6,7 @@
-   installShellFiles,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "linkerd-stable";
-   version = "2.14.9";
-   vendorHash = "sha256-bGl8IZppwLDS6cRO4HmflwIOhH3rOhE/9slJATe+onI=";
-@@ -14,8 +14,8 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "linkerd";
-     repo = "linkerd2";
--    rev = "stable-${version}";
--    sha256 = "135x5q0a8knckbjkag2xqcr76zy49i57zf2hlsa70iknynq33ys7";
-+    tag = "stable-${finalAttrs.version}";
-+    hash = "sha256-R/sxsPV2RnCUplC4f0pMxH9zMsNdPDXlmsxOpAAuvYw=";
-   };
- 
-   subPackages = [ "cli" ];
-@@ -34,7 +34,7 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/linkerd/linkerd2/pkg/version.Version=${src.rev}"
-+    "-X github.com/linkerd/linkerd2/pkg/version.Version=${finalAttrs.src.tag}"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -51,7 +51,7 @@ buildGoModule rec {
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
--    $out/bin/linkerd version --client | grep ${src.rev} > /dev/null
-+    $out/bin/linkerd version --client | grep ${finalAttrs.src.tag} > /dev/null
-   '';
- 
-   passthru.updateScript = (./. + "/update-stable.sh");
-@@ -65,4 +65,4 @@ buildGoModule rec {
-     maintainers = [
-     ];
-   };
--}
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524093
+base-commit: 9278612b7a5ba4b87a5c22e60ef120c0e9e9afae
