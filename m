@@ -1,19 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bezier: unbreak on Darwin
-Date: Mon, 25 May 2026 03:33:33 +0000
-Message-ID: <523842.r4354036455@nixpkgs.nixlore.dev>
-In-Reply-To: <523842@nixpkgs.nixlore.dev>
-References: <523842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] akkoma-admin-fe: use cctools libtool on darwin to fix node-sass build
+Date: Mon, 25 May 2026 03:34:53 +0000
+Message-ID: <523864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523842#pullrequestreview-4354036455
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #521010.
 
-Diff LGTM, but i dont have darwin device to test it tho.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523864
+base-commit: df3a038f6d63ea09633b6d0896eed3b5917005d1
