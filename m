@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddhx: add meta.mainProgram
-Date: Mon, 25 May 2026 11:11:51 +0000
-Message-ID: <518272.merged.1779707511@nixpkgs.nixlore.dev>
-In-Reply-To: <518272@nixpkgs.nixlore.dev>
-References: <518272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: Use runtime instruction dispatch for massive speedups
+Date: Mon, 25 May 2026 12:04:15 +0000
+Message-ID: <518204.c4534107730@nixpkgs.nixlore.dev>
+In-Reply-To: <518204@nixpkgs.nixlore.dev>
+References: <518204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518272
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518204#issuecomment-4534107730
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5728d880adeabb633a843598c7bb1230e3aa1388.
+Note that for my upstream question from https://github.com/NixOS/nixpkgs/pull/518204#issuecomment-4480725709
+
+* https://github.com/ggml-org/llama.cpp/issues/23292
+
+there hasn't been an answer yet. While seems most likley that it's just an upstream oversight, we should adjust this in case it isn't.
