@@ -1,17 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
-Date: Mon, 25 May 2026 07:23:53 +0000
-Message-ID: <522703.c4532374253@nixpkgs.nixlore.dev>
-In-Reply-To: <522703@nixpkgs.nixlore.dev>
-References: <522703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vg: init at 1.74.1
+Date: Mon, 25 May 2026 09:57:30 +0000
+Message-ID: <522653.r4355809479@nixpkgs.nixlore.dev>
+In-Reply-To: <522653@nixpkgs.nixlore.dev>
+References: <522653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4532374253
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522653#pullrequestreview-4355809479
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was merged before branch-off it seems :D
+Approved.
 
-See https://github.com/NixOS/nixpkgs/commits/release-26.05/pkgs/build-support/node/fetch-pnpm-deps
+This looks good to me. Thanks Fedi.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
