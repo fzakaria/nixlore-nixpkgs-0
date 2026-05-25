@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gdb: fix mainProgram for cross
-Date: Mon, 25 May 2026 22:51:28 +0000
-Message-ID: <524229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb: fix mainProgram for cross
+Date: Mon, 25 May 2026 22:51:29 +0000
+Message-ID: <524229.patch.cec5ecbe3918@nixpkgs.nixlore.dev>
+In-Reply-To: <524229@nixpkgs.nixlore.dev>
+References: <524229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524229/commits/cec5ecbe39188c03b1265c168551eeb293af3c9d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523286.
+This fixes the versionCheckHook, allowing
+us to build for non-native target arches.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3e2c7006a7edfe626e74542cf70c1f4bfa14f89d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524229
-base-commit: f0ddca605d6295ef585be684d2934c53f5fc4ac3
+ pkgs/by-name/gd/gdb/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
+index fdc6c275d733..95769211d8c2 100644
+--- a/pkgs/by-name/gd/gdb/package.nix
++++ b/pkgs/by-name/gd/gdb/package.nix
+@@ -231,7 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "GNU Project debugger";
+-    mainProgram = "gdb";
++    mainProgram = "${targetPrefix}gdb";
+     longDescription = ''
+       GDB, the GNU Project debugger, allows you to see what is going
+       on `inside' another program while it executes -- or what another
