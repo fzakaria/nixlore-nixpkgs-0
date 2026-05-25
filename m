@@ -1,51 +1,93 @@
-From: "Jennifer Graul" <jgraul@relaix.net>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librenms: 26.3.1 -> 26.5.1
-Date: Mon, 25 May 2026 21:41:44 +0000
-Message-ID: <524209.patch.06faf434dd16@nixpkgs.nixlore.dev>
-In-Reply-To: <524209@nixpkgs.nixlore.dev>
-References: <524209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint: 10.3.0 -> 10.4.0
+Date: Mon, 25 May 2026 21:41:48 +0000
+Message-ID: <524208.c4537440307@nixpkgs.nixlore.dev>
+In-Reply-To: <524208@nixpkgs.nixlore.dev>
+References: <524208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524209/commits/06faf434dd1645c890a7ab32412af9adc9de63b1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524208#issuecomment-4537440307
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8af543b74bf8def07a2828693122e0b07e59c573)
----
- pkgs/by-name/li/librenms/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librenms/package.nix b/pkgs/by-name/li/librenms/package.nix
-index 6f1e9c1b6962..7ecd8600145a 100644
---- a/pkgs/by-name/li/librenms/package.nix
-+++ b/pkgs/by-name/li/librenms/package.nix
-@@ -24,16 +24,16 @@ let
- in
- phpPackage.buildComposerProject2 rec {
-   pname = "librenms";
--  version = "26.3.1";
-+  version = "26.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "librenms";
-     repo = "librenms";
-     tag = version;
--    hash = "sha256-wLmZHE7W1ulBvUBpwVatdR8etFVhdG/zpggUpNIb65s=";
-+    hash = "sha256-RCSM8wSe5JOajhn4ku42NxZHDqHJjril9bg5IcPhyoE=";
-   };
- 
--  vendorHash = "sha256-uJ7DBJGQ4D1UnZXSUnrO3Fy3xEFz6ZxcMQ12E2jKKSM=";
-+  vendorHash = "sha256-D7aPypNn5d/pDJMOeODLsnqU80m/swfXrIsqrRiPjCY=";
- 
-   php = phpPackage;
- 
-@@ -82,6 +82,7 @@ phpPackage.buildComposerProject2 rec {
-       --replace-fail '"default": "/usr/bin/snmpbulkwalk",' '"default": "${net-snmp}/bin/snmpbulkwalk",' \
-       --replace-fail '"default": "/usr/bin/snmpget",' '"default": "${net-snmp}/bin/snmpget",' \
-       --replace-fail '"default": "/usr/bin/snmptranslate",' '"default": "${net-snmp}/bin/snmptranslate",' \
-+      --replace-fail '"default": "/usr/bin/snmptrap",' '"default": "${net-snmp}/bin/snmptrap",' \
-       --replace-fail '"default": "/usr/bin/snmpwalk",' '"default": "${net-snmp}/bin/snmpwalk",' \
-       --replace-fail '"default": "/usr/bin/virsh",' '"default": "${libvirt}/bin/virsh",' \
-       --replace-fail '"default": "/usr/lib/nagios/plugins",' '"default": "${monitoring-plugins}/bin",' \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524208`
+Commit: [`199418b360f6c1daf94394dd6962c71a3ae23fe7`](https://github.com/NixOS/nixpkgs/commit/199418b360f6c1daf94394dd6962c71a3ae23fe7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/199418b360f6c1daf94394dd6962c71a3ae23fe7..pull/524208/head))
+Merge: [`f86cc755af1451755ed82412be316b2f200f9a10`](https://github.com/NixOS/nixpkgs/commit/f86cc755af1451755ed82412be316b2f200f9a10)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/26420709261
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-524208-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/kw73vvkdky4cj8qxpmvdnrq7n9bn05kx-eslint-10.4.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-524208-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/mdjxjd6bg9h162x4y8ppjvkh252gglj0-eslint-10.4.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-524208-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/j2d3l28al2vqimfmzzpd9wzvhgw12p9w-eslint-10.4.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-524208-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/q7klkgkyhdnv56qhswp1mwcpbhdr7g93-eslint-10.4.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eslint
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eslint
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- eslint
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- eslint
