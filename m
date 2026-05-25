@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Conor" <conorbhoyle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3packages.braintree: 4.41.0 -> 4.43.0
-Date: Mon, 25 May 2026 01:50:22 +0000
-Message-ID: <523837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.braintree: 4.41.0 -> 4.43.0
+Date: Mon, 25 May 2026 01:50:23 +0000
+Message-ID: <523837.patch.bbde42c80f11@nixpkgs.nixlore.dev>
+In-Reply-To: <523837@nixpkgs.nixlore.dev>
+References: <523837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523837/commits/bbde42c80f11e0f6bfb2c3a6ec9757960b394331
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #520215.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fab38f96a88a01b591d63a4f0d2a3c244efa725b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523837
-base-commit: 810dae540a5fd4111c8127e0df84efadf6e846af
+ .../python-modules/braintree/default.nix          | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
+index 13b06a77544e..8f35bed97761 100644
+--- a/pkgs/development/python-modules/braintree/default.nix
++++ b/pkgs/development/python-modules/braintree/default.nix
+@@ -7,16 +7,18 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "braintree";
+-  version = "4.41.0";
++  version = "4.43.0";
+   pyproject = true;
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "braintree";
+     repo = "braintree_python";
+-    rev = version;
+-    hash = "sha256-5rTYRzlx/XueL6vF0/kM73bgN/QjvM55ZSLIWNI8YiQ=";
++    tag = finalAttrs.version;
++    hash = "sha256-4qLi6MplXaIT8+Us3Yb9fTph74XntagBNzyS//4K5Fk=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -27,9 +29,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "braintree" ];
+ 
++  # Most integration tests require a running Braintree gateway.
+   enabledTestPaths = [
+-    "tests/"
+-    "tests/fixtures"
+     "tests/unit"
+     "tests/integration/test_credentials_parser.py"
+   ];
+@@ -40,4 +41,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
