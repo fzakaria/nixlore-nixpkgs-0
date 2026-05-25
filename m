@@ -1,19 +1,17 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2rayn: 7.19.4 -> 7.22.2, dotnet 8 -> 10
-Date: Mon, 25 May 2026 13:07:50 +0000
-Message-ID: <521553.r4356851981@nixpkgs.nixlore.dev>
-In-Reply-To: <521553@nixpkgs.nixlore.dev>
-References: <521553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
+Date: Mon, 25 May 2026 13:30:05 +0000
+Message-ID: <521460.c4534647435@nixpkgs.nixlore.dev>
+In-Reply-To: <521460@nixpkgs.nixlore.dev>
+References: <521460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521553#pullrequestreview-4356851981
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-4534647435
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I used the appimage instead of the source because when trying to package it from source (it's a yarn package) I kept running into issues of hashes being incorrect for a required dependancy, which at least to seem after digging through things seemed to be stemming from the yarn.lock file of the available source code and the dependancy it was fetching, in which it didnt seem that there was anything I personally would've been able to do about it without directly modifying the source code instead of fetching it, which wasn't feasible from what I understood.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+Do you still have the logs for that? We only want to use prebuilt binaries if really necessary.
