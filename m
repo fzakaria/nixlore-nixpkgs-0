@@ -1,42 +1,51 @@
-From: "Floatpane Bot" <us@floatpane.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matcha: 0.37.0 -> 0.39.0
-Date: Mon, 25 May 2026 13:59:18 +0000
-Message-ID: <524028.patch.54f3ec359aef@nixpkgs.nixlore.dev>
-In-Reply-To: <524028@nixpkgs.nixlore.dev>
-References: <524028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriametrics: 1.143.0 -> 1.144.0
+Date: Mon, 25 May 2026 13:59:25 +0000
+Message-ID: <524029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524028/commits/54f3ec359aefd0dad0c1b0fe518eed768eb82356
-X-GitHub-Login: floatpanebot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524029
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matcha/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.144.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.143.0...v1.144.0
 
-diff --git a/pkgs/by-name/ma/matcha/package.nix b/pkgs/by-name/ma/matcha/package.nix
-index 061b117603d4..d80f609b697c 100644
---- a/pkgs/by-name/ma/matcha/package.nix
-+++ b/pkgs/by-name/ma/matcha/package.nix
-@@ -14,16 +14,16 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "matcha";
--  version = "0.37.0";
-+  version = "0.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "floatpane";
-     repo = "matcha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bvy7og6om+Mqn4J0GrtIx8VQQXUiy8Y7Kueyfj5FWWQ=";
-+    hash = "sha256-tS6c/Nn18Awu4y9fskFpefhdqEUOdmFQNlPyIwGu3wI=";
-   };
- 
--  vendorHash = "sha256-SH7zP5+3R82mMx9vHY8QbPUkLr29pwbIbiV55UUQu+M=";
-+  vendorHash = "sha256-rEH7GlsqqmpMVUkOn1f/iD3WgRCvd/1KZYoLOX3jNjY=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524029
+base-commit: 7b300c668c711bd03b2ac1c4408b04519bc8d494
