@@ -1,55 +1,50 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] python3Packages.vilfo-api-client: migrate to pyproject
-Date: Mon, 25 May 2026 15:41:39 +0000
-Message-ID: <524064.patch.99af96c1ad74@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] python3Packages.vilfo-api-client: modernize
+Date: Mon, 25 May 2026 15:41:40 +0000
+Message-ID: <524064.patch.35de9b07daa3@nixpkgs.nixlore.dev>
 In-Reply-To: <524064@nixpkgs.nixlore.dev>
 References: <524064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524064/commits/99af96c1ad745046105b6c203aa3df5edb4f9171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524064/commits/35de9b07daa38a40e7ffd03f224fb754df5ae5ed
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vilfo-api-client/default.nix            | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/vilfo-api-client/default.nix            | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/vilfo-api-client/default.nix b/pkgs/development/python-modules/vilfo-api-client/default.nix
-index e0cda56a9349..b72b48ab45c3 100644
+index b72b48ab45c3..509a592c4189 100644
 --- a/pkgs/development/python-modules/vilfo-api-client/default.nix
 +++ b/pkgs/development/python-modules/vilfo-api-client/default.nix
-@@ -8,12 +8,13 @@
-   semver,
-   pytestCheckHook,
-   responses,
-+  setuptools,
+@@ -11,7 +11,7 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "vilfo-api-client";
    version = "0.5.0";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "ManneW";
-@@ -22,6 +23,8 @@ buildPythonPackage rec {
+     repo = "vilfo-api-client-python";
+-    tag = version;
++    tag = finalAttrs.version;
      hash = "sha256-ZlmriBd+M+54ux/UNYa355mkz808/NxSz7IzmWouA0c=";
    };
  
-+  build-system = [ setuptools ];
-+
-   postPatch = ''
-     substituteInPlace setup.cfg \
-       --replace "get-mac" "getmac"
-@@ -29,7 +32,7 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ setuptools-scm ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     getmac
-     requests
-     semver
+@@ -48,7 +48,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Simple wrapper client for the Vilfo router API";
+     homepage = "https://github.com/ManneW/vilfo-api-client-python";
++    changelog = "https://github.com/ManneW/vilfo-api-client-python/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
