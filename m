@@ -1,56 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] aw-notify: fix Darwin build
-Date: Mon, 25 May 2026 19:01:16 +0000
-Message-ID: <524128.c4536545877@nixpkgs.nixlore.dev>
-In-Reply-To: <524128@nixpkgs.nixlore.dev>
-References: <524128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] shim-unsigned: fix build with binutils 2.46
+Date: Mon, 25 May 2026 19:02:15 +0000
+Message-ID: <524154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524128#issuecomment-4536545877
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524154
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #523050.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 524128`
-Commit: `61ea2bb237de6ed4ffd5b58900de2148f7f49665`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- activitywatch
-
-  :white_check_mark: 1 package built:
-
-- aw-notify
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- activitywatch
-
-  :white_check_mark: 1 package built:
-
-- aw-notify
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- aw-notify
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- aw-notify
+GitHub: https://github.com/NixOS/nixpkgs/pull/524154
+base-commit: aac45e7c5ddeaec1b30430ac38b7d13fe40a25b2
