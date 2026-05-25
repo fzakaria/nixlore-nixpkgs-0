@@ -1,52 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.116.02821 -> 1.121.03429
-Date: Mon, 25 May 2026 11:51:31 +0000
-Message-ID: <523979.patch.05d0eaa9cf54@nixpkgs.nixlore.dev>
-In-Reply-To: <523979@nixpkgs.nixlore.dev>
-References: <523979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylyrics: 0.3.21 -> 0.4.6
+Date: Mon, 25 May 2026 11:54:43 +0000
+Message-ID: <523964.r4356467170@nixpkgs.nixlore.dev>
+In-Reply-To: <523964@nixpkgs.nixlore.dev>
+References: <523964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523979/commits/05d0eaa9cf54f9f9c1cae56999a08ef68622f00c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523964#pullrequestreview-4356467170
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 0a1f4c0ab2b5..1eb119129897 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -27,12 +27,12 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-gscXPWqnQV9nd9XWbL5YkCdyxxnDDEY4WpFAgx5G7a0=";
--      x86_64-darwin = "sha256-H6sKVtQi++U7NvSkKWipjDDJQsTu0Zg3tp9kijL85eU=";
--      aarch64-linux = "sha256-09C5ER/nZBphWHZRRAf9o/hyB6qc2mqIuxOLNdlVSfU=";
--      aarch64-darwin = "sha256-utDPI80JCPcXTFvK65UR5CBlyb+EsocpHM0KWeojaUI=";
--      armv7l-linux = "sha256-voNvX40YWm7oYrgNAIhoRE/9zZlIq/MgaGVlumDUaz4=";
--      loongarch64-linux = "sha256-T7QGiIilEL2lR01yUZ70ubQ2XGgnL7NQ4xkt0MeDD3s=";
-+      x86_64-linux = "sha256-LJsGc11MH6zlcJNfSWjTWPn2Jp9dkjeBPQuCXH1woUM=";
-+      x86_64-darwin = "sha256-bC7AfH2eKmmsWIOHifNGKD/kVQCYyuMfU3SUil0DXkM=";
-+      aarch64-linux = "sha256-mT5dvw8GOZ0GnZaKRS/TAzQDEEYDOgcj6w6lNLy5kQ0=";
-+      aarch64-darwin = "sha256-c8K17XKpRG1ji2mUfoyg2+cRF+qc1KVMYVkaQoUIz7Y=";
-+      armv7l-linux = "sha256-91ZHhEUDVoDiRBLwMHVLhzKmb9gWcPBUsVRZVLhCA4M=";
-+      loongarch64-linux = "sha256-7iUdsIyJkIi40Xn+/PWdCVgahQxbZtiMw0QLMisN+sg=";
-     }
-     .${system} or throwSystem;
- 
-@@ -43,8 +43,8 @@ buildVscode rec {
- 
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.116.02821";
--  vscodeVersion = "1.116.0";
-+  version = "1.121.03429";
-+  vscodeVersion = "1.121.0";
-   pname = "vscodium";
- 
-   executableName = "codium";
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
