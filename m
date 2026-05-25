@@ -1,51 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zod: move env variables into env
-Date: Mon, 25 May 2026 13:01:40 +0000
-Message-ID: <524007.patch.cffa0be3270f@nixpkgs.nixlore.dev>
-In-Reply-To: <524007@nixpkgs.nixlore.dev>
-References: <524007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] libcaca: apply patch for CVE-2026-42046
+Date: Mon, 25 May 2026 13:02:05 +0000
+Message-ID: <523999.merged.1779714125@nixpkgs.nixlore.dev>
+In-Reply-To: <523999@nixpkgs.nixlore.dev>
+References: <523999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524007/commits/cffa0be3270f0f090b7063dcc24ba4824834df81
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523999
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zod/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/zo/zod/package.nix b/pkgs/by-name/zo/zod/package.nix
-index 161bf682b19e..577a0804e424 100644
---- a/pkgs/by-name/zo/zod/package.nix
-+++ b/pkgs/by-name/zo/zod/package.nix
-@@ -39,7 +39,9 @@ let
-     coreutils
-   ];
-   hardeningDisable = [ "format" ];
--  NIX_LDFLAGS = "-L${libmysqlclient}/lib/mysql";
-+  env = {
-+    NIX_LDFLAGS = "-L${libmysqlclient}/lib/mysql";
-+  };
-   zod_engine = stdenv.mkDerivation {
-     inherit
-       version
-@@ -48,7 +50,7 @@ let
-       nativeBuildInputs
-       buildInputs
-       hardeningDisable
--      NIX_LDFLAGS
-+      env
-       ;
-     pname = "zod-engine-engine";
-     enableParallelBuilding = true;
-@@ -67,7 +69,7 @@ let
-       nativeBuildInputs
-       buildInputs
-       hardeningDisable
--      NIX_LDFLAGS
-+      env
-       ;
-     pname = "zod-engine-map_editor";
-     enableParallelBuilding = true;
+Merged into staging-25.11 as 1b6f0c5288b37d63b3151aa41d19eefb1c14def3.
