@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] [Backport staging-25.11] imagemagick: 7.1.2-19 -> 7.1.2-21 (#513756)
-Date: Mon, 25 May 2026 13:20:37 +0000
-Message-ID: <524014.patch.78f8e67d6f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Merge staging-next-25.11 into staging-25.11
+Date: Mon, 25 May 2026 13:20:38 +0000
+Message-ID: <524014.patch.4d0d9109d928@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/78f8e67d6f1dba6249118ca0ebd7d50c42be04fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/4d0d9109d928310622a1b37a49639b3fbce350ba
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 78f8e67d6f1dba6249118ca0ebd7d50c42be04fc is a merge and has no patch of its own.]
+[nixlore: commit 4d0d9109d928310622a1b37a49639b3fbce350ba is a merge and has no patch of its own.]
