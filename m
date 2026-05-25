@@ -1,49 +1,59 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lufus: cleanup
-Date: Mon, 25 May 2026 19:41:02 +0000
-Message-ID: <524163.patch.891868a7c335@nixpkgs.nixlore.dev>
-In-Reply-To: <524163@nixpkgs.nixlore.dev>
-References: <524163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.veryprettytable: migrate to pyproject
+Date: Mon, 25 May 2026 19:42:01 +0000
+Message-ID: <524161.c4536778220@nixpkgs.nixlore.dev>
+In-Reply-To: <524161@nixpkgs.nixlore.dev>
+References: <524161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524163/commits/891868a7c33520d7d7da6f3bf92e8b607ad00d51
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524161#issuecomment-4536778220
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lufus/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lufus/package.nix b/pkgs/by-name/lu/lufus/package.nix
-index 5bb509796517..8b7cf99feeef 100644
---- a/pkgs/by-name/lu/lufus/package.nix
-+++ b/pkgs/by-name/lu/lufus/package.nix
-@@ -14,7 +14,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
-     owner = "Hogjects";
-     repo = "Lufus";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-3i0CnhGvLTXutz8CQoH5q4PwZ23lAwnUo8H5TRJx+KE=";
-+    hash = "sha256-3i0CnhGvLTXutz8CQoH5q4PwZ23lAwnUo8H5TRJx+KE=";
-   };
- 
-   propagatedBuildInputs = with python313Packages; [
-@@ -45,8 +45,6 @@ python313Packages.buildPythonApplication (finalAttrs: {
-       --prefix PYTHONPATH : "$out/${python313Packages.python.sitePackages}:${python313Packages.makePythonPath finalAttrs.propagatedBuildInputs}"
- 
-     install -Dm644 src/lufus/gui/assets/lufus.png -t $out/share/icons/hicolor/64x64/apps
--
--    copyDesktopItems
-   '';
- 
-   desktopItems = [
-@@ -64,7 +62,7 @@ python313Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   meta = {
--    description = "A rufus clone written in py and designed to work with linux";
-+    description = "Rufus clone written in py and designed to work with linux";
-     homepage = "https://github.com/Hogjects/Lufus";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ Simon-Weij ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524161`
+Commit: [`0bfaeeec170446a2d93f0d833c08a3baf31c798c`](https://github.com/NixOS/nixpkgs/commit/0bfaeeec170446a2d93f0d833c08a3baf31c798c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bfaeeec170446a2d93f0d833c08a3baf31c798c..pull/524161/head))
+Merge: [`00f2c7f52cf4be5b3c98f4220d64dd9128dbe454`](https://github.com/NixOS/nixpkgs/commit/00f2c7f52cf4be5b3c98f4220d64dd9128dbe454)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/26416829685
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- pirate-get
+- python313Packages.veryprettytable
+- python314Packages.veryprettytable
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- pirate-get
+- python313Packages.veryprettytable
+- python314Packages.veryprettytable
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- pirate-get
+- python313Packages.veryprettytable
+- python314Packages.veryprettytable
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- pirate-get
+- python313Packages.veryprettytable
+- python314Packages.veryprettytable
