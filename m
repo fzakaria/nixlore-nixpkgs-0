@@ -1,19 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
-Date: Mon, 25 May 2026 13:39:47 +0000
-Message-ID: <523729.r4357021015@nixpkgs.nixlore.dev>
-In-Reply-To: <523729@nixpkgs.nixlore.dev>
-References: <523729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: hide `x42-plugins` behind `isx86`
+Date: Mon, 25 May 2026 13:40:15 +0000
+Message-ID: <523664.merged.1779716415@nixpkgs.nixlore.dev>
+In-Reply-To: <523664@nixpkgs.nixlore.dev>
+References: <523664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#pullrequestreview-4357021015
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523664
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, I'd probably squash to two or one commit, but it doesn't matter much.
-
-Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
+Merged into master as a7ba5c04356e46c407f0ddd490412fb0b074fe1c.
