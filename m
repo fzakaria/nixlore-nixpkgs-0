@@ -1,19 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: mark insecure
-Date: Mon, 25 May 2026 12:31:05 +0000
-Message-ID: <523800.c4534268422@nixpkgs.nixlore.dev>
-In-Reply-To: <523800@nixpkgs.nixlore.dev>
-References: <523800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
+Date: Mon, 25 May 2026 13:05:20 +0000
+Message-ID: <523729.rc3298304488@nixpkgs.nixlore.dev>
+In-Reply-To: <523729.rc3297306010@nixpkgs.nixlore.dev>
+References: <523729@nixpkgs.nixlore.dev> <523729.rc3297306010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523800#issuecomment-4534268422
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#discussion_r3298304488
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > this seems to be more complicated than I initially thought
-> 
-> Why is that?
+> diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+> @@ -32,6 +32,16 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
+>    )
+>    ```
+>  
+> +- To exclude a package from a collection, use a dummy package as below
 
-I would assume that the package builds, but fails at runtime based on the complications the others had.
+Yes, 'empty override' sounds good!
