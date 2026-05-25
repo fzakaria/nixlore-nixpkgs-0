@@ -1,80 +1,52 @@
-From: "cyclopentane" <cyclopentane@aidoskyneen.eu>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {libqalculate, qalculate-gtk, qalculate-qt}: 5.10.0 -> 5.11.0
-Date: Mon, 25 May 2026 16:36:09 +0000
-Message-ID: <524093.patch.80f24e6e712e@nixpkgs.nixlore.dev>
-In-Reply-To: <524093@nixpkgs.nixlore.dev>
-References: <524093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] java-properties: move env variable into env for structuredAttrs
+Date: Mon, 25 May 2026 16:37:58 +0000
+Message-ID: <524094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524093/commits/80f24e6e712eb829a3e4ef9c2366c0c9cd494fa0
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524094
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libqalculate/package.nix  | 4 ++--
- pkgs/by-name/qa/qalculate-gtk/package.nix | 4 ++--
- pkgs/by-name/qa/qalculate-qt/package.nix  | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+Found via: https://gist.github.com/Sigmanificient/8b8858dc06a7a2efa6876a0d5cb127e8
 
-diff --git a/pkgs/by-name/li/libqalculate/package.nix b/pkgs/by-name/li/libqalculate/package.nix
-index 323bb2243bd4..d4618b54cecb 100644
---- a/pkgs/by-name/li/libqalculate/package.nix
-+++ b/pkgs/by-name/li/libqalculate/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libqalculate";
--  version = "5.10.0";
-+  version = "5.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "libqalculate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s5K0VPpfx0/3lGgEKJDFXdPelidpqVTNpsDolEAmKvM=";
-+    hash = "sha256-lwA2faLYUb02FL9lOX+vuv/8pfKbkHWRlS1VnrV+sk4=";
-   };
- 
-   outputs = [
-diff --git a/pkgs/by-name/qa/qalculate-gtk/package.nix b/pkgs/by-name/qa/qalculate-gtk/package.nix
-index cbbe1ae1cfd8..c262b767ce07 100644
---- a/pkgs/by-name/qa/qalculate-gtk/package.nix
-+++ b/pkgs/by-name/qa/qalculate-gtk/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qalculate-gtk";
--  version = "5.10.0";
-+  version = "5.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-gtk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JZfolSRLRLtv529f25lEPYOlz+y+EdRqKA0Y5d1dK3s=";
-+    hash = "sha256-EVDbpE/T5EvKK/fTNSDbMFMQR+uamiXo7yjv9Se09w4=";
-   };
- 
-   hardeningDisable = [ "format" ];
-diff --git a/pkgs/by-name/qa/qalculate-qt/package.nix b/pkgs/by-name/qa/qalculate-qt/package.nix
-index 7297a744ac99..82cb820f2394 100644
---- a/pkgs/by-name/qa/qalculate-qt/package.nix
-+++ b/pkgs/by-name/qa/qalculate-qt/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qalculate-qt";
--  version = "5.10.0";
-+  version = "5.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-qt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OxcwEydEerYhFnJAeXbGW6SpjdEIAi7UOQu8958qQFs=";
-+    hash = "sha256-5u/YA5/k7JQclIqJUKvzGEenEhndo52m23XlFjkhw78=";
-   };
- 
-   nativeBuildInputs = with qt6; [
+- https://github.com/NixOS/nixpkgs/issues/205690
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524094
+base-commit: a4e562a258210e19e0923d7c6bc0be68c3efae20
