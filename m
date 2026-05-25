@@ -1,64 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fauxmight" <fauxmight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pacemaker: enable strictDeps, add versionCheckHook, add manpages
-Date: Sun, 24 May 2026 22:30:51 +0000
-Message-ID: <509354.c4530292173@nixpkgs.nixlore.dev>
-In-Reply-To: <509354@nixpkgs.nixlore.dev>
-References: <509354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webull-desktop: 8.9.0 -> 9.3.0
+Date: Mon, 25 May 2026 02:46:34 +0000
+Message-ID: <509428.rc3295832064@nixpkgs.nixlore.dev>
+In-Reply-To: <509428.rc3209287486@nixpkgs.nixlore.dev>
+References: <509428@nixpkgs.nixlore.dev> <509428.rc3209287486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509354#issuecomment-4530292173
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509428#discussion_r3295832064
+X-GitHub-Login: fauxmight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
+> @@ -38,17 +43,60 @@ stdenv.mkDerivation (finalAttrs: {
+>    buildInputs = [
+>      stdenv.cc.cc.lib
+>      alsa-lib
+> +    curl # libsentry.so requires SONAME libcurl.so.4 with the "CURL_OPENSSL_4" symbol
+> +
+> +    # ... but libwbhttpsclient.so requires SONAME libcurl-gnutls.so.4 with the "CURL_GNUTLS_3" symbol
+> +    (curlWithGnuTls.overrideAttrs (previousAttrs: rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yes, unfortunately, the new 9.3 updated binary requires both at runtime.
 
-Command: `nixpkgs-review pr 509354`
-Commit: `6c5cff998a322bee516ac0336e9d0f2fb21d84d2`
+In Ubuntu (the intended distribution for the prepackaged .deb) this is not as complicated an issue: Debian/Ubuntu continue to independently maintain their own weird libcurl with the CURL_GNUTLS_3 symbol, but in NixOS, this becomes a non-trivial matter.
 
----
-### `x86_64-linux`
+If this is a hard deal-breaker in `nixpkgs`, I do understand and will simply remove the package.
 
-  :white_check_mark: 38 packages built:
-
-- appvm
-- collectd
-- diffoscope
-- drbd
-- fdroidserver
-- field-monitor
-- gnome-boxes
-- kraft
-- libguestfs (python313Packages.guestfs)
-- librenms
-- libvirt
-- libvirt-dbus
-- libvirt-glib
-- libvmi
-- mgmt
-- minikube
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- ocf-resource-agents
-- pacemaker
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- podman-bootc
-- prometheus-libvirt-exporter
-- python313Packages.libvirt
-- xen (python313Packages.xen)
-- python314Packages.guestfs
-- python314Packages.libvirt
-- python314Packages.xen
-- qemu_xen
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_3_3.ruby-libvirt
-- rubyPackages_4_0.ruby-libvirt
-- vagrant
-- virt-manager
-- virt-top
-- virt-v2v
-- virt-viewer
-- virtnbdbackup
-- xen-guest-agent
+If you see a different way around the matter, I am willing to learn.
