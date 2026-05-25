@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbear: 2025.89 -> 2026.91
-Date: Mon, 25 May 2026 19:21:40 +0000
-Message-ID: <516095.c4536653335@nixpkgs.nixlore.dev>
-In-Reply-To: <516095@nixpkgs.nixlore.dev>
-References: <516095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: remove development only tool from bin
+Date: Mon, 25 May 2026 21:01:43 +0000
+Message-ID: <516377.merged.1779742903@nixpkgs.nixlore.dev>
+In-Reply-To: <516377@nixpkgs.nixlore.dev>
+References: <516377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516095#issuecomment-4536653335
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516377
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3035
+Merged into master as a6209e3d627170b4b855d96bb9f4a97f5ea14418.
