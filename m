@@ -1,42 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trdsql: 1.1.0 -> 1.2.1
-Date: Mon, 25 May 2026 06:46:52 +0000
-Message-ID: <523903.patch.d90442e08803@nixpkgs.nixlore.dev>
-In-Reply-To: <523903@nixpkgs.nixlore.dev>
-References: <523903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygreat: 2024.0.5 -> 2026.0.0
+Date: Mon, 25 May 2026 06:53:04 +0000
+Message-ID: <523899.c4532191254@nixpkgs.nixlore.dev>
+In-Reply-To: <523899@nixpkgs.nixlore.dev>
+References: <523899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523903/commits/d90442e08803cf5c0f95ed71d1ab11708c9db84d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523899#issuecomment-4532191254
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trdsql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/trdsql/package.nix b/pkgs/by-name/tr/trdsql/package.nix
-index 276e93053dcc..ea3159b87ffb 100644
---- a/pkgs/by-name/tr/trdsql/package.nix
-+++ b/pkgs/by-name/tr/trdsql/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "trdsql";
--  version = "1.1.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "noborus";
-     repo = "trdsql";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MkjQAOIXnydEmOFnnYrvE2TF2I0GqSrSRUAjd+/hHwc=";
-+    hash = "sha256-gcEzOgoVhXJ5PqgQ9sV6dGiQlhk4cCpcPBBAKPoyNKg=";
-   };
- 
--  vendorHash = "sha256-PoIa58vdDPYGL9mjEeudRYqPfvvr3W+fX5c+NgRIoLg=";
-+  vendorHash = "sha256-1s2fQue0mLhJ9dKILrERa21Ut05/zVCwL2txZlqcCqE=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523899`
+Commit: `e04b73aa6a7a2e8c634ee2b2a3bb6d75c651d001`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- cynthion (python313Packages.cynthion)
+- cynthion.dist (python313Packages.cynthion.dist)
+- python313Packages.pygreat
+- python313Packages.pygreat.dist
+- python314Packages.cynthion
+- python314Packages.cynthion.dist
+- python314Packages.pygreat
+- python314Packages.pygreat.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- cynthion (python313Packages.cynthion)
+- cynthion.dist (python313Packages.cynthion.dist)
+- python313Packages.pygreat
+- python313Packages.pygreat.dist
+- python314Packages.cynthion
+- python314Packages.cynthion.dist
+- python314Packages.pygreat
+- python314Packages.pygreat.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pygreat
+- python313Packages.pygreat.dist
+- python314Packages.pygreat
+- python314Packages.pygreat.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- cynthion (python313Packages.cynthion)
+- cynthion.dist (python313Packages.cynthion.dist)
+- python313Packages.pygreat
+- python313Packages.pygreat.dist
+- python314Packages.cynthion
+- python314Packages.cynthion.dist
+- python314Packages.pygreat
+- python314Packages.pygreat.dist
