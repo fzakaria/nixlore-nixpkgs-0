@@ -1,29 +1,29 @@
 From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.nbpreview and dependencies: init
-Date: Mon, 25 May 2026 15:50:05 +0000
-Message-ID: <523294.rc3299008957@nixpkgs.nixlore.dev>
-In-Reply-To: <523294.patch.bcdb39780253@nixpkgs.nixlore.dev>
-References: <523294@nixpkgs.nixlore.dev> <523294.patch.bcdb39780253@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 15:50:46 +0000
+Message-ID: <523294.rc3299011595@nixpkgs.nixlore.dev>
+In-Reply-To: <523294.patch.0040618e37aa@nixpkgs.nixlore.dev>
+References: <523294@nixpkgs.nixlore.dev> <523294.patch.0040618e37aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523294#discussion_r3299008957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523294#discussion_r3299011595
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/picharsso/default.nix b/pkgs/development/python-modules/picharsso/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/python-modules/sty/default.nix b/pkgs/development/python-modules/sty/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
 > +buildPythonPackage rec {
-> +  pname = "picharsso";
-> +  version = "2.0.1";
+> +  pname = "sty";
+> +  version = "1.0.6";
 > +  pyproject = true;
 > +
 > +  src = fetchPypi {
 > +    inherit pname version;
-> +    hash = "sha256-602LGh/mknh00CNi7rJDb4a/m0/uAswKx2not2HBJ28="; # TODO: replace
+> +    hash = "sha256-1D7Lcbe60LVtYiyyGdC+MDwW/LQUO4TRRl3tIuKbqgA="; # TODO: replace
 
 ```suggestion
-    hash = "sha256-602LGh/mknh00CNi7rJDb4a/m0/uAswKx2not2HBJ28=";
+    hash = "sha256-1D7Lcbe60LVtYiyyGdC+MDwW/LQUO4TRRl3tIuKbqgA=";
 ```
