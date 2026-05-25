@@ -1,25 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl{,Minimal}: patch shebang of wcurl script with host runtimeShell
-Date: Mon, 25 May 2026 03:58:50 +0000
-Message-ID: <493004.c4531365396@nixpkgs.nixlore.dev>
-In-Reply-To: <493004@nixpkgs.nixlore.dev>
-References: <493004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/guix: refactor substituters options
+Date: Mon, 25 May 2026 08:48:04 +0000
+Message-ID: <492722.rc3297077131@nixpkgs.nixlore.dev>
+In-Reply-To: <492722.patch.6bb01e9a0cae@nixpkgs.nixlore.dev>
+References: <492722@nixpkgs.nixlore.dev> <492722.patch.6bb01e9a0cae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493004#issuecomment-4531365396
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#discussion_r3297077131
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow thanks for checking that @artemist :). I 
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -16,7 +16,14 @@
+> [...]
+> +- `programs.pqos-wrapper` module has been deleted
+> +  as the corresponding package has been dropped from nixpkgs.
+> +
+> +- `programs.benchexec.enable = true`
+> +  no longer sets `programs.pqos-wrapper.enable = true`
+> +  as the corresponding module has been deleted.
+> +
+> +- Default substituter URLs and keys for Guix (`services.guix.substituters.urls` and `services.guix.authorizedKeys` respectively) are now set in the module's config, making them of the same priority as user-defined values, and accessing `options.services.guix.substituters.urls.default` is no longer necessary.
 
-> but it does not seem to work for me,
+```suggestion
+- Default substituter URLs and keys for Guix (`services.guix.substituters.urls` and `services.guix.authorizedKeys` respectively) are now set in the module's config, making them of the same priority as user-defined values, and accessing things like `options.services.guix.substituters.urls.default` is no longer necessary.
+```
 
-What exactly happens there? Does it simply skips patching the shebang and keeps the build platforms shebang there?
-
-> We also can't unconditionally add `bash` to `buildInputs` since that would cause an infinite loop.
-
-Are you saying that specifically for curl this won't work? Or for the general solution suggested in https://github.com/NixOS/nixpkgs/pull/481311 ? If we are focusing on `curl` only, then I believe we can use `lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform)`.
-
-I was thinking of another idea for the general case: Add a fixup hook in cross compilation that will check if there are build platform dependencies in the host's `''${!outputBin}/bin` (this should also take into account the rare case where buildPlatform == targetPlatform). What do you think?
+Or you can mention `options.services.guix.substituters.authorizedKeys.default` directly.
