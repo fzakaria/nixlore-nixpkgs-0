@@ -1,49 +1,45 @@
-From: "Morgan Jones" <me@numin.it>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] openssh_gssapi: 10.2p1 -> 10.3p1
-Date: Mon, 25 May 2026 13:20:31 +0000
-Message-ID: <524014.patch.eacbc39040f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] expat: 2.7.5 -> 2.8.0
+Date: Mon, 25 May 2026 13:20:32 +0000
+Message-ID: <524014.patch.4bdfb5318700@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/eacbc39040f33ca49b40abc26ed0c1fe66c85a25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/4bdfb5318700082ab6a08e97e2383d9ae1e8b35b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52b76ad35e1aa02a88c7dae82ac6d74f6c86da3f)
----
- pkgs/tools/networking/openssh/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/libexpat/libexpat/blob/R_2_8_0/expat/Changes
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 35ece9ce7396..aeaaf85ac148 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -82,12 +82,12 @@ in
+Fixes CVE-2026-41080.
+
+(cherry picked from commit c5086c36e4aa0489df1a0fbbc8d28ba9c168cc42)
+---
+ pkgs/by-name/ex/expat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
+index a8c982f87805..cf55e71a2037 100644
+--- a/pkgs/by-name/ex/expat/package.nix
++++ b/pkgs/by-name/ex/expat/package.nix
+@@ -18,7 +18,7 @@
+ # files.
  
-   openssh_gssapi = common rec {
-     pname = "openssh-with-gssapi";
--    version = "10.2p1";
-+    version = "10.3p1";
-     extraDesc = " with GSSAPI support";
+ let
+-  version = "2.7.5";
++  version = "2.8.0";
+   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     url =
+       with finalAttrs;
+       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
+-    hash = "sha256-EDLf70/xf3BGSCfaooNpsg9lhNEIvDbxerFnbh7dL5E=";
++    hash = "sha256-o3v64KqXdb2FIevYXcRW1Ibw/zETj2yR/ZAupzJiRUI=";
+   };
  
-     src = fetchurl {
-       url = urlFor version;
--      hash = "sha256-zMQsBBmTeVkmP6Hb0W2vwYxWuYTANWLSk3zlamD3mLI=";
-+      hash = "sha256-VmgqNruS3PS08Bb9jsjnQFm3mo3iXBXWcNcx59GORfQ=";
-     };
- 
-     extraPatches = [
-@@ -95,8 +95,8 @@ in
- 
-       (fetchpatch {
-         name = "openssh-gssapi.patch";
--        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%2510.2p1-6/debian/patches/gssapi.patch";
--        hash = "sha256-mYrJJrE6l0r/VYLWlOTGkKLzj9Dj4wOLgJyW/NLGaeo=";
-+        url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%2510.3p1-1/debian/patches/gssapi.patch";
-+        hash = "sha256-gs5Vw4f/TDxmme1DbrtgwvWcPGGmYIWE/A4JWa551zA=";
-       })
-     ];
- 
+   strictDeps = true;
