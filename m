@@ -1,31 +1,50 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playwright: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 16:08:32 +0000
-Message-ID: <524082.patch.3ef130420a95@nixpkgs.nixlore.dev>
-In-Reply-To: <524082@nixpkgs.nixlore.dev>
-References: <524082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyfuse3: Fix cross-compilation
+Date: Mon, 25 May 2026 16:10:28 +0000
+Message-ID: <524083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524082/commits/3ef130420a9599ab9d6ec1d58b74d9a05fa84386
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524083
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/playwright/driver.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+adding patch, otherwise cross-compilation, for example for riscv, will fail because the pkg-config name here will be different
 
-diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
-index 7c0444c5f31b..b850961b161d 100644
---- a/pkgs/development/web/playwright/driver.nix
-+++ b/pkgs/development/web/playwright/driver.nix
-@@ -91,7 +91,7 @@ let
-       jq
-     ];
- 
--    ELECTRON_SKIP_BINARY_DOWNLOAD = true;
-+    env.ELECTRON_SKIP_BINARY_DOWNLOAD = true;
- 
-     postPatch = ''
-       sed -i '/\/\/ Update test runner./,/^\s*$/{d}' utils/build/build.js
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524083
+base-commit: 192dbe091806af2340a8940caf6a66edc04a497e
