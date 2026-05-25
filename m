@@ -1,31 +1,32 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 15:55:41 +0000
-Message-ID: <524071.patch.1e5eab6c27b3@nixpkgs.nixlore.dev>
-In-Reply-To: <524071@nixpkgs.nixlore.dev>
-References: <524071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fuse: add umount.fuse helper script
+Date: Mon, 25 May 2026 15:56:42 +0000
+Message-ID: <524072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524071/commits/1e5eab6c27b347c352820586fe64e2c0d15852ba
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524072
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/icamerasrc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+fixes #523343
 
-diff --git a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-index 35801332a7da..14a7a877828b 100644
---- a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-+++ b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation {
-     apple-sdk_gstreamer
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
-+  env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error"
-     # gstcameradeinterlace.cpp:55:10: fatal error: gst/video/video.h: No such file or directory
-     "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0"
+The umount syscall needs root privileges to work,
+even for fuse and user mounts. This privilege is
+usually granted throught the SUID bit on the
+umount binary.
+
+In the case of NixOS, systemd calls the umount
+binary directly from the nix store which doesn't
+have the SUID bit (contrary to the one from the system environment in `/run/wrappers/bin/`).
+
+This means systemd user mount units fail to desactivate.
+
+Fortunatly, umount tries to call `umount helpers` which allows us to then call `/run/wrappers/bin/fusermount3` which has the SUID bit.
+
+This won't help with systemd user mount unit referencing fstab user mounts as those would still require a SUID enabled `umount` like regular distros.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524072
+base-commit: 6a5edd36608e9a9856723657c5da6ae159db8e25
