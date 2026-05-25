@@ -1,26 +1,23 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/92] vimPlugins.{BufOnly-vim, caw-vim, colorizer, Colour-Sampler-Pack, ...}: override license
-Date: Mon, 25 May 2026 16:35:30 +0000
-Message-ID: <522003.c4535744869@nixpkgs.nixlore.dev>
-In-Reply-To: <522003@nixpkgs.nixlore.dev>
-References: <522003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-diceware: 0.5.8 -> 0.5.10
+Date: Mon, 25 May 2026 16:36:12 +0000
+Message-ID: <522029.r4357885809@nixpkgs.nixlore.dev>
+In-Reply-To: <522029@nixpkgs.nixlore.dev>
+References: <522029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003#issuecomment-4535744869
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522029#pullrequestreview-4357885809
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The CI failure is not a flake. I can consistently reproduce it.
-> Please have a look at it @tomasriveral .
+Approved.
 
-Yeah, it's an error that doesn't go away. I can't grasp what's wrong and everyone trying to help me neither can.
+diff: https://codeberg.org/kakafarm/rusty-diceware/compare/diceware-v0.5.8...53975f17f5
 
-The only hint I have, is that the CI failure appeared when I added multi-licenses plugins and that vim-extradite is the first one (by commit and alphabetically [I think, though not sure]) to do so.
-However, there are already plugins that have multiple licenses in overrides.nix
-For example, see [augment-vim](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/overrides.nix#L260)
+Confirmed that with [`53975f17f5`](https://gitlab.com/yuvallanger/rusty-diceware/-/commit/53975f17f5f575720d724035bd715dd2dd75986d) codeberg is the new official repository. Package works (I would have been surprised if it didn't). LGTM.
 
-I will continue to investigate this issue later or tomorrow. Probably I will remove the vim-extradite commit to see if it's an issue with it or with multi-license plugins.
+I think it would also be fine calling the version just `0.5.10` as we are referencing the commit where the version in `Cargo.toml` was changed. The version is just not officially tagged.
 
-Thanks for your input.
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
