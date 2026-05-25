@@ -1,74 +1,75 @@
 From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.sonic-client: init at 1.0.0
-Date: Mon, 25 May 2026 02:49:24 +0000
-Message-ID: <523852.patch.8c099c904e39@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.uuid7: init at 0.1.0
+Date: Mon, 25 May 2026 02:49:25 +0000
+Message-ID: <523852.patch.5ac7566af079@nixpkgs.nixlore.dev>
 In-Reply-To: <523852@nixpkgs.nixlore.dev>
 References: <523852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523852/commits/8c099c904e39a3deb3f60b531392c4381754d1b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523852/commits/5ac7566af07959f4daaa9711929083f8a5399b67
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pyrox <pyrox@pyrox.dev>
 ---
- .../python-modules/sonic-client/default.nix   | 34 +++++++++++++++++++
+ .../python-modules/uuid7/default.nix          | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/sonic-client/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uuid7/default.nix
 
-diff --git a/pkgs/development/python-modules/sonic-client/default.nix b/pkgs/development/python-modules/sonic-client/default.nix
+diff --git a/pkgs/development/python-modules/uuid7/default.nix b/pkgs/development/python-modules/uuid7/default.nix
 new file mode 100644
-index 000000000000..c6074fc55b3a
+index 000000000000..288ef9f82b5d
 --- /dev/null
-+++ b/pkgs/development/python-modules/sonic-client/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/uuid7/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "sonic-client";
-+  version = "1.0.0";
++  pname = "uuid7";
++  version = "0.1.0";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "sonic-client";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-/jJMc1RnBIjthIR/amcn08tfs2dcubYTltz1cg5aymY=";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-jFeqMu50VtPMaMlcRTC8VxZG3vrAGJXPxzVFRJiUpjw=";
 +  };
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
-+  # No tests shipped in the PyPI sdist
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
-+  pythonImportsCheck = [ "sonic" ];
++  pythonImportsCheck = [ "uuid_extensions" ];
 +
 +  meta = {
-+    description = "Python client for sonic search backend";
-+    homepage = "https://github.com/xmonader/python-sonic-client";
-+    license = lib.licenses.bsd3;
++    changelog = "https://github.com/stevesimmons/uuid7/blob/main/HISTORY.rst";
++    description = "UUID versions 6, 7, 8 and more — backport for Python < 3.14 where uuid7 is not in stdlib";
++    homepage = "https://github.com/stevesimmons/uuid7";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ philocalyst ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34865296f4e5..284b3ef3e4da 100644
+index 284b3ef3e4da..646163926210 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19891,6 +19891,8 @@ self: super: with self; {
+@@ -22612,6 +22612,8 @@ self: super: with self; {
  
-   somweb = callPackage ../development/python-modules/somweb { };
+   uuid6 = callPackage ../development/python-modules/uuid6 { };
  
-+  sonic-client = callPackage ../development/python-modules/sonic-client { };
++  uuid7 = callPackage ../development/python-modules/uuid7 { };
 +
-   sonos-websocket = callPackage ../development/python-modules/sonos-websocket { };
+   uv = callPackage ../development/python-modules/uv { inherit (pkgs) uv; };
  
-   sopel = callPackage ../development/python-modules/sopel { };
+   uv-build = callPackage ../development/python-modules/uv-build { };
