@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] angie: 1.11.3 -> 1.11.5
-Date: Mon, 25 May 2026 01:14:59 +0000
-Message-ID: <503732.c4530813732@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 01:15:08 +0000
+Message-ID: <503732.c4530814835@nixpkgs.nixlore.dev>
 In-Reply-To: <503732@nixpkgs.nixlore.dev>
 References: <503732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503732#issuecomment-4530813732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503732#issuecomment-4530814835
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
