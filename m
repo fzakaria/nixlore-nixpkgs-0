@@ -1,46 +1,63 @@
-From: "lulu-berlin" <lulu-berlin@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?obsidian_(nixpkgs)_1.12.7:_internal_PDF_viewer_fails_to_load_PD?= =?utf-8?q?Fs_(app://_CORS_errors)_=E2=80=94_upstream_AppImage_works?=
-Date: Mon, 25 May 2026 02:34:49 +0000
-Message-ID: <523846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] warzone2100: add Darwin app bundle support
+Date: Mon, 25 May 2026 02:35:15 +0000
+Message-ID: <523847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523846
-X-GitHub-Login: lulu-berlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523847
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package / system
-- Package: nixpkgs obsidian 1.12.7
-- Nix store path: /nix/store/1qkzznz9xv4r7ish7avv3kbnlfy7p1mp-obsidian-1.12.7
-- OS: NixOS (tested with nixpkgs-unstable)
+## Things done
+- Got warzone working for Darwin!
+- Switched to from source building
+- Using the github remote
+- Replaced the which calls with a wrap program (Don't even know if this is needed because it's not activated on Darwin and all is swell?)
+- Working app bundle !
+- Changelog improvements
 
-Problem
-Obsidian installed from nixpkgs fails to render PDFs in the internal viewer. The renderer attempts to fetch PDFs via app:// URLs which are blocked, causing PDF.js to throw "Unexpected server response (0)". The upstream AppImage (Obsidian-1.12.7.AppImage) renders the same PDFs correctly on the same machine.
+Also!
+```console
+(°◡◦)⊃━━ (./warzone2100 --version| complete ).exit_code
+0
+```
+I do think the version check wouldn't pass anymore because it does give a 0 exit code these days.
 
-Reproduction steps
-1. Install Obsidian from nixpkgs (version in /nix/store above).
-2. Launch Obsidian and open a vault containing PDFs.
-3. Attempt to open a PDF in the internal viewer.
+@fgaz Thoughts?
 
-Observed behavior / logs
-Renderer console shows errors like:
-Access to XMLHttpRequest at 'app://c64ff0945463755dc74711dc4ed8195463ee/.../SomeFile.pdf?...' from origin 'app://obsidian.md' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-extension, chrome-untrusted, data, http, https.
-Failed to load resource: net::ERR_FAILED
-pdf.pdfjs-unexpected-response-error
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-PDF.js v5.3.34 (build: cc1e2a3e0)
-Message: Unexpected server response (0) while retrieving PDF "app://.../SomeFile.pdf"
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Main process log when launching nixpkgs binary (excerpt):
-2026-05-25 02:23:26 Loaded main app package /nix/store/.../share/obsidian/obsidian.asar
-2026-05-25 02:23:27 Checking for update using Github
-2026-05-25 02:23:27 App is up to date.
-
-Additional info
-- Upstream AppImage Obsidian-1.12.7.AppImage was tested on the same machine and opens PDFs correctly.
-- Nix store path above identifies the exact package tested.
-- If maintainers need more logs, I can provide full developer console output when opening a PDF with the nixpkgs build or output from launching the nix store binary with --no-sandbox and --remote-debugging-port.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/523846
+GitHub: https://github.com/NixOS/nixpkgs/pull/523847
+base-commit: 7694c4f6b8537d50062ff36c21ef36de3c9322d7
