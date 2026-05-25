@@ -1,15 +1,25 @@
-From: "makuru-org" <makuru-org@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 10.0.2 -> 10.0.3
-Date: Sun, 24 May 2026 21:56:06 +0000
-Message-ID: <521752.c4530071116@nixpkgs.nixlore.dev>
-In-Reply-To: <521752@nixpkgs.nixlore.dev>
-References: <521752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libaom: 3.12.1 -> 3.15.0
+Date: Mon, 25 May 2026 03:22:00 +0000
+Message-ID: <521697.rc3295899184@nixpkgs.nixlore.dev>
+In-Reply-To: <521697.patch.99db7938f54a@nixpkgs.nixlore.dev>
+References: <521697@nixpkgs.nixlore.dev> <521697.patch.99db7938f54a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521752#issuecomment-4530071116
-X-GitHub-Login: makuru-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521697#discussion_r3295899184
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay
+> diff --git a/pkgs/by-name/li/libaom/package.nix b/pkgs/by-name/li/libaom/package.nix
+> @@ -23,11 +23,11 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "libaom";
+> -  version = "3.12.1";
+> +  version = "3.14.0";
+
+```suggestion
+  version = "3.14.1";
+```
