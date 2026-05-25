@@ -1,48 +1,29 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q2repro: init at 0-unstable-2026-09-27
-Date: Mon, 25 May 2026 20:50:56 +0000
-Message-ID: <523993.c4537154848@nixpkgs.nixlore.dev>
-In-Reply-To: <523993@nixpkgs.nixlore.dev>
-References: <523993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcp: 0.31.0 -> 0.32.0
+Date: Mon, 25 May 2026 20:52:19 +0000
+Message-ID: <523900.c4537160624@nixpkgs.nixlore.dev>
+In-Reply-To: <523900@nixpkgs.nixlore.dev>
+References: <523900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523993#issuecomment-4537154848
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523900#issuecomment-4537160624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@wykurz wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: wykurz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wykurz is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 523993`
-Commit: `954ff518855fd31092d16190275599f2dfb07a26`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- q2repro
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- q2repro
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- q2repro
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- q2repro
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
