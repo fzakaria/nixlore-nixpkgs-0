@@ -1,31 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.amqp: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 16:00:08 +0000
-Message-ID: <524075.patch.73c55047b4d8@nixpkgs.nixlore.dev>
-In-Reply-To: <524075@nixpkgs.nixlore.dev>
-References: <524075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antigravity-cli: fix binary name
+Date: Mon, 25 May 2026 16:01:27 +0000
+Message-ID: <524076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524075/commits/73c55047b4d8f18d7f7b68d33fadc9d15e2a6077
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524076
+X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/amqp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+antigravity-cli called the mainProgram differently than what the upstream project expects
 
-diff --git a/pkgs/development/php-packages/amqp/default.nix b/pkgs/development/php-packages/amqp/default.nix
-index f5395bbefd6c..8b542ff2ff2a 100644
---- a/pkgs/development/php-packages/amqp/default.nix
-+++ b/pkgs/development/php-packages/amqp/default.nix
-@@ -21,7 +21,7 @@ buildPecl {
- 
-   buildInputs = [ rabbitmq-c ];
- 
--  AMQP_DIR = rabbitmq-c;
-+  env.AMQP_DIR = rabbitmq-c;
- 
-   meta = {
-     changelog = "https://github.com/php-amqp/php-amqp/releases/tag/v${version}";
+```
+> exit                                                                                                                                                                                                     
+                                                                                                                                                                                                           
+  I understand. Whenever you are ready to continue or start a new task, feel free to reach out. Have a great day!                                                                                          
+⡿ Generating...                                                                                                                                                                                                                                                                                                                                                                                 
+Resume: agy --conversation=d5d36a32-d82d-4993-bea2-a948b596569e (or -c)                                                                                                                                    
+                                                                              
+                                         
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524076
+base-commit: 9c1989d44a98a7d3290aed67092a7c5b9758ed00
