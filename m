@@ -1,41 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rune: 0.14.1 -> 0.14.2
-Date: Mon, 25 May 2026 16:38:30 +0000
-Message-ID: <524095.patch.a76d8acb1613@nixpkgs.nixlore.dev>
-In-Reply-To: <524095@nixpkgs.nixlore.dev>
-References: <524095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linkerd{,_edge}: migrate to by-name, modernize
+Date: Mon, 25 May 2026 16:39:32 +0000
+Message-ID: <524092.c4535764318@nixpkgs.nixlore.dev>
+In-Reply-To: <524092@nixpkgs.nixlore.dev>
+References: <524092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524095/commits/a76d8acb1613f102fb602b7dfeec050797e8c07b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524092#issuecomment-4535764318
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rune/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rune/package.nix b/pkgs/by-name/ru/rune/package.nix
-index 27e7dbd86679..5ba9af393c59 100644
---- a/pkgs/by-name/ru/rune/package.nix
-+++ b/pkgs/by-name/ru/rune/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rune";
--  version = "0.14.1";
-+  version = "0.14.2";
- 
-   src = fetchCrate {
-     pname = "rune-cli";
-     inherit (finalAttrs) version;
--    hash = "sha256-Y/iCH6hwYRhDnu+lPVcJd2YaK3c4YJbfp9VEP1/c1ic=";
-+    hash = "sha256-f/kpdDrLQLuKrOTV+AkxzbzBBLIW6j+RAERn5YIUSL4=";
-   };
- 
--  cargoHash = "sha256-Xp87BvDh3uPtvUMmG1R8g6lEZcf/frEHVXdQ/+kV5OI=";
-+  cargoHash = "sha256-l/RlOi7DVLNlqAb5M0pvU7Eks3xmhmOgmkLFvoGyMLs=";
- 
-   env = {
-     RUNE_VERSION = finalAttrs.version;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524092`
+Commit: [`ae027240fbb90eb9475f5bb5ea6705767b8a3237`](https://github.com/NixOS/nixpkgs/commit/ae027240fbb90eb9475f5bb5ea6705767b8a3237) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae027240fbb90eb9475f5bb5ea6705767b8a3237..pull/524092/head))
+Merge: [`a8636afc10e0ca2662f3dbe08452b89389bd5e2d`](https://github.com/NixOS/nixpkgs/commit/a8636afc10e0ca2662f3dbe08452b89389bd5e2d)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26410464223
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
