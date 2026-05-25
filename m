@@ -1,19 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brygada-1918: use installFonts hook
-Date: Sun, 24 May 2026 21:36:18 +0000
-Message-ID: <515230.c4530025060@nixpkgs.nixlore.dev>
-In-Reply-To: <515230@nixpkgs.nixlore.dev>
-References: <515230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assimp: 6.0.4 -> 6.0.5
+Date: Mon, 25 May 2026 04:29:52 +0000
+Message-ID: <515398.c4531502745@nixpkgs.nixlore.dev>
+In-Reply-To: <515398@nixpkgs.nixlore.dev>
+References: <515398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515230#issuecomment-4530025060
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515398#issuecomment-4531502745
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Currently missing `variable` fonts 🤔
-> 
-> The variable fonts get installed alongside the TrueType ones, I've come to think that having them in a separate directory didn't make a semantic difference in the first place?
-
-This is correct!
+Changelog: https://github.com/assimp/assimp/releases/tag/v6.0.5
