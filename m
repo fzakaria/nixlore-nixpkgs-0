@@ -1,22 +1,19 @@
-From: "nacno-toporiame" <nacno-toporiame@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
-Date: Mon, 25 May 2026 11:06:27 +0000
-Message-ID: <523729.rc3297756653@nixpkgs.nixlore.dev>
-In-Reply-To: <523729.rc3297306010@nixpkgs.nixlore.dev>
-References: <523729@nixpkgs.nixlore.dev> <523729.rc3297306010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxelar: 0.4.4 -> 0.4.5
+Date: Mon, 25 May 2026 11:07:56 +0000
+Message-ID: <523734.r4356220139@nixpkgs.nixlore.dev>
+In-Reply-To: <523734@nixpkgs.nixlore.dev>
+References: <523734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#discussion_r3297756653
-X-GitHub-Login: nacno-toporiame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523734#pullrequestreview-4356220139
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
-> @@ -32,6 +32,16 @@ There is a TeX Live packaging that lives entirely under attribute `texlive`.
->    )
->    ```
->  
-> +- To exclude a package from a collection, use a dummy package as below
+Approved.
 
-That seems like a good idea. We could also combine the two use cases of this mechanism.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
