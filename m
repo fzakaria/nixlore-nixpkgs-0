@@ -1,51 +1,50 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: 1.23.0 -> 1.29.0
+Subject: [PATCH 0/1] buttui: init at a498bc38d581613ef07df74c255ba12f256c014f
 Date: Mon, 25 May 2026 18:49:13 +0000
-Message-ID: <524122.c4536470121@nixpkgs.nixlore.dev>
-In-Reply-To: <524122@nixpkgs.nixlore.dev>
-References: <524122@nixpkgs.nixlore.dev>
+Message-ID: <524139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524122#issuecomment-4536470121
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524139
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add [buttui](https://codeberg.org/derZonk/buttui).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 524122`
-Commit: [`a2f0aea9bdcf877f0cd1b59cb8ea8598a302c89c`](https://github.com/NixOS/nixpkgs/commit/a2f0aea9bdcf877f0cd1b59cb8ea8598a302c89c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a2f0aea9bdcf877f0cd1b59cb8ea8598a302c89c..pull/524122/head))
-Merge: [`d1e4fe70f3c30ba9d70f4664fb2c420bd794a326`](https://github.com/NixOS/nixpkgs/commit/d1e4fe70f3c30ba9d70f4664fb2c420bd794a326)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26414148628
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mago
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mago
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mago
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mago
+GitHub: https://github.com/NixOS/nixpkgs/pull/524139
+base-commit: 926f66f71a960898d4a9ef710038e79c23c71701
