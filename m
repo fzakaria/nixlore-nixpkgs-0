@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] workflows/periodic-merge: update haskell-updates PR's base branch
-Date: Mon, 25 May 2026 08:05:47 +0000
-Message-ID: <523917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workflows/periodic-merge: allow testing in forks
+Date: Mon, 25 May 2026 08:05:48 +0000
+Message-ID: <523917.patch.5346b7da5e2d@nixpkgs.nixlore.dev>
+In-Reply-To: <523917@nixpkgs.nixlore.dev>
+References: <523917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523917/commits/5346b7da5e2d7447bc77a0566152b26d093932fa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #523160.
+Manually dispatching in your fork should still trigger the workflow to
+test.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fe5cea9c90b5cfbc35eb75d8e29db8ac93521f3a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523917
-base-commit: 31c88625f07684b175cfdc0860041bf06fd98bb3
+ .github/workflows/periodic-merge-24h.yml | 2 +-
+ .github/workflows/periodic-merge-6h.yml  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index 0455c9f5a5e1..fcd3b7ca1e6b 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -22,7 +22,7 @@ defaults:
+ 
+ jobs:
+   periodic-merge:
+-    if: github.repository_owner == 'NixOS'
++    if: github.repository_owner == 'NixOS' || github.event_name == 'workflow_dispatch'
+     strategy:
+       # don't fail fast, so that all pairs are tried
+       fail-fast: false
+diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
+index edd4cb0b2df6..ad81eb6c9a3b 100644
+--- a/.github/workflows/periodic-merge-6h.yml
++++ b/.github/workflows/periodic-merge-6h.yml
+@@ -22,7 +22,7 @@ defaults:
+ 
+ jobs:
+   periodic-merge:
+-    if: github.repository_owner == 'NixOS'
++    if: github.repository_owner == 'NixOS' || github.event_name == 'workflow_dispatch'
+     strategy:
+       # don't fail fast, so that all pairs are tried
+       fail-fast: false
