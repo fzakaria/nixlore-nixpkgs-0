@@ -1,37 +1,48 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] lib.attrsets.dontRecurseIntoAttrs: only create attrset once
-Date: Mon, 25 May 2026 03:59:26 +0000
-Message-ID: <523872.patch.27e8b1f69fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] lib.attrsets.collect: use recurse function to avoid passing pred
+Date: Mon, 25 May 2026 03:59:27 +0000
+Message-ID: <523872.patch.8760d9dbed99@nixpkgs.nixlore.dev>
 In-Reply-To: <523872@nixpkgs.nixlore.dev>
 References: <523872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523872/commits/27e8b1f69fc73156ff429df49b7931c5b9429c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523872/commits/8760d9dbed9900956e2390c96926dbd9ec71940b
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/attrsets.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ lib/attrsets.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index c6cbce1fa674..1eda8d83570b 100644
+index 1eda8d83570b..7ea955263677 100644
 --- a/lib/attrsets.nix
 +++ b/lib/attrsets.nix
-@@ -2226,7 +2226,13 @@ rec {
-     dontRecurseIntoAttrs :: AttrSet -> AttrSet
-     ```
+@@ -868,13 +868,18 @@ rec {
+     :::
    */
--  dontRecurseIntoAttrs = attrs: attrs // { recurseForDerivations = false; };
-+  dontRecurseIntoAttrs =
+   collect =
+-    pred: attrs:
+-    if pred attrs then
+-      [ attrs ]
+-    else if isAttrs attrs then
+-      concatMap (collect pred) (attrValues attrs)
+-    else
+-      [ ];
++    pred:
 +    let
-+      dontRecurse = {
-+        recurseForDerivations = false;
-+      };
++      recurse =
++        attrs:
++        if pred attrs then
++          [ attrs ]
++        else if isAttrs attrs then
++          concatMap recurse (attrValues attrs)
++        else
++          [ ];
 +    in
-+    attrs: attrs // dontRecurse;
++    recurse;
  
    /**
-     `unionOfDisjoint x y` is equal to `x // y`, but accessing attributes present
+     Return the cartesian product of attribute set value combinations.
