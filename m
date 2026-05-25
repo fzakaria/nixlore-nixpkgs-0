@@ -1,34 +1,19 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayle: 0.3.0 -> 0.4.0
-Date: Mon, 25 May 2026 14:39:04 +0000
-Message-ID: <524011.c4535079944@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 14:39:05 +0000
+Message-ID: <524011.r4357328049@nixpkgs.nixlore.dev>
 In-Reply-To: <524011@nixpkgs.nixlore.dev>
 References: <524011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524011#issuecomment-4535079944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524011#pullrequestreview-4357328049
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 524011`
-Commit: `13f5f89256d145c3887dfc4cdaff1d269c51ecc5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wayle
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wayle
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
