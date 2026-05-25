@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarto: 1.9.37 -> 1.10.18
-Date: Mon, 25 May 2026 14:47:45 +0000
-Message-ID: <524048.patch.fce3d8120184@nixpkgs.nixlore.dev>
-In-Reply-To: <524048@nixpkgs.nixlore.dev>
-References: <524048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koka: 3.2.2 -> 3.2.3
+Date: Mon, 25 May 2026 14:48:21 +0000
+Message-ID: <524039.c4535137472@nixpkgs.nixlore.dev>
+In-Reply-To: <524039@nixpkgs.nixlore.dev>
+References: <524039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524048/commits/fce3d8120184276e80a15c7c3c87aac0ca3a32b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524039#issuecomment-4535137472
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quarto/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qu/quarto/package.nix b/pkgs/by-name/qu/quarto/package.nix
-index f7d808b2cd30..36be9fee9e47 100644
---- a/pkgs/by-name/qu/quarto/package.nix
-+++ b/pkgs/by-name/qu/quarto/package.nix
-@@ -39,11 +39,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quarto";
--  version = "1.9.37";
-+  version = "1.10.18";
- 
-   src = fetchurl {
-     url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${finalAttrs.version}/quarto-${finalAttrs.version}-linux-amd64.tar.gz";
--    hash = "sha256-ePzZDpg+Pn2+Pw0ZIcwQJTweynuSwg3UvCo8G8oKmvU=";
-+    hash = "sha256-r60HG1vSLALy0wBpV0MYnTZQ4FN6Uwc+ZUtjDP8rDHM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524039`
+Commit: [`3ab67be13c621e2deac7c0a2415cf6b83cec6d13`](https://github.com/NixOS/nixpkgs/commit/3ab67be13c621e2deac7c0a2415cf6b83cec6d13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ab67be13c621e2deac7c0a2415cf6b83cec6d13..pull/524039/head))
+Merge: [`8b3797c74fc47fcb1fec9a2262976aea4b7b3d63`](https://github.com/NixOS/nixpkgs/commit/8b3797c74fc47fcb1fec9a2262976aea4b7b3d63)
+
+Logs: https://github.com/definfo/nixpkgs-review-gha/actions/runs/26405778874
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- koka
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koka
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- koka
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- koka
