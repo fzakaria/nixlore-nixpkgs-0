@@ -1,12 +1,12 @@
 From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvim-treesitter-parsers: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 16:07:59 +0000
-Message-ID: <524049.rc3299071355@nixpkgs.nixlore.dev>
-In-Reply-To: <524049.patch.8ee15adfece7@nixpkgs.nixlore.dev>
-References: <524049@nixpkgs.nixlore.dev> <524049.patch.8ee15adfece7@nixpkgs.nixlore.dev>
+Date: Mon, 25 May 2026 16:08:38 +0000
+Message-ID: <524049.rc3299073334@nixpkgs.nixlore.dev>
+In-Reply-To: <524049.rc3299071355@nixpkgs.nixlore.dev>
+References: <524049@nixpkgs.nixlore.dev> <524049.rc3299071355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524049#discussion_r3299071355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524049#discussion_r3299073334
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,21 @@ Content-Transfer-Encoding: 8bit
 > +      ];
 > +    };
 
-This doesn't build (e.g., `tree-sitter-grammars.tree-sitter-markdown`). It looks like there's a `toString` missing on `CFLAGS` and `CXXFLAGS`, but I'm not 100% sure that's the correct fix (I know nothing about structured attrs).
+```txt
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'tree-sitter-markdown-0.5.3'
+         whose name attribute is located at .../nixpkgs/pkgs/stdenv/generic/make-derivation.nix:647:11
+
+       … while evaluating attribute 'CFLAGS' of derivation 'tree-sitter-markdown-0.5.3'
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `CFLAGS` attribute is of type list.
+```
