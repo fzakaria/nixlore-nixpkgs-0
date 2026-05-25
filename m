@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.05] python3Packages.paramiko: invoke is a required dependency
-Date: Mon, 25 May 2026 12:01:20 +0000
-Message-ID: <523668.merged.1779710480@nixpkgs.nixlore.dev>
-In-Reply-To: <523668@nixpkgs.nixlore.dev>
-References: <523668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: commit updates separately
+Date: Mon, 25 May 2026 12:08:20 +0000
+Message-ID: <523689.r4356537271@nixpkgs.nixlore.dev>
+In-Reply-To: <523689@nixpkgs.nixlore.dev>
+References: <523689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523668
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523689#pullrequestreview-4356537271
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as eb51484e6455ccc13f6cad2a09c1d00fda7274bf.
+Approved.
+
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>
