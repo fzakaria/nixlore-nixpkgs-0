@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdupes: fix non-deterministic Darwin build
-Date: Mon, 25 May 2026 19:33:21 +0000
-Message-ID: <522749.c4536724391@nixpkgs.nixlore.dev>
-In-Reply-To: <522749@nixpkgs.nixlore.dev>
-References: <522749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-bars: 0-unstable-2023-08-08 -> 0-unstable-2023-08-20
+Date: Mon, 25 May 2026 20:47:48 +0000
+Message-ID: <522854.r4358711938@nixpkgs.nixlore.dev>
+In-Reply-To: <522854@nixpkgs.nixlore.dev>
+References: <522854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522749#issuecomment-4536724391
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522854#pullrequestreview-4358711938
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you observed non-determinism here? It seems to build deterministically for me.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
