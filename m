@@ -1,15 +1,60 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.aspy-refactor-imports: drop
-Date: Mon, 25 May 2026 19:08:05 +0000
-Message-ID: <524136.merged.1779736085@nixpkgs.nixlore.dev>
-In-Reply-To: <524136@nixpkgs.nixlore.dev>
-References: <524136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] python313Packages.coq-tools: fix build, modernize; python313Packages.subprocess4: init at 0.1.1
+Date: Mon, 25 May 2026 19:08:09 +0000
+Message-ID: <524141.c4536585324@nixpkgs.nixlore.dev>
+In-Reply-To: <524141@nixpkgs.nixlore.dev>
+References: <524141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524141#issuecomment-4536585324
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6a131d5e104156f23fcdf0b32468d7e45054135f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524141`
+Commit: `3ed77f6be2bb70e2fa26c7d040653de1d486e46e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.coq-tools
+- python313Packages.subprocess4
+- python314Packages.coq-tools
+- python314Packages.subprocess4
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.coq-tools
+- python313Packages.subprocess4
+- python314Packages.coq-tools
+- python314Packages.subprocess4
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.coq-tools
+- python313Packages.subprocess4
+- python314Packages.coq-tools
+- python314Packages.subprocess4
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.coq-tools
+- python313Packages.subprocess4
+- python314Packages.coq-tools
+- python314Packages.subprocess4
