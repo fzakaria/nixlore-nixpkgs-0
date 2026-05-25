@@ -1,25 +1,17 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Mon, 25 May 2026 03:00:35 +0000
-Message-ID: <522847.rc3295859979@nixpkgs.nixlore.dev>
-In-Reply-To: <522847.rc3293330697@nixpkgs.nixlore.dev>
-References: <522847@nixpkgs.nixlore.dev> <522847.rc3293330697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mattermost: add .patch files for user limit and banner removal
+Date: Mon, 25 May 2026 03:03:37 +0000
+Message-ID: <522925.c4531170056@nixpkgs.nixlore.dev>
+In-Reply-To: <522925@nixpkgs.nixlore.dev>
+References: <522925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#discussion_r3295859979
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522925#issuecomment-4531170056
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -799,6 +800,10 @@ stdenvNoCC.mkDerivation {
->      + optionalString (!nativeTools && !isArocc) ''
->        ccLDFlags=()
->        ccCFlags=()
-> +    ''
-> +    # Injecting CFlags and LDFlags causes duplicate rpath at linking
-> +    # stage for Alire GNAT. Skip adding flags here.
-> +    + optionalString (!nativeTools && !isArocc && !isAlireGNAT) ''
+> One alternative I'll put forward if the licensing thing doesn't pan out is disabling these by default with a package option and being able to enable them with a module option so it doesn't get cached on Hydra and people have the ability to choose.
 
-Currently testing whether the combination of removing the `extraBuildInputs` of `clang.cc` added here and removing the `binutilsDualAs` compiles `gnat13/14`. If so, may just be worth dropping both for simplicity.
+That's a good idea. We'd be willing to maintain the patches on every major release since we're actively using and updating Mattermost ourselves.
