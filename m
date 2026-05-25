@@ -1,22 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pcc" <pcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byobu: 6.13 -> 6.15
-Date: Mon, 25 May 2026 19:29:12 +0000
-Message-ID: <523438.rc3299680511@nixpkgs.nixlore.dev>
-In-Reply-To: <523438.patch.e2e2418e6028@nixpkgs.nixlore.dev>
-References: <523438@nixpkgs.nixlore.dev> <523438.patch.e2e2418e6028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onnxruntime: 1.24.4 -> 1.26.0
+Date: Mon, 25 May 2026 19:44:39 +0000
+Message-ID: <523244.rc3299725509@nixpkgs.nixlore.dev>
+In-Reply-To: <523244.patch.8ff48535c7ae@nixpkgs.nixlore.dev>
+References: <523244@nixpkgs.nixlore.dev> <523244.patch.8ff48535c7ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523438#discussion_r3299680511
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523244#discussion_r3299725509
+X-GitHub-Login: pcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/by/byobu/package.nix b/pkgs/by-name/by/byobu/package.nix
-> @@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
->      '';
->      license = with lib.licenses; [ gpl3Plus ];
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
 
-```suggestion
-    license = lib.licenses.gpl3Plus;
-```
+Do we need to set `Python_NumPy_INCLUDE_DIR`  here as in #450107?
