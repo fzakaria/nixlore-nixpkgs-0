@@ -1,19 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envypn-font: use installFonts
-Date: Mon, 25 May 2026 20:13:00 +0000
-Message-ID: <513541.r4358597212@nixpkgs.nixlore.dev>
-In-Reply-To: <513541@nixpkgs.nixlore.dev>
-References: <513541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmicrohttpd: 1.0.2 -> 1.0.5
+Date: Mon, 25 May 2026 21:07:45 +0000
+Message-ID: <513317.merged.1779743265@nixpkgs.nixlore.dev>
+In-Reply-To: <513317@nixpkgs.nixlore.dev>
+References: <513317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513541#pullrequestreview-4358597212
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:D
-
-Reviewed-by: pancaek <pancaek@users.noreply.github.com>
+Merged into staging as b2f8d104abb82d1f041f18ca21033ddbfd7e1fdb.
