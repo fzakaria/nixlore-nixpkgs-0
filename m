@@ -1,31 +1,46 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/24] python3Packages.visitor: add pythonImportsCheck
-Date: Mon, 25 May 2026 15:41:50 +0000
-Message-ID: <524064.patch.2160a6cbc513@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/24] python3Packages.volatile: migrate to pyproject
+Date: Mon, 25 May 2026 15:41:51 +0000
+Message-ID: <524064.patch.c994ac34b7b8@nixpkgs.nixlore.dev>
 In-Reply-To: <524064@nixpkgs.nixlore.dev>
 References: <524064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524064/commits/2160a6cbc513af4a9c131af7bb32fd4c5fd2442c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524064/commits/c994ac34b7b864432ee4da2d4a040f11f85ff9cd
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/visitor/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/volatile/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/visitor/default.nix b/pkgs/development/python-modules/visitor/default.nix
-index 584d9d9a558f..0b27081fc870 100644
---- a/pkgs/development/python-modules/visitor/default.nix
-+++ b/pkgs/development/python-modules/visitor/default.nix
-@@ -17,6 +17,8 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/volatile/default.nix b/pkgs/development/python-modules/volatile/default.nix
+index 00abbb8184b5..1fbf36b05a59 100644
+--- a/pkgs/development/python-modules/volatile/default.nix
++++ b/pkgs/development/python-modules/volatile/default.nix
+@@ -3,12 +3,13 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
++  setuptools,
+ }:
  
-   build-system = [ setuptools ];
+ buildPythonPackage rec {
+   pname = "volatile";
+   version = "2.1.0";
+-  format = "setuptools";
++  pyproject = true;
  
-+  pythonImportsCheck = [ "visitor" ];
+   src = fetchFromGitHub {
+     owner = "mbr";
+@@ -17,6 +18,8 @@ buildPythonPackage rec {
+     hash = "sha256-TYUvr0bscM/FaPk9oiF4Ob7HdKa2HlbpEFmaPfh4ir0=";
+   };
+ 
++  build-system = [ setuptools ];
 +
-   meta = {
-     homepage = "https://github.com/mbr/visitor";
-     description = "Tiny pythonic visitor implementation";
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "volatile" ];
