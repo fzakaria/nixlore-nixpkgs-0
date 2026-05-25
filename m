@@ -1,34 +1,38 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] flightgear: flightgear: 2024.1.5 -> 2024.1.6-rc1; modernization
-Date: Mon, 25 May 2026 11:23:47 +0000
-Message-ID: <522052.c4533858789@nixpkgs.nixlore.dev>
-In-Reply-To: <522052@nixpkgs.nixlore.dev>
-References: <522052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambuddy: init at 0.2.4.8
+Date: Mon, 25 May 2026 14:32:49 +0000
+Message-ID: <522032.rc3298696477@nixpkgs.nixlore.dev>
+In-Reply-To: <522032.patch.3df801383da4@nixpkgs.nixlore.dev>
+References: <522032@nixpkgs.nixlore.dev> <522032.patch.3df801383da4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522052#issuecomment-4533858789
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522032#discussion_r3298696477
+X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a 91c? Locally my commits in this change are:
+> diff --git a/pkgs/by-name/ba/bambuddy/package.nix b/pkgs/by-name/ba/bambuddy/package.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +
+> +    mkdir -p $out/bin
+> +
+> +    makeWrapper ${lib.getExe' python "uvicorn"} $out/bin/bambuddy \
+> +      --chdir "$out/lib/bambuddy" \
+> +      --prefix PYTHONPATH : "$out/lib/bambuddy" \
+> +      --prefix PATH : ${ffmpeg}/bin \
+> +      --add-flags "backend.app.main:app"
 
-- 1a8c1baabb8fc0fca1ae522c5cc00ede618d70a5
-- baa60e0bbb19398f7985a6c85c2b98769904d5c3
-- 143c629ac1c717fabf9f2d34eca59f21cd30f14f
-- 0f458acccabe8292a683a2d75be433c9104941c2
-- 54084c92e435c0537276fa9357fbe972b6d91976
-- b4db4e40758004e3a0decec63cf351edfb9b4b76
-- a6ebab063245ade7c589e726744a18cf47342eeb
+When running the application, you get an error about writing to read-only filesystem (nix store)
+Adding defaults for out of nix store directories
 
-When I run all commits eval
-```console
-(°◡◦)⊃━━ [1a8c1ba,
-baa60e0,
-143c629,
-0f458ac,
-54084c9,
-b4db4e4,
-a6ebab0] | each { git checkout $in; nix-instantiate -A flightgear}
+```suggestion
+    makeWrapper ${lib.getExe' python "uvicorn"} $out/bin/bambuddy \
+      --chdir "$out/lib/bambuddy" \
+      --prefix PYTHONPATH : "$out/lib/bambuddy" \
+      --prefix PATH : ${ffmpeg}/bin \
+      --set-default DATA_DIR  /var/lib/bambuddy \
+      --set-default LOG_DIR /var/lib/bambuddy/logs \
+      --add-flags "backend.app.main:app"
 ```
