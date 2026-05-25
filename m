@@ -1,45 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] expat: 2.8.0 -> 2.8.1
-Date: Mon, 25 May 2026 13:21:24 +0000
-Message-ID: <524014.patch.7b7687447f8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge release-25.11 into staging-next-25.11
+Date: Mon, 25 May 2026 13:21:25 +0000
+Message-ID: <524014.patch.cb9fc28b632c@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/7b7687447f8f6392af7684caedf42d588f01ed31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/cb9fc28b632cec0c898e725f91d469e1931f79f0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/libexpat/libexpat/blob/R_2_8_1/expat/Changes
-Diff: https://github.com/libexpat/libexpat/compare/R_2_8_0...R_2_8_1
-
-Fixes: CVE-2026-45186
-(cherry picked from commit fe1ca2c575fa37169ccb114ffc9a5581aa44860d)
----
- pkgs/by-name/ex/expat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index cf55e71a2037..78ff9e9253b0 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
- 
- let
--  version = "2.8.0";
-+  version = "2.8.1";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-o3v64KqXdb2FIevYXcRW1Ibw/zETj2yR/ZAupzJiRUI=";
-+    hash = "sha256-ELGV7ngWCpCDiBgKj+NgPU6aEvR1X79fOBayOp11DaA=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit cb9fc28b632cec0c898e725f91d469e1931f79f0 is a merge and has no patch of its own.]
