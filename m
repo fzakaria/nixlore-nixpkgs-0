@@ -1,52 +1,50 @@
-From: "Marc Jakobi" <marc@jakobi.dev>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] luaPackages.{readline,image-nvim}: use `lib.licenses`
-Date: Mon, 25 May 2026 20:43:15 +0000
-Message-ID: <524190.patch.05e636d93045@nixpkgs.nixlore.dev>
-In-Reply-To: <524190@nixpkgs.nixlore.dev>
-References: <524190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adb-shell: switch to pyproject
+Date: Mon, 25 May 2026 20:43:26 +0000
+Message-ID: <524191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524190/commits/05e636d930453d43786cf2f2db3c53d9e96d65f5
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524191
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/image-nvim/default.nix | 2 +-
- pkgs/development/lua-modules/readline/default.nix   | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+Related to #515974
 
-diff --git a/pkgs/development/lua-modules/image-nvim/default.nix b/pkgs/development/lua-modules/image-nvim/default.nix
-index b4dee69fee8b..a62c5d33acf7 100644
---- a/pkgs/development/lua-modules/image-nvim/default.nix
-+++ b/pkgs/development/lua-modules/image-nvim/default.nix
-@@ -30,6 +30,6 @@ buildLuarocksPackage rec {
-     homepage = "https://github.com/3rd/image.nvim";
-     description = "🖼️ Bringing images to Neovim.";
-     maintainers = with lib.maintainers; [ SuperSandro2000 ];
--    license.fullName = "MIT";
-+    license = lib.licenses.mit;
-   };
- }
-diff --git a/pkgs/development/lua-modules/readline/default.nix b/pkgs/development/lua-modules/readline/default.nix
-index ef2a04267fe2..83a983ca2833 100644
---- a/pkgs/development/lua-modules/readline/default.nix
-+++ b/pkgs/development/lua-modules/readline/default.nix
-@@ -1,6 +1,7 @@
- {
-   buildLuarocksPackage,
-   fetchurl,
-+  lib,
-   luaAtLeast,
-   luaOlder,
-   luaposix,
-@@ -39,7 +40,7 @@ buildLuarocksPackage {
-   meta = {
-     homepage = "https://pjb.com.au/comp/lua/readline.html";
-     description = "Interface to the readline library";
--    license.fullName = "MIT/X11";
-+    license = lib.licenses.mit;
-     broken = (luaOlder "5.1") || (luaAtLeast "5.5");
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524191
+base-commit: 229c9d8ec26ed0d4765a582f390dbc78ee6424b5
