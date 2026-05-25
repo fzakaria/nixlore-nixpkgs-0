@@ -1,31 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] multitran.libmtquery: move env variable into env for structuredAttrs
-Date: Mon, 25 May 2026 13:04:51 +0000
-Message-ID: <524009.patch.2cf1a63a3784@nixpkgs.nixlore.dev>
-In-Reply-To: <524009@nixpkgs.nixlore.dev>
-References: <524009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kulala-core: 0.6.0 -> 0.7.0; vimPlugins.kulala-nvim: 6.1.0 -> 6.2.0
+Date: Mon, 25 May 2026 13:05:08 +0000
+Message-ID: <524008.c4534494155@nixpkgs.nixlore.dev>
+In-Reply-To: <524008@nixpkgs.nixlore.dev>
+References: <524008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524009/commits/2cf1a63a3784d24427355a0393f85dc853563590
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524008#issuecomment-4534494155
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/multitran/libmtquery/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/text/multitran/libmtquery/default.nix b/pkgs/tools/text/multitran/libmtquery/default.nix
-index ce4ede6cd78f..2e27056f68b3 100644
---- a/pkgs/tools/text/multitran/libmtquery/default.nix
-+++ b/pkgs/tools/text/multitran/libmtquery/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     multitrandata
-   ];
- 
--  NIX_LDFLAGS = "-lbtree";
-+  env.NIX_LDFLAGS = "-lbtree";
- 
-   patchPhase = ''
-     sed -i -e 's@\$(DESTDIR)/usr@'$out'@' \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524008 --package vimPlugins.kulala-nvim --package kulala-core`
+Commit: `743c47de9e5e3ef73efecc08fda16ec8bb155316`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kulala-core
+- vimPlugins.kulala-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kulala-core
+- vimPlugins.kulala-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kulala-core
+- vimPlugins.kulala-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kulala-core
+- vimPlugins.kulala-nvim
