@@ -1,135 +1,50 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "hungriest-ghost" <hungriest-ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: drop/fix packages with 404 github repo
-Date: Mon, 25 May 2026 12:44:53 +0000
-Message-ID: <523922.c4534352664@nixpkgs.nixlore.dev>
-In-Reply-To: <523922@nixpkgs.nixlore.dev>
-References: <523922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intiface-central: fix hang on splash screen
+Date: Mon, 25 May 2026 12:45:01 +0000
+Message-ID: <523997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922#issuecomment-4534352664
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523997
+X-GitHub-Login: hungriest-ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-steghide failure seem unrelated
+Explicitly pass the location of the .so library files with an environment variable as the --chdir apparently stopped working.
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 523922`
-Commit: [`3f28cad669757f41f316f7d3e36676bee83d99a4`](https://github.com/NixOS/nixpkgs/commit/3f28cad669757f41f316f7d3e36676bee83d99a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f28cad669757f41f316f7d3e36676bee83d99a4..pull/523922/head))
-Merge: [`2d59c415415f7aacd7dd5df6e4c8187e269f8eb0`](https://github.com/NixOS/nixpkgs/commit/2d59c415415f7aacd7dd5df6e4c8187e269f8eb0)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/26400636691
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 7 packages built:
-
-- emplace
-- git-ps-rs
-- hackedbox
-- mcaimi-st
-- proxyauth
-- steghide
-- ttylog
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 7 packages built:
-
-- emplace
-- git-ps-rs
-- hackedbox
-- mcaimi-st
-- proxyauth
-- steghide
-- ttylog
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- steghide
-
-  :white_check_mark: 3 packages built:
-
-- emplace
-- git-ps-rs
-- hackedbox
-
----
-
-steghide
-<pre>intl-compat.c:76:11: error: unknown type name &#x27;msgid1&#x27;
-   76 | ngettext (msgid1, msgid2, n)
-      |           ^
-intl-compat.c:76:19: error: unknown type name &#x27;msgid2&#x27;
-   76 | ngettext (msgid1, msgid2, n)
-      |                   ^
-intl-compat.c:76:27: error: unknown type name &#x27;n&#x27;
-   76 | ngettext (msgid1, msgid2, n)
-      |                           ^
-intl-compat.c:76:29: error: expected &#x27;;&#x27; after top level declarator
-   76 | ngettext (msgid1, msgid2, n)
-      |                             ^
-      |                             ;
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
-make[2]: *** [Makefile:94: intl-compat.o] Error 1
-make[2]: Leaving directory &#x27;/nix/build/nix-45401-2759730374/source/src/intl&#x27;
-make[1]: *** [Makefile:511: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-45401-2759730374/source/src&#x27;
-make: *** [Makefile:416: all] Error 2</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- steghide
-
-  :white_check_mark: 3 packages built:
-
-- emplace
-- git-ps-rs
-- hackedbox
-
----
-
-steghide
-<pre>intl-compat.c:76:11: error: unknown type name &#x27;msgid1&#x27;
-   76 | ngettext (msgid1, msgid2, n)
-      |           ^
-intl-compat.c:76:19: error: unknown type name &#x27;msgid2&#x27;
-   76 | ngettext (msgid1, msgid2, n)
-      |                   ^
-intl-compat.c:76:27: error: unknown type name &#x27;n&#x27;
-   76 | ngettext (msgid1, msgid2, n)
-      |                           ^
-intl-compat.c:76:29: error: expected &#x27;;&#x27; after top level declarator
-   76 | ngettext (msgid1, msgid2, n)
-      |                             ^
-      |                             ;
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
-make[2]: *** [Makefile:94: intl-compat.o] Error 1
-make[2]: Leaving directory &#x27;/nix/build/nix-22995-1083985159/source/src/intl&#x27;
-make[1]: *** [Makefile:511: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-22995-1083985159/source/src&#x27;
-make: *** [Makefile:416: all] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/523997
+base-commit: edb50db13d73d6a4ebd2cb7b2e8177f14dfc6b21
