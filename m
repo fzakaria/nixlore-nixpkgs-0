@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.aiotarfile: skip tests on python 3.14
-Date: Mon, 25 May 2026 01:49:07 +0000
-Message-ID: <523836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiotarfile: skip tests on python 3.14
+Date: Mon, 25 May 2026 01:49:08 +0000
+Message-ID: <523836.patch.0d3b353aaf7a@nixpkgs.nixlore.dev>
+In-Reply-To: <523836@nixpkgs.nixlore.dev>
+References: <523836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523836/commits/0d3b353aaf7a9cb1b7f0237c28dd346b6b9eff73
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #519283.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1bb8e5da7c1ee426696402290c34ec19bf4b297b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523836
-base-commit: 810dae540a5fd4111c8127e0df84efadf6e846af
+ pkgs/development/python-modules/aiotarfile/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aiotarfile/default.nix b/pkgs/development/python-modules/aiotarfile/default.nix
+index 84068164ee63..6234535a9836 100644
+--- a/pkgs/development/python-modules/aiotarfile/default.nix
++++ b/pkgs/development/python-modules/aiotarfile/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildPythonPackage,
++  pythonOlder,
+   unittestCheckHook,
+   cargo,
+   rustc,
+@@ -36,6 +37,9 @@ buildPythonPackage rec {
+ 
+   unittestFlagsArray = [ "tests/" ]; # Not sure why it isn't autodiscovered
+ 
++  # pyo3-asyncio 0.20 segfaults on the python 3.14 interpreter state.
++  doCheck = pythonOlder "3.14";
++
+   pythonImportsCheck = [ "aiotarfile" ];
+ 
+   meta = {
