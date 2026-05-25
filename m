@@ -1,15 +1,68 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] Merge staging-next-25.11 into staging-25.11
-Date: Mon, 25 May 2026 13:20:43 +0000
-Message-ID: <524014.patch.63b2b5473419@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] symlinkJoin: support __structuredAttrs
+Date: Mon, 25 May 2026 13:20:44 +0000
+Message-ID: <524014.patch.890600123419@nixpkgs.nixlore.dev>
 In-Reply-To: <524014@nixpkgs.nixlore.dev>
 References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/63b2b547341904e2ff1f07597c4554a318a99a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/8906001234195cd80417f5035094f00963957358
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 63b2b547341904e2ff1f07597c4554a318a99a85 is a merge and has no patch of its own.]
+Use the $paths bash array from __structuredAttrs.
+Populate it from $pathsPath if passAsFile is used instead.
+
+(cherry picked from commit bc67c840d62b6c09690c722da617781ef3aa6306)
+---
+ .../build-support/trivial-builders/default.nix |  5 ++++-
+ .../trivial-builders/test/symlink-join.nix     | 18 ++++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index b350d51455cd..439d28ac0fe8 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -620,7 +620,10 @@ rec {
+     in
+     runCommand name args ''
+       mkdir -p $out
+-      for i in $(cat $pathsPath); do
++      if [ -n "''${pathsPath:-}" ] && [ -f "$pathsPath" ]; then
++        mapfile -d " " -t paths < "$pathsPath"
++      fi
++      for i in "''${paths[@]}"; do
+         ${optionalString (!failOnMissing) "if test -d $i; then "}${lndir}/bin/lndir -silent $i $out${
+           optionalString (!failOnMissing) "; fi"
+         }
+diff --git a/pkgs/build-support/trivial-builders/test/symlink-join.nix b/pkgs/build-support/trivial-builders/test/symlink-join.nix
+index d50581d3f38a..4750d9680d4a 100644
+--- a/pkgs/build-support/trivial-builders/test/symlink-join.nix
++++ b/pkgs/build-support/trivial-builders/test/symlink-join.nix
+@@ -55,6 +55,24 @@ in
+     '';
+   };
+ 
++  symlinkJoin-structured-attrs = testEqualContents {
++    assertion = "symlinkJoin-structured-attrs";
++    actual = symlinkJoin {
++      __structuredAttrs = true;
++      name = "symlinkJoin-structured-attrs";
++      paths = [
++        foo
++        bar
++        baz
++      ];
++    };
++    expected = runCommand "symlinkJoin-foo-bar-baz" { } ''
++      mkdir -p $out/{var/lib/arbitrary,etc/test.d}
++      ln -s {${foo},${bar}}/etc/test.d/* $out/etc/test.d
++      ln -s ${baz}/var/lib/arbitrary/baz $out/var/lib/arbitrary/
++    '';
++  };
++
+   symlinkJoin-strip-paths = testEqualContents {
+     assertion = "symlinkJoin-strip-paths";
+     actual = symlinkJoin {
