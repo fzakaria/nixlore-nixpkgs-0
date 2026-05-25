@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
-Date: Mon, 25 May 2026 18:29:58 +0000
-Message-ID: <521906.r4358263935@nixpkgs.nixlore.dev>
-In-Reply-To: <521906@nixpkgs.nixlore.dev>
-References: <521906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-notify: fix Darwin build
+Date: Mon, 25 May 2026 18:32:37 +0000
+Message-ID: <521820.merged.1779733957@nixpkgs.nixlore.dev>
+In-Reply-To: <521820@nixpkgs.nixlore.dev>
+References: <521820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906#pullrequestreview-4358263935
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521820
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would say we remove platforms darwin for now and add that back later.
+Merged into master as 92936606e73eba679266511beac0b2ab603a10f8.
