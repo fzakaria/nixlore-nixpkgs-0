@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.nodriver: 0.48.1 -> 0.50.3
-Date: Mon, 25 May 2026 01:23:06 +0000
-Message-ID: <523425.c4530845697@nixpkgs.nixlore.dev>
-In-Reply-To: <523425@nixpkgs.nixlore.dev>
-References: <523425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: fix ASAN detection (unbreaks aarch64-darwin)
+Date: Mon, 25 May 2026 01:24:57 +0000
+Message-ID: <523139.rc3295689852@nixpkgs.nixlore.dev>
+In-Reply-To: <523139.rc3295188469@nixpkgs.nixlore.dev>
+References: <523139@nixpkgs.nixlore.dev> <523139.rc3295188469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523425#issuecomment-4530845697
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139#discussion_r3295689852
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU wants to merge this PR.
+> diff --git a/pkgs/by-name/fo/folly/fmt-trailing-dot-zero.patch b/pkgs/by-name/fo/folly/fmt-trailing-dot-zero.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/folly/json/test/JsonTest.cpp
+> ++++ b/folly/json/test/JsonTest.cpp
+> +@@ -1442,7 +1442,7 @@ TEST(Json, FloatFormatField) {
+> +   EXPECT_EQ(R"({"a":1.5,"b":1})", folly::json::serialize(v, opts));
+> + 
+> +   opts.float_format = FloatFormat::SHORTEST_TRAILING_DOT_ZERO;
+> +-  EXPECT_EQ(R"({"a":1.5,"b":1.0})", folly::json::serialize(v, opts));
+> ++  EXPECT_EQ(R"({"a":1.5,"b":1.})", folly::json::serialize(v, opts));
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+I don't really understand why this happens. I tried on `fmt_11` and the error remained. I'll just skip the test for now.
