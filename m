@@ -1,15 +1,19 @@
-From: "victorjacobs" <victorjacobs@users.noreply.github.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] jellyfin: 10.11.8 -> 10.11.9
-Date: Mon, 25 May 2026 07:24:47 +0000
-Message-ID: <523137.c4532378985@nixpkgs.nixlore.dev>
-In-Reply-To: <523137@nixpkgs.nixlore.dev>
-References: <523137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: fix build on darwin
+Date: Mon, 25 May 2026 07:26:22 +0000
+Message-ID: <523458.r4354922440@nixpkgs.nixlore.dev>
+In-Reply-To: <523458@nixpkgs.nixlore.dev>
+References: <523458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523137#issuecomment-4532378985
-X-GitHub-Login: victorjacobs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523458#pullrequestreview-4354922440
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/523908
+Approved.
+
+Weird, I wonder why this breaks? Maybe hydra has a stricter sandbox than we do in practice on our darwin machines. Either way the explanation of root cause and fix makes sense to me. Tested on my linux and darwin machine and it continues to work.
+
+Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
