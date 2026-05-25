@@ -1,19 +1,29 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lgi: Backport fix for GLib 2.88
-Date: Mon, 25 May 2026 17:41:52 +0000
-Message-ID: <523825.c4536107136@nixpkgs.nixlore.dev>
-In-Reply-To: <523825@nixpkgs.nixlore.dev>
-References: <523825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cccc: unbreak on GCC 15, 3.1.4 -> 3.2.0
+Date: Mon, 25 May 2026 17:43:11 +0000
+Message-ID: <524045.c4536113957@nixpkgs.nixlore.dev>
+In-Reply-To: <524045@nixpkgs.nixlore.dev>
+References: <524045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523825#issuecomment-4536107136
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524045#issuecomment-4536113957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since 26.05 has branched off it would be nice if we could get this (which is basically a minimal fix AFAICT) merged and backported to fix the builds, and then do implement any changes to the source repository in a second PR targeting only _master_.
-> That'd allow any potential changes (of the past 8 or so years) to first be tested via _nixos-unstable_ and then either end up in a release in 26.11 or via a backport if _glib_ compatibility (or something else) breaks before the next release.
+@tbutter wants to merge this PR.
 
-Sounds reasonable.
-Running nixpkgs-review...
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tbutter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: tbutter is a maintainer of all touched packages on the release-26.05 branch.
+
+:x: Pull Request could not be merged (#305350)
