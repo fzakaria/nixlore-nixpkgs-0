@@ -1,48 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] a2ps: 4.15.7 -> 4.15.8
-Date: Mon, 25 May 2026 08:09:27 +0000
-Message-ID: <523867.c4532650017@nixpkgs.nixlore.dev>
-In-Reply-To: <523867@nixpkgs.nixlore.dev>
-References: <523867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] workflows/periodic-merge: update haskell-updates PR's base branch
+Date: Mon, 25 May 2026 08:12:15 +0000
+Message-ID: <523918.merged.1779696735@nixpkgs.nixlore.dev>
+In-Reply-To: <523918@nixpkgs.nixlore.dev>
+References: <523918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523867#issuecomment-4532650017
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523918
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523867`
-Commit: `20a0686130289a6090b1cb63a4ae968014023850`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- a2ps
-- cups-brother-dcp1610wlpr
-- cups-brother-hl1110
-- cups-brother-hl1210w
-- cups-brother-hl3140cw
-- cups-brother-hl3150cdn
-- cups-brother-hl3170cdw
-- cups-brother-hll2340dw
-- dcp375cw-cupswrapper
-- dcp375cwlpr
-- dcp9020cdw-cupswrapper
-- dcp9020cdwlpr
-- dcpj785dw
-- dcpj785dw-cupswrapper
-- mfc5890cncupswrapper
-- mfc5890cnlpr
-- mfcj470dw-cupswrapper
-- mfcj470dwlpr
-- mfcj6510dw-cupswrapper
-- mfcj6510dwlpr
-- mfcj880dwcupswrapper
-- mfcj880dwlpr
+Merged into release-26.05 as 1aa63e4f5f64dd32aef84ac3a75c9bec97398e2a.
