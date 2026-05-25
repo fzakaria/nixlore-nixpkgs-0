@@ -1,19 +1,15 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] several: unify electron-builder logic
-Date: Mon, 25 May 2026 16:41:39 +0000
-Message-ID: <524070.r4357902671@nixpkgs.nixlore.dev>
-In-Reply-To: <524070@nixpkgs.nixlore.dev>
-References: <524070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: fix binary name
+Date: Mon, 25 May 2026 16:44:50 +0000
+Message-ID: <524076.c4535793825@nixpkgs.nixlore.dev>
+In-Reply-To: <524076@nixpkgs.nixlore.dev>
+References: <524076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524070#pullrequestreview-4357902671
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524076#issuecomment-4535793825
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Equibob changes seem sound.
-
-Reviewed-by: Rexcrazy804 <Rexcrazy804@users.noreply.github.com>
+This is a follow-up of #523246 where I asked the original author to remove the alias. Thanks for fixing it.
