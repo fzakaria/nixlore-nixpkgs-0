@@ -1,48 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aspellDicts.en: 2020.12.07-0 -> 2026.02.25-0
-Date: Mon, 25 May 2026 04:24:49 +0000
-Message-ID: <523876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspellDicts.en: 2020.12.07-0 -> 2026.02.25-0
+Date: Mon, 25 May 2026 04:24:50 +0000
+Message-ID: <523876.patch.55995a5e0411@nixpkgs.nixlore.dev>
+In-Reply-To: <523876@nixpkgs.nixlore.dev>
+References: <523876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523876/commits/55995a5e041124504fe256830db688b89f4e01fb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/523876
-base-commit: eecdebfeeeeeacb21dded6fca9f42222c0e986fe
+ pkgs/development/libraries/aspell/dictionaries.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
+index 800bda26bd7d..e41e2f9fdacc 100644
+--- a/pkgs/development/libraries/aspell/dictionaries.nix
++++ b/pkgs/development/libraries/aspell/dictionaries.nix
+@@ -385,10 +385,10 @@ rec {
+ 
+   en = buildOfficialDict {
+     language = "en";
+-    version = "2020.12.07-0";
++    version = "2026.02.25-0";
+     fullName = "English";
+     filename = "aspell6";
+-    sha256 = "1cwzqkm8gr1w51rpckwlvb43sb0b5nbwy7s8ns5vi250515773sc";
++    sha256 = "sha256-d6XLQ3xF0RFfO1k4AsIGUdjJOAPtEHMnjcGhJAAW8Q0=";
+     # some parts are under a custom free license others are just stated to be"public domain"
+     # see the Copyright file in the source for further information
+     meta.license = with lib.licenses; [
