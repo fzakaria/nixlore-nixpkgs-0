@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] searxng: 0-unstable-2026-05-16 -> 0-unstable-2026-06-20
-Date: Mon, 25 May 2026 09:59:37 +0000
-Message-ID: <523938.patch.c3446dd90f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <523938@nixpkgs.nixlore.dev>
-References: <523938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kirimoto: 4.6.3 -> 4.7.0
+Date: Mon, 25 May 2026 10:02:04 +0000
+Message-ID: <523849.c4533365380@nixpkgs.nixlore.dev>
+In-Reply-To: <523849@nixpkgs.nixlore.dev>
+References: <523849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523938/commits/c3446dd90f2b5be2f555f2ea33bb336402bbe9cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523849#issuecomment-4533365380
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/searxng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Fl-ris wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-index d588bf630730..f46146869948 100644
---- a/pkgs/by-name/se/searxng/package.nix
-+++ b/pkgs/by-name/se/searxng/package.nix
-@@ -13,14 +13,14 @@ in
- python.pkgs.toPythonModule (
-   python.pkgs.buildPythonApplication rec {
-     pname = "searxng";
--    version = "0-unstable-2026-05-16";
-+    version = "0-unstable-2026-06-20";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "searxng";
-       repo = "searxng";
--      rev = "dce3bb69bb45519bde01c610e09e45cd42fd896c";
--      hash = "sha256-QU0LyK9avVT67soPDRpjpYAX0oWoC3zl7PnvHk/w8No=";
-+      rev = "fd42d4fda142901416038f4748ca8222d2ff7822";
-+      hash = "sha256-x88O+TuPi/BjZug0NAHLbD5jaVK4/NDoxhVkSvRXkA4=";
-     };
- 
-     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Fl-ris is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Fl-ris is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
