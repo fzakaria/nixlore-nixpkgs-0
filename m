@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] types.attrList: init
-Date: Mon, 25 May 2026 12:16:35 +0000
-Message-ID: <510698.c4534180323@nixpkgs.nixlore.dev>
-In-Reply-To: <510698@nixpkgs.nixlore.dev>
-References: <510698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uuid-utils: 0.14.1 -> 0.16.0
+Date: Mon, 25 May 2026 12:28:06 +0000
+Message-ID: <511028.r4356633859@nixpkgs.nixlore.dev>
+In-Reply-To: <511028@nixpkgs.nixlore.dev>
+References: <511028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510698#issuecomment-4534180323
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511028#pullrequestreview-4356633859
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks! I will try to work on the flags addition to modular services later this week, since this is now merged a rebase is probably enough
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
