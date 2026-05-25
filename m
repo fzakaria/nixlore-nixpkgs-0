@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.otter-grader: init at 6.1.6; python3Packages.fica: init at 0.4.1
-Date: Sun, 24 May 2026 20:39:13 +0000
-Message-ID: <512278.c4529902278@nixpkgs.nixlore.dev>
-In-Reply-To: <512278@nixpkgs.nixlore.dev>
-References: <512278@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sqlite_3.51.2_=E2=86=92_3.53.0?=
+Date: Mon, 25 May 2026 09:56:01 +0000
+Message-ID: <512347.c4533329679@nixpkgs.nixlore.dev>
+In-Reply-To: <512347@nixpkgs.nixlore.dev>
+References: <512347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512278#issuecomment-4529902278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512347#issuecomment-4533329679
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #523764
+Done in #519724 now. You can track the progress at https://nixpk.gs/pr-tracker.html?pr=519724.
