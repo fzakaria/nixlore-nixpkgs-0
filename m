@@ -1,55 +1,52 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] age-plugin-fido2prf: fix darwin build by patching hardcoded Homebrew paths
-Date: Mon, 25 May 2026 03:14:25 +0000
-Message-ID: <523860.patch.0496d850d3b2@nixpkgs.nixlore.dev>
-In-Reply-To: <523860@nixpkgs.nixlore.dev>
-References: <523860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] accountsservice: 23.13.9 -> 26.13.3
+Date: Mon, 25 May 2026 03:19:36 +0000
+Message-ID: <523861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523860/commits/0496d850d3b2ea24e36e626373cebbcaefe79857
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523861
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91aac5dc9169fa98ee934984de14c64bd2d0f59f)
----
- .../ag/age-plugin-fido2prf/package.nix        | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+Diff: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/compare/23.13.9...26.13.3
 
-diff --git a/pkgs/by-name/ag/age-plugin-fido2prf/package.nix b/pkgs/by-name/ag/age-plugin-fido2prf/package.nix
-index a12a382240b9..0665af9265d1 100644
---- a/pkgs/by-name/ag/age-plugin-fido2prf/package.nix
-+++ b/pkgs/by-name/ag/age-plugin-fido2prf/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-   libfido2,
-@@ -26,6 +27,24 @@ buildGoModule (finalAttrs: {
- 
-   buildInputs = [ libfido2 ];
- 
-+  postConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    chmod -R +w vendor/github.com/keys-pub/go-libfido2
-+    substituteInPlace vendor/github.com/keys-pub/go-libfido2/fido2_static_arm64.go \
-+      --replace-fail \
-+        '/opt/homebrew/opt/libfido2/lib/libfido2.a /opt/homebrew/opt/openssl@3/lib/libcrypto.a ''${SRCDIR}/darwin/arm64/lib/libcbor.a' \
-+        '-lfido2' \
-+      --replace-fail \
-+        '-I/opt/homebrew/opt/libfido2/include -I/opt/homebrew/opt/openssl@3/include' \
-+        '-I${libfido2.dev}/include'
-+    substituteInPlace vendor/github.com/keys-pub/go-libfido2/fido2_static_amd64.go \
-+      --replace-fail \
-+        '/usr/local/lib/libfido2.a /usr/local/opt/openssl@3/lib/libcrypto.a ''${SRCDIR}/darwin/amd64/lib/libcbor.a' \
-+        '-lfido2' \
-+      --replace-fail \
-+        '-I/usr/local/opt/libfido2/include -I/usr/local/opt/openssl@3/include' \
-+        '-I${libfido2.dev}/include'
-+  '';
-+
-   meta = {
-     description = "Age plugin to encrypt files with FIDO2 tokens in a way compatible to typage";
-     homepage = "https://github.com/FiloSottile/typage/";
+Changelog: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/releases/26.13.3
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/523861
+base-commit: 824db23cea59008103916f51357fe23fc112ca0f
