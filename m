@@ -1,31 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-25.11 iteration 7 - 2026-05-25
-Date: Mon, 25 May 2026 13:20:21 +0000
-Message-ID: <524014@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] SDL2_image: 2.8.8 -> 2.8.10
+Date: Mon, 25 May 2026 13:20:22 +0000
+Message-ID: <524014.patch.f39a87c78653@nixpkgs.nixlore.dev>
+In-Reply-To: <524014@nixpkgs.nixlore.dev>
+References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014/commits/f39a87c786530afecb9c71c375c017415b9c5ed6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.11/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixpkgs/staging-next-25.11/darwin-tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-25.11-small/tested#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-25.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-25.11: https://github.com/NixOS/nixpkgs/pull/513189
-
-##### Important breakages
-_nothing so far :-)_
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit af8ed54e68b17685d4b11e2790a0ea1322472251)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524014
-base-commit: 393474d770143be6972720d3fa5eb09a727b6fe5
+ pkgs/by-name/sd/SDL2_image/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
+index 4b60b11eecc4..7c8c2263efb0 100644
+--- a/pkgs/by-name/sd/SDL2_image/package.nix
++++ b/pkgs/by-name/sd/SDL2_image/package.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "SDL2_image";
+-  version = "2.8.8";
++  version = "2.8.10";
+ 
+   src = fetchurl {
+     url = "https://www.libsdl.org/projects/SDL_image/release/SDL2_image-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-IhO1b9r/IiDQ44yOQgy+GoPIc3QZDLqMcK8hVgl84wo=";
++    hash = "sha256-68BZ0BwAemL0sE8Qz4WFJ8h1BiUyKWlDF035qAJk/WU=";
+   };
+ 
+   nativeBuildInputs = [
