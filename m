@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2026-05-14 -> 0-unstable-2026-05-22
-Date: Mon, 25 May 2026 00:42:12 +0000
-Message-ID: <523767.c4530712069@nixpkgs.nixlore.dev>
-In-Reply-To: <523767@nixpkgs.nixlore.dev>
-References: <523767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] python314Packages.django-valkey: fix python version conditions in optional dependencies, cleanup; python314Packages.django-vcache: 1.0.0 -> 2.1.1; python314Packages.django-vtasks: 1.0.3 -> 2.1.1
+Date: Mon, 25 May 2026 00:42:13 +0000
+Message-ID: <523799.merged.1779669733@nixpkgs.nixlore.dev>
+In-Reply-To: <523799@nixpkgs.nixlore.dev>
+References: <523799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523767#issuecomment-4530712069
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523799
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 810dae540a5fd4111c8127e0df84efadf6e846af.
