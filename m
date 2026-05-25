@@ -1,33 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.frser-sqlite-datasource: 4.0.2 -> 4.0.6
-Date: Mon, 25 May 2026 08:09:25 +0000
-Message-ID: <523920.patch.d338f57a073d@nixpkgs.nixlore.dev>
-In-Reply-To: <523920@nixpkgs.nixlore.dev>
-References: <523920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a2ps: 4.15.7 -> 4.15.8
+Date: Mon, 25 May 2026 08:09:27 +0000
+Message-ID: <523867.c4532650017@nixpkgs.nixlore.dev>
+In-Reply-To: <523867@nixpkgs.nixlore.dev>
+References: <523867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523920/commits/d338f57a073d326d0330bb27c90273eef68631a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523867#issuecomment-4532650017
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/frser-sqlite-datasource/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/frser-sqlite-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/frser-sqlite-datasource/default.nix
-index 12a1053d3dae..85f5dfeed814 100644
---- a/pkgs/servers/monitoring/grafana/plugins/frser-sqlite-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/frser-sqlite-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "frser-sqlite-datasource";
--  version = "4.0.2";
--  zipHash = "sha256-soRmlYBhFhUoQmSGJC6mMP+UH7nqKzBTVItOk2WFggs=";
-+  version = "4.0.6";
-+  zipHash = "sha256-5c4jVN0mupvqVrN/ntQFDMkXpGuFigoZHhyv2jgr8Yo=";
-   meta = {
-     description = "Use a SQLite database as a data source in Grafana";
-     license = lib.licenses.asl20;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523867`
+Commit: `20a0686130289a6090b1cb63a4ae968014023850`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- a2ps
+- cups-brother-dcp1610wlpr
+- cups-brother-hl1110
+- cups-brother-hl1210w
+- cups-brother-hl3140cw
+- cups-brother-hl3150cdn
+- cups-brother-hl3170cdw
+- cups-brother-hll2340dw
+- dcp375cw-cupswrapper
+- dcp375cwlpr
+- dcp9020cdw-cupswrapper
+- dcp9020cdwlpr
+- dcpj785dw
+- dcpj785dw-cupswrapper
+- mfc5890cncupswrapper
+- mfc5890cnlpr
+- mfcj470dw-cupswrapper
+- mfcj470dwlpr
+- mfcj6510dw-cupswrapper
+- mfcj6510dwlpr
+- mfcj880dwcupswrapper
+- mfcj880dwlpr
