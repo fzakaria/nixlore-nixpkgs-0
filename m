@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.urllib3: 2.6.3 -> 2.7.0
-Date: Tue, 26 May 2026 16:44:48 +0000
-Message-ID: <523660.merged.1779813888@nixpkgs.nixlore.dev>
-In-Reply-To: <523660@nixpkgs.nixlore.dev>
-References: <523660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.paramiko: 4.0.0 -> 5.0.0
+Date: Tue, 26 May 2026 16:45:05 +0000
+Message-ID: <523673.c4546370926@nixpkgs.nixlore.dev>
+In-Reply-To: <523673@nixpkgs.nixlore.dev>
+References: <523673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523660
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523673#issuecomment-4546370926
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b95ccd5ade3d2c2c99f40e567e69becbd7b8c5c5.
+Successfully created backport PR for `staging-26.05`:
+- #524508
