@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/guix: refactor substituters options
-Date: Tue, 26 May 2026 15:49:38 +0000
-Message-ID: <492722.rc3305049244@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 15:52:39 +0000
+Message-ID: <492722.rc3305069258@nixpkgs.nixlore.dev>
 In-Reply-To: <492722.rc3297093994@nixpkgs.nixlore.dev>
 References: <492722@nixpkgs.nixlore.dev> <492722.rc3297093994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#discussion_r3305049244
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#discussion_r3305069258
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- Default substituter URLs and keys for Guix (`services.guix.substituters.urls` and `services.guix.authorizedKeys` respectively) are now set in the module's config, making them of the same priority as user-defined values, and accessing `options.services.guix.substituters.urls.default` is no longer necessary.
 
-and on whether to leave `default = []` or not:
-- yes: legacy `options...urls.default ++ ["some.other" "repo.org"]` will produce only `["some.other" "repo.org"]`: possible to evaluate, will only be noticed after build, if not after activation
-- no: legacy `options...urls.default ++ ["some.other" "repo.org"]` will not evaluate, because `options...urls.default` isn't defined
+I totally understand the change and the motivation of this PR.
 
-i wish there were an explicit way to point the user
+My point is this can be implemented in a **backward-compatible** way by adding `default = [ ];`.  There seems to be miscommunication somehow: you seem to fail to get that.
+
+Anyway, I have made it clear that this comment is not blocking.  So feel free to ignore it.
