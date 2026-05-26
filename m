@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "aeshakhzod" <aeshakhzod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: 2.0.2 -> 2.1.0
-Date: Tue, 26 May 2026 09:50:39 +0000
-Message-ID: <523962.c4543043953@nixpkgs.nixlore.dev>
-In-Reply-To: <523962@nixpkgs.nixlore.dev>
-References: <523962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e-imzo: 6.3.7 -> 6.4.7
+Date: Tue, 26 May 2026 10:18:50 +0000
+Message-ID: <523911.r4362844917@nixpkgs.nixlore.dev>
+In-Reply-To: <523911@nixpkgs.nixlore.dev>
+References: <523911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523962#issuecomment-4543043953
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523911#pullrequestreview-4362844917
+X-GitHub-Login: aeshakhzod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: aeshakhzod <aeshakhzod@users.noreply.github.com>
