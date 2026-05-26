@@ -1,78 +1,42 @@
 From: "Bobbe" <maxschlecht@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] klipper-flash: support flashing avr mcus via avrdude
-Date: Tue, 26 May 2026 12:57:32 +0000
-Message-ID: <524434.patch.d5cde8fff6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] klipper: add klipper-canbus-query wrapper binary
+Date: Tue, 26 May 2026 12:57:33 +0000
+Message-ID: <524434.patch.92d82382a942@nixpkgs.nixlore.dev>
 In-Reply-To: <524434@nixpkgs.nixlore.dev>
 References: <524434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524434/commits/d5cde8fff6df4f49596ddba943ba3210253822ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524434/commits/92d82382a9428a68f28ad931b588c06baf46de35
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/klipper/klipper-firmware.nix |  1 +
- pkgs/servers/klipper/klipper-flash.nix    | 26 ++++++++++++++++++++++-
- 2 files changed, 26 insertions(+), 1 deletion(-)
+ pkgs/servers/klipper/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/servers/klipper/klipper-firmware.nix b/pkgs/servers/klipper/klipper-firmware.nix
-index 16c673aca132..6ab6beac9ac3 100644
---- a/pkgs/servers/klipper/klipper-firmware.nix
-+++ b/pkgs/servers/klipper/klipper-firmware.nix
-@@ -72,6 +72,7 @@ stdenv.mkDerivation {
-     cp ./.config $out/config
-     cp out/klipper.bin $out/ || true
-     cp out/klipper.elf $out/ || true
-+    cp out/klipper.elf.hex $out/ || true
-     cp out/klipper.uf2 $out/ || true
+diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+index 7705d40a9e75..6a71af6de33a 100644
+--- a/pkgs/servers/klipper/default.nix
++++ b/pkgs/servers/klipper/default.nix
+@@ -90,6 +90,7 @@ stdenv.mkDerivation rec {
+       p: with p; [
+         numpy
+         matplotlib
++        python-can
+       ]
+     )).interpreter;
  
-     mkdir -p $out/lib/
-diff --git a/pkgs/servers/klipper/klipper-flash.nix b/pkgs/servers/klipper/klipper-flash.nix
-index 7aa8d0c39b02..14379c4b3156 100644
---- a/pkgs/servers/klipper/klipper-flash.nix
-+++ b/pkgs/servers/klipper/klipper-flash.nix
-@@ -22,6 +22,26 @@ let
-     if matches != null then head matches else null;
-   matchPlatform = getConfigField "CONFIG_BOARD_DIRECTORY";
-   matchBoard = getConfigField "CONFIG_MCU";
-+  matchAvrdudeProtocol = getConfigField "CONFIG_AVRDUDE_PROTOCOL";
-+  flashUsbSupportedBoards = [
-+    "sam3"
-+    "sam4"
-+    "same70"
-+    "samd"
-+    "same5"
-+    "lpc176"
-+    "stm32f103"
-+    "stm32f4"
-+    "stm32f042"
-+    "stm32f070"
-+    "stm32f072"
-+    "stm32g0b1"
-+    "stm32f7"
-+    "stm32h7"
-+    "stm32l4"
-+    "stm32g4"
-+    "rp2"
-+  ];
- in
- assert lib.assertMsg (
-   (flashDevice != null) != (canbusNetwork != null && canbusDevice != null)
-@@ -43,10 +63,14 @@ writeShellApplication {
-   text =
-     # generic USB script for most things with serial and bootloader (see MCU_TYPES in scripts/flash_usb.py)
-     if flashDevice != null then
--      if matchBoard != null && matchPlatform != null then
-+      if (builtins.elem matchBoard flashUsbSupportedBoards) && matchPlatform != null then
-         ''
-           ${klipper}/lib/scripts/flash_usb.py -t ${matchBoard} -d ${flashDevice} ${klipper-firmware}/klipper.bin "$@"
-         ''
-+      else if matchPlatform == "avr" && matchAvrdudeProtocol != null && matchBoard != null then
-+        ''
-+          avrdude -p${matchBoard} -c${matchAvrdudeProtocol} -P"${flashDevice}" -D -U"flash:w:${klipper-firmware}/klipper.elf.hex:i"
-+        ''
-       else
-         ''
-           cat <<EOF
+@@ -127,6 +128,11 @@ stdenv.mkDerivation rec {
+       --subst-var-by "script" "calibrate_shaper.py"
+     chmod 755 "$out/bin/klipper-calibrate-shaper"
+ 
++    substitute "$pythonScriptWrapper" "$out/bin/klipper-canbus-query" \
++      --subst-var "out" \
++      --subst-var-by "script" "canbus_query.py"
++    chmod 755 "$out/bin/klipper-canbus-query"
++
+     runHook postInstall
+   '';
+ 
