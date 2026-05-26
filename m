@@ -1,15 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnsi and dnst: NLNetLabs's command-line DNS utilities
-Date: Tue, 26 May 2026 16:40:26 +0000
-Message-ID: <521435.c4546321735@nixpkgs.nixlore.dev>
-In-Reply-To: <521435@nixpkgs.nixlore.dev>
-References: <521435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
+Date: Tue, 26 May 2026 16:40:56 +0000
+Message-ID: <521373.c4546325771@nixpkgs.nixlore.dev>
+In-Reply-To: <521373@nixpkgs.nixlore.dev>
+References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521435#issuecomment-4546321735
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#issuecomment-4546325771
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering, why does one fetch from github and the other from crates.io ? I think github is the more common choice in nixpkgs.
+I think it's time for a rebase on top of staging.
+
+> Tensorboard 1.21 fixes setuptools compat, but we consume a wheel and it is only tagged on Git last I looked.
+
+I can't see it on either PyPI or https://github.com/tensorflow/tensorboard/tags. Maybe we can apply https://github.com/tensorflow/tensorboard/commit/29f809f4737489912612635d9079a61f8e570bb8 as a patch?
