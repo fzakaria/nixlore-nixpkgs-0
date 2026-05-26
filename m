@@ -1,50 +1,76 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frr: fix cross build with lua scripting
-Date: Tue, 26 May 2026 09:46:03 +0000
-Message-ID: <524390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frr: fix cross build with lua scripting
+Date: Tue, 26 May 2026 09:46:04 +0000
+Message-ID: <524390.patch.bc8afa0d9f41@nixpkgs.nixlore.dev>
+In-Reply-To: <524390@nixpkgs.nixlore.dev>
+References: <524390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524390/commits/bc8afa0d9f419e76c4f5f53e98643690ce25f7a1
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make the --enable-scripting optional to allow for minimalized builds and ensure lua is correctly referenced in cross builds.
+Make the --enable-scripting optional to allow for minimalized
+builds and ensure lua is correctly referenced in cross builds.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524390
-base-commit: 87fcb8ea8bba4b3211a4f9f341d7259c13506a2a
+ pkgs/by-name/fr/frr/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
+index f3caad2e61d6..748f8544ca91 100644
+--- a/pkgs/by-name/fr/frr/package.nix
++++ b/pkgs/by-name/fr/frr/package.nix
+@@ -46,6 +46,7 @@
+   cumulusSupport ? false,
+   irdpSupport ? true,
+   mgmtdSupport ? true,
++  scriptingSupport ? true,
+   # Experimental as of 10.1, reconsider if upstream changes defaults
+   grpcSupport ? false,
+ 
+@@ -120,7 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+     readline
+     rtrlib
+-    lua53Packages.lua
+     sqlite
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+@@ -135,11 +135,17 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals grpcSupport [
+     grpc
+     protobuf
++  ]
++  ++ lib.optionals scriptingSupport [
++    lua53Packages.lua
+   ];
+ 
+   # otherwise in cross-compilation: "configure: error: no working python version found"
+   depsBuildBuild = [
+     buildPackages.python3
++  ]
++  ++ lib.optionals scriptingSupport [
++    buildPackages.lua53Packages.lua
+   ];
+ 
+   # cross-compiling: clippy is compiled with the build host toolchain, split it out to ease
+@@ -157,7 +163,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-logfile-mask=0640"
+     "--enable-multipath=${toString numMultipath}"
+     "--enable-config-rollbacks"
+-    "--enable-scripting"
+     "--enable-user=frr"
+     "--enable-vty-group=frrvty"
+     "--localstatedir=/var"
+@@ -171,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.strings.enableFeature irdpSupport "irdp")
+     (lib.strings.enableFeature mgmtdSupport "mgmtd")
+     (lib.strings.enableFeature grpcSupport "grpc")
++    (lib.strings.enableFeature scriptingSupport "scripting")
+ 
+     # routing protocols
+     (lib.strings.enableFeature bgpdSupport "bgpd")
