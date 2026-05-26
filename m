@@ -1,15 +1,25 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pkgs/stdenv/freebsd: update x86_64-unknown-freebsd bootstrap-files
-Date: Tue, 26 May 2026 22:05:58 +0000
-Message-ID: <524460.merged.1779833158@nixpkgs.nixlore.dev>
-In-Reply-To: <524460@nixpkgs.nixlore.dev>
-References: <524460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nvidia-cutlass-dsl-libs-base: fix installation for proper discoverability
+Date: Tue, 26 May 2026 22:07:31 +0000
+Message-ID: <524544.rc3307144178@nixpkgs.nixlore.dev>
+In-Reply-To: <524544.patch.4eda56ae1469@nixpkgs.nixlore.dev>
+References: <524544@nixpkgs.nixlore.dev> <524544.patch.4eda56ae1469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524460
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524544#discussion_r3307144178
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c981866397718dd1289b2e7ae6116c602dc911b7.
+> diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix b/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
+> @@ -27,9 +27,7 @@ buildPythonPackage (finalAttrs: {
+>      nvidia-cutlass-dsl-libs-base
+>    ];
+>  
+> -  # The `cutlass` module is provided by `nvidia-cutlass-dsl-libs-base` via a `.pth` file.
+> -  # pythonImportsCheck uses PYTHONPATH, which Python's site.py doesn't scan for `.pth` files.
+> -  dontUsePythonImportsCheck = true;
+> +  pythonImportsCheck = [ "cutlass" ];
+
+Does this package not provide additional modules?
