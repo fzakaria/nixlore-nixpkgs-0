@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curl{,Minimal}: patch shebang of wcurl script with host runtimeShell
-Date: Tue, 26 May 2026 18:11:34 +0000
-Message-ID: <493004.closed.1779819094@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 18:11:36 +0000
+Message-ID: <493004.reopened.1779819096@nixpkgs.nixlore.dev>
 In-Reply-To: <493004@nixpkgs.nixlore.dev>
 References: <493004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
