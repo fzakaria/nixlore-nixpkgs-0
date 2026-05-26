@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 8.0.4033.26 -> 8.0.4033.34
-Date: Tue, 26 May 2026 09:33:47 +0000
-Message-ID: <524344.merged.1779788027@nixpkgs.nixlore.dev>
-In-Reply-To: <524344@nixpkgs.nixlore.dev>
-References: <524344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gelly: 1.1.2 -> 1.3.0
+Date: Tue, 26 May 2026 09:33:58 +0000
+Message-ID: <524370.merged.1779788038@nixpkgs.nixlore.dev>
+In-Reply-To: <524370@nixpkgs.nixlore.dev>
+References: <524370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524370
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ddabe84966be7d03baa21e368d83c7cd2d379e1.
+Merged into release-26.05 as 8b2a452dd52e7b7c2b8626200fa2c94f8aed181e.
