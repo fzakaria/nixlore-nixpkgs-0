@@ -1,17 +1,22 @@
-From: "sgsunder" <sgsunder@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/steam: fails to launch
-Date: Tue, 26 May 2026 01:23:52 +0000
-Message-ID: <523427.c4538802023@nixpkgs.nixlore.dev>
-In-Reply-To: <523427@nixpkgs.nixlore.dev>
-References: <523427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_search: 0.23.0 -> 0.23.4
+Date: Tue, 26 May 2026 03:47:15 +0000
+Message-ID: <523189.rc3301087167@nixpkgs.nixlore.dev>
+In-Reply-To: <523189.rc3294993204@nixpkgs.nixlore.dev>
+References: <523189@nixpkgs.nixlore.dev> <523189.rc3294993204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4538802023
-X-GitHub-Login: sgsunder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523189#discussion_r3301087167
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me, all I had to do was set `programs.gamescope.capSysNice = false;` to fix this. I was able to leave `programs.steam.gamescopeSession.enable = true;`.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
+> @@ -1,6 +1,6 @@
+>  {
+>    buildPgrxExtension,
+> -  cargo-pgrx_0_17_0,
+> +  cargo-pgrx, # 0.18.0
 
-All three methods of launching (`steam` in terminal, .desktop file in GNOME 50, and the gamescope session) worked.
+Done
