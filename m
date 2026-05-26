@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-security: 5.8.0 -> 5.8.1
-Date: Tue, 26 May 2026 17:55:07 +0000
-Message-ID: <522973.c4547129439@nixpkgs.nixlore.dev>
-In-Reply-To: <522973@nixpkgs.nixlore.dev>
-References: <522973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.51
+Date: Tue, 26 May 2026 17:55:38 +0000
+Message-ID: <522591.r4366203550@nixpkgs.nixlore.dev>
+In-Reply-To: <522591@nixpkgs.nixlore.dev>
+References: <522591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522973#issuecomment-4547129439
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522591#pullrequestreview-4366203550
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524525
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
