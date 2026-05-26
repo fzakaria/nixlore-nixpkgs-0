@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] bird2: 2.18.1 -> 2.19.0; bird3: 3.2.1 -> 3.3.0
-Date: Tue, 26 May 2026 19:59:05 +0000
-Message-ID: <524569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bird2: 2.18.1 -> 2.19.0
+Date: Tue, 26 May 2026 19:59:06 +0000
+Message-ID: <524569.patch.04f1170f5e6e@nixpkgs.nixlore.dev>
+In-Reply-To: <524569@nixpkgs.nixlore.dev>
+References: <524569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524569/commits/04f1170f5e6e4dc3c66c1fa0ab7ee54dd0bfd4a6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524024.
+Diff: https://gitlab.nic.cz/labs/bird/-/compare/v2.18.1...v2.19.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v2.19.0/NEWS
+(cherry picked from commit 197d3402b38f4c4dd087ac99dd3f3d49c896cd06)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524569
-base-commit: c331fb6f1d66405d76b1989450275fbb007e9ccb
+ pkgs/by-name/bi/bird2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
+index 0ab5f5eb73fb..8c1bfe924e6a 100644
+--- a/pkgs/by-name/bi/bird2/package.nix
++++ b/pkgs/by-name/bi/bird2/package.nix
+@@ -12,14 +12,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bird";
+-  version = "2.18.1";
++  version = "2.19.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.nic.cz";
+     owner = "labs";
+     repo = "bird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tYICTipTzugtb7kv/zwsChM8v+zJ2TVsotEkJDcZCto=";
++    hash = "sha256-xk3z5kkjnInmIwtE6Q7kCJ5P5Njt/Oz1+HPO0vcr93E=";
+   };
+ 
+   nativeBuildInputs = [
