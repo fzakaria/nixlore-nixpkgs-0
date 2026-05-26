@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.12.4 -> 3.13.1
-Date: Tue, 26 May 2026 13:41:55 +0000
-Message-ID: <518799.c4544595589@nixpkgs.nixlore.dev>
-In-Reply-To: <518799@nixpkgs.nixlore.dev>
-References: <518799@nixpkgs.nixlore.dev>
+Subject: Re: Why would someone disable `security.enableWrappers`?
+Date: Tue, 26 May 2026 14:19:35 +0000
+Message-ID: <518955.c4544960550@nixpkgs.nixlore.dev>
+In-Reply-To: <518955@nixpkgs.nixlore.dev>
+References: <518955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518799#issuecomment-4544595589
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518955#issuecomment-4544960550
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the cross build also broken on master?
+> It doesn't seem outlandish to not want any setuid binary on the filesystem, especially for an embedded system.
+
+Exactly, this was introduced for embedded non-interactive systems.
+
+> whether we should somehow ban or at least warn users from setting security.enableWrappers = false, because otherwise they will encounter nasty trouble.
+
+Why would you enable this option in the first place if you don't understand it? It's not a default, not at all exposed to "normal" users. So IMO it can just remain as it is.
