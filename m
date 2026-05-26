@@ -1,15 +1,53 @@
-From: "hclsys" <hclsys@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.72.0 -> 0.73.1
-Date: Tue, 26 May 2026 03:54:50 +0000
-Message-ID: <524290.c4539847429@nixpkgs.nixlore.dev>
-In-Reply-To: <524290@nixpkgs.nixlore.dev>
-References: <524290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vcmi: fix build (broken hash)
+Date: Tue, 26 May 2026 03:56:02 +0000
+Message-ID: <524297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524290#issuecomment-4539847429
-X-GitHub-Login: hclsys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524297
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done — updated the description to the current PR template, with the build/version-check proof and an automation/AI disclosure. Thanks for the pointer.
+This is mysterious, since upstream says they did not moved the tag: https://github.com/vcmi/vcmi/issues/7382
+
+It is not clear what happened. Maybe a wrong version was cached in ryantm build machine? Without that old
+`/nix/store/04ixyx6agsfbgf99ag5mf01fxm1hv4gb-source`, we cannot prove what it contained.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524297
+base-commit: b5bdf0205956ca04ee0b87e52fa6500be413f251
