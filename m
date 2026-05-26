@@ -1,24 +1,40 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: 4.39.19 -> 4.39.20
-Date: Tue, 26 May 2026 16:11:37 +0000
-Message-ID: <524462.c4546029097@nixpkgs.nixlore.dev>
-In-Reply-To: <524462@nixpkgs.nixlore.dev>
-References: <524462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypresence: 4.3.0-unstable-2025-03-27 -> 4.6.1
+Date: Tue, 26 May 2026 16:11:48 +0000
+Message-ID: <524493.c4546031242@nixpkgs.nixlore.dev>
+In-Reply-To: <524493@nixpkgs.nixlore.dev>
+References: <524493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524462#issuecomment-4546029097
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524493#issuecomment-4546031242
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
+## `nixpkgs-review` result
 
-> I have no idea what is causing the darwin build failures, but FWIW they are already happening on Hydra: https://hydra.nixos.org/build/330331636
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Yeah, that's weird.
-There's a lot of `(node:15703) Warning: File descriptor 32 [open/closed] [...]` in the logs and an `Assertion failed: (errno == EINTR), function uv__io_poll, file kqueue.c, line 279.`
-These are different from the previous darwin fails that were happening a while ago (#452392).
+Command: `nixpkgs-review pr 524493`
+Commit: `15577f90e5e5b473f1c2005c1c0d67929e776eb7`
 
-Not sure what is the cause, but seems like it broke when nothing changed in the authelia files, so probably something unrelated.
-And since this contains security fixes, I am on the side of merging this quickly.
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- lutris
+- lutris-free
+
+  :white_check_mark: 9 packages built:
+
+- high-tide
+- jellyfin-mpv-shim
+- lutris-unwrapped
+- python313Packages.pypresence
+- python314Packages.pypresence
+- quodlibet-full
+- quodlibet-xine-full
+- rare
+- skytemple
