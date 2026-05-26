@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.rime: 1.6.0 -> 1.6.1
-Date: Tue, 26 May 2026 00:43:59 +0000
-Message-ID: <524264.patch.2f387762e26b@nixpkgs.nixlore.dev>
-In-Reply-To: <524264@nixpkgs.nixlore.dev>
-References: <524264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: migrate to by-name
+Date: Tue, 26 May 2026 00:46:16 +0000
+Message-ID: <524261.c4538559788@nixpkgs.nixlore.dev>
+In-Reply-To: <524261@nixpkgs.nixlore.dev>
+References: <524261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524264/commits/2f387762e26b435d813e3efac8e27850cd9757e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524261#issuecomment-4538559788
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix
-index 02ffa2bddb18..db5411b0d6cb 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-rime/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-rime";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "rime";
-     repo = "ibus-rime";
-     rev = version;
--    sha256 = "sha256-prxXFC5l7JKmrKJe2R5U7kKJmb2m06B+Tic+m6LGthM=";
-+    sha256 = "sha256-7RyCJpgGMqq5s4ijTDA2aq2CtpnQ1HOwO9aPrizSaSo=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524261`
+Commit: [`6d4c7658fa34a4b8ba71666fa95dd196c6958145`](https://github.com/NixOS/nixpkgs/commit/6d4c7658fa34a4b8ba71666fa95dd196c6958145) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d4c7658fa34a4b8ba71666fa95dd196c6958145..pull/524261/head))
+Merge: [`03a603a489a59b2daf6ea58d8a4e2688b25f39a9`](https://github.com/NixOS/nixpkgs/commit/03a603a489a59b2daf6ea58d8a4e2688b25f39a9)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26425799337
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
