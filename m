@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitrise: 2.40.0 -> 2.40.3
-Date: Tue, 26 May 2026 10:58:10 +0000
-Message-ID: <524410.patch.161c1627b20c@nixpkgs.nixlore.dev>
-In-Reply-To: <524410@nixpkgs.nixlore.dev>
-References: <524410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.black-metal-theme-neovim: init at 2.0
+Date: Tue, 26 May 2026 10:58:38 +0000
+Message-ID: <524398.c4543689068@nixpkgs.nixlore.dev>
+In-Reply-To: <524398@nixpkgs.nixlore.dev>
+References: <524398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524410/commits/161c1627b20c84d463e3956e56b287c4c137df11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524398#issuecomment-4543689068
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitrise/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
-index c0b20a3222f8..c5666ea36a47 100644
---- a/pkgs/by-name/bi/bitrise/package.nix
-+++ b/pkgs/by-name/bi/bitrise/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "bitrise";
--  version = "2.40.0";
-+  version = "2.40.3";
- 
-   src = fetchFromGitHub {
-     owner = "bitrise-io";
-     repo = "bitrise";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jY1aJAk3O7jAfQAYPpQIgUD+CMxcBAggE0bvWeAEgDk=";
-+    hash = "sha256-xPv14BBzGxLxnVpsdzqp0///BbbNUNs92x1jLbRGj94=";
-   };
- 
-   # many tests rely on writable $HOME/.bitrise and require network access
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524398 --package vimPlugins.black-metal-theme-neovim`
+Commit: `b2e30c549d587dfd52ef4439d1c8b07e8c8ded42`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.black-metal-theme-neovim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.black-metal-theme-neovim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.black-metal-theme-neovim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.black-metal-theme-neovim
