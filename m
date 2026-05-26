@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tally: 1.0.73 -> 1.0.74
-Date: Tue, 26 May 2026 20:51:02 +0000
-Message-ID: <524582.patch.56f7ef484fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <524582@nixpkgs.nixlore.dev>
-References: <524582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport staging-26.05] switch-to-configuration-ng: harden user-unit migration second pass
+Date: Tue, 26 May 2026 20:51:45 +0000
+Message-ID: <524583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524582/commits/56f7ef484fb728bee296fdad4975186dc608eff4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-tally/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #517768.
 
-diff --git a/pkgs/by-name/ca/cargo-tally/package.nix b/pkgs/by-name/ca/cargo-tally/package.nix
-index 0f84275cf0d8..78bce4e915c5 100644
---- a/pkgs/by-name/ca/cargo-tally/package.nix
-+++ b/pkgs/by-name/ca/cargo-tally/package.nix
-@@ -6,14 +6,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-tally";
--  version = "1.0.73";
-+  version = "1.0.74";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-aYVo/mI4YoohwxXoIL9vpuPN526sPnQMV1PnUqJEO2U=";
-+    hash = "sha256-JZtELsvxOx6FFQ+l8fbhPnR8Tt+sQWV4fGsoS8ue4QY=";
-   };
- 
--  cargoHash = "sha256-+TIYJn0BvFBmhVkldOTtAvQv5Uj5sLsJ4OGNH3ic8lU=";
-+  cargoHash = "sha256-Vn5OSJNpwE3rjs+tYX784o1Khrcf4f21dvb8Yn/c9bY=";
- 
-   meta = {
-     description = "Graph the number of crates that depend on your crate over time";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524583
+base-commit: b0ec836b874cc778fa2eb788f07d99d928601afc
