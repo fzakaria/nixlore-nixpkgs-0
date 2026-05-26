@@ -1,56 +1,45 @@
-From: "ilai-deutel" <ilai-deutel@users.noreply.github.com>
+From: =?utf-8?q?Ila=C3=AF_Deutel?= <root@ilai.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] amber-lang: 0.5.1-alpha -> 0.6.0-alpha
-Date: Tue, 26 May 2026 17:25:09 +0000
-Message-ID: <524518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] amber-lang: add versionCheckHook, include unstable in updateScript
+Date: Tue, 26 May 2026 17:25:10 +0000
+Message-ID: <524518.patch.61af9b9ab1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <524518@nixpkgs.nixlore.dev>
+References: <524518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524518/commits/61af9b9ab1c612fd4e2f1d91db26ca1b3c89ecd3
 X-GitHub-Login: ilai-deutel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New release: https://github.com/amber-lang/amber/releases/tag/0.6.0-alpha
-
-* Updated package version
-* Updated license: GNU General Public License v3.0 or later → GNU Lesser General Public License v3.0 only
-* Removed patch that was merged upstream
-* Fixed binary paths in tests, skip new network-dependent test
-* Added passthru tests for new target shells: zsh, ksh
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524518
-base-commit: c901ee899d2d87f284e8bc8806fabbb9cb91071a
+ pkgs/by-name/am/amber-lang/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/am/amber-lang/package.nix b/pkgs/by-name/am/amber-lang/package.nix
+index a704fbd47fa1..40efcab57a60 100644
+--- a/pkgs/by-name/am/amber-lang/package.nix
++++ b/pkgs/by-name/am/amber-lang/package.nix
+@@ -7,6 +7,7 @@
+   gnused,
+   makeWrapper,
+   installShellFiles,
++  versionCheckHook,
+   stdenv,
+   runCommand,
+   amber-lang,
+@@ -62,8 +63,13 @@ rustPlatform.buildRustPackage rec {
+       --bash <($out/bin/amber completion)
+   '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
+   passthru = {
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
+     tests.run = runCommand "amber-lang-eval-test" { nativeBuildInputs = [ amber-lang ]; } ''
+       diff -U3 --color=auto <(amber eval 'echo "Hello, World"') <(echo 'Hello, World')
+       touch $out
