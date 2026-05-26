@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] engrampa: 1.28.2 -> 1.28.3
-Date: Tue, 26 May 2026 15:50:02 +0000
-Message-ID: <523655.merged.1779810602@nixpkgs.nixlore.dev>
-In-Reply-To: <523655@nixpkgs.nixlore.dev>
-References: <523655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.twisted: 25.5.0 -> 26.4.0
+Date: Tue, 26 May 2026 16:43:06 +0000
+Message-ID: <523727.merged.1779813786@nixpkgs.nixlore.dev>
+In-Reply-To: <523727@nixpkgs.nixlore.dev>
+References: <523727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523655
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523727
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed85230c700508e330e36a3e8f91c7fcae8c9ae7.
+Merged into staging as f6b6b9799fdf7a16678f800a2bf18095e77136a8.
