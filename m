@@ -1,19 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adb-shell: switch to pyproject
-Date: Tue, 26 May 2026 01:32:49 +0000
-Message-ID: <524191.r4359744475@nixpkgs.nixlore.dev>
-In-Reply-To: <524191@nixpkgs.nixlore.dev>
-References: <524191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] workflows: migrate from app-id to client-id
+Date: Tue, 26 May 2026 01:34:52 +0000
+Message-ID: <524271.merged.1779759292@nixpkgs.nixlore.dev>
+In-Reply-To: <524271@nixpkgs.nixlore.dev>
+References: <524271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524191#pullrequestreview-4359744475
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524271
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Merged into release-25.11 as 4effe8d21b7f1427c49eac78dba9eff4b7cd1b84.
