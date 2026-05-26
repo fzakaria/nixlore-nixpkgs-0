@@ -1,36 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/92] vimPlugins.vim-prosession: override license to vim
-Date: Tue, 26 May 2026 16:16:44 +0000
-Message-ID: <524501.patch.3a5811a964c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/92] vimPlugins.vim-smalls: override license to cc-by-30
+Date: Tue, 26 May 2026 16:16:45 +0000
+Message-ID: <524501.patch.52ddaa37a168@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/3a5811a964c7ffb79524e31ecb960bd32ad3ed73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/52ddaa37a16825ce3b975a9393f23addae7f0bee
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 442f053c3611a6ec59051cebaaf5dce2ee08ec7a)
+(cherry picked from commit 6db2e797b3f0c69ec61dde10e699c25e59820a17)
 ---
  pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 8fe86511bd43..dfe2c5e48b8c 100644
+index dfe2c5e48b8c..7c450e585b3d 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5561,6 +5561,12 @@ assertNoAdditions {
+@@ -5642,6 +5642,12 @@ assertNoAdditions {
      };
    });
  
-+  vim-prosession = super.vim-prosession.overrideAttrs (old: {
++  vim-smalls = super.vim-smalls.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.vim;
++      license = lib.licenses.cc-by-30;
 +    };
 +  });
 +
-   vim-ps1 = super.vim-ps1.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.asl20;
+   vim-snipmate = super.vim-snipmate.overrideAttrs (old: {
+     dependencies = with self; [
+       vim-addon-mw-utils
