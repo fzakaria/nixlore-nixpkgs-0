@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clorinde: 1.4.1 -> 2.0.0
-Date: Tue, 26 May 2026 10:33:33 +0000
-Message-ID: <524276.c4543453839@nixpkgs.nixlore.dev>
-In-Reply-To: <524276@nixpkgs.nixlore.dev>
-References: <524276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owners: Add @tfc to nixos test driver modules folder
+Date: Tue, 26 May 2026 10:34:40 +0000
+Message-ID: <524366.r4362967988@nixpkgs.nixlore.dev>
+In-Reply-To: <524366@nixpkgs.nixlore.dev>
+References: <524366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524276#issuecomment-4543453839
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524366#pullrequestreview-4362967988
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524406
+Approved.
+
+Thank you!
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
