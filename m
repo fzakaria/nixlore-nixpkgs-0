@@ -1,40 +1,41 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainloop{,-community}: migrate to by-name
+Subject: [PATCH 1/1] sftool: 0.2.2 -> 0.2.3
 Date: Tue, 26 May 2026 15:22:22 +0000
-Message-ID: <524481.c4545578804@nixpkgs.nixlore.dev>
-In-Reply-To: <524481@nixpkgs.nixlore.dev>
-References: <524481@nixpkgs.nixlore.dev>
+Message-ID: <524483.patch.7bbf46808cd6@nixpkgs.nixlore.dev>
+In-Reply-To: <524483@nixpkgs.nixlore.dev>
+References: <524483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524481#issuecomment-4545578804
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524483/commits/7bbf46808cd6ee68afd3a473d56bb7458b45ba5c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 524481`
-Commit: [`81610df001abc58a433c93a90f3758205f76b535`](https://github.com/NixOS/nixpkgs/commit/81610df001abc58a433c93a90f3758205f76b535) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81610df001abc58a433c93a90f3758205f76b535..pull/524481/head))
-Merge: [`79c598bb0af3eedd4cd24ae598c17ab7aa5054d6`](https://github.com/NixOS/nixpkgs/commit/79c598bb0af3eedd4cd24ae598c17ab7aa5054d6)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26457354941
-
-
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+ pkgs/by-name/sf/sftool/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/by-name/sf/sftool/package.nix b/pkgs/by-name/sf/sftool/package.nix
+index 6d0422180938..d262c5dd0f0c 100644
+--- a/pkgs/by-name/sf/sftool/package.nix
++++ b/pkgs/by-name/sf/sftool/package.nix
+@@ -10,15 +10,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sftool";
+-  version = "0.2.2";
++  version = "0.2.3";
+   src = fetchFromGitHub {
+     owner = "OpenSiFli";
+     repo = "sftool";
+     tag = finalAttrs.version;
+-    hash = "sha256-pWECmFzxOLhmiascyK1yS/uzZ3O/MVze/cRNgE01ptY=";
++    hash = "sha256-W7ndWXwhXuY5w299njDONgmkRWmvHxX0hBYW/+yVp38=";
+   };
+ 
+-  cargoHash = "sha256-mvL102oT4WxpEEplxSu6uxp+odLHFB3n6mBcztXXmRA=";
++  cargoHash = "sha256-STOL4spLNxdXv3jUov9qMg9ToYzK7aQpT31xy/aec2k=";
+ 
+   nativeBuildInputs = [
+     pkg-config
