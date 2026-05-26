@@ -1,15 +1,17 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rgx: 0.12.1 -> 0.12.3
-Date: Tue, 26 May 2026 20:04:59 +0000
-Message-ID: <523388.c4548294125@nixpkgs.nixlore.dev>
-In-Reply-To: <523388@nixpkgs.nixlore.dev>
-References: <523388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: 1.9.3 -> 1.9.4
+Date: Tue, 26 May 2026 20:23:06 +0000
+Message-ID: <523067.r4367218755@nixpkgs.nixlore.dev>
+In-Reply-To: <523067@nixpkgs.nixlore.dev>
+References: <523067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523388#issuecomment-4548294125
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523067#pullrequestreview-4367218755
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
