@@ -1,50 +1,24 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.types: use hasStorePathPrefix from lib.strings instead of lib.path
-Date: Tue, 26 May 2026 20:33:48 +0000
-Message-ID: <524577.patch.512c40f92fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <524577@nixpkgs.nixlore.dev>
-References: <524577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] command-not-found: don't require lib.mkForce to set dbPath
+Date: Tue, 26 May 2026 20:37:43 +0000
+Message-ID: <524578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524577/commits/512c40f92fd155ccd4e81301a55e04c958b4f1c4
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #517324.
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 3cb3c64baf05..458a4b713132 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -83,7 +83,10 @@ let
-     unions
-     empty
-     ;
--  inherit (lib.path) hasStorePathPrefix;
-+
-+  # lib.path also has a version of this function, but this one is faster since
-+  # it works on non-path values
-+  inherit (lib.strings) hasStorePathPrefix;
- 
-   inAttrPosSuffix =
-     v: name:
-@@ -728,14 +731,7 @@ rec {
-         check =
-           x:
-           let
--            isInStore = hasStorePathPrefix (
--              if isPath x then
--                x
--              # Discarding string context is necessary to convert the value to
--              # a path and safe as the result is never used in any derivation.
--              else
--                /. + builtins.unsafeDiscardStringContext x
--            );
-+            isInStore = if isExpectedType then hasStorePathPrefix x else false;
-             isAbsolute = substring 0 1 (toString x) == "/";
-             isExpectedType = (
-               if inStore == null || inStore then isStringLike x else isString x # Do not allow a true path, which could be copied to the store later on.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524578
+base-commit: c331fb6f1d66405d76b1989450275fbb007e9ccb
