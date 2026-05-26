@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/console: fix tmpfile rule when imperativeLocale is enabled
-Date: Tue, 26 May 2026 06:32:19 +0000
-Message-ID: <523974.merged.1779777139@nixpkgs.nixlore.dev>
-In-Reply-To: <523974@nixpkgs.nixlore.dev>
-References: <523974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uclibc-ng: 1.0.57 -> 1.0.58
+Date: Tue, 26 May 2026 06:35:24 +0000
+Message-ID: <523890.merged.1779777324@nixpkgs.nixlore.dev>
+In-Reply-To: <523890@nixpkgs.nixlore.dev>
+References: <523890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523974
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec563b9896c6218de6230e6c4f320e0aa3b4e89f.
+Merged into master as 42122cb8da72d21f0472483ec2aa142d2552ba62.
