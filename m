@@ -1,13 +1,13 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openblas: 0.3.32 -> 0.3.33
-Date: Tue, 26 May 2026 12:08:33 +0000
-Message-ID: <524392.closed.1779797313@nixpkgs.nixlore.dev>
-In-Reply-To: <524392@nixpkgs.nixlore.dev>
-References: <524392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sage: 10.7 -> 10.9
+Date: Tue, 26 May 2026 12:10:39 +0000
+Message-ID: <524260.closed.1779797439@nixpkgs.nixlore.dev>
+In-Reply-To: <524260@nixpkgs.nixlore.dev>
+References: <524260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524392
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524260
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
