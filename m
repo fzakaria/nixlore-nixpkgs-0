@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: return nginx config formatter
-Date: Tue, 26 May 2026 16:12:13 +0000
-Message-ID: <510330.rc3305200531@nixpkgs.nixlore.dev>
-In-Reply-To: <510330.patch.a5b9d2cc50fd@nixpkgs.nixlore.dev>
-References: <510330@nixpkgs.nixlore.dev> <510330.patch.a5b9d2cc50fd@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 17:20:02 +0000
+Message-ID: <510330.rc3305604803@nixpkgs.nixlore.dev>
+In-Reply-To: <510330.rc3305200531@nixpkgs.nixlore.dev>
+References: <510330@nixpkgs.nixlore.dev> <510330.rc3305200531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510330#discussion_r3305200531
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510330#discussion_r3305604803
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        ${pkgs.nginx-config-formatter}/bin/nginxfmt --max-empty-lines 0 $out
 > +        ${pkgs.gnused}/bin/sed -i 's/ ;/;/g' $out
 
-lib.getExe
+Fixed!
