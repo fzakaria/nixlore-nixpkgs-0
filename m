@@ -1,16 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libqmi: 1.38.0 add 121 MiB closure size due to 72 MB unbundled documentation in share/doc
-Date: Tue, 26 May 2026 17:54:45 +0000
-Message-ID: <524355.c4547126815@nixpkgs.nixlore.dev>
-In-Reply-To: <524355@nixpkgs.nixlore.dev>
-References: <524355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant.custom-components.smarthq: init at 1.1.0
+Date: Tue, 26 May 2026 18:02:21 +0000
+Message-ID: <524307.r4366244303@nixpkgs.nixlore.dev>
+In-Reply-To: <524307@nixpkgs.nixlore.dev>
+References: <524307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524355#issuecomment-4547126815
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524307#pullrequestreview-4366244303
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch! Looks like there is already a fix in flight:
-- https://github.com/NixOS/nixpkgs/pull/524487
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
