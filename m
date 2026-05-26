@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ouch-rar: 0.7.1 -> 0.8.0
+Subject: [PATCH 1/1] ouch: 0.7.1 -> 0.8.0
 Date: Tue, 26 May 2026 08:58:59 +0000
-Message-ID: <524368.patch.7a6f6b12b25e@nixpkgs.nixlore.dev>
-In-Reply-To: <524368@nixpkgs.nixlore.dev>
-References: <524368@nixpkgs.nixlore.dev>
+Message-ID: <524369.patch.762688e224d3@nixpkgs.nixlore.dev>
+In-Reply-To: <524369@nixpkgs.nixlore.dev>
+References: <524369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524368/commits/7a6f6b12b25e2e92ebe3b5730cc9c2fa87bc7ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524369/commits/762688e224d3969c4e28a7526d9e4c0f6403024a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
