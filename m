@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame2003-plus: 0-unstable-2026-05-15 -> 0-unstable-2026-05-23
-Date: Tue, 26 May 2026 09:00:42 +0000
-Message-ID: <524249.r4362244970@nixpkgs.nixlore.dev>
-In-Reply-To: <524249@nixpkgs.nixlore.dev>
-References: <524249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.newrelic_newrelic: 3.87.3 -> 3.90.0
+Date: Tue, 26 May 2026 09:03:58 +0000
+Message-ID: <524365.merged.1779786238@nixpkgs.nixlore.dev>
+In-Reply-To: <524365@nixpkgs.nixlore.dev>
+References: <524365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524249#pullrequestreview-4362244970
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524365
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 0b62ee12171015daf8e7c2ab5a3b7c6b50d319e9.
