@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kiliankoe" <kiliankoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame: 0-unstable-2026-04-23 -> 0-unstable-2026-05-31
-Date: Tue, 26 May 2026 18:07:53 +0000
-Message-ID: <524530.patch.4fb3bc371793@nixpkgs.nixlore.dev>
-In-Reply-To: <524530@nixpkgs.nixlore.dev>
-References: <524530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fosrl-pangolin: 1.18.3 -> 1.18.4
+Date: Tue, 26 May 2026 18:14:26 +0000
+Message-ID: <524531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524530/commits/4fb3bc3717938d501feabbda9dd8baffd1f1723b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524531
+X-GitHub-Login: kiliankoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/mame.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This bumps pangolin to latest, e.g. 1.18.4.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/mame.nix b/pkgs/applications/emulators/libretro/cores/mame.nix
-index 99538b682af0..7d30ae2ed015 100644
---- a/pkgs/applications/emulators/libretro/cores/mame.nix
-+++ b/pkgs/applications/emulators/libretro/cores/mame.nix
-@@ -9,13 +9,13 @@
- }:
- mkLibretroCore {
-   core = "mame";
--  version = "0-unstable-2026-04-23";
-+  version = "0-unstable-2026-05-31";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mame";
--    rev = "da690d2f5393a45e20ef941980e7d940fb9d2f19";
--    hash = "sha256-7OGD/OEAwVwT0Svepf1XtCqtWbLFXyFL8YTFqOOhVPc=";
-+    rev = "2ffec28bcf65eceb395722c9d721e7d4523fbb56";
-+    hash = "sha256-37SD78rFYgIoI7FDsgHhupYse8QbzwVRrJCXSVjpLCc=";
-     fetchSubmodules = true;
-   };
- 
+I'm on aarch64-darwin, pangolin requires linux, so the build is untested. It is however just a patch bump, so I'm hoping for the CI to take over the rest. Thanks 😬
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524531
+base-commit: 3c74a9f084b7d6bcc25d13818a18de9521711cf1
