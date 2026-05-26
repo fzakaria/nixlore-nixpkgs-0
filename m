@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.swh-core: 4.6.1 -> 4.6.2
-Date: Tue, 26 May 2026 21:28:02 +0000
-Message-ID: <524599.patch.c46032d49d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] luigi: 3.6.0 -> 3.8.1
+Date: Tue, 26 May 2026 21:28:03 +0000
+Message-ID: <524599.patch.9c6d9a7c6c88@nixpkgs.nixlore.dev>
 In-Reply-To: <524599@nixpkgs.nixlore.dev>
 References: <524599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524599/commits/c46032d49d8d864ef869ae5f8f6d8b0bcd9b7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524599/commits/9c6d9a7c6c8877c470ed45b87a3fb3e3aa751c2f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/swh-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lu/luigi/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-core/default.nix b/pkgs/development/python-modules/swh-core/default.nix
-index fd2590ff4cea..60c3cfe9833d 100644
---- a/pkgs/development/python-modules/swh-core/default.nix
-+++ b/pkgs/development/python-modules/swh-core/default.nix
-@@ -51,7 +51,7 @@
+diff --git a/pkgs/by-name/lu/luigi/package.nix b/pkgs/by-name/lu/luigi/package.nix
+index 893173e7515f..ff1ba281badb 100644
+--- a/pkgs/by-name/lu/luigi/package.nix
++++ b/pkgs/by-name/lu/luigi/package.nix
+@@ -1,28 +1,33 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchPypi,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "swh-core";
--  version = "4.6.1";
-+  version = "4.6.2";
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.python.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "luigi";
+-  version = "3.6.0";
++  version = "3.8.1";
    pyproject = true;
  
-   src = fetchFromGitLab {
-@@ -60,7 +60,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "devel";
-     repo = "swh-core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5lL4/Hz8KbWurcDCOHqKh8eNqA1CkliSMCrdeYwqEHs=";
-+    hash = "sha256-CMTdRP1S9m2d9TiZEr491fcN5zpJtJ3N4hfpVTHfrnY=";
+   src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-QbFIUCI8YZ2QBrMKzacz51a4g/x+YIFCBVdmRxkMluM=";
++    pname = "luigi";
++    inherit (finalAttrs) version;
++    hash = "sha256-L6XrXTR05JXeCb2WT1ApNsCPix624PPKPIppEWw40MM=";
    };
  
-   build-system = [
+-  build-system = [ python3.pkgs.setuptools ];
++  build-system = with python3Packages; [
++    hatchling
++    hatch-fancy-pypi-readme
++  ];
+ 
+   pythonRelaxDeps = [ "tenacity" ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     python-dateutil
+     tornado
+     python-daemon
+     tenacity
++    typing-extensions
+   ];
+ 
+   pythonImportsCheck = [ "luigi" ];
