@@ -1,22 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.69.0 -> 1.70.0
-Date: Tue, 26 May 2026 05:14:08 +0000
-Message-ID: <524175.r4360749763@nixpkgs.nixlore.dev>
-In-Reply-To: <524175@nixpkgs.nixlore.dev>
-References: <524175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmfakecloud: 0.0.29 -> 0.0.31
+Date: Tue, 26 May 2026 05:15:41 +0000
+Message-ID: <524309.rc3301367952@nixpkgs.nixlore.dev>
+In-Reply-To: <524309.rc3301351098@nixpkgs.nixlore.dev>
+References: <524309@nixpkgs.nixlore.dev> <524309.rc3301351098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524175#pullrequestreview-4360749763
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524309#discussion_r3301367952
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rm/rmfakecloud/package.nix b/pkgs/by-name/rm/rmfakecloud/package.nix
+> @@ -11,21 +11,21 @@
+> [...]
+> +    hash = "sha256-0eESaBe9FGqDrAumS8ANEEaB4FgbZsgWX1487J3Li4I=";
+>    };
+>  
+> -  vendorHash = "sha256-XksCJ9b5NDIutwqnWP63R2udp/Y5qkkgo2a4TPUi0Z4=";
+> +  vendorHash = "sha256-A+y63w+sEleXFh4ZHgFo1IhsQ2KhqqKW4vRPi393atI=";
+>  
+>    # if using webUI build it
+>    # use env because of https://github.com/NixOS/nixpkgs/issues/358844
 
-changelog: https://github.com/bufbuild/buf/releases/tag/v1.70.0
-diff: https://github.com/bufbuild/buf/compare/v1.69.0...v1.70.0
-
-Changes LGTM. No [new failures](https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26418769508) on `darwin` either.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Thanks!
