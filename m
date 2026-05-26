@@ -1,54 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.textual: 8.2.6 -> 8.2.7
-Date: Tue, 26 May 2026 13:18:09 +0000
-Message-ID: <524445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.textual: 8.2.6 -> 8.2.7
+Date: Tue, 26 May 2026 13:18:10 +0000
+Message-ID: <524445.patch.3caf5331bedf@nixpkgs.nixlore.dev>
+In-Reply-To: <524445@nixpkgs.nixlore.dev>
+References: <524445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524445/commits/3caf5331bedfa6ec900320521224003c49e0fe7d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/Textualize/textual/compare/v8.2.6...v8.2.7
+
 Changelog: https://github.com/Textualize/textual/blob/v8.2.7/CHANGELOG.md
-
-cc @gepbird
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524445
-base-commit: 97581bc7ab7e0df73479438cceda6b60c72be2dd
+ pkgs/development/python-modules/textual/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+index f4960e92fa30..3389d9a961e8 100644
+--- a/pkgs/development/python-modules/textual/default.nix
++++ b/pkgs/development/python-modules/textual/default.nix
+@@ -35,16 +35,17 @@
+   time-machine,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "textual";
+-  version = "8.2.6";
++  version = "8.2.7";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Textualize";
+     repo = "textual";
+-    tag = "v${version}";
+-    hash = "sha256-VSgwa817ovlbKnuJx6KCy3osund8PXZ4Sqlh02TkxGA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jRTdxVpeRk8gAur5+VpLVVghBdYenXysoEFRBfczkR4=";
+   };
+ 
+   build-system = [ poetry-core ];
+@@ -116,8 +117,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "TUI framework for Python inspired by modern web development";
+     homepage = "https://github.com/Textualize/textual";
+-    changelog = "https://github.com/Textualize/textual/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/Textualize/textual/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ gepbird ];
+   };
+-}
++})
