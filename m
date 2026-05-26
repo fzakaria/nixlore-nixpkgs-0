@@ -1,13 +1,13 @@
-From: "LisaScheers" <LisaScheers@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dramatiq: 2.0.1 -> 2.1.0
-Date: Tue, 26 May 2026 01:19:32 +0000
-Message-ID: <524033.c4538768804@nixpkgs.nixlore.dev>
-In-Reply-To: <524033@nixpkgs.nixlore.dev>
-References: <524033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: don't accidentally package electron-dist into .asar file
+Date: Tue, 26 May 2026 01:26:47 +0000
+Message-ID: <523841.c4538822528@nixpkgs.nixlore.dev>
+In-Reply-To: <523841@nixpkgs.nixlore.dev>
+References: <523841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524033#issuecomment-4538768804
-X-GitHub-Login: LisaScheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523841#issuecomment-4538822528
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,264 +16,193 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 524033`
-Commit: [`242c98b4f59f6c7489ef8839210f878c3a2d1ee0`](https://github.com/NixOS/nixpkgs/commit/242c98b4f59f6c7489ef8839210f878c3a2d1ee0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/242c98b4f59f6c7489ef8839210f878c3a2d1ee0..pull/524033/head))
-Merge: [`f736d5294a8a9ae16351a54340c28fa49c1ade73`](https://github.com/NixOS/nixpkgs/commit/f736d5294a8a9ae16351a54340c28fa49c1ade73)
+Command: `nixpkgs-review pr 523841`
+Commit: [`5503b60a1bb4de4c36bb0ba400c3a1be147c7508`](https://github.com/NixOS/nixpkgs/commit/5503b60a1bb4de4c36bb0ba400c3a1be147c7508) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5503b60a1bb4de4c36bb0ba400c3a1be147c7508..pull/523841/head))
+Merge: [`337cde92f95aa4e7c773a4a0b854112edd3361d0`](https://github.com/NixOS/nixpkgs/commit/337cde92f95aa4e7c773a4a0b854112edd3361d0)
 
-Logs: https://github.com/LisaScheers/nixpkgs-review-gha/actions/runs/26426426635
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26426275543
 
 ---
 ### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+  :x: 1 package failed to build:
 
-- fittrackee
-- python313Packages.dramatiq-abort
-- python314Packages.dramatiq-abort
+- teams-for-linux
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 7 packages built:
 
-- authentik
-- canaille
-- python313Packages.dramatiq
-- python313Packages.dramatiq-eager-broker
-- python313Packages.flask-dramatiq
-- python313Packages.periodiq
-- python314Packages.dramatiq
-- python314Packages.dramatiq-eager-broker
-- python314Packages.flask-dramatiq
-- python314Packages.periodiq
+- caprine
+- cherry-studio
+- ivpn-ui
+- mqtt-explorer
+- opencode-desktop
+- repath-studio
+- shogihome
 
 ---
 
-python313Packages.dramatiq-abort
-<pre>Traceback (most recent call last):
-  File &quot;/nix/store/2y5j23wkd5h15c2zk25frgnankj8i0pj-python3.13-dramatiq-2.1.0/lib/python3.13/site-packages/dramatiq/worker.py&quot;, line 540, in process_message
-    res = actor(*message.args, **message.kwargs)
-  File &quot;/nix/store/2y5j23wkd5h15c2zk25frgnankj8i0pj-python3.13-dramatiq-2.1.0/lib/python3.13/site-packages/dramatiq/actor.py&quot;, line 194, in __call__
-    return self.fn(*args, **kwargs)
-           ~~~~~~~^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/tests/test_abortable.py&quot;, line 292, in abort_with_delay
-    time.sleep(0.1)
-    ~~~~~~~~~~^^^^^
-dramatiq_abort.abort_manager.Abort
-WARNING  dramatiq.middleware.retries.Retries:retries.py:123 Retries exceeded for message &#x27;5fa6a0f0-76e6-4fb0-a035-22dfd0fc3665&#x27;.
---------------------------- Captured stderr teardown ---------------------------
-[2026-05-26 01:09:41,062] [MainThread] [dramatiq.worker.Worker] [INFO] Shutting down...
-[2026-05-26 01:09:41,226] [MainThread] [dramatiq.worker.Worker] [INFO] Worker has been shut down.
----------------------------- Captured log teardown -----------------------------
-INFO     dramatiq.worker.Worker:worker.py:149 Shutting down...
-INFO     dramatiq.worker.Worker:worker.py:187 Worker has been shut down.
-=========================== short test summary info ============================
-FAILED tests/test_abortable.py::test_abort_polling - dramatiq_abort.abort_manager.Abort
-=================== 1 failed, 23 passed, 11 skipped in 8.60s ===================</pre>
+Error logs: `x86_64-linux`
 
-python314Packages.dramatiq-abort
-<pre>Traceback (most recent call last):
-  File &quot;/nix/store/gw4bcrq8kd95gyh8yb8yy36q18vj9wmk-python3.14-dramatiq-2.1.0/lib/python3.14/site-packages/dramatiq/worker.py&quot;, line 540, in process_message
-    res = actor(*message.args, **message.kwargs)
-  File &quot;/nix/store/gw4bcrq8kd95gyh8yb8yy36q18vj9wmk-python3.14-dramatiq-2.1.0/lib/python3.14/site-packages/dramatiq/actor.py&quot;, line 194, in __call__
-    return self.fn(*args, **kwargs)
-           ~~~~~~~^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/tests/test_abortable.py&quot;, line 292, in abort_with_delay
-    time.sleep(0.1)
-    ~~~~~~~~~~^^^^^
-dramatiq_abort.abort_manager.Abort
-WARNING  dramatiq.middleware.retries.Retries:retries.py:123 Retries exceeded for message &#x27;39389b51-70b4-4436-bd81-7dd747227632&#x27;.
---------------------------- Captured stderr teardown ---------------------------
-[2026-05-26 01:13:46,559] [MainThread] [dramatiq.worker.Worker] [INFO] Shutting down...
-[2026-05-26 01:13:46,727] [MainThread] [dramatiq.worker.Worker] [INFO] Worker has been shut down.
----------------------------- Captured log teardown -----------------------------
-INFO     dramatiq.worker.Worker:worker.py:149 Shutting down...
-INFO     dramatiq.worker.Worker:worker.py:187 Worker has been shut down.
-=========================== short test summary info ============================
-FAILED tests/test_abortable.py::test_abort_polling - dramatiq_abort.abort_manager.Abort
-=================== 1 failed, 23 passed, 11 skipped in 9.05s ===================</pre>
+teams-for-linux
+<pre>✅ Release info ready for Linux publishing
+   Release Name: 2.10.0
+   Release Date: 2026-05-19
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+~/source/build/icons ~/source
+~/source
+Copying &#x27;/nix/store/2kz6fqksbfwd44vwn37ndqx8d8mw1k7h-teams-for-linux.desktop/share/applications/teams-for-linux.desktop&#x27; into &#x27;/nix/store/w3vjx7gdzipz3d86py7aknxivg7vfg0l-teams-for-linux-2.10.0/share/applications&#x27;
+Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+shrinking RPATHs of ELF executables and libraries in /nix/store/w3vjx7gdzipz3d86py7aknxivg7vfg0l-teams-for-linux-2.10.0
+checking for references to /build/ in /nix/store/w3vjx7gdzipz3d86py7aknxivg7vfg0l-teams-for-linux-2.10.0...
+patching script interpreter paths in /nix/store/w3vjx7gdzipz3d86py7aknxivg7vfg0l-teams-for-linux-2.10.0
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+Did not find version 2.10.0 in the output of the command /nix/store/w3vjx7gdzipz3d86py7aknxivg7vfg0l-teams-for-linux-2.10.0/bin/teams-for-linux --version
+[1122:0526/010300.753828:FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc:166] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I&#x27;m aborting now. You need to make sure that {{storeDir}}/libexec/electron/chrome-sandbox is owned by root and has mode 4755.
+Did not find version 2.10.0 in the output of the command /nix/store/w3vjx7gdzipz3d86py7aknxivg7vfg0l-teams-for-linux-2.10.0/bin/teams-for-linux --help
+[1130:0526/010302.316798:FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc:166] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I&#x27;m aborting now. You need to make sure that {{storeDir}}/libexec/electron/chrome-sandbox is owned by root and has mode 4755.</pre>
 
 ---
 ### `aarch64-linux`
 
-  :x: 4 packages failed to build:
+  :x: 1 package failed to build:
 
-- authentik
-- fittrackee
-- python313Packages.dramatiq-abort
-- python314Packages.dramatiq-abort
+- teams-for-linux
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 6 packages built:
 
-- canaille
-- python313Packages.dramatiq
-- python313Packages.dramatiq-eager-broker
-- python313Packages.flask-dramatiq
-- python313Packages.periodiq
-- python314Packages.dramatiq
-- python314Packages.dramatiq-eager-broker
-- python314Packages.flask-dramatiq
-- python314Packages.periodiq
+- caprine
+- cherry-studio
+- mqtt-explorer
+- opencode-desktop
+- repath-studio
+- shogihome
 
 ---
 
-python313Packages.dramatiq-abort
-<pre>Traceback (most recent call last):
-  File &quot;/nix/store/cw0l3cq95hq22jjdymh42awzs57pwv38-python3.13-dramatiq-2.1.0/lib/python3.13/site-packages/dramatiq/worker.py&quot;, line 540, in process_message
-    res = actor(*message.args, **message.kwargs)
-  File &quot;/nix/store/cw0l3cq95hq22jjdymh42awzs57pwv38-python3.13-dramatiq-2.1.0/lib/python3.13/site-packages/dramatiq/actor.py&quot;, line 194, in __call__
-    return self.fn(*args, **kwargs)
-           ~~~~~~~^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/tests/test_abortable.py&quot;, line 292, in abort_with_delay
-    time.sleep(0.1)
-    ~~~~~~~~~~^^^^^
-dramatiq_abort.abort_manager.Abort
-WARNING  dramatiq.middleware.retries.Retries:retries.py:123 Retries exceeded for message &#x27;ee2591d2-90d0-4bb5-b577-af041cf0d051&#x27;.
---------------------------- Captured stderr teardown ---------------------------
-[2026-05-26 01:09:22,591] [MainThread] [dramatiq.worker.Worker] [INFO] Shutting down...
-[2026-05-26 01:09:22,777] [MainThread] [dramatiq.worker.Worker] [INFO] Worker has been shut down.
----------------------------- Captured log teardown -----------------------------
-INFO     dramatiq.worker.Worker:worker.py:149 Shutting down...
-INFO     dramatiq.worker.Worker:worker.py:187 Worker has been shut down.
-=========================== short test summary info ============================
-FAILED tests/test_abortable.py::test_abort_polling - dramatiq_abort.abort_manager.Abort
-=================== 1 failed, 23 passed, 11 skipped in 8.38s ===================</pre>
+Error logs: `aarch64-linux`
 
-python314Packages.dramatiq-abort
-<pre>Traceback (most recent call last):
-  File &quot;/nix/store/ixxl465vbbvrkxxx7bgyz93794k0p5lz-python3.14-dramatiq-2.1.0/lib/python3.14/site-packages/dramatiq/worker.py&quot;, line 540, in process_message
-    res = actor(*message.args, **message.kwargs)
-  File &quot;/nix/store/ixxl465vbbvrkxxx7bgyz93794k0p5lz-python3.14-dramatiq-2.1.0/lib/python3.14/site-packages/dramatiq/actor.py&quot;, line 194, in __call__
-    return self.fn(*args, **kwargs)
-           ~~~~~~~^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/tests/test_abortable.py&quot;, line 292, in abort_with_delay
-    time.sleep(0.1)
-    ~~~~~~~~~~^^^^^
-dramatiq_abort.abort_manager.Abort
-WARNING  dramatiq.middleware.retries.Retries:retries.py:123 Retries exceeded for message &#x27;e3cd829c-f8bc-483a-b9e4-41221bb3c409&#x27;.
---------------------------- Captured stderr teardown ---------------------------
-[2026-05-26 01:11:58,590] [MainThread] [dramatiq.worker.Worker] [INFO] Shutting down...
-[2026-05-26 01:11:58,725] [MainThread] [dramatiq.worker.Worker] [INFO] Worker has been shut down.
----------------------------- Captured log teardown -----------------------------
-INFO     dramatiq.worker.Worker:worker.py:149 Shutting down...
-INFO     dramatiq.worker.Worker:worker.py:187 Worker has been shut down.
-=========================== short test summary info ============================
-FAILED tests/test_abortable.py::test_abort_polling - dramatiq_abort.abort_manager.Abort
-=================== 1 failed, 23 passed, 11 skipped in 8.70s ===================</pre>
+teams-for-linux
+<pre>   Release Date: 2026-05-19
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+~/source/build/icons ~/source
+~/source
+Copying &#x27;/nix/store/v0dqyaszlypwhwc26lwijm6nzwk1cxhq-teams-for-linux.desktop/share/applications/teams-for-linux.desktop&#x27; into &#x27;/nix/store/x5g7vr1wkm898nal94dk0nqq6zf33945-teams-for-linux-2.10.0/share/applications&#x27;
+Running phase: fixupPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
+shrinking RPATHs of ELF executables and libraries in /nix/store/x5g7vr1wkm898nal94dk0nqq6zf33945-teams-for-linux-2.10.0
+checking for references to /build/ in /nix/store/x5g7vr1wkm898nal94dk0nqq6zf33945-teams-for-linux-2.10.0...
+patching script interpreter paths in /nix/store/x5g7vr1wkm898nal94dk0nqq6zf33945-teams-for-linux-2.10.0
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+Executing versionCheckPhase
+Did not find version 2.10.0 in the output of the command /nix/store/x5g7vr1wkm898nal94dk0nqq6zf33945-teams-for-linux-2.10.0/bin/teams-for-linux --version
+[1122:0526/010131.929132:FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc:166] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I&#x27;m aborting now. You need to make sure that {{storeDir}}/libexec/electron/chrome-sandbox is owned by root and has mode 4755.
+[1127:0526/010132.008682:ERROR:content/app/content_main_runner_impl.cc:418] Failed to initialize cpuinfo
+Did not find version 2.10.0 in the output of the command /nix/store/x5g7vr1wkm898nal94dk0nqq6zf33945-teams-for-linux-2.10.0/bin/teams-for-linux --help
+[1130:0526/010134.374258:FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc:166] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I&#x27;m aborting now. You need to make sure that {{storeDir}}/libexec/electron/chrome-sandbox is owned by root and has mode 4755.
+[1135:0526/010134.434403:ERROR:content/app/content_main_runner_impl.cc:418] Failed to initialize cpuinfo</pre>
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin` (sandbox = true)
 
-  :x: 8 packages failed to build:
+  :x: 2 packages failed to build:
 
-- python313Packages.dramatiq
-- python313Packages.dramatiq-abort
-- python313Packages.dramatiq-eager-broker
-- python313Packages.periodiq
-- python314Packages.dramatiq
-- python314Packages.dramatiq-abort
-- python314Packages.dramatiq-eager-broker
-- python314Packages.periodiq
+- caprine
+- cherry-studio
+
+  :white_check_mark: 2 packages built:
+
+- mqtt-explorer
+- shogihome
 
 ---
 
-python313Packages.dramatiq
-<pre>                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/v7mj9r0zzpbbbakxdnj4pqyl0rc69m2h-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/blocking_connection.py:435: in _create_connection
-    ioloop = select_connection.IOLoop()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/v7mj9r0zzpbbbakxdnj4pqyl0rc69m2h-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:374: in __init__
-    self._poller = self._get_poller(self._get_remaining_interval,
-/nix/store/v7mj9r0zzpbbbakxdnj4pqyl0rc69m2h-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:421: in _get_poller
-    poller = KQueuePoller(**kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/v7mj9r0zzpbbbakxdnj4pqyl0rc69m2h-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:1030: in __init__
-    super(KQueuePoller, self).__init__(get_wait_seconds, process_timeouts)
-/nix/store/v7mj9r0zzpbbbakxdnj4pqyl0rc69m2h-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:626: in __init__
-    self._r_interrupt, self._w_interrupt = self._get_interrupt_pair()
-                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/v7mj9r0zzpbbbakxdnj4pqyl0rc69m2h-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:916: in _get_interrupt_pair
-    return pika.compat._nonblocking_socketpair()  # pylint: disable=W0212
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/v7mj9r0zzpbbbakxdnj4pqyl0rc69m2h-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/compat.py:242: in _nonblocking_socketpair
-    lsock.bind((host, 0))
-E   PermissionError: [Errno 1] Operation not permitted</pre>
+Error logs: `x86_64-darwin`
 
-python314Packages.dramatiq
-<pre>                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/4kw0gymny7zfpwyxkj3cz4smkihd5g33-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/blocking_connection.py:435: in _create_connection
-    ioloop = select_connection.IOLoop()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/4kw0gymny7zfpwyxkj3cz4smkihd5g33-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:374: in __init__
-    self._poller = self._get_poller(self._get_remaining_interval,
-/nix/store/4kw0gymny7zfpwyxkj3cz4smkihd5g33-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:421: in _get_poller
-    poller = KQueuePoller(**kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/4kw0gymny7zfpwyxkj3cz4smkihd5g33-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:1030: in __init__
-    super(KQueuePoller, self).__init__(get_wait_seconds, process_timeouts)
-/nix/store/4kw0gymny7zfpwyxkj3cz4smkihd5g33-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:626: in __init__
-    self._r_interrupt, self._w_interrupt = self._get_interrupt_pair()
-                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/4kw0gymny7zfpwyxkj3cz4smkihd5g33-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:916: in _get_interrupt_pair
-    return pika.compat._nonblocking_socketpair()  # pylint: disable=W0212
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/4kw0gymny7zfpwyxkj3cz4smkihd5g33-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/compat.py:242: in _nonblocking_socketpair
-    lsock.bind((host, 0))
-E   PermissionError: [Errno 1] Operation not permitted</pre>
+caprine
+<pre>&gt; tsc
 
----
-### `aarch64-darwin` (sandbox = relaxed)
+npm warn Unknown env config &quot;nodedir&quot;. This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config &quot;platform&quot;. This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config &quot;arch&quot;. This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  • electron-builder  version=24.12.0 os=24.6.0
+  • loaded configuration  file=package.json (&quot;build&quot; field)
+  • writing effective config  file=dist/builder-effective-config.yaml
+  • packaging       platform=darwin arch=x64 electron=41.6.1 appOutDir=dist/mac
+  • copying Electron  source=/nix/build/nix-75941-1376745384/tmp.8ICSBfFmWX/Electron.app destination=/nix/build/nix-75941-1376745384/source/dist/mac/Electron.app
+  ⨯ corrupted Electron dist  failedTask=build stackTrace=Error: corrupted Electron dist
+    at createMacApp (/nix/build/nix-75941-1376745384/source/node_modules/app-builder-lib/src/electron/electronMac.ts:93:11)
+    at beforeCopyExtraFiles (/nix/build/nix-75941-1376745384/source/node_modules/app-builder-lib/src/electron/ElectronFramework.ts:82:5)
+    at MacPackager.doPack (/nix/build/nix-75941-1376745384/source/node_modules/app-builder-lib/src/platformPackager.ts:288:7)
+    at MacPackager.pack (/nix/build/nix-75941-1376745384/source/node_modules/app-builder-lib/src/macPackager.ts:192:9)
+    at Packager.doBuild (/nix/build/nix-75941-1376745384/source/node_modules/app-builder-lib/src/packager.ts:442:9)
+    at executeFinally (/nix/build/nix-75941-1376745384/source/node_modules/builder-util/src/promise.ts:12:14)
+    at Packager._build (/nix/build/nix-75941-1376745384/source/node_modules/app-builder-lib/src/packager.ts:376:31)
+    at Packager.build (/nix/build/nix-75941-1376745384/source/node_modules/app-builder-lib/src/packager.ts:337:12)
+    at executeFinally (/nix/build/nix-75941-1376745384/source/node_modules/builder-util/src/promise.ts:12:14)</pre>
 
-  :x: 8 packages failed to build:
+cherry-studio
+<pre>Downloading rtk binary for darwin-x64...
+Downloading rtk binary for darwin-x64...
+Downloading: https://github.com/rtk-ai/rtk/releases/download/v0.30.1/rtk-x86_64-apple-darwin.tar.gz
+Failed to download binaries: spawnSync curl ENOENT
+Skipping install: target (darwin/x64) matches current system
+  • detected workspace root for project using packageManager field  pm=pnpm config=pnpm@10.27.0 resolved=/nix/build/nix-75941-1376745390/source projectDir=/nix/build/nix-75941-1376745390/source
+  • executing @electron/rebuild  electronVersion=40.10.0 arch=x64 buildFromSource=false workspaceRoot=/nix/build/nix-75941-1376745390/source projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • preparing       moduleName=@paymoapp/electron-shutdown-handler arch=x64
+  ⨯ gyp: No Xcode or CLT version detected!
+Error: `gyp` failed with exit code: 1
+    at ChildProcess.&lt;anonymous&gt; (/nix/build/nix-75941-1376745390/source/node_modules/.pnpm/node-gyp@11.5.0/node_modules/node-gyp/lib/configure.js:317:18)
+    at ChildProcess.emit (node:events:509:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12)
 
-- python313Packages.dramatiq
-- python313Packages.dramatiq-abort
-- python313Packages.dramatiq-eager-broker
-- python313Packages.periodiq
-- python314Packages.dramatiq
-- python314Packages.dramatiq-abort
-- python314Packages.dramatiq-eager-broker
-- python314Packages.periodiq
+  ⨯ node-gyp failed to rebuild &#x27;/nix/build/nix-75941-1376745390/source/node_modules/.pnpm/@paymoapp+electron-shutdown-handler@1.1.2/node_modules/@paymoapp/electron-shutdown-handler&#x27;  failedTask=build stackTrace=Error: node-gyp failed to rebuild &#x27;/nix/build/nix-75941-1376745390/source/node_modules/.pnpm/@paymoapp+electron-shutdown-handler@1.1.2/node_modules/@paymoapp/electron-shutdown-handler&#x27;
+    at ChildProcess.&lt;anonymous&gt; (file:///nix/build/nix-75941-1376745390/source/node_modules/.pnpm/@electron+rebuild@4.0.3/node_modules/@electron/rebuild/lib/module-type/node-gyp/node-gyp.js:114:24)
+    at ChildProcess.emit (node:events:509:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12)</pre>
 
 ---
+### `aarch64-darwin` (sandbox = true)
 
-python313Packages.dramatiq
-<pre>                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/mby3nzwpq41mf4jq4r7y73zqvzjx97mn-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/blocking_connection.py:435: in _create_connection
-    ioloop = select_connection.IOLoop()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/mby3nzwpq41mf4jq4r7y73zqvzjx97mn-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:374: in __init__
-    self._poller = self._get_poller(self._get_remaining_interval,
-/nix/store/mby3nzwpq41mf4jq4r7y73zqvzjx97mn-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:421: in _get_poller
-    poller = KQueuePoller(**kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/mby3nzwpq41mf4jq4r7y73zqvzjx97mn-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:1030: in __init__
-    super(KQueuePoller, self).__init__(get_wait_seconds, process_timeouts)
-/nix/store/mby3nzwpq41mf4jq4r7y73zqvzjx97mn-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:626: in __init__
-    self._r_interrupt, self._w_interrupt = self._get_interrupt_pair()
-                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/mby3nzwpq41mf4jq4r7y73zqvzjx97mn-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/adapters/select_connection.py:916: in _get_interrupt_pair
-    return pika.compat._nonblocking_socketpair()  # pylint: disable=W0212
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/mby3nzwpq41mf4jq4r7y73zqvzjx97mn-python3.13-pika-1.3.2/lib/python3.13/site-packages/pika/compat.py:242: in _nonblocking_socketpair
-    lsock.bind((host, 0))
-E   PermissionError: [Errno 1] Operation not permitted</pre>
+  :x: 1 package failed to build:
 
-python314Packages.dramatiq
-<pre>                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/rz32rb6kdfj87n6ihcy2s06j4dlx3afw-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/blocking_connection.py:435: in _create_connection
-    ioloop = select_connection.IOLoop()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/rz32rb6kdfj87n6ihcy2s06j4dlx3afw-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:374: in __init__
-    self._poller = self._get_poller(self._get_remaining_interval,
-/nix/store/rz32rb6kdfj87n6ihcy2s06j4dlx3afw-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:421: in _get_poller
-    poller = KQueuePoller(**kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/rz32rb6kdfj87n6ihcy2s06j4dlx3afw-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:1030: in __init__
-    super(KQueuePoller, self).__init__(get_wait_seconds, process_timeouts)
-/nix/store/rz32rb6kdfj87n6ihcy2s06j4dlx3afw-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:626: in __init__
-    self._r_interrupt, self._w_interrupt = self._get_interrupt_pair()
-                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/rz32rb6kdfj87n6ihcy2s06j4dlx3afw-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/adapters/select_connection.py:916: in _get_interrupt_pair
-    return pika.compat._nonblocking_socketpair()  # pylint: disable=W0212
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/rz32rb6kdfj87n6ihcy2s06j4dlx3afw-python3.14-pika-1.3.2/lib/python3.14/site-packages/pika/compat.py:242: in _nonblocking_socketpair
-    lsock.bind((host, 0))
-E   PermissionError: [Errno 1] Operation not permitted</pre>
+- caprine
+
+  :white_check_mark: 4 packages built:
+
+- cherry-studio
+- mqtt-explorer
+- opencode-desktop
+- shogihome
+
+---
+
+Error logs: `aarch64-darwin`
+
+caprine
+<pre>&gt; tsc
+
+npm warn Unknown env config &quot;nodedir&quot;. This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config &quot;platform&quot;. This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config &quot;arch&quot;. This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+  • electron-builder  version=24.12.0 os=24.6.0
+  • loaded configuration  file=package.json (&quot;build&quot; field)
+  • writing effective config  file=dist/builder-effective-config.yaml
+  • packaging       platform=darwin arch=arm64 electron=41.6.1 appOutDir=dist/mac-arm64
+  • copying Electron  source=/nix/build/nix-4654-3234879392/tmp.DXjnBx1tFf/Electron.app destination=/nix/build/nix-4654-3234879392/source/dist/mac-arm64/Electron.app
+  ⨯ corrupted Electron dist  failedTask=build stackTrace=Error: corrupted Electron dist
+    at createMacApp (/nix/build/nix-4654-3234879392/source/node_modules/app-builder-lib/src/electron/electronMac.ts:93:11)
+    at beforeCopyExtraFiles (/nix/build/nix-4654-3234879392/source/node_modules/app-builder-lib/src/electron/ElectronFramework.ts:82:5)
+    at MacPackager.doPack (/nix/build/nix-4654-3234879392/source/node_modules/app-builder-lib/src/platformPackager.ts:288:7)
+    at MacPackager.pack (/nix/build/nix-4654-3234879392/source/node_modules/app-builder-lib/src/macPackager.ts:192:9)
+    at Packager.doBuild (/nix/build/nix-4654-3234879392/source/node_modules/app-builder-lib/src/packager.ts:442:9)
+    at executeFinally (/nix/build/nix-4654-3234879392/source/node_modules/builder-util/src/promise.ts:12:14)
+    at Packager._build (/nix/build/nix-4654-3234879392/source/node_modules/app-builder-lib/src/packager.ts:376:31)
+    at Packager.build (/nix/build/nix-4654-3234879392/source/node_modules/app-builder-lib/src/packager.ts:337:12)
+    at executeFinally (/nix/build/nix-4654-3234879392/source/node_modules/builder-util/src/promise.ts:12:14)</pre>
