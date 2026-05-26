@@ -1,70 +1,44 @@
-From: "hclsys" <hclsys@users.noreply.github.com>
+From: "Chenglun Hu" <chenglunhu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: 0.72.0 -> 0.73.1
-Date: Tue, 26 May 2026 03:24:10 +0000
-Message-ID: <524290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf: 0.72.0 -> 0.73.1
+Date: Tue, 26 May 2026 03:24:11 +0000
+Message-ID: <524290.patch.345c77996021@nixpkgs.nixlore.dev>
+In-Reply-To: <524290@nixpkgs.nixlore.dev>
+References: <524290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524290/commits/345c7799602100e663a0c834b429a2c575f5eb17
 X-GitHub-Login: hclsys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `fzf` 0.72.0 → 0.73.1 (latest stable upstream).
-
-Changelog: https://github.com/junegunn/fzf/blob/v0.73.1/CHANGELOG.md
-Release: https://github.com/junegunn/fzf/releases/tag/v0.73.1
-
-Mechanical version bump: `version`, source `hash`, and `vendorHash` updated (via `nix-update`). No packaging logic changed.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Build / version-check proof (aarch64-linux)
-```
-$ nix-update --version=stable --build fzf
-Update 0.72.0 -> 0.73.1 in .../pkgs/by-name/fz/fzf/package.nix
-...
-fzf> Executing versionCheckPhase
-fzf> Successfully managed to find version 0.73.1 in the output of the command .../bin/fzf --version
-fzf> 0.73.1 (refs/tags/v0.73.1)
-fzf> Finished versionCheckPhase
-```
-`nix build -f . fzf` succeeded; the package's `versionCheckHook` confirms the built binary reports `0.73.1`.
-
 ---
+ pkgs/by-name/fz/fzf/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-**Automation/AI disclosure:** version bump prepared with the `nix-update` tool and an AI coding assistant; reviewed, built, and verified locally by me (Chenglun Hu), who is accountable for this contribution.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/524290
-base-commit: 07c38d21e9ea6a3ae3fe0092d9974a00ee6d466a
+diff --git a/pkgs/by-name/fz/fzf/package.nix b/pkgs/by-name/fz/fzf/package.nix
+index 6a2521018aef..c16b66f477a9 100644
+--- a/pkgs/by-name/fz/fzf/package.nix
++++ b/pkgs/by-name/fz/fzf/package.nix
+@@ -11,7 +11,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "fzf";
+-  version = "0.72.0";
++  version = "0.73.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
+     owner = "junegunn";
+     repo = "fzf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rUxbC2+VASAEBmL8WOpywk0SD0gyHArisl4pxnqK32I=";
++    hash = "sha256-xdhlbokeCzeBUP3YHA5u5tr3NTQz7n5TKPlJANp7yvM=";
+   };
+ 
+-  vendorHash = "sha256-uFXHoseFOxGIGPiWxWfDl339vUv855VHYgSs9rnDyuI=";
++  vendorHash = "sha256-MLuoKPEAqrpCbUphYOCpHdo8MdW5kvueeDU/3loK33Q=";
+ 
+   env.CGO_ENABLED = 0;
+ 
