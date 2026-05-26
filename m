@@ -1,27 +1,28 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nvidia-cutlass-dsl: init at 4.5.0
-Date: Tue, 26 May 2026 09:59:40 +0000
-Message-ID: <522219.rc3302935352@nixpkgs.nixlore.dev>
-In-Reply-To: <522219.patch.1a4f8bb9de66@nixpkgs.nixlore.dev>
-References: <522219@nixpkgs.nixlore.dev> <522219.patch.1a4f8bb9de66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmux: 3.6a -> 3.7
+Date: Tue, 26 May 2026 10:14:43 +0000
+Message-ID: <522296.rc3303027732@nixpkgs.nixlore.dev>
+In-Reply-To: <522296.rc3302500448@nixpkgs.nixlore.dev>
+References: <522296@nixpkgs.nixlore.dev> <522296.rc3302500448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522219#discussion_r3302935352
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522296#discussion_r3303027732
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix b/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  # The `cutlass` module is provided by `nvidia-cutlass-dsl-libs-base` via a `.pth` file.
-> +  # pythonImportsCheck uses PYTHONPATH, which Python's site.py doesn't scan for `.pth` files.
-> +  dontUsePythonImportsCheck = true;
-> +
-> +  # No tests in the Pypi archive
-> +  doCheck = false;
-> +
-> +  meta = {
+> diff --git a/pkgs/by-name/tm/tmux/package.nix b/pkgs/by-name/tm/tmux/package.nix
+> @@ -99,7 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
+>            ln -sv ${ncurses}/share/terminfo/t/{tmux,tmux-256color,tmux-direct} $out/share/terminfo/t
+>          ''
+>      );
+> -    updateScript = nix-update-script { };
+> +    updateScript = writeShellScript "update-tmux" ''
+> +      latest=$(curl -s https://api.github.com/repos/tmux/tmux/releases/latest | jq -r .tag_name)
+> +      ${lib.getExe' common-updater-scripts "update-source-version"} tmux "$latest"
+> +    '';
 
-should this also have  sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];  ?
+Valid point the use of `curl` and `jq` in the updateScript wasn't pure, I've remedied that.
+
+Adding `-version=unstable` as `extraArgs` to the nix-update-script does not address the issue as the [underlying version comparison](https://github.com/Mic92/nix-update/blob/main/nix_update/version_compare.py) considers 3.6 to be newer than 3.6a 🫤
