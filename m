@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gitoxide: 0.53.0 -> 0.54.0
-Date: Tue, 26 May 2026 21:34:51 +0000
-Message-ID: <524490.merged.1779831291@nixpkgs.nixlore.dev>
-In-Reply-To: <524490@nixpkgs.nixlore.dev>
-References: <524490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulip: factor out pinned electron, use electron.dist
+Date: Tue, 26 May 2026 21:42:36 +0000
+Message-ID: <524504.r4367709601@nixpkgs.nixlore.dev>
+In-Reply-To: <524504@nixpkgs.nixlore.dev>
+References: <524504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524490
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524504#pullrequestreview-4367709601
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 490fd7f31bce70886ee09af3f0db78f810ef4f8b.
+Approved.
+
+Reviewed-by: andersk <andersk@users.noreply.github.com>
