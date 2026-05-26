@@ -1,100 +1,72 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] lib.types: remove throwIf usage
-Date: Tue, 26 May 2026 17:51:15 +0000
-Message-ID: <524523.patch.44eafb29537d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] lib.derivations: remove throwIfNot usage
+Date: Tue, 26 May 2026 17:51:16 +0000
+Message-ID: <524523.patch.079b1a7d07b2@nixpkgs.nixlore.dev>
 In-Reply-To: <524523@nixpkgs.nixlore.dev>
 References: <524523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524523/commits/44eafb29537d5c3d786915a17f0c05dddec17afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524523/commits/079b1a7d07b26f8f81261cce068f6d5221ac7542
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-throwIf sends our error message through a function call, even if the
+throwIfNot sends our error message through a function call, even if the
 error condition doesn't trigger. This requires a lot of thunk allocation
 that can be easily avoided.
 ---
- lib/types.nix | 46 +++++++++++++++++++++++-----------------------
- 1 file changed, 23 insertions(+), 23 deletions(-)
+ lib/derivations.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 41acfd907854..e7a8763983a1 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -21,7 +21,6 @@ let
+diff --git a/lib/derivations.nix b/lib/derivations.nix
+index 053625a2be0e..15c3495163a8 100644
+--- a/lib/derivations.nix
++++ b/lib/derivations.nix
+@@ -6,7 +6,6 @@ let
      isString
-     substring
-     sort
--    throwIf
-     toDerivation
-     toList
-     types
-@@ -660,10 +659,10 @@ rec {
-       inStore ? null,
-       absolute ? null,
-     }:
--    throwIf (inStore != null && absolute != null && inStore && !absolute)
--      "In pathWith, inStore means the path must be absolute"
--      mkOptionType
--      {
-+    if inStore != null && absolute != null && inStore && !absolute then
-+      throw "In pathWith, inStore means the path must be absolute"
-+    else
-+      mkOptionType {
-         name = "path";
-         description = (
-           (if absolute == null then "" else (if absolute then "absolute " else "relative "))
-@@ -1079,8 +1078,8 @@ rec {
-         builtins.addErrorContext
-           "while checking that attrTag tag ${lib.strings.escapeNixIdentifier n} is an option with a type${inAttrPosSuffix tags_ n}"
-           (
--            throwIf (opt._type or null != "option")
--              "In attrTag, each tag value must be an option, but tag ${lib.strings.escapeNixIdentifier n} ${
-+            if opt._type or null != "option" then
-+              throw "In attrTag, each tag value must be an option, but tag ${lib.strings.escapeNixIdentifier n} ${
-                 if opt ? _type then
-                   if opt._type == "option-type" then
-                     "was a bare type, not wrapped in mkOption."
-@@ -1089,23 +1088,24 @@ rec {
-                 else
-                   "was not."
-               }"
-+            else
-               opt
--            // {
--              declarations =
--                opt.declarations or (
--                  let
--                    pos = builtins.unsafeGetAttrPos n tags_;
--                  in
--                  if pos == null then [ ] else [ pos.file ]
--                );
--              declarationPositions =
--                opt.declarationPositions or (
--                  let
--                    pos = builtins.unsafeGetAttrPos n tags_;
--                  in
--                  if pos == null then [ ] else [ pos ]
--                );
--            }
-+              // {
-+                declarations =
-+                  opt.declarations or (
-+                    let
-+                      pos = builtins.unsafeGetAttrPos n tags_;
-+                    in
-+                    if pos == null then [ ] else [ pos.file ]
-+                  );
-+                declarationPositions =
-+                  opt.declarationPositions or (
-+                    let
-+                      pos = builtins.unsafeGetAttrPos n tags_;
-+                    in
-+                    if pos == null then [ ] else [ pos ]
-+                  );
-+              }
-           )
-       ) tags_;
-       choicesStr = concatMapStringsSep ", " lib.strings.escapeNixIdentifier (attrNames tags);
+     mapAttrs
+     removeAttrs
+-    throwIfNot
+     ;
+ 
+   showMaybeAttrPosPre =
+@@ -108,18 +107,18 @@ in
+       # attrset spine returned by lazyDerivation does not depend on it.
+       # Instead, the individual derivation attributes do depend on it.
+       checked =
+-        throwIfNot (derivation.type or null == "derivation") "lazyDerivation: input must be a derivation."
+-          throwIfNot
+-          # NOTE: Technically we could require our outputs to be a subset of the
+-          # actual ones, or even leave them unchecked and fail on a lazy basis.
+-          # However, consider the case where an output is added in the underlying
+-          # derivation, such as dev. lazyDerivation would remove it and cause it
+-          # to fail as a buildInputs item, without any indication as to what
+-          # happened. Hence the more stringent condition. We could consider
+-          # adding a flag to control this behavior if there's a valid case for it,
+-          # but the documentation must have a note like this.
+-          (derivation.outputs == outputs)
+-          ''
++        if derivation.type or null != "derivation" then
++          throw "lazyDerivation: input must be a derivation."
++        # NOTE: Technically we could require our outputs to be a subset of the
++        # actual ones, or even leave them unchecked and fail on a lazy basis.
++        # However, consider the case where an output is added in the underlying
++        # derivation, such as dev. lazyDerivation would remove it and cause it
++        # to fail as a buildInputs item, without any indication as to what
++        # happened. Hence the more stringent condition. We could consider
++        # adding a flag to control this behavior if there's a valid case for it,
++        # but the documentation must have a note like this.
++        else if derivation.outputs != outputs then
++          throw ''
+             lib.lazyDerivation: The derivation ${derivation.name or "<unknown>"} has outputs that don't match the assumed outputs.
+ 
+             Assumed outputs passed to lazyDerivation${showMaybeAttrPosPre ",\n    at " "outputs" args}:
+@@ -142,6 +141,7 @@ in
+             If none of the above works for you, replace the lib.lazyDerivation call by the
+             expression in the derivation argument.
+           ''
++        else
+           derivation;
+     in
+     {
