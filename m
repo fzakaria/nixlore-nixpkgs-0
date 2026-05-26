@@ -1,42 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python3Packages.bluetooth-data-tools: 1.28.4 -> 1.29.18
-Date: Tue, 26 May 2026 10:11:15 +0000
-Message-ID: <524400.patch.2ff91998fd2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python3Packages.bleak: 2.1.1 -> 3.0.2
+Date: Tue, 26 May 2026 10:11:16 +0000
+Message-ID: <524400.patch.5774eb94f708@nixpkgs.nixlore.dev>
 In-Reply-To: <524400@nixpkgs.nixlore.dev>
 References: <524400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524400/commits/2ff91998fd2a38ad1f7c04dd92db5e1e563c315d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524400/commits/5774eb94f7085588a6fcc48b7370d95f44c4bd2e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-data-tools/compare/v1.28.4...v1.29.18
+Diff: https://github.com/hbldh/bleak/compare/v2.1.1...v3.0.2
 
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.29.18/CHANGELOG.md
+Changelog: https://github.com/hbldh/bleak/blob/v3.0.2/CHANGELOG.rst
 ---
- .../python-modules/bluetooth-data-tools/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bleak/default.nix          | 25 +++++++------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-index c5f281c34f25..1a908aef5b77 100644
---- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
+index 9da47d95301b..3a656e050ad9 100644
+--- a/pkgs/development/python-modules/bleak/default.nix
++++ b/pkgs/development/python-modules/bleak/default.nix
+@@ -1,40 +1,36 @@
+ {
+   lib,
+   stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+   bluez,
+-  pythonOlder,
+-
+-  # build-system
+-  poetry-core,
+-
+-  # dependencies
++  buildPythonPackage,
+   bumble,
+   dbus-fast,
++  fetchFromGitHub,
+   pyobjc-core,
+   pyobjc-framework-CoreBluetooth,
+   pyobjc-framework-libdispatch,
+-  typing-extensions,
+-
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
++  pythonOlder,
++  uv-build,
+ }:
  
  buildPythonPackage rec {
-   pname = "bluetooth-data-tools";
--  version = "1.28.4";
-+  version = "1.29.18";
+   pname = "bleak";
+-  version = "2.1.1";
++  version = "3.0.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "bluetooth-data-tools";
+     owner = "hbldh";
+     repo = "bleak";
      tag = "v${version}";
--    hash = "sha256-IAGlM1B/PAPyaBIfHG3RScn8odboZMg3YmQJSfoyKR4=";
-+    hash = "sha256-hY0b9wJa9qBVDJ+Ve0KhX8TXx770Ep+3sp6+UQrYgJI=";
+-    hash = "sha256-zplCwm0LxDTbNvjWK6VYEFe0Azd2ginkoPZpV7Tpv20=";
++    hash = "sha256-I+nN3/KKF0PC9TO8SULXX1oOGUokYa2tlPVfEJ/0mbY=";
    };
  
-   # The project can build both an optimized cython version and an unoptimized
+   postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.10.9,<0.11.0" "uv_build"
+     substituteInPlace pyproject.toml \
+       --replace-fail "ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning" ""
+   ''
+@@ -46,7 +42,7 @@ buildPythonPackage rec {
+         '"${lib.getExe' bluez "bluetoothctl"}"'
+   '';
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ uv-build ];
+ 
+   dependencies = [
+   ]
+@@ -57,9 +53,6 @@ buildPythonPackage rec {
+     pyobjc-core
+     pyobjc-framework-CoreBluetooth
+     pyobjc-framework-libdispatch
+-  ]
+-  ++ lib.optionals (pythonOlder "3.12") [
+-    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
