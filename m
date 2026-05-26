@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libde265: 1.0.18 -> 1.0.19
-Date: Tue, 26 May 2026 07:36:55 +0000
-Message-ID: <524347.patch.2d22bf589e13@nixpkgs.nixlore.dev>
-In-Reply-To: <524347@nixpkgs.nixlore.dev>
-References: <524347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libde265: 1.0.18 -> 1.0.19
+Date: Tue, 26 May 2026 07:37:12 +0000
+Message-ID: <524348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524347/commits/2d22bf589e13ab48747b74c2b066e3698690d5e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524348
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8aa7c75b47254ac38ee2470c3ad42a7d6af5bb99)
----
- pkgs/by-name/li/libde265/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #522120.
 
-diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
-index 51e24c6ed5ac..65121864428c 100644
---- a/pkgs/by-name/li/libde265/package.nix
-+++ b/pkgs/by-name/li/libde265/package.nix
-@@ -15,14 +15,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.0.18";
-+  version = "1.0.19";
-   pname = "libde265";
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-N6K82ElrzrMSNKfPTDsc5onrxucIJ8niwFgbaEPPd2I=";
-+    hash = "sha256-77OIclR2TwOigo/k5ps9S0TrDNvEjf290PqZyqBcydo=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524348
+base-commit: 2fcb2c03d61fefc8124fed4238f9c4d2b7d4b04a
