@@ -1,43 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.starlette: 0.52.1 -> 1.1.0
-Date: Tue, 26 May 2026 11:03:29 +0000
-Message-ID: <524412.patch.83ece5c3a1e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.fastapi: 0.135.3 -> 0.136.3
+Date: Tue, 26 May 2026 11:03:30 +0000
+Message-ID: <524412.patch.b481729faf50@nixpkgs.nixlore.dev>
 In-Reply-To: <524412@nixpkgs.nixlore.dev>
 References: <524412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524412/commits/83ece5c3a1e6340a1d9b9b40db3d5c50e9e05672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524412/commits/b481729faf5004e2da0fa3b932a6f2696b4cc98c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.starlette.io/release-notes/#110
-https://github.com/Kludex/starlette/security/advisories/GHSA-86qp-5c8j-p5mr
-
-Fixes: CVE-2026-48710
+https://github.com/fastapi/fastapi/releases/tag/0.136.0
+https://github.com/fastapi/fastapi/releases/tag/0.136.1
+https://github.com/fastapi/fastapi/releases/tag/0.136.2
+https://github.com/fastapi/fastapi/releases/tag/0.136.3
 ---
- pkgs/development/python-modules/starlette/default.nix | 4 ++--
+ pkgs/development/python-modules/fastapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index 219ce1e8b7a7..e66a5cf7a80d 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 9d5aea8559e5..3e29f81a9da2 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -45,14 +45,14 @@
  
  buildPythonPackage rec {
-   pname = "starlette";
--  version = "0.52.1";
-+  version = "1.1.0";
+   pname = "fastapi";
+-  version = "0.135.3";
++  version = "0.136.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "encode";
-     repo = "starlette";
+     owner = "tiangolo";
+     repo = "fastapi";
      tag = version;
--    hash = "sha256-XPAeRnh9a0A1/5VGZzzGQBhlBsih1VR8QmFdkxG5cQE=";
-+    hash = "sha256-9iQXlpA1VDGw1c7X1zJPmJ3Dub46PwqrVIX1+fWOZ7M=";
+-    hash = "sha256-sE5d+MgmP9L+MUosRBsR+KSJkcC9i2EOOtKHq0sXjRM=";
++    hash = "sha256-lfmk8ZveKPukEEfwWq2mKtWmOHAtVzGuE5BsOskDzh0=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ pdm-backend ];
