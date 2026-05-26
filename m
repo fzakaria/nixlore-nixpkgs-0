@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] helvum: reinit at 0.6.2
-Date: Tue, 26 May 2026 13:23:09 +0000
-Message-ID: <524423.closed.1779801789@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 13:23:12 +0000
+Message-ID: <524423.reopened.1779801792@nixpkgs.nixlore.dev>
 In-Reply-To: <524423@nixpkgs.nixlore.dev>
 References: <524423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
