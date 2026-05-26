@@ -1,36 +1,37 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/92] vimPlugins.zeavim-vim: override license to publicDomain
-Date: Tue, 26 May 2026 16:17:00 +0000
-Message-ID: <524501.patch.1e1294a640cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/92] vimPlugins.fastfold: override license to wtfpl
+Date: Tue, 26 May 2026 16:17:01 +0000
+Message-ID: <524501.patch.9c104004c9fd@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/1e1294a640cdb4600a14804d60704efc9b38ade5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/9c104004c9fdec6c8785e2eea97eebdf49b4bb78
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3690cce4edce4ad36194d8489787fcf7ab0efc8)
+(cherry picked from commit adcd15eba673001e679fc49b0257b967e79ac8dc)
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 3f742ec065e2..e0457548373e 100644
+index e0457548373e..3490f93bbf6a 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -6116,6 +6116,12 @@ assertNoAdditions {
-     };
-   });
+@@ -1434,6 +1434,13 @@ assertNoAdditions {
+     dependencies = [ self.nui-nvim ];
+   };
  
-+  zeavim-vim = super.zeavim-vim.overrideAttrs (old: {
++  fastfold = super.fastfold.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.publicDomain;
++      # This plugin is under the license "Rien à Branler", which is a French translation of the WTFPL license.
++      license = lib.licenses.wtfpl;
 +    };
 +  });
 +
-   zenbones-nvim = super.zenbones-nvim.overrideAttrs {
-     checkInputs = with self; [
-       # Optional lush-nvim integration
+   faust-nvim = super.faust-nvim.overrideAttrs {
+     dependencies = with self; [
+       luasnip
