@@ -1,17 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip: factor out pinned electron, use electron.dist
-Date: Tue, 26 May 2026 21:42:36 +0000
-Message-ID: <524504.r4367709601@nixpkgs.nixlore.dev>
-In-Reply-To: <524504@nixpkgs.nixlore.dev>
-References: <524504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ddcutil: 2.2.6 -> 2.2.7
+Date: Tue, 26 May 2026 21:56:44 +0000
+Message-ID: <524552.merged.1779832604@nixpkgs.nixlore.dev>
+In-Reply-To: <524552@nixpkgs.nixlore.dev>
+References: <524552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524504#pullrequestreview-4367709601
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524552
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andersk <andersk@users.noreply.github.com>
+Merged into release-26.05 as 0895daecb6b081a005e51e7d8a6218735cbf3455.
