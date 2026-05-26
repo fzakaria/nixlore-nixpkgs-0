@@ -1,383 +1,278 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/modular-services: move systemd integration into `systemd/lib.nix`
-Date: Tue, 26 May 2026 17:22:22 +0000
-Message-ID: <524517.patch.aeb0d4dab166@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/modular-services: add `system.userServices`
+Date: Tue, 26 May 2026 17:22:23 +0000
+Message-ID: <524517.patch.d30f26420301@nixpkgs.nixlore.dev>
 In-Reply-To: <524517@nixpkgs.nixlore.dev>
 References: <524517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524517/commits/aeb0d4dab1665540a79b2e78111899e997c3735b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524517/commits/d30f264203018ac54398ce6f4675dc6728ab1c30
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Factor out reusable bits of `systemd/system.nix` to `systemd/lib.nix`, for
-reuse between system and user services. These functions are not tied to NixOS.
+New option `system.userServices` runs modular services as systemd user services.
+These load for each user. Their services are in `/etc/systemd/user`, their
+`configData` files `/etc/user-services`.
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- nixos/modules/system/service/README.md        |  10 +-
- .../service/systemd/config-data-path.nix      |   6 +-
- nixos/modules/system/service/systemd/lib.nix  | 183 ++++++++++++++++++
- .../modules/system/service/systemd/system.nix |  88 ++-------
- 4 files changed, 204 insertions(+), 83 deletions(-)
- create mode 100644 nixos/modules/system/service/systemd/lib.nix
+ .../manual/development/modular-services.md    |  6 +-
+ nixos/modules/system/service/README.md        |  2 +-
+ nixos/modules/system/service/systemd/lib.nix  |  1 +
+ .../system/service/systemd/user-test.nix      | 69 +++++++++++++++++++
+ nixos/modules/system/service/systemd/user.nix | 69 ++++++++++++++++++-
+ nixos/tests/all-tests.nix                     |  4 ++
+ nixos/tests/modular-user-service.nix          | 32 +++++++++
+ 7 files changed, 178 insertions(+), 5 deletions(-)
+ create mode 100644 nixos/modules/system/service/systemd/user-test.nix
+ create mode 100644 nixos/tests/modular-user-service.nix
 
+diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
+index a63dc9030e6e..d2d8671a1c26 100644
+--- a/nixos/doc/manual/development/modular-services.md
++++ b/nixos/doc/manual/development/modular-services.md
+@@ -17,10 +17,10 @@ For NixOS this is the module wrapping [`systemd`](https://systemd.io/), on `nix-
+ A *modular service* is a [module] that defines values for a core set of options declared in the service management component of a configuration management framework, including which program to run.
+ Since it's a module, it can be composed with other modules via `imports` to extend its functionality.
+ 
+-NixOS provides two options into which such modules can be plugged:
++NixOS provides these options into which such modules can be plugged:
+ 
+-- `system.services.<name>`
+-- an option for user services (TBD)
++- `system.services.<name>`: systemd system services.
++- `system.userServices.<name>`: systemd user services. The user manager of each user loads them.
+ 
+ Crucially, these options have the type [`attrsOf`] [`submodule`].
+ The name of the service is the attribute name corresponding to `attrsOf`.
 diff --git a/nixos/modules/system/service/README.md b/nixos/modules/system/service/README.md
-index d2124cbb1ec6..7fab9cc52960 100644
+index 7fab9cc52960..391838ba2cc5 100644
 --- a/nixos/modules/system/service/README.md
 +++ b/nixos/modules/system/service/README.md
-@@ -45,11 +45,11 @@ Many services implement automatic reloading or reloading on e.g. `SIGUSR1`, but
+@@ -45,7 +45,7 @@ Many services implement automatic reloading or reloading on e.g. `SIGUSR1`, but
  
  - **Portable base**: The `configData` interface is declared in `lib/services/config-data.nix`, making it available to all service manager implementations.
  
--- **Systemd integration**: The systemd implementation (`systemd/system.nix`) maps `configData` entries to `environment.etc` entries under `/etc/system-services/`.
-+- **Systemd integration**: The functions in `systemd/lib.nix` collect the `configData` entries of the services. `systemd/system.nix` maps them to `environment.etc` entries under `/etc/system-services/`.
+-- **Systemd integration**: The functions in `systemd/lib.nix` collect the `configData` entries of the services. `systemd/system.nix` maps them to `environment.etc` entries under `/etc/system-services/`.
++- **Systemd integration**: The functions in `systemd/lib.nix` collect the `configData` entries of the services. `systemd/system.nix` maps them to `environment.etc` entries under `/etc/system-services/`, and `systemd/user.nix` maps them to `/etc/user-services/` for `system.userServices`.
  
  - **Path computation**: `systemd/config-data-path.nix` recursively computes unique paths for services and sub-services (e.g., `/etc/system-services/webserver/` vs `/etc/system-services/webserver-api/`).
--  Fun fact: for the module system it is a completely normal module, despite its recursive definition.
--  If we parameterize `/etc/system-services`, it will have to become an `importApply` style module nonetheless (function returning module).
-+  It is an `importApply` style module: a function that takes the base path, such as `/etc/system-services`, and returns the module.
-+  Fun fact: for the module system the returned module is a completely normal module, despite its recursive definition.
- 
- - **Simple attribute structure**: Unlike `environment.etc`, `configData` uses a simpler structure with just `enable`, `name`, `text`, `source`, and `path` attributes. Complex ownership options were omitted for simplicity and portability.
-   Per-service user creation is still TBD.
-@@ -68,9 +68,9 @@ The modular service infrastructure avoids exposing `pkgs` as a module argument t
- 
- - **Portable layer**: Service modules in `lib/services/` do not receive `pkgs` as a module argument. Any required derivations must be provided by the caller.
- 
--- **Systemd integration**: The `systemd/system.nix` module imports `config-data.nix` as a function, providing `pkgs` in lexical closure:
-+- **Portable integration**: `lib/services/service.nix` imports `config-data.nix` as a function, with the `pkgs` that `systemd/lib.nix` gives to `lib.services.configure`. This provides `pkgs` in lexical closure:
-   ```nix
--  (import lib/services/config-data.nix { inherit pkgs; })
-+  (lib.modules.importApply ./config-data.nix { inherit pkgs; })
-   ```
- 
- - **Service modules**:
-diff --git a/nixos/modules/system/service/systemd/config-data-path.nix b/nixos/modules/system/service/systemd/config-data-path.nix
-index 05c4a2961fa0..26310a62b341 100644
---- a/nixos/modules/system/service/systemd/config-data-path.nix
-+++ b/nixos/modules/system/service/systemd/config-data-path.nix
-@@ -1,5 +1,7 @@
- # Tests in: ../../tests/modular-service-etc/test.nix
--# This module sets the path for configData entries in systemd services
-+# This module sets the path for configData entries in systemd services.
-+# It takes the base directory as argument, for example `"/etc/system-services"`.
-+basePath:
- let
-   setPathsModule =
-     prefix:
-@@ -18,7 +20,7 @@ let
-               { config, ... }:
-               {
-                 config = {
--                  path = lib.mkDefault "/etc/system-services/${servicePrefix}/${config.name}";
-+                  path = lib.mkDefault "${basePath}/${servicePrefix}/${config.name}";
-                 };
-               }
-             )
+   It is an `importApply` style module: a function that takes the base path, such as `/etc/system-services`, and returns the module.
 diff --git a/nixos/modules/system/service/systemd/lib.nix b/nixos/modules/system/service/systemd/lib.nix
-new file mode 100644
-index 000000000000..7def64fbfae0
---- /dev/null
+index 7def64fbfae0..f601095bcb70 100644
+--- a/nixos/modules/system/service/systemd/lib.nix
 +++ b/nixos/modules/system/service/systemd/lib.nix
-@@ -0,0 +1,183 @@
-+# Functions for using modular services with systemd.
-+#
-+# Callers:
-+# - ./system.nix: `system.services`, system units
-+{ lib }:
+@@ -2,6 +2,7 @@
+ #
+ # Callers:
+ # - ./system.nix: `system.services`, system units
++# - ./user.nix: `system.userServices`, user units
+ { lib }:
+ 
+ let
+diff --git a/nixos/modules/system/service/systemd/user-test.nix b/nixos/modules/system/service/systemd/user-test.nix
+new file mode 100644
+index 000000000000..ba46c4bbf4e2
+--- /dev/null
++++ b/nixos/modules/system/service/systemd/user-test.nix
+@@ -0,0 +1,69 @@
++# Run:
++#   nix-build -A nixosTests.modularUserServiceUnit
++
++{
++  evalSystem,
++  runCommand,
++  hello,
++  ...
++}:
++
++let
++  machine = evalSystem (
++    { lib, ... }:
++    let
++      hello' = lib.getExe hello;
++    in
++    {
++      system.userServices.greet = {
++        process.argv = [
++          hello'
++          "--greeting"
++          "hi everyone"
++        ];
++        configData."greeting.txt".text = "everyone";
++        services.db.process.argv = [
++          hello'
++          "--greeting"
++          "greet-db"
++        ];
++      };
++
++      system.stateVersion = "26.05";
++      fileSystems."/" = {
++        device = "/test/dummy";
++        fsType = "auto";
++      };
++      boot.loader.grub.enable = false;
++    }
++  );
++
++  inherit (machine.config.system.build) toplevel;
++in
++runCommand "test-modular-user-service-systemd-units"
++  {
++    passthru = {
++      inherit
++        machine
++        toplevel
++        ;
++    };
++  }
++  ''
++    (
++      set -x
++
++      # global user services are in /etc/systemd/user
++      grep '"hi everyone"' ${toplevel}/etc/systemd/user/greet.service
++      grep '"greet-db"' ${toplevel}/etc/systemd/user/greet-db.service
++
++      # user managers start their services and sub-services
++      [[ -e ${toplevel}/etc/systemd/user/default.target.wants/greet.service ]]
++      [[ -e ${toplevel}/etc/systemd/user/default.target.wants/greet-db.service ]]
++      [[ ! -e ${toplevel}/etc/systemd/user/multi-user.target.wants ]]
++
++      # `configData` is in `/etc/user-services`
++      [[ $(cat ${toplevel}/etc/user-services/greet/greeting.txt) == everyone ]]
++    )
++    touch $out
++  ''
+diff --git a/nixos/modules/system/service/systemd/user.nix b/nixos/modules/system/service/systemd/user.nix
+index 514731233b09..27c86f005610 100644
+--- a/nixos/modules/system/service/systemd/user.nix
++++ b/nixos/modules/system/service/systemd/user.nix
+@@ -1,3 +1,70 @@
+-# TBD, analogous to system.nix but for user units
+ {
++  lib,
++  config,
++  options,
++  pkgs,
++  ...
++}:
 +
 +let
 +  inherit (lib)
-+    concatLists
-+    concatMapAttrs
-+    mapAttrsToList
++    mkOption
++    types
 +    ;
 +
-+  portable-lib = lib.services;
-+in
-+rec {
-+  /**
-+    Delimit unit name segments with dashes. Ignores empty segments.
++  systemd-lib = import ./lib.nix { inherit lib; };
 +
-+    # Inputs
-+
-+    `before`
-+    : The first segment of the name.
-+
-+    `after`
-+    : The second segment of the name.
-+  */
-+  dash =
-+    before: after:
-+    if after == "" then
-+      before
-+    else if before == "" then
-+      after
-+    else
-+      "${before}-${after}";
-+
-+  /**
-+    Make a modular service configuration for systemd.
-+
-+    # Inputs
-+
-+    `pkgs`
-+    : The package set of the service manager.
-+
-+    `configDataPath`
-+    : The path with the `configData` files, e.g. `"/etc/system-services"`.
-+      Services write their files to `<configDataPath>/<unit name>/<file name>`.
-+
-+    `systemdPackage`
-+    : The systemd package.
-+
-+    `extraModules`
-+    : Modules for the top-level services.
-+  */
-+  configure =
++  # start user services by default
++  userDefaults =
++    { lib, ... }:
 +    {
-+      pkgs,
-+      configDataPath,
-+      systemdPackage ? pkgs.systemd,
-+      extraModules ? [ ],
-+    }:
-+    portable-lib.configure {
-+      serviceManagerPkgs = pkgs;
-+      extraRootModules = [
-+        ./service.nix
-+        (import ./config-data-path.nix configDataPath)
-+      ]
-+      ++ extraModules;
-+      extraRootSpecialArgs = {
-+        inherit systemdPackage;
++      _class = "service";
++      options.services = mkOption {
++        type = types.attrsOf (
++          types.submoduleWith {
++            modules = [ userDefaults ];
++          }
++        );
 +      };
++      # override `./service.nix`'s default
++      config.systemd.services."".wantedBy = lib.mkOverride 900 [ "default.target" ];
 +    };
 +
-+  /**
-+    Get the units of one type from a service and its sub-services.
++  configure =
++    configDataPath:
++    systemd-lib.configure {
++      inherit pkgs configDataPath;
++      systemdPackage = config.systemd.package;
++      extraModules = [ userDefaults ];
++    };
 +
-+    Returns an attribute set from unit name to unit module. Units of
-+    sub-services are prefixed by the parent's name, joined with a dash.
++  globalServices = config.system.userServices;
++  globalUnits = systemd-lib.toSystemd globalServices;
++in
++{
++  _class = "nixos";
 +
-+    # Inputs
-+
-+    `unitType`
-+    : The `service.systemd` attribute, like `"services"` or `"sockets"`.
-+
-+    `prefix`
-+    : The service unit name.
-+
-+    `service`
-+    : The service configuration.
-+  */
-+  makeUnits =
-+    unitType: prefix: service:
-+    concatMapAttrs (unitName: unitModule: {
-+      "${dash prefix unitName}" =
-+        { ... }:
-+        {
-+          imports = [ unitModule ];
-+        };
-+    }) service.systemd.${unitType}
-+    // concatMapAttrs (
-+      subServiceName: subService: makeUnits unitType (dash prefix subServiceName) subService
-+    ) service.services;
-+
-+  /**
-+    Get the `configData` entries for a service and its sub-services.
-+
-+    Returns a list of `configData` entries, shaped `{ enable, path, source }`.
-+  */
-+  makeConfigData =
-+    service:
-+    lib.attrValues (service.configData or { })
-+    ++ concatLists (mapAttrsToList (_: makeConfigData) service.services);
-+
-+  /**
-+    Make `configData` path entries relative to a directory.
-+
-+    Returns an attribute set from relative path to `{ enable, source }`.
-+
-+    # Inputs
-+
-+    `dir`
-+    : The directory that paths must be in, like `"/etc"`.
-+
-+    `configData`
-+    : A list of `configData` entries, as returned by `makeConfigData`.
-+  */
-+  relativeConfigData =
-+    dir: configData:
-+    lib.listToAttrs (
-+      map (cfg: {
-+        name =
-+          assert lib.assertMsg (lib.hasPrefix "${dir}/" cfg.path)
-+            "configData path ${cfg.path} is not in ${dir}";
-+          lib.removePrefix "${dir}/" cfg.path;
-+        value = {
-+          inherit (cfg) enable source;
-+        };
-+      }) configData
-+    );
-+
-+  /**
-+    Get the units and `configData` entries for an attribute set of services.
-+
-+    Returns `{ services, sockets, configData }`. `services` and `sockets` are
-+    attribute sets from unit name to unit module, as definitions of systemd
-+    service/socket options. `configData` is a list returned by `makeConfigData`.
-+  */
-+  toSystemd = services: {
-+    services = concatMapAttrs (makeUnits "services") services;
-+    sockets = concatMapAttrs (makeUnits "sockets") services;
-+    configData = concatLists (mapAttrsToList (_: makeConfigData) services);
++  options = {
++    system.userServices = mkOption {
++      description = ''
++        A collection of NixOS [modular services](https://nixos.org/manual/nixos/unstable/#modular-services) that are configured as systemd user services.
++        The user manager of each user loads these services.
++      '';
++      type = types.attrsOf (configure "/etc/user-services").serviceSubmodule;
++      default = { };
++      visible = "shallow";
++    };
 +  };
 +
-+  /**
-+    Get the assertions of an attribute set of services.
++  config = {
++    assertions = systemd-lib.getAssertions options.system.userServices.loc globalServices;
 +
-+    # Inputs
++    warnings = systemd-lib.getWarnings options.system.userServices.loc globalServices;
 +
-+    `loc`
-+    : The option location of the attribute set, for example `options.system.services.loc`.
++    systemd.user.services = globalUnits.services;
 +
-+    `services`
-+    : The attribute set of service configurations.
-+  */
-+  getAssertions =
-+    loc: services:
-+    concatLists (mapAttrsToList (name: portable-lib.getAssertions (loc ++ [ name ])) services);
++    systemd.user.sockets = globalUnits.sockets;
 +
-+  /**
-+    Get the warnings of an attribute set of services.
-+
-+    # Inputs
-+
-+    `loc`
-+    : The option location of the attribute set, for example `options.system.services.loc`.
-+
-+    `services`
-+    : The attribute set of service configurations.
-+  */
-+  getWarnings =
-+    loc: services:
-+    concatLists (mapAttrsToList (name: portable-lib.getWarnings (loc ++ [ name ])) services);
-+}
-diff --git a/nixos/modules/system/service/systemd/system.nix b/nixos/modules/system/service/systemd/system.nix
-index b0b49b98e500..bd3b964b73ed 100644
---- a/nixos/modules/system/service/systemd/system.nix
-+++ b/nixos/modules/system/service/systemd/system.nix
-@@ -8,68 +8,19 @@
- 
- let
-   inherit (lib)
--    concatMapAttrs
-     mkOption
-     types
--    concatLists
--    mapAttrsToList
-     ;
- 
--  portable-lib = lib.services;
-+  systemd-lib = import ./lib.nix { inherit lib; };
- 
--  dash =
--    before: after:
--    if after == "" then
--      before
--    else if before == "" then
--      after
--    else
--      "${before}-${after}";
--
--  makeNixosEtcFiles =
--    prefix: service:
--    let
--      # Convert configData entries to environment.etc entries
--      serviceConfigData = lib.mapAttrs' (name: cfg: {
--        name =
--          # cfg.path is read only and prefixed with unique service name; see ./config-data-path.nix
--          assert lib.hasPrefix "/etc/system-services" cfg.path;
--          lib.removePrefix "/etc/" cfg.path;
--        value = {
--          inherit (cfg) enable source;
--        };
--      }) (service.configData or { });
--
--      # Recursively process sub-services
--      subServiceConfigData = concatMapAttrs (
--        subServiceName: subService: makeNixosEtcFiles (dash prefix subServiceName) subService
--      ) service.services;
--    in
--    serviceConfigData // subServiceConfigData;
--
--  makeUnits =
--    unitType: prefix: service:
--    concatMapAttrs (unitName: unitModule: {
--      "${dash prefix unitName}" =
--        { ... }:
--        {
--          imports = [ unitModule ];
--        };
--    }) service.systemd.${unitType}
--    // concatMapAttrs (
--      subServiceName: subService: makeUnits unitType (dash prefix subServiceName) subService
--    ) service.services;
--
--  modularServiceConfiguration = portable-lib.configure {
--    serviceManagerPkgs = pkgs;
--    extraRootModules = [
--      ./service.nix
--      ./config-data-path.nix
--    ];
--    extraRootSpecialArgs = {
--      systemdPackage = config.systemd.package;
--    };
-+  modularServiceConfiguration = systemd-lib.configure {
-+    inherit pkgs;
-+    systemdPackage = config.systemd.package;
-+    configDataPath = "/etc/system-services";
-   };
-+
-+  units = systemd-lib.toSystemd config.system.services;
- in
- {
-   _class = "nixos";
-@@ -88,29 +39,14 @@ in
- 
-   # Second half of the magic: siphon units that were defined in isolation to the system
-   config = {
-+    assertions = systemd-lib.getAssertions options.system.services.loc config.system.services;
- 
--    assertions = concatLists (
--      mapAttrsToList (
--        name: cfg: portable-lib.getAssertions (options.system.services.loc ++ [ name ]) cfg
--      ) config.system.services
--    );
--
--    warnings = concatLists (
--      mapAttrsToList (
--        name: cfg: portable-lib.getWarnings (options.system.services.loc ++ [ name ]) cfg
--      ) config.system.services
--    );
-+    warnings = systemd-lib.getWarnings options.system.services.loc config.system.services;
- 
--    systemd.services = concatMapAttrs (
--      serviceName: topLevelService: makeUnits "services" serviceName topLevelService
--    ) config.system.services;
-+    systemd.services = units.services;
- 
--    systemd.sockets = concatMapAttrs (
--      serviceName: topLevelService: makeUnits "sockets" serviceName topLevelService
--    ) config.system.services;
-+    systemd.sockets = units.sockets;
- 
--    environment.etc = concatMapAttrs (
--      serviceName: topLevelService: makeNixosEtcFiles serviceName topLevelService
--    ) config.system.services;
-+    environment.etc = systemd-lib.relativeConfigData "/etc" units.configData;
-   };
++    environment.etc = systemd-lib.relativeConfigData "/etc" globalUnits.configData;
++  };
  }
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index af6ef0de25b8..1cbc6aaee40c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1162,6 +1162,10 @@ in
+   modularService = pkgsLinux.callPackage ../modules/system/service/systemd/test.nix {
+     inherit evalSystem;
+   };
++  modularUserService = runTest ./modular-user-service.nix;
++  modularUserServiceUnit = pkgsLinux.callPackage ../modules/system/service/systemd/user-test.nix {
++    inherit evalSystem;
++  };
+   moduleStateRevisions = pkgs.callPackage ./moduleStateRevisions.nix { };
+   molly-brown = runTest ./molly-brown.nix;
+   mollysocket = runTest ./mollysocket.nix;
+diff --git a/nixos/tests/modular-user-service.nix b/nixos/tests/modular-user-service.nix
+new file mode 100644
+index 000000000000..81820a0f33e9
+--- /dev/null
++++ b/nixos/tests/modular-user-service.nix
+@@ -0,0 +1,32 @@
++{
++  _class = "nixosTest";
++  name = "modular-user-service";
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      system.userServices.everyone.process.argv = [
++        "${pkgs.coreutils}/bin/sleep"
++        "infinity"
++      ];
++
++      users.users.alice.isNormalUser = true;
++      users.users.bob.isNormalUser = true;
++
++      system.stateVersion = "26.05";
++    };
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("multi-user.target")
++
++    # start the user managers without interactive login
++    machine.succeed("loginctl enable-linger alice bob")
++
++    # Global user services start for all users.
++    for user in ["alice", "bob"]:
++        machine.wait_until_succeeds(
++            f"systemctl --user --machine={user}@ is-active everyone.service", timeout=30
++        )
++  '';
++}
