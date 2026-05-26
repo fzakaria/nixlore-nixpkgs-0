@@ -1,39 +1,52 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/user-activation-scripts: refactor assert
-Date: Tue, 26 May 2026 20:28:23 +0000
-Message-ID: <524575.patch.c319c17ff74f@nixpkgs.nixlore.dev>
-In-Reply-To: <524575@nixpkgs.nixlore.dev>
-References: <524575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faac: 1.31.1 -> 1.50
+Date: Tue, 26 May 2026 20:31:39 +0000
+Message-ID: <524576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524575/commits/c319c17ff74fbdbe7e8171b116630cdcdbcffb6a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524576
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By using unittest's assertEqual you actually see how often the
-activation script was being run, i.e. the expected value.
+Diff: https://github.com/knik0/faac/compare/faac-1.31.1...faac-1.50
 
-(cherry picked from commit 864a84d3e9dff8cbc24ebdadfd8fbae2d2b5e3b7)
-(cherry picked from commit b1a881edb95a7caa4b9afbf8114fa718e106dbe1)
+Changelog: https://github.com/knik0/faac/releases/tag/faac-1.50
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/user-activation-scripts.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/user-activation-scripts.nix b/nixos/tests/user-activation-scripts.nix
-index 8e29a0ab3ae1..f43332af033f 100644
---- a/nixos/tests/user-activation-scripts.nix
-+++ b/nixos/tests/user-activation-scripts.nix
-@@ -18,8 +18,9 @@
- 
-   testScript = ''
-     def verify_user_activation_run_count(n):
--        machine.succeed(
--            '[[ "$(find /home/alice/ -name user-activation-ran.\\* | wc -l)" == %s ]]' % n
-+        t.assertEqual(
-+            n,
-+            int(machine.succeed('find /home/alice/ -name user-activation-ran.\\* | wc -l').rstrip())
-         )
- 
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/524576
+base-commit: 633404d664bdc32ee38b6bc3dd3a41d6c15533c2
