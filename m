@@ -1,15 +1,17 @@
-From: "hclsys" <hclsys@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: move hoogle docPackages into passthru
-Date: Tue, 26 May 2026 16:24:31 +0000
-Message-ID: <524444.c4546163986@nixpkgs.nixlore.dev>
-In-Reply-To: <524444@nixpkgs.nixlore.dev>
-References: <524444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firewall: allow extra table content with nftables
+Date: Tue, 26 May 2026 16:25:42 +0000
+Message-ID: <524405.c4546175856@nixpkgs.nixlore.dev>
+In-Reply-To: <524405@nixpkgs.nixlore.dev>
+References: <524405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524444#issuecomment-4546163986
-X-GitHub-Login: hclsys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524405#issuecomment-4546175856
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great — moving `docPackages` out of the top-level attrset so it's no longer exported as a build env var is the clean fix, and it keeps the buildCommand interpolation working unchanged. Thanks for the back-and-forth on this one 👍
+> Maybe, but that shouldn't block this addition.
+
+I'm just not sure this is necessary then, if it's already easily representable with the current module system. At the very least, a note in the option's description stating that it's simply equivalent to something else would be nice. Maybe that's just me though.
