@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] gitlab-runner: 18.11.2 -> 18.11.3
-Date: Tue, 26 May 2026 12:56:28 +0000
-Message-ID: <524432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab-runner: 18.11.2 -> 18.11.3
+Date: Tue, 26 May 2026 12:56:29 +0000
+Message-ID: <524432.patch.8e90818e9b2c@nixpkgs.nixlore.dev>
+In-Reply-To: <524432@nixpkgs.nixlore.dev>
+References: <524432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524432/commits/8e90818e9b2cb3b1c6903262141921026e341d14
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #519748.
+- Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/v18.11.3/CHANGELOG.md
+- Diff: https://gitlab.com/gitlab-org/gitlab-runner/-/compare/v18.11.2...v18.11.3
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0050e4fdae9809712da1c4396485df74ec598ded)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524432
-base-commit: 25f538306313eae3927264466c70d7001dcea1df
+ pkgs/by-name/gi/gitlab-runner/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+index dbdb1abc86b3..3c106cf3772b 100644
+--- a/pkgs/by-name/gi/gitlab-runner/package.nix
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-runner";
+-  version = "18.11.2";
++  version = "18.11.3";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TWpIu6LxFX5ssijlYQA/dmAiPrB0nrHtlS2MWEk6C30=";
++    hash = "sha256-/QMmBDZz6nWmc9hODS3yVe9iyNERbebGysZ1Z4B5Gw8=";
+   };
+ 
+   vendorHash = "sha256-xEvvYAVIwHwQDd38P2i6GcgFqf8FPnflWh5IEqmWQdE=";
