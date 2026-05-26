@@ -1,36 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/92] vimPlugins.moonscript-vim: override license to wtfpl
-Date: Tue, 26 May 2026 16:16:09 +0000
-Message-ID: <524501.patch.9699ff7370de@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/92] vimPlugins.ncm2-dictionary: override license to mit
+Date: Tue, 26 May 2026 16:16:10 +0000
+Message-ID: <524501.patch.0e8b8ecf894e@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/9699ff7370deb6c8e6fdb7f02cdbba86f541c1c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/0e8b8ecf894e0c7f8dec899eab7188bab21aba60
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c46f6888ea0c6a8945b8a2a9e4bc68768ead34f)
+(cherry picked from commit ad7d3d25f369c8520cdd406a01abf1371ba3100a)
 ---
  pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index b1ce12e661fb..b43aebe71b43 100644
+index b43aebe71b43..bb405bc88e62 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2599,6 +2599,12 @@ assertNoAdditions {
-     ];
+@@ -2628,6 +2628,12 @@ assertNoAdditions {
+     dependencies = [ self.nvim-yarp ];
    };
  
-+  moonscript-vim = super.moonscript-vim.overrideAttrs (old: {
++  ncm2-dictionary = super.ncm2-dictionary.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.wtfpl;
++      license = lib.licenses.mit;
 +    };
 +  });
 +
-   mru = super.mru.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.mit;
+   ncm2-jedi = super.ncm2-jedi.overrideAttrs {
+     dependencies = with self; [
+       nvim-yarp
