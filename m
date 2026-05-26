@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dracut: 059 -> 111
-Date: Mon, 25 May 2026 22:57:38 +0000
-Message-ID: <512485.rc3300230960@nixpkgs.nixlore.dev>
-In-Reply-To: <512485.patch.92eda65330c6@nixpkgs.nixlore.dev>
-References: <512485@nixpkgs.nixlore.dev> <512485.patch.92eda65330c6@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 05:02:03 +0000
+Message-ID: <512485.rc3301315220@nixpkgs.nixlore.dev>
+In-Reply-To: <512485.rc3300230960@nixpkgs.nixlore.dev>
+References: <512485@nixpkgs.nixlore.dev> <512485.rc3300230960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512485#discussion_r3300230960
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512485#discussion_r3301315220
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,7 +18,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    meta = {
 
-```suggestion
-  meta = {
-    changelog = "https://github.com/dracut-ng/dracut/blob/${finalAttrs.src.tag}/NEWS.md';
-```
+thank you
