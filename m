@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydal: 20260313.1 -> 20260520.0
-Date: Tue, 26 May 2026 12:20:35 +0000
-Message-ID: <524424.patch.c4f7d7558fdf@nixpkgs.nixlore.dev>
-In-Reply-To: <524424@nixpkgs.nixlore.dev>
-References: <524424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.53.0 -> 0.54.0
+Date: Tue, 26 May 2026 12:21:16 +0000
+Message-ID: <524352.c4544014266@nixpkgs.nixlore.dev>
+In-Reply-To: <524352@nixpkgs.nixlore.dev>
+References: <524352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524424/commits/c4f7d7558fdf2efe9ca7310311062413c34fc08b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524352#issuecomment-4544014266
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @Hythera, could you please run:
 
-diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
-index a20fb2a8f041..7150fc60b2ee 100644
---- a/pkgs/development/python-modules/pydal/default.nix
-+++ b/pkgs/development/python-modules/pydal/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "pydal";
--  version = "20260313.1";
-+  version = "20260520.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LfjeQV3aiCHwopHNZkWfuImyhFjuZQF3j2guVVMIR+k=";
-+    hash = "sha256-oaAdKGVSMbfgiTyhPpySCEVJ93YQQuGunvcNNxRnN8Q=";
-   };
- 
-   build-system = [ setuptools ];
+I will soon, but currently GitHub has some issues with actions, see https://www.githubstatus.com/.
