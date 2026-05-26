@@ -1,36 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/92] vimPlugins.iosvkem: override license to publicDomain
-Date: Tue, 26 May 2026 16:15:58 +0000
-Message-ID: <524501.patch.54b9bb7668e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/92] vimPlugins.jdaddy-vim: override license to vim
+Date: Tue, 26 May 2026 16:15:59 +0000
+Message-ID: <524501.patch.6c61841defd6@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/54b9bb7668e5d1a75eeb9fd8ebd10880ce69a8ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/6c61841defd6179ac201b14e404c3d9823f2a223
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ef2a0b1f5918aebbef3a40480dfcb4080a68f89)
+(cherry picked from commit fc75d42bfd1ec37f265293f07662b812e6281d12)
 ---
  pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index ab3d7bf6e587..ac4cd9c7e5f2 100644
+index ac4cd9c7e5f2..8198a31283c5 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1910,6 +1910,12 @@ assertNoAdditions {
-     };
-   });
+@@ -1920,6 +1920,12 @@ assertNoAdditions {
+     dependencies = [ self.nvim-treesitter-legacy ];
+   };
  
-+  iosvkem = super.iosvkem.overrideAttrs (old: {
++  jdaddy-vim = super.jdaddy-vim.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.publicDomain;
++      license = lib.licenses.vim;
 +    };
 +  });
 +
-   iswap-nvim = super.iswap-nvim.overrideAttrs {
-     dependencies = [ self.nvim-treesitter-legacy ];
+   jdd-nvim = super.jdd-nvim.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
    };
