@@ -1,19 +1,27 @@
-From: "yaaaarn" <30006414+yaaaarn@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syshud: 0-unstable-2026-05-11 -> 0-unstable-2026-05-26
-Date: Tue, 26 May 2026 18:37:33 +0000
-Message-ID: <524539.patch.066e2231a9c2@nixpkgs.nixlore.dev>
-In-Reply-To: <524539@nixpkgs.nixlore.dev>
-References: <524539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprmoncfg: init at 1.7.0
+Date: Tue, 26 May 2026 18:38:40 +0000
+Message-ID: <524473.rc3306050838@nixpkgs.nixlore.dev>
+In-Reply-To: <524473.rc3306015784@nixpkgs.nixlore.dev>
+References: <524473@nixpkgs.nixlore.dev> <524473.rc3306015784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524539/commits/066e2231a9c27cda49ecb2156c7753f6d359588b
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524473#discussion_r3306050838
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/hy/hyprmoncfg/package.nix b/pkgs/by-name/hy/hyprmoncfg/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +
+> +    ldflags="-s -w"
+> +    ldflags+=" -X github.com/crmne/hyprmoncfg/internal/buildinfo.Version=${finalAttrs.version}"
+> +    ldflags+=" -X github.com/crmne/hyprmoncfg/internal/buildinfo.Commit=509f68e"
+> +    ldflags+=" -X github.com/crmne/hyprmoncfg/internal/buildinfo.Date=unknown"
+> +
+> +    CGO_ENABLED=0 go build -trimpath -mod=vendor -ldflags "$ldflags" -o hyprmoncfg ./cmd/hyprmoncfg
+> +    CGO_ENABLED=0 go build -trimpath -mod=vendor -ldflags "$ldflags" -o hyprmoncfgd ./cmd/hyprmoncfgd
 
----
-[nixlore: this commit changes 52582 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/066e2231a9c27cda49ecb2156c7753f6d359588b.patch
+The lines brokes when you pushed. It reference the CGO_ENABLED lines
