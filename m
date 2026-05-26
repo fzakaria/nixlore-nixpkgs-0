@@ -1,15 +1,29 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport staging-26.05] switch-to-configuration-ng: harden user-unit migration second pass
-Date: Tue, 26 May 2026 21:29:36 +0000
-Message-ID: <524583.merged.1779830976@nixpkgs.nixlore.dev>
-In-Reply-To: <524583@nixpkgs.nixlore.dev>
-References: <524583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsidp: 0.0.12 -> 0.0.14
+Date: Tue, 26 May 2026 21:29:47 +0000
+Message-ID: <524563.c4549113565@nixpkgs.nixlore.dev>
+In-Reply-To: <524563@nixpkgs.nixlore.dev>
+References: <524563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524583
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524563#issuecomment-4549113565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 2bf288c65195df6a0252cf376a087f6211da230a.
+@akotro wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: akotro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: akotro is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
