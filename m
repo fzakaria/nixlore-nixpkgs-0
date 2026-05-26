@@ -1,12 +1,12 @@
 From: "duckysocks22" <duckysocks22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
-Date: Tue, 26 May 2026 03:33:41 +0000
-Message-ID: <521460.c4539752248@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 05:57:35 +0000
+Message-ID: <521460.c4540788480@nixpkgs.nixlore.dev>
 In-Reply-To: <521460@nixpkgs.nixlore.dev>
 References: <521460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-4539752248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-4540788480
 X-GitHub-Login: duckysocks22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > Do you still have the logs for that? We only want to use prebuilt binaries if really necessary.
 
-No I do not, however I can give it a crack again tomorrow and get you the issues I was running into!
+Did some work before bed, i was able to get it to fetch required yarn dependancies, but during buildtime nextron/electron-builder keeps trying to fetch electron and failing due to the sandbox. I tried doing what the podman desktop package did since it apparently uses a similar build process, but no dice. It still attempts to fetch electron even when explicitly told to not with an environment variable and is provided electron from the electron package.
