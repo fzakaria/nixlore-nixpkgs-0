@@ -1,39 +1,51 @@
-From: "yaaaarn" <30006414+yaaaarn@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] syshud: 0-unstable-2026-05-26 -> 0-unstable-2026-05-28
-Date: Tue, 26 May 2026 20:45:36 +0000
-Message-ID: <524580.patch.9a7ea0c606cb@nixpkgs.nixlore.dev>
-In-Reply-To: <524580@nixpkgs.nixlore.dev>
-References: <524580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsidp: 0.0.12 -> 0.0.14
+Date: Tue, 26 May 2026 20:46:24 +0000
+Message-ID: <524563.c4548684476@nixpkgs.nixlore.dev>
+In-Reply-To: <524563@nixpkgs.nixlore.dev>
+References: <524563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524580/commits/9a7ea0c606cb22c99dcaa091547d25038487da49
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524563#issuecomment-4548684476
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syshud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/syshud/package.nix b/pkgs/by-name/sy/syshud/package.nix
-index a7f862831a43..270ea691bc23 100644
---- a/pkgs/by-name/sy/syshud/package.nix
-+++ b/pkgs/by-name/sy/syshud/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "syshud";
--  version = "0-unstable-2026-05-26";
-+  version = "0-unstable-2026-05-28";
- 
-   src = fetchFromGitHub {
-     owner = "System64fumo";
-     repo = "syshud";
--    rev = "4b5957bc95172268ba390e435be8916c4d1e7238";
--    hash = "sha256-j2fCi1dgb9w2Hu9pVXUemcIyuX+Rn5wYEfID6qYEPm4=";
-+    rev = "4d0c4775fe38a14bd68fc654f8cc4ad624eed92a";
-+    hash = "sha256-3DqBg3RUaEJCG5o/pt2B/+m/8X+Ifu9uHLJpjzLo9t8=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524563`
+Commit: [`3006709da2ec6fbac90d7e5d2515baa256479aea`](https://github.com/NixOS/nixpkgs/commit/3006709da2ec6fbac90d7e5d2515baa256479aea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3006709da2ec6fbac90d7e5d2515baa256479aea..pull/524563/head))
+Merge: [`d996863d4791068842341fd07d9185ab9e2ca324`](https://github.com/NixOS/nixpkgs/commit/d996863d4791068842341fd07d9185ab9e2ca324)
+
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/26473698702
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tsidp
