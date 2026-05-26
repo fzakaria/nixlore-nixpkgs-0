@@ -1,40 +1,87 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Hayao0819" <Hayao0819@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnomeExtensions: Let's expose both extension version and file ID (instead of file ID alone)
-Date: Tue, 26 May 2026 15:15:07 +0000
-Message-ID: <524478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sgx-psw: 2.27 -> 2.29; nixos/aesmd: update
+Date: Tue, 26 May 2026 15:15:52 +0000
+Message-ID: <524479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524478
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524479
+X-GitHub-Login: Hayao0819
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+Update `sgx-psw` to the [latest 2.29 release](https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.29).
 
-The automatically-packaged GNOME extensions currently use the "file ID" as `version`. Such file ID is a serial number https://extensions.gnome.org use to identify extension files of each version of an extension.
+Release notes:
+- 2.28: <https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.28>
+- 2.29: <https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.29>
 
-However, such ID is less informative and intuitive to users and extension developers compared to the three-number "shell version" most extension project uses to tag their releases. Such "shell version" is also the version presented to users who manually download extension files from `extensions.gnome.org`.
+Diff: <https://github.com/intel/linux-sgx/compare/sgx_2.27..sgx_2.29>
 
-One use case is to inspect whether the diff of a commit has been included in the current extension package.
+### `sgx-psw` package
 
-Take `gnomeExtensions.paperwm` as an example.
+- Bump version, source hash, and DCAP submodule (1.24 → 1.26).
+- Switch the source repo to `intel/confidential-computing.sgx` (the repo was renamed; the old `intel/linux-sgx` URL still redirects, but the new name is canonical).
+- Refresh `disable-downloads.patch` against the 2.29 `Makefile` (`preparation` target now uses `.sgx_patched` guards and adds a `wasm-micro-runtime` step).
+- Trim `cppmicroservices-compat.patch`: 2.29 officially supports CMake 4+ so the `cmake_minimum_required` bumps are no longer needed, and upstream added `<cstdint>` to `BundleEvent.h` / `FrameworkEvent.h`. `AnyMap.h` and `ServiceEvent.h` still need it for GCC 15.
+- Fix the DCAP version check in `postUnpack`: DCAP 1.26's `download_prebuilt.sh` constructs the filename from a `dcap_version=` shell variable rather than embedding the literal `prebuilt_dcap_X.YZ.tar.gz` string, so the existing literal grep no longer matches.
 
-The upstream commit https://github.com/paperwm/PaperWM/pull/1010/commits/d9a4e5fced0bd5d0f708f924103d957d86a9661b fixes the extension PaperWM's behaviour on touchscreens.
-The GitHub commit description page shows that the tag `v48.0.3` comes after such upstream commit, indicating that it has been released since version `48.0.3`.
+### NixOS `aesmd` module
 
-For users who would like to know if such change is included in the Nixpkgs package `gnomeExtensions.paperwm`, it's natural that they can evaluate `pkgs.gnomeExtensions.paperwm.version`, only to find the file ID `"148"`. It is hart to find out which extension version corresponds to the file ID 148, and which file ID correspond to the version `48.0.3`. The current way to determine that would be manually downloading the PaperWM extension file with extension version 48.0.3 from https://extensions.gnome.org/extension/6099/paperwm/ and see the file ID `142` in the file name `paperwmpaperwm.github.com.v142.shell-extension.zip`.
+Upstream removed the Launch Enclave and EPID attestation in 2.28; the changes here are required for the service to work against `sgx-psw` ≥ 2.28.
 
-Could we somehow fetch and expose both "file ID" and "shell version"?
+- Drop `services.aesmd.settings.whitelistUrl` (the Launch Enclave is gone and there is no whitelist to honour).
+- Restrict `services.aesmd.settings.defaultQuotingType` to `ecdsa_256` (EPID quoting types were removed upstream).
+- Add `services.aesmd.settings.qplLogLevel` (new upstream option).
+- Replace the `ExecStartPre` `install … white_list_cert_to_be_verify.bin` with `mkdir -p /var/opt/aesmd/data`, since the cert file is no longer shipped.
 
-## Unresolved question
+### Notes
 
-Do we want to switch the `version` attribute value to "shell version" instead of "file ID"? That would make our version consistent with other package providers on Repology: E.g.: https://repology.org/project/gnome%3Apaperwm/versions
-## Maintainers
+- This overlaps with the still-open #505172 (2.27 → 2.28 by @phlip9). Once either lands the other will need a quick rebase. I went directly to 2.29 because the deltas between 2.28 and 2.29 are small (CMake 4+/GCC 15 support, Protobuf 33.4, security flags).
 
-- @honnip
-- @jtojnar
-- @NixOS/gnome
+### Testing
+
+- Built `sgx-psw` on x86_64-linux from scratch (Nix 2.33).
+- `aesm_service` launches and prints usage.
+- `nix-build -A nixosTests.aesmd` passes end-to-end (data-dir, aesm.conf, socket perms, quote-provider specialisation).
+
+### Disclosure
+
+This change was prepared with the assistance of Claude Code (an LLM-based coding tool). I reviewed every line of the diff, ran the package build and the NixOS test myself, and verified the upstream release notes and `download_prebuilt.sh` shape by hand. Per the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/524478
+GitHub: https://github.com/NixOS/nixpkgs/pull/524479
+base-commit: bede774ba2640e0f3f914c0270cc15496fa2b1c1
