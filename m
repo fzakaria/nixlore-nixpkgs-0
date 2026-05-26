@@ -1,27 +1,51 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-switch: init at 3.15.0
-Date: Tue, 26 May 2026 20:59:57 +0000
-Message-ID: <524489.c4548797221@nixpkgs.nixlore.dev>
-In-Reply-To: <524489@nixpkgs.nixlore.dev>
-References: <524489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gitoxide: 0.53.0 -> 0.54.0
+Date: Tue, 26 May 2026 21:03:45 +0000
+Message-ID: <524490.c4548825474@nixpkgs.nixlore.dev>
+In-Reply-To: <524490@nixpkgs.nixlore.dev>
+References: <524490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524489#issuecomment-4548797221
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524490#issuecomment-4548825474
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 524489`
-Commit: `3cdfe74e06269b353f77c494ded25f71a377a7e3`
+Command: `nixpkgs-review pr 524490`
+Commit: [`d9ec6a3f2484741138598f345b0cd4cc6d4ebe25`](https://github.com/NixOS/nixpkgs/commit/d9ec6a3f2484741138598f345b0cd4cc6d4ebe25) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9ec6a3f2484741138598f345b0cd4cc6d4ebe25..pull/524490/head))
+Merge: [`be24b0a77f1afa34c9796ea33e90870b6b331427`](https://github.com/NixOS/nixpkgs/commit/be24b0a77f1afa34c9796ea33e90870b6b331427)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26474017843
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- cc-switch
+- gitoxide
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitoxide
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitoxide
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitoxide
