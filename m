@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "koffydrop" <koffydrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.auditwheel: 6.6.0 -> 6.7.0
-Date: Tue, 26 May 2026 20:30:26 +0000
-Message-ID: <524435.r4367270810@nixpkgs.nixlore.dev>
-In-Reply-To: <524435@nixpkgs.nixlore.dev>
-References: <524435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.16 -> 0.11.17
+Date: Tue, 26 May 2026 20:30:41 +0000
+Message-ID: <524454.c4548545089@nixpkgs.nixlore.dev>
+In-Reply-To: <524454@nixpkgs.nixlore.dev>
+References: <524454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524435#pullrequestreview-4367270810
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524454#issuecomment-4548545089
+X-GitHub-Login: koffydrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
