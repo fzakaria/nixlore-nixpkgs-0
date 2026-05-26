@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.angular.ng-template: 21.2.3 -> 21.2.4
-Date: Tue, 26 May 2026 20:22:25 +0000
-Message-ID: <524357.r4367213586@nixpkgs.nixlore.dev>
-In-Reply-To: <524357@nixpkgs.nixlore.dev>
-References: <524357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: 0.8.2 -> 0.8.3
+Date: Tue, 26 May 2026 20:23:09 +0000
+Message-ID: <524244.r4367219128@nixpkgs.nixlore.dev>
+In-Reply-To: <524244@nixpkgs.nixlore.dev>
+References: <524244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524357#pullrequestreview-4367213586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524244#pullrequestreview-4367219128
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
