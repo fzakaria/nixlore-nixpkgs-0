@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supercronic: 0.2.45 -> 0.2.46
-Date: Tue, 26 May 2026 19:07:10 +0000
-Message-ID: <524547.patch.2408d501cb5e@nixpkgs.nixlore.dev>
-In-Reply-To: <524547@nixpkgs.nixlore.dev>
-References: <524547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tana: enable PipeWire audio capture
+Date: Tue, 26 May 2026 19:08:00 +0000
+Message-ID: <524548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524547/commits/2408d501cb5eedece91c65f8ab72c25e416b31c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524548
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supercronic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Enable Tana voice capture on Linux by wiring its unsupported system-audio fallback to PipeWire via `pw-record`.
 
-diff --git a/pkgs/by-name/su/supercronic/package.nix b/pkgs/by-name/su/supercronic/package.nix
-index 1776735f3e91..95eec57bb9ed 100644
---- a/pkgs/by-name/su/supercronic/package.nix
-+++ b/pkgs/by-name/su/supercronic/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "supercronic";
--  version = "0.2.45";
-+  version = "0.2.46";
- 
-   src = fetchFromGitHub {
-     owner = "aptible";
-     repo = "supercronic";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QOWNC9RZb5FmCChcs8DvgbrW8F66IG9nteR997n0B7k=";
-+    hash = "sha256-gjfQQcp7hKjkK7hQ922jgxizqu1l5aPbgna6ciovaiA=";
-   };
- 
--  vendorHash = "sha256-x/OSHI5HIG8Bo0FV+TzJ1o7d6+1gXida23dSxi5QiQQ=";
-+  vendorHash = "sha256-n22rFA4M4QBpZGTF9FVuqCEWTBZvof8Df1ZmTilbWjI=";
- 
-   excludedPackages = [ "cronexpr/cronexpr" ];
- 
+Tana already has the IPC/audio plumbing for system audio capture, but its Linux branch returns `denied` and throws “System
+audio capture not supported on this platform”. This patch adds a small PipeWire-backed helper and redirects the Linux
+fallback to it. It also replaces Electron’s Windows-only `audio: "loopback"` display-media path with frame audio capture.
+
+AI assistance was used to help diagnose and prepare this change; the diff was manually reviewed and locally built.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524548
+base-commit: 74e1b5f35ddd6c4f4319b9c5f5f72329ecb83cc9
