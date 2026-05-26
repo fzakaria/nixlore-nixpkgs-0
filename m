@@ -1,32 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcmtk: 3.6.9 -> 3.7.0
-Date: Mon, 25 May 2026 23:59:03 +0000
-Message-ID: <524222.c4538211755@nixpkgs.nixlore.dev>
-In-Reply-To: <524222@nixpkgs.nixlore.dev>
-References: <524222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fluxcd: 2.8.6 -> 2.8.7
+Date: Tue, 26 May 2026 00:00:02 +0000
+Message-ID: <524252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524222#issuecomment-4538211755
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524252
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #520987.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 524222`
-Commit: `a974c3011572ece901787451d5b029cbed1b6d55`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- dcmtk
-- orthanc
-- orthanc-framework
-- orthanc-plugin-dicomweb
-- orthanc.dev
-- orthanc.doc
+GitHub: https://github.com/NixOS/nixpkgs/pull/524252
+base-commit: 7ab95269f8f8079cc6e7d6a4cba90a2c7bda6fec
