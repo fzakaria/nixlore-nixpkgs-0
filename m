@@ -1,38 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNU LibreDWG Dwgread Utility decode.c read_2004_compressed_section heap-based overflow
-Date: Tue, 26 May 2026 09:40:21 +0000
-Message-ID: <524384@nixpkgs.nixlore.dev>
+Subject: GNU LibreDWG Dwgread Utility decode.c decompress_R2004_section assertion
+Date: Tue, 26 May 2026 09:40:23 +0000
+Message-ID: <524385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524385
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-9500](https://nvd.nist.gov/vuln/detail/CVE-2026-9500)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1712)
+- [CVE-2026-9501](https://nvd.nist.gov/vuln/detail/CVE-2026-9501)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1713)
 - affected package maintainers: cc @thorstenweber83
 
 ## Description
 
-A vulnerability was found in GNU LibreDWG up to 0.14. The affected element is the function read_2004_compressed_section of the file src/decode.c of the component Dwgread Utility. Performing a manipulation results in heap-based buffer overflow. The attack is only possible with local access. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.
+A vulnerability was determined in GNU LibreDWG up to 0.14. The impacted element is the function decompress_R2004_section of the file src/decode.c of the component Dwgread Utility. Executing a manipulation can lead to reachable assertion. The attack is restricted to local execution. The exploit has been publicly disclosed and may be utilized. This patch is called e501cb9926c1e9a07a0d1cc997f3e69e9be801c9. A patch should be applied to remediate this issue.
 
 ## References
 
-- [VDB-365482 | GNU LibreDWG Dwgread Utility decode.c read_2004_compressed_section heap-based overflow](https://vuldb.com/vuln/365482) (`vdb-entry`, `technical-description`)
-- https://github.com/LibreDWG/libredwg/issues/1241 (`issue-tracking`)
-- https://github.com/HackC0der/CVE-Repos/blob/main/libredwg/libredwg_6d6a339_heap_oob_write_read_2004_compressed_section.dwg (`exploit`)
+- [VDB-365483 | GNU LibreDWG Dwgread Utility decode.c decompress_R2004_section assertion](https://vuldb.com/vuln/365483) (`vdb-entry`, `technical-description`)
+- https://github.com/LibreDWG/libredwg/issues/1242 (`issue-tracking`)
+- https://github.com/HackC0der/CVE-Repos/blob/main/libredwg/libredwg_6d6a339_assert_fail_decompress_R2004_section.dwg (`exploit`)
+- https://github.com/LibreDWG/libredwg/commit/e501cb9926c1e9a07a0d1cc997f3e69e9be801c9 (`patch`)
 
-**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -43,8 +44,8 @@ A vulnerability was found in GNU LibreDWG up to 0.14. The affected element is th
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -66,4 +67,4 @@ Affected packages
 - `python314Packages.libredwg` (0.13.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/524384
+GitHub: https://github.com/NixOS/nixpkgs/issues/524385
