@@ -1,62 +1,57 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixpkgs-plugin-update: keep newer tag base
-Date: Tue, 26 May 2026 16:19:51 +0000
-Message-ID: <524502.patch.2cb4e23a3d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixpkgs-plugin-update: avoid duplicate submodule checks
+Date: Tue, 26 May 2026 16:19:52 +0000
+Message-ID: <524502.patch.97c5fd50e9d4@nixpkgs.nixlore.dev>
 In-Reply-To: <524502@nixpkgs.nixlore.dev>
 References: <524502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524502/commits/2cb4e23a3d479baee1318f39cd49412aea74b6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524502/commits/97c5fd50e9d4e17d0c4e808d3426d78abb3c1f3f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When current unstable plugin is newer than latest release tag, keep current
-last_tag as generated unstable version base.
 ---
- .../src/nixpkgs_plugin_update/__init__.py     | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../src/nixpkgs_plugin_update/__init__.py           | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-index 2c6225ede083..a42ba867ee2c 100644
+index a42ba867ee2c..6afe8aed52e3 100644
 --- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
 +++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-@@ -644,6 +644,29 @@ def make_unstable_version(date: datetime, last_tag: str | None) -> str:
-     return f"{tag_part}-unstable-{date_str}"
+@@ -237,7 +237,7 @@ class Repo:
+         loaded = json.loads(data)
+         return loaded
  
+-    def prefetch(self, ref: str) -> str:
++    def prefetch(self, ref: str, has_submodules: bool | None = None) -> str:
+         log.info("Prefetching %s", self.uri)
+         loaded = self._prefetch(ref)
+         return loaded["sha256"]
+@@ -459,8 +459,11 @@ class RepoGitHub(Repo):
+             new_repo = RepoGitHub(owner=new_owner, repo=new_name, branch=self._branch)
+             self.redirect = new_repo
  
-+def newer_version_tag(first_tag: str | None, second_tag: str | None) -> str | None:
-+    if first_tag is None:
-+        return second_tag
-+    if second_tag is None:
-+        return first_tag
+-    def prefetch(self, commit: str) -> str:
+-        if self.has_submodules():
++    def prefetch(self, commit: str, has_submodules: bool | None = None) -> str:
++        if has_submodules is None:
++            has_submodules = self.has_submodules()
 +
-+    first_version = normalize_release_version(first_tag)
-+    second_version = normalize_release_version(second_tag)
-+    if first_version is None:
-+        return second_tag
-+    if second_version is None:
-+        return first_tag
-+
-+    try:
-+        return (
-+            first_tag
-+            if parse_version(first_version) >= parse_version(second_version)
-+            else second_tag
-+        )
-+    except InvalidVersion:
-+        return first_tag if first_version >= second_version else second_tag
-+
-+
- def get_commit_target(
-     repo: Repo,
-     branch: str,
-@@ -683,6 +706,7 @@ def select_plugin_target(
-             and current_plugin.tag is None
-             and current_plugin.date.date() > release_date.date()
-         ):
-+            latest_tag = newer_version_tag(current_plugin.last_tag, latest_tag)
-             return get_commit_target(plugin_desc.repo, "HEAD", latest_tag)
- 
-     return release_commit, release_date, release_version, latest_tag
++        if has_submodules:
+             sha256 = super().prefetch(commit)
+         else:
+             sha256 = self.prefetch_github(commit)
+@@ -1208,9 +1211,9 @@ def prefetch_plugin(
+     has_submodules = p.repo.has_submodules()
+     log.debug(f"prefetch {p.name}")
+     sha256 = (
+-        p.repo.prefetch(f"{GIT_TAGS_PREFIX}{source_tag}")
++        p.repo.prefetch(f"{GIT_TAGS_PREFIX}{source_tag}", has_submodules=has_submodules)
+         if source_tag
+-        else p.repo.prefetch(commit)
++        else p.repo.prefetch(commit, has_submodules=has_submodules)
+     )
+     license_spdx_id = (
+         current_plugin.license
