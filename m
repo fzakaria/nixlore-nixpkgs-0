@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] shogihome: 1.27.2 -> 1.27.3
-Date: Tue, 26 May 2026 03:38:55 +0000
-Message-ID: <524293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shogihome: 1.27.2 -> 1.27.3
+Date: Tue, 26 May 2026 03:38:56 +0000
+Message-ID: <524293.patch.f7fe4eb2c6c0@nixpkgs.nixlore.dev>
+In-Reply-To: <524293@nixpkgs.nixlore.dev>
+References: <524293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524293/commits/f7fe4eb2c6c0b2a69633911f1bf561d0afc88042
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #524288.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 086e5644a0035e212b7bb59f096bcf7722d1b455)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524293
-base-commit: 979990be150602817120544c62f2afdd7ea6b3c3
+ pkgs/by-name/sh/shogihome/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+index 714c7e4179f2..8540ea8b054c 100644
+--- a/pkgs/by-name/sh/shogihome/package.nix
++++ b/pkgs/by-name/sh/shogihome/package.nix
+@@ -22,16 +22,16 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "shogihome";
+-  version = "1.27.2";
++  version = "1.27.3";
+ 
+   src = fetchFromGitHub {
+     owner = "sunfish-shogi";
+     repo = "shogihome";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VaHIDhTYcGT4J7ken/Cz0QwSlL42RMcP4lqFR4P7/SM=";
++    hash = "sha256-25Iu/bKUCotJdQESxPPOiYehwn+D3RYnZiJfMWJ4cn0=";
+   };
+ 
+-  npmDepsHash = "sha256-2NeiCpcX1j7z+PtIF3euQamVTa+6G4SEHPGk8IVC1Dw=";
++  npmDepsHash = "sha256-gWI21dPha7yX367r50U3C9wpX5/6oBzHGJNtFmG/GQ8=";
+ 
+   postPatch = ''
+     substituteInPlace package.json \
