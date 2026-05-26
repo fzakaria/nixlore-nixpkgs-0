@@ -1,19 +1,15 @@
-From: "bakito" <bakito@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubexporter: 0.8.4 -> 0.8.7
-Date: Tue, 26 May 2026 04:40:55 +0000
-Message-ID: <524213.r4360607162@nixpkgs.nixlore.dev>
-In-Reply-To: <524213@nixpkgs.nixlore.dev>
-References: <524213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.auth0_auth0: 1.46.0 -> 1.47.0
+Date: Tue, 26 May 2026 04:42:50 +0000
+Message-ID: <524308.merged.1779770570@nixpkgs.nixlore.dev>
+In-Reply-To: <524308@nixpkgs.nixlore.dev>
+References: <524308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524213#pullrequestreview-4360607162
-X-GitHub-Login: bakito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524308
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: bakito <bakito@users.noreply.github.com>
+Merged into master as 11a439e687b9e1990cafb901367d0e7da150a730.
