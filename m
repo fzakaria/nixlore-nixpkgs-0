@@ -1,46 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] bird2: 2.18.1 -> 2.19.0; bird3: 3.2.1 -> 3.3.0
-Date: Tue, 26 May 2026 21:14:18 +0000
-Message-ID: <524568.c4548936117@nixpkgs.nixlore.dev>
-In-Reply-To: <524568@nixpkgs.nixlore.dev>
-References: <524568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swtpm: 0.10.1 -> 0.10.1-unstable-2026-05-21
+Date: Tue, 26 May 2026 21:14:25 +0000
+Message-ID: <524592.r4367536776@nixpkgs.nixlore.dev>
+In-Reply-To: <524592@nixpkgs.nixlore.dev>
+References: <524592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524568#issuecomment-4548936117
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524592#pullrequestreview-4367536776
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 524568 --additional-package nixosTests.bird2 --additional-package nixosTests.bird3`
-Commit: `42b31385aa91a00bab66771c42da7d579ea002a4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.bird2.twoNodeOSPF
-- nixosTests.bird3.twoNodeOSPF
-
-  :white_check_mark: 2 packages built:
-
-- bird2
-- bird3
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 tests built:
-
-- nixosTests.bird2.twoNodeOSPF
-- nixosTests.bird3.twoNodeOSPF
-
-  :white_check_mark: 2 packages built:
-
-- bird2
-- bird3
+The PR's base branch is set to `master`, but this PR causes 7832 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
