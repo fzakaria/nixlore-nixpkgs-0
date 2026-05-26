@@ -1,15 +1,15 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-x11: patched Discord Canary NVENC screenshare regresses after NVIDIA kernel-modules refactor
-Date: Tue, 26 May 2026 05:49:59 +0000
-Message-ID: <523958.c4540716592@nixpkgs.nixlore.dev>
-In-Reply-To: <523958@nixpkgs.nixlore.dev>
-References: <523958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weaviate: 1.35.2 -> 1.37.4; add nix-update-script
+Date: Tue, 26 May 2026 06:24:47 +0000
+Message-ID: <523926.c4541073522@nixpkgs.nixlore.dev>
+In-Reply-To: <523926@nixpkgs.nixlore.dev>
+References: <523926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523958#issuecomment-4540716592
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523926#issuecomment-4541073522
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm actually having a similar issue! Except for me it's Wine's DX12 and Gnome's ability to see the GPU as anything other than "Unknown", as well as being unable to use nvenc. `nvidia-smi` and DXVK work fine, though. On my end nothing changed between 25.11 and 26.05.
+Thanks for reviewing and merging, @SuperSandro2000 :+1:
