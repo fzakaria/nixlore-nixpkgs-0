@@ -1,47 +1,50 @@
-From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: fix tmpfiles errors when mount is noatime
-Date: Tue, 26 May 2026 21:04:04 +0000
-Message-ID: <524589.patch.6c3ff7403247@nixpkgs.nixlore.dev>
-In-Reply-To: <524589@nixpkgs.nixlore.dev>
-References: <524589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg_8: 8.1 -> 8.1.1
+Date: Tue, 26 May 2026 21:05:39 +0000
+Message-ID: <524590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524589/commits/6c3ff740324716f92fba901032bd2511dd9af7f5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524590
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #520485
+Changelog: https://github.com/FFmpeg/FFmpeg/blob/n8.1.1/Changelog
 
-(cherry picked from commit d28f57cdff13598302f9cbebf024a02530893d03)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e589188a6099..a6dd663aef3c 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -5,6 +5,7 @@
-   pkgsCross,
-   testers,
-   fetchFromGitHub,
-+  fetchpatch,
-   buildPackages,
-   makeBinaryWrapper,
-   ninja,
-@@ -237,6 +238,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0003-add-rootprefix-to-lookup-dir-paths.patch
-     ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-     ./0005-core-don-t-taint-on-unmerged-usr.patch
-+
-+    # TODO: remove the following patch when systemd v261 is released.
-+    # see upstream PR: https://github.com/systemd/systemd/pull/41232
-+    (fetchpatch {
-+      url = "https://github.com/systemd/systemd/commit/df45055942330fcd2b77389e449905e7f6ca34ec.patch";
-+      hash = "sha256-PDh4mP9rYGCglp25346nExU2v6P0WYPfLZgu+YwzZ9c=";
-+    })
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
-     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/524590
+base-commit: bd840aa72d120ca4d6a55d22b71c1924158b5cfc
