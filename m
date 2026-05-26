@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uclibc-ng: 1.0.57 -> 1.0.58
-Date: Tue, 26 May 2026 06:35:24 +0000
-Message-ID: <523890.merged.1779777324@nixpkgs.nixlore.dev>
-In-Reply-To: <523890@nixpkgs.nixlore.dev>
-References: <523890@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-x11: patched Discord Canary NVENC screenshare regresses after NVIDIA kernel-modules refactor
+Date: Tue, 26 May 2026 06:36:25 +0000
+Message-ID: <523958.c4541215892@nixpkgs.nixlore.dev>
+In-Reply-To: <523958@nixpkgs.nixlore.dev>
+References: <523958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523890
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523958#issuecomment-4541215892
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42122cb8da72d21f0472483ec2aa142d2552ba62.
+For user-mode drivers, I simply replaced the vendored ones with EGL platforms compiled from source and renamed the Vulkan ICD file; see https://github.com/NixOS/nixpkgs/pull/498612/changes#diff-98b29c6e49617265eccb2562afa3a70ba277e6af9508d908c001a4ed398b5e48R83 .
+You can try #521343.
