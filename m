@@ -1,17 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.51
-Date: Tue, 26 May 2026 17:55:38 +0000
-Message-ID: <522591.r4366203550@nixpkgs.nixlore.dev>
-In-Reply-To: <522591@nixpkgs.nixlore.dev>
-References: <522591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.25.4 -> 2.25.5
+Date: Tue, 26 May 2026 17:56:24 +0000
+Message-ID: <522988.merged.1779818184@nixpkgs.nixlore.dev>
+In-Reply-To: <522988@nixpkgs.nixlore.dev>
+References: <522988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522591#pullrequestreview-4366203550
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522988
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Merged into master as b0580b48ed5ca1e0b0cfa349874f27d1a4e333b2.
