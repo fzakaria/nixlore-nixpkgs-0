@@ -1,19 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: fix build on Darwin
-Date: Tue, 26 May 2026 13:56:46 +0000
-Message-ID: <524323.r4364240284@nixpkgs.nixlore.dev>
-In-Reply-To: <524323@nixpkgs.nixlore.dev>
-References: <524323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redisinsight: update nodejs to 22 and pin electron
+Date: Tue, 26 May 2026 13:57:16 +0000
+Message-ID: <524452.c4544735184@nixpkgs.nixlore.dev>
+In-Reply-To: <524452@nixpkgs.nixlore.dev>
+References: <524452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524323#pullrequestreview-4364240284
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524452#issuecomment-4544735184
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Now it should be proof for future changes around fuse2/3 to make sure it is not broken by accident again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Command: `nixpkgs-review pr 524452`
+Commit: `b0c92d2e062c5627e80f3b4bea63ef8fc8f84ea3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redisinsight
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redisinsight
