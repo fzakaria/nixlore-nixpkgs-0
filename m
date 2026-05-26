@@ -1,45 +1,38 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/92] vimPlugins.vimproc: override license to mit
-Date: Tue, 26 May 2026 16:16:54 +0000
-Message-ID: <524501.patch.594a71881945@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/92] vimPlugins.vimshell: override license to mit
+Date: Tue, 26 May 2026 16:16:55 +0000
+Message-ID: <524501.patch.fd9e0e2a1432@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/594a71881945c788295b49c27dc0195e687331de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/fd9e0e2a1432ec5e5c09365f528ea134064fd256
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 703533c4d00a96fd92ea9bc6f132770f8a1e7627)
+(cherry picked from commit 3b40d5becf056813cfe43a9ccb343be258e333a3)
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 460b08090a3a..4a754f14da95 100644
+index 4a754f14da95..276c405486f6 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5909,7 +5909,7 @@ assertNoAdditions {
+@@ -5934,9 +5934,12 @@ assertNoAdditions {
      };
    });
  
--  vimproc-vim = super.vimproc-vim.overrideAttrs {
-+  vimproc-vim = super.vimproc-vim.overrideAttrs (old: {
-     buildInputs = [ which ];
- 
-     # TODO: revisit
-@@ -5920,7 +5920,11 @@ assertNoAdditions {
-         --replace-fail vimproc_linux32.so vimproc_unix.so
-       make -f make_unix.mak
-     '';
+-  vimshell-vim = super.vimshell-vim.overrideAttrs {
++  vimshell-vim = super.vimshell-vim.overrideAttrs (old: {
+     dependencies = [ self.vimproc-vim ];
 -  };
-+
 +    meta = old.meta // {
 +      license = lib.licenses.mit;
 +    };
 +  });
  
-   vimsence = super.vimsence.overrideAttrs (old: {
-     meta = old.meta // {
+   vimtex = super.vimtex.overrideAttrs {
+     checkInputs = with self; [
