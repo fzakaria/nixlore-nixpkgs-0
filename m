@@ -1,54 +1,54 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/containers: fix default gateway with privateNetwork (v2)
-Date: Tue, 26 May 2026 02:18:51 +0000
-Message-ID: <524281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/containers: fix default gateway with privateNetwork (v2)
+Date: Tue, 26 May 2026 02:18:52 +0000
+Message-ID: <524281.patch.217d834eb9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <524281@nixpkgs.nixlore.dev>
+References: <524281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524281/commits/217d834eb9cdb6607880eda85b49524c35363061
 X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix in #523016 fixes an issue with the default gateway, however it does so by unconditionally defining `networking.interfaces.eth0`. This makes so if you had other methods of defining the addresses for eth0, those now get blanked out.
+The fix in #523016 fixes an issue with the default gateway, however it
+does so by unconditionally defining `networking.interfaces.eth0`. This
+makes so if you had other methods of defining the addresses for eth0,
+those now get blanked out.
 
-Instead, move the logic around so we only define `networking.interfaces.eth0` if we really have to.
-
-Tested on my local config as well as the tests that got added in #523016
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Instead, move the logic around so we only define
+networking.interfaces.eth0 if we really have to.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524281
-base-commit: 88aad0a35d807ce91c32f55e3a09172cf073d566
+ .../virtualisation/nixos-containers.nix        | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index 84bb0b6c4856..dd9177a5bd21 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -607,14 +607,16 @@ in
+                                 boot.isNspawnContainer = true;
+                                 networking.hostName = mkDefault name;
+                                 networking.useDHCP = false;
+-                                networking.interfaces = lib.mkIf config.privateNetwork {
+-                                  eth0.ipv4.addresses = lib.optional (config.localAddress != null) (
+-                                    ipv4FromString config.localAddress
+-                                  );
+-                                  eth0.ipv6.addresses = lib.optional (config.localAddress6 != null) (
+-                                    lib.network.ipv6.fromString config.localAddress6
+-                                  );
+-                                };
++                                networking.interfaces = lib.mkIf config.privateNetwork (
++                                  lib.mkMerge [
++                                    (lib.mkIf (config.localAddress != null) {
++                                      eth0.ipv4.addresses = [ (ipv4FromString config.localAddress) ];
++                                    })
++                                    (lib.mkIf (config.localAddress6 != null) {
++                                      eth0.ipv6.addresses = [ (lib.network.ipv6.fromString config.localAddress6) ];
++                                    })
++                                  ]
++                                );
+                                 assertions = [
+                                   {
+                                     assertion =
