@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rabbitmq: 2.20.1 -> 2.21.0
-Date: Tue, 26 May 2026 23:21:35 +0000
-Message-ID: <524606.merged.1779837695@nixpkgs.nixlore.dev>
-In-Reply-To: <524606@nixpkgs.nixlore.dev>
-References: <524606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.4.13 -> 26.5.22
+Date: Tue, 26 May 2026 23:22:09 +0000
+Message-ID: <524626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524626
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dde1ede571ab8cf7d4520db7118f18b4380f2d7.
+Bot-based backport to `release-26.05`, triggered by a label in #524574.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524626
+base-commit: 75225ee8c0d43cf245bb54f7f3b0333a9c051c06
