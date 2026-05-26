@@ -1,10 +1,12 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgit: disable git maintenance
-Date: Tue, 26 May 2026 12:47:14 +0000
-Message-ID: <524430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: disable git maintenance
+Date: Tue, 26 May 2026 12:47:15 +0000
+Message-ID: <524430.patch.011471c7f249@nixpkgs.nixlore.dev>
+In-Reply-To: <524430@nixpkgs.nixlore.dev>
+References: <524430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524430/commits/011471c7f24920fb29e18124da24232d9faf29b0
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -58,34 +60,22 @@ straightforward to extend `nix-prefetch-git` and `fetchgit` to allow
 users to change the behaviour.
 
 Fixes #524215.
-
-## Things done
-
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524430
-base-commit: bddbb1cb201be21ca7ed795abaaccfdd32afba50
+ pkgs/build-support/fetchgit/nix-prefetch-git | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index d3788d9447ad..f2d36f54a2d5 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -123,6 +123,10 @@ fi
+ init_remote(){
+     local url=$1
+     clean_git init --initial-branch=master
++    # Disable maintenance: it's not useful for a short-lived clone, and
++    # background maintenance causes non-deterministic builds.
++    # https://github.com/NixOS/nixpkgs/issues/524215
++    clean_git config maintenance.auto false
+     clean_git remote add origin "$url"
+     if [ -n "$sparseCheckout" ]; then
+         git config remote.origin.partialclonefilter "blob:none"
