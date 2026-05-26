@@ -1,19 +1,51 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: move hoogle docPackages into passthru
-Date: Tue, 26 May 2026 13:34:14 +0000
-Message-ID: <524444.c4544519664@nixpkgs.nixlore.dev>
-In-Reply-To: <524444@nixpkgs.nixlore.dev>
-References: <524444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putty: 0.83 -> 0.84
+Date: Tue, 26 May 2026 13:34:32 +0000
+Message-ID: <524426.c4544522314@nixpkgs.nixlore.dev>
+In-Reply-To: <524426@nixpkgs.nixlore.dev>
+References: <524426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524444#issuecomment-4544519664
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524426#issuecomment-4544522314
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's inherited into the `mkDerivation` argument attrset here: https://github.com/michaelpj/nixpkgs/blob/cd6e23f4c724a65b08b4b6375202b0622bd2caf9/pkgs/development/haskell-modules/hoogle.nix#L57
+## `nixpkgs-review` result
 
-I believe that means it will be added to the environment of the build. And this does seem to work for me!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-But reading it the other way around: it sounds like we could also just drop it from the attrset if it's not used as a shell variable. That would also fix the problem!
+Command: `nixpkgs-review pr 524426`
+Commit: [`dd4cd0b84a995f4357dcedad9f7048cb5ab05d07`](https://github.com/NixOS/nixpkgs/commit/dd4cd0b84a995f4357dcedad9f7048cb5ab05d07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd4cd0b84a995f4357dcedad9f7048cb5ab05d07..pull/524426/head))
+Merge: [`22fe5d7acb02cade52e63e422fdca3fdcc58c729`](https://github.com/NixOS/nixpkgs/commit/22fe5d7acb02cade52e63e422fdca3fdcc58c729)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26450452158
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- putty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- putty
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- putty
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- putty
