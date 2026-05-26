@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json where possible
-Date: Tue, 26 May 2026 13:12:09 +0000
-Message-ID: <524404.r4363847555@nixpkgs.nixlore.dev>
-In-Reply-To: <524404@nixpkgs.nixlore.dev>
-References: <524404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putty: 0.83 -> 0.84
+Date: Tue, 26 May 2026 13:12:55 +0000
+Message-ID: <524426.closed.1779801175@nixpkgs.nixlore.dev>
+In-Reply-To: <524426@nixpkgs.nixlore.dev>
+References: <524426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524404#pullrequestreview-4363847555
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524426
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Closed without merging.
