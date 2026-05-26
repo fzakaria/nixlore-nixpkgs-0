@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fluxcd-operator: 0.48.0 -> 0.49.0
+Subject: Re: [PATCH 0/1] [Backport release-26.05] shogihome: 1.27.2 -> 1.27.3
 Date: Tue, 26 May 2026 05:01:01 +0000
-Message-ID: <524270.c4540228413@nixpkgs.nixlore.dev>
-In-Reply-To: <524270@nixpkgs.nixlore.dev>
-References: <524270@nixpkgs.nixlore.dev>
+Message-ID: <524294.c4540228512@nixpkgs.nixlore.dev>
+In-Reply-To: <524294@nixpkgs.nixlore.dev>
+References: <524294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524270#issuecomment-4540228413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524294#issuecomment-4540228512
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stealthybox wants to merge this PR.
+@kachick wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: stealthybox is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: stealthybox is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
