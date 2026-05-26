@@ -1,29 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
-Date: Tue, 26 May 2026 18:13:19 +0000
-Message-ID: <524173.c4547266839@nixpkgs.nixlore.dev>
-In-Reply-To: <524173@nixpkgs.nixlore.dev>
-References: <524173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghost-complete: 0.9.1 -> 0.16.0
+Date: Tue, 26 May 2026 18:18:59 +0000
+Message-ID: <524333.c4547306654@nixpkgs.nixlore.dev>
+In-Reply-To: <524333@nixpkgs.nixlore.dev>
+References: <524333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#issuecomment-4547266839
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524333#issuecomment-4547306654
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @GaetanLepage is that log from hydra? If I run it on an aarch64 machine with an incremental nix build there's no problem.
-> 
-> No, it's from the Ampere altra system I have access to. I can try on another machine maybe.
+## `nixpkgs-review` result
 
-The build works fine on this cortex box:
-```
-gaetan@build04 ~> lscpu
-Architecture:                aarch64
-  CPU op-mode(s):            64-bit
-  Byte Order:                Little Endian
-CPU(s):                      12
-  On-line CPU(s) list:       0-11
-Vendor ID:                   ARM
-  Model name:                Cortex-A520
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524333`
+Commit: [`6f032cfa1be1f18ff5a3698293e4646835de9d2c`](https://github.com/NixOS/nixpkgs/commit/6f032cfa1be1f18ff5a3698293e4646835de9d2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f032cfa1be1f18ff5a3698293e4646835de9d2c..pull/524333/head))
+Merge: [`37ea62d44490a2393cad931adfc57ba6c01a15d7`](https://github.com/NixOS/nixpkgs/commit/37ea62d44490a2393cad931adfc57ba6c01a15d7)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/26466273991
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- ghost-complete
+
+---
+
+ghost-complete
+<pre>   Compiling gc-parser v0.16.0 (/nix/build/nix-3966-2622487668/source/crates/gc-parser)
+   Compiling ratatui-crossterm v0.1.0
+   Compiling matchers v0.2.0
+   Compiling clap_derive v4.6.1
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.9
+   Compiling ghost-complete v0.16.0 (/nix/build/nix-3966-2622487668/source/crates/ghost-complete)
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling clap v4.6.1
+   Compiling ratatui v0.30.0
+   Compiling gc-pty v0.16.0 (/nix/build/nix-3966-2622487668/source/crates/gc-pty)
+error: linking with `/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/bin/cc` failed: exit status: 1
+  |
+  = note:  &quot;/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/bin/cc&quot; &quot;/nix/build/nix-3966-2622487668/source/target/aarch64-apple-darwin/release/deps/rustcemG6ms/symbols.o&quot; &quot;&lt;17 object files omitted&gt;&quot; &quot;/nix/build/nix-3966-2622487668/source/target/aarch64-apple-darwin/release/deps/{libgc_pty-d53b157415948ba2,libportable_pty-3e1adafed2b41175,libshell_words-3107cfe4d363ea88,libserial2-30c04cf9f4205448,libfiledescriptor-10bdbfaea1f50d46,libthiserror-c01718b91134ce87,libnix-781508368314237a,libdowncast_rs-a8df7a586b7b6fbb,libgc_parser-f863cc164731e7f2,libvte-86fe2ecb24b3c14c,libnotify-42f67cadeed341fd,libwalkdir-3b52cd34d38b84bb,libsame_file-d37cf4478836b9c8,libfsevent_sys-4ca9fa74a0b5c314,libnotify_types-26e30404a5e8766b,libtracing_subscriber-1c2c51d1f7435f98,libsharded_slab-d79abe91b1458b88,liblazy_static-130d6c7caa311fb7,libmatchers-5f0cd3252df68775,libnu_ansi_term-6c3f1b86fb7e4cb4,libthread_local-dae8325962c97580,libtracing_log-2b579f9d9773bd88,libclap-f2d57fa0b8dcfee8,libclap_builder-2e7caa7089738a98,libstrsim-261e51c8c65bd33e,libanstream-483dc463b24b94fd,libanstyle_query-b7467726c3c41d02,libis_terminal_polyfill-9f5765f9c21ef7b1,libcolorchoice-10494601da62f5c2,libanstyle_parse-3a9e8396ef5b15e9,libutf8parse-e278d8e5aa14adba,libclap_lex-9cd292babef57319,libanstyle-5f3c991a96e5ff3b,libratatui-21b1022ed69c11fe,libratatui_widgets-f5e7ce28d39c9209,libline_clipping-613b3c4449bf2576,libratatui_crossterm-5869d407319314b9,libratatui_core-5ec9d16194df684b,libunicode_truncate-bb94e4297e8ca8fa,libkasuari-915feb7570d480a6,libitertools-c0f4bd14251a583c,libcompact_str-83560f85eb5bd72c,libstatic_assertions-8d3e71e748742755,libcastaway-3da526840344c064,libstrum-d6ed17d07dd16e36,libgc_overlay-3a154d397d30a760,libgc_terminal-b23c2a617f7e8e58,libunicode_width-cc9cdd35e9b3684c,libcrossterm-554beae9766f5ace,libderive_more-6afa38dd83d5cbe8,libsignal_hook_mio-14b87af4abc8e61f,libsignal_hook-45f3de635625729e,libgc_suggest-4c79ee0853d3f49b,libunicode_ident-f99401f5d6ee10a3,libtoml-23f96d5f02cddceb,libgc_config-eebc19b00857d47a,libtoml-9a8ef68ca235af57,libtoml_writer-7788c126f7828902,libtoml_parser-5dbfdfc6bc48680f,libwinnow-f8965fbfe11856ce,libserde_spanned-078c10b3612405e9,libtoml_datetime-343adf1db19cdcce,libzstd-176ed94682c2736b,libzstd_safe-d350674b99711b67,libzstd_sys-3dda7d57552f4bd1,libshlex-98ea907076acc49f,libtempfile-6e7c0e1ebe06cb90,libgetrandom-613ba233da9caa58,librustix-2029e872ab8a96cf,libdirs-359f3100b3b6ae75,libdirs_sys-bafea8a067eeb823,liboption_ext-10a9cff0f42f3d52,libregex-aca6cad1a334b002,libregex_automata-29d9adab62a6c284,libaho_corasick-5ba7044a74f70c88,libregex_syntax-43828990b8574309,libnucleo-2d1bc00c54b4bd53,libnucleo_matcher-ed905ed74c8371b1,libunicode_segmentation-6a7fa6442842c168,librayon-a9712b395d964b43,librayon_core-d2a65e1de774c01a,libcrossbeam_deque-e4f51340d789fe14,libcrossbeam_epoch-3ce5480e24f63440,libcrossbeam_utils-8a16271e7812d2ca,libparking_lot-b007502e72fdc026,libparking_lot_core-6a808d06f1947a57,liblock_api-ac9814ea5a82b1e3,libscopeguard-be3f71a7d7aac862,libgc_jsrt-70e587d671351889,libthiserror-56f10d8159f17b59,librquickjs-af66d7f6d5329393,librquickjs_core-e13f582056408d48,librquickjs_sys-16e762d3d73a056c,libhashbrown-bee9292af88cf830,liballocator_api2-629717e1ff180a6b,libfoldhash-26de4a0e01694bbf,libserde_json-b78629db4c87eca0,libmemchr-90b4fa635cbe8396,libzmij-1820fe8f7199ea26,libaws_sdk_iam-7a656c9258eebf8b,libaws_config-3b0d07ccd1eb423d,liburl-acabe66825e69de1,libidna-2ee48832633077f3,libidna_adapter-b67f672c13bf02af,libicu_properties-e450e580990030bf,libicu_properties_data-dc196a7621cd88d8,libicu_normalizer-bfe95b61df382ce1,libicu_normalizer_data-1a8c8221b2647ee0,libicu_collections-87d42342f29338d1,libutf8_iter-21dd779c84468097,libpotential_utf-67bd1bfc73cbef79,libicu_provider-022a774b87d8a580,libicu_locale_core-d8939ba3992a22ca,libtinystr-48035b5992f865e6,liblitemap-227b7be9c987a0d7,libwriteable-02d379f0b426b45b,libzerovec-c2b2d49673d4643f,libzerotrie-3e416b094e4b7720,libyoke-32d938e33f254918,libstable_deref_trait-93be01bfb093a9cc,libzerofrom-315b58657ac1d34d,libring-9d86a94c1964dbb9,libgetrandom-1f926c4a1ce059a0,libaws_sdk_ssooidc-a4db79f333aa18ad,libaws_sdk_sso-a284dd7aa573dada,libaws_sdk_sts-eec0cb18ce5ffe0d,libaws_smithy_query-e18133889a0cb050,liburlencoding-093d8e4fc85a60ae,libaws_smithy_xml-30a24616fbc029df,libxmlparser-081d15d1d8638e88,libregex_lite-1d24beb6abaefa0a,libaws_runtime-0db17c2ef129c78c,libuuid-f569b921d26c5ce9,libaws_sigv4-a51c2706d8a4a493,libform_urlencoded-118b7a76810d2f46,libhex-183a7d784184de08,libaws_smithy_http-2f64174007137396,libsha2-400eb011fe0860a5,libcfg_if-1530435d2e053a82,libhmac-0062f769a7000995,libdigest-231f414878b13684,libblock_buffer-90e6fd71c55a9bef,libcrypto_common-4249e2d108a19d92,libgeneric_array-565d1e12202645cd,libtypenum-e91eb785b7fd9bbf,libaws_smithy_json-6707c010cadc6486,libaws_smithy_runtime-9929438d5a2ac839,libfastrand-baf8a3d0a06a6334,libaws_smithy_observability-d646d3b6db1cb04d,libaws_smithy_http_client-fe529bf6fc9e170f,libhyper_rustls-c60d06eecb1f6676,libtokio_rustls-886cc8ec5111411e,librustls_native_certs-73995f40c52551e7,libsecurity_framework-fa5a02974cbc6574,libbitflags-7b825b2dc371c811,libcore_foundation-830b4e8753972538,libsecurity_framework_sys-707deeba3a153ad8,libcore_foundation_sys-97c11522b0c140ff,librustls-31064689ce6b6679,libsubtle-111981438e88f179,libwebpki-cc1b599859ad8caf,libuntrusted-4a7445c629be31ba,libaws_lc_rs-88c216d29b64473f,libaws_lc_sys-ab6fb18b5b877078,librustls_pki_types-d9738948781065a5,libtower-9c4b4b22a8c3788a,libtower_layer-caeb78665524e450,libhyper_util-d6fde09226c85240,libbase64-daaa834bd55a3e91,libpercent_encoding-a34d6334a9d510b0,libipnet-67e78cdb029838d8,libsocket2-d0f7d144b3d3c2a4,libtower_service-55ba359aa418e09f,libhyper-4b7cb8f827f81cf3,libwant-854b7d3ac4e1d5ef,libtry_lock-233eef1cee4a793d,libsmallvec-46ea1e6ed0d875ce,libhttparse-056b8b1a10f43845,libh2-93b64bacc151447d,libslab-cf4c0c322cd13356,libatomic_waker-37621489817162e4,libfutures_channel-559c7bb731653753,libaws_types-cb6eb6ccb1abdfb6,libaws_credential_types-65f7516b10bfb62a,libaws_smithy_runtime_api-5dd33b36e14ecdb4,libaws_smithy_async-7004cad9b1e03da3,libfutures_util-be71f5d1041c293c,libfutures_task-f2cae3384282aea0,libtracing-4a6c1873458c6ba2,libtracing_core-4ed510ecb7dfcf57,libonce_cell-dc3420436322bd3b,libzeroize-fba9d44f79144d84,libaws_smithy_types-1f307e917761c047,libryu-0deed532dd05e2a9,libpin_utils-bb23004970d61527,libtime-feb0624eee2b06d3,libnum_threads-f553799192c328b6,libtime_core-71f13cccd39ed844,libnum_conv-535fc49e30720ec5,libderanged-9b6cabaa2090638c,libpowerfmt-cb106d3eacb42b54,libnum_integer-0219c6647703184c,libnum_traits-dd116c4a6cef26d2,libtokio_util-14fda09c1b2bd23b,libfutures_sink-fe3b88963b833adb,libtokio-a2e37681aeb21671,libsignal_hook_registry-0e03a330a7e90262,liberrno-c423348e392eeb8c,libsocket2-1f99124a87ea2297,libmio-ce601c02caf7d6e4,liblibc-f413ff7687315175,liblog-7703a8d5d00da353,libbytes_utils-d9c3408907da0492,libeither-89fbd47349cb7de4,libhttp_body-91617da006ba72cd,libhttp-f542d61add5de0ea,libfnv-a006bf75efe6b3e7,libhttp_body_util-a18562ef0bb21b0e,libfutures_core-921df3436204db43,libhttp_body-21f0ce1612bd2490,libhttp-1fd5b1335113fa24,libitoa-5cb491b5979e7b5d,libpin_project_lite-07276a00f35a75cf,libbytes-b0df50a6435bbf7b,libbase64_simd-75ae45322f238a32,liboutref-20766f4097622b6b,libvsimd-6ab1a921502977e6,libgc_buffer-eacf1f9f71e2e0e1,libtoml_edit-a5d1d2bf075f7f59,libserde_spanned-6daae00780f7f616,libindexmap-24618b91d9f68bf0,libequivalent-66479e175b35d570,libhashbrown-a0027d4936e8d05c,libwinnow-9edef7767599cf8b,libtoml_write-498e5303ff8a3e22,libtoml_datetime-065788d5f910cf0b,libserde-e8bd380200d31092,libserde_core-666e8ddba767027e,libanyhow-eb4d159f582e5031}.rlib&quot; &quot;&lt;sysroot&gt;/lib/rustlib/aarch64-apple-darwin/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib&quot; &quot;-framework&quot; &quot;CoreFoundation&quot; &quot;-framework&quot; &quot;CoreServices&quot; &quot;-framework&quot; &quot;Security&quot; &quot;-framework&quot; &quot;CoreFoundation&quot; &quot;-liconv&quot; &quot;-lSystem&quot; &quot;-lc&quot; &quot;-lm&quot; &quot;-arch&quot; &quot;arm64&quot; &quot;-mmacosx-version-min=14.0.0&quot; &quot;-L&quot; &quot;/nix/build/nix-3966-2622487668/source/target/aarch64-apple-darwin/release/build/aws-lc-sys-ec50922a976166b8/out&quot; &quot;-L&quot; &quot;/nix/build/nix-3966-2622487668/source/target/aarch64-apple-darwin/release/build/ring-258332543e90f9c3/out&quot; &quot;-L&quot; &quot;/nix/build/nix-3966-2622487668/source/target/aarch64-apple-darwin/release/build/rquickjs-sys-ee6b5f5787b509cb/out&quot; &quot;-L&quot; &quot;/nix/build/nix-3966-2622487668/source/target/aarch64-apple-darwin/release/build/zstd-sys-7b0d0ed7a27afc06/out&quot; &quot;-o&quot; &quot;/nix/build/nix-3966-2622487668/source/target/aarch64-apple-darwin/release/deps/ghost_complete-5cf475903c29dbf7&quot; &quot;-Wl,-dead_strip&quot; &quot;-nodefaultlibs&quot; &quot;-fuse-ld=/usr/bin/ld&quot; &quot;/nix/build/nix-3966-2622487668/source/target/aarch64-apple-darwin/release/deps/ghost_complete_audit_data.o&quot; &quot;-Wl,-u,_AUDITABLE_VERSION_INFO&quot;
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: clang: error: invalid linker name in argument &#x27;-fuse-ld=/usr/bin/ld&#x27;
+
+error: could not compile `ghost-complete` (bin &quot;ghost-complete&quot;) due to 1 previous error</pre>
