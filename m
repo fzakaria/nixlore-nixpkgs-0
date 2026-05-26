@@ -1,51 +1,40 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "Cobalt" <cobalt@cobalt.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.netbox-floorplan-plugin: 0.9.1 -> 0.9.2
-Date: Tue, 26 May 2026 23:21:01 +0000
-Message-ID: <524625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.netbox-floorplan-plugin: 0.9.1 -> 0.9.2
+Date: Tue, 26 May 2026 23:21:02 +0000
+Message-ID: <524625.patch.c4cc24a0d5a2@nixpkgs.nixlore.dev>
+In-Reply-To: <524625@nixpkgs.nixlore.dev>
+References: <524625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524625/commits/c4cc24a0d5a2bdfd13420c5e7438f130406a6a0c
 X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update for version [0.9.2](https://github.com/netbox-community/netbox-floorplan-plugin/releases/tag/0.9.2), notably adds support for NetBox 4.6.x
-
-## Things done
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524625
-base-commit: 2dde1ede571ab8cf7d4520db7118f18b4380f2d7
+ .../ne/netbox_4_5/plugins/netbox-floorplan-plugin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-floorplan-plugin/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-floorplan-plugin/package.nix
+index 20a7efbc9ce9..1f29c6982ee8 100644
+--- a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-floorplan-plugin/package.nix
++++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-floorplan-plugin/package.nix
+@@ -10,7 +10,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "netbox-floorplan-plugin";
+-  version = "0.9.1";
++  version = "0.9.2";
+   pyproject = true;
+ 
+   disabled = python.pythonVersion != netbox.python.pythonVersion;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "netbox-community";
+     repo = "netbox-floorplan-plugin";
+     tag = version;
+-    hash = "sha256-0EeE5NrImbCs6xqrSTGupXOuv455EfNXgcLVix2HTPs=";
++    hash = "sha256-I7cz0IONU+RESCA8C57Yxg5ieheryZ31ed9N9OxSeLA=";
+   };
+ 
+   build-system = [ setuptools ];
