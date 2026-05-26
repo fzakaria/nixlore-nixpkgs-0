@@ -1,15 +1,51 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.opentelekomcloud_opentelekomcloud: 1.36.65 -> 1.36.66
-Date: Tue, 26 May 2026 08:02:37 +0000
-Message-ID: <524351.merged.1779782557@nixpkgs.nixlore.dev>
-In-Reply-To: <524351@nixpkgs.nixlore.dev>
-References: <524351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pid1: 0.1.3 -> 0.1.6
+Date: Tue, 26 May 2026 08:02:42 +0000
+Message-ID: <524356.c4541885448@nixpkgs.nixlore.dev>
+In-Reply-To: <524356@nixpkgs.nixlore.dev>
+References: <524356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524351
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524356#issuecomment-4541885448
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1497a40c5784765c219a90ea08aa0327e3c381ae.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524356`
+Commit: [`d90af5fb0a2c853e44f6b2cd42be6f59431c4100`](https://github.com/NixOS/nixpkgs/commit/d90af5fb0a2c853e44f6b2cd42be6f59431c4100) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d90af5fb0a2c853e44f6b2cd42be6f59431c4100..pull/524356/head))
+Merge: [`1b8b2a7a306b061758f6db4622b01d5001e1c209`](https://github.com/NixOS/nixpkgs/commit/1b8b2a7a306b061758f6db4622b01d5001e1c209)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/26439784614
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pid1
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pid1
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pid1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pid1
