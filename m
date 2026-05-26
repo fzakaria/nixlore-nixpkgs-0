@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.24.1879 -> 0.24.1954
-Date: Tue, 26 May 2026 20:01:43 +0000
-Message-ID: <524571.patch.629f87d2bdc6@nixpkgs.nixlore.dev>
-In-Reply-To: <524571@nixpkgs.nixlore.dev>
-References: <524571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.134.0 -> 1.134.1
+Date: Tue, 26 May 2026 20:03:06 +0000
+Message-ID: <524561.c4548269391@nixpkgs.nixlore.dev>
+In-Reply-To: <524561@nixpkgs.nixlore.dev>
+References: <524561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524571/commits/629f87d2bdc6b45a5820c9447b10b8746fe9572d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524561#issuecomment-4548269391
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jackett/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ja/jackett/package.nix b/pkgs/by-name/ja/jackett/package.nix
-index b6b311d61878..a18132aa1c88 100644
---- a/pkgs/by-name/ja/jackett/package.nix
-+++ b/pkgs/by-name/ja/jackett/package.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "jackett";
--  version = "0.24.1879";
-+  version = "0.24.1954";
- 
-   src = fetchFromGitHub {
-     owner = "jackett";
-     repo = "jackett";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gtDN77TB1AKLfqtvFPoQ3tatXB63Ajax2j1gokgHX4s=";
-+    hash = "sha256-HuMK8nW0PRBmRYUYAr3h/hDkVhUGgQIj+7v60ChuKRw=";
-   };
- 
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524561`
+Commit: [`c95c43a334d007dc6316702de1723129f2c14ca5`](https://github.com/NixOS/nixpkgs/commit/c95c43a334d007dc6316702de1723129f2c14ca5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c95c43a334d007dc6316702de1723129f2c14ca5..pull/524561/head))
+Merge: [`2ce454caec43e011522917f1fdd1e8586b23febd`](https://github.com/NixOS/nixpkgs/commit/2ce454caec43e011522917f1fdd1e8586b23febd)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/26471768851
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python314Packages.coiled
+- python314Packages.coiled.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python314Packages.coiled
+- python314Packages.coiled.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python314Packages.coiled
+- python314Packages.coiled.dist
