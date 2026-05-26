@@ -1,56 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ggml: 0.12.0 -> 0.13.0
-Date: Tue, 26 May 2026 14:17:05 +0000
-Message-ID: <524267.c4544937211@nixpkgs.nixlore.dev>
-In-Reply-To: <524267@nixpkgs.nixlore.dev>
-References: <524267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcx: 0.2.14 -> 0.2.16
+Date: Tue, 26 May 2026 14:20:23 +0000
+Message-ID: <524193.c4544968360@nixpkgs.nixlore.dev>
+In-Reply-To: <524193@nixpkgs.nixlore.dev>
+References: <524193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524267#issuecomment-4544937211
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524193#issuecomment-4544968360
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@asimpson wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: asimpson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: asimpson is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 524267`
-Commit: `e1a625bfb641dbbed250bd5c282f11f939972d38`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ggml
-- python313Packages.ggml-python
-- python314Packages.ggml-python
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ggml
-- python313Packages.ggml-python
-- python314Packages.ggml-python
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- ggml
-- python313Packages.ggml-python
-- python314Packages.ggml-python
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- ggml
-- python313Packages.ggml-python
-- python314Packages.ggml-python
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
