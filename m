@@ -1,27 +1,24 @@
-From: "vimlinuz" <vimlinuz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.filemention-nvim: init at 0-unstable-2026-05-21
-Date: Tue, 26 May 2026 16:44:17 +0000
-Message-ID: <524494.c4546361219@nixpkgs.nixlore.dev>
-In-Reply-To: <524494@nixpkgs.nixlore.dev>
-References: <524494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.05] python3Packages.paramiko: 4.0.0 -> 5.0.0
+Date: Tue, 26 May 2026 16:45:01 +0000
+Message-ID: <524508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524494#issuecomment-4546361219
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524508
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #523673.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 524494 --package vimPlugins.filemention-nvim`
-Commit: `3d2df72444662f9c47ea850ef7db52dc01e72e2c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.filemention-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/524508
+base-commit: e9ddbc530ac88a4c1d5f7875db5e73ddafba633f
