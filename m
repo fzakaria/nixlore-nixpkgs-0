@@ -1,50 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg_7: 7.1.3 -> 7.1.4
-Date: Tue, 26 May 2026 21:18:01 +0000
-Message-ID: <524596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg_7: 7.1.3 -> 7.1.4
+Date: Tue, 26 May 2026 21:18:02 +0000
+Message-ID: <524596.patch.8dc509bf4084@nixpkgs.nixlore.dev>
+In-Reply-To: <524596@nixpkgs.nixlore.dev>
+References: <524596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524596/commits/8dc509bf40840a08a5b9ae6bd4f1e22f6781a36b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/FFmpeg/FFmpeg/blob/n7.1.4/Changelog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524596
-base-commit: e5229bc8d8a0705a4371ef1be85b709069f749a7
+ pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
+ pkgs/development/libraries/ffmpeg/generic.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
+index 1b4b045d1ae1..7d1108c4e159 100644
+--- a/pkgs/development/libraries/ffmpeg/default.nix
++++ b/pkgs/development/libraries/ffmpeg/default.nix
+@@ -26,8 +26,8 @@ let
+   };
+ 
+   v7 = {
+-    version = "7.1.3";
+-    hash = "sha256-1w4OSlz88D2pnZVXQcI4uyX+triNK0NXzlsyt7GGSLU=";
++    version = "7.1.4";
++    hash = "sha256-GDN0+tJY8Nap9UkNUfzqT9cGV1IVCuy5Du/64G+8QdE=";
+   };
+   v8 = {
+     version = "8.1";
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index f43f4bfa5c41..cf268620780b 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -453,7 +453,7 @@ stdenv.mkDerivation (
+       ++ optionals (lib.versionAtLeast version "5.1") [
+         ./nvccflags-cpp14.patch
+       ]
+-      ++ optionals (lib.versionAtLeast version "7.0" && lib.versionOlder version "8.1") [
++      ++ optionals (lib.versionAtLeast version "7.0" && lib.versionOlder version "7.1.4") [
+         (fetchpatch2 {
+           name = "unbreak-hardcoded-tables.patch";
+           url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/1d47ae65bf6df91246cbe25c997b25947f7a4d1d";
+@@ -492,7 +492,7 @@ stdenv.mkDerivation (
+           hash = "sha256-DbH6ieJwDwTjKOdQ04xvRcSLeeLP2Z2qEmqeo8HsPr4=";
+         })
+       ]
+-      ++ optionals (lib.versionAtLeast version "7.1" && lib.versionOlder version "8.0") [
++      ++ optionals (lib.versionAtLeast version "7.1" && lib.versionOlder version "7.1.4") [
+         (fetchpatch2 {
+           name = "lcevcdec-4.0.0-compat.patch";
+           url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/fa23202cc7baab899894e8d22d82851a84967848.patch";
