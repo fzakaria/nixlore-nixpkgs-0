@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.19.6 -> 0.19.7
-Date: Tue, 26 May 2026 06:35:48 +0000
-Message-ID: <524311.c4541210041@nixpkgs.nixlore.dev>
-In-Reply-To: <524311@nixpkgs.nixlore.dev>
-References: <524311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-public-api: 0.51.0 -> 0.52.0
+Date: Tue, 26 May 2026 06:35:57 +0000
+Message-ID: <524156.merged.1779777357@nixpkgs.nixlore.dev>
+In-Reply-To: <524156@nixpkgs.nixlore.dev>
+References: <524156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524311#issuecomment-4541210041
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524156
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 56a095b0cd69731aad306b8d83f755c57a4b1142.
