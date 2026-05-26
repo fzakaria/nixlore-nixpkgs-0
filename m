@@ -1,16 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnsi and dnst: NLNetLabs's command-line DNS utilities
-Date: Tue, 26 May 2026 16:47:49 +0000
-Message-ID: <521435.c4546400994@nixpkgs.nixlore.dev>
-In-Reply-To: <521435@nixpkgs.nixlore.dev>
-References: <521435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
+Date: Tue, 26 May 2026 17:11:45 +0000
+Message-ID: <521373.c4546691706@nixpkgs.nixlore.dev>
+In-Reply-To: <521373@nixpkgs.nixlore.dev>
+References: <521373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521435#issuecomment-4546400994
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#issuecomment-4546691706
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-vdp The dnsi project recommends installation with cargo, so I’m following that recommendation.
-dnst isn’t published on crates.io, so I’m using GitHub for that.
+https://github.com/user-attachments/assets/d7b48bcd-b10f-4a2b-9841-ef1e20b74f2c
+
+confusing shit. The fix is there, but not released yet. And with the wheel it is probably difficult to pull.
