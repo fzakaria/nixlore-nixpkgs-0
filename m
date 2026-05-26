@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqlalchemy-continuum: 1.5.2 -> 1.6.0
-Date: Tue, 26 May 2026 23:15:37 +0000
-Message-ID: <524624.patch.1f830a85bab0@nixpkgs.nixlore.dev>
-In-Reply-To: <524624@nixpkgs.nixlore.dev>
-References: <524624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook: 26.4.13 -> 26.5.22
+Date: Tue, 26 May 2026 23:16:30 +0000
+Message-ID: <524573.c4549821228@nixpkgs.nixlore.dev>
+In-Reply-To: <524573@nixpkgs.nixlore.dev>
+References: <524573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524624/commits/1f830a85bab013cc76c27862fe2c9cbbe124e927
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524573#issuecomment-4549821228
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sqlalchemy-continuum/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Parth wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-continuum/default.nix b/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
-index bdb39bd50153..715244c77036 100644
---- a/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "sqlalchemy-continuum";
--  version = "1.5.2";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "sqlalchemy_continuum";
-     inherit version;
--    hash = "sha256-JXHW62FWvIVir7OS/d3rS7MeRKH9HzeIy2Je/i9pbGM=";
-+    hash = "sha256-S+K2bFuVH9zPONpbRcVvZPRbdlb+afVjEL9yNUj2Evw=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Parth is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
