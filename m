@@ -1,26 +1,28 @@
-From: "Kalkaro" <Kalkaro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/steam: fails to launch
-Date: Tue, 26 May 2026 13:16:14 +0000
-Message-ID: <523427.c4544351010@nixpkgs.nixlore.dev>
-In-Reply-To: <523427@nixpkgs.nixlore.dev>
-References: <523427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.16.0 -> 0.16.1
+Date: Tue, 26 May 2026 13:21:32 +0000
+Message-ID: <523092.c4544402493@nixpkgs.nixlore.dev>
+In-Reply-To: <523092@nixpkgs.nixlore.dev>
+References: <523092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4544351010
-X-GitHub-Login: Kalkaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523092#issuecomment-4544402493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to share some more details about this issue,
-> 
-> With `programs.gamescope.capSysNice = true;` and `programs.steam.gamescopeSession.enable = true;` I am getting the same error: `bwrap: setuid use of bubblewrap is not supported in this build` If I have either (or both!) of them set to false in order to not use setuid (the fix [@RavingGrob](https://github.com/RavingGrob) mentioned in here) Steam still doesn't launch, I then get this error: `bwrap: Unexpected capabilities but not setuid, old file caps config?`
-> 
-> This issue doesn't seem to be steam-only; it also happens with the heroic launcher.
+@Erethon wants to merge this PR.
 
-I managed to fix the `bwrap: Unexpected capabilities but not setuid, old file caps config?` issue, turns out the reason was that I pinned the 0.54.3 version of Hyprland, instead of a 0.55.X one. After updating to 0.55.2, both Steam and Heroic work
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Erethon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-From what I gathered, this was caused by CAP_SYS_NICE remaining in Hyprland’s ambient capability set. Applications started from Hyprland inherited that ambient capability, and bubblewrap refused to run because it detected unexpected capabilities.
-This seems to be fixed in https://github.com/hyprwm/Hyprland/commit/73dae87de019649016d78a375693a2413ada0f5d.
-
-So it looks like the `bwrap: Unexpected capabilities but not setuid, old file caps config?` issue was not Steam directly, but `CAP_SYS_NICE` leaking on outdated version of Hyprland.
+:x: Pull Request could not be merged (#305350)
