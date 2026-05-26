@@ -1,88 +1,58 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishin: 1.11.0 -> 1.13.0
-Date: Tue, 26 May 2026 10:00:19 +0000
-Message-ID: <524393.patch.94a206a10f20@nixpkgs.nixlore.dev>
-In-Reply-To: <524393@nixpkgs.nixlore.dev>
-References: <524393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apfel-llm: add arthurficial as maintainer
+Date: Tue, 26 May 2026 10:02:33 +0000
+Message-ID: <524394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524393/commits/94a206a10f2036c4bacf1258fc54413b1846db3f
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524394
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishin/package.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index bcdb50f4a5a0..4e2f82063d42 100644
---- a/pkgs/by-name/fe/feishin/package.nix
-+++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -3,29 +3,30 @@
-   stdenv,
-   buildNpmPackage,
-   fetchFromGitHub,
--  electron_40,
-+  electron_41,
-   dart-sass,
-   mpv-unwrapped,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   pnpm_10_29_2,
-   darwin,
-+  actool,
-   copyDesktopItems,
-   makeDesktopItem,
-   nix-update-script,
- }:
- let
-   pname = "feishin";
--  version = "1.11.0";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeffvli";
-     repo = "feishin";
-     tag = "v${version}";
--    hash = "sha256-TSjgjNHhPSZ4k7zZTH5e3FCkl6d7B/2w2WCt0S5OW0g=";
-+    hash = "sha256-v6dWzEB1+IK4bHmDo8Rr5e0Xi3OWKcm+UPBmBiSfdZ0=";
-   };
- 
--  electron = electron_40;
-+  electron = electron_41;
- in
- buildNpmPackage {
-   inherit pname version;
-@@ -43,7 +44,7 @@ buildNpmPackage {
-       ;
-     pnpm = pnpm_10_29_2;
-     fetcherVersion = 3;
--    hash = "sha256-2fLqqCbbCIPoW/wGzsZOpZd5tnvyrLYlrVhbFWixlDM=";
-+    hash = "sha256-zNOGJ24G0xcgsGK4DmbBm7d1PHTp7IJS+RTALGRtfDg=";
-   };
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-@@ -52,17 +53,15 @@ buildNpmPackage {
-     pnpm_10_29_2
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux) [ copyDesktopItems ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.autoSignDarwinBinariesHook
-+    actool
-+  ];
- 
-   postPatch = ''
-     # release/app dependencies are installed on preConfigure
-     substituteInPlace package.json \
-       --replace-fail '"postinstall": "electron-builder install-app-deps",' ""
--  ''
--  + lib.optionalString stdenv.hostPlatform.isLinux ''
--    # https://github.com/electron/electron/issues/31121
--    substituteInPlace src/main/index.ts \
--      --replace-fail "process.resourcesPath" "'$out/share/feishin/resources'"
-   '';
- 
-   preBuild = ''
+Adds `arthurficial` to `maintainers/maintainer-list.nix` and sets `meta.maintainers` on `apfel-llm`, which currently has no maintainer.
+
+I publish and release [apfel](https://github.com/Arthur-Ficial/apfel) (the `apfel-llm` package here) and want to take responsibility for keeping the nixpkgs package current. Today routine version bumps land only via r-ryantm or ad-hoc community PRs, so the package tends to trail releases. Listing a maintainer means r-ryantm can CC me on auto-bumps and I can keep it in sync via the merge bot.
+
+`apfel-llm` is a pre-built binary derivation (the `FoundationModels` framework needs the macOS 26 SDK + Apple Silicon, which the nixpkgs darwin stdenv does not yet ship), so this is `aarch64-darwin` only.
+
+**Automation/AI disclosure:** this contribution was prepared with LLM assistance (Claude Code, Claude Opus 4.8); both commits carry `Assisted-by:` trailers. The diff was human-reviewed before submission and the maintainer account is operated under the accountability of Franz Enzenhofer (fullstackoptimization.com), the publisher of upstream apfel.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524394
+base-commit: cbfb3e71a5269835089949997f3b0c0eddaf4765
