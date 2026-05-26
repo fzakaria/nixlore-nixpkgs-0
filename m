@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] python3Packages.starlette: 0.52.1 -> 1.1.0
-Date: Tue, 26 May 2026 14:32:04 +0000
-Message-ID: <524463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.starlette: 0.52.1 -> 1.1.0
+Date: Tue, 26 May 2026 14:32:05 +0000
+Message-ID: <524463.patch.a416d0dc4ff9@nixpkgs.nixlore.dev>
+In-Reply-To: <524463@nixpkgs.nixlore.dev>
+References: <524463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524463/commits/a416d0dc4ff922c0ba1f72c0d5ed53bef01f4ed7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #524412.
+https://www.starlette.io/release-notes/#110
+https://github.com/Kludex/starlette/security/advisories/GHSA-86qp-5c8j-p5mr
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-48710
+(cherry picked from commit 83ece5c3a1e6340a1d9b9b40db3d5c50e9e05672)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524463
-base-commit: e9ddbc530ac88a4c1d5f7875db5e73ddafba633f
+ pkgs/development/python-modules/starlette/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index 219ce1e8b7a7..e66a5cf7a80d 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -27,14 +27,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "starlette";
+-  version = "0.52.1";
++  version = "1.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = "starlette";
+     tag = version;
+-    hash = "sha256-XPAeRnh9a0A1/5VGZzzGQBhlBsih1VR8QmFdkxG5cQE=";
++    hash = "sha256-9iQXlpA1VDGw1c7X1zJPmJ3Dub46PwqrVIX1+fWOZ7M=";
+   };
+ 
+   build-system = [ hatchling ];
