@@ -1,25 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rawpy: 0.26.1 -> 0.27.0
-Date: Tue, 26 May 2026 15:26:37 +0000
-Message-ID: <521586.rc3304900776@nixpkgs.nixlore.dev>
-In-Reply-To: <521586.patch.f12721ed109e@nixpkgs.nixlore.dev>
-References: <521586@nixpkgs.nixlore.dev> <521586.patch.f12721ed109e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tauon: 9.1.3 -> 10.0.1
+Date: Tue, 26 May 2026 16:30:48 +0000
+Message-ID: <521640.c4546227421@nixpkgs.nixlore.dev>
+In-Reply-To: <521640@nixpkgs.nixlore.dev>
+References: <521640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521586#discussion_r3304900776
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521640#issuecomment-4546227421
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rawpy/default.nix b/pkgs/development/python-modules/rawpy/default.nix
-> @@ -56,6 +56,11 @@ buildPythonPackage (finalAttrs: {
->      RAWPY_USE_SYSTEM_LIBRAW = 1;
->    };
->  
-> +  postPatch = ''
+lutris is already failing, and only rebuilding from the pypresence changes.
 
-```suggestion
-  # cmake is only needed when `RAWPY_USE_SYSTEM_LIBRAW` is disabled
-  postPatch = ''
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521640`
+Commit: `a488e8e5b2cf7885e0a134a399c9667ef5faadaa`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- lutris
+- lutris-free
+
+  :white_check_mark: 10 packages built:
+
+- high-tide
+- jellyfin-mpv-shim
+- lutris-unwrapped
+- python313Packages.pypresence
+- python314Packages.pypresence
+- quodlibet-full
+- quodlibet-xine-full
+- rare
+- skytemple
+- tauon
