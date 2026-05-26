@@ -1,19 +1,17 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/92] vimPlugins.{BufOnly-vim, caw-vim, colorizer, Colour-Sampler-Pack, ...}: override license
-Date: Tue, 26 May 2026 09:04:06 +0000
-Message-ID: <522003.c4542551477@nixpkgs.nixlore.dev>
-In-Reply-To: <522003@nixpkgs.nixlore.dev>
-References: <522003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] flightgear: flightgear: 2024.1.5 -> 2024.1.6-rc1; modernization
+Date: Tue, 26 May 2026 10:29:25 +0000
+Message-ID: <522052.r4362928140@nixpkgs.nixlore.dev>
+In-Reply-To: <522052@nixpkgs.nixlore.dev>
+References: <522052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522003#issuecomment-4542551477
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522052#pullrequestreview-4362928140
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage I removed the faulty commit and all the checks passed.
+Approved.
 
-I still can't really think of why it failed. The only particularity that `vim-extradite`, the failling plugin, had is that it replaced a deprecated plugin `extradite`.
-
-Thanks for your time.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
