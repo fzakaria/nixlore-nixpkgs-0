@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python3Packages.dbus-fast: 4.0.4 -> 5.0.14
-Date: Tue, 26 May 2026 10:11:14 +0000
-Message-ID: <524400.patch.b97080b2fa91@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python3Packages.bluetooth-data-tools: 1.28.4 -> 1.29.18
+Date: Tue, 26 May 2026 10:11:15 +0000
+Message-ID: <524400.patch.2ff91998fd2a@nixpkgs.nixlore.dev>
 In-Reply-To: <524400@nixpkgs.nixlore.dev>
 References: <524400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524400/commits/b97080b2fa91ccb191bcf277da8539df624de9ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524400/commits/2ff91998fd2a38ad1f7c04dd92db5e1e563c315d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/v4.0.4...v5.0.14
+Diff: https://github.com/Bluetooth-Devices/bluetooth-data-tools/compare/v1.28.4...v1.29.18
 
-Changelog: https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v5.0.14
+Changelog: https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.29.18/CHANGELOG.md
 ---
- pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
+ .../python-modules/bluetooth-data-tools/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index 03772e3e51a6..c4c13c316a53 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+index c5f281c34f25..1a908aef5b77 100644
+--- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
++++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "dbus-fast";
--  version = "4.0.4";
-+  version = "5.0.14";
+   pname = "bluetooth-data-tools";
+-  version = "1.28.4";
++  version = "1.29.18";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
-     repo = "dbus-fast";
+     repo = "bluetooth-data-tools";
      tag = "v${version}";
--    hash = "sha256-lfAG17R33YsU8HYbnM9te0H7YoVUUpB6TtqQrWbhR6Q=";
-+    hash = "sha256-tRwa0GCtg+neX7Ftug9Cft91SbW/Hq34ccFEFAaMZsQ=";
+-    hash = "sha256-IAGlM1B/PAPyaBIfHG3RScn8odboZMg3YmQJSfoyKR4=";
++    hash = "sha256-hY0b9wJa9qBVDJ+Ve0KhX8TXx770Ep+3sp6+UQrYgJI=";
    };
  
-   postPatch = ''
+   # The project can build both an optimized cython version and an unoptimized
