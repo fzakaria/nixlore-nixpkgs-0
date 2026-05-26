@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libnatspec: 0.3.0 -> 0.3.3
-Date: Mon, 25 May 2026 22:31:33 +0000
-Message-ID: <522070.rc3300168560@nixpkgs.nixlore.dev>
-In-Reply-To: <522070.patch.2467b96f145c@nixpkgs.nixlore.dev>
-References: <522070@nixpkgs.nixlore.dev> <522070.patch.2467b96f145c@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 05:07:00 +0000
+Message-ID: <522070.rc3301334278@nixpkgs.nixlore.dev>
+In-Reply-To: <522070.rc3300168560@nixpkgs.nixlore.dev>
+References: <522070@nixpkgs.nixlore.dev> <522070.rc3300168560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522070#discussion_r3300168560
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522070#discussion_r3301334278
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromGitHub {
 > +    owner = "vitlav";
 
-seems this is now a redirect to https://github.com/Etersoft/libnatspec
+thank you
