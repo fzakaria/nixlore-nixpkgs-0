@@ -1,15 +1,15 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "chopper2000uk" <chopper2000uk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.16.0 -> 0.16.1
-Date: Tue, 26 May 2026 09:46:06 +0000
-Message-ID: <523092.c4543006994@nixpkgs.nixlore.dev>
-In-Reply-To: <523092@nixpkgs.nixlore.dev>
-References: <523092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/foot: fix zsh duplicate precmd functions
+Date: Tue, 26 May 2026 10:46:12 +0000
+Message-ID: <523065.c4543583534@nixpkgs.nixlore.dev>
+In-Reply-To: <523065@nixpkgs.nixlore.dev>
+References: <523065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523092#issuecomment-4543006994
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523065#issuecomment-4543583534
+X-GitHub-Login: chopper2000uk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+CC @linsui for review
