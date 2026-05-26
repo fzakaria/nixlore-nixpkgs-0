@@ -1,38 +1,57 @@
-From: "josefbachmann" <josefbachmann@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?sway_1.11_crashes_(SIGABRT)_every_1=E2=80=932_minutes_after_nix?= =?utf-8?q?pkgs_bump_to_libdrm_2.4.133?=
-Date: Tue, 26 May 2026 07:50:53 +0000
-Message-ID: <524354@nixpkgs.nixlore.dev>
+Subject: libqmi: 1.38.0 add 121 MiB closure size due to 72 MB unbundled documentation in share/doc
+Date: Tue, 26 May 2026 07:51:25 +0000
+Message-ID: <524355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524354
-X-GitHub-Login: josefbachmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524355
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (26.11)
+- Beta (26.05)
 
 ### Describe the bug
 
-After updating `flake.lock` to nixpkgs `29916453413845e54a65b8a1cf996842300cd299` (2026-05-23), sway 1.11 crashes with `SIGABRT` within minutes of any login, dumping the user back to the TTY login. A fresh login immediately starts a new sway which then crashes again the same way, in a tight loop.
+Upgrading libqmi from 1.36.0 to 1.38.0 adds **+121 MiB** to the NixOS system closure.
 
-The only version change in sway's dependency closure between the working and broken generations is **libdrm 2.4.131 → 2.4.133**. sway 1.11, wlroots 0.19.3, mesa-libgbm 26.0.3, seatd 0.9.3 and libinput 1.31.1 are unchanged in version — only rebuilt against the new libdrm.
+```
+$ nix store diff-closures /nix/store/rga6ni3v8yi4m0nlc5pvwidhjpfk5hsw-nixos-system-foo-25.11.20260522.b77b3de /nix/store/lgjc9dbh6znrlh3i2xmym2nj764rw151-nixos-system-foo-26.05.20260524.705e992 | grep libqmi
+libqmi: 1.36.0 → 1.38.0, +124031.1 KiB
+```
 
-The crash signature is identical on every occurrence and matches the wlroots libseat-during-teardown bug class (see related issues below).
+libqmi 1.38.0 now ships a large `share/doc/` directory (72 MB) that was not present in 1.36.0:
+
+```
+1.36.0:
+  8.0K  share/bash-completion
+   16K  share/man
+
+1.38.0:
+  8.0K  share/bash-completion
+   72M  share/doc          ← new, unbundled
+   16K  share/man
+```
+
+The nixpkgs expression does not split documentation into a separate `doc` output, so every system that depends on libqmi pays this cost in its closure.
 
 
 ### Steps to reproduce
 
-1. NixOS 26.05 (unstable) on AMD GPU, sway as compositor, seatd (libseat) backend.
-2. Update `flake.lock` to nixpkgs rev `29916453413845e54a65b8a1cf996842300cd299` and rebuild.
-3. Log in to sway. Use the desktop normally (open a terminal, switch workspaces).
-4. Within ~1–2 minutes sway aborts and the wayland session terminates.
+```
+$ nix build github:NixOS/nixpkgs/nixos-26.05#libqmi
+$ du -sh result/share/*
+8.0K	result/share/bash-completion
+72M	result/share/doc
+16K	result/share/man
+```
 
 ### Expected behaviour
 
-sway runs stably (as it did on the prior generation with libdrm 2.4.131).
+The closure size of libqmi 1.38.0 should be close to 1.36.0
 
 ### Screenshots
 
@@ -41,63 +60,25 @@ _No response_
 ### Relevant log output
 
 ```console
-#0  __pthread_kill_implementation        (libc.so.6)
-#1  raise                                (libc.so.6)
-#2  abort                                (libc.so.6)
-#3  __assert_fail_base.cold              (libc.so.6)
-#4  wlr_backend_finish.cold              (libwlroots-0.19.so)
-#5  multi_backend_destroy                (libwlroots-0.19.so)
-#6  wl_signal_emit_mutable               (libwayland-server.so.0)
-#7  wlr_backend_finish                   (libwlroots-0.19.so)
-#8  backend_destroy.part.0               (libwlroots-0.19.so)
-#9  wl_signal_emit_mutable               (libwayland-server.so.0)
-#10 wlr_session_destroy                  (libwlroots-0.19.so)
-#11 libseat_event                        (libwlroots-0.19.so)
+
 ```
 
 ### Additional context
 
-Reproduces at least 5 times in ~6 minutes in the journal; identical trace every time.
-
-## Diagnosis
-Comparison of `nix-store -q --requisites` on the working (gen 493) and broken (gen 494) `sway-1.11` derivations:
-
-| Package | Before (working) | After (broken) |
-|---|---|---|
-| sway | 1.11 | 1.11 |
-| wlroots | 0.19.3 | 0.19.3 |
-| mesa-libgbm | 26.0.3 | 26.0.3 |
-| seatd | 0.9.3 | 0.9.3 |
-| libinput | 1.31.1 | 1.31.1 |
-| **libdrm** | **2.4.131** | **2.4.133** |
-
-libdrm is the only version change. Everything else has a new store hash only because it was rebuilt against the new libdrm.
-
-The stack trace points at the known wlroots/libseat teardown-race bug class — see related issues. The libdrm bump appears to change DRM device-release timing enough to trigger the abort path reliably.
-
-
-## Workaround
-
-`nixos-rebuild switch --rollback` to the previous generation (libdrm 2.4.131) makes sway stable again.
+_No response_
 
 ### System metadata
 
-```
-nixos-version: 26.05.20260515.d233902 (Yarara)  [previous generation, working]
-                26.05.20260523.64c08a7         [broken generation]
-nixpkgs rev (working): da5ad661ba4e5ef59ba743f0d112cbc30e474f32
-nixpkgs rev (broken):  29916453413845e54a65b8a1cf996842300cd299
-kernel: 7.0.10
-GPU: AMD (PCI vendor 0x1002)
-sway: 1.11
-wlroots: 0.19.3
-libdrm: 2.4.133 (broken) / 2.4.131 (working)
-session backend: libseat → seatd 0.9.3
-```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.33, NixOS, 26.05 (Yarara), 26.05.20260524.705e992`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/nmcl84605abyizaviws06rwzcvkgpn52-source`
 
 ### Notify maintainers
 
-
+CC @trofi for the bump #497370
 
 ---
 
@@ -119,4 +100,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/524354
+GitHub: https://github.com/NixOS/nixpkgs/issues/524355
