@@ -1,36 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/92] vimPlugins.VimOrganizer: override license to vim
-Date: Tue, 26 May 2026 16:15:50 +0000
-Message-ID: <524501.patch.682104475a63@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/92] vimPlugins.bclose-vim: override license to cc-by-sa-30
+Date: Tue, 26 May 2026 16:15:51 +0000
+Message-ID: <524501.patch.845e295cdd62@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/682104475a635f921cdbe6426c49f0a5d00cefc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/845e295cdd62910d7851a51b5c0ec1fe46fde4de
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 787f81f741e58a1b960d6cf85368992dc62ec02c)
+(cherry picked from commit bc6284f24bbfa49c8d889ac5c8f01c8257336bfa)
 ---
  pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 615a06343d63..97459e8df95e 100644
+index 97459e8df95e..311f8b46527a 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5558,6 +5558,12 @@ assertNoAdditions {
+@@ -363,6 +363,12 @@ assertNoAdditions {
      };
    });
  
-+  VimOrganizer = super.VimOrganizer.overrideAttrs (old: {
++  bclose-vim = super.bclose-vim.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.vim;
++      license = lib.licenses.cc-by-sa-30;
 +    };
 +  });
 +
-   vimoutliner = super.vimoutliner.overrideAttrs (old: {
+   bitbake = super.bitbake.overrideAttrs (old: {
+     sourceRoot = "source/contrib/vim";
      meta = old.meta // {
-       license = lib.licenses.gpl3Only;
