@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: don't accidentally package electron-dist into .asar file
-Date: Tue, 26 May 2026 18:00:14 +0000
-Message-ID: <523841.c4547166506@nixpkgs.nixlore.dev>
-In-Reply-To: <523841@nixpkgs.nixlore.dev>
-References: <523841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr-exporter: 0.6.0 -> 0.7.0
+Date: Tue, 26 May 2026 19:08:11 +0000
+Message-ID: <524032.r4366717788@nixpkgs.nixlore.dev>
+In-Reply-To: <524032@nixpkgs.nixlore.dev>
+References: <524032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523841#issuecomment-4547166506
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524032#pullrequestreview-4366717788
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524529
+Approved.
+
+Reviewed-by: jakubgs <jakubgs@users.noreply.github.com>
