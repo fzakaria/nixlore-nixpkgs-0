@@ -1,36 +1,29 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sage: 10.7 -> 10.9
-Date: Tue, 26 May 2026 12:17:26 +0000
-Message-ID: <524260.c4543999103@nixpkgs.nixlore.dev>
-In-Reply-To: <524260@nixpkgs.nixlore.dev>
-References: <524260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matterjs-server: init at 0.7.1, nixos/matterjs-server: init
+Date: Tue, 26 May 2026 12:17:59 +0000
+Message-ID: <524144.rc3303570630@nixpkgs.nixlore.dev>
+In-Reply-To: <524144.patch.4c60b6fde1ca@nixpkgs.nixlore.dev>
+References: <524144@nixpkgs.nixlore.dev> <524144.patch.4c60b6fde1ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524260#issuecomment-4543999103
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524144#discussion_r3303570630
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/home-automation/matterjs-server.nix b/nixos/modules/services/home-automation/matterjs-server.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +        let
+> +          bluetoothCaps = [
+> +            "CAP_NET_RAW"
+> +            "CAP_NET_ADMIN"
+> +          ];
+> +        in
+> +        {
+> +          ExecStart = lib.escapeShellArgs (
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 524260`
-Commit: `a4277219aca404f522616bd3d66f74c1a6f2ed2b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- giac
-- giac-with-xcas
-- giac.doc
-- libbraiding
-- python313Packages.cypari2
-- python313Packages.cypari2.dist
-- python314Packages.cypari2
-- python314Packages.cypari2.dist
-- sage
-- sageWithDoc
+```suggestion
+          ExecStart = utils.escapeSystemdExecArgs (
+```
