@@ -1,15 +1,24 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.16.5 -> 0.18.0
-Date: Tue, 26 May 2026 15:59:49 +0000
-Message-ID: <523155.c4545916445@nixpkgs.nixlore.dev>
-In-Reply-To: <523155@nixpkgs.nixlore.dev>
-References: <523155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pihole-ftl: 6.6.1 -> 6.6.2
+Date: Tue, 26 May 2026 16:30:12 +0000
+Message-ID: <523335.c4546220680@nixpkgs.nixlore.dev>
+In-Reply-To: <523335@nixpkgs.nixlore.dev>
+References: <523335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523155#issuecomment-4545916445
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523335#issuecomment-4546220680
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-523335-to-release-26.05 origin/release-26.05
+cd .worktree/backport-523335-to-release-26.05
+git switch --create backport-523335-to-release-26.05
+git cherry-pick -x dccf109b4854755f054d43d59a384c9600951c9c
+```
