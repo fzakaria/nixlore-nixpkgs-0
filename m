@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.llvm-vs-code-extensions.vscode-clangd: 0.4.0 -> 0.6.0
-Date: Tue, 26 May 2026 10:21:52 +0000
-Message-ID: <524403.patch.ba98cb39e043@nixpkgs.nixlore.dev>
-In-Reply-To: <524403@nixpkgs.nixlore.dev>
-References: <524403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyyardian: 1.2.0 -> 1.3.3
+Date: Tue, 26 May 2026 10:22:09 +0000
+Message-ID: <524372.r4362870409@nixpkgs.nixlore.dev>
+In-Reply-To: <524372@nixpkgs.nixlore.dev>
+References: <524372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524403/commits/ba98cb39e043cd1c5e50eee98ed8ceac45c408ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524372#pullrequestreview-4362870409
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e4c007652da9..76955c1dc088 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2855,8 +2855,8 @@ let
-         mktplcRef = {
-           publisher = "llvm-vs-code-extensions";
-           name = "vscode-clangd";
--          version = "0.4.0";
--          hash = "sha256-A1+JaodEBWCQ5NqLkXfNqhOr8j2aFQzEofU+wseh/SY=";
-+          version = "0.6.0";
-+          hash = "sha256-hmoAPCp0BKB3z6z2Ai0w45RDE9v3BYupmu2A5y5OM50=";
-         };
-         meta = {
-           description = "C/C++ completion, navigation, and insights";
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
