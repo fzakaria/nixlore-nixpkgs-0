@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
-Date: Tue, 26 May 2026 17:11:45 +0000
-Message-ID: <521373.c4546691706@nixpkgs.nixlore.dev>
-In-Reply-To: <521373@nixpkgs.nixlore.dev>
-References: <521373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-heuristic-gc: 0.7.3 -> 0.7.4
+Date: Tue, 26 May 2026 17:21:58 +0000
+Message-ID: <521239.c4546820463@nixpkgs.nixlore.dev>
+In-Reply-To: <521239@nixpkgs.nixlore.dev>
+References: <521239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#issuecomment-4546691706
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521239#issuecomment-4546820463
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/d7b48bcd-b10f-4a2b-9841-ef1e20b74f2c
+## `nixpkgs-review` result
 
-confusing shit. The fix is there, but not released yet. And with the wheel it is probably difficult to pull.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521239`
+Commit: `ff05302d0dd3ad42fe08f108594d7ad6419da24b`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-heuristic-gc
