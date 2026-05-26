@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxgw-neoxihei: 1.301 -> 1.302
-Date: Tue, 26 May 2026 14:14:43 +0000
-Message-ID: <524457.patch.9fa5dca5c60a@nixpkgs.nixlore.dev>
-In-Reply-To: <524457@nixpkgs.nixlore.dev>
-References: <524457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sieve-editor-gui: Pin nodejs to nodejs22
+Date: Tue, 26 May 2026 14:19:01 +0000
+Message-ID: <524458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524457/commits/9fa5dca5c60a9a835f08aa1d62557d5cd21e7775
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxgw-neoxihei/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #477694.
 
-diff --git a/pkgs/by-name/lx/lxgw-neoxihei/package.nix b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-index 6a76a110fc1b..62e1682374cc 100644
---- a/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-+++ b/pkgs/by-name/lx/lxgw-neoxihei/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "lxgw-neoxihei";
--  version = "1.301";
-+  version = "1.302";
- 
-   src = fetchurl {
-     url = "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v${version}/LXGWNeoXiHei.ttf";
--    hash = "sha256-C/M5Dl94L83vB7TzREdx6dBms9aHPQfgdWEyjvtvS00=";
-+    hash = "sha256-7YRfB+nDHUhzPuWyjuZUIwx7tLKjjhP9JutNWRnAw3w=";
-   };
- 
-   dontUnpack = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524458
+base-commit: 09d2088feaefe112046d66fcec28921dd5e14910
