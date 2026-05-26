@@ -1,57 +1,24 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.134.0 -> 1.134.1
-Date: Tue, 26 May 2026 20:03:06 +0000
-Message-ID: <524561.c4548269391@nixpkgs.nixlore.dev>
-In-Reply-To: <524561@nixpkgs.nixlore.dev>
-References: <524561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scid-vs-pc: fix build with Tcl stubs default
+Date: Tue, 26 May 2026 20:11:32 +0000
+Message-ID: <524572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524561#issuecomment-4548269391
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524572
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Opt `scid-vs-pc` out of the default Tcl configure flags because its non-TEA configure script rejects `--enable-stubs`.
+- Preserve the Tcl include/library and exec-prefix flags that the package accepts.
 
-Command: `nixpkgs-review pr 524561`
-Commit: [`c95c43a334d007dc6316702de1723129f2c14ca5`](https://github.com/NixOS/nixpkgs/commit/c95c43a334d007dc6316702de1723129f2c14ca5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c95c43a334d007dc6316702de1723129f2c14ca5..pull/524561/head))
-Merge: [`2ce454caec43e011522917f1fdd1e8586b23febd`](https://github.com/NixOS/nixpkgs/commit/2ce454caec43e011522917f1fdd1e8586b23febd)
+## Tested
 
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/26471768851
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
+- `nix build --no-link --print-out-paths github:johnrichardrinehart/nixpkgs/fix-scid-vs-pc-tcl-stubs#scid-vs-pc`
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.coiled
-- python313Packages.coiled.dist
-- python314Packages.coiled
-- python314Packages.coiled.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/524572
+base-commit: 002fe0d6bf6f129d98de8bad746bf0a324171a59
