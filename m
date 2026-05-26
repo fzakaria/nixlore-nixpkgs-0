@@ -1,21 +1,22 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl: add enableFIPS feature
-Date: Tue, 26 May 2026 10:26:51 +0000
-Message-ID: <453273.c4543387965@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 15:34:23 +0000
+Message-ID: <453273.r4365143678@nixpkgs.nixlore.dev>
 In-Reply-To: <453273@nixpkgs.nixlore.dev>
 References: <453273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273#issuecomment-4543387965
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273#pullrequestreview-4365143678
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm in favor of including build support for FIPS for testing, but including OpenSSL 3.1.2 ATM with many unfixed CVEs seams not like the right choice (https://openssl-library.org/news/fips-cve/index.html). Please also note, that you need to use a OpenSSL library build with a fixed hash of the .so file, when doing FIPS certification. So you'll likely want to include some fixed externally build shared object when doing this.
-
-FIPS is about compliance, not security. It's an expensive and slow process, which is why the latest validated version is 3.1.2. And yet, anyone seeking an ATO (Authorization to Operate) to run software on government networks (via e.g. [FedRAMP](https://en.wikipedia.org/wiki/FedRAMP), [DoD IL5](https://learn.microsoft.com/en-us/compliance/regulatory/offering-dod-il5), etc, needs to run FIPS-compliant software. I guess it's up to the operator to backport security patches.
-
-So I would agree in not exposing 3.1.2 generally in nixpkgs; I can scope that to just the fips build.
-
-`openssl_fips` is specifically for a small subset of people using Nix within the context of software for the U.S. and Canada governments, and any other agencies that follow [NIST SP 800-37](https://csrc.nist.gov/pubs/sp/800/37/r2/final), the [Cryptographic Module Validation Program (CMVP)](https://www.nist.gov/programs-projects/cryptographic-module-validation-program-cmvp), etc.
+The PR's base branch is set to `staging`, but 77 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 90e103778c13c08f8228e0906ce596085cd53ad1 a52cd4a6abb542ebbf048cf5a28734273da5ef88
+  git push --force-with-lease
+  ```
