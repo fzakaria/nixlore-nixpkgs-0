@@ -1,29 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cling: move env variable into env for structuredAttrs
-Date: Tue, 26 May 2026 04:31:23 +0000
-Message-ID: <524042.r4360573703@nixpkgs.nixlore.dev>
-In-Reply-To: <524042@nixpkgs.nixlore.dev>
-References: <524042@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-x11: patched Discord Canary NVENC screenshare regresses after NVIDIA kernel-modules refactor
+Date: Tue, 26 May 2026 05:49:59 +0000
+Message-ID: <523958.c4540716592@nixpkgs.nixlore.dev>
+In-Reply-To: <523958@nixpkgs.nixlore.dev>
+References: <523958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524042#pullrequestreview-4360573703
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523958#issuecomment-4540716592
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Build fails for me with
-
-```
-error: The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `CPPFLAGS` attribute is of type list.
-```
-
-I believe the idiomatic way is 
-
-```
-env.CPPFLAGS = lib.optionalString useLLVMLibcxx "-stdlib=libc++";
-```
-
-As an aside, I guess the new `env.` method removes the ability to pass a list which gets automatically joined with spaces?
+I'm actually having a similar issue! Except for me it's Wine's DX12 and Gnome's ability to see the GPU as anything other than "Unknown", as well as being unable to use nvenc. `nvidia-smi` and DXVK work fine, though. On my end nothing changed between 25.11 and 26.05.
