@@ -1,36 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/92] vimPlugins.jdaddy-vim: override license to vim
-Date: Tue, 26 May 2026 16:15:59 +0000
-Message-ID: <524501.patch.6c61841defd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/92] vimPlugins.jellybeans-vim: override license to mit
+Date: Tue, 26 May 2026 16:16:00 +0000
+Message-ID: <524501.patch.80b58151dafe@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/6c61841defd6179ac201b14e404c3d9823f2a223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/80b58151dafeea8f98ed8476fad566eaaf348026
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc75d42bfd1ec37f265293f07662b812e6281d12)
+(cherry picked from commit 30351ec6da001cb13cf097e4afb8539143263f26)
 ---
  pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index ac4cd9c7e5f2..8198a31283c5 100644
+index 8198a31283c5..a8adb6c76c1d 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1920,6 +1920,12 @@ assertNoAdditions {
-     dependencies = [ self.nvim-treesitter-legacy ];
+@@ -1943,6 +1943,12 @@ assertNoAdditions {
+     dependencies = [ self.lush-nvim ];
    };
  
-+  jdaddy-vim = super.jdaddy-vim.overrideAttrs (old: {
++  jellybeans-vim = super.jellybeans-vim.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.vim;
++      license = lib.licenses.mit;
 +    };
 +  });
 +
-   jdd-nvim = super.jdd-nvim.overrideAttrs {
-     dependencies = [ self.plenary-nvim ];
-   };
+   jinja-vim = super.jinja-vim.overrideAttrs (old: {
+     meta = old.meta // {
+       license = lib.licenses.mit;
