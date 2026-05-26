@@ -1,15 +1,27 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix tmpfiles errors when mount is noatime
-Date: Tue, 26 May 2026 09:10:44 +0000
-Message-ID: <523026.c4542622021@nixpkgs.nixlore.dev>
-In-Reply-To: <523026@nixpkgs.nixlore.dev>
-References: <523026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatzone-desktop: migrate from bundled Electron to packaged
+Date: Tue, 26 May 2026 10:19:53 +0000
+Message-ID: <522724.rc3303061680@nixpkgs.nixlore.dev>
+In-Reply-To: <522724.rc3283068297@nixpkgs.nixlore.dev>
+References: <522724@nixpkgs.nixlore.dev> <522724.rc3283068297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523026#issuecomment-4542622021
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#discussion_r3303061680
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe an exception could be added to this policy for temporary upstream patches (like in this case) that will not need to be maintained by NixOS?
+> diff --git a/pkgs/by-name/ch/chatzone-desktop/package.nix b/pkgs/by-name/ch/chatzone-desktop/package.nix
+> @@ -49,15 +50,18 @@ stdenvNoCC.mkDerivation {
+> [...]
+> +    cp -r "${appimageContents}/usr/share/icons" "$out/share"
+>  
+> -    wrapProgram $out/bin/chatzone-desktop \
+> -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+> +    makeWrapper "${electron}/bin/electron" "$out/bin/chatzone-desktop" \
+> +      --add-flags "$out/opt/chatzone-desktop/resources/app.asar" \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+> +      --set-default ELECTRON_IS_DEV 0
+
+Added it
