@@ -1,105 +1,51 @@
 From: "LazyStability" <LazilyStable@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] passage: Add extension passthru
-Date: Tue, 26 May 2026 11:32:03 +0000
-Message-ID: <524417.patch.a0bcb472f00d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pass-otp: 1.2.0 -> unstable-2026-05-12
+Date: Tue, 26 May 2026 11:32:04 +0000
+Message-ID: <524417.patch.2d1db8a2fd70@nixpkgs.nixlore.dev>
 In-Reply-To: <524417@nixpkgs.nixlore.dev>
 References: <524417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417/commits/a0bcb472f00d3c0310862a033c8681d3b978b857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417/commits/2d1db8a2fd70c252c73bd541e72bd8daa0c8264d
 X-GitHub-Login: LazyStability
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pass/package.nix    | 14 ++++++++------
- pkgs/by-name/pa/passage/package.nix | 13 +++++++++++++
- 2 files changed, 21 insertions(+), 6 deletions(-)
+ pkgs/by-name/pa/pass/extensions/otp.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/pa/pass/package.nix b/pkgs/by-name/pa/pass/package.nix
-index 9efc93c89390..bf435e5bebe3 100644
---- a/pkgs/by-name/pa/pass/package.nix
-+++ b/pkgs/by-name/pa/pass/package.nix
-@@ -45,7 +45,8 @@ assert dmenuSupport && waylandSupport -> dmenu-wayland != null && ydotool != nul
- let
-   passExtensions = import ./extensions { inherit pkgs; };
+diff --git a/pkgs/by-name/pa/pass/extensions/otp.nix b/pkgs/by-name/pa/pass/extensions/otp.nix
+index 783334b412bd..37d4a57bd9b7 100644
+--- a/pkgs/by-name/pa/pass/extensions/otp.nix
++++ b/pkgs/by-name/pa/pass/extensions/otp.nix
+@@ -5,15 +5,15 @@
+   oath-toolkit,
+ }:
  
--  env =
-+  env = lib.makeOverridable (
-+    { pass }:
-     extensions:
-     let
-       selected = [
-@@ -55,7 +56,7 @@ let
-       ++ lib.optional tombPluginSupport passExtensions.tomb;
-     in
-     buildEnv {
--      name = "pass-env";
-+      name = "${pass.meta.mainProgram}-env";
-       paths = selected;
-       nativeBuildInputs = [ makeWrapper ];
-       buildInputs = lib.concatMap (x: x.buildInputs) selected;
-@@ -73,11 +74,12 @@ let
-           fi
-         done
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "pass-otp";
+-  version = "1.2.0";
++  version = "unstable-2026-05-12";
  
--        wrapProgram $out/bin/pass \
-+        wrapProgram $out/bin/${pass.meta.mainProgram} \
-           --set SYSTEM_EXTENSION_DIR "$out/lib/password-store/extensions"
-       '';
--      meta.mainProgram = "pass";
--    };
-+      meta.mainProgram = pass.meta.mainProgram;
-+    }
-+  );
- in
- 
- stdenv.mkDerivation rec {
-@@ -190,7 +192,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     extensions = passExtensions;
--    withExtensions = env;
-+    withExtensions = env { pass = pass; };
+   src = fetchFromGitHub {
+     owner = "tadfisher";
+     repo = "pass-otp";
+-    rev = "v${version}";
+-    sha256 = "0cpqrf3939hcvwg7sd8055ghc8x964ilimlri16czzx188a9jx9v";
++    rev = "7bb50dbc4b6073f12f40be66a5ee371b9652a646";
++    sha256 = "sha256-dmdZIuDZQLIF7T3crLKQeQ6bqZtb6Wd+Fd5Z7aY0Azc=";
    };
  
-   meta = {
-diff --git a/pkgs/by-name/pa/passage/package.nix b/pkgs/by-name/pa/passage/package.nix
-index 290e9630039d..34deffe91484 100644
---- a/pkgs/by-name/pa/passage/package.nix
-+++ b/pkgs/by-name/pa/passage/package.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   makeBinaryWrapper,
-   replaceVars,
-+  pass,
-+  passage,
-   age,
-   unixtools,
-   coreutils,
-@@ -36,6 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-     ./set-correct-program-name-for-sleep.patch
-   ];
-+  postPatch = ''
-+    # Since we reuse the pass wrapper the extension will also live in its directory not the passage specific one
-+    substituteInPlace Makefile \
-+      --replace-fail 's:^SYSTEM_EXTENSION_DIR=.*:SYSTEM_EXTENSION_DIR="$(LIBDIR)/passage/extensions":' "" \
-+      --replace-fail '"$(DESTDIR)$(LIBDIR)/passage' '"$(DESTDIR)$(LIBDIR)/password-store'
-+    substituteInPlace src/password-store.sh \
-+      --replace-fail 'SYSTEM_EXTENSION_DIR=""' 'SYSTEM_EXTENSION_DIR="''${SYSTEM_EXTENSION_DIR:-${placeholder "out"}/lib/password-store/extensions}"'
-+  '';
+   buildInputs = [ oath-toolkit ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
  
-   nativeBuildInputs = [ makeBinaryWrapper ];
+   patchPhase = ''
+-    sed -i -e 's|OATH=\$(which oathtool)|OATH=${oath-toolkit}/bin/oathtool|' otp.bash
++    sed -i -e 's|OATH=\$(command -v oathtool)|OATH=${oath-toolkit}/bin/oathtool|' otp.bash
+   '';
  
-@@ -67,6 +77,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "PREFIX=$(out)"
-     "WITH_ALLCOMP=yes"
-   ];
-+  passthru = {
-+    withExtensions = pass.withExtensions.override { pass = passage; };
-+  };
- 
-   meta = {
-     description = "Stores, retrieves, generates, and synchronizes passwords securely";
+   installFlags = [
