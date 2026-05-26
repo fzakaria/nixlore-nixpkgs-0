@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wuyoli" <wuyoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ouch-rar: 0.7.1 -> 0.8.0
-Date: Tue, 26 May 2026 20:04:04 +0000
-Message-ID: <524368.r4367079895@nixpkgs.nixlore.dev>
-In-Reply-To: <524368@nixpkgs.nixlore.dev>
-References: <524368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interactive-html-bom: 2.11.1 -> 2.11.2
+Date: Tue, 26 May 2026 20:04:49 +0000
+Message-ID: <524413.c4548291642@nixpkgs.nixlore.dev>
+In-Reply-To: <524413@nixpkgs.nixlore.dev>
+References: <524413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524368#pullrequestreview-4367079895
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524413#issuecomment-4548291642
+X-GitHub-Login: wuyoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
