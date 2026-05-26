@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-themes-extra: drop gtk2, clean up derivation
-Date: Sun, 24 May 2026 21:03:50 +0000
-Message-ID: <452092.closed.1779656630@nixpkgs.nixlore.dev>
-In-Reply-To: <452092@nixpkgs.nixlore.dev>
-References: <452092@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: jitsi-meet-electron 2025.2.0 -> 2025.10.0
+Date: Tue, 26 May 2026 15:59:22 +0000
+Message-ID: <452076.closed.1779811162@nixpkgs.nixlore.dev>
+In-Reply-To: <452076@nixpkgs.nixlore.dev>
+References: <452076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452092
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/452076
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
