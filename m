@@ -1,17 +1,17 @@
-From: "vomba" <vomba@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terax: init at 0.6.1
-Date: Tue, 26 May 2026 07:54:14 +0000
-Message-ID: <519426.c4541799924@nixpkgs.nixlore.dev>
-In-Reply-To: <519426@nixpkgs.nixlore.dev>
-References: <519426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
+Date: Tue, 26 May 2026 17:10:08 +0000
+Message-ID: <519313.rc3305546649@nixpkgs.nixlore.dev>
+In-Reply-To: <519313.patch.fe21e2c7dce3@nixpkgs.nixlore.dev>
+References: <519313@nixpkgs.nixlore.dev> <519313.patch.fe21e2c7dce3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519426#issuecomment-4541799924
-X-GitHub-Login: vomba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3305546649
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hey @vomba why it was closed?
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
 
-I haven't been using the software actively enough, or have time to maintain it's status, so i thought it's better to close it.
+This doesn't work, these sources produce a different hash due to the `.github` directory added on github
