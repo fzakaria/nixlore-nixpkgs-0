@@ -1,21 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Why would someone disable `security.enableWrappers`?
-Date: Tue, 26 May 2026 14:19:35 +0000
-Message-ID: <518955.c4544960550@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 14:35:32 +0000
+Message-ID: <518955.c4545117326@nixpkgs.nixlore.dev>
 In-Reply-To: <518955@nixpkgs.nixlore.dev>
 References: <518955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518955#issuecomment-4544960550
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518955#issuecomment-4545117326
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It doesn't seem outlandish to not want any setuid binary on the filesystem, especially for an embedded system.
+> not at all exposed to "normal" users.
 
-Exactly, this was introduced for embedded non-interactive systems.
-
-> whether we should somehow ban or at least warn users from setting security.enableWrappers = false, because otherwise they will encounter nasty trouble.
-
-Why would you enable this option in the first place if you don't understand it? It's not a default, not at all exposed to "normal" users. So IMO it can just remain as it is.
+What do you mean by this? You _can_ find it [here](https://search.nixos.org/options?channel=unstable&query=wrappers&size=15#show=option%253Asecurity.enableWrappers) so I guess it is pretty visible. There is a mechanism to hide options - it is the `visible` argument to `mkOption`.
