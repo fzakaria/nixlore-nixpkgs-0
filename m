@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fluxcd: 2.8.7 -> 2.8.8
-Date: Tue, 26 May 2026 00:22:49 +0000
-Message-ID: <524253.merged.1779754969@nixpkgs.nixlore.dev>
-In-Reply-To: <524253@nixpkgs.nixlore.dev>
-References: <524253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fluxcd-operator-mcp: 0.48.0 -> 0.50.0
+Date: Tue, 26 May 2026 00:23:12 +0000
+Message-ID: <524258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524258
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 26976edf6584f815a373732fe6c1e98e01843fab.
+Bot-based backport to `release-26.05`, triggered by a label in #522338.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524258
+base-commit: 26976edf6584f815a373732fe6c1e98e01843fab
