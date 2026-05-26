@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylogPlugins: remove unused maintainers and lib.platforms let binding
-Date: Tue, 26 May 2026 01:49:21 +0000
-Message-ID: <507285.merged.1779760161@nixpkgs.nixlore.dev>
-In-Reply-To: <507285@nixpkgs.nixlore.dev>
-References: <507285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gccrs, gcobol, ga68: improve support and package
+Date: Tue, 26 May 2026 06:18:18 +0000
+Message-ID: <507407.c4540995709@nixpkgs.nixlore.dev>
+In-Reply-To: <507407@nixpkgs.nixlore.dev>
+References: <507407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507285
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507407#issuecomment-4540995709
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88aad0a35d807ce91c32f55e3a09172cf073d566.
+@vcunat if you have a chance, can you have a look at this GCC related PR? Just because you merged the last one I worked on. Sorry to bother you if you cannot.
