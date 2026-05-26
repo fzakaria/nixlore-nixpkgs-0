@@ -1,48 +1,50 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "Palmer Cox" <p@lmercox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] directx-shader-compiler: Fix on Darwin
-Date: Tue, 26 May 2026 22:29:07 +0000
-Message-ID: <524614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] directx-shader-compiler: Fix on Darwin
+Date: Tue, 26 May 2026 22:29:08 +0000
+Message-ID: <524614.patch.2c2e2505b9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <524614@nixpkgs.nixlore.dev>
+References: <524614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524614/commits/2c2e2505b9ce98b91b8c0afd2028748a115a5749
 X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Compiling is broken on newer libc++ versions like used on Darwin. There
+is an upstream issue with a merged patch:
+https://github.com/microsoft/DirectXShaderCompiler/pull/8307. We apply
+the patch to fix building on Darwin.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Sebastian Neubauer <sebastian.neubauer@amd.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524614
-base-commit: 0603359060d10ab80cb072410bab974eeab13d6f
+ pkgs/by-name/di/directx-shader-compiler/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/di/directx-shader-compiler/package.nix b/pkgs/by-name/di/directx-shader-compiler/package.nix
+index 3a1b7114816b..2b14ca9771f7 100644
+--- a/pkgs/by-name/di/directx-shader-compiler/package.nix
++++ b/pkgs/by-name/di/directx-shader-compiler/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   ninja,
+   python3,
+@@ -27,6 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/microsoft/DirectXShaderCompiler/commit/bacbfaa6600f602df5cc33632c2b08d1404c0319.diff";
++      hash = "sha256-ayNmToqXifxoe/Yj4PlGe9RoKlXKn9zXELAkfP5HY/E=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     git
