@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "crmne" <crmne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/security: warn if wrappers are disabled and wrappers are defined"
-Date: Tue, 26 May 2026 14:59:43 +0000
-Message-ID: <524467.c4545354082@nixpkgs.nixlore.dev>
-In-Reply-To: <524467@nixpkgs.nixlore.dev>
-References: <524467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyprmoncfg: init at 1.7.0
+Date: Tue, 26 May 2026 14:59:49 +0000
+Message-ID: <524473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524467#issuecomment-4545354082
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524473
+X-GitHub-Login: crmne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524472
+## Things done
+
+Adds hyprmoncfg, a terminal-first monitor configurator and auto-switching daemon for Hyprland.
+
+- Built on platform(s): x86_64-linux
+- Tested with: `nix --extra-experimental-features "nix-command flakes" build --impure --expr "let pkgs = import (builtins.getFlake \"nixpkgs\") { system = builtins.currentSystem; }; in pkgs.callPackage ./pkgs/by-name/hy/hyprmoncfg/package.nix {}"` inside `nixos/nix:latest`
+- Also checked: `nix-instantiate --parse pkgs/by-name/hy/hyprmoncfg/package.nix`
+
+New package; no NixOS module changes.
+
+https://hyprmoncfg.dev/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524473
+base-commit: 1c56877f68d667abae8b8a0637c721c2c1360f6e
