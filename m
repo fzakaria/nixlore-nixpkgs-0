@@ -1,47 +1,24 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.1.148 -> 2.1.150
-Date: Tue, 26 May 2026 14:43:50 +0000
-Message-ID: <524200.c4545191574@nixpkgs.nixlore.dev>
-In-Reply-To: <524200@nixpkgs.nixlore.dev>
-References: <524200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: fix tests
+Date: Tue, 26 May 2026 14:46:11 +0000
+Message-ID: <524100.rc3304609370@nixpkgs.nixlore.dev>
+In-Reply-To: <524100.r4364735421@nixpkgs.nixlore.dev>
+References: <524100@nixpkgs.nixlore.dev> <524100.r4364735421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524200#issuecomment-4545191574
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524100#discussion_r3304609370
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+> @@ -105,6 +105,16 @@ with haskellLib;
+>    # https://gitlab.haskell.org/ghc/ghc/-/issues/25930
+>    generic-lens = dontCheck super.generic-lens;
+>  
+> +  # Tests spawn ghc with -fplugin and need this package's in-place package db.
+> +  # https://hydra.nixos.org/build/329190094
+> +  ghc-typelits-natnormalise = warnAfterVersion "0.9.6" (
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 524200`
-Commit: [`d27ea2f6dde7a65e95ece8c7837cf65364ab7d75`](https://github.com/NixOS/nixpkgs/commit/d27ea2f6dde7a65e95ece8c7837cf65364ab7d75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d27ea2f6dde7a65e95ece8c7837cf65364ab7d75..pull/524200/head))
-Merge: [`aa410934c269f5941b657c4f1e6d53f2a41ed69b`](https://github.com/NixOS/nixpkgs/commit/aa410934c269f5941b657c4f1e6d53f2a41ed69b)
-
-Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/26455123919
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-agent-acp
-- claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-agent-acp
-- claude-code
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- claude-agent-acp
-- claude-code
+Why do we have this warnAfterRevision? If there's an upstream development related to this, please link it in the comment.
