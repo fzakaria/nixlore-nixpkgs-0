@@ -1,55 +1,22 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pid1: 0.1.3 -> 0.1.6
-Date: Tue, 26 May 2026 07:55:14 +0000
-Message-ID: <524356.patch.d90af5fb0a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <524356@nixpkgs.nixlore.dev>
-References: <524356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: only require kvm system features when forceAccel is set
+Date: Tue, 26 May 2026 07:56:34 +0000
+Message-ID: <524345.r4361731495@nixpkgs.nixlore.dev>
+In-Reply-To: <524345@nixpkgs.nixlore.dev>
+References: <524345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524356/commits/d90af5fb0a2c853e44f6b2cd42be6f59431c4100
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524345#pullrequestreview-4361731495
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/fpco/pid1-rs/compare/v0.1.3...v0.1.6
-changelog: https://github.com/fpco/pid1-rs/blob/v0.1.6/CHANGELOG.md
----
- pkgs/by-name/pi/pid1/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pid1/package.nix b/pkgs/by-name/pi/pid1/package.nix
-index 129884cd60ce..330cd6520ca7 100644
---- a/pkgs/by-name/pi/pid1/package.nix
-+++ b/pkgs/by-name/pi/pid1/package.nix
-@@ -6,20 +6,26 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pid1";
--  version = "0.1.3";
-+  version = "0.1.6";
-+
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "fpco";
-     repo = "pid1-rs";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-2dnQj3AQxedyq1YvHKt+lVXNEtuB5sMRSCqX9YeifzI=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-edxDCVEVg4s2RF3wjiUjQ4wfusFM3COUTl5nsCH4ScE=";
-   };
- 
--  cargoHash = "sha256-ldHtmbLoSFVxb0B3Oj21UOFNSXwu8xAPhpE8jBqOwr4=";
-+  cargoHash = "sha256-mXZszLmIOEq3ZL6cJhrhBCi0bHNgbKG6gr6Rf4iFvEM=";
-+
-+  # all tests require docker env
-+  doCheck = false;
- 
-   meta = {
-     description = "Signal handling and zombie reaping for PID1 process";
-     homepage = "https://github.com/fpco/pid1-rs";
-+    changelog = "https://github.com/fpco/pid1-rs/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ psibi ];
-     mainProgram = "pid1";
+The PR's base branch is set to `master`, but 18 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto 0a6619d2fd1aa2e3da9ccebc4bc99deca272c0ef 7fdfecf621ecf6807dacef0798543ad86e9218b0
+  git push --force-with-lease
+  ```
