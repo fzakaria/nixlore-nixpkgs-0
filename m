@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-26.05] python3Packages.paramiko: 4.0.0 -> 5.0.0
-Date: Tue, 26 May 2026 16:45:01 +0000
-Message-ID: <524508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tunnelgraf: mark insecure
+Date: Tue, 26 May 2026 16:45:02 +0000
+Message-ID: <524508.patch.54db6815cb44@nixpkgs.nixlore.dev>
+In-Reply-To: <524508@nixpkgs.nixlore.dev>
+References: <524508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524508/commits/54db6815cb446d6a90f0389e0271de8bfa87bb4b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #523673.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c146bd0855981393886d773bf056bc0039bcd64b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524508
-base-commit: e9ddbc530ac88a4c1d5f7875db5e73ddafba633f
+ pkgs/by-name/tu/tunnelgraf/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/tu/tunnelgraf/package.nix b/pkgs/by-name/tu/tunnelgraf/package.nix
+index 3f08a1565e1f..82b297401714 100644
+--- a/pkgs/by-name/tu/tunnelgraf/package.nix
++++ b/pkgs/by-name/tu/tunnelgraf/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchPypi,
+   python3,
+ }:
+ 
+@@ -12,12 +11,18 @@ let
+       # Doesn't work with latest paramiko
+       paramiko = super.paramiko.overridePythonAttrs (oldAttrs: rec {
+         version = "3.4.0";
+-        src = fetchPypi {
+-          pname = "paramiko";
+-          inherit version;
+-          hash = "sha256-qsCPJqMdxN/9koIVJ9FoLZnVL572hRloEUqHKPPCdNM=";
++        src = fetchFromGitHub {
++          owner = "paramiko";
++          repo = "paramiko";
++          tag = version;
++          hash = "sha256-V0s9IoRmqXvzYQzzBsWmovYWwXnNC0x1phyiyjbejGA=";
+         };
+         doCheck = false;
++        meta = oldAttrs.meta // {
++          knownVulnerabilities = [
++            "CVE-2026-44405"
++          ];
++        };
+       });
+     };
+   };
