@@ -1,93 +1,47 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprmoncfg: init at 1.7.0
-Date: Tue, 26 May 2026 18:24:19 +0000
-Message-ID: <524473.c4547345599@nixpkgs.nixlore.dev>
-In-Reply-To: <524473@nixpkgs.nixlore.dev>
-References: <524473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.13.17 -> 0.14.0
+Date: Tue, 26 May 2026 18:27:50 +0000
+Message-ID: <524474.c4547373261@nixpkgs.nixlore.dev>
+In-Reply-To: <524474@nixpkgs.nixlore.dev>
+References: <524474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524473#issuecomment-4547345599
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524474#issuecomment-4547373261
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#524474](https://github.com/NixOS/nixpkgs/pull/524474)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 524473`
-Commit: [`0aa3ffaa097af8d0b3f8e854cec08f09d4788d30`](https://github.com/NixOS/nixpkgs/commit/0aa3ffaa097af8d0b3f8e854cec08f09d4788d30) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0aa3ffaa097af8d0b3f8e854cec08f09d4788d30..pull/524473/head))
-Merge: [`6c25a412d6e4a810d9d008dab699d6b0b8649872`](https://github.com/NixOS/nixpkgs/commit/6c25a412d6e4a810d9d008dab699d6b0b8649872)
+Command: `nixpkgs-review pr 524474`
+Commit: [`7490b04c5c7e85948f6f35df3e61c443ea14b462`](https://github.com/NixOS/nixpkgs/commit/7490b04c5c7e85948f6f35df3e61c443ea14b462) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7490b04c5c7e85948f6f35df3e61c443ea14b462..pull/524474/head))
+Merge: [`cb9861de0895fb7a926206ccdf5d428e04dc397a`](https://github.com/NixOS/nixpkgs/commit/cb9861de0895fb7a926206ccdf5d428e04dc397a)
 
-Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/26466824901
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26457565241
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- hyprmoncfg
-
----
-
-hyprmoncfg
-<pre>Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-?   	github.com/crmne/hyprmoncfg/cmd/hyprmoncfg	[no test files]
-?   	github.com/crmne/hyprmoncfg/cmd/hyprmoncfgd	[no test files]
-ok  	github.com/crmne/hyprmoncfg/internal/apply	0.306s
-?   	github.com/crmne/hyprmoncfg/internal/buildinfo	[no test files]
-ok  	github.com/crmne/hyprmoncfg/internal/config	0.034s
-ok  	github.com/crmne/hyprmoncfg/internal/daemon	0.049s
---- FAIL: TestMonitorsDiscoversInstanceWhenEnvMissing (0.00s)
-    client_test.go:103: Monitors returned error: failed to query Hyprland instances: fork/exec /tmp/TestMonitorsDiscoversInstanceWhenEnvMissing1568699702/001/hyprctl: no such file or directory
---- FAIL: TestSocket2PathDiscoversInstanceWhenEnvMissing (0.00s)
-    client_test.go:144: socket2Path returned error: failed to query Hyprland instances: fork/exec /tmp/TestSocket2PathDiscoversInstanceWhenEnvMissing3411990211/001/hyprctl: no such file or directory
-FAIL
-FAIL	github.com/crmne/hyprmoncfg/internal/hypr	0.008s
-ok  	github.com/crmne/hyprmoncfg/internal/lid	0.012s
-ok  	github.com/crmne/hyprmoncfg/internal/profile	0.008s
-ok  	github.com/crmne/hyprmoncfg/internal/tui	1.103s
-FAIL</pre>
+- modrinth-app
+- modrinth-app-unwrapped
 
 ---
-### `aarch64-linux`
+### `x86_64-darwin` (sandbox = false)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- hyprmoncfg
-
----
-
-hyprmoncfg
-<pre>Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Running phase: checkPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
-?   	github.com/crmne/hyprmoncfg/cmd/hyprmoncfg	[no test files]
-?   	github.com/crmne/hyprmoncfg/cmd/hyprmoncfgd	[no test files]
-ok  	github.com/crmne/hyprmoncfg/internal/apply	0.268s
-?   	github.com/crmne/hyprmoncfg/internal/buildinfo	[no test files]
-ok  	github.com/crmne/hyprmoncfg/internal/config	0.014s
-ok  	github.com/crmne/hyprmoncfg/internal/daemon	0.042s
---- FAIL: TestMonitorsDiscoversInstanceWhenEnvMissing (0.00s)
-    client_test.go:103: Monitors returned error: failed to query Hyprland instances: fork/exec /tmp/TestMonitorsDiscoversInstanceWhenEnvMissing169263429/001/hyprctl: no such file or directory
---- FAIL: TestSocket2PathDiscoversInstanceWhenEnvMissing (0.00s)
-    client_test.go:144: socket2Path returned error: failed to query Hyprland instances: fork/exec /tmp/TestSocket2PathDiscoversInstanceWhenEnvMissing3093402161/001/hyprctl: no such file or directory
-FAIL
-FAIL	github.com/crmne/hyprmoncfg/internal/hypr	0.004s
-ok  	github.com/crmne/hyprmoncfg/internal/lid	0.006s
-ok  	github.com/crmne/hyprmoncfg/internal/profile	0.008s
-ok  	github.com/crmne/hyprmoncfg/internal/tui	1.091s
-FAIL</pre>
+- modrinth-app
+- modrinth-app-unwrapped
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = false)
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
