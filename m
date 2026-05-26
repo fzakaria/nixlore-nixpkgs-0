@@ -1,24 +1,48 @@
-From: "x45iq" <x45iq@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: remove unnecessary bwrap wrapper
-Date: Tue, 26 May 2026 16:32:47 +0000
-Message-ID: <524488.c4546249211@nixpkgs.nixlore.dev>
-In-Reply-To: <524488@nixpkgs.nixlore.dev>
-References: <524488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zulip: factor out pinned electron, use electron.dist
+Date: Tue, 26 May 2026 16:33:01 +0000
+Message-ID: <524504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524488#issuecomment-4546249211
-X-GitHub-Login: x45iq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524504
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-steam doesn't start for me anyway. But deleting
-```
-// lib.optionalAttrs (cfg.gamescopeSession.enable && gamescopeCfg.capSysNice) {
-    buildFHSEnv = pkgs.buildFHSEnv.override {
-        # use the setuid wrapped bubblewrap
-        bubblewrap = "${config.security.wrapperDir}/..";
-    };
-}
-```
-fixes it. But `gamescope -e -- steam` with CAP_SYS_NICE for gamescope enabled still not working
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524504
+base-commit: ab2276ee2dc8176cdad890c98e5e6936f1411a70
