@@ -1,53 +1,38 @@
 From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: PURL fetcher introduction
-Date: Tue, 26 May 2026 21:34:44 +0000
-Message-ID: <454333.rc3306996220@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 21:44:21 +0000
+Message-ID: <454333.rc3307036700@nixpkgs.nixlore.dev>
 In-Reply-To: <454333.patch.8478c2384ba1@nixpkgs.nixlore.dev>
 References: <454333@nixpkgs.nixlore.dev> <454333.patch.8478c2384ba1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#discussion_r3306996220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#discussion_r3307036700
 X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/popt/package.nix b/pkgs/by-name/po/popt/package.nix
-> @@ -60,5 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
->      maintainers = with lib.maintainers; [ qyliss ];
->      license = lib.licenses.mit;
+> diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
+> @@ -139,5 +139,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
 >      platforms = lib.platforms.unix;
+>      mainProgram = "jq";
 > +    identifiers.purlParts = {
 > +      type = "github";
-> +      spec = "rpm-software-management/popt@popt-${finalAttrs.version}-release";
+> +      spec = "jqlang/jq@jq-${finalAttrs.version}";
 > +    };
+>    };
+>  })
 
-Compare:
+Additional thread for `jq.meta.purl`. Let's ignore how this might not build, and focus on the implications for the PURL.
 
-```
-nix-repl> :p popt.src.meta.identifiers.purls
-[ ]
-
-nix-repl> :p popt.meta.identifiers.purls     
-[ "pkg:github/rpm-software-management/popt@popt-1.19-release" ]
-```
-
-and
+The proper tracking of *provenance* is, imo, another reason why the PURL should be on the `src` in this case:
 
 ```
-nix-repl> :p hub.src.meta.identifiers.purls
-[ "pkg:github/github/hub@38bcd4ae469e5f53f01901340b715c7658ab417a" ]
-
-nix-repl> :p hub.meta.identifiers.purls       
-[ ]
+nix-repl> :p (jq.overrideAttrs(_: { src = fetchurl { url = "https://github.com/jqlang/jq/releases/download/jq-1.8.0/jq-1.8.0.tar.gz"; hash = "sha256-kYEVd/kdmmGV/1DCv/7JtyyEKdwF7D6gIv2VwG0rMZw="; }; } )).meta.identifiers.purls     
+[ "pkg:github/jqlang/jq@jq-1.8.1" ]
 ```
 
-Why is the `purl` on the package here rather than on the `src`?
+Sure, this is bad form to override the source without overriding the `version` accordingly, but here it's important not to confidently produce wrong output. The overriding mechanisms ***will*** be used in surprising manners, and in the case of `${...}.meta.purl`, it almost definitely will produce the wrong result at some point.
 
-Since the PURL spec seems to be missing an important detail: whether or not the identity is about the “logical” package, or the provenance of the source file, there's some interpretation that needs to be done...
-
-My current head-canon, especially since there is `pkg:deb/*` and other misc. provenances, is that PURLs are supposed to represent the *provenance* of an artifact, rather than what "logical" package something is. And that would seem to align with your implementation on fetchers.
-
-Though in this particular instance, the `src` ends-up with no PURL, and the package itself is getting a PURL. 
-
-And, I'm not even sure it would be a "valid" PURL. A PURL for a derivation might really should probably be a `pkg:nix/drv@...` or something or other representing the provenance in a faithful-enough manner. No?
+Compare this to if it had been set on `jq.meta.src`, the simple fact of overriding the `src` attribute would have made it harder to come to this result. Right?
