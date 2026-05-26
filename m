@@ -1,31 +1,34 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/27] setup-hooks/wrap-gapps-hook: remove assertMsg usage
-Date: Tue, 26 May 2026 18:28:45 +0000
-Message-ID: <524535.patch.a070adc9c827@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/27] build-support/substitute: remove assertMsg usage
+Date: Tue, 26 May 2026 18:28:46 +0000
+Message-ID: <524535.patch.71f0042cfd9b@nixpkgs.nixlore.dev>
 In-Reply-To: <524535@nixpkgs.nixlore.dev>
 References: <524535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524535/commits/a070adc9c82733db795dbfe2b3949065f90993ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524535/commits/71f0042cfd9ba844d92c720b7c295aeaae19f2b7
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/substitute/substitute.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 3f29c77e0575..73c2782cfe07 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -30,7 +30,7 @@ makeSetupHook {
-   # depsTargetTargetPropagated will essentially be buildInputs when wrapGAppsHook3 is placed into nativeBuildInputs
-   # the librsvg and gtk3 above should be removed but kept to not break anything that implicitly depended on its binaries
-   depsTargetTargetPropagated =
--    assert (lib.assertMsg (!targetPackages ? raw) "wrapGAppsHook3 must be in nativeBuildInputs");
-+    assert (!targetPackages ? raw || throw "wrapGAppsHook3 must be in nativeBuildInputs");
-     lib.optionals isGraphical [
-       # librsvg provides a module for gdk-pixbuf to allow rendering
-       # SVG icons. Most icon themes are SVG-based and so are some
+diff --git a/pkgs/build-support/substitute/substitute.nix b/pkgs/build-support/substitute/substitute.nix
+index ef8571e6beeb..431a97c9b1ba 100644
+--- a/pkgs/build-support/substitute/substitute.nix
++++ b/pkgs/build-support/substitute/substitute.nix
+@@ -54,8 +54,9 @@ optionalDeprecationWarning stdenvNoCC.mkDerivation (
+   // args
+   // lib.optionalAttrs (args ? substitutions) {
+     substitutions =
+-      assert lib.assertMsg (lib.isList args.substitutions)
+-        ''pkgs.substitute: For "${name}", `substitutions` is passed, which is expected to be a list, but it's a ${builtins.typeOf args.substitutions} instead.'';
++      assert
++        lib.isList args.substitutions
++        || throw ''pkgs.substitute: For "${name}", `substitutions` is passed, which is expected to be a list, but it's a ${builtins.typeOf args.substitutions} instead.'';
+       lib.escapeShellArgs args.substitutions;
+   }
+ )
