@@ -1,62 +1,17 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_boost_1.89_=E2=86=92_1.91?=
-Date: Tue, 26 May 2026 17:28:46 +0000
-Message-ID: <524521@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.uring:_2.7.0_=E2=86=92_2.15.0;_oc?= =?utf-8?q?amlPackages.eio:_1.3_=E2=86=92_1.4?=
+Date: Tue, 26 May 2026 17:28:58 +0000
+Message-ID: <524459.c4546891721@nixpkgs.nixlore.dev>
+In-Reply-To: <524459@nixpkgs.nixlore.dev>
+References: <524459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524521
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524459#issuecomment-4546891721
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+~~Ah, I need to remove RISC-V support according to upstream.~~ Oh, I think that was last version.
 
-- Unstable (26.11)
-
-### Package name
-
-boost
-
-### Upstream version
-
-1.91
-
-### Nixpkgs version
-
-1.89
-
-### Changelog
-
-https://github.com/boostorg/boost/releases/tag/boost-1.91.0-1
-
-### Additional context
-
-[Previous upgrade](https://github.com/NixOS/nixpkgs/pull/460515)
-
-https://github.com/NixOS/nixpkgs/pull/519782
-
-### Notify maintainers
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/524521
+Yes https://opam.ocaml.org/packages/uring/uring.2.7.0/ vs https://opam.ocaml.org/packages/uring/uring.2.14.0/
