@@ -1,57 +1,48 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copywrite: 0.25.1 -> 0.25.3
-Date: Tue, 26 May 2026 10:10:41 +0000
-Message-ID: <524399.patch.f8c7f671aeb3@nixpkgs.nixlore.dev>
-In-Reply-To: <524399@nixpkgs.nixlore.dev>
-References: <524399@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] python3Packages.dbus-fast: 4.0.4 -> 5.0.14, python3Packages.bleak: 2.1.1 -> 3.0.2, python3Packages.bleak-retry-connector: 4.6.0 -> 4.6.1, python3Packages.habluetooth: 6.1.0 -> 6.7.4, python3Packages.aioshelly: 13.25.0 -> 13.26.1
+Date: Tue, 26 May 2026 10:11:13 +0000
+Message-ID: <524400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524399/commits/f8c7f671aeb3ea672afcd88d33b3522de477872f
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copywrite/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/co/copywrite/package.nix b/pkgs/by-name/co/copywrite/package.nix
-index e032c9fbbd80..bcd1310142f6 100644
---- a/pkgs/by-name/co/copywrite/package.nix
-+++ b/pkgs/by-name/co/copywrite/package.nix
-@@ -9,21 +9,21 @@
- }:
- 
- let
--  commitHash = "1ebda7ab9c9796369af484fccf4d3c54e7c97f5d"; # matches tag release
-+  commitHash = "b3e6599f43beff698f471c6f46888045453fa030"; # matches tag release
-   shortCommitHash = builtins.substring 0 7 commitHash;
- in
- buildGoModule (finalAttrs: {
-   pname = "copywrite";
--  version = "0.25.1";
-+  version = "0.25.3";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "copywrite";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IRmcR2wQFoI7jDNY64ioRpTFNpyVKJlDq++DTeMNkMI=";
-+    hash = "sha256-/ltP6ySkmeRQSmgTtF2Fa1RFbhFqiK9iI6ttKirweBk=";
-   };
- 
--  vendorHash = "sha256-+wgUT72LzGrn+rnEfRtJ9J0oLodhR52zbQ8sAd2BQvg=";
-+  vendorHash = "sha256-tMKJGEAry9eL87y+yyEEQD4ZaDM573srNvAmAd59VwY=";
- 
-   ldflags = [
-     "-s"
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-   env.CGO_ENABLED = 0;
- 
-   checkFlags = [
--    "-skip=Test_FormatCopyrightYears_AutoDetect" # depends on git metadata
-+    "-skip=Test_FormatCopyrightYears_AutoDetect|Test_FormatCopyrightYearsForNewHeaders_AutoDetect" # depends on git metadata
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524400
+base-commit: eed9211bb4b1707bf13880f1b04cf9ac6b926de2
