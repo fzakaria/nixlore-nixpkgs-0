@@ -1,37 +1,39 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 81/92] vimPlugins.vim-sentence-chopper: override license to wtfpl
-Date: Tue, 26 May 2026 16:17:03 +0000
-Message-ID: <524501.patch.6876f432c231@nixpkgs.nixlore.dev>
+Subject: [PATCH 82/92] vimPlugins.vim-addon-async: override license to vim
+Date: Tue, 26 May 2026 16:17:04 +0000
+Message-ID: <524501.patch.9a1524f0a390@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/6876f432c231d110a20494cdd2beb766293a5bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/9a1524f0a3902ccb4988c313479563015232e149
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 74668db9a09935b6b1572c33d0f25c61119ae93d)
+Co-authored-by: ShadowRZ <shadowrz+nixpkgs@disroot.org>
+(cherry picked from commit f0cbe3c5d9e87bf3061333aa3162a8f1de48e0b5)
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 129e8e68232e..102de3b71599 100644
+index 102de3b71599..3d814fde66bf 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5642,6 +5642,13 @@ assertNoAdditions {
-     };
-   });
+@@ -4858,9 +4858,12 @@ assertNoAdditions {
+     ];
+   };
  
-+  vim-sentence-chopper = super.vim-sentence-chopper.overrideAttrs (old: {
+-  vim-addon-async = super.vim-addon-async.overrideAttrs {
++  vim-addon-async = super.vim-addon-async.overrideAttrs (old: {
+     dependencies = [ self.vim-addon-signs ];
+-  };
 +    meta = old.meta // {
-+      # This plugin is under the license "Rien à Branler", which is a French translation of the WTFPL license.
-+      license = lib.licenses.wtfpl;
++      license = lib.licenses.vim;
 +    };
 +  });
-+
-   vim-sexp-mappings-for-regular-people =
-     super.vim-sexp-mappings-for-regular-people.overrideAttrs
-       (old: {
+ 
+   vim-addon-background-cmd = super.vim-addon-background-cmd.overrideAttrs {
+     dependencies = [ self.vim-addon-mw-utils ];
