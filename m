@@ -1,12 +1,12 @@
 From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] shogihome: 1.27.2 -> 1.27.3
-Date: Tue, 26 May 2026 04:20:55 +0000
-Message-ID: <524293.r4360529778@nixpkgs.nixlore.dev>
-In-Reply-To: <524293@nixpkgs.nixlore.dev>
-References: <524293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] shogihome: 1.27.2 -> 1.27.3
+Date: Tue, 26 May 2026 04:21:38 +0000
+Message-ID: <524294.r4360533645@nixpkgs.nixlore.dev>
+In-Reply-To: <524294@nixpkgs.nixlore.dev>
+References: <524294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524293#pullrequestreview-4360529778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524294#pullrequestreview-4360533645
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,8 +18,8 @@ Approved.
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 524293`
-Commit: `f7fe4eb2c6c0b2a69633911f1bf561d0afc88042`
+Command: `nixpkgs-review pr 524294`
+Commit: `b3277c7dcca47d565512b0e5d904a2296d56d8fc`
 
 ---
 ### `x86_64-linux`
