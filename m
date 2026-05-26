@@ -1,60 +1,45 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_22
-Date: Tue, 26 May 2026 20:01:01 +0000
-Message-ID: <524570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages: llvmPackages_21 -> llvmPackages_22
+Date: Tue, 26 May 2026 20:01:02 +0000
+Message-ID: <524570.patch.f833508a30b5@nixpkgs.nixlore.dev>
+In-Reply-To: <524570@nixpkgs.nixlore.dev>
+References: <524570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524570/commits/f833508a30b578e5df753d773da81b5e4cbee60c
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**EDIT(whispersofthedawn): mostly superseded by https://github.com/NixOS/nixpkgs/pull/562683**
-
-I tested a few packages on darwin back when first working on https://github.com/NixOS/nixpkgs/pull/494634. My notes show
-- hello
-- ispc
-- ghc
-- nodejs
-- boost
-- qt6Packages.qtwebengine
-
-Any other sanity checks?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524570
-base-commit: 4f3cec990695c91b7a5c1a7b500a9e690643782d
+ pkgs/stdenv/darwin/default.nix  | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 208f11551127..8a3ac590a1c3 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -28,7 +28,7 @@ let
+   inherit (localSystem) system;
+   genericStdenv = import ../generic { defaultConfig = config; };
+ 
+-  llvmVersion = "21"; # This needs to be updated when the default LLVM version is changed.
++  llvmVersion = "22"; # This needs to be updated when the default LLVM version is changed.
+   sdkMajorVersion = lib.versions.major localSystem.darwinSdkVersion;
+ 
+   commonImpureHostDeps = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06c2f88e70c7..cc7f992fcd1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3912,7 +3912,7 @@ with pkgs;
+   libllvm = llvmPackages.libllvm;
+   llvm-manpages = llvmPackages.llvm-manpages;
+ 
+-  llvmPackages = llvmPackages_21;
++  llvmPackages = llvmPackages_22;
+ 
+   inherit
+     (rec {
