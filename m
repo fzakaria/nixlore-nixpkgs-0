@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: 3.6a -> 3.6
-Date: Tue, 26 May 2026 08:12:10 +0000
-Message-ID: <524353.c4541975712@nixpkgs.nixlore.dev>
-In-Reply-To: <524353@nixpkgs.nixlore.dev>
-References: <524353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ocamlPackages.iri: 1.1.0 -> 1.2.0
+Date: Tue, 26 May 2026 08:16:39 +0000
+Message-ID: <524328.merged.1779783399@nixpkgs.nixlore.dev>
+In-Reply-To: <524328@nixpkgs.nixlore.dev>
+References: <524328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524353#issuecomment-4541975712
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524328
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this update is bad. Version 3.6a is newer than 3.6 and the latest version is 3.6b.
+Merged into release-26.05 as 52463989a19354f3e53036335caede351f62ebf2.
