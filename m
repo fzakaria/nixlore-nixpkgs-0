@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Uzlkav" <Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.dbus: fix
-Date: Mon, 25 May 2026 17:04:52 +0000
-Message-ID: <493766.c4535908589@nixpkgs.nixlore.dev>
-In-Reply-To: <493766@nixpkgs.nixlore.dev>
-References: <493766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] charcoal: init at 0.3.2
+Date: Tue, 26 May 2026 23:54:20 +0000
+Message-ID: <493881.c4550006678@nixpkgs.nixlore.dev>
+In-Reply-To: <493881@nixpkgs.nixlore.dev>
+References: <493881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493766#issuecomment-4535908589
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493881#issuecomment-4550006678
+X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/553
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 493881`
+Commit: `0e30db5bb478a17b9b16702c83e2bf6ff7761c17`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- charcoal
