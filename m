@@ -1,43 +1,32 @@
-From: "K900" <me@0upti.me>
+From: "cvandesande" <cvandesande@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: 1.6.5 -> 1.6.6
-Date: Tue, 26 May 2026 11:17:30 +0000
-Message-ID: <524414.patch.81d174f747c2@nixpkgs.nixlore.dev>
-In-Reply-To: <524414@nixpkgs.nixlore.dev>
-References: <524414@nixpkgs.nixlore.dev>
+Subject: Re: nixos/swapDevices: randomEncryption swap times out at boot with SYSTEMD_READY=0
+Date: Tue, 26 May 2026 11:17:55 +0000
+Message-ID: <524389.c4543771148@nixpkgs.nixlore.dev>
+In-Reply-To: <524389@nixpkgs.nixlore.dev>
+References: <524389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524414/commits/81d174f747c20e3283d967915d8e990700bbb26f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524389#issuecomment-4543771148
+X-GitHub-Login: cvandesande
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.6.5...1.6.6
+It's clearly a race condition, and challenging to reproduce reliably. For now I'm testing a theory: Run a udevadm trigger and settle before starting the mkswap service.
+```
+{ pkgs, ... }:
 
-Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.6.6
----
- pkgs/by-name/pi/pipewire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
-index 7a9de59f709d..3929f392ee6a 100644
---- a/pkgs/by-name/pi/pipewire/package.nix
-+++ b/pkgs/by-name/pi/pipewire/package.nix
-@@ -90,7 +90,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pipewire";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   outputs = [
-     "out"
-@@ -106,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pipewire";
-     repo = "pipewire";
-     tag = finalAttrs.version;
--    hash = "sha256-ui5VTbSiobHmPUHW4jLguoeMWaKT4f2eTqdo3ZGgvNI=";
-+    hash = "sha256-pyZozhJomFT4QkJv/NKkXpbknmVxjv8hCxZV6RcIHmE=";
-   };
- 
-   patches = [
+let
+  mapperDevice = "/dev/mapper/dev-disk-byx2dpartlabel-diskx2dmainx2dswap";
+in
+{
+  # Temporary validation for nixos/swapDevices.randomEncryption:
+  # mkswap writes the swap signature after the dm-crypt mapper is created, but
+  # udev sometimes keeps the mapper at SYSTEMD_READY=0. Re-trigger probing
+  # before the generated .swap unit is allowed to start.
+  systemd.services.mkswap-dev-disk-byx2dpartlabel-diskx2dmainx2dswap.serviceConfig.ExecStartPost = [
+    "${pkgs.systemd}/bin/udevadm trigger --action=change ${mapperDevice}"
+    "${pkgs.systemd}/bin/udevadm settle"
+  ];
+}
+```
