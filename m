@@ -1,17 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sage: 10.7 -> 10.9
-Date: Tue, 26 May 2026 14:04:33 +0000
-Message-ID: <524260.c4544813210@nixpkgs.nixlore.dev>
-In-Reply-To: <524260@nixpkgs.nixlore.dev>
-References: <524260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redisinsight: update nodejs to 22 and pin electron
+Date: Tue, 26 May 2026 14:05:56 +0000
+Message-ID: <524452.c4544826378@nixpkgs.nixlore.dev>
+In-Reply-To: <524452@nixpkgs.nixlore.dev>
+References: <524452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524260#issuecomment-4544813210
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524452#issuecomment-4544826378
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still a thing?
-
-@ofborg build sageWithDoc
+If you're pinning it don't pin to an EOL version.
