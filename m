@@ -1,27 +1,24 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/guix: refactor substituters options
-Date: Tue, 26 May 2026 16:08:05 +0000
-Message-ID: <492722.rc3305174004@nixpkgs.nixlore.dev>
-In-Reply-To: <492722.rc3297080038@nixpkgs.nixlore.dev>
-References: <492722@nixpkgs.nixlore.dev> <492722.rc3297080038@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 16:14:30 +0000
+Message-ID: <492722.rc3305215387@nixpkgs.nixlore.dev>
+In-Reply-To: <492722.rc3297093994@nixpkgs.nixlore.dev>
+References: <492722@nixpkgs.nixlore.dev> <492722.rc3297093994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#discussion_r3305174004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492722#discussion_r3305215387
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
-> @@ -141,17 +141,15 @@ in
-> [...]
->        urls = lib.mkOption {
->          type = with lib.types; listOf str;
-> -        default = [
-> +        # defaults are set in `config` for consistent priority
-> +        defaultText = [
->            "https://ci.guix.gnu.org"
->            "https://bordeaux.guix.gnu.org"
-> -          "https://berlin.guix.gnu.org"
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -23,6 +23,8 @@
+>    no longer sets `programs.pqos-wrapper.enable = true`
+>    as the corresponding module has been deleted.
+>  
+> +- Default substituter URLs and keys for Guix (`services.guix.substituters.urls` and `services.guix.authorizedKeys` respectively) are now set in the module's config, making them of the same priority as user-defined values, and accessing `options.services.guix.substituters.urls.default` is no longer necessary.
 
-only Ruther's word (https://github.com/NixOS/nixpkgs/pull/492722#discussion_r2836086910) and the fact that it can't be accessed with HTTPS enforcement (at least in browser)
+oh, i missed that part, thx for pointing out. will add empty default
+
+BUT there's still a need to notify the user that this kinda expression is deprecated
