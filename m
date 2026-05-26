@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "bglgwyng" <bglgwyng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] flightgear: flightgear: 2024.1.5 -> 2024.1.6-rc1; modernization
-Date: Mon, 25 May 2026 21:13:42 +0000
-Message-ID: <522052.c4537273290@nixpkgs.nixlore.dev>
-In-Reply-To: <522052@nixpkgs.nixlore.dev>
-References: <522052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-sitter: fix webUISupport build for 0.26.x
+Date: Tue, 26 May 2026 06:54:01 +0000
+Message-ID: <521961.c4541343892@nixpkgs.nixlore.dev>
+In-Reply-To: <521961@nixpkgs.nixlore.dev>
+References: <521961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522052#issuecomment-4537273290
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521961#issuecomment-4541343892
+X-GitHub-Login: bglgwyng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very solid now
+Now it skips wasi-sdk download at runtime.
