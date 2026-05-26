@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highscore-mednafen: 0-unstable-2026-01-31 -> 0-unstable-2026-05-22
-Date: Tue, 26 May 2026 18:51:29 +0000
-Message-ID: <523271.r4366586462@nixpkgs.nixlore.dev>
-In-Reply-To: <523271@nixpkgs.nixlore.dev>
-References: <523271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highscore-mgba: 0-unstable-2026-05-01 -> 0-unstable-2026-05-21
+Date: Tue, 26 May 2026 18:51:59 +0000
+Message-ID: <523274.r4366590928@nixpkgs.nixlore.dev>
+In-Reply-To: <523274@nixpkgs.nixlore.dev>
+References: <523274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523271#pullrequestreview-4366586462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523274#pullrequestreview-4366590928
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
