@@ -1,17 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peppercarrot-fonts: init at v1.0.0
-Date: Sun, 24 May 2026 09:08:53 +0000
-Message-ID: <464636.rc3294172541@nixpkgs.nixlore.dev>
-In-Reply-To: <464636.rc3293748776@nixpkgs.nixlore.dev>
-References: <464636@nixpkgs.nixlore.dev> <464636.rc3293748776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/clamav: fix regression when used with TCP sockets
+Date: Tue, 26 May 2026 03:24:15 +0000
+Message-ID: <464614.c4539708879@nixpkgs.nixlore.dev>
+In-Reply-To: <464614@nixpkgs.nixlore.dev>
+References: <464614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464636#discussion_r3294172541
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464614#issuecomment-4539708879
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/peppercarrot-fonts/package.nix b/pkgs/by-name/pe/peppercarrot-fonts/package.nix
-
-done, thanks !
+it still does not work, which is extremely annoying when someone wants to have a TCP service
