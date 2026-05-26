@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hol: k.14 -> 4-trindemossen-2
-Date: Tue, 26 May 2026 11:55:33 +0000
-Message-ID: <509573.c4543916619@nixpkgs.nixlore.dev>
-In-Reply-To: <509573@nixpkgs.nixlore.dev>
-References: <509573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hdf5: enable szip with libaec
+Date: Tue, 26 May 2026 14:14:03 +0000
+Message-ID: <509836.c4544908835@nixpkgs.nixlore.dev>
+In-Reply-To: <509836@nixpkgs.nixlore.dev>
+References: <509836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509573#issuecomment-4543916619
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509836#issuecomment-4544908835
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 if you have a chance, can you look over this again now that breaking changes are unrestricted?
+Thanks for the report @hmenke. It seems that upstream hdf5 is not capable of using a static build of libaec and this is not directly Nixpkgs fault. I believe they will be willing to help you (or maybe you'd be able to use an LLM to fix that). Once you have a patch ready, that is also discussed (or even better - accepted) upstream, we might be able to merge into Nixpkgs' hdf5 build.
