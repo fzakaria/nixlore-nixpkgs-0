@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyyardian: 1.2.0 -> 1.3.3
-Date: Tue, 26 May 2026 10:14:21 +0000
-Message-ID: <524372.c4543261930@nixpkgs.nixlore.dev>
-In-Reply-To: <524372@nixpkgs.nixlore.dev>
-References: <524372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605251 -> 0.1.202605261
+Date: Tue, 26 May 2026 10:14:34 +0000
+Message-ID: <524374.c4543264071@nixpkgs.nixlore.dev>
+In-Reply-To: <524374@nixpkgs.nixlore.dev>
+References: <524374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524372#issuecomment-4543261930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524374#issuecomment-4543264071
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 524372`
-Commit: `98352fe2f07a423f6fad78b9f17368a143708ed5`
+Command: `nixpkgs-review pr 524374`
+Commit: `9c526e007704d4a1beae0b882b4c19d1e5db19b3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.pyyardian
-- python314Packages.pyyardian
-- tests.home-assistant-components.yardian
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
