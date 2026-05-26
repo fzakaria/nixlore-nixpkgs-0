@@ -1,59 +1,50 @@
-From: "vimlinuz" <vimlinuz@gmail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.filemention-nvim: init at 0-unstable-2026-05-21
-Date: Tue, 26 May 2026 16:04:26 +0000
-Message-ID: <524494.patch.3d2df7244466@nixpkgs.nixlore.dev>
-In-Reply-To: <524494@nixpkgs.nixlore.dev>
-References: <524494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] identity: add glycin-loaders
+Date: Tue, 26 May 2026 16:06:35 +0000
+Message-ID: <524495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524494/commits/3d2df72444662f9c47ea850ef7db52dc01e72e2c
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524495
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/not-manu/filemention.nvim
+This is needed to load jpeg-xl and avif images.
 
-vimPlugins.filemention-nvim: added optional dependencie
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 15 insertions(+)
-
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 18a1c9a7f702..b799196a5c8a 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5880,6 +5880,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  filemention-nvim = buildVimPlugin {
-+    pname = "filemention.nvim";
-+    version = "0-unstable-2026-05-21";
-+    src = fetchFromGitHub {
-+      owner = "not-manu";
-+      repo = "filemention.nvim";
-+      rev = "6085f2c226834081638e1e8af1ced32c78eaf8b3";
-+      hash = "sha256-igcHSzEQPyek4wsNZg+iZluBSSrRIImUxl2+MGmiLKU=";
-+    };
-+    meta.homepage = "https://github.com/not-manu/filemention.nvim/";
-+    meta.license = getLicenseFromSpdxId "MIT";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   fine-cmdline-nvim = buildVimPlugin {
-     pname = "fine-cmdline.nvim";
-     version = "0-unstable-2026-03-19";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index f3405579d28f..afc4b76550a7 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -418,6 +418,7 @@ https://github.com/micampe/fennel.vim/,,
- https://github.com/wincent/ferret/,,
- https://github.com/bogado/file-line/,,
- https://github.com/lewis6991/fileline.nvim/,,
-+https://github.com/not-manu/filemention.nvim/,,
- https://github.com/VonHeikemen/fine-cmdline.nvim/,,
- https://github.com/glacambre/firenvim/,,
- https://github.com/andviro/flake8-vim/,,
+GitHub: https://github.com/NixOS/nixpkgs/pull/524495
+base-commit: a34c2a033d856509096ba31a80e63090f23e0af0
