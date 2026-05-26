@@ -1,15 +1,19 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "duckysocks22" <duckysocks22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluetooth: broken by unrelated commit
-Date: Mon, 25 May 2026 23:13:23 +0000
-Message-ID: <521528.closed.1779750803@nixpkgs.nixlore.dev>
-In-Reply-To: <521528@nixpkgs.nixlore.dev>
-References: <521528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
+Date: Tue, 26 May 2026 03:33:41 +0000
+Message-ID: <521460.c4539752248@nixpkgs.nixlore.dev>
+In-Reply-To: <521460@nixpkgs.nixlore.dev>
+References: <521460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521528
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-4539752248
+X-GitHub-Login: duckysocks22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > I used the appimage instead of the source because when trying to package it from source (it's a yarn package) I kept running into issues of hashes being incorrect for a required dependancy, which at least to seem after digging through things seemed to be stemming from the yarn.lock file of the available source code and the dependancy it was fetching, in which it didnt seem that there was anything I personally would've been able to do about it without directly modifying the source code instead of fetching it, which wasn't feasible from what I understood.
+> 
+> Do you still have the logs for that? We only want to use prebuilt binaries if really necessary.
+
+No I do not, however I can give it a crack again tomorrow and get you the issues I was running into!
