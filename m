@@ -1,17 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formats.toml: don't merge with json format
-Date: Tue, 26 May 2026 21:15:42 +0000
-Message-ID: <523802.r4367545808@nixpkgs.nixlore.dev>
-In-Reply-To: <523802@nixpkgs.nixlore.dev>
-References: <523802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-debug-tools: 0.2.13 -> 0.2.18
+Date: Tue, 26 May 2026 21:15:55 +0000
+Message-ID: <523805.c4548953071@nixpkgs.nixlore.dev>
+In-Reply-To: <523805@nixpkgs.nixlore.dev>
+References: <523805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523802#pullrequestreview-4367545808
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523805#issuecomment-4548953071
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff lgtm, thanks @dwoffinden
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Thanks! Could you please merge this?
