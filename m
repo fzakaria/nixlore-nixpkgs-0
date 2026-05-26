@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mplayer: migrate to by-name
-Date: Tue, 26 May 2026 01:02:15 +0000
-Message-ID: <524261.c4538660196@nixpkgs.nixlore.dev>
-In-Reply-To: <524261@nixpkgs.nixlore.dev>
-References: <524261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows: migrate from app-id to client-id
+Date: Tue, 26 May 2026 01:02:51 +0000
+Message-ID: <524265.c4538664662@nixpkgs.nixlore.dev>
+In-Reply-To: <524265@nixpkgs.nixlore.dev>
+References: <524265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524261#issuecomment-4538660196
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524265#issuecomment-4538664662
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by the way, you must disclose LLM usage https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
-not saying you are using an LLM, but your PR description reads like an LLM generated it
+Do we know if the existing repo vars are app IDs or app Client IDs? IIUC, the reason they're switching from `app-id` to `client-id` is to encourage us to use Client IDs instead of app IDs.
