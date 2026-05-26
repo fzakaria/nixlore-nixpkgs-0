@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: move hoogle docPackages into passthru
-Date: Tue, 26 May 2026 16:47:24 +0000
-Message-ID: <524444.c4546396578@nixpkgs.nixlore.dev>
-In-Reply-To: <524444@nixpkgs.nixlore.dev>
-References: <524444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] llama-cpp: Use runtime instruction dispatch for massive speedups
+Date: Tue, 26 May 2026 16:48:42 +0000
+Message-ID: <524150.merged.1779814122@nixpkgs.nixlore.dev>
+In-Reply-To: <524150@nixpkgs.nixlore.dev>
+References: <524150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524444#issuecomment-4546396578
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524150
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it works just fine.
+Merged into release-25.11 as 283ec1093a0e5aabd89aee53200d86aeb5b01401.
