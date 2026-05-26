@@ -1,17 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: only require kvm system features when forceAccel is set
-Date: Tue, 26 May 2026 07:35:37 +0000
-Message-ID: <524345.r4361582873@nixpkgs.nixlore.dev>
-In-Reply-To: <524345@nixpkgs.nixlore.dev>
-References: <524345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-nox: 5.2.0 -> 5.2.1
+Date: Tue, 26 May 2026 07:35:59 +0000
+Message-ID: <524284.c4541668309@nixpkgs.nixlore.dev>
+In-Reply-To: <524284@nixpkgs.nixlore.dev>
+References: <524284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524345#pullrequestreview-4361582873
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524284#issuecomment-4541668309
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-524284-to-release-25.11 origin/release-25.11
+cd .worktree/backport-524284-to-release-25.11
+git switch --create backport-524284-to-release-25.11
+git cherry-pick -x 79d682bd414902b389109b1036a9e4622f036767
+```
