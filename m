@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] putty: 0.83 -> 0.84
-Date: Tue, 26 May 2026 13:12:55 +0000
-Message-ID: <524426.closed.1779801175@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 13:13:00 +0000
+Message-ID: <524426.reopened.1779801180@nixpkgs.nixlore.dev>
 In-Reply-To: <524426@nixpkgs.nixlore.dev>
 References: <524426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
