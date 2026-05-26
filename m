@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rajil" <rajil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracut: 059 -> 111
-Date: Tue, 26 May 2026 13:50:23 +0000
-Message-ID: <512485.merged.1779803423@nixpkgs.nixlore.dev>
-In-Reply-To: <512485@nixpkgs.nixlore.dev>
-References: <512485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.0
+Date: Tue, 26 May 2026 20:26:40 +0000
+Message-ID: <512341.c4548514551@nixpkgs.nixlore.dev>
+In-Reply-To: <512341@nixpkgs.nixlore.dev>
+References: <512341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512485
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512341#issuecomment-4548514551
+X-GitHub-Login: rajil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a942a42f112289eea4021ae8169bfd223287b4cd.
+Is this ready to be merged?
