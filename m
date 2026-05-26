@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fluxcd-operator-mcp: 0.48.0 -> 0.50.0
-Date: Tue, 26 May 2026 01:20:45 +0000
-Message-ID: <524258.c4538778453@nixpkgs.nixlore.dev>
-In-Reply-To: <524258@nixpkgs.nixlore.dev>
-References: <524258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fluxcd: 2.8.7 -> 2.8.8
+Date: Tue, 26 May 2026 01:20:46 +0000
+Message-ID: <524259.c4538778611@nixpkgs.nixlore.dev>
+In-Reply-To: <524259@nixpkgs.nixlore.dev>
+References: <524259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524258#issuecomment-4538778453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524259#issuecomment-4538778611
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: stealthybox is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: stealthybox is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: stealthybox is a maintainer of all touched packages on the release-25.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
