@@ -1,19 +1,17 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] withlang: init at 0.14.4
-Date: Tue, 26 May 2026 10:35:04 +0000
-Message-ID: <524407.patch.ffaed3e4e615@nixpkgs.nixlore.dev>
-In-Reply-To: <524407@nixpkgs.nixlore.dev>
-References: <524407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json where possible
+Date: Tue, 26 May 2026 10:35:33 +0000
+Message-ID: <524404.r4362974305@nixpkgs.nixlore.dev>
+In-Reply-To: <524404@nixpkgs.nixlore.dev>
+References: <524404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524407/commits/ffaed3e4e615229f9ebacae43fa342bdd1839492
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524404#pullrequestreview-4362974305
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
----
-[nixlore: this commit changes 52649 files, too many to show as a patch.]
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ffaed3e4e615229f9ebacae43fa342bdd1839492.patch
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
