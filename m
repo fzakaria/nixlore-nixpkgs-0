@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MBanucu" <MBanucu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librepods: 0.2.0 -> 0.2.5
-Date: Tue, 26 May 2026 19:13:31 +0000
-Message-ID: <524549.patch.4f721a003fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <524549@nixpkgs.nixlore.dev>
-References: <524549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] python3Packages.exfat-raw: init at 0.1.2
+Date: Tue, 26 May 2026 19:14:10 +0000
+Message-ID: <524550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524549/commits/4f721a003fb561d599374d8c638392cb1e3c6ec0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524550
+X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librepods/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
-index 4ac898aff051..180d130f621a 100644
---- a/pkgs/by-name/li/librepods/package.nix
-+++ b/pkgs/by-name/li/librepods/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librepods";
--  version = "0.2.0";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "kavishdevar";
-     repo = "librepods";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nLRbVnm+4jr7yH6e/BsygkC4kOx1PJNy6jU5ioe2c54=";
-+    hash = "sha256-6l1WjwjDbv5e3tDaWo9+XSEjr9ge/hKysIkeUqyiO4U=";
-   };
- 
-   sourceRoot = "source/linux";
+Add [exfat-raw](https://github.com/MBanucu/exfat-raw) v0.1.2 — a pure-Python library for raw block-level reading and writing of exFAT filesystem timestamps (birth time/btime, modification time).
+
+## Checklist
+
+- [x] Package builds: `nix build .#python3Packages.exfat-raw`
+- [x] 16 sandbox-safe tests pass in `checkPhase`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) guidelines
+
+## Notes
+
+- No runtime dependencies beyond the Python stdlib
+- Maintainer: @MBanucu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524550
+base-commit: c941bbb954ab629631f1850c7411a18aeca17693
