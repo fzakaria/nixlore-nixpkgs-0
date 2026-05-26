@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbgate: 6.6.9 -> 7.2.1
-Date: Sat, 09 May 2026 17:03:10 +0000
-Message-ID: <459945.c4413065776@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2026 04:57:53 +0000
+Message-ID: <459945.c4540201177@nixpkgs.nixlore.dev>
 In-Reply-To: <459945@nixpkgs.nixlore.dev>
 References: <459945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459945#issuecomment-4413065776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459945#issuecomment-4540201177
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for dbgate is: Database manager for MySQL, PostgreSQL, SQL Serv
 
 meta.homepage for dbgate is: https://dbgate.org/
 
-meta.changelog for dbgate is: https://github.com/dbgate/dbgate/releases/tag/v7.1.11
+meta.changelog for dbgate is: https://github.com/dbgate/dbgate/releases/tag/v7.1.12
 
 ###### Updates performed
 - Ran passthru.UpdateScript
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/dbgate/dbgate/releases/tag/v7.1.11)
+- [Release on GitHub](https://github.com/dbgate/dbgate/releases/tag/v7.1.12)
 
-- [Compare changes on GitHub](https://github.com/dbgate/dbgate/compare/v6.6.9...v7.1.11)
+- [Compare changes on GitHub](https://github.com/dbgate/dbgate/compare/v6.6.9...v7.1.12)
 
 ###### Impact
 
@@ -37,28 +37,27 @@ meta.changelog for dbgate is: https://github.com/dbgate/dbgate/releases/tag/v7.1
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7.1.11 with grep in /nix/store/480h0vw8lynq70b6wq30arh008wpiyph-dbgate-7.1.11
-- found 7.1.11 in filename of file in /nix/store/480h0vw8lynq70b6wq30arh008wpiyph-dbgate-7.1.11
+- found 7.1.12 with grep in /nix/store/qw5ca7ndawk7x8sn754qrbmcl042ahkl-dbgate-7.1.12
+- found 7.1.12 in filename of file in /nix/store/qw5ca7ndawk7x8sn754qrbmcl042ahkl-dbgate-7.1.12
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-3 total rebuild path(s)
+2 total rebuild path(s)
 
-3 package rebuild(s)
+2 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
 dbgate
-tests.config-nix-unit
 ```
 **Instructions to test this update** (click to expand)
 ---
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/480h0vw8lynq70b6wq30arh008wpiyph-dbgate-7.1.11 \
+nix-store -r /nix/store/qw5ca7ndawk7x8sn754qrbmcl042ahkl-dbgate-7.1.12 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -70,16 +69,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A dbgate https://github.com/r-ryantm/nixpkgs/archive/cc06f9ef07ef245758d995ed8fbd5d0c1e1053c9.tar.gz
+nix-build -A dbgate https://github.com/r-ryantm/nixpkgs/archive/087cadc6b5b99d558ffa398df0d86ecb96ed951d.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/cc06f9ef07ef245758d995ed8fbd5d0c1e1053c9#dbgate
+nix build github:r-ryantm/nixpkgs/087cadc6b5b99d558ffa398df0d86ecb96ed951d#dbgate
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/480h0vw8lynq70b6wq30arh008wpiyph-dbgate-7.1.11
-ls -la /nix/store/480h0vw8lynq70b6wq30arh008wpiyph-dbgate-7.1.11/bin
+ls -la /nix/store/qw5ca7ndawk7x8sn754qrbmcl042ahkl-dbgate-7.1.12
+ls -la /nix/store/qw5ca7ndawk7x8sn754qrbmcl042ahkl-dbgate-7.1.12/bin
 ```
 ---
 
@@ -97,15 +96,14 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `cc06f9ef07ef245758d995ed8fbd5d0c1e1053c9`
+Commit: `087cadc6b5b99d558ffa398df0d86ecb96ed951d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
 - dbgate
-- tests.config-nix-unit
 
 ---
 
