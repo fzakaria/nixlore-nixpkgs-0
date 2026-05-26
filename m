@@ -1,64 +1,51 @@
-From: "Liam Murphy" <liampm32@gmail.com>
+From: "junglerobba" <junglerobba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: 0.3.32 -> 0.3.33
-Date: Tue, 26 May 2026 22:14:46 +0000
-Message-ID: <524608.patch.af26b2500da6@nixpkgs.nixlore.dev>
-In-Reply-To: <524608@nixpkgs.nixlore.dev>
-References: <524608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux-sessionizer: fix hash for v0.6.0 release
+Date: Tue, 26 May 2026 22:20:54 +0000
+Message-ID: <524609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524608/commits/af26b2500da6c199b3eaebfbafe25d7227b430d8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524609
+X-GitHub-Login: junglerobba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes build failures for linbox on aarch64
-(https://hydra.nixos.org/build/327030681,
-https://hydra.nixos.org/build/327030680); see
-https://github.com/OpenMathLib/OpenBLAS/issues/5763.
+The release had to be redone because of issues with outdated cargo-dist not running macos actions on the correct runners, so now the previous hash is no longer valid.
+Sorry for any trouble or failed builds this has caused, in the future I'll check before tagging the release :sweat_smile:
 
-(cherry picked from commit 2ba029a78e1fc8804152a62e4202215264554b6c)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../libraries/science/math/openblas/default.nix      | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 6274578cfcdf..716d330c28e3 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -170,7 +170,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openblas";
--  version = "0.3.32";
-+  version = "0.3.33";
- 
-   outputs = [
-     "out"
-@@ -181,7 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "OpenMathLib";
-     repo = "OpenBLAS";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-D0Wu5Ew72aTqSjj970yOfAwPg1T4Qm6zmpaGlQ/5Q1k=";
-+    hash = "sha256-EArf0K2Gs+w8IRD5wkMOQv79e8yMoTgQfa9kzjXKn3Y=";
-   };
- 
-   patches = [
-@@ -190,13 +190,13 @@ stdenv.mkDerivation (finalAttrs: {
-     # INCLUDEDIR already fixed in upstream HEAD & significant refactor
-     # to config gen so not PRing changes
-     ./cmake-include-fixes.patch
--    # Fix build on LoongArch (error: '_Float16' is not supported on this target)
-+    # This was an attempted fix for the below commit but still leaves some scipy tests failing.
-     (fetchpatch {
--      url = "https://github.com/OpenMathLib/OpenBLAS/commit/7086a1b075ca317e12cfe79d40a32ad342a30496.patch";
--      hash = "sha256-pA3HK2f2MJr/+h/uale7edIYk/KH194EscYFcsujPXY=";
-+      url = "https://github.com/OpenMathLib/OpenBLAS/commit/e3ce4623c299068bbd47c35ee87aab334bac73b1.patch";
-+      revert = true;
-+      hash = "sha256-WrP3RCDk/EbpqVOw9XGLnFI+6/bBGJTIrt2TRYGLVQ4=";
-     })
-     # This commit led to miscompilation of certain ASIMD extensions code paths.
--    # There was an attempted fix in upstream but this still leaves some scipy tests failing.
-     (fetchpatch {
-       url = "https://github.com/OpenMathLib/OpenBLAS/commit/3f6e928d34aca977bd5d4191e6d2c2338a342.patch";
-       revert = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/524609
+base-commit: 52a588eb5bf3d11f05a16a97db563f89846dccde
