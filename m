@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json where possible
-Date: Tue, 26 May 2026 10:35:33 +0000
-Message-ID: <524404.r4362974305@nixpkgs.nixlore.dev>
-In-Reply-To: <524404@nixpkgs.nixlore.dev>
-References: <524404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owners: Add @tfc to nixos test driver modules folder
+Date: Tue, 26 May 2026 10:38:10 +0000
+Message-ID: <524366.merged.1779791890@nixpkgs.nixlore.dev>
+In-Reply-To: <524366@nixpkgs.nixlore.dev>
+References: <524366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524404#pullrequestreview-4362974305
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524366
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as 8d10ccfc5381d4129e7730b5bfbe67709f06777e.
