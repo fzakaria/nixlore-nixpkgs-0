@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scx.cscheds: move env variable into env for structuredAttrs
-Date: Tue, 26 May 2026 10:07:50 +0000
-Message-ID: <524091.c4543201205@nixpkgs.nixlore.dev>
-In-Reply-To: <524091@nixpkgs.nixlore.dev>
-References: <524091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] gonic: 0.20.1 -> 0.21.0
+Date: Tue, 26 May 2026 10:08:45 +0000
+Message-ID: <524362.c4543210234@nixpkgs.nixlore.dev>
+In-Reply-To: <524362@nixpkgs.nixlore.dev>
+References: <524362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524091#issuecomment-4543201205
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524362#issuecomment-4543210234
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that the 0 rebuild might has given the wrong signal about the pr. I thought that vet would have caught something like this, but it seems that I am wrong. 
-
-I sorry about this :pensive:
+@mweinelt Could you please merge this as well? Mergebot doesn't like the docs changes. Thank you!
