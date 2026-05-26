@@ -1,42 +1,53 @@
-From: "Felix Leitz" <felix.leitz@active-group.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sieve-editor-gui: Pin nodejs to nodejs22
-Date: Tue, 26 May 2026 14:19:02 +0000
-Message-ID: <524458.patch.b2eada3a0529@nixpkgs.nixlore.dev>
-In-Reply-To: <524458@nixpkgs.nixlore.dev>
-References: <524458@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/5]_ocamlPackages.uring:_2.7.0_=E2=86=92_2.15.0;_ocamlP?= =?utf-8?q?ackages.eio:_1.3_=E2=86=92_1.4?=
+Date: Tue, 26 May 2026 14:22:38 +0000
+Message-ID: <524459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524458/commits/b2eada3a0529a5b2d73a76e3218bd9785fe1790a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524459
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gergő Gutyina <gutyina.gergo.2@gmail.com>
-(cherry picked from commit 2b76436a65d29a2708e1de20c1e3e41339555fdf)
----
- pkgs/by-name/si/sieve-editor-gui/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+https://github.com/ocaml/opam-repository/pull/29954
+## Things done
 
-diff --git a/pkgs/by-name/si/sieve-editor-gui/package.nix b/pkgs/by-name/si/sieve-editor-gui/package.nix
-index 0ae4fdf4b224..248ffd1f2968 100644
---- a/pkgs/by-name/si/sieve-editor-gui/package.nix
-+++ b/pkgs/by-name/si/sieve-editor-gui/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  nodejs_22,
-   buildNpmPackage,
-   fetchFromGitHub,
-   electron,
-@@ -32,6 +33,9 @@ buildNpmPackage {
-   pname = "sieve-editor-gui";
-   version = "0.6.1-unstable-2025-03-12";
- 
-+  # npm dependency install fails with nodejs_24: https://github.com/NixOS/nixpkgs/issues/474535
-+  nodejs = nodejs_22;
-+
-   src = fetchFromGitHub {
-     owner = "thsmi";
-     repo = "sieve";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524459
+base-commit: 29a3e341634615ff16f700e9a1fdbc9c42f0198c
