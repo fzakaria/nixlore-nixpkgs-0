@@ -1,15 +1,15 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] libffi_3_3: fix `gcc-15` build
-Date: Tue, 26 May 2026 20:40:01 +0000
-Message-ID: <524468.c4548619440@nixpkgs.nixlore.dev>
-In-Reply-To: <524468@nixpkgs.nixlore.dev>
-References: <524468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 9.7.1 -> 9.8.0
+Date: Tue, 26 May 2026 20:41:34 +0000
+Message-ID: <524545.merged.1779828094@nixpkgs.nixlore.dev>
+In-Reply-To: <524545@nixpkgs.nixlore.dev>
+References: <524545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524468#issuecomment-4548619440
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524545
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8e620f71e5c2ff85d824108633dd1fccb7702304.
