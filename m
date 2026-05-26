@@ -1,45 +1,33 @@
-From: "yaya" <github@uwu.is>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 18.11.3 -> 19.0.0
-Date: Tue, 26 May 2026 10:58:57 +0000
-Message-ID: <524411.patch.8e0a307eaaab@nixpkgs.nixlore.dev>
-In-Reply-To: <524411@nixpkgs.nixlore.dev>
-References: <524411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.black-metal-theme-neovim: init at 2.0
+Date: Tue, 26 May 2026 10:59:51 +0000
+Message-ID: <524398.c4543698686@nixpkgs.nixlore.dev>
+In-Reply-To: <524398@nixpkgs.nixlore.dev>
+References: <524398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524411/commits/8e0a307eaaabd5513987b4e424f24f299ad87220
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524398#issuecomment-4543698686
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/gitlab-org/gitlab-runner/-/compare/v18.11.3...v19.0.0
+> ```nix
+> Link to currently reviewing PR:
+> https://github.com/NixOS/nixpkgs/pull/524398
+> --------- Report for 'x86_64-linux' ---------
+> 1 package built:
+> vimPlugins.black-metal-theme-neovim
+> 
+> Logs can be found under:
+> /home/santosh/.cache/nixpkgs-review/pr-524398-5/logs
+> 
+> error: build log of '/nix/store/4qpanz9fr0lrdgayvx843xxm2xhxqyc4-vimplugin-black-metal-theme-neovim-2.0.drv^*' is not available
+> $ /nix/store/23zk8sgzamrbmj1fday15szf7f2279s8-nix-2.34.7/bin/nix-shell --argstr local-system x86_64-linux --argstr nixpkgs-path /home/santosh/.cache/nixpkgs-review/pr-524398-5/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-41663-409668726/tmpa2zyjhhr.nix --argstr attrs-path /home/santosh/.cache/nixpkgs-review/pr-524398-5/attrs.nix --nix-path 'nixpkgs=/home/santosh/.cache/nixpkgs-review/pr-524398-5/nixpkgs nixpkgs-overlays=/tmp/nix-shell-41663-409668726/tmpgwu78w18' /nix/store/i4jp9xx4xdfi3hvg18lab14jf4z8ssh2-nixpkgs-review-3.8.0/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix
+> ```
+> 
+> I got such error message and the there where no logs in `/home/santosh/.cache/nixpkgs-review/pr-524398-5/logs`
+> 
+> Though the plugins worked on my machine while using overlay in my config
 
-Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/v19.0.0/CHANGELOG.md
----
- pkgs/by-name/gi/gitlab-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
-index 3fd603a4ce6e..9dba84a426c7 100644
---- a/pkgs/by-name/gi/gitlab-runner/package.nix
-+++ b/pkgs/by-name/gi/gitlab-runner/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gitlab-runner";
--  version = "18.11.3";
-+  version = "19.0.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/QMmBDZz6nWmc9hODS3yVe9iyNERbebGysZ1Z4B5Gw8=";
-+    hash = "sha256-uScTzj4pSRtSFCMxoOR5KqipCbPknwnydPYG6xU5dOo=";
-   };
- 
--  vendorHash = "sha256-xEvvYAVIwHwQDd38P2i6GcgFqf8FPnflWh5IEqmWQdE=";
-+  vendorHash = "sha256-QqqTkIgR9ca1dYQ32SG7C+SpEIA07Hlf8x3lVhZ5vRQ=";
- 
-   # For patchShebangs
-   buildInputs = [ bash ];
+Yeah that sometimes happens with nixpkgs-review, you can ignore it. The main part is `1 package built:`, if it is green - everything is good
