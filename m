@@ -1,15 +1,15 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
-Date: Tue, 26 May 2026 18:38:35 +0000
-Message-ID: <524173.c4547465667@nixpkgs.nixlore.dev>
-In-Reply-To: <524173@nixpkgs.nixlore.dev>
-References: <524173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghost-complete: 0.9.1 -> 0.16.0
+Date: Tue, 26 May 2026 18:43:20 +0000
+Message-ID: <524333.c4547505406@nixpkgs.nixlore.dev>
+In-Reply-To: <524333@nixpkgs.nixlore.dev>
+References: <524333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#issuecomment-4547465667
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524333#issuecomment-4547505406
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And this is with a nix build on ampere right? Could you copy /proc/cpuinfo on the failing machine?
+We must remove the linker settings here https://github.com/StanMarek/ghost-complete/blob/master/.cargo/config.toml#L22
