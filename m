@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-public-api: 0.51.0 -> 0.52.0
-Date: Tue, 26 May 2026 06:30:48 +0000
-Message-ID: <524156.c4541147755@nixpkgs.nixlore.dev>
-In-Reply-To: <524156@nixpkgs.nixlore.dev>
-References: <524156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-c: 0.10.19 -> 0.10.22
+Date: Tue, 26 May 2026 06:30:51 +0000
+Message-ID: <524167.c4541148335@nixpkgs.nixlore.dev>
+In-Reply-To: <524167@nixpkgs.nixlore.dev>
+References: <524167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524156#issuecomment-4541147755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524167#issuecomment-4541148335
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,10 +20,10 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the staging branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
