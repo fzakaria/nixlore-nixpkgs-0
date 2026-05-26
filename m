@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook: 26.4.13 -> 26.5.22
-Date: Tue, 26 May 2026 23:16:30 +0000
-Message-ID: <524573.c4549821228@nixpkgs.nixlore.dev>
-In-Reply-To: <524573@nixpkgs.nixlore.dev>
-References: <524573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 26.4.13 -> 26.5.22
+Date: Tue, 26 May 2026 23:16:32 +0000
+Message-ID: <524574.c4549821308@nixpkgs.nixlore.dev>
+In-Reply-To: <524574@nixpkgs.nixlore.dev>
+References: <524574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524573#issuecomment-4549821228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524574#issuecomment-4549821308
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
