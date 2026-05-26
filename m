@@ -1,42 +1,31 @@
 From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitlab-runner: 18.11.2 -> 18.11.3
-Date: Tue, 26 May 2026 12:56:47 +0000
-Message-ID: <524433.patch.d0444f46f98c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitlab-runner: add `meta.changelog`
+Date: Tue, 26 May 2026 12:56:48 +0000
+Message-ID: <524433.patch.68a93745d362@nixpkgs.nixlore.dev>
 In-Reply-To: <524433@nixpkgs.nixlore.dev>
 References: <524433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524433/commits/d0444f46f98c569886649c2dfb9fb8e358d5d068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524433/commits/68a93745d3626a6bd6d3aaccdc28cda04a0d918d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/v18.11.3/CHANGELOG.md
-- Diff: https://gitlab.com/gitlab-org/gitlab-runner/-/compare/v18.11.2...v18.11.3
-
-(cherry picked from commit 0050e4fdae9809712da1c4396485df74ec598ded)
+(cherry picked from commit 1309675d1cc66a07f61da62e3925db5e511566c5)
 ---
- pkgs/by-name/gi/gitlab-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/gitlab-runner/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
-index da2c49252ccf..0e5e6e72474f 100644
+index 0e5e6e72474f..3fd603a4ce6e 100644
 --- a/pkgs/by-name/gi/gitlab-runner/package.nix
 +++ b/pkgs/by-name/gi/gitlab-runner/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gitlab-runner";
--  version = "18.11.2";
-+  version = "18.11.3";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TWpIu6LxFX5ssijlYQA/dmAiPrB0nrHtlS2MWEk6C30=";
-+    hash = "sha256-/QMmBDZz6nWmc9hODS3yVe9iyNERbebGysZ1Z4B5Gw8=";
-   };
- 
-   vendorHash = "sha256-xEvvYAVIwHwQDd38P2i6GcgFqf8FPnflWh5IEqmWQdE=";
+@@ -123,6 +123,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     description = "GitLab Runner the continuous integration executor of GitLab";
+     homepage = "https://docs.gitlab.com/runner";
++    changelog = "https://gitlab.com/gitlab-org/gitlab-runner/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     mainProgram = "gitlab-runner";
+     maintainers = with lib.maintainers; [ zimbatm ];
