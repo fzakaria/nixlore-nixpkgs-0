@@ -1,38 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/92] vimPlugins.vimshell: override license to mit
-Date: Tue, 26 May 2026 16:16:55 +0000
-Message-ID: <524501.patch.fd9e0e2a1432@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/92] vimPlugins.vissort-vim: override license to vim
+Date: Tue, 26 May 2026 16:16:56 +0000
+Message-ID: <524501.patch.6723eb42c303@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/fd9e0e2a1432ec5e5c09365f528ea134064fd256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/6723eb42c3039920a09f568fce4dd25d92f096ac
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b40d5becf056813cfe43a9ccb343be258e333a3)
+(cherry picked from commit f309ce458824ee279707dbf275ae74c9b17351cb)
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 4a754f14da95..276c405486f6 100644
+index 276c405486f6..d825bcdba74a 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5934,9 +5934,12 @@ assertNoAdditions {
+@@ -5966,6 +5966,12 @@ assertNoAdditions {
      };
    });
  
--  vimshell-vim = super.vimshell-vim.overrideAttrs {
-+  vimshell-vim = super.vimshell-vim.overrideAttrs (old: {
-     dependencies = [ self.vimproc-vim ];
--  };
++  vissort-vim = super.vissort-vim.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.mit;
++      license = lib.licenses.vim;
 +    };
 +  });
- 
-   vimtex = super.vimtex.overrideAttrs {
-     checkInputs = with self; [
++
+   vs-tasks-nvim = super.vs-tasks-nvim.overrideAttrs {
+     checkInputs = [
+       # Optional telescope integration
