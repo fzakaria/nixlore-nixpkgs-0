@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-google-genai: 4.2.2 -> 4.2.3
-Date: Tue, 26 May 2026 10:14:47 +0000
-Message-ID: <524358.r4362811579@nixpkgs.nixlore.dev>
-In-Reply-To: <524358@nixpkgs.nixlore.dev>
-References: <524358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zipline: 4.6.0 -> 4.6.1
+Date: Tue, 26 May 2026 10:17:35 +0000
+Message-ID: <524255.merged.1779790655@nixpkgs.nixlore.dev>
+In-Reply-To: <524255@nixpkgs.nixlore.dev>
+References: <524255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524358#pullrequestreview-4362811579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524255
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into release-26.05 as cb6554026c659a966014b7f7f34ad07e2bc52e2d.
