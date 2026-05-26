@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sage: 10.7 -> 10.9
-Date: Tue, 26 May 2026 13:49:41 +0000
-Message-ID: <524260.reopened.1779803381@nixpkgs.nixlore.dev>
-In-Reply-To: <524260@nixpkgs.nixlore.dev>
-References: <524260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egctl: 1.7.3 -> 1.8.0
+Date: Tue, 26 May 2026 13:49:49 +0000
+Message-ID: <524428.c4544664601@nixpkgs.nixlore.dev>
+In-Reply-To: <524428@nixpkgs.nixlore.dev>
+References: <524428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524260
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524428#issuecomment-4544664601
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
