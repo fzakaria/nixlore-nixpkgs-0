@@ -1,63 +1,93 @@
-From: "Christoffer Lundell" <christofferlundell@protonmail.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddcutil: 2.2.6 -> 2.2.7
-Date: Tue, 26 May 2026 19:15:39 +0000
-Message-ID: <524552.patch.df864ac3316c@nixpkgs.nixlore.dev>
-In-Reply-To: <524552@nixpkgs.nixlore.dev>
-References: <524552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprmoncfg: init at 1.7.0
+Date: Tue, 26 May 2026 19:18:49 +0000
+Message-ID: <524473.c4547797076@nixpkgs.nixlore.dev>
+In-Reply-To: <524473@nixpkgs.nixlore.dev>
+References: <524473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524552/commits/df864ac3316c05b854071536750b5eeaf76f067e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524473#issuecomment-4547797076
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add acl and dbus to buildInputs as required by upstream configure script.
+## `nixpkgs-review` result
 
-(cherry picked from commit ccf5b48c1f1f4c74033b3af9a4949cb4b73bbae4)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524473`
+Commit: [`8e8b3841097fdb39da7eb96b5a38ea1a9425ae9d`](https://github.com/NixOS/nixpkgs/commit/8e8b3841097fdb39da7eb96b5a38ea1a9425ae9d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e8b3841097fdb39da7eb96b5a38ea1a9425ae9d..pull/524473/head))
+Merge: [`a79903fde90ace21fac98516f1c2f10234e6bee6`](https://github.com/NixOS/nixpkgs/commit/a79903fde90ace21fac98516f1c2f10234e6bee6)
+
+Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/26469604064
+
 ---
- pkgs/by-name/dd/ddcutil/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/dd/ddcutil/package.nix b/pkgs/by-name/dd/ddcutil/package.nix
-index 36dfaaef23f3..ee07d11f47ea 100644
---- a/pkgs/by-name/dd/ddcutil/package.nix
-+++ b/pkgs/by-name/dd/ddcutil/package.nix
-@@ -12,15 +12,17 @@
-   libdrm,
-   libxrandr,
-   libxext,
-+  acl,
-+  dbus,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ddcutil";
--  version = "2.2.6";
-+  version = "2.2.7";
- 
-   src = fetchurl {
-     url = "https://www.ddcutil.com/tarballs/ddcutil-${finalAttrs.version}.tar.gz";
--    hash = "sha256-5LaRkcC0UK6iOjSlks88WPAn/hRiAgF5BwzJLV7K7Yg=";
-+    hash = "sha256-GaxmBM8Rd7pWZm+KaCWB5x6Jc70Gx8jc8DNnTkqqpkg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,14 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    acl
-+    dbus
-     glib
-     jansson
-     libdrm
-     libgudev
-     libusb1
--    udev
-     libxext
-     libxrandr
-+    udev
-   ];
- 
-   enableParallelBuilding = true;
+  :x: 1 package failed to build:
+
+- hyprmoncfg
+
+---
+
+hyprmoncfg
+<pre>Building subPackage ./internal/apply
+Building subPackage ./internal/buildinfo
+Building subPackage ./internal/config
+Building subPackage ./internal/daemon
+Building subPackage ./internal/hypr
+Building subPackage ./internal/lid
+Building subPackage ./internal/profile
+Building subPackage ./internal/tui
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+ok  	github.com/crmne/hyprmoncfg/internal/apply	0.211s
+ok  	github.com/crmne/hyprmoncfg/internal/config	0.020s
+ok  	github.com/crmne/hyprmoncfg/internal/daemon	0.036s
+--- FAIL: TestMonitorsDiscoversInstanceWhenEnvMissing (0.00s)
+    client_test.go:103: Monitors returned error: failed to query Hyprland instances: fork/exec /tmp/TestMonitorsDiscoversInstanceWhenEnvMissing1858822656/001/hyprctl: no such file or directory
+--- FAIL: TestSocket2PathDiscoversInstanceWhenEnvMissing (0.00s)
+    client_test.go:144: socket2Path returned error: failed to query Hyprland instances: fork/exec /tmp/TestSocket2PathDiscoversInstanceWhenEnvMissing443789793/001/hyprctl: no such file or directory
+FAIL
+FAIL	github.com/crmne/hyprmoncfg/internal/hypr	0.005s
+FAIL</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- hyprmoncfg
+
+---
+
+hyprmoncfg
+<pre>Building subPackage ./internal/apply
+Building subPackage ./internal/buildinfo
+Building subPackage ./internal/config
+Building subPackage ./internal/daemon
+Building subPackage ./internal/hypr
+Building subPackage ./internal/lid
+Building subPackage ./internal/profile
+Building subPackage ./internal/tui
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+ok  	github.com/crmne/hyprmoncfg/internal/apply	0.194s
+ok  	github.com/crmne/hyprmoncfg/internal/config	0.011s
+ok  	github.com/crmne/hyprmoncfg/internal/daemon	0.031s
+--- FAIL: TestMonitorsDiscoversInstanceWhenEnvMissing (0.00s)
+    client_test.go:103: Monitors returned error: failed to query Hyprland instances: fork/exec /tmp/TestMonitorsDiscoversInstanceWhenEnvMissing1739853072/001/hyprctl: no such file or directory
+--- FAIL: TestSocket2PathDiscoversInstanceWhenEnvMissing (0.00s)
+    client_test.go:144: socket2Path returned error: failed to query Hyprland instances: fork/exec /tmp/TestSocket2PathDiscoversInstanceWhenEnvMissing3430805420/001/hyprctl: no such file or directory
+FAIL
+FAIL	github.com/crmne/hyprmoncfg/internal/hypr	0.004s
+FAIL</pre>
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
