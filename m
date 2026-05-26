@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shogihome: 1.27.2 -> 1.27.3
-Date: Tue, 26 May 2026 03:04:04 +0000
-Message-ID: <524288.patch.086e5644a003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogihome: 1.27.2 -> 1.27.3
+Date: Tue, 26 May 2026 03:08:32 +0000
+Message-ID: <524288.r4360165803@nixpkgs.nixlore.dev>
 In-Reply-To: <524288@nixpkgs.nixlore.dev>
 References: <524288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524288/commits/086e5644a0035e212b7bb59f096bcf7722d1b455
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524288#pullrequestreview-4360165803
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shogihome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
-index e7db98e5c729..686c84ed90c3 100644
---- a/pkgs/by-name/sh/shogihome/package.nix
-+++ b/pkgs/by-name/sh/shogihome/package.nix
-@@ -22,16 +22,16 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "shogihome";
--  version = "1.27.2";
-+  version = "1.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "sunfish-shogi";
-     repo = "shogihome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VaHIDhTYcGT4J7ken/Cz0QwSlL42RMcP4lqFR4P7/SM=";
-+    hash = "sha256-25Iu/bKUCotJdQESxPPOiYehwn+D3RYnZiJfMWJ4cn0=";
-   };
- 
--  npmDepsHash = "sha256-2NeiCpcX1j7z+PtIF3euQamVTa+6G4SEHPGk8IVC1Dw=";
-+  npmDepsHash = "sha256-gWI21dPha7yX367r50U3C9wpX5/6oBzHGJNtFmG/GQ8=";
- 
-   postPatch = ''
-     substituteInPlace package.json \
+LGTM
+```console
+> /nix/store/bf1akjh8fhmsvbb5g12116apx4677v9b-shogihome-1.27.3/bin/shogihome
+[2026-05-26T12:07:23.292] [INFO] app - start main process: linux /nix/store/s8kk4glbxqb6ixgxlkxlsv81hrqd3yxy-electron-unwrapped-40.10.0/libexec/electron/electron 167179
+[2026-05-26T12:07:23.294] [INFO] app - app: electron-shogi 1.27.3
+[2026-05-26T12:07:23.294] [INFO] app - process argv: /nix/store/s8kk4glbxqb6ixgxlkxlsv81hrqd3yxy-electron-unwrapped-40.10.0/libexec/electron/electron /nix/store/bf1akjh8fhmsvbb5g12116apx4677v9b-shogihome-1.27.3/share/lib/shogihome/resources/app.asar --ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --inherit-argv0
+[2026-05-26T12:07:23.586] [INFO] app - on will-finish-launching
+[2026-05-26T12:07:23.623] [INFO] app - create BrowserWindow
+[2026-05-26T12:07:23.721] [INFO] app - load app URL
+```
+https://github.com/user-attachments/assets/2397fb49-b6da-449d-b918-4de60fc452e3
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
