@@ -1,36 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/92] vimPlugins.hoon-vim: override license to publicDomain
-Date: Tue, 26 May 2026 16:15:56 +0000
-Message-ID: <524501.patch.d53d306c0a9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/92] vimPlugins.incsearch-easymotion-vim: override license to mit
+Date: Tue, 26 May 2026 16:15:57 +0000
+Message-ID: <524501.patch.a34b19c925ec@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/d53d306c0a9fd150caf5cbad556b556f47ebb3df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/a34b19c925ec1a1aa47044f8bf24383256503599
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8104ddb8e8a269e2b0e37cbcabd4ef7f5e48d100)
+(cherry picked from commit 386031652e203000ba6a171ff10dcdef0441ee2f)
 ---
  pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index b30eefb82835..d8f2564eb20c 100644
+index d8f2564eb20c..ab3d7bf6e587 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1801,6 +1801,12 @@ assertNoAdditions {
-     ];
-   };
+@@ -1868,6 +1868,12 @@ assertNoAdditions {
+     };
+   });
  
-+  hoon-vim = super.hoon-vim.overrideAttrs (old: {
++  incsearch-easymotion-vim = super.incsearch-easymotion-vim.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.publicDomain;
++      license = lib.licenses.mit;
 +    };
 +  });
 +
-   hop-nvim = super.hop-nvim.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.bsd3;
+   indent-blankline-nvim = super.indent-blankline-nvim.overrideAttrs {
+     # Meta file
+     nvimSkipModules = "ibl.config.types";
