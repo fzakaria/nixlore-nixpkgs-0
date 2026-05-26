@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.249.0 -> 1.250.0
-Date: Tue, 26 May 2026 15:49:44 +0000
-Message-ID: <523405.merged.1779810584@nixpkgs.nixlore.dev>
-In-Reply-To: <523405@nixpkgs.nixlore.dev>
-References: <523405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viceroy: 0.16.5 -> 0.18.0
+Date: Tue, 26 May 2026 15:59:31 +0000
+Message-ID: <523155.r4365354578@nixpkgs.nixlore.dev>
+In-Reply-To: <523155@nixpkgs.nixlore.dev>
+References: <523155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523405
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523155#pullrequestreview-4365354578
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bca564b7ccba404975b9a90827af9d3e7ee8ab67.
+Approved.
+
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
