@@ -1,35 +1,65 @@
 From: "Ryan Fanchiotti" <ryan@rur.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ryanfanchiotti
-Date: Tue, 26 May 2026 22:33:45 +0000
-Message-ID: <524615.patch.91a524f02eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yarpgen: init at 0-unstable-2025-08-12
+Date: Tue, 26 May 2026 22:33:46 +0000
+Message-ID: <524615.patch.78c0d3ca4e97@nixpkgs.nixlore.dev>
 In-Reply-To: <524615@nixpkgs.nixlore.dev>
 References: <524615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524615/commits/91a524f02eba88d5023f363cebb1a8e18794f33f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524615/commits/78c0d3ca4e979e6e88d66dbb3926022262a21619
 X-GitHub-Login: ryanfanchiotti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ya/yarpgen/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yarpgen/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 065c165477ee..942f50d01911 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24140,6 +24140,12 @@
-     name = "Ryan Eschinger";
-     keys = [ { fingerprint = "E4F4 1EAB BF0F C785 06D8  62EF EF68 CF41 D42A 593D"; } ];
-   };
-+  ryanfanchiotti = {
-+    email = "ryan@rur.com";
-+    github = "ryanfanchiotti";
-+    githubId = 112440089;
-+    name = "Ryan Fanchiotti";
+diff --git a/pkgs/by-name/ya/yarpgen/package.nix b/pkgs/by-name/ya/yarpgen/package.nix
+new file mode 100644
+index 000000000000..3803aaf214c9
+--- /dev/null
++++ b/pkgs/by-name/ya/yarpgen/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "yarpgen";
++  version = "0-unstable-2025-08-12";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "intel";
++    repo = "yarpgen";
++    rev = "e0f63b6580cc9f1c50d18928a4273106dc3a6c41";
++    hash = "sha256-Y0TH2qiczrNQIZeEsFLzbUPptdwVGZ8NXcniY7LlVoU=";
 +  };
-   ryangibb = {
-     email = "ryan@freumh.org";
-     github = "ryangibb";
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp yarpgen $out/bin
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Random program generator that produces correct runnable C/C++ and DPC++ programs";
++    homepage = "https://github.com/intel/yarpgen";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ryanfanchiotti ];
++  };
++})
