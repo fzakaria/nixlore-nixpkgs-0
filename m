@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph-csi: 3.16.2 -> 3.17.0
-Date: Tue, 26 May 2026 16:09:33 +0000
-Message-ID: <524497.patch.b8da7d683864@nixpkgs.nixlore.dev>
-In-Reply-To: <524497@nixpkgs.nixlore.dev>
-References: <524497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.39.19 -> 4.39.20
+Date: Tue, 26 May 2026 16:11:37 +0000
+Message-ID: <524462.c4546029097@nixpkgs.nixlore.dev>
+In-Reply-To: <524462@nixpkgs.nixlore.dev>
+References: <524462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524497/commits/b8da7d68386468a669cb02e138b1c98088e68551
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524462#issuecomment-4546029097
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/ceph-csi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the PR!
 
-diff --git a/pkgs/by-name/ce/ceph-csi/package.nix b/pkgs/by-name/ce/ceph-csi/package.nix
-index 41a1bf48b1f0..21ffbcd0dcab 100644
---- a/pkgs/by-name/ce/ceph-csi/package.nix
-+++ b/pkgs/by-name/ce/ceph-csi/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ceph-csi";
--  version = "3.16.2";
-+  version = "3.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "ceph";
-     repo = "ceph-csi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jdBBRSkmNgwYzNUDY9Aarp0HNHsUcSNkZD+Fvv8drHQ=";
-+    hash = "sha256-P3JBfInv7o3ecLHq1D6I+rL0LUaaMsmP2uiRRoBIVMc=";
-   };
- 
-   preConfigure = ''
+> I have no idea what is causing the darwin build failures, but FWIW they are already happening on Hydra: https://hydra.nixos.org/build/330331636
+
+Yeah, that's weird.
+There's a lot of `(node:15703) Warning: File descriptor 32 [open/closed] [...]` in the logs and an `Assertion failed: (errno == EINTR), function uv__io_poll, file kqueue.c, line 279.`
+These are different from the previous darwin fails that were happening a while ago (#452392).
+
+Not sure what is the cause, but seems like it broke when nothing changed in the authelia files, so probably something unrelated.
+And since this contains security fixes, I am on the side of merging this quickly.
