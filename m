@@ -1,70 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] filezilla: 3.69.6 -> 3.70.5
-Date: Tue, 26 May 2026 21:36:23 +0000
-Message-ID: <524601.patch.efa023cfd7da@nixpkgs.nixlore.dev>
-In-Reply-To: <524601@nixpkgs.nixlore.dev>
-References: <524601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] bird2: 2.18.1 -> 2.19.0; bird3: 3.2.1 -> 3.3.0
+Date: Tue, 26 May 2026 21:37:18 +0000
+Message-ID: <524569.merged.1779831438@nixpkgs.nixlore.dev>
+In-Reply-To: <524569@nixpkgs.nixlore.dev>
+References: <524569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524601/commits/efa023cfd7da281309475537d10a268f1b08191a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filezilla/package.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/fi/filezilla/package.nix b/pkgs/by-name/fi/filezilla/package.nix
-index b83886dcdbab..cdac22ff13a1 100644
---- a/pkgs/by-name/fi/filezilla/package.nix
-+++ b/pkgs/by-name/fi/filezilla/package.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
-   stdenv,
--  fetchsvn,
-+  fetchurl,
-   autoreconfHook,
-   dbus,
-+  fzssh,
-   gettext,
-   gnutls,
-   libfilezilla,
-@@ -20,14 +21,15 @@
-   xdg-utils,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "filezilla";
--  version = "3.69.6";
-+  version = "3.70.5";
- 
--  src = fetchsvn {
--    url = "https://svn.filezilla-project.org/svn/FileZilla3/trunk";
--    rev = "11365";
--    hash = "sha256-KJI+UxKiwmZfVG0CiS3lDnjz+YNjTy7IoTcOmlGkluk=";
-+  src = fetchurl {
-+    # Upstream download link was made unstable on purpose
-+    # See https://trac.filezilla-project.org/ticket/13186
-+    url = "https://sources.archlinux.org/other/filezilla/filezilla-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-d8FsJfsdlNUSlLAe/SDT5cwRmESFfktDmCrKa4mO5dY=";
-   };
- 
-   configureFlags = [
-@@ -44,6 +46,7 @@ stdenv.mkDerivation {
-   buildInputs = [
-     boost
-     dbus
-+    fzssh
-     gettext
-     gnutls
-     libfilezilla
-@@ -75,4 +78,4 @@ stdenv.mkDerivation {
-       pSub
-     ];
-   };
--}
-+})
+Merged into release-26.05 as 959041ceb1555e2945b77769616c0ec5a0248dfd.
