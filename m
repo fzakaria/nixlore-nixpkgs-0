@@ -1,15 +1,15 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix tmpfiles errors when mount is noatime
-Date: Tue, 26 May 2026 19:48:46 +0000
-Message-ID: <523026.c4548082220@nixpkgs.nixlore.dev>
-In-Reply-To: <523026@nixpkgs.nixlore.dev>
-References: <523026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmtime: 44.0.1 -> 45.0.0
+Date: Tue, 26 May 2026 20:00:40 +0000
+Message-ID: <522774.c4548236469@nixpkgs.nixlore.dev>
+In-Reply-To: <522774@nixpkgs.nixlore.dev>
+References: <522774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523026#issuecomment-4548082220
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774#issuecomment-4548236469
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I though it was implied, but I'm happy I misinterpreted the policy because I was concerned about the burden it added for security reviews.
+I opened https://github.com/ggreif/nixpkgs/pull/7 to fix a couple of now-failing mypy checks
