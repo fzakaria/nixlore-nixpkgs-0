@@ -1,29 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcv: 0.3.2 -> 0.4.0
-Date: Tue, 26 May 2026 17:00:58 +0000
-Message-ID: <523904.c4546558690@nixpkgs.nixlore.dev>
-In-Reply-To: <523904@nixpkgs.nixlore.dev>
-References: <523904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: don't accidentally package electron-dist into .asar file
+Date: Tue, 26 May 2026 17:05:03 +0000
+Message-ID: <523841.rc3305517943@nixpkgs.nixlore.dev>
+In-Reply-To: <523841.rc3305370097@nixpkgs.nixlore.dev>
+References: <523841@nixpkgs.nixlore.dev> <523841.rc3305370097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523904#issuecomment-4546558690
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523841#discussion_r3305517943
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FelixLusseau wants to merge this PR.
+> diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+> @@ -67,17 +66,12 @@ buildNpmPackage (finalAttrs: {
+>  
+>      cp -r ${electron.dist} electron-dist
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: FelixLusseau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: FelixLusseau is a maintainer of all touched packages on the master branch.
+Those packages don't need this new workaround, they just had a leftover workaround.
+You can see that the commit messages are different.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+At this point I only use the mktemp solution for packages that actually need it.
