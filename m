@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.uring:_2.7.0_=E2=86=92_2.15.0;_oc?= =?utf-8?q?amlPackages.eio:_1.3_=E2=86=92_1.4?=
-Date: Tue, 26 May 2026 20:02:19 +0000
-Message-ID: <524459.c4548258649@nixpkgs.nixlore.dev>
-In-Reply-To: <524459@nixpkgs.nixlore.dev>
-References: <524459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.26.0 -> 1.27.0
+Date: Tue, 26 May 2026 20:07:50 +0000
+Message-ID: <524542.merged.1779826070@nixpkgs.nixlore.dev>
+In-Reply-To: <524542@nixpkgs.nixlore.dev>
+References: <524542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524459#issuecomment-4548258649
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524542
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `eio_linux`, doesn’t it?
+Merged into master as 28fa923af4a57aa6b7c161b01e154b74cc4b5927.
