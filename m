@@ -1,17 +1,17 @@
-From: "stealthybox" <stealthybox@users.noreply.github.com>
+From: "BohdanTkachenko" <BohdanTkachenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] fluxcd: 2.8.7 -> 2.8.8
-Date: Tue, 26 May 2026 00:38:35 +0000
-Message-ID: <524259.r4359490686@nixpkgs.nixlore.dev>
-In-Reply-To: <524259@nixpkgs.nixlore.dev>
-References: <524259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
+Date: Tue, 26 May 2026 00:38:51 +0000
+Message-ID: <524225.c4538512531@nixpkgs.nixlore.dev>
+In-Reply-To: <524225@nixpkgs.nixlore.dev>
+References: <524225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524259#pullrequestreview-4359490686
-X-GitHub-Login: stealthybox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#issuecomment-4538512531
+X-GitHub-Login: BohdanTkachenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please remove the `.antigravity` folder. Are you using Gemini for this contribution?
 
-Reviewed-by: stealthybox <stealthybox@users.noreply.github.com>
+Yep (added to commit description), sorry I did not meant to send it for review just yet. I was going to create a draft and go through that myself before making it public.
