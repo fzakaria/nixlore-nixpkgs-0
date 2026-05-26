@@ -1,50 +1,50 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] lib: remove assertMsg, throwIf, and throwIfNot usage
-Date: Tue, 26 May 2026 17:51:05 +0000
-Message-ID: <524523@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] lib.generators: remove assertMsg usage
+Date: Tue, 26 May 2026 17:51:06 +0000
+Message-ID: <524523.patch.370135bdc880@nixpkgs.nixlore.dev>
+In-Reply-To: <524523@nixpkgs.nixlore.dev>
+References: <524523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524523/commits/370135bdc880092a7ef0c7a4ce14befba1abe5b8
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As established in https://github.com/NixOS/nixpkgs/issues/523851. I'm not removing `warnIf` usage yet, because warnings are annoying, and need to still return the final value. They are still a performance loss, but maybe we can only remove them in key functions - I'll have to think about it. Non-warning functions are trivial to remove though, with no readability loss.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+assertMsg sends our error message through a function call, even if the
+error condition doesn't trigger. This requires a lot of thunk allocation
+that can be easily avoided.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524523
-base-commit: 976e90ddc5f27275bcc0fe98989e1824a3be40b1
+ lib/generators.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/lib/generators.nix b/lib/generators.nix
+index 0e15a56db312..d20abb6264ab 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -24,7 +24,6 @@ let
+   inherit (lib)
+     addErrorContext
+     any
+-    assertMsg
+     attrNames
+     attrValues
+     concatLists
+@@ -64,7 +63,6 @@ let
+     reverseList
+     splitString
+     tail
+-    toList
+     ;
+ 
+   inherit (lib.strings)
+@@ -849,7 +847,7 @@ rec {
+         _type == "lua-inline";
+ 
+       generatedBindings =
+-        assert assertMsg (badVarNames == [ ]) "Bad Lua var names: ${toPretty { } badVarNames}";
++        assert badVarNames == [ ] || throw "Bad Lua var names: ${toPretty { } badVarNames}";
+         concatStrings (mapAttrsToList (key: value: "${indent}${key} = ${toLua innerArgs value}\n") v);
+ 
+       # https://en.wikibooks.org/wiki/Lua_Programming/variable#Variable_names
