@@ -1,50 +1,69 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sandhole: 0.9.4 -> 0.9.5
-Date: Tue, 26 May 2026 09:32:43 +0000
-Message-ID: <524376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sandhole: 0.9.4 -> 0.9.5
+Date: Tue, 26 May 2026 09:32:44 +0000
+Message-ID: <524376.patch.18ccf74b160e@nixpkgs.nixlore.dev>
+In-Reply-To: <524376@nixpkgs.nixlore.dev>
+References: <524376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524376/commits/18ccf74b160efef02a19537f263d15655a6547ea
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bumps the version and changes the checkPhase to use the appropriate cargo nextest profile instead of modifying the source.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524376
-base-commit: 99737c6d9b320398c57616b3bfc06ea10adf6aaa
+ pkgs/by-name/sa/sandhole/package.nix | 20 ++++++--------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sandhole/package.nix b/pkgs/by-name/sa/sandhole/package.nix
+index 64a10fa4a3a6..4db1fddb74da 100644
+--- a/pkgs/by-name/sa/sandhole/package.nix
++++ b/pkgs/by-name/sa/sandhole/package.nix
+@@ -10,21 +10,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sandhole";
+-  version = "0.9.4";
++  version = "0.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "EpicEric";
+     repo = "sandhole";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nACjMd1GGfopXTqkkJP3zOnFGqB4TeuJCoQWZXSnBiA=";
++    hash = "sha256-l+9DcqAxrrjLxs/7KxY6QlfIAlwMVjQztt4lgJJMsyI=";
+   };
+ 
+-  cargoHash = "sha256-n3VoLQP6jmYJvo/6GRXaB/u9XfewlOOt/zKD9YbCQzU=";
+-
+-  # All integration tests require networking.
+-  postPatch = ''
+-    echo "fn main() {}" > tests/integration/main.rs
+-  '';
++  cargoHash = "sha256-euWvpEjSW2JeDysBul5eR4M27LwkRSZDlsp57lMBpAE=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -34,11 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   strictDeps = true;
+ 
+   useNextest = true;
+-  checkFlags = [
+-    # Some unit tests require networking.
+-    "--skip"
+-    "login"
+-  ];
++  # Skip tests that require networking.
++  cargoTestFlags = [ "--profile=no-network" ];
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -54,6 +46,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.mit;
+     mainProgram = "sandhole";
+     maintainers = with lib.maintainers; [ EpicEric ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = lib.platforms.all;
+   };
+ })
