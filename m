@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "naurissteins" <me@naurissteins.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] veila: init at 0.4.0
-Date: Tue, 26 May 2026 13:09:46 +0000
-Message-ID: <524441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add naurissteins
+Date: Tue, 26 May 2026 13:09:47 +0000
+Message-ID: <524441.patch.612cc9ae5edb@nixpkgs.nixlore.dev>
+In-Reply-To: <524441@nixpkgs.nixlore.dev>
+References: <524441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524441/commits/612cc9ae5edbc93654b6903d33a712b8caacdb58
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #511803.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8587780260c88edbed97d2967abd1712c70700d2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524441
-base-commit: d84405d9745838522d22f6c024b5322605e24fa2
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a9b299ca0b09..1f8bd70d5a00 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19238,6 +19238,12 @@
+     name = "Naufal Fikri";
+     keys = [ { fingerprint = "1575 D651 E31EC 6117A CF0AA C1A3B 8BBC A515 8835"; } ];
+   };
++  naurissteins = {
++    name = "Nauris Steins";
++    email = "me@naurissteins.com";
++    github = "naurissteins";
++    githubId = 5653746;
++  };
+   naxdy = {
+     name = "Naxdy";
+     email = "naxdy@naxdy.org";
