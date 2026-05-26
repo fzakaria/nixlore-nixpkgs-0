@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redpanda-client: 26.1.8 -> 26.1.9
-Date: Tue, 26 May 2026 12:55:45 +0000
-Message-ID: <524296.merged.1779800145@nixpkgs.nixlore.dev>
-In-Reply-To: <524296@nixpkgs.nixlore.dev>
-References: <524296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] roundcube: 1.7.0 -> 1.7.1
+Date: Tue, 26 May 2026 12:56:24 +0000
+Message-ID: <524431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524296
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524431
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29cc695b5d74dc9f928dda240cf52fe1ad7c2539.
+Bot-based backport to `release-26.05`, triggered by a label in #523952.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524431
+base-commit: cb6554026c659a966014b7f7f34ad07e2bc52e2d
