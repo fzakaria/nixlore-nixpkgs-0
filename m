@@ -1,36 +1,36 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/92] vimPlugins.vim-figlet: override license to vim
-Date: Tue, 26 May 2026 16:16:29 +0000
-Message-ID: <524501.patch.a175342a9faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/92] vimPlugins.vim-fold-cycle: override license to wtfpl
+Date: Tue, 26 May 2026 16:16:30 +0000
+Message-ID: <524501.patch.7b304d5b2980@nixpkgs.nixlore.dev>
 In-Reply-To: <524501@nixpkgs.nixlore.dev>
 References: <524501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/a175342a9faaf8ee51e60944fd9eb697e8512d6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524501/commits/7b304d5b298036e273678b478a5570b17d466b3b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64dfacf9d22789bc3651fcb362abacab6ef9c841)
+(cherry picked from commit 2bd1692f73132591be5f31a67e358dcaee1e451d)
 ---
  pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 02f298947cde..a55657f5cdf7 100644
+index a55657f5cdf7..4bf356705806 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5187,6 +5187,12 @@ assertNoAdditions {
+@@ -5213,6 +5213,12 @@ assertNoAdditions {
      };
    });
  
-+  vim-figlet = super.vim-figlet.overrideAttrs (old: {
++  vim-fold-cycle = super.vim-fold-cycle.overrideAttrs (old: {
 +    meta = old.meta // {
-+      license = lib.licenses.vim;
++      license = lib.licenses.wtfpl;
 +    };
 +  });
 +
-   vim-fireplace = super.vim-fireplace.overrideAttrs (old: {
+   vim-fugitive = super.vim-fugitive.overrideAttrs (old: {
      meta = old.meta // {
        license = lib.licenses.vim;
