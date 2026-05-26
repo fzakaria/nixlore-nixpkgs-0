@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "d-r-a-b" <107967151+d-r-a-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] command-not-found: don't require lib.mkForce to set dbPath
-Date: Tue, 26 May 2026 20:37:43 +0000
-Message-ID: <524578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/command-not-found: don't require lib.mkForce to set dbPath
+Date: Tue, 26 May 2026 20:37:44 +0000
+Message-ID: <524578.patch.c8b332ba4f89@nixpkgs.nixlore.dev>
+In-Reply-To: <524578@nixpkgs.nixlore.dev>
+References: <524578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524578/commits/c8b332ba4f89bbb30d32cc9e9109719448a9a207
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #517324.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f99d745319e6a3fc840d5785f7afb1fc9774df3d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524578
-base-commit: c331fb6f1d66405d76b1989450275fbb007e9ccb
+ nixos/modules/programs/command-not-found/command-not-found.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+index e6ea41778172..03117e573cf1 100644
+--- a/nixos/modules/programs/command-not-found/command-not-found.nix
++++ b/nixos/modules/programs/command-not-found/command-not-found.nix
+@@ -62,7 +62,7 @@ in
+     {
+       programs.command-not-found = {
+         enable = lib.mkDefault (builtins.pathExists cfg.dbPath);
+-        dbPath = pkgs.path + "/programs.sqlite";
++        dbPath = lib.mkDefault (pkgs.path + "/programs.sqlite");
+       };
+     }
+ 
