@@ -1,15 +1,17 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rosec: init at 0.0.28
-Date: Mon, 25 May 2026 22:25:43 +0000
-Message-ID: <519494.c4537651906@nixpkgs.nixlore.dev>
-In-Reply-To: <519494@nixpkgs.nixlore.dev>
-References: <519494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildLakePackage: Small clean-ups for new builder
+Date: Tue, 26 May 2026 08:25:00 +0000
+Message-ID: <519478.r4361951483@nixpkgs.nixlore.dev>
+In-Reply-To: <519478@nixpkgs.nixlore.dev>
+References: <519478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519494#issuecomment-4537651906
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519478#pullrequestreview-4361951483
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test rosec
+Approved.
+
+Reviewed-by: jthulhu <jthulhu@users.noreply.github.com>
