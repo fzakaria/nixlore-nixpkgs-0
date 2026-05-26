@@ -1,41 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-23 -> 7.1.2-24
-Date: Tue, 26 May 2026 16:55:51 +0000
-Message-ID: <524514.patch.4a101f0ce854@nixpkgs.nixlore.dev>
-In-Reply-To: <524514@nixpkgs.nixlore.dev>
-References: <524514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.filemention-nvim: init at 0-unstable-2026-05-21
+Date: Tue, 26 May 2026 16:56:54 +0000
+Message-ID: <524494.c4546507537@nixpkgs.nixlore.dev>
+In-Reply-To: <524494@nixpkgs.nixlore.dev>
+References: <524494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524514/commits/4a101f0ce85487c821f8cd07e0a9715e4a1389d6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524494#issuecomment-4546507537
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-23...7.1.2-24
+## `nixpkgs-review` result
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524494 --package vimPlugins.filemention-nvim`
+Commit: `3d2df72444662f9c47ea850ef7db52dc01e72e2c`
+
 ---
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index bbf070eaac05..27f0acd0d16f 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -88,13 +88,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-23";
-+  version = "7.1.2-24";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-zYk75q+EyWq5g/AHFU6v8a7gye0aDAEe/ZZvjqR9ZTc=";
-+    hash = "sha256-oSH0dsQ3cuFNYJIIr6LHbv82FbFxxcmkjQ5csTNsYCA=";
-   };
- 
-   outputs = [
+  :white_check_mark: 1 package built:
+
+- vimPlugins.filemention-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.filemention-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.filemention-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.filemention-nvim
