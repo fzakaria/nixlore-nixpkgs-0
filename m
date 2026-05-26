@@ -1,30 +1,24 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: set structuredAttrs
-Date: Tue, 26 May 2026 17:58:59 +0000
-Message-ID: <524528.patch.160ca6558e44@nixpkgs.nixlore.dev>
-In-Reply-To: <524528@nixpkgs.nixlore.dev>
-References: <524528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-26.05] treewide: don't accidentally package electron-dist into .asar file
+Date: Tue, 26 May 2026 18:00:12 +0000
+Message-ID: <524529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524528/commits/160ca6558e44577004c7660a41e6cf50557d7661
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curlMinimal/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #523841.
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 3bc05f122f6e..37ebfe7398bf 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -115,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   env = {
-     CXX = "${stdenv.cc.targetPrefix}c++";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524529
+base-commit: c331fb6f1d66405d76b1989450275fbb007e9ccb
