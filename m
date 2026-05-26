@@ -1,17 +1,29 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc-typelits-natnormalise: fix tests
-Date: Tue, 26 May 2026 15:40:01 +0000
-Message-ID: <524100.c4545735214@nixpkgs.nixlore.dev>
-In-Reply-To: <524100@nixpkgs.nixlore.dev>
-References: <524100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprwhspr-rs: 0.3.27 -> 0.3.28
+Date: Tue, 26 May 2026 15:44:38 +0000
+Message-ID: <524119.c4545779321@nixpkgs.nixlore.dev>
+In-Reply-To: <524119@nixpkgs.nixlore.dev>
+References: <524119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524100#issuecomment-4545735214
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524119#issuecomment-4545779321
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks 👍  just pushed the fixes
+@CodeF53 wants to merge this PR.
 
-(It's interesting to see that my recent AI assisted PRs still have "simple" problems. While my artisan human contributions haven't been perfect in the past it's still a bit disappointing. Maybe we should make a `/sterni` codex skill that has all your review knowledge 😄 )
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: CodeF53 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: CodeF53 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
