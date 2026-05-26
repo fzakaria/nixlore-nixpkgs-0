@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-security: 5.8.0 -> 5.8.1
-Date: Tue, 26 May 2026 17:54:25 +0000
-Message-ID: <522973.merged.1779818065@nixpkgs.nixlore.dev>
-In-Reply-To: <522973@nixpkgs.nixlore.dev>
-References: <522973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erofs-utils: bump to fuse3
+Date: Tue, 26 May 2026 17:54:54 +0000
+Message-ID: <522987.merged.1779818094@nixpkgs.nixlore.dev>
+In-Reply-To: <522987@nixpkgs.nixlore.dev>
+References: <522987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522987
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf8406504be76d71475c8826446fbce82422f937.
+Merged into master as ef1530a4a5a3d0503b015bc6a83f3822b5716098.
