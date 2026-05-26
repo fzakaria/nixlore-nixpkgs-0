@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: remove vsock CID based instructions
-Date: Tue, 26 May 2026 06:37:12 +0000
-Message-ID: <524287.merged.1779777432@nixpkgs.nixlore.dev>
-In-Reply-To: <524287@nixpkgs.nixlore.dev>
-References: <524287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-c: 0.10.19 -> 0.10.22
+Date: Tue, 26 May 2026 06:38:59 +0000
+Message-ID: <524167.merged.1779777539@nixpkgs.nixlore.dev>
+In-Reply-To: <524167@nixpkgs.nixlore.dev>
+References: <524167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524287
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e72ed98bc9c168c4b503d315255490f6e0258705.
+Merged into staging as 30e1feaf5b8164a15e3920b94c3f4d1b87722f61.
