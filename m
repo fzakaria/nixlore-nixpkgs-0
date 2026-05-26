@@ -1,31 +1,17 @@
-From: "Arthur Ficial" <arti.ficial@fullstackoptimization.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apfel-llm: add arthurficial as maintainer
-Date: Tue, 26 May 2026 10:02:35 +0000
-Message-ID: <524394.patch.ff7405a8d832@nixpkgs.nixlore.dev>
-In-Reply-To: <524394@nixpkgs.nixlore.dev>
-References: <524394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.cscheds: move env variable into env for structuredAttrs
+Date: Tue, 26 May 2026 10:07:50 +0000
+Message-ID: <524091.c4543201205@nixpkgs.nixlore.dev>
+In-Reply-To: <524091@nixpkgs.nixlore.dev>
+References: <524091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524394/commits/ff7405a8d832f0b54666640f1bc5128c073f110b
-X-GitHub-Login: Arthur-Ficial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524091#issuecomment-4543201205
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 4.8)
----
- pkgs/by-name/ap/apfel-llm/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+I think that the 0 rebuild might has given the wrong signal about the pr. I thought that vet would have caught something like this, but it seems that I am wrong. 
 
-diff --git a/pkgs/by-name/ap/apfel-llm/package.nix b/pkgs/by-name/ap/apfel-llm/package.nix
-index 17429d03f1c6..9bbf1068d986 100644
---- a/pkgs/by-name/ap/apfel-llm/package.nix
-+++ b/pkgs/by-name/ap/apfel-llm/package.nix
-@@ -44,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/Arthur-Ficial/apfel";
-     changelog = "https://github.com/Arthur-Ficial/apfel/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ arthurficial ];
-     platforms = [ "aarch64-darwin" ];
-     mainProgram = "apfel";
-     sourceProvenance = [
+I sorry about this :pensive:
