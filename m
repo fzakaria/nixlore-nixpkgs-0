@@ -1,222 +1,78 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] materialx: 1.39.4 -> 1.39.5; migrate to pkgs/by-name
-Date: Tue, 26 May 2026 17:55:31 +0000
-Message-ID: <524526.patch.faa01ed5be62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openusd: test for materialx component syntax
+Date: Tue, 26 May 2026 17:55:32 +0000
+Message-ID: <524526.patch.8ee3bc597ab4@nixpkgs.nixlore.dev>
 In-Reply-To: <524526@nixpkgs.nixlore.dev>
 References: <524526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524526/commits/faa01ed5be62fdf8eae40ff89ceaff17800ae698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524526/commits/8ee3bc597ab435d303709a000e657eea620fff86
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AcademySoftwareFoundation/MaterialX/compare/v1.39.4...v1.39.5
-
-Changelog: https://github.com/AcademySoftwareFoundation/MaterialX/blob/v1.39.5/CHANGELOG.md
 ---
- pkgs/by-name/ma/materialx/package.nix         | 81 +++++++++++++++++++
- .../python-modules/materialx/default.nix      | 72 -----------------
- pkgs/top-level/all-packages.nix               |  2 -
- pkgs/top-level/python-packages.nix            |  7 +-
- 4 files changed, 87 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/by-name/ma/materialx/package.nix
- delete mode 100644 pkgs/development/python-modules/materialx/default.nix
+ .../python-modules/openusd/default.nix        |  7 +---
+ .../openusd/materialx-components.patch        | 34 +++++++++++++++++++
+ 2 files changed, 35 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/python-modules/openusd/materialx-components.patch
 
-diff --git a/pkgs/by-name/ma/materialx/package.nix b/pkgs/by-name/ma/materialx/package.nix
+diff --git a/pkgs/development/python-modules/openusd/default.nix b/pkgs/development/python-modules/openusd/default.nix
+index 16174e934857..e9409ff3cb4d 100644
+--- a/pkgs/development/python-modules/openusd/default.nix
++++ b/pkgs/development/python-modules/openusd/default.nix
+@@ -72,12 +72,7 @@ buildPythonPackage rec {
+       url = "https://github.com/PixarAnimationStudios/OpenUSD/commit/9ea3bc1ab550ec46c426dab04292d9667ccd2518.patch?full_index=1";
+       hash = "sha256-QjA3kjUDsSleUr+S/bQLb+QK723SNFvnmRPT+ojjgq8=";
+     })
+-    (fetchpatch {
+-      # https://github.com/PixarAnimationStudios/OpenUSD/pull/3648
+-      name = "propagate-dependencies-opengl.patch";
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/usd/-/raw/41469f20113d3550c5b42e67d1139dedc1062b8c/usd-find-dependency-OpenGL.patch?full_index=1";
+-      hash = "sha256-aUWGKn365qov0ttGOq5GgNxYGIGZ4DfmeMJfakbOugQ=";
+-    })
++    ./materialx-components.patch
+   ];
+ 
+   env.OSL_LOCATION = lib.optionalString withOsl "${openshadinglanguage}";
+diff --git a/pkgs/development/python-modules/openusd/materialx-components.patch b/pkgs/development/python-modules/openusd/materialx-components.patch
 new file mode 100644
-index 000000000000..8a5997f8edb4
+index 000000000000..1583da481157
 --- /dev/null
-+++ b/pkgs/by-name/ma/materialx/package.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  libGL,
-+  libx11,
-+  libxt,
-+  imath,
-+  openimageio,
-+  python3Packages,
-+  pythonSupport ? false,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "materialx";
-+  version = "1.39.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "AcademySoftwareFoundation";
-+    repo = "MaterialX";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-7aY1SI5b5hVjvTtucQh6XpkwkhPZWDhsTVYLKM667/k=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ]
-+  ++ lib.optionals pythonSupport [
-+    python3Packages.pythonRecompileBytecodeHook
-+  ]
-+  ++ lib.optional (
-+    pythonSupport && stdenv.buildPlatform == stdenv.hostPlatform
-+  ) python3Packages.pythonImportsCheckHook;
-+
-+  buildInputs = [
-+    imath
-+    openimageio
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+    libGL
-+    libx11
-+    libxt
-+  ]
-+  ++ lib.optionals pythonSupport [
-+    python3Packages.python
-+  ];
-+
-+  # create meta package providing dist-info for python3Packages.materialx
-+  propagatedBuildInputs = lib.optionals pythonSupport [
-+    (python3Packages.mkPythonMetaPackage {
-+      inherit (finalAttrs) pname version meta;
-+    })
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "MATERIALX_BUILD_OIIO" true)
-+    (lib.cmakeBool "MATERIALX_BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "MATERIALX_BUILD_PYTHON" pythonSupport)
-+    (lib.cmakeBool "MATERIALX_BUILD_GEN_MSL" true)
-+  ];
-+
-+  pythonImportsCheck = [ "MaterialX" ];
-+
-+  postInstall = lib.optionalString pythonSupport ''
-+    # Make python lib properly accessible
-+    target_dir=$out/${python3Packages.python.sitePackages}
-+    mkdir -p $(dirname $target_dir)
-+    # required for cmake to find the bindings, when included in other projects
-+    ln -s $out/python $target_dir
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/AcademySoftwareFoundation/MaterialX/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    description = "Open standard for representing rich material and look-development content in computer graphics";
-+    homepage = "https://materialx.org";
-+    maintainers = [ lib.maintainers.gador ];
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.asl20;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/materialx/default.nix b/pkgs/development/python-modules/materialx/default.nix
-deleted file mode 100644
-index 21db4a4f35bc..000000000000
---- a/pkgs/development/python-modules/materialx/default.nix
-+++ /dev/null
-@@ -1,72 +0,0 @@
--{
--  lib,
--  stdenv,
--  buildPythonPackage,
--  fetchFromGitHub,
--  cmake,
--  setuptools,
--  libx11,
--  libxt,
--  libGL,
--  openimageio,
--  imath,
--  python,
--}:
--
--buildPythonPackage rec {
--  pname = "materialx";
--  version = "1.39.4";
--
--  src = fetchFromGitHub {
--    owner = "AcademySoftwareFoundation";
--    repo = "MaterialX";
--    rev = "v${version}";
--    hash = "sha256-XNfXOC76zM5Ns2DyyE3mKCJ1iJaszs1M0rBdVLRDo8E=";
--  };
--
--  pyproject = false;
--
--  nativeBuildInputs = [
--    cmake
--    setuptools
--  ];
--
--  buildInputs = [
--    openimageio
--    imath
--  ]
--  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
--    libx11
--    libxt
--    libGL
--  ];
--
--  cmakeFlags = [
--    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
--    (lib.cmakeBool "MATERIALX_BUILD_OIIO" true)
--    (lib.cmakeBool "MATERIALX_BUILD_SHARED_LIBS" true)
--    (lib.cmakeBool "MATERIALX_BUILD_PYTHON" true)
--    (lib.cmakeBool "MATERIALX_BUILD_GEN_MSL" (
--      stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin
--    ))
--  ];
--
--  pythonImportsCheck = [ "MaterialX" ];
--
--  postInstall = ''
--    # Make python lib properly accessible
--    target_dir=$out/${python.sitePackages}
--    mkdir -p $(dirname $target_dir)
--    # required for cmake to find the bindings, when included in other projects
--    ln -s $out/python $target_dir
--  '';
--
--  meta = {
--    changelog = "https://github.com/AcademySoftwareFoundation/MaterialX/blob/${src.rev}/CHANGELOG.md";
--    description = "Open standard for representing rich material and look-development content in computer graphics";
--    homepage = "https://materialx.org";
--    maintainers = [ lib.maintainers.gador ];
--    platforms = lib.platforms.unix;
--    license = lib.licenses.mpl20;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 40a7918d215f..6f6f93b8b06f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1831,8 +1831,6 @@ with pkgs;
- 
-   kaggle = with python3Packages; toPythonApplication kaggle;
- 
--  materialx = with python3Packages; toPythonApplication materialx;
--
-   # while building documentation meson may want to run binaries for host
-   # which needs an emulator
-   # example of an error which this fixes
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ab9c91f5b506..566401db4794 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9680,7 +9680,12 @@ self: super: with self; {
- 
-   material-color-utilities = callPackage ../development/python-modules/material-color-utilities { };
- 
--  materialx = callPackage ../development/python-modules/materialx { };
-+  materialx = toPythonModule (
-+    pkgs.materialx.override {
-+      python3Packages = self;
-+      pythonSupport = true;
-+    }
-+  );
- 
-   materialyoucolor = callPackage ../development/python-modules/materialyoucolor { };
- 
++++ b/pkgs/development/python-modules/openusd/materialx-components.patch
+@@ -0,0 +1,34 @@
++diff --git a/cmake/defaults/Packages.cmake b/cmake/defaults/Packages.cmake
++index ad3453ed3..99df751a7 100644
++--- a/cmake/defaults/Packages.cmake
+++++ b/cmake/defaults/Packages.cmake
++@@ -294,7 +294,11 @@ if (PXR_BUILD_DRACO_PLUGIN)
++ endif()
++ 
++ if (PXR_ENABLE_MATERIALX_SUPPORT)
++-    find_package(MaterialX REQUIRED)
+++    # MaterialX versions before 1.39.5 do not support package components.
+++    find_package(MaterialX QUIET COMPONENTS RenderGlsl)
+++    if (NOT MaterialX_FOUND)
+++        find_package(MaterialX REQUIRED)
+++    endif()
++     add_definitions(-DPXR_MATERIALX_SUPPORT_ENABLED)
++ endif()
++ 
++diff --git a/pxr/pxrConfig.cmake.in b/pxr/pxrConfig.cmake.in
++index 1a28e14d6..4403d036c 100644
++--- a/pxr/pxrConfig.cmake.in
+++++ b/pxr/pxrConfig.cmake.in
++@@ -87,7 +87,11 @@ if(@PXR_ENABLE_MATERIALX_SUPPORT@)
++             set(MaterialX_DIR [[@MaterialX_DIR@]])
++         endif()
++     endif()
++-    find_dependency(MaterialX)
+++    # MaterialX versions before 1.39.5 do not support package components.
+++    find_package(MaterialX QUIET COMPONENTS RenderGlsl)
+++    if (NOT MaterialX_FOUND)
+++        find_dependency(MaterialX)
+++    endif()
++ endif()
++ 
++ # Similar to MaterialX above, we are using Imath's cmake package config, so set
