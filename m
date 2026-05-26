@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bird2: 2.18.1 -> 2.19.0; bird3: 3.2.1 -> 3.3.0
-Date: Tue, 26 May 2026 19:59:07 +0000
-Message-ID: <524024.c4548215998@nixpkgs.nixlore.dev>
-In-Reply-To: <524024@nixpkgs.nixlore.dev>
-References: <524024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 2.11.0 -> 2.11.2
+Date: Tue, 26 May 2026 21:46:00 +0000
+Message-ID: <523853.merged.1779831960@nixpkgs.nixlore.dev>
+In-Reply-To: <523853@nixpkgs.nixlore.dev>
+References: <523853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524024#issuecomment-4548215998
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523853
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524569
+Merged into master as e8bb8337abe9f64be77de35cc1858e8a0ee0e419.
