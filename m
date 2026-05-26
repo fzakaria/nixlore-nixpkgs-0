@@ -1,27 +1,15 @@
-From: "ItsShamed" <ItsShamed@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unofficial-homestuck-collection: upgrade Electron requirement to 14
-Date: Mon, 25 May 2026 23:46:58 +0000
-Message-ID: <523535.c4538123267@nixpkgs.nixlore.dev>
-In-Reply-To: <523535@nixpkgs.nixlore.dev>
-References: <523535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wild-unwrapped: 0.8.0 -> 0.9.0
+Date: Tue, 26 May 2026 01:05:27 +0000
+Message-ID: <523514.c4538681765@nixpkgs.nixlore.dev>
+In-Reply-To: <523514@nixpkgs.nixlore.dev>
+References: <523514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523535#issuecomment-4538123267
-X-GitHub-Login: ItsShamed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523514#issuecomment-4538681765
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523535`
-Commit: `7b38b2c0ded6b3f4068071432d2860b63c5dc82e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unofficial-homestuck-collection
+It is set in this PR, so there will not be any Hydra history. You can also just look instead of asking.
