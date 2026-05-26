@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oelint-adv: 9.7.1 -> 9.8.0
-Date: Tue, 26 May 2026 20:41:34 +0000
-Message-ID: <524545.merged.1779828094@nixpkgs.nixlore.dev>
-In-Reply-To: <524545@nixpkgs.nixlore.dev>
-References: <524545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-switch: init at 3.15.0
+Date: Tue, 26 May 2026 20:42:13 +0000
+Message-ID: <524489.c4548636671@nixpkgs.nixlore.dev>
+In-Reply-To: <524489@nixpkgs.nixlore.dev>
+References: <524489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524545
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524489#issuecomment-4548636671
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e620f71e5c2ff85d824108633dd1fccb7702304.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6959
