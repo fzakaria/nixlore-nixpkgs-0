@@ -1,15 +1,17 @@
-From: "kkanden" <kkanden@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayle: 0.3.0 -> 0.4.0
-Date: Tue, 26 May 2026 14:28:25 +0000
-Message-ID: <524011.closed.1779805705@nixpkgs.nixlore.dev>
-In-Reply-To: <524011@nixpkgs.nixlore.dev>
-References: <524011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi_3_3: fix `gcc-15` build
+Date: Tue, 26 May 2026 14:45:51 +0000
+Message-ID: <523914.r4364732460@nixpkgs.nixlore.dev>
+In-Reply-To: <523914@nixpkgs.nixlore.dev>
+References: <523914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524011
-X-GitHub-Login: kkanden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523914#pullrequestreview-4364732460
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
