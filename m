@@ -1,15 +1,26 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Kalkaro" <Kalkaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ty: 0.0.38 -> 0.0.40; add ddogfoodd to maintainers
-Date: Tue, 26 May 2026 12:11:43 +0000
-Message-ID: <523288.c4543977437@nixpkgs.nixlore.dev>
-In-Reply-To: <523288@nixpkgs.nixlore.dev>
-References: <523288@nixpkgs.nixlore.dev>
+Subject: Re: nixos/steam: fails to launch
+Date: Tue, 26 May 2026 13:16:14 +0000
+Message-ID: <523427.c4544351010@nixpkgs.nixlore.dev>
+In-Reply-To: <523427@nixpkgs.nixlore.dev>
+References: <523427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523288#issuecomment-4543977437
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4544351010
+X-GitHub-Login: Kalkaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes seems to be a ty regression. This appears in ty 0.0.39 but not in ty 0.0.36 or ty 0.0.38.
+> I'd like to share some more details about this issue,
+> 
+> With `programs.gamescope.capSysNice = true;` and `programs.steam.gamescopeSession.enable = true;` I am getting the same error: `bwrap: setuid use of bubblewrap is not supported in this build` If I have either (or both!) of them set to false in order to not use setuid (the fix [@RavingGrob](https://github.com/RavingGrob) mentioned in here) Steam still doesn't launch, I then get this error: `bwrap: Unexpected capabilities but not setuid, old file caps config?`
+> 
+> This issue doesn't seem to be steam-only; it also happens with the heroic launcher.
+
+I managed to fix the `bwrap: Unexpected capabilities but not setuid, old file caps config?` issue, turns out the reason was that I pinned the 0.54.3 version of Hyprland, instead of a 0.55.X one. After updating to 0.55.2, both Steam and Heroic work
+
+From what I gathered, this was caused by CAP_SYS_NICE remaining in Hyprland’s ambient capability set. Applications started from Hyprland inherited that ambient capability, and bubblewrap refused to run because it detected unexpected capabilities.
+This seems to be fixed in https://github.com/hyprwm/Hyprland/commit/73dae87de019649016d78a375693a2413ada0f5d.
+
+So it looks like the `bwrap: Unexpected capabilities but not setuid, old file caps config?` issue was not Steam directly, but `CAP_SYS_NICE` leaking on outdated version of Hyprland.
