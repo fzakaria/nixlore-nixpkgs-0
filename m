@@ -1,56 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.color-parser-py: migrate to finalAttrs
-Date: Tue, 26 May 2026 05:58:20 +0000
-Message-ID: <524324.patch.800c51ccfc0b@nixpkgs.nixlore.dev>
-In-Reply-To: <524324@nixpkgs.nixlore.dev>
-References: <524324@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_cvc5:_1.3.3_=E2=86=92_1.3.?= =?utf-8?q?4?=
+Date: Tue, 26 May 2026 05:58:53 +0000
+Message-ID: <524325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524324/commits/800c51ccfc0b4794cbf9a312ebacb17270ef6784
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/color-parser-py/default.nix           | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #521819.
 
-diff --git a/pkgs/development/python-modules/color-parser-py/default.nix b/pkgs/development/python-modules/color-parser-py/default.nix
-index 50746001ec3b..77862d5041ae 100644
---- a/pkgs/development/python-modules/color-parser-py/default.nix
-+++ b/pkgs/development/python-modules/color-parser-py/default.nix
-@@ -6,7 +6,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "color-parser-py";
-   version = "0.1.7";
-   pyproject = true;
-@@ -14,12 +14,12 @@ buildPythonPackage rec {
-   # PyPI has Cargo.lock
-   src = fetchPypi {
-     pname = "color_parser_py";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-C3Q9vaOa/SE0PtQu5Gw/sk1JMRIlhgbA5VTW+2aC5dU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
-+    inherit (finalAttrs) pname version src;
-     hash = "sha256-nyl0Nmf0DNLH3j2XrTTO1u3erBCbRyp/xO0w/USjDHE=";
-   };
- 
-@@ -38,7 +38,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python bindings for color parsing and conversion";
-     homepage = "https://github.com/rusiaaman/color-parser-py";
-+    changelog = "https://github.com/rusiaaman/color-parser-py/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ aleksana ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524325
+base-commit: f7b9110ef45460aa1ea1480bbe68c0c01adc4efd
