@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-s3: 0.17.1 -> 0.17.2
-Date: Tue, 26 May 2026 20:42:38 +0000
-Message-ID: <524579.patch.b45880b585a6@nixpkgs.nixlore.dev>
-In-Reply-To: <524579@nixpkgs.nixlore.dev>
-References: <524579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] syshud: 0-unstable-2026-05-11 -> 0-unstable-2026-05-28
+Date: Tue, 26 May 2026 20:45:33 +0000
+Message-ID: <524580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524579/commits/b45880b585a68c201f7cfa44046907f635d1955c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524580
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/plugins/helm-s3.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/System64fumo/syshud/commit/4b5957bc95172268ba390e435be8916c4d1e7238
+https://github.com/System64fumo/syshud/commit/4d0c4775fe38a14bd68fc654f8cc4ad624eed92a
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix
-index 9c5df0a60b87..716c8859c301 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-s3.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "helm-s3";
--  version = "0.17.1";
-+  version = "0.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "hypnoglow";
-     repo = "helm-s3";
-     rev = "v${version}";
--    hash = "sha256-c3UbtNReSfhSAl0ioaP1DUsKNSZ4nng9X8oOPkx0eC4=";
-+    hash = "sha256-ivaREH6IiNNfgah45jITzl50miDJ34BlzWwMEdKAbjg=";
-   };
- 
--  vendorHash = "sha256-VdrlSZpMak3F8CH5aDPDWk3SyX/zbBRmaMyFaeF7fKM=";
-+  vendorHash = "sha256-F01BWnCAZ9IJgbHgnmlB2f/MTqu0mWcidCPDdTqzhUg=";
- 
-   # NOTE: Remove the install and upgrade hooks.
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524580
+base-commit: 9fd640414954a62330e7612d5c25a1d731c62038
