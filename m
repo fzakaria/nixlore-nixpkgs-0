@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-c: 0.10.19 -> 0.10.22
-Date: Tue, 26 May 2026 06:38:59 +0000
-Message-ID: <524167.merged.1779777539@nixpkgs.nixlore.dev>
-In-Reply-To: <524167@nixpkgs.nixlore.dev>
-References: <524167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] mattermost: add .patch files for user limit and banner removal
+Date: Tue, 26 May 2026 06:39:02 +0000
+Message-ID: <524332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524332
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 30e1feaf5b8164a15e3920b94c3f4d1b87722f61.
+Bot-based backport to `release-26.05`, triggered by a label in #522925.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524332
+base-commit: 0c739c25659e3565340dccc45a8b2eee52e7b9a2
