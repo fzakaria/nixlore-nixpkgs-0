@@ -1,27 +1,19 @@
-From: "three" <three@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: 0.31.0 -> 0.32.0
-Date: Wed, 27 May 2026 11:55:28 +0000
-Message-ID: <524809.c4554262555@nixpkgs.nixlore.dev>
-In-Reply-To: <524809@nixpkgs.nixlore.dev>
-References: <524809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: update-extensions.py: format with ruff
+Date: Wed, 27 May 2026 11:58:59 +0000
+Message-ID: <524696.rc3310638736@nixpkgs.nixlore.dev>
+In-Reply-To: <524696.rc3309049595@nixpkgs.nixlore.dev>
+References: <524696@nixpkgs.nixlore.dev> <524696.rc3309049595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524809#issuecomment-4554262555
-X-GitHub-Login: three
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524696#discussion_r3310638736
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> I vaguely recall there was some interest in having Nixpkgs-wide formatting for scripts, in case it would be nice to coordinate with that, but cannot find it now.
 
-Command: `nixpkgs-review pr 524809`
-Commit: `4dc5ccb246ee1718497b1c2caccef06b1005e252`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- karakeep
+Me too.
