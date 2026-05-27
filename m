@@ -1,27 +1,56 @@
-From: "spartanxd31" <spartanxd31@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2512->2605
-Date: Wed, 27 May 2026 14:28:01 +0000
-Message-ID: <524662.c4555458502@nixpkgs.nixlore.dev>
-In-Reply-To: <524662@nixpkgs.nixlore.dev>
-References: <524662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nocturne: 1.1.1 -> 1.2.1
+Date: Wed, 27 May 2026 14:29:49 +0000
+Message-ID: <524868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524662#issuecomment-4555458502
-X-GitHub-Login: spartanxd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524868
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/Jeffser/Nocturne/compare/1.1.1...1.2.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog:
+https://github.com/Jeffser/Nocturne/releases/tag/1.2.0
+https://github.com/Jeffser/Nocturne/releases/tag/1.2.1
 
-Command: `nixpkgs-review pr 524662`
-Commit: `a118c9f7f4b76b482e93069ea16d9abb58d263a8`
+closes https://github.com/NixOS/nixpkgs/pull/524363
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- omnissa-horizon-client
+GitHub: https://github.com/NixOS/nixpkgs/pull/524868
+base-commit: 6c815af27961e6000070212d7304b9258ab130c4
