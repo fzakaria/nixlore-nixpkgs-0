@@ -1,19 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tzpfms: init
-Date: Tue, 26 May 2026 23:09:59 +0000
-Message-ID: <517991.c4549785847@nixpkgs.nixlore.dev>
-In-Reply-To: <517991@nixpkgs.nixlore.dev>
-References: <517991@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_In_Paramiko_through_4.0.0_before_a448945,_rsakey.py_allows_?= =?utf-8?q?the_SHA-1_=E2=80=A6?=
+Date: Wed, 27 May 2026 01:24:40 +0000
+Message-ID: <517661.closed.1779845080@nixpkgs.nixlore.dev>
+In-Reply-To: <517661@nixpkgs.nixlore.dev>
+References: <517661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#issuecomment-4549785847
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517661
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, they basically tightly coupled the TPM operations and the key loading.
-
-I see what credentials seem to do now, that's more along the lines of what I expected. Thanks for the explanation.
-
-An aside, here's where issues with [libzfs_core were discussed](https://despairlabs.com/blog/posts/2025-03-12-we-should-improve-libzfs-somewhat/#the-sparklesnewsparkles-application-interface-libzfs_core) - IMO it's kind of a similar situation to the Nix C/C++ API stability story 😅
+Closed.
