@@ -1,50 +1,43 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] maintainers: remove syberant
-Date: Wed, 27 May 2026 15:18:22 +0000
-Message-ID: <524891.patch.eb3960b0fac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] gitoxide: 0.50.0 -> 0.52.0
+Date: Wed, 27 May 2026 15:18:23 +0000
+Message-ID: <524891.patch.259d2614a3cd@nixpkgs.nixlore.dev>
 In-Reply-To: <524891@nixpkgs.nixlore.dev>
 References: <524891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524891/commits/eb3960b0fac276960cc4659746d3b2b9a3122154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524891/commits/259d2614a3cdb6fd4f351612868bb22ae7cc9b0f
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34921867b261c52a1018bcad93ac59cbac07db43)
+(cherry picked from commit b2b8110884c17c80e537b1f1474f2113152ec318)
 ---
- maintainers/maintainer-list.nix      | 6 ------
- pkgs/by-name/gi/gitoxide/package.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+ pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1fec20b6b6e1..021e93dc1f2c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25528,12 +25528,6 @@
-     githubId = 127287939;
-     name = "Syed Sumairul Hasan";
-   };
--  syberant = {
--    email = "sybrand@neuralcoding.com";
--    github = "syberant";
--    githubId = 20063502;
--    name = "Sybrand Aarnoutse";
--  };
-   syboxez = {
-     email = "syboxez@gmail.com";
-     matrix = "@syboxez:matrix.org";
 diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-index 1c7768233016..5db21594e1a6 100644
+index 5db21594e1a6..faf95b3ccc90 100644
 --- a/pkgs/by-name/gi/gitoxide/package.nix
 +++ b/pkgs/by-name/gi/gitoxide/package.nix
-@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       mit # or
-       asl20
-     ];
--    maintainers = with lib.maintainers; [ syberant ];
-+    maintainers = [ ];
-     # NB: `ein` is also provided by this package, but `nix run
-     # nixpkgs#gitoxide` doesn't work at all without this set.
-     mainProgram = "gix";
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gitoxide";
+-  version = "0.50.0";
++  version = "0.52.0";
+ 
+   src = fetchFromGitHub {
+     owner = "GitoxideLabs";
+     repo = "gitoxide";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TUBBt0RxmyXjBF4fKG6slfU19DjbWkPsaUww0ILz8/k=";
++    hash = "sha256-nOpe+w0ILxS2f7EdDo1gg31eaESobKHdQ1F4pzpxsfE=";
+   };
+ 
+-  cargoHash = "sha256-CLFDZ/fv0FLcbWvF8LN8dTOKeRCsVy2Ff2kqqWk0LLM=";
++  cargoHash = "sha256-z/aytFu8b23cVsZuIBcjbNUhsvoWi5saQKVgrCEq5+s=";
+ 
+   nativeBuildInputs = [
+     cmake
