@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-hub: init at 2.0.6
-Date: Wed, 27 May 2026 11:39:04 +0000
-Message-ID: <524661.c4554175942@nixpkgs.nixlore.dev>
-In-Reply-To: <524661@nixpkgs.nixlore.dev>
-References: <524661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wapiti: 3.2.10 -> 3.3.0
+Date: Wed, 27 May 2026 11:43:10 +0000
+Message-ID: <524794.r4372075962@nixpkgs.nixlore.dev>
+In-Reply-To: <524794@nixpkgs.nixlore.dev>
+References: <524794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524661#issuecomment-4554175942
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524794#pullrequestreview-4372075962
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think it would have been better to help and work through the other PR first. Getting the initial package in first is the big hurdle, and bumping versions is easy after that. That PR has already had some review cycle done too.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
