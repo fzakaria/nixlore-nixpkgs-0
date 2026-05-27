@@ -1,48 +1,37 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Karakeep has a SSRF Protection Bypass via Redirect Handling
-Date: Wed, 27 May 2026 10:05:21 +0000
-Message-ID: <524781@nixpkgs.nixlore.dev>
+Subject: Archive::Tar versions before 3.08 for Perl extract symlinks with attacker controlled targets outside the extraction directory
+Date: Wed, 27 May 2026 10:05:23 +0000
+Message-ID: <524782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524782
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-45082](https://nvd.nist.gov/vuln/detail/CVE-2026-45082)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1728)
-- affected package maintainers: cc @three
+- [CVE-2026-42496](https://nvd.nist.gov/vuln/detail/CVE-2026-42496)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1729)
 
 ## Description
 
-Karakeep is a elf-hostable bookmark-everything app. A Server-Side Request Forgery (SSRF) protection bypass vulnerability was identified in versions prior to 0.32.0 affecting redirect-following processing components. Although the application implements protections intended to prevent requests toward internal/private network destinations, these protections could be bypassed through crafted HTTP redirect chains. By leveraging attacker-controlled redirects, an authenticated user could cause vulnerable application components to initiate requests toward internally reachable Docker network services accessible from the application environment. The issue affected multiple processing paths, including crawler-related functionality and video download processing flows. Version 0.32.0 contains a patch.
+Archive::Tar versions before 3.08 for Perl extract symlinks with attacker controlled targets outside the extraction directory.
+
+_make_special_file() passes the tar header's linkname to symlink() without validating it against absolute paths or .. segments. The secure-extract mode check that guards regular file extraction does not cover the symlink target.
+
+A subsequent open through the extracted name reads or writes the attacker chosen path.
 
 ## References
 
-- [https://github.com/karakeep-app/karakeep/security/advisories/GHSA-g647-327m-79g9](https://github.com/karakeep-app/karakeep/security/advisories/GHSA-g647-327m-79g9) (`x_refsource_CONFIRM`, `exploit`)
-
-**7.6 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:L
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): Low (L)
-- Availability (A): Low (L)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): Low (L)
+- https://github.com/jib/archive-tar-new/commit/17c873492a05eddc0de18c1485e0b2cccd5a9158.patch (`patch`)
+- https://metacpan.org/release/BINGOS/Archive-Tar-3.08/changes (`release-notes`)
+- https://www.cve.org/CVERecord?id=CVE-2026-42497 (`related`)
 
 Affected packages
-- `karakeep` (0.31.0@nixos-25.11, 0.31.0@nixos-unstable)
+- `perlPackages.ArchiveTar` (3.02@nixos-25.11, 3.02@nixos-unstable)
+- `perl5Packages.ArchiveTar` (3.02@nixos-unstable)
+- `perl538Packages.ArchiveTar` (3.02@nixos-25.11)
+- `perl540Packages.ArchiveTar` (3.02@nixos-25.11)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/524781
+GitHub: https://github.com/NixOS/nixpkgs/issues/524782
