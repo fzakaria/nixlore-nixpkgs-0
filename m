@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pretix: 2026.4.2 -> 2026.5.0
-Date: Wed, 27 May 2026 23:09:13 +0000
-Message-ID: <525036.rc3314364794@nixpkgs.nixlore.dev>
-In-Reply-To: <525036.rc3314302326@nixpkgs.nixlore.dev>
-References: <525036@nixpkgs.nixlore.dev> <525036.rc3314302326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blightmud-tts: 5.6.1 -> 5.7.0
+Date: Wed, 27 May 2026 23:09:15 +0000
+Message-ID: <524604.c4559420292@nixpkgs.nixlore.dev>
+In-Reply-To: <524604@nixpkgs.nixlore.dev>
+References: <524604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525036#discussion_r3314364794
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524604#issuecomment-4559420292
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-> @@ -237,12 +188,53 @@ python.pkgs.buildPythonApplication rec {
-> [...]
-> -  optional-dependencies = with python.pkgs; {
-> +  optional-dependencies = with pythonPackages; {
->      memcached = [
->        pylibmc
->      ];
->    };
->  
-> +  pythonRelaxDeps = [
+> @NickCao Are you a user of this derivation? Would you like to take over (or join) maintainership?
 
-No, things like DRF are breaking from time to time, so I wouldn't want that.
+Sorry I'm not.
