@@ -1,48 +1,50 @@
-From: "ProxyVT" <tikit.us@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmplay2: use deno as yt-dlp js-runtime
-Date: Wed, 27 May 2026 09:11:02 +0000
-Message-ID: <524743.patch.ec082eafd0ea@nixpkgs.nixlore.dev>
-In-Reply-To: <524743@nixpkgs.nixlore.dev>
-References: <524743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.27 -> 0.3.28
+Date: Wed, 27 May 2026 09:11:09 +0000
+Message-ID: <524744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524743/commits/ec082eafd0ea69d40106dd6b0b77bfa95531ed87
-X-GitHub-Login: ProxyVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524744
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qm/qmplay2/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Changelog: https://github.com/Hackman238/pyExploitDb/blob/master/ChangeLog.md
 
-diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
-index 1da91154fb60..46774f4b6203 100644
---- a/pkgs/by-name/qm/qmplay2/package.nix
-+++ b/pkgs/by-name/qm/qmplay2/package.nix
-@@ -24,6 +24,7 @@
-   vulkan-headers,
-   vulkan-tools,
-   rubberband,
-+  deno,
-   # Configurable options
-   qtVersion ? "6", # Can be 5 or 6
- }:
-@@ -74,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     taglib
-     vulkan-headers-qmplay2
-     vulkan-tools
-+    deno
-   ]
-   ++ lib.optionals (qtVersion == "6") [
-     rubberband
-@@ -93,6 +95,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # But sometimes we come across case-insensitive filesystems...
-   postInstall = ''
-     [ -e $out/bin/qmplay2 ] || ln -s $out/bin/QMPlay2 $out/bin/qmplay2
-+
-+    wrapQtApp $out/bin/qmplay2 \
-+      --prefix PATH : ${lib.makeBinPath [ deno ]}
-   '';
- 
-   passthru = {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524744
+base-commit: 385ab2168633e00f364040de2e12fd0aeda0e67e
