@@ -1,47 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xNefas" <xNefas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fulcio: 1.8.5 -> 1.8.6
-Date: Wed, 27 May 2026 02:39:19 +0000
-Message-ID: <524667.patch.ab4d0ac1bc22@nixpkgs.nixlore.dev>
-In-Reply-To: <524667@nixpkgs.nixlore.dev>
-References: <524667@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sunshine_2025.924.154138_=E2=86=92_2026.516.143?= =?utf-8?q?833?=
+Date: Wed, 27 May 2026 02:42:37 +0000
+Message-ID: <524668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524667/commits/ab4d0ac1bc2261b63c4c729769c9b99915bb241f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524668
+X-GitHub-Login: xNefas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/fulcio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fu/fulcio/package.nix b/pkgs/by-name/fu/fulcio/package.nix
-index f0fdf3000083..745d06a2cf81 100644
---- a/pkgs/by-name/fu/fulcio/package.nix
-+++ b/pkgs/by-name/fu/fulcio/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fulcio";
--  version = "1.8.5";
-+  version = "1.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "fulcio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YMM517FpQvx3+8g2EuMmUo7cHTxaXUmCcszqnn3xs+c=";
-+    hash = "sha256-R0fqBbK3dpbjnLlB0IB5IsaJO/+PxjEphqzjXV/nmsA=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-FmHT3qLl42LXeU8RA3E8P2QyZyTfxA5b+vHg0EfDHmM=";
-+  vendorHash = "sha256-NLBorBTXNVxvvGKgekTOQuarMcoxZv8sVzKzPStGT74=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Unstable (26.11)
+
+### Package name
+
+sunshine
+
+### Upstream version
+
+2026.516.143833
+
+### Nixpkgs version
+
+2025.924.154138
+
+### Changelog
+
+https://github.com/LizardByte/Sunshine/releases/tag/v2026.516.143833
+
+### Additional context
+
+https://github.com/LizardByte/Sunshine/security/advisories/GHSA-ph75-mgxh-mv57
+
+### Notify maintainers
+
+@devusb @ap-1 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/524668
