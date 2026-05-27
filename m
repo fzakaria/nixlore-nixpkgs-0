@@ -1,52 +1,32 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnomeExtensions: update-extensions.py: format with ruff
-Date: Wed, 27 May 2026 05:47:10 +0000
-Message-ID: <524696.patch.4a4a6b9e3988@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] .git-blame-ignore-revs: add gnomeExtensions update-extenions.py format with ruff
+Date: Wed, 27 May 2026 05:47:11 +0000
+Message-ID: <524696.patch.a558afdf93b9@nixpkgs.nixlore.dev>
 In-Reply-To: <524696@nixpkgs.nixlore.dev>
 References: <524696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524696/commits/4a4a6b9e398845e186d502440fa5477b68b2c947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524696/commits/a558afdf93b9e236805e3c08206d11bb5d1ad7cc
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/extensions/update-extensions.py | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .git-blame-ignore-revs | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-index 2d1dd106c09b..0065bd74d2b2 100755
---- a/pkgs/desktops/gnome/extensions/update-extensions.py
-+++ b/pkgs/desktops/gnome/extensions/update-extensions.py
-@@ -55,9 +55,7 @@ def fetch_extension_data(uuid: str, version: str) -> tuple[str, str]:
+diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
+index 8139f3fb6d84..19b477f923ca 100644
+--- a/.git-blame-ignore-revs
++++ b/.git-blame-ignore-revs
+@@ -148,6 +148,9 @@ acd0e3898feb321cb9a71a0fd376f1157d0f4553
+ # azure-cli: move to by-name, nixfmt #325950
+ 96cd538b68bd1d0a0a37979356d669abbba32ebc
  
-     # The download URLs follow this schema
-     uuid = uuid.replace("@", "")
--    url: str = (
--        f"https://extensions.gnome.org/extension-data/{uuid}.v{version}.shell-extension.zip"
--    )
-+    url: str = f"https://extensions.gnome.org/extension-data/{uuid}.v{version}.shell-extension.zip"
++# gnomeExtensions: update-extensions.py: format with ruff (#524696)
++4a4a6b9e398845e186d502440fa5477b68b2c947
++
+ # poptracker: format with nixfmt-rfc-style (#326697)
+ ff5c8f6cc3d1f2e017e86d50965c14b71f00567b
  
-     # Download extension and add the zip content to nix-store
-     for _ in range(0, 10):
-@@ -211,7 +209,9 @@ def process_extension(extension: dict[str, Any]) -> dict[str, Any] | None:
-         k: v["version"] for k, v in extension["shell_version_map"].items()
-     }
-     # Transform shell_version_map to be more useful for us. Also throw away unwanted versions
--    shell_version_map: dict[ShellVersion, dict[str, str]] = generate_extension_versions(shell_version_map, uuid)  # type: ignore
-+    shell_version_map: dict[ShellVersion, dict[str, str]] = generate_extension_versions(
-+        shell_version_map, uuid
-+    )  # type: ignore
- 
-     # No compatible versions found
-     if not shell_version_map:
-@@ -263,7 +263,6 @@ def scrape_extensions_index() -> list[dict[str, Any]]:
-         page += 1
-         logging.info("Scraping page " + str(page))
-         try:
--
-             with request(
-                 f"https://extensions.gnome.org/extension-query/?n_per_page=25&page={page}"
-             ) as response:
