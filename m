@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.usb-devices: 0.4.5 -> 0.5.0
-Date: Wed, 27 May 2026 11:38:41 +0000
-Message-ID: <524760.c4554173782@nixpkgs.nixlore.dev>
-In-Reply-To: <524760@nixpkgs.nixlore.dev>
-References: <524760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-hub: init at 2.0.6
+Date: Wed, 27 May 2026 11:39:04 +0000
+Message-ID: <524661.c4554175942@nixpkgs.nixlore.dev>
+In-Reply-To: <524661@nixpkgs.nixlore.dev>
+References: <524661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524760#issuecomment-4554173782
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524661#issuecomment-4554175942
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #524801
+I still think it would have been better to help and work through the other PR first. Getting the initial package in first is the big hurdle, and bumping versions is easy after that. That PR has already had some review cycle done too.
