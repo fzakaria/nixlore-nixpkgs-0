@@ -1,17 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.monosat: fix build with cython 3.1
-Date: Wed, 27 May 2026 20:53:02 +0000
-Message-ID: <524740.r4375971736@nixpkgs.nixlore.dev>
-In-Reply-To: <524740@nixpkgs.nixlore.dev>
-References: <524740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.16.9 -> 1.16.10
+Date: Wed, 27 May 2026 20:53:19 +0000
+Message-ID: <525008.c4558580189@nixpkgs.nixlore.dev>
+In-Reply-To: <525008@nixpkgs.nixlore.dev>
+References: <525008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524740#pullrequestreview-4375971736
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525008#issuecomment-4558580189
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525008`
+Commit: `7a5669f0f2dfe5c5cc70e262c5b8fa5ac23d4ede`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- liferea
