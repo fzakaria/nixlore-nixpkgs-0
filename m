@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-05-22 -> 2026-05-27
-Date: Wed, 27 May 2026 17:30:40 +0000
-Message-ID: <524918.r4374605906@nixpkgs.nixlore.dev>
-In-Reply-To: <524918@nixpkgs.nixlore.dev>
-References: <524918@nixpkgs.nixlore.dev>
+Subject: Re: immich: plugin wasmPath persists a Nix store path in the DB, breaking immich-core after upgrade
+Date: Wed, 27 May 2026 17:31:44 +0000
+Message-ID: <524881.c4556983219@nixpkgs.nixlore.dev>
+In-Reply-To: <524881@nixpkgs.nixlore.dev>
+References: <524881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524918#pullrequestreview-4374605906
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524881#issuecomment-4556983219
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> * the NixOS module / Immich should refresh `plugin.wasmPath` to the running package's path on startup
 
-Change looks good to me.
+That would only work with plugins the NixOS module is aware of so I think this is not the right solution.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+> the path stored should be stable across rebuilds (not a raw, GC-able store path).
+
+This sounds better. Maybe we should read the plugins from `/run/current-system/sw/lib/node_modules`?
+But it's probably best if we patch Immich to load plugins from a configurable path rather than one specified in the database.
