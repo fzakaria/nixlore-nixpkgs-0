@@ -1,47 +1,15 @@
-From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: fix tmpfiles errors when mount is noatime
-Date: Wed, 27 May 2026 06:46:18 +0000
-Message-ID: <524702.patch.cdb05332fe62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] systemd: fix tmpfiles errors when mount is noatime
+Date: Wed, 27 May 2026 06:48:22 +0000
+Message-ID: <524702.closed.1779864502@nixpkgs.nixlore.dev>
 In-Reply-To: <524702@nixpkgs.nixlore.dev>
 References: <524702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524702/commits/cdb05332fe62cca047cdba2a9ad18ec7984d0914
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524702
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #520485
-
-(cherry picked from commit d28f57cdff13598302f9cbebf024a02530893d03)
----
- pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e589188a6099..a6dd663aef3c 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -5,6 +5,7 @@
-   pkgsCross,
-   testers,
-   fetchFromGitHub,
-+  fetchpatch,
-   buildPackages,
-   makeBinaryWrapper,
-   ninja,
-@@ -237,6 +238,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0003-add-rootprefix-to-lookup-dir-paths.patch
-     ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-     ./0005-core-don-t-taint-on-unmerged-usr.patch
-+
-+    # TODO: remove the following patch when systemd v261 is released.
-+    # see upstream PR: https://github.com/systemd/systemd/pull/41232
-+    (fetchpatch {
-+      url = "https://github.com/systemd/systemd/commit/df45055942330fcd2b77389e449905e7f6ca34ec.patch";
-+      hash = "sha256-PDh4mP9rYGCglp25346nExU2v6P0WYPfLZgu+YwzZ9c=";
-+    })
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
-     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
+Closed without merging.
