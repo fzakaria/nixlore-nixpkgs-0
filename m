@@ -1,19 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update nix-darwin link
-Date: Wed, 27 May 2026 18:42:30 +0000
-Message-ID: <524951.r4375113820@nixpkgs.nixlore.dev>
-In-Reply-To: <524951@nixpkgs.nixlore.dev>
-References: <524951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fonttools: 4.61.1 -> 4.63.0
+Date: Wed, 27 May 2026 18:44:58 +0000
+Message-ID: <524954.r4375129838@nixpkgs.nixlore.dev>
+In-Reply-To: <524954@nixpkgs.nixlore.dev>
+References: <524954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524951#pullrequestreview-4375113820
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524954#pullrequestreview-4375129838
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 10179 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
