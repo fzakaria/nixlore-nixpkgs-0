@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastapi-pagination: 0.15.12 -> 0.15.13
-Date: Wed, 27 May 2026 22:49:59 +0000
-Message-ID: <525056.patch.70c4640e10b8@nixpkgs.nixlore.dev>
-In-Reply-To: <525056@nixpkgs.nixlore.dev>
-References: <525056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.keystoneauth1: 5.13.1 -> 5.14.0
+Date: Wed, 27 May 2026 22:57:23 +0000
+Message-ID: <525057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525056/commits/70c4640e10b83fbb50571f4c8cdcd54cf0d1b863
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/fastapi-pagination/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #520623.
 
-diff --git a/pkgs/development/python-modules/fastapi-pagination/default.nix b/pkgs/development/python-modules/fastapi-pagination/default.nix
-index b00f868fac28..61d72f4d4c17 100644
---- a/pkgs/development/python-modules/fastapi-pagination/default.nix
-+++ b/pkgs/development/python-modules/fastapi-pagination/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastapi-pagination";
--  version = "0.15.12";
-+  version = "0.15.13";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "uriyyo";
-     repo = "fastapi-pagination";
-     tag = finalAttrs.version;
--    hash = "sha256-AzpNyTzlzPHkrx8BghZFHer3w+GpNIUYRo15rRRO0UY=";
-+    hash = "sha256-c+bXtc4MQdd+UlsBHtVL6F2lBu46yry9OTKsMbu1Mhw=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525057
+base-commit: 157a9428878323034591b88b078349612da25894
