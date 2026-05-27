@@ -1,35 +1,18 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_11: 11.3.0 -> 11.4.0
-Date: Wed, 27 May 2026 14:26:16 +0000
-Message-ID: <524867.c4555442961@nixpkgs.nixlore.dev>
-In-Reply-To: <524867@nixpkgs.nixlore.dev>
-References: <524867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: use ffmpeg-headless
+Date: Wed, 27 May 2026 14:26:35 +0000
+Message-ID: <524863.r4373189009@nixpkgs.nixlore.dev>
+In-Reply-To: <524863@nixpkgs.nixlore.dev>
+References: <524863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524867#issuecomment-4555442961
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524863#pullrequestreview-4373189009
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 524867`
-Commit: `679376812677c9fe8c9e5d7c436e408d69609f28`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- openclaw
-
-  :white_check_mark: 5 packages built:
-
-- autobrr
-- pnpm (pnpm_11)
-- qui
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
+The PR's base branch is set to `master`, and this PR causes 612 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
