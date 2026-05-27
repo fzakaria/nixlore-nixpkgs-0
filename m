@@ -1,50 +1,61 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <zimward@zimward.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autopush-rs: add modular-service doc entry
-Date: Wed, 27 May 2026 21:49:41 +0000
-Message-ID: <525025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autopush-rs: add modular-service doc entry
+Date: Wed, 27 May 2026 21:49:42 +0000
+Message-ID: <525025.patch.3e6aa4a80c2d@nixpkgs.nixlore.dev>
+In-Reply-To: <525025@nixpkgs.nixlore.dev>
+References: <525025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525025/commits/3e6aa4a80c2d2ae1605be2b4aefb76ed91bd787f
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this seems to have slipped through the initial review
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525025
-base-commit: a707a5d84cdce6887275a1f9c6339e7755eae6c8
+ nixos/modules/misc/documentation/modular-services.nix | 4 ++++
+ pkgs/by-name/au/autopush-rs/service-autoconnect.nix   | 2 +-
+ pkgs/by-name/au/autopush-rs/service-autoendpoint.nix  | 2 +-
+ 3 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/misc/documentation/modular-services.nix b/nixos/modules/misc/documentation/modular-services.nix
+index edc60d3bb592..102fa396a758 100644
+--- a/nixos/modules/misc/documentation/modular-services.nix
++++ b/nixos/modules/misc/documentation/modular-services.nix
+@@ -19,6 +19,10 @@ let
+ 
+   modularServicesModule = {
+     options = {
++      "<imports = [ pkgs.autopush-rs.services.autoconnect ]>" =
++        fakeSubmodule pkgs.autopush-rs.services.autoconnect;
++      "<imports = [ pkgs.autopush-rs.services.autoendpoint ]>" =
++        fakeSubmodule pkgs.autopush-rs.services.autoendpoint;
+       "<imports = [ pkgs.ghostunnel.services.default ]>" = fakeSubmodule pkgs.ghostunnel.services.default;
+       "<imports = [ pkgs.ktls-utils.services.default ]>" = fakeSubmodule pkgs.ktls-utils.services.default;
+       "<imports = [ pkgs.php.services.default ]>" = fakeSubmodule pkgs.php.services.default;
+diff --git a/pkgs/by-name/au/autopush-rs/service-autoconnect.nix b/pkgs/by-name/au/autopush-rs/service-autoconnect.nix
+index eca44eee4b87..a7fc8c429f31 100644
+--- a/pkgs/by-name/au/autopush-rs/service-autoconnect.nix
++++ b/pkgs/by-name/au/autopush-rs/service-autoconnect.nix
+@@ -24,7 +24,7 @@ in
+             description = "Endpoint of the database server.";
+             type = lib.types.str;
+             default = "";
+-            example = lib.literalExpression "redis+socket://${config.services.redis.servers.autopush-rs.unixSocket}";
++            example = lib.literalExpression "redis+socket://\${config.services.redis.servers.autopush-rs.port}";
+           };
+         };
+       };
+diff --git a/pkgs/by-name/au/autopush-rs/service-autoendpoint.nix b/pkgs/by-name/au/autopush-rs/service-autoendpoint.nix
+index d4c87dff54a7..beaf6060b901 100644
+--- a/pkgs/by-name/au/autopush-rs/service-autoendpoint.nix
++++ b/pkgs/by-name/au/autopush-rs/service-autoendpoint.nix
+@@ -25,7 +25,7 @@ in
+               description = "Endpoint of the database server.";
+               type = lib.types.str;
+               default = "";
+-              example = lib.literalExpression "redis+socket://${config.services.redis.servers.autopush-rs.unixSocket}";
++              example = lib.literalExpression "redis+socket://\${config.services.redis.servers.autopush-rs.port}";
+             };
+           };
+         };
