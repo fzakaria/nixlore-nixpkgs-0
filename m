@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.24.1879 -> 0.24.1954
-Date: Wed, 27 May 2026 08:16:35 +0000
-Message-ID: <524571.c4552731491@nixpkgs.nixlore.dev>
-In-Reply-To: <524571@nixpkgs.nixlore.dev>
-References: <524571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: update-extensions.py: format with ruff
+Date: Wed, 27 May 2026 08:16:45 +0000
+Message-ID: <524696.rc3309450046@nixpkgs.nixlore.dev>
+In-Reply-To: <524696.rc3309049595@nixpkgs.nixlore.dev>
+References: <524696@nixpkgs.nixlore.dev> <524696.rc3309049595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524571#issuecomment-4552731491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524696#discussion_r3309450046
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre wants to merge this PR.
+> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nyanloutre is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I used `mypy --strict` previously but without CI, it does not really get enforced. `ruff` is also fine with me. I vaguely recall there was some interest in having Nixpkgs-wide formatting for scripts, in case it would be nice to coordinate with that, but cannot find it now.
