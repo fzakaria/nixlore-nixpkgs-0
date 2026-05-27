@@ -1,31 +1,39 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] cosmic-wallpapers: 1.0.13 -> 1.0.14
-Date: Wed, 27 May 2026 13:57:51 +0000
-Message-ID: <524857.patch.cc6b2cb56f0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] cosmic-workspaces-epoch: 1.0.13 -> 1.0.14
+Date: Wed, 27 May 2026 13:57:52 +0000
+Message-ID: <524857.patch.81a2e064a691@nixpkgs.nixlore.dev>
 In-Reply-To: <524857@nixpkgs.nixlore.dev>
 References: <524857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524857/commits/cc6b2cb56f0cda9008ae810b319c6b0af5c6707a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524857/commits/81a2e064a691b4fecc01e3d6fa00a91ab84f5cc1
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-wallpapers/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-workspaces-epoch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-index b6e8c2daa482..28d031e70c0f 100644
---- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
-+++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+index 2d55b4b3c5ef..c06924d5c0ba 100644
+--- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
++++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+@@ -14,14 +14,14 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cosmic-wallpapers";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-workspaces-epoch";
 -  version = "1.0.13";
 +  version = "1.0.14";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-workspaces-epoch";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-TdV/HeqUjaQcjAUDf5IP1GVwpc1gJEuOnu3Y0MlZoVs=";
++    hash = "sha256-u4p22qpxZPdBogzrJXGomqGGxgkpD0hdXf+3YNg2VIo=";
+   };
+ 
+   cargoHash = "sha256-Z5dC3W8QoDBZWBjHwRj9MC8EScDjQwUiUcOPTRDToDA=";
