@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libaec: 1.1.6 -> 1.1.7
-Date: Wed, 27 May 2026 00:11:44 +0000
-Message-ID: <524642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libaec: 1.1.6 -> 1.1.7
+Date: Wed, 27 May 2026 00:11:45 +0000
+Message-ID: <524642.patch.8d7f1c326fed@nixpkgs.nixlore.dev>
+In-Reply-To: <524642@nixpkgs.nixlore.dev>
+References: <524642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524642/commits/8d7f1c326fedc792e8e3cb12345f1cba1625537f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #522876.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6a792a71bfd22611ad167767298bee9244d5c339)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524642
-base-commit: 2bf288c65195df6a0252cf376a087f6211da230a
+ pkgs/by-name/li/libaec/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libaec/package.nix b/pkgs/by-name/li/libaec/package.nix
+index c9824823b669..3b7b1768c93b 100644
+--- a/pkgs/by-name/li/libaec/package.nix
++++ b/pkgs/by-name/li/libaec/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libaec";
+-  version = "1.1.6";
++  version = "1.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Deutsches-Klimarechenzentrum";
+     repo = "libaec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cxDP+JNwokxgzH9hO2zw+rIcz8XG7E8ujbAbWpgUEW8=";
++    hash = "sha256-aBm+CXCq7sdJb6Qq9sNuTzNj0nRwTJI20HsqUg1Qi/8=";
+   };
+ 
+   nativeBuildInputs = [
