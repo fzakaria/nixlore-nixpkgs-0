@@ -1,23 +1,24 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-desktop: Broken authentication since 3.5.xx
-Date: Wed, 27 May 2026 12:29:54 +0000
-Message-ID: <524797.c4554501971@nixpkgs.nixlore.dev>
-In-Reply-To: <524797@nixpkgs.nixlore.dev>
-References: <524797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] redis: 8.6.3 -> 8.8.0
+Date: Wed, 27 May 2026 12:31:54 +0000
+Message-ID: <524824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524797#issuecomment-4554501971
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524824
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This build of `github-desktop` seems to work for me:
+Bot-based backport to `release-26.05`, triggered by a label in #524196.
 
-```bash
-nix build github:dtomvan/nixpkgs/3df6711ec6354fe09453e0f1e79d3480ec606eb4#github-desktop
-# or without flakes
-nix-build -A github-desktop https://github.com/dtomvan/nixpkgs/archive/3df6711ec6354fe09453e0f1e79d3480ec606eb4.tar.gz
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Could you test it?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524824
+base-commit: 33fc7557677acafa1c675b576ceb474f0689071f
