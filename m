@@ -1,19 +1,27 @@
-From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
+From: "wduo87391" <wduo87391@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity-cli: Update to 1.0.3 and adding additonal maintainer
-Date: Wed, 27 May 2026 16:34:38 +0000
-Message-ID: <524900.c4556548323@nixpkgs.nixlore.dev>
-In-Reply-To: <524900@nixpkgs.nixlore.dev>
-References: <524900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
+Date: Wed, 27 May 2026 16:34:47 +0000
+Message-ID: <524799.rc3312315793@nixpkgs.nixlore.dev>
+In-Reply-To: <524799.rc3311997172@nixpkgs.nixlore.dev>
+References: <524799@nixpkgs.nixlore.dev> <524799.rc3311997172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524900#issuecomment-4556548323
-X-GitHub-Login: AdrielVelazquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#discussion_r3312315793
+X-GitHub-Login: wduo87391
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@u3kkasha These are great questions. 
+> diff --git a/pkgs/by-name/pr/project-graph/package.nix b/pkgs/by-name/pr/project-graph/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    description = "Node-based visual tool for organizing thoughts and notes";
+> +    homepage = "https://graphif.dev";
+> +    license = [
+> +      lib.licenses.mit
+> +      lib.licenses.gpl3Plus
 
-For some more complex packages it becomes tedious, especially if upstream drastically changes how you build from source. 
-
-For this specific package it's quite easy, I'm currently setting up a github action on my fork to auto create the PR whenever `curl https://storage.googleapis.com/antigravity-public/antigravity-cli/latest` changes versions.
+I'm sorry, I don't know why this link doesn't work. I'll try other methods. Could you perhaps find the repository by searching?
