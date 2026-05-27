@@ -1,25 +1,37 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nvidia-cutlass-dsl-libs-base: fix installation for proper discoverability
-Date: Wed, 27 May 2026 12:59:46 +0000
-Message-ID: <524544.rc3310886276@nixpkgs.nixlore.dev>
-In-Reply-To: <524544.rc3307144178@nixpkgs.nixlore.dev>
-References: <524544@nixpkgs.nixlore.dev> <524544.rc3307144178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.18.3 -> 1.18.4
+Date: Wed, 27 May 2026 13:12:22 +0000
+Message-ID: <524531.c4554809563@nixpkgs.nixlore.dev>
+In-Reply-To: <524531@nixpkgs.nixlore.dev>
+References: <524531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524544#discussion_r3310886276
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524531#issuecomment-4554809563
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix b/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
-> @@ -27,9 +27,7 @@ buildPythonPackage (finalAttrs: {
->      nvidia-cutlass-dsl-libs-base
->    ];
->  
-> -  # The `cutlass` module is provided by `nvidia-cutlass-dsl-libs-base` via a `.pth` file.
-> -  # pythonImportsCheck uses PYTHONPATH, which Python's site.py doesn't scan for `.pth` files.
-> -  dontUsePythonImportsCheck = true;
-> +  pythonImportsCheck = [ "cutlass" ];
+## `nixpkgs-review` result
 
-Probably, checking the same module again is redundant?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524531`
+Commit: [`f5a0531174cdf7b1d3f1c8cc338d5522f71079b8`](https://github.com/NixOS/nixpkgs/commit/f5a0531174cdf7b1d3f1c8cc338d5522f71079b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5a0531174cdf7b1d3f1c8cc338d5522f71079b8..pull/524531/head))
+Merge: [`85ae55b52caa5f25f39a0ed323cef2f6ec3e479e`](https://github.com/NixOS/nixpkgs/commit/85ae55b52caa5f25f39a0ed323cef2f6ec3e479e)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/26512854182
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fosrl-pangolin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fosrl-pangolin
