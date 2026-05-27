@@ -1,34 +1,19 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espresso: fix build
-Date: Wed, 27 May 2026 20:30:51 +0000
-Message-ID: <524997.patch.86126347f944@nixpkgs.nixlore.dev>
-In-Reply-To: <524997@nixpkgs.nixlore.dev>
-References: <524997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
+Date: Wed, 27 May 2026 20:31:03 +0000
+Message-ID: <524984.rc3313665016@nixpkgs.nixlore.dev>
+In-Reply-To: <524984@nixpkgs.nixlore.dev>
+References: <524984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524997/commits/86126347f9440a580255d975d65c687f9b7f7010
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#discussion_r3313665016
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/espresso/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/compact-bar-indexed.nix b/pkgs/by-name/ze/zellij/plugins/rust/compact-bar-indexed.nix
 
-diff --git a/pkgs/by-name/es/espresso/package.nix b/pkgs/by-name/es/espresso/package.nix
-index 1acbff192c8d..1ce6e8a5c848 100644
---- a/pkgs/by-name/es/espresso/package.nix
-+++ b/pkgs/by-name/es/espresso/package.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-z5By57VbmIt4sgRgvECnLbZklnDDWUA6fyvWVyXUzsI=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace utility/port.h \
-+      --replace-fail "VOID_HACK srandom();" "VOID_HACK srandom(unsigned int __seed);"
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   doCheck = true;
+Why not just build both binaries in the same derivation?
+
+Edit: I see, because the wrapper only accepts a single wasm file. Maybe we could look into writing two wrappers for this plugin instead of two "builders"?
