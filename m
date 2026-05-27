@@ -1,55 +1,335 @@
-From: "sinanmohd" <sinanmohd@users.noreply.github.com>
+From: "sinanmohd" <sinan@sinanmohd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seatd: fix broken sd notify
-Date: Wed, 27 May 2026 06:11:47 +0000
-Message-ID: <524699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "sdnotify-wrapper: drop"
+Date: Wed, 27 May 2026 06:11:48 +0000
+Message-ID: <524699.patch.09384d7270ee@nixpkgs.nixlore.dev>
+In-Reply-To: <524699@nixpkgs.nixlore.dev>
+References: <524699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524699/commits/09384d7270eed91a1eac560ad312b0b599a22b78
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e8019539903b73d2ac5691d10aa362da0a19567f.
-
-#521530
-
-i did some printf debugging, and seems like a bug in the notify_systemd function, i will figure this out with upstream
-in the meantime lets get this merged as people depend on this and it can cause wayland to crash every few minutes
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+reverts commit e8019539903b73d2ac5691d10aa362da0a19567f.
+drop deprecated header from sdnotify-wrapper
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524699
-base-commit: b4b13271d7ac32c9983c7438432df2b67f4b44a6
+ nixos/modules/services/desktops/seatd.nix     |   3 +-
+ pkgs/development/skaware-packages/default.nix |  10 +-
+ .../sdnotify-wrapper/default.nix              |  47 +++++
+ .../sdnotify-wrapper/sdnotify-wrapper.c       | 174 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |   1 -
+ pkgs/top-level/all-packages.nix               |   1 +
+ 6 files changed, 226 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/skaware-packages/sdnotify-wrapper/default.nix
+ create mode 100644 pkgs/development/skaware-packages/sdnotify-wrapper/sdnotify-wrapper.c
+
+diff --git a/nixos/modules/services/desktops/seatd.nix b/nixos/modules/services/desktops/seatd.nix
+index 939b9f338af9..bedcc9a43120 100644
+--- a/nixos/modules/services/desktops/seatd.nix
++++ b/nixos/modules/services/desktops/seatd.nix
+@@ -40,6 +40,7 @@ in
+   config = lib.mkIf cfg.enable {
+     environment.systemPackages = with pkgs; [
+       seatd
++      sdnotify-wrapper
+     ];
+     users.groups.seat = lib.mkIf (cfg.group == "seat") { };
+ 
+@@ -54,7 +55,7 @@ in
+         Type = "notify";
+         NotifyAccess = "all";
+         SyslogIdentifier = "seatd";
+-        ExecStart = "${lib.getExe' pkgs.s6 "s6-notify-socket-from-fd"} ${pkgs.seatd.bin}/bin/seatd -n 1 -u ${cfg.user} -g ${cfg.group} -l ${cfg.logLevel}";
++        ExecStart = "${pkgs.sdnotify-wrapper}/bin/sdnotify-wrapper ${pkgs.seatd.bin}/bin/seatd -n 1 -u ${cfg.user} -g ${cfg.group} -l ${cfg.logLevel}";
+         RestartSec = 1;
+         Restart = "always";
+       };
+diff --git a/pkgs/development/skaware-packages/default.nix b/pkgs/development/skaware-packages/default.nix
+index 0ae8c4d43865..b0877ada8c36 100644
+--- a/pkgs/development/skaware-packages/default.nix
++++ b/pkgs/development/skaware-packages/default.nix
+@@ -1,8 +1,4 @@
+-{
+-  lib,
+-  pkgs,
+-  config,
+-}:
++{ lib, pkgs }:
+ 
+ lib.makeScope pkgs.newScope (
+   self:
+@@ -26,6 +22,7 @@ lib.makeScope pkgs.newScope (
+     # libs
+     skalibs = callPackage ./skalibs { };
+     skalibs_2_10 = callPackage ./skalibs/2_10.nix { };
++    sdnotify-wrapper = callPackage ./sdnotify-wrapper { };
+ 
+     # s6 tooling
+     s6 = callPackage ./s6 { };
+@@ -43,7 +40,4 @@ lib.makeScope pkgs.newScope (
+     s6-portable-utils-man-pages = self.s6-portable-utils.passthru.manpages;
+     s6-rc-man-pages = self.s6-rc.passthru.manpages;
+   }
+-  // lib.optionalAttrs config.allowAliases {
+-    sdnotify-wrapper = throw "sdnotify-wrapper has been removed in favour of s6-notify-socket-from-fd in the s6 package";
+-  }
+ )
+diff --git a/pkgs/development/skaware-packages/sdnotify-wrapper/default.nix b/pkgs/development/skaware-packages/sdnotify-wrapper/default.nix
+new file mode 100644
+index 000000000000..d9fa940a3294
+--- /dev/null
++++ b/pkgs/development/skaware-packages/sdnotify-wrapper/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  runCommandCC,
++  skalibs,
++}:
++
++let
++  # From https://skarnet.org/software/misc/sdnotify-wrapper.c,
++  # which is unversioned.
++  src = ./sdnotify-wrapper.c;
++
++in
++runCommandCC "sdnotify-wrapper"
++  {
++
++    outputs = [
++      "bin"
++      "doc"
++      "out"
++    ];
++
++    meta = {
++      homepage = "https://skarnet.org/software/misc/sdnotify-wrapper.c";
++      description = "Use systemd sd_notify without having to link against libsystemd";
++      mainProgram = "sdnotify-wrapper";
++      platforms = lib.platforms.linux;
++      license = lib.licenses.isc;
++      maintainers = with lib.maintainers; [ Profpatsch ];
++    };
++
++  }
++  ''
++    mkdir -p $bin/bin
++    mkdir $out
++
++    # the -lskarnet has to come at the end to support static builds
++    $CC \
++      -o $bin/bin/sdnotify-wrapper \
++      -I${skalibs.dev}/include \
++      -L${skalibs.lib}/lib \
++      ${src} \
++      -lskarnet
++
++    mkdir -p $doc/share/doc/sdnotify-wrapper
++    # copy the documentation comment
++    sed -ne '/Usage:/,/*\//p' ${src} > $doc/share/doc/sdnotify-wrapper/README
++  ''
+diff --git a/pkgs/development/skaware-packages/sdnotify-wrapper/sdnotify-wrapper.c b/pkgs/development/skaware-packages/sdnotify-wrapper/sdnotify-wrapper.c
+new file mode 100644
+index 000000000000..00ede0b2d706
+--- /dev/null
++++ b/pkgs/development/skaware-packages/sdnotify-wrapper/sdnotify-wrapper.c
+@@ -0,0 +1,174 @@
++/*
++   Copyright: (C)2015-2020 Laurent Bercot.  http://skarnet.org/
++   ISC license. See http://opensource.org/licenses/ISC
++
++   Build-time requirements: skalibs.  https://skarnet.org/software/skalibs/
++   Run-time requirements: none, if you link skalibs statically.
++
++   Compilation:
++     gcc -o sdnotify-wrapper -L/usr/lib/skalibs sdnotify-wrapper.c -lskarnet
++   Use /usr/lib/skalibs/libskarnet.a instead of -lskarnet to link statically.
++   Adapt gcc's -I and -L options to your skalibs installation paths.
++
++   Usage: if a daemon would be launched by systemd as "foobard args...",
++   launch it as "sdnotify-wrapper foobard args..." instead, and you can now
++   tell systemd that this daemon supports readiness notification.
++
++   Instead of using sd_notify() and having to link against the systemd
++   library, the daemon notifies readiness by writing whatever it wants
++   to a file descriptor (by default: stdout), then a newline. (Then it
++   should close that file descriptor.) The simplest way is something like
++   int notify_readiness() { write(1, "\n", 1) ; close(1) ; }
++   This mechanism is understandable by any notification readiness framework.
++
++   Readiness notification occurs when the newline is written, not when
++   the descriptor is closed; but since sdnotify-wrapper stops reading
++   after the first newline and will exit, any subsequent writes will
++   fail and it's best to simply close the descriptor right away.
++
++   sdnotify-wrapper sees the notification when it occurs and sends it
++   to systemd using the sd_notify format.
++
++   Options:
++     -d fd: the daemon will write its notification on descriptor fd.
++     Default is 1.
++     -f: do not doublefork. Use if the daemon waits for children it does
++     not know it has (for instance, superservers do this). When in doubt,
++     do not use that option, or you may have a zombie hanging around.
++     -t timeout: if the daemon has not sent a notification after timeout
++     milliseconds, give up and exit; systemd will not be notified.
++     -k: keep the NOTIFY_SOCKET environment variable when execing into the
++     daemon. By default, the variable is unset: the daemon should not need it.
++
++   Notes:
++     sdnotify-wrapper does not change the daemon's pid. It runs as a
++     (grand)child of the daemon.
++     If the NOTIFY_SOCKET environment variable is not set, sdnotify-wrapper
++     does nothing - it only execs into the daemon.
++     sdnotify-wrapper is more liberal than sd_notify(). It will accept
++     a relative path in NOTIFY_SOCKET.
++*/
++
++
++#include <sys/types.h>
++#include <string.h>
++#include <unistd.h>
++#include <stdlib.h>
++#include <errno.h>
++#include <sys/socket.h>
++#include <sys/un.h>
++
++#include <skalibs/uint64.h>
++#include <skalibs/types.h>
++#include <skalibs/bytestr.h>
++#include <skalibs/sgetopt.h>
++#include <skalibs/strerr.h>
++#include <skalibs/allreadwrite.h>
++#include <skalibs/tai.h>
++#include <skalibs/iopause.h>
++#include <skalibs/djbunix.h>
++#include <skalibs/socket.h>
++#include <skalibs/exec.h>
++
++#define USAGE "sdnotify-wrapper [ -d fd ] [ -f ] [ -t timeout ] [ -k ] prog..."
++#define dieusage() strerr_dieusage(100, USAGE)
++
++#define VAR "NOTIFY_SOCKET"
++
++static inline int ipc_sendto (int fd, char const *s, size_t len, char const *path)
++{
++  struct sockaddr_un sa ;
++  size_t l = strlen(path) ;
++  if (l > IPCPATH_MAX) return (errno = ENAMETOOLONG, 0) ;
++  memset(&sa, 0, sizeof sa) ;
++  sa.sun_family = AF_UNIX ;
++  memcpy(sa.sun_path, path, l+1) ;
++  if (path[0] == '@') sa.sun_path[0] = 0 ;
++  return sendto(fd, s, len, MSG_NOSIGNAL, (struct sockaddr *)&sa, sizeof sa) >= 0 ;
++}
++
++static inline void notify_systemd (pid_t pid, char const *socketpath)
++{
++  size_t n = 16 ;
++  char fmt[16 + PID_FMT] = "READY=1\nMAINPID=" ;
++  int fd = ipc_datagram_b() ;
++  if (fd < 0) strerr_diefu1sys(111, "create socket") ;
++  n += pid_fmt(fmt + n, pid) ;
++  fmt[n++] = '\n' ;
++  if (!ipc_sendto(fd, fmt, n, socketpath))
++    strerr_diefu2sys(111, "send notification message to ", socketpath) ;
++  close(fd) ;
++}
++
++static inline int run_child (int fd, unsigned int timeout, pid_t pid, char const *s)
++{
++  char dummy[4096] ;
++  iopause_fd x = { .fd = fd, .events = IOPAUSE_READ } ;
++  tain deadline ;
++  tain_now_g() ;
++  if (timeout) tain_from_millisecs(&deadline, timeout) ;
++  else deadline = tain_infinite_relative ;
++  tain_add_g(&deadline, &deadline) ;
++  for (;;)
++  {
++    int r = iopause_g(&x, 1, &deadline) ;
++    if (r < 0) strerr_diefu1sys(111, "iopause") ;
++    if (!r) return 99 ;
++    r = sanitize_read(fd_read(fd, dummy, 4096)) ;
++    if (r < 0)
++      if (errno == EPIPE) return 1 ;
++      else strerr_diefu1sys(111, "read from parent") ;
++    else if (r && memchr(dummy, '\n', r)) break ;
++  }
++  close(fd) ;
++  notify_systemd(pid, s) ;
++  return 0 ;
++}
++
++int main (int argc, char const *const *argv)
++{
++  char const *s = getenv(VAR) ;
++  unsigned int fd = 1 ;
++  unsigned int timeout = 0 ;
++  int df = 1, keep = 0 ;
++  PROG = "sdnotify-wrapper" ;
++  {
++    subgetopt l = SUBGETOPT_ZERO ;
++    for (;;)
++    {
++      int opt = subgetopt_r(argc, argv, "d:ft:k", &l) ;
++      if (opt == -1) break ;
++      switch (opt)
++      {
++        case 'd' : if (!uint0_scan(l.arg, &fd)) dieusage() ; break ;
++        case 'f' : df = 0 ; break ;
++        case 't' : if (!uint0_scan(l.arg, &timeout)) dieusage() ; break ;
++        case 'k' : keep = 1 ; break ;
++        default : dieusage() ;
++      }
++    }
++    argc -= l.ind ; argv += l.ind ;
++  }
++  if (!argc) dieusage() ;
++
++  if (!s) xexec(argv) ;
++  else
++  {
++    pid_t parent = getpid() ;
++    pid_t child ;
++    int p[2] ;
++    if (pipe(p) < 0) strerr_diefu1sys(111, "pipe") ;
++    child = df ? doublefork() : fork() ;
++    if (child < 0) strerr_diefu1sys(111, df ? "doublefork" : "fork") ;
++    else if (!child)
++    {
++      PROG = "sdnotify-wrapper (child)" ;
++      close(p[1]) ;
++      return run_child(p[0], timeout, parent, s) ;
++    }
++    close(p[0]) ;
++    if (fd_move((int)fd, p[1]) < 0) strerr_diefu1sys(111, "move descriptor") ;
++    if (keep) xexec(argv) ;
++    else xmexec_m(argv, VAR, sizeof(VAR)) ;
++  }
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9888380d2515..a95af0af73f8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1914,7 +1914,6 @@ mapAliases {
+   SDL2_classic_image = throw "'SDL2_classic_image' has been removed as part of the deprecation of 'SDL2_classic'. Consider upgrading to 'SDL2_image' built with 'sdl2-compat'."; # Added 2025-05-20
+   SDL2_classic_mixer = throw "'SDL2_classic_mixer' has been removed as part of the deprecation of 'SDL2_classic'. Consider upgrading to 'SDL2_mixer' built with 'sdl2-compat'."; # Added 2025-05-20
+   SDL2_classic_ttf = throw "'SDL2_classic_ttf' has been removed as part of the deprecation of 'SDL2_classic'. Consider upgrading to 'SDL2_ttf' built with 'sdl2-compat'."; # Added 2025-05-20
+-  sdnotify-wrapper = skawarePackages.sdnotify-wrapper;
+   seafile-server = throw "'seafile-server' has been removed as it is unmaintained"; # Added 2025-08-21
+   seahub = throw "'seahub' has been removed as it is unmaintained"; # Added 2025-08-21
+   semantik = throw "'semantik' has been removed as it depended on EOL qt5 webengine"; # Added 2026-04-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index addfc5657ab4..dbcda34d71dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7209,6 +7209,7 @@ with pkgs;
+     s6-portable-utils-man-pages
+     s6-rc
+     s6-rc-man-pages
++    sdnotify-wrapper
+     skalibs
+     skalibs_2_10
+     tipidee
