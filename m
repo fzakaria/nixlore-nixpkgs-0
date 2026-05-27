@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tar:_3.3.0_=E2=86=92_3.5.0?=
-Date: Wed, 27 May 2026 13:18:48 +0000
-Message-ID: <524321.c4554864068@nixpkgs.nixlore.dev>
-In-Reply-To: <524321@nixpkgs.nixlore.dev>
-References: <524321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beon: use installFonts
+Date: Wed, 27 May 2026 13:57:34 +0000
+Message-ID: <524169.r4372941022@nixpkgs.nixlore.dev>
+In-Reply-To: <524169@nixpkgs.nixlore.dev>
+References: <524169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524321#issuecomment-4554864068
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524169#pullrequestreview-4372941022
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524840
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
