@@ -1,17 +1,16 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "lucg" <lucg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manga-cli: unstable-2022-04-11 -> unstable-2022-02-08
-Date: Tue, 26 May 2026 08:45:15 +0000
-Message-ID: <472789.r4362106815@nixpkgs.nixlore.dev>
-In-Reply-To: <472789@nixpkgs.nixlore.dev>
-References: <472789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys-slang: init at 0-unstable-2025-12-15
+Date: Wed, 27 May 2026 14:57:00 +0000
+Message-ID: <472800.c4555726654@nixpkgs.nixlore.dev>
+In-Reply-To: <472800@nixpkgs.nixlore.dev>
+References: <472800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472789#pullrequestreview-4362106815
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472800#issuecomment-4555726654
+X-GitHub-Login: lucg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
+@Emin017 just bumping this- is there anything additional I should do to proceed?
+Thanks again for the help.
