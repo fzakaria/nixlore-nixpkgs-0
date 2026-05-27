@@ -1,27 +1,27 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] zellijPlugins.autolock: init at 0.2.2
-Date: Wed, 27 May 2026 19:49:37 +0000
-Message-ID: <524984.patch.78814b6c20b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] zellijPlugins.bookmarks: init at 0.6.0
+Date: Wed, 27 May 2026 19:49:38 +0000
+Message-ID: <524984.patch.505806fded0b@nixpkgs.nixlore.dev>
 In-Reply-To: <524984@nixpkgs.nixlore.dev>
 References: <524984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/78814b6c20b89fa6d34514185350085fb1e0cdfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/505806fded0b470de69cc25de477b27febaaae5b
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ze/zellij/plugins/rust/autolock.nix       | 25 +++++++++++++++++++
+ .../ze/zellij/plugins/rust/bookmarks.nix      | 25 +++++++++++++++++++
  1 file changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/autolock.nix
+ create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/bookmarks.nix
 
-diff --git a/pkgs/by-name/ze/zellij/plugins/rust/autolock.nix b/pkgs/by-name/ze/zellij/plugins/rust/autolock.nix
+diff --git a/pkgs/by-name/ze/zellij/plugins/rust/bookmarks.nix b/pkgs/by-name/ze/zellij/plugins/rust/bookmarks.nix
 new file mode 100644
-index 000000000000..f758a8ae52c8
+index 000000000000..6d17db809844
 --- /dev/null
-+++ b/pkgs/by-name/ze/zellij/plugins/rust/autolock.nix
++++ b/pkgs/by-name/ze/zellij/plugins/rust/bookmarks.nix
 @@ -0,0 +1,25 @@
 +{
 +  lib,
@@ -29,22 +29,22 @@ index 000000000000..f758a8ae52c8
 +  fetchFromGitHub,
 +}:
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zellij-autolock";
-+  version = "0.2.2";
++  pname = "zellij-bookmarks";
++  version = "0.6.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "fresh2dev";
-+    repo = "zellij-autolock";
-+    tag = finalAttrs.version;
-+    hash = "sha256-uU7wWSdOhRLQN6cG4NvA9yASlvRwB6gggX89B5K9dyQ=";
++    owner = "yaroslavborbat";
++    repo = "zellij-bookmarks";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-QTQsZsNupWkua0oO2FqicHrK7utavZ+fRCR8dIDBYyU=";
 +  };
 +
-+  cargoHash = "sha256-ULBQN+EBvyEIdoaLpiMNqoDEQ8Lu0Sc3OeweuKMiIU0=";
++  cargoHash = "sha256-htBt3HQo8P76WludBmBxt/5wKbiGnmCJnJkFoUoMzZ0=";
 +
 +  meta = {
-+    description = "Autolock Zellij when certain processes open";
-+    homepage = "https://github.com/fresh2dev/zellij-autolock";
-+    changelog = "https://github.com/fresh2dev/zellij-autolock/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Create, manage, and quickly insert command bookmarks into the terminal";
++    homepage = "https://github.com/yaroslavborbat/zellij-bookmarks";
++    changelog = "https://github.com/yaroslavborbat/zellij-bookmarks/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +  };
 +})
