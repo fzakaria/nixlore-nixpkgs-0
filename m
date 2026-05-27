@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.claripy: 9.2.193 -> 9.3.7
-Date: Tue, 19 May 2026 08:11:10 +0000
-Message-ID: <436082.c4485719661@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 17:53:54 +0000
+Message-ID: <436082.c4557156831@nixpkgs.nixlore.dev>
 In-Reply-To: <436082@nixpkgs.nixlore.dev>
 References: <436082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436082#issuecomment-4485719661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436082#issuecomment-4557156831
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for python3Packages.claripy is: https://github.com/angr/claripy
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 9.2.215 with grep in /nix/store/645p3bp9r9cq51li80d4kj73x169c4z7-python3.13-claripy-9.2.215
-- found 9.2.215 in filename of file in /nix/store/645p3bp9r9cq51li80d4kj73x169c4z7-python3.13-claripy-9.2.215
+- found 9.2.219 with grep in /nix/store/mahyrc0b0pas3gi90fhf313f21dxv4xq-python3.13-claripy-9.2.219
+- found 9.2.219 in filename of file in /nix/store/mahyrc0b0pas3gi90fhf313f21dxv4xq-python3.13-claripy-9.2.219
 
 ---
 
@@ -59,7 +59,7 @@ python314Packages.claripy
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/645p3bp9r9cq51li80d4kj73x169c4z7-python3.13-claripy-9.2.215 \
+nix-store -r /nix/store/mahyrc0b0pas3gi90fhf313f21dxv4xq-python3.13-claripy-9.2.219 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -71,16 +71,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.claripy https://github.com/r-ryantm/nixpkgs/archive/95416a694cd8ce0afd02bb5f2c247f8d924b423c.tar.gz
+nix-build -A python3Packages.claripy https://github.com/r-ryantm/nixpkgs/archive/a5baa4d98e8a1ccc7ef913c2e521935ac51dd9b6.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/95416a694cd8ce0afd02bb5f2c247f8d924b423c#python3Packages.claripy
+nix build github:r-ryantm/nixpkgs/a5baa4d98e8a1ccc7ef913c2e521935ac51dd9b6#python3Packages.claripy
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/645p3bp9r9cq51li80d4kj73x169c4z7-python3.13-claripy-9.2.215
-ls -la /nix/store/645p3bp9r9cq51li80d4kj73x169c4z7-python3.13-claripy-9.2.215/bin
+ls -la /nix/store/mahyrc0b0pas3gi90fhf313f21dxv4xq-python3.13-claripy-9.2.219
+ls -la /nix/store/mahyrc0b0pas3gi90fhf313f21dxv4xq-python3.13-claripy-9.2.219/bin
 ```
 ---
 
@@ -98,7 +98,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `95416a694cd8ce0afd02bb5f2c247f8d924b423c`
+Commit: `a5baa4d98e8a1ccc7ef913c2e521935ac51dd9b6`
 
 ---
 ### `x86_64-linux`
