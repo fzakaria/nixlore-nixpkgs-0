@@ -1,25 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: Disable node20 runtime by default
-Date: Wed, 27 May 2026 14:09:57 +0000
-Message-ID: <524856.rc3311348506@nixpkgs.nixlore.dev>
-In-Reply-To: <524856.patch.505e8321d8e1@nixpkgs.nixlore.dev>
-References: <524856@nixpkgs.nixlore.dev> <524856.patch.505e8321d8e1@nixpkgs.nixlore.dev>
+Subject: Re: manifold: build failures on aarch64-darwin due to failing tests
+Date: Wed, 27 May 2026 14:11:09 +0000
+Message-ID: <524585.c4555305923@nixpkgs.nixlore.dev>
+In-Reply-To: <524585@nixpkgs.nixlore.dev>
+References: <524585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524856#discussion_r3311348506
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524585#issuecomment-4555305923
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-> @@ -17,7 +17,8 @@
->    runtimeShell,
->    # List of Node.js runtimes the package should support
->    nodeRuntimes ? [
-> -    "node20"
-> +    # Node.js 20.x has reached EOL and is marked as insecure in Nixpkgs
-> +    # "node20"
+simply excellent digging!
 
-```suggestion
-```
+upcoming bump will fix this 
+
+* https://github.com/elalish/manifold/pull/1736#issuecomment-4551034326
