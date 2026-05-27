@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argc: 1.23.0 -> 1.24.0
-Date: Wed, 27 May 2026 09:43:31 +0000
-Message-ID: <524698.merged.1779875011@nixpkgs.nixlore.dev>
-In-Reply-To: <524698@nixpkgs.nixlore.dev>
-References: <524698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jackett: 0.24.1879 -> 0.24.1954
+Date: Wed, 27 May 2026 09:43:48 +0000
+Message-ID: <524730.c4553379075@nixpkgs.nixlore.dev>
+In-Reply-To: <524730@nixpkgs.nixlore.dev>
+References: <524730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524698
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524730#issuecomment-4553379075
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6173d6d5a5c5013781eb218c7fc4675ba42bf7b8.
+@NixOS/nixpkgs-merge-bot merge
