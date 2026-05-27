@@ -1,19 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pnpm: 11.1.2 -> 11.3.0
-Date: Wed, 27 May 2026 12:34:44 +0000
-Message-ID: <522531.r4372352649@nixpkgs.nixlore.dev>
-In-Reply-To: <522531@nixpkgs.nixlore.dev>
-References: <522531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.4.1 -> 3.4.3
+Date: Wed, 27 May 2026 12:38:32 +0000
+Message-ID: <522245.rc3310810404@nixpkgs.nixlore.dev>
+In-Reply-To: <522245.rc3279117404@nixpkgs.nixlore.dev>
+References: <522245@nixpkgs.nixlore.dev> <522245.rc3279117404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522531#pullrequestreview-4372352649
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522245#discussion_r3310810404
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+> @@ -23,27 +23,22 @@
+> [...]
+> +  preBuild = ''
+> +    patchShebangs ./runtests.py
+> +  '';
+> 
+>    nativeBuildInputs = [
+>      updateAutotoolsGnuConfigScriptsHook
+>      perl
+> +    python3
 
-Diff looks good, dumping config is a nice addition :)
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+@pyrox0 Can you respond to that?
