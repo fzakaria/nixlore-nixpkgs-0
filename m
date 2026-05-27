@@ -1,78 +1,175 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpu-burn: 0-unstable-2025-11-04 -> 0-unstable-2026-05-27
-Date: Wed, 27 May 2026 09:00:37 +0000
-Message-ID: <524738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpu-burn: 0-unstable-2025-11-04 -> 0-unstable-2026-05-27
+Date: Wed, 27 May 2026 09:00:38 +0000
+Message-ID: <524738.patch.3a75e794be9f@nixpkgs.nixlore.dev>
+In-Reply-To: <524738@nixpkgs.nixlore.dev>
+References: <524738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524738/commits/3a75e794be9fe3f93521da26280364e1347b5c25
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Tested locally:
-```
-❯ /nix/store/7wkgmf9dg5wrbrq1xin5m060jbaq3csc-gpu-burn-0-unstable-2026-05-27/bin/gpu_burn
-Run length not specified in the command line. Using compare file: /nix/store/7wkgmf9dg5wrbrq1xin5m060jbaq3csc-gpu-burn-0-unstable-2026-05-27/share/compare.fatbin
-Burning for 10 seconds.
-GPU 0: NVIDIA GeForce RTX 3060 (UUID: GPU-7d08a1e6-4634-499f-d58a-91bf77137f69)
-cuInit returned 0 (no error)
-Initialized device 0 with 11904 MB of memory (10618 MB available, using 9556 MB of it), using FLOATS
-Results are 268435456 bytes each, thus performing 35 iterations
-40.0%  proc'd: 35 (8930 Gflop/s)   errors: 0   temps: 54 C
-        Summary at:   Wed May 27 11:07:33 AM CEST 2026
-
-80.0%  proc'd: 70 (9391 Gflop/s)   errors: 0   temps: 67 C
-        Summary at:   Wed May 27 11:07:37 AM CEST 2026
-
-100.0%  proc'd: 70 (9391 Gflop/s)   errors: 0   temps: 67 C
-        Summary at:   Wed May 27 11:07:39 AM CEST 2026
-
-100.0%  proc'd: 105 (9360 Gflop/s)   errors: 0   temps: 70 C
-Killing processes with SIGTERM (soft kill)
-Freed memory for dev 0
-Uninitted cublas
-done
-
-Tested 1 GPUs:
-        GPU 0: OK
-```
-
-cc @NixOS/cuda-maintainers
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524738
-base-commit: 17073ba2b6c88bc67c2bdd0332e7e7aa8c71d616
+ ...bin-and-make-arch-compute_X-conditio.patch | 121 ------------------
+ pkgs/by-name/gp/gpu-burn/package.nix          |   9 +-
+ 2 files changed, 3 insertions(+), 127 deletions(-)
+ delete mode 100644 pkgs/by-name/gp/gpu-burn/0001-Emit-compare.fatbin-and-make-arch-compute_X-conditio.patch
+
+diff --git a/pkgs/by-name/gp/gpu-burn/0001-Emit-compare.fatbin-and-make-arch-compute_X-conditio.patch b/pkgs/by-name/gp/gpu-burn/0001-Emit-compare.fatbin-and-make-arch-compute_X-conditio.patch
+deleted file mode 100644
+index a0117b075dab..000000000000
+--- a/pkgs/by-name/gp/gpu-burn/0001-Emit-compare.fatbin-and-make-arch-compute_X-conditio.patch
++++ /dev/null
+@@ -1,121 +0,0 @@
+-From b8dc3f753bd2aefb192f95688dc12797bc041627 Mon Sep 17 00:00:00 2001
+-From: Connor Baker <ConnorBaker01@gmail.com>
+-Date: Tue, 19 May 2026 20:16:28 -0700
+-Subject: [PATCH] Emit compare.fatbin and make -arch=compute_X conditional
+-
+-cuModuleLoad accepts cubin/fatbin/PTX interchangeably, so the C++ side
+-just needs the filename swap.  The benefit is that callers wanting to
+-target multiple architectures (or to opt into architecture-conditional
+-sm_90a / family-specific compute_100f features) can now append -gencode
+-flags via NVCCFLAGS; -ptx output is a single-arch text format with no
+-way to multiplex more than one architecture into one file.
+-
+-To let those callers fully control which architectures end up in the
+-fatbin, guard the default -arch=compute_$(COMPUTE) entry behind a non-
+-empty check.  'make COMPUTE=' now skips it; default 'make' and
+-'make COMPUTE=86' behave exactly as before.
+-
+-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+----
+- Dockerfile       |  2 +-
+- Makefile         | 10 ++++++----
+- README.md        |  8 ++++++++
+- gpu-burn.8       |  2 +-
+- gpu_burn-drv.cpp |  2 +-
+- 5 files changed, 17 insertions(+), 7 deletions(-)
+-
+-diff --git a/Dockerfile b/Dockerfile
+-index 08e5202..1c46976 100644
+---- a/Dockerfile
+-+++ b/Dockerfile
+-@@ -12,7 +12,7 @@ RUN make
+- FROM nvidia/cuda:${CUDA_VERSION}-runtime-${IMAGE_DISTRO}
+- 
+- COPY --from=builder /build/gpu_burn /app/
+--COPY --from=builder /build/compare.ptx /app/
+-+COPY --from=builder /build/compare.fatbin /app/
+- 
+- WORKDIR /app
+- 
+-diff --git a/Makefile b/Makefile
+-index ec54a19..d23425a 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -32,23 +32,25 @@ IMAGE_DISTRO ?= ubi8
+- 
+- override NVCCFLAGS ?=
+- override NVCCFLAGS += -I${CUDAPATH}/include
+-+ifneq ($(strip $(COMPUTE)),)
+- override NVCCFLAGS += -arch=compute_$(subst .,,${COMPUTE})
+-+endif
+- 
+- IMAGE_NAME ?= gpu-burn
+- 
+- .PHONY: clean
+- 
+--gpu_burn: gpu_burn-drv.o compare.ptx
+-+gpu_burn: gpu_burn-drv.o compare.fatbin
+- 	g++ -o $@ $< -O3 ${LDFLAGS}
+- 
+- %.o: %.cpp
+- 	g++ ${CFLAGS} -c $<
+- 
+--%.ptx: %.cu
+--	PATH="${PATH}:${CCPATH}:." ${NVCC} ${NVCCFLAGS} -ptx $< -o $@
+-+%.fatbin: %.cu
+-+	PATH="${PATH}:${CCPATH}:." ${NVCC} ${NVCCFLAGS} -fatbin $< -o $@
+- 
+- clean:
+--	$(RM) *.ptx *.o gpu_burn
+-+	$(RM) *.fatbin *.o gpu_burn
+- 
+- image:
+- 	docker build --build-arg CUDA_VERSION=${CUDA_VERSION} --build-arg IMAGE_DISTRO=${IMAGE_DISTRO} -t ${IMAGE_NAME} .
+-diff --git a/README.md b/README.md
+-index ca95342..1b050bf 100644
+---- a/README.md
+-+++ b/README.md
+-@@ -37,6 +37,14 @@ To override this with a different value:
+- 
+- `make COMPUTE=<compute capability value>`
+- 
+-+`COMPUTE` selects a single virtual architecture for the default `-arch`
+-+flag.  For a fat binary targeting multiple architectures, or to opt into
+-+architecture-conditional (`sm_90a`) or family-specific (`compute_100f`)
+-+features, set `COMPUTE=` to suppress the default and drive the build
+-+entirely from `-gencode` flags via `NVCCFLAGS`:
+-+
+-+`make COMPUTE= NVCCFLAGS='-gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_90,code=sm_90'`
+-+
+- CFLAGS can be added when invoking make to add to the default
+- list of compiler flags:
+- 
+-diff --git a/gpu-burn.8 b/gpu-burn.8
+-index bf071a4..b1c46c4 100644
+---- a/gpu-burn.8
+-+++ b/gpu-burn.8
+-@@ -19,7 +19,7 @@ GPU Burn
+- .br
+- \fB\-i\fR N    Execute only on GPU N
+- .br
+--\fB\-c\fR FILE Use FILE as compare kernel.  Default is compare.ptx
+-+\fB\-c\fR FILE Use FILE as compare kernel.  Default is compare.fatbin
+- .br
+- \fB\-stts\fR T Set timeout threshold to T seconds for using SIGTERM to abort child processes before using SIGKILL.  Default is 30
+- .br
+-diff --git a/gpu_burn-drv.cpp b/gpu_burn-drv.cpp
+-index eae3532..a66ec9a 100644
+---- a/gpu_burn-drv.cpp
+-+++ b/gpu_burn-drv.cpp
+-@@ -30,7 +30,7 @@
+- // Matrices are SIZE*SIZE..  POT should be efficiently implemented in CUBLAS
+- #define SIZE 8192ul
+- #define USEMEM 0.9 // Try to allocate 90% of memory
+--#define COMPARE_KERNEL "compare.ptx"
+-+#define COMPARE_KERNEL "compare.fatbin"
+- 
+- // Used to report op/s, measured through Visual Profiler, CUBLAS from CUDA 7.5
+- // (Seems that they indeed take the naive dim^3 approach)
+--- 
+-2.43.0
+-
+diff --git a/pkgs/by-name/gp/gpu-burn/package.nix b/pkgs/by-name/gp/gpu-burn/package.nix
+index 42ece7eb5b9c..a14f33d306f0 100644
+--- a/pkgs/by-name/gp/gpu-burn/package.nix
++++ b/pkgs/by-name/gp/gpu-burn/package.nix
+@@ -21,20 +21,17 @@ let
+ in
+ backendStdenv.mkDerivation {
+   pname = "gpu-burn";
+-  version = "0-unstable-2025-11-04";
++  version = "0-unstable-2026-05-27";
+ 
+   strictDeps = true;
+ 
+   src = fetchFromGitHub {
+     owner = "wilicc";
+     repo = "gpu-burn";
+-    rev = "671f4be92477ce01cd9b536bc534a006dbee058f";
+-    hash = "sha256-zaGzwpdvF9dw3RypBO+g6FhjOFN8/F9+yI1+lLxLjgs=";
++    rev = "dfc30426a45613a36b5da53ef901a1e29d3db374";
++    hash = "sha256-/gDD6t3gGtPEZVageQyVRIb87gTa0yeygE45zmOVli4=";
+   };
+ 
+-  # TODO: drop once https://github.com/wilicc/gpu-burn/pull/148 lands.
+-  patches = [ ./0001-Emit-compare.fatbin-and-make-arch-compute_X-conditio.patch ];
+-
+   postPatch = ''
+     substituteInPlace gpu_burn-drv.cpp \
+       --replace-fail \
