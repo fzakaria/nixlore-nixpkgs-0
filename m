@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pyright: 1.1.409 -> 1.1.410
-Date: Wed, 27 May 2026 14:50:25 +0000
-Message-ID: <524690.merged.1779893425@nixpkgs.nixlore.dev>
-In-Reply-To: <524690@nixpkgs.nixlore.dev>
-References: <524690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: use hash control path format
+Date: Wed, 27 May 2026 14:51:43 +0000
+Message-ID: <524871.r4373392260@nixpkgs.nixlore.dev>
+In-Reply-To: <524871@nixpkgs.nixlore.dev>
+References: <524871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524690
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524871#pullrequestreview-4373392260
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 70f3f87ca70436ba0145125e4df26aaa55270c67.
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
