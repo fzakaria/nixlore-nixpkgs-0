@@ -1,31 +1,52 @@
-From: "puzzlewolf" <nixos@nora.pink>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] strictdoc: fix changelog location
-Date: Wed, 27 May 2026 10:46:46 +0000
-Message-ID: <524803.patch.aa0918d8d970@nixpkgs.nixlore.dev>
-In-Reply-To: <524803@nixpkgs.nixlore.dev>
-References: <524803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.led-ble: 1.1.8 -> 1.1.11
+Date: Wed, 27 May 2026 10:50:21 +0000
+Message-ID: <524804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524803/commits/aa0918d8d970a1430992b8e9c2a666f5db63273d
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524804
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/strictdoc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/Bluetooth-Devices/led-ble/compare/v1.1.8...v1.1.11
 
-diff --git a/pkgs/by-name/st/strictdoc/package.nix b/pkgs/by-name/st/strictdoc/package.nix
-index d0ecfb9f6883..c02084371d6a 100644
---- a/pkgs/by-name/st/strictdoc/package.nix
-+++ b/pkgs/by-name/st/strictdoc/package.nix
-@@ -79,7 +79,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   meta = {
-     description = "Software for technical documentation and requirements management";
-     homepage = "https://github.com/strictdoc-project/strictdoc";
--    changelog = "https://github.com/strictdoc-project/strictdoc/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/strictdoc-project/strictdoc/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.puzzlewolf ];
-     mainProgram = "strictdoc";
+Changelog: https://github.com/Bluetooth-Devices/led-ble/blob/v1.1.11/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524804
+base-commit: 4100e830e085863741bc69b156ec4ccd53ab5be0
