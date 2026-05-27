@@ -1,17 +1,15 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: drop/fix packages with 404 github repo
-Date: Wed, 27 May 2026 17:45:01 +0000
-Message-ID: <523922.r4374694577@nixpkgs.nixlore.dev>
-In-Reply-To: <523922@nixpkgs.nixlore.dev>
-References: <523922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.evisum: 2.0.9 -> 2.0.10
+Date: Wed, 27 May 2026 17:46:38 +0000
+Message-ID: <523980.merged.1779903998@nixpkgs.nixlore.dev>
+In-Reply-To: <523980@nixpkgs.nixlore.dev>
+References: <523980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523922#pullrequestreview-4374694577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523980
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Merged into master as 41a05ae7e91907d4131f3a38bd6cd85becf187eb.
