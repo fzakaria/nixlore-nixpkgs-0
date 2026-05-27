@@ -1,19 +1,48 @@
-From: "spartanxd31" <spartanxd31@users.noreply.github.com>
+From: "vimlinuz" <vimlinuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2512->2605
-Date: Wed, 27 May 2026 14:04:53 +0000
-Message-ID: <524662.c4555250064@nixpkgs.nixlore.dev>
-In-Reply-To: <524662@nixpkgs.nixlore.dev>
-References: <524662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] { tmuxPlugins.tmux-sm, mdwatch }: 0-unstable-2026-05-14 -> 0-unstable-2026-05-27
+Date: Wed, 27 May 2026 14:04:55 +0000
+Message-ID: <524859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524662#issuecomment-4555250064
-X-GitHub-Login: spartanxd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524859
+X-GitHub-Login: vimlinuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct. I updated it manually. I tried fixing the script but like you said Omnissa stopped publishing to the API.
+## Things done
 
-I was able to get it to run from the ./results/bin/ and I have had no issues so far. I have been using it since I made the PR last night.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-I am trying to run nixpkgs-review now to verify everything is good
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524859
+base-commit: 1a84c0264202e28964088ea6ed594ac62a678b97
