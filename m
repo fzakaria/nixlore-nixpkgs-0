@@ -1,31 +1,35 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/fastnetmon-advanced: adjust gobgp peer up message
-Date: Wed, 27 May 2026 14:18:20 +0000
-Message-ID: <524864.patch.0020162e2e5c@nixpkgs.nixlore.dev>
-In-Reply-To: <524864@nixpkgs.nixlore.dev>
-References: <524864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composefs: patch composefs#415
+Date: Wed, 27 May 2026 14:18:53 +0000
+Message-ID: <524861.c4555374515@nixpkgs.nixlore.dev>
+In-Reply-To: <524861@nixpkgs.nixlore.dev>
+References: <524861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524864/commits/0020162e2e5cb75e563895c3c56377d79cf8cb89
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524861#issuecomment-4555374515
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/fastnetmon-advanced.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/fastnetmon-advanced.nix b/nixos/tests/fastnetmon-advanced.nix
-index e9bce4f8eb9f..957f26017f4c 100644
---- a/nixos/tests/fastnetmon-advanced.nix
-+++ b/nixos/tests/fastnetmon-advanced.nix
-@@ -62,7 +62,7 @@
-       bird.wait_for_unit("bird.service")
- 
-       fnm.wait_until_succeeds('journalctl -eu fastnetmon.service | grep "BGP daemon restarted correctly"')
--      fnm.wait_until_succeeds("journalctl -eu gobgp.service | grep BGP_FSM_OPENCONFIRM")
-+      fnm.wait_until_succeeds('journalctl -eu gobgp.service | grep "Peer Up"')
-       bird.wait_until_succeeds("birdc show protocol fnm | grep Estab")
-       fnm.wait_until_succeeds('journalctl -eu fastnetmon.service | grep "API server listening"')
-       fnm.succeed("fcli set blackhole 172.23.42.123")
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524861`
+Commit: `aa27bf83bef7a3d410e9dd75df268ba916b29d65`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- bootc
+- composefs
+- composefs.dev
+- composefs.lib
+- ostree-full
+- ostree-full.dev
+- ostree-full.installedTests
+- ostree-full.man
+- rauc
