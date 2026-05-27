@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] systemd: fix tmpfiles errors when mount is noatime
-Date: Wed, 27 May 2026 06:46:17 +0000
-Message-ID: <524702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: fix tmpfiles errors when mount is noatime
+Date: Wed, 27 May 2026 06:46:18 +0000
+Message-ID: <524702.patch.cdb05332fe62@nixpkgs.nixlore.dev>
+In-Reply-To: <524702@nixpkgs.nixlore.dev>
+References: <524702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524702/commits/cdb05332fe62cca047cdba2a9ad18ec7984d0914
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523026.
+fixes #520485
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d28f57cdff13598302f9cbebf024a02530893d03)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524702
-base-commit: 398f17d7c632805a4e0c7843a4a73edee6f53b8f
+ pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index e589188a6099..a6dd663aef3c 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -5,6 +5,7 @@
+   pkgsCross,
+   testers,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPackages,
+   makeBinaryWrapper,
+   ninja,
+@@ -237,6 +238,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0003-add-rootprefix-to-lookup-dir-paths.patch
+     ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+     ./0005-core-don-t-taint-on-unmerged-usr.patch
++
++    # TODO: remove the following patch when systemd v261 is released.
++    # see upstream PR: https://github.com/systemd/systemd/pull/41232
++    (fetchpatch {
++      url = "https://github.com/systemd/systemd/commit/df45055942330fcd2b77389e449905e7f6ca34ec.patch";
++      hash = "sha256-PDh4mP9rYGCglp25346nExU2v6P0WYPfLZgu+YwzZ9c=";
++    })
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
+     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
