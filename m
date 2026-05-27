@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] html2pdf: add versionCheckHook
-Date: Wed, 27 May 2026 16:27:30 +0000
-Message-ID: <524912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] html2pdf: add versionCheckHook
+Date: Wed, 27 May 2026 16:27:31 +0000
+Message-ID: <524912.patch.2f3e6779d30d@nixpkgs.nixlore.dev>
+In-Reply-To: <524912@nixpkgs.nixlore.dev>
+References: <524912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524912/commits/2f3e6779d30d594426362243b8d740b50998d30a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523874.
+version flag is available in 0.8.3:
+https://github.com/ilaborie/html2pdf/commit/4886ded651458f8331898e81ed5ce5f2a94f957f
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8c7c19f27a69b29e26a5736cfb372c471f18c6bc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524912
-base-commit: 31f8371c17e02c6481c720502581c93426c51b9c
+ pkgs/by-name/ht/html2pdf/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ht/html2pdf/package.nix b/pkgs/by-name/ht/html2pdf/package.nix
+index f92ee0545bbd..3a663c3e4084 100644
+--- a/pkgs/by-name/ht/html2pdf/package.nix
++++ b/pkgs/by-name/ht/html2pdf/package.nix
+@@ -6,6 +6,7 @@
+   makeWrapper,
+   chromium,
+   withChromium ? (lib.meta.availableOn stdenv.hostPlatform chromium),
++  versionCheckHook,
+   nix-update-script,
+ }:
+ 
+@@ -41,6 +42,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ''
+   );
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
