@@ -1,21 +1,28 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Tue, 26 May 2026 22:34:33 +0000
-Message-ID: <522847.c4549593978@nixpkgs.nixlore.dev>
-In-Reply-To: <522847@nixpkgs.nixlore.dev>
-References: <522847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaec: 1.1.6 -> 1.1.7
+Date: Wed, 27 May 2026 00:04:25 +0000
+Message-ID: <522876.r4368404321@nixpkgs.nixlore.dev>
+In-Reply-To: <522876@nixpkgs.nixlore.dev>
+References: <522876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#issuecomment-4549593978
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522876#pullrequestreview-4368404321
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, would you be able to rebase onto staging? Just means that #523510 will be in the tree and thus builds will be fixed on staging.
+Approved.
 
-Hi, the cleanup is complete and the branch has been rebased onto staging as requested. The updated commit also addresses the GCC 13 build issues on Darwin. I’ve successfully built it on aarch64-darwin, and I expect it will also resolve the issue on x86_64-darwin. I’ve added logic to exclude gettext from nativeBuildInputs when building GCC/GNAT 13 to avoid header conflicts on Darwin. Let me know if this causes any issues on linux.
+Verified that the github hash matches the gitlab one:
+```
+❯ nix-prefetch-github Deutsches-Klimarechenzentrum libaec --rev v1.1.7
+{
+    "owner": "Deutsches-Klimarechenzentrum",
+    "repo": "libaec",
+    "rev": "0c4c01463d2c64a112a61271d317b74efb660608",
+    "hash": "sha256-aBm+CXCq7sdJb6Qq9sNuTzNj0nRwTJI20HsqUg1Qi/8="
+}
+```
 
-At the moment, the GNAT 13 darwin build is failing at stage2, and I’m not yet sure whether I’ll be able to resolve it. GNAT 14/15 should continue to build as expected across all platforms based on the fixes in the previous commit, but to be extra certain I will rebuild GNAT/GCC 14/15 on aarch64-darwin and aarch64-linux. That will take some time, and I’ll update once it’s complete.
-
-I’ve split the changes into two commits to keep them more manageable, let me know if you’d prefer them squashed.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
