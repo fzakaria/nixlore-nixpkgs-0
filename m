@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stable-diffusion-cpp-vulkan: master-703-bb90bfa -> master-719-f440ad9
-Date: Wed, 27 May 2026 14:53:14 +0000
-Message-ID: <524875.patch.70929cf74399@nixpkgs.nixlore.dev>
-In-Reply-To: <524875@nixpkgs.nixlore.dev>
-References: <524875@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/43] ankacoder-condensed: switch to finalAttrs pattern
+Date: Wed, 27 May 2026 14:53:15 +0000
+Message-ID: <524874.patch.b8e6d0e4640b@nixpkgs.nixlore.dev>
+In-Reply-To: <524874@nixpkgs.nixlore.dev>
+References: <524874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524875/commits/70929cf74399fef46e903ae1bb61592bd1abbcef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/b8e6d0e4640b62b33ebba9818fc7dbace9a40f96
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stable-diffusion-cpp/package.nix | 6 +++---
+ pkgs/by-name/an/ankacoder-condensed/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-index db590a7f7fdf..3e72bad4ad3b 100644
---- a/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-+++ b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-@@ -42,7 +42,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "stable-diffusion-cpp";
--  version = "master-703-bb90bfa";
-+  version = "master-719-f440ad9";
+diff --git a/pkgs/by-name/an/ankacoder-condensed/package.nix b/pkgs/by-name/an/ankacoder-condensed/package.nix
+index 359fd69ad37b..0b9c914a2634 100644
+--- a/pkgs/by-name/an/ankacoder-condensed/package.nix
++++ b/pkgs/by-name/an/ankacoder-condensed/package.nix
+@@ -4,12 +4,12 @@
+   fetchzip,
+ }:
  
-   outputs = [
-     "out"
-@@ -52,8 +52,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "leejet";
-     repo = "stable-diffusion.cpp";
--    rev = "master-703-bb90bfa";
--    hash = "sha256-5XRz7yO6N3Y7SN73smvuw/B1fhm2NrftKbL0W/lZrtE=";
-+    rev = "master-719-f440ad9";
-+    hash = "sha256-GkaEqBz5PR5hk1vMAVEAM32dYroHlZ0Qg/fISkhA8qs=";
-     fetchSubmodules = true;
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "ankacoder-condensed";
+   version = "1.100";
+ 
+   src = fetchzip {
+-    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoderCondensed.${version}.zip";
++    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoderCondensed.${finalAttrs.version}.zip";
+     stripRoot = false;
+     hash = "sha256-NHrkV4Sb7i+DC4e4lToEYzah3pI+sKyYf2rGbhWj7iY=";
    };
- 
+@@ -30,4 +30,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
