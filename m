@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity-cli: Update to 1.0.3 and adding additonal maintainer
-Date: Wed, 27 May 2026 17:27:50 +0000
-Message-ID: <524900.c4556953116@nixpkgs.nixlore.dev>
-In-Reply-To: <524900@nixpkgs.nixlore.dev>
-References: <524900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: use ffmpeg-headless
+Date: Wed, 27 May 2026 17:30:16 +0000
+Message-ID: <524863.c4556972136@nixpkgs.nixlore.dev>
+In-Reply-To: <524863@nixpkgs.nixlore.dev>
+References: <524863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524900#issuecomment-4556953116
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524863#issuecomment-4556972136
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@u3kkasha wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: u3kkasha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+No with how MLT exposes ffmpeg to applications it requires the full package just 1 example is Kdenlive/Shotcut(or other video editors using mlt framework) with headless they would lose the hardware encode/decode used for their video production due to stripping out VA-API and VDPAU there are additional considerations just figured I'd give an example it's integration is much deeper than what my understanding of OpenCV's to be which my understanding is it uses ffmpeg just to expose the codecs which are available in headless
