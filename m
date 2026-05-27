@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "puzzlewolf" <nixos@nora.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.html2pdf4doc: 0.0.31 -> 0.0.33
-Date: Wed, 27 May 2026 10:46:44 +0000
-Message-ID: <524803.patch.f5f042bb7afe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] strictdoc: 0.19.0 -> 0.21.1
+Date: Wed, 27 May 2026 10:46:45 +0000
+Message-ID: <524803.patch.00f12acc8331@nixpkgs.nixlore.dev>
 In-Reply-To: <524803@nixpkgs.nixlore.dev>
 References: <524803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524803/commits/f5f042bb7afe5170503cb2a3a98cf3c84a2b10e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524803/commits/00f12acc8331fb003150cda4ae2c659110b60efd
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/html2pdf4doc/default.nix | 4 ++--
+ pkgs/by-name/st/strictdoc/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/html2pdf4doc/default.nix b/pkgs/development/python-modules/html2pdf4doc/default.nix
-index 216d5ed88243..f47f4012a0f5 100644
---- a/pkgs/development/python-modules/html2pdf4doc/default.nix
-+++ b/pkgs/development/python-modules/html2pdf4doc/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/st/strictdoc/package.nix b/pkgs/by-name/st/strictdoc/package.nix
+index ba4e634bc9f0..d0ecfb9f6883 100644
+--- a/pkgs/by-name/st/strictdoc/package.nix
++++ b/pkgs/by-name/st/strictdoc/package.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "html2pdf4doc";
--  version = "0.0.31";
-+  version = "0.0.33";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "strictdoc";
+-  version = "0.19.0";
++  version = "0.21.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mettta";
-     repo = "html2pdf4doc_python";
-     tag = version;
--    hash = "sha256-ailiZfqO2NacJmCbWWtZ2bnerjc9mdJZKDVWNUTMEAg=";
-+    hash = "sha256-d5Y1llC7Yb1Vw2tvxAhgIw7wk18mFJ+sm8Rrr+UwxUI=";
+     owner = "strictdoc-project";
+     repo = "strictdoc";
+     tag = finalAttrs.version;
+-    hash = "sha256-UkXVn1GVWBBhjFaRvkVk+E9mug3i2k7SQk+7JVA8KSo=";
++    hash = "sha256-kKygvUCrkftEEKLoinVkP5DARsHGguSfsPaTpYYXPpU=";
    };
  
    build-system = [
