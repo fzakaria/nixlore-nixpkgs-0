@@ -1,15 +1,22 @@
-From: "maxmosk" <maxmosk@users.noreply.github.com>
+From: "zackw" <zackw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yandexmusic: init at 5.67.0
-Date: Thu, 14 May 2026 11:46:54 +0000
-Message-ID: <441840.closed.1778759214@nixpkgs.nixlore.dev>
-In-Reply-To: <441840@nixpkgs.nixlore.dev>
-References: <441840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-1: make "testing patched programs" build output more useful
+Date: Wed, 27 May 2026 15:43:06 +0000
+Message-ID: <441915.rc3311980071@nixpkgs.nixlore.dev>
+In-Reply-To: <441915.rc2568398590@nixpkgs.nixlore.dev>
+References: <441915@nixpkgs.nixlore.dev> <441915.rc2568398590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441840
-X-GitHub-Login: maxmosk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441915#discussion_r3311980071
+X-GitHub-Login: zackw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -224,6 +224,7 @@ let
+>          if [ -z "${toString (pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform)}" ]; then
+>          # Make sure that the patchelf'ed binaries still work.
+>          echo "testing patched programs..."
+> +        set -x
+
+Done.
