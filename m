@@ -1,52 +1,87 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] flap-alerted: init at 4.5.0; nixos/flap-alerted: init module
-Date: Wed, 27 May 2026 00:56:48 +0000
-Message-ID: <524652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] flap-alerted: init at 4.5.0
+Date: Wed, 27 May 2026 00:56:49 +0000
+Message-ID: <524652.patch.ef322bf350e6@nixpkgs.nixlore.dev>
+In-Reply-To: <524652@nixpkgs.nixlore.dev>
+References: <524652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524652/commits/ef322bf350e637271ed60f863397638d26e43a9f
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BGP Update based flap detection & statistics
-
-https://github.com/Kioubit/FlapAlerted
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524652
-base-commit: 1a5614a88c0af7445150651d195c976310b687b9
+ pkgs/by-name/fl/flap-alerted/package.nix | 62 ++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flap-alerted/package.nix
+
+diff --git a/pkgs/by-name/fl/flap-alerted/package.nix b/pkgs/by-name/fl/flap-alerted/package.nix
+new file mode 100644
+index 000000000000..2eb3bbf60fca
+--- /dev/null
++++ b/pkgs/by-name/fl/flap-alerted/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++
++  # modules (https://github.com/Kioubit/FlapAlerted#module-documentation)
++  withHttpApi ? true,
++  withLog ? true,
++  withScript ? true,
++  withWebhook ? true,
++  withCollector ? true,
++  withHistory ? true,
++  withRoaFilter ? false,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "flap-alerted";
++  version = "4.5.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Kioubit";
++    repo = "FlapAlerted";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-D4+FLAMt/cHXCks4GQI33ymbZIHzBajpvKU6QQntofk=";
++  };
++
++  vendorHash = null;
++
++  env.CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=v${finalAttrs.version}"
++  ];
++
++  tags =
++    lib.optionals (!withHttpApi) [ "disable_mod_httpAPI" ]
++    ++ lib.optionals (!withLog) [ "disable_mod_log" ]
++    ++ lib.optionals (!withScript) [ "disable_mod_script" ]
++    ++ lib.optionals (!withWebhook) [ "disable_mod_webhook" ]
++    ++ lib.optionals (!withCollector) [ "disable_mod_collector" ]
++    ++ lib.optionals (!withHistory) [ "disable_mod_history" ]
++    ++ lib.optionals withRoaFilter [ "mod_roaFilter" ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "BGP Update based flap detection & statistics";
++    homepage = "https://github.com/Kioubit/FlapAlerted";
++    changelog = "https://github.com/Kioubit/FlapAlerted/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ defelo ];
++    mainProgram = "FlapAlerted";
++  };
++})
