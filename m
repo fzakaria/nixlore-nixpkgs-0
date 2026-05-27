@@ -1,17 +1,17 @@
-From: "mpleune-prattmiller" <mpleune-prattmiller@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: set a custom User-Agent
-Date: Wed, 27 May 2026 19:49:53 +0000
-Message-ID: <512735.c4558123956@nixpkgs.nixlore.dev>
-In-Reply-To: <512735@nixpkgs.nixlore.dev>
-References: <512735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.51.0 -> 0.52.0
+Date: Wed, 27 May 2026 21:53:28 +0000
+Message-ID: <512670.r4376297551@nixpkgs.nixlore.dev>
+In-Reply-To: <512670@nixpkgs.nixlore.dev>
+References: <512670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512735#issuecomment-4558123956
-X-GitHub-Login: mpleune-prattmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512670#pullrequestreview-4376297551
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issues trackers:
-https://github.com/rust-lang/crates.io/issues/13783
-https://github.com/rust-lang/crates.io/issues/13482
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>
