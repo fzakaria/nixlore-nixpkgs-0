@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harfbuzz: 13.2.1 -> 14.5.0
-Date: Wed, 27 May 2026 00:39:44 +0000
-Message-ID: <524641.c4550233590@nixpkgs.nixlore.dev>
-In-Reply-To: <524641@nixpkgs.nixlore.dev>
-References: <524641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.bluemsx: 0-unstable-2026-05-18 -> 0-unstable-2026-05-20
+Date: Wed, 27 May 2026 00:40:29 +0000
+Message-ID: <524645.merged.1779842429@nixpkgs.nixlore.dev>
+In-Reply-To: <524645@nixpkgs.nixlore.dev>
+References: <524645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524641#issuecomment-4550233590
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524645
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6960
+Merged into master as c0523a4c8f49c51cc8a6accb47cb33cea4334ef1.
