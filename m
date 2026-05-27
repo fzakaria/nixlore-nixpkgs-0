@@ -1,17 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixinsight: 1.9.3-20250402 -> 1.9.4-20260522
-Date: Wed, 27 May 2026 18:15:41 +0000
-Message-ID: <522180.c4557338457@nixpkgs.nixlore.dev>
-In-Reply-To: <522180@nixpkgs.nixlore.dev>
-References: <522180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pure-prompt: 1.27.0 -> 1.28.0
+Date: Wed, 27 May 2026 18:38:10 +0000
+Message-ID: <522255.c4557535940@nixpkgs.nixlore.dev>
+In-Reply-To: <522255@nixpkgs.nixlore.dev>
+References: <522255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522180#issuecomment-4557338457
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522255#issuecomment-4557535940
+X-GitHub-Login: PlasmaPower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pixinsight.net/dev/index.php?ams/pixinsight-1-9-4-lockhart-build-1693-released.16/
+1.28.1 is already out. Based on https://nixpkgs-update-logs.nix-community.org/~supervisor/queue.html I think r-ryantm is about a day and a half out from updating this PR with it. If that's right I think we might as well just wait for that.
 
-I hope they are not releasing a rebuild again every two weeks like a few versions ago ...
+Btw, should we backport this to release-26.05? I don't see any breaking changes in the delta.
