@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaec: 1.1.6 -> 1.1.7
-Date: Wed, 27 May 2026 00:11:45 +0000
-Message-ID: <524642.patch.8d7f1c326fed@nixpkgs.nixlore.dev>
-In-Reply-To: <524642@nixpkgs.nixlore.dev>
-References: <524642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harfbuzz: 13.2.1 -> 14.5.0
+Date: Wed, 27 May 2026 00:12:29 +0000
+Message-ID: <524641.reopened.1779840749@nixpkgs.nixlore.dev>
+In-Reply-To: <524641@nixpkgs.nixlore.dev>
+References: <524641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524642/commits/8d7f1c326fedc792e8e3cb12345f1cba1625537f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524641
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a792a71bfd22611ad167767298bee9244d5c339)
----
- pkgs/by-name/li/libaec/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libaec/package.nix b/pkgs/by-name/li/libaec/package.nix
-index c9824823b669..3b7b1768c93b 100644
---- a/pkgs/by-name/li/libaec/package.nix
-+++ b/pkgs/by-name/li/libaec/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libaec";
--  version = "1.1.6";
-+  version = "1.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "Deutsches-Klimarechenzentrum";
-     repo = "libaec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cxDP+JNwokxgzH9hO2zw+rIcz8XG7E8ujbAbWpgUEW8=";
-+    hash = "sha256-aBm+CXCq7sdJb6Qq9sNuTzNj0nRwTJI20HsqUg1Qi/8=";
-   };
- 
-   nativeBuildInputs = [
+Reopened.
