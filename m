@@ -1,10 +1,12 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-test-driver: adher to `select`'s interface
-Date: Wed, 27 May 2026 21:55:50 +0000
-Message-ID: <525028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-test-driver: adher to `select`'s interface
+Date: Wed, 27 May 2026 21:55:51 +0000
+Message-ID: <525028.patch.e20cd6adb006@nixpkgs.nixlore.dev>
+In-Reply-To: <525028@nixpkgs.nixlore.dev>
+References: <525028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525028/commits/e20cd6adb006694024503cc668763774d6724f83
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,49 +20,26 @@ require an upper bound of `FileDescriptorLike`.
 
 The `self.shell` variable is typed as `socket | None`, but previously
 passed checking against typeshed due to the missing upper-bound.
-
 Despite the source code including a type-narrowing `assert`, `ty` does
-not make use of it within the inner function that `select` is used in.
+not make use of it within the inner function that `select` is used in,
 meaning `self.shell` wasn't narrowed at the appropriate place.
-
 Now that typeshed has added this upper-bound, type-checking starts to fail, as evidenced in
 https://github.com/NixOS/nixpkgs/pull/523288#issuecomment-4529738483.
 
 So the correct fix is just to add the `assert` into the inner function.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525028
-base-commit: f23bab46664a3a511fa10d3dcdfb8a9322b14502
+ nixos/lib/test-driver/src/test_driver/machine/__init__.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index 790da705cf4f..db96445af912 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1031,6 +1031,7 @@ class QemuMachine(BaseMachine):
+             As soon as we read some data from the socket here, we assume that
+             our root shell is operational.
+             """
++            assert self.shell
+             (ready, _, _) = select.select([self.shell], [], [], timeout_secs)
+             return bool(ready)
+ 
