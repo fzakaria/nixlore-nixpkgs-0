@@ -1,29 +1,23 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] steelix: fix themes and grammars not being packaged
-Date: Wed, 27 May 2026 18:35:32 +0000
-Message-ID: <524953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.fonttools: 4.61.1 -> 4.63.0
+Date: Wed, 27 May 2026 18:39:54 +0000
+Message-ID: <524954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524953
-X-GitHub-Login: Ra77a3l3-jar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524954
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
+Diff: https://github.com/fonttools/fonttools/compare/4.61.1...4.63.0
 
-- Ensure `runtime/` is installed into `$out/share/runtime`
-- Wrap binary with:
-  - `HELIX_RUNTIME`
-  - `HELIX_RUNTIME_DIRS`
-- Fix theme / Tree-sitter / grammar discovery under Nix
-
-Fixes #523527
+Changelog: https://github.com/fonttools/fonttools/blob/4.63.0/NEWS.rst
 
 ## Things done
 
 - Built on platform:
-  - [X] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -31,15 +25,15 @@ Fixes #523527
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -54,5 +48,5 @@ Fixes #523527
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524953
-base-commit: 1bcd1aca7304cc6c12ce3b6c8a80e9670ce54f98
+GitHub: https://github.com/NixOS/nixpkgs/pull/524954
+base-commit: 35072876b99ef31ae6269527fce5324bcf972013
