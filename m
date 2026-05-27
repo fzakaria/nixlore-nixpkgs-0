@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall-proxy: 0.17.14 -> 0.17.15
-Date: Wed, 27 May 2026 19:33:17 +0000
-Message-ID: <524586.merged.1779910397@nixpkgs.nixlore.dev>
-In-Reply-To: <524586@nixpkgs.nixlore.dev>
-References: <524586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] createrepo-rs: init at 0.1.8
+Date: Wed, 27 May 2026 19:33:29 +0000
+Message-ID: <524765.rc3313366602@nixpkgs.nixlore.dev>
+In-Reply-To: <524765.patch.94de11fe5ffa@nixpkgs.nixlore.dev>
+References: <524765@nixpkgs.nixlore.dev> <524765.patch.94de11fe5ffa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524586
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524765#discussion_r3313366602
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9bd81ac1c7c30d238b4e5b3b89d0345accfd6ef.
+> diff --git a/pkgs/by-name/cr/createrepo-rs/package.nix b/pkgs/by-name/cr/createrepo-rs/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "createrepo-rs";
+> +  version = "0.1.8";
+
+```suggestion
+  version = "0.1.9";
+```
+There is a newer version.
