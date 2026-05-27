@@ -1,27 +1,27 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] zellijPlugins.harpoon: init at 0.3.0
-Date: Wed, 27 May 2026 19:49:44 +0000
-Message-ID: <524984.patch.80c41a16a6e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] zellijPlugins.monocle: init at 0.100.2
+Date: Wed, 27 May 2026 19:49:45 +0000
+Message-ID: <524984.patch.e3b154b891e7@nixpkgs.nixlore.dev>
 In-Reply-To: <524984@nixpkgs.nixlore.dev>
 References: <524984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/80c41a16a6e0927085222bdb370d6105b0a62a65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/e3b154b891e7eef4a01332fae23f043593c8a7e4
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ze/zellij/plugins/rust/harpoon.nix        | 25 +++++++++++++++++++
+ .../ze/zellij/plugins/rust/monocle.nix        | 25 +++++++++++++++++++
  1 file changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/harpoon.nix
+ create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/monocle.nix
 
-diff --git a/pkgs/by-name/ze/zellij/plugins/rust/harpoon.nix b/pkgs/by-name/ze/zellij/plugins/rust/harpoon.nix
+diff --git a/pkgs/by-name/ze/zellij/plugins/rust/monocle.nix b/pkgs/by-name/ze/zellij/plugins/rust/monocle.nix
 new file mode 100644
-index 000000000000..5592a95368c0
+index 000000000000..a8c13044bc35
 --- /dev/null
-+++ b/pkgs/by-name/ze/zellij/plugins/rust/harpoon.nix
++++ b/pkgs/by-name/ze/zellij/plugins/rust/monocle.nix
 @@ -0,0 +1,25 @@
 +{
 +  lib,
@@ -29,22 +29,22 @@ index 000000000000..5592a95368c0
 +  rustPlatform,
 +}:
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "harpoon";
-+  version = "0.3.0";
++  pname = "monocle";
++  version = "0.100.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "Nacho114";
-+    repo = "harpoon";
++    owner = "imsnif";
++    repo = "monocle";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JmYcbzxIF6qZs2/RKuspHqNpyDibGp9CVQJj47y/BOQ=";
++    hash = "sha256-LZQn4aXroYPpn6pMydo3R4mEcZpUm2m6CDSY4azrJlw=";
 +  };
 +
-+  cargoHash = "sha256-lsv5Wssakni18jif++fPo3Z5WyBtvPsGpWwG3abR7jQ=";
++  cargoHash = "sha256-pEskD/J8+zmd6wdGYeJdNlVtnU/2103z5FW3KTXB4Xk=";
 +
 +  meta = {
-+    description = "Quickly navigate your panes (clone of nvim's harpoon)";
-+    homepage = "https://github.com/Nacho114/harpoon";
-+    changelog = "https://github.com/Nacho114/harpoon/releases/tag/${finalAttrs.src.tag}";
++    description = "Fuzzy find file names and contents in style";
++    homepage = "https://github.com/imsnif/monocle";
++    changelog = "https://github.com/imsnif/monocle/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +  };
 +})
