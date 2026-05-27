@@ -1,15 +1,17 @@
-From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
+From: "MarmaladeSky" <MarmaladeSky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayle: 0.3.0 -> 0.4.1
-Date: Wed, 27 May 2026 18:06:39 +0000
-Message-ID: <524485.c4557265881@nixpkgs.nixlore.dev>
-In-Reply-To: <524485@nixpkgs.nixlore.dev>
-References: <524485@nixpkgs.nixlore.dev>
+Subject: Re: awesome: build fails - lgi load_enum crashes
+Date: Wed, 27 May 2026 18:15:58 +0000
+Message-ID: <524540.c4557340952@nixpkgs.nixlore.dev>
+In-Reply-To: <524540@nixpkgs.nixlore.dev>
+References: <524540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524485#issuecomment-4557265881
-X-GitHub-Login: liamthexpl0rer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524540#issuecomment-4557340952
+X-GitHub-Login: MarmaladeSky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohh, we still need an NixOS committer for this to work 🥲
+If you need a workaround:
+[commit 854b7d7](https://github.com/MarmaladeSky/nix-config/commit/854b7d7f7fa5104ce1cd1bb8e320a8be7e55fa9d)
+A patch on top of another patch.
