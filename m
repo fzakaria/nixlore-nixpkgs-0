@@ -1,39 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.307.1 -> 0.307.2
-Date: Wed, 27 May 2026 19:48:24 +0000
-Message-ID: <524983.patch.753ae7435d20@nixpkgs.nixlore.dev>
-In-Reply-To: <524983@nixpkgs.nixlore.dev>
-References: <524983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-s3: 0.17.1 -> 0.17.2
+Date: Wed, 27 May 2026 19:48:27 +0000
+Message-ID: <524579.r4375571322@nixpkgs.nixlore.dev>
+In-Reply-To: <524579@nixpkgs.nixlore.dev>
+References: <524579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524983/commits/753ae7435d209ec525730a567678246737405b26
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524579#pullrequestreview-4375571322
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.307.2
----
- pkgs/by-name/ev/evcc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 4f0fb2d03d03..d5c47afcac89 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,13 +17,13 @@
- }:
- 
- let
--  version = "0.307.1";
-+  version = "0.307.2";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-ED+mRcnkerdPFjEhxH3fBr8GcH0geLVnjnejpNqNBdI=";
-+    hash = "sha256-c9SbPF3JCngd4/j8lVS6lGTonj2qdIrTy34+WBsAk0I=";
-   };
- 
-   vendorHash = "sha256-sOyx1Ev0UfoI6mOQAWide19Sg/MWJ8VUVftN9psNq5U=";
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
