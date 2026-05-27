@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] gnomeExtensions.gsconnect: 71 -> 72
-Date: Wed, 27 May 2026 08:35:20 +0000
-Message-ID: <524732.merged.1779870920@nixpkgs.nixlore.dev>
-In-Reply-To: <524732@nixpkgs.nixlore.dev>
-References: <524732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argc: 1.23.0 -> 1.24.0
+Date: Wed, 27 May 2026 08:36:50 +0000
+Message-ID: <524698.r4370786612@nixpkgs.nixlore.dev>
+In-Reply-To: <524698@nixpkgs.nixlore.dev>
+References: <524698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524732
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524698#pullrequestreview-4370786612
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1a76d54453a30140e5c0aa5b6b4885a331d93d7a.
+Approved.
+
+Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
