@@ -1,27 +1,19 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: route warnings through handleEvalIssue
-Date: Wed, 27 May 2026 06:35:12 +0000
-Message-ID: <523892.rc3308899169@nixpkgs.nixlore.dev>
-In-Reply-To: <523892.rc3307586233@nixpkgs.nixlore.dev>
-References: <523892@nixpkgs.nixlore.dev> <523892.rc3307586233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.8.2 -> 0.8.3
+Date: Wed, 27 May 2026 07:11:41 +0000
+Message-ID: <523863.r4370193726@nixpkgs.nixlore.dev>
+In-Reply-To: <523863@nixpkgs.nixlore.dev>
+References: <523863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523892#discussion_r3308899169
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523863#pullrequestreview-4370193726
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -675,7 +675,14 @@ let
-> [...]
->          in
-> -        warn msg acc;
-> +        # Symmetric with `config.handleEvalIssue` for the error path: when the
-> +        # consumer provides a `config.handleEvalWarning`, it owns the decision
-> +        # of whether (and how) to surface the warning. Otherwise, fall back to
-> +        # emitting via `lib.warn`.
-> +        if config ? handleEvalWarning then
-> +          builtins.seq (config.handleEvalWarning (warning.reason or "") msg) acc
+Approved.
 
-On it, thanks for the review!
+Upstream diff looks okay, it does not appear any checks were made more strict so I do not expect this to affect any reverse dependencies.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
