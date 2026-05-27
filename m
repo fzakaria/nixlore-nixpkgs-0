@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asccli: 1.5.0 -> 1.5.4
-Date: Wed, 27 May 2026 18:15:35 +0000
-Message-ID: <524945.patch.15d758634872@nixpkgs.nixlore.dev>
-In-Reply-To: <524945@nixpkgs.nixlore.dev>
-References: <524945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltk_1_4: 1.4.4 -> 1.4.5
+Date: Wed, 27 May 2026 18:16:01 +0000
+Message-ID: <524943.c4557341424@nixpkgs.nixlore.dev>
+In-Reply-To: <524943@nixpkgs.nixlore.dev>
+References: <524943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524945/commits/15d7586348727393e90f3573a59fb65ae34e2e22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524943#issuecomment-4557341424
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asccli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/as/asccli/package.nix b/pkgs/by-name/as/asccli/package.nix
-index bce218a75e4e..5cb8c42df1e9 100644
---- a/pkgs/by-name/as/asccli/package.nix
-+++ b/pkgs/by-name/as/asccli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "asccli";
--  version = "1.5.0";
-+  version = "1.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "rorkai";
-     repo = "App-Store-Connect-CLI";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-junTdPz0gtfmDPycuitYo06a0D25yi3E2uVPaaQtWBQ=";
-+    hash = "sha256-5mvIxq3tTQjwX7aOJwpeBSYPviKzYuK8/VDL6F1MQJs=";
-   };
- 
-   vendorHash = "sha256-XBEDMUGwSh8P+dVKMebN3zD83e1odAN+Wy15yys0+2M=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524943`
+Commit: `8d04d6c3f9215d1bd3bd44946810032b69056c80`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fltk_1_4
+- fltk_1_4-minimal
+- odamex
