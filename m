@@ -1,48 +1,42 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fastnetmon: 2.0.372 -> 2.0.380
-Date: Wed, 27 May 2026 14:18:17 +0000
-Message-ID: <524864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fastnetmon-advanced: 2.0.372 -> 2.0.380
+Date: Wed, 27 May 2026 14:18:18 +0000
+Message-ID: <524864.patch.f9f9f1be278c@nixpkgs.nixlore.dev>
+In-Reply-To: <524864@nixpkgs.nixlore.dev>
+References: <524864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524864/commits/f9f9f1be278c24fb5f9da662cbb9cdb134e19b53
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+https://github.com/FastNetMon/fastnetmon-advanced-releases/releases/tag/v2.0.380
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes:
+CVE-2026-48691, CVE-2026-48690, CVE-2026-48688, CVE-2026-48683,
+CVE-2026-48684, CVE-2026-48689, CVE-2026-48686
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524864
-base-commit: 6c815af27961e6000070212d7304b9258ab130c4
+ pkgs/by-name/fa/fastnetmon-advanced/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fa/fastnetmon-advanced/package.nix b/pkgs/by-name/fa/fastnetmon-advanced/package.nix
+index 2c2061dac530..e19e5820bc3b 100644
+--- a/pkgs/by-name/fa/fastnetmon-advanced/package.nix
++++ b/pkgs/by-name/fa/fastnetmon-advanced/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fastnetmon-advanced";
+-  version = "2.0.372";
++  version = "2.0.380";
+ 
+   src = fetchurl {
+-    url = "https://repo.fastnetmon.com/fastnetmon_ubuntu_jammy/pool/fastnetmon/f/fastnetmon/fastnetmon_${version}_amd64.deb";
+-    hash = "sha256-FwYAbTBkk+AciDVxTIimswsB0M3gbzKX+03PD0fLMsY=";
++    url = "https://repo.fastnetmon.com/fastnetmon_ubuntu_noble/pool/fastnetmon/f/fastnetmon/fastnetmon_${version}_amd64.deb";
++    hash = "sha256-4hCrDaFat0kEbyzKg6nHdV+LlqCBYYJEojyvXyPYKD0=";
+   };
+ 
+   nativeBuildInputs = [
