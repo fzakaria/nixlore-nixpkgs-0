@@ -1,44 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.addict: use finalAttrs
-Date: Wed, 27 May 2026 21:13:17 +0000
-Message-ID: <525013.patch.de6ab85fc63a@nixpkgs.nixlore.dev>
-In-Reply-To: <525013@nixpkgs.nixlore.dev>
-References: <525013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
+Date: Wed, 27 May 2026 21:14:00 +0000
+Message-ID: <524984.rc3313879812@nixpkgs.nixlore.dev>
+In-Reply-To: <524984.rc3313653872@nixpkgs.nixlore.dev>
+References: <524984@nixpkgs.nixlore.dev> <524984.rc3313653872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525013/commits/de6ab85fc63a66119126f236ddb082351eab7fe7
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#discussion_r3313879812
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/addict/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/attention.nix b/pkgs/by-name/ze/zellij/plugins/rust/attention.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  cargoHash = "sha256-kXBfhSrb0UQ6tmM7I9tmQOii1JPCYOS9rcRbse0i89Q=";
+> +
+> +  meta = {
+> +    description = "Add notification icons to tab names when panes need attention";
+> +    homepage = "https://github.com/KiryuuLight/zellij-attention";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ PerchunPak ];
 
-diff --git a/pkgs/development/python-modules/addict/default.nix b/pkgs/development/python-modules/addict/default.nix
-index 243f971291bc..d5dc28edbc6d 100644
---- a/pkgs/development/python-modules/addict/default.nix
-+++ b/pkgs/development/python-modules/addict/default.nix
-@@ -6,13 +6,13 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "addict";
-   version = "2.4.0";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     sha256 = "b3b2210e0e067a281f5646c8c5db92e99b7231ea8b0eb5f74dbdf9e259d4e494";
-   };
- 
-@@ -28,4 +28,4 @@ buildPythonPackage rec {
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ veprbl ];
-   };
--}
-+})
+Maintaining the package isn't that hard, I'd just merge PRs from @r-ryantm at this point. But I would appreciate any help
