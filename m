@@ -1,52 +1,89 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/43] _3270font: switch to finalAttrs pattern
-Date: Wed, 27 May 2026 14:52:54 +0000
-Message-ID: <524874.patch.8db1a1500ea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/43] _90secondportraits: switch to finalAttrs pattern
+Date: Wed, 27 May 2026 14:52:55 +0000
+Message-ID: <524874.patch.58781c395134@nixpkgs.nixlore.dev>
 In-Reply-To: <524874@nixpkgs.nixlore.dev>
 References: <524874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/8db1a1500ea0c338bf756dca90a7f9b26435e474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/58781c395134467c524e97abdc8f845f5fa02cf2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_3/_3270font/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../by-name/_9/_90secondportraits/package.nix | 43 ++++++++-----------
+ 1 file changed, 18 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/by-name/_3/_3270font/package.nix b/pkgs/by-name/_3/_3270font/package.nix
-index c11e106136f4..98914ec58ce7 100644
---- a/pkgs/by-name/_3/_3270font/package.nix
-+++ b/pkgs/by-name/_3/_3270font/package.nix
-@@ -4,12 +4,12 @@
-   fetchzip,
+diff --git a/pkgs/by-name/_9/_90secondportraits/package.nix b/pkgs/by-name/_9/_90secondportraits/package.nix
+index 1639f6cada32..04fd8649489e 100644
+--- a/pkgs/by-name/_9/_90secondportraits/package.nix
++++ b/pkgs/by-name/_9/_90secondportraits/package.nix
+@@ -12,35 +12,14 @@
+   zip,
  }:
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "3270font";
-   version = "3.0.1";
+-let
++stdenv.mkDerivation (finalAttrs: {
+   pname = "90secondportraits";
+-
+-  icon = fetchurl {
+-    url = "http://tangramgames.dk/img/thumb/90secondportraits.png";
+-    sha256 = "13k6cq8s7jw77j81xfa5ri41445m778q6iqbfplhwdpja03c6faw";
+-  };
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "90secondportraits";
+-      exec = pname;
+-      icon = icon;
+-      comment = "A silly speed painting game";
+-      desktopName = "90 Second Portraits";
+-      genericName = "90secondportraits";
+-      categories = [ "Game" ];
+-    })
+-  ];
+-
+-in
+-stdenv.mkDerivation rec {
+-  inherit pname desktopItems;
+   version = "1.01b";
  
-   src = fetchzip {
--    url = "https://github.com/rbanffy/3270font/releases/download/v${version}/3270_fonts_d916271.zip";
-+    url = "https://github.com/rbanffy/3270font/releases/download/v${finalAttrs.version}/3270_fonts_d916271.zip";
-     sha256 = "sha256-Zi6Lp5+sqfjIaHmnaaemaw3i+hXq9mqIsK/81lTkwfM=";
-     stripRoot = false;
+   src = fetchFromGitHub {
+     owner = "SimonLarsen";
+     repo = "90-Second-Portraits";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-xxgB8Aw7QTK9lPus7Q4E7iP2/rRfCwwiYbk5NqzujHI=";
+     fetchSubmodules = true;
    };
-@@ -32,7 +32,7 @@ stdenvNoCC.mkDerivation rec {
-   meta = {
-     description = "Monospaced font based on IBM 3270 terminals";
-     homepage = "https://github.com/rbanffy/3270font";
--    changelog = "https://github.com/rbanffy/3270font/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/rbanffy/3270font/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = [
-       lib.licenses.bsd3
-       lib.licenses.ofl
-@@ -40,4 +40,4 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = [ ];
-     platforms = lib.platforms.all;
+@@ -60,6 +39,21 @@ stdenv.mkDerivation rec {
+     zip
+   ];
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "90secondportraits";
++      exec = "90secondportraits";
++      icon = fetchurl {
++        url = "http://tangramgames.dk/img/thumb/90secondportraits.png";
++        sha256 = "13k6cq8s7jw77j81xfa5ri41445m778q6iqbfplhwdpja03c6faw";
++      };
++      comment = "A silly speed painting game";
++      desktopName = "90 Second Portraits";
++      genericName = "90secondportraits";
++      categories = [ "Game" ];
++    })
++  ];
++
+   buildPhase = ''
+     runHook preBuild
+     zip -9 -r 90secondportraits.love ./*
+@@ -89,5 +83,4 @@ stdenv.mkDerivation rec {
+     ];
+     downloadPage = "http://tangramgames.dk/games/90secondportraits";
    };
+-
 -}
 +})
