@@ -1,150 +1,86 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] openvino-tokenizers: init at 2026.2.0.0
-Date: Wed, 27 May 2026 16:52:39 +0000
-Message-ID: <524922.patch.340a0a7ed62a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.openvino-tokenizers: init at 2026.2.0.0
+Date: Wed, 27 May 2026 16:52:40 +0000
+Message-ID: <524922.patch.6924c43ffc27@nixpkgs.nixlore.dev>
 In-Reply-To: <524922@nixpkgs.nixlore.dev>
 References: <524922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524922/commits/340a0a7ed62a0b4046cf4461818c2968860de90c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524922/commits/6924c43ffc2782e30cca0c6d18f202e10c965a62
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../op/openvino-tokenizers/package.nix        | 76 +++++++++++++++++++
- ...m-pcre2-and-sentencepiece-binary-dir.patch | 40 ++++++++++
- 2 files changed, 116 insertions(+)
- create mode 100644 pkgs/by-name/op/openvino-tokenizers/package.nix
- create mode 100644 pkgs/by-name/op/openvino-tokenizers/use-system-pcre2-and-sentencepiece-binary-dir.patch
+ .../openvino-tokenizers/default.nix           | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openvino-tokenizers/default.nix
 
-diff --git a/pkgs/by-name/op/openvino-tokenizers/package.nix b/pkgs/by-name/op/openvino-tokenizers/package.nix
+diff --git a/pkgs/development/python-modules/openvino-tokenizers/default.nix b/pkgs/development/python-modules/openvino-tokenizers/default.nix
 new file mode 100644
-index 000000000000..74d1d810ad78
+index 000000000000..c180a91308d6
 --- /dev/null
-+++ b/pkgs/by-name/op/openvino-tokenizers/package.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/development/python-modules/openvino-tokenizers/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  nix-update-script,
-+  onetbb,
++  buildPythonPackage,
 +  openvino,
-+  pcre2,
-+  pkg-config,
-+  sentencepiece,
++  openvino-tokenizers-native,
++  python,
 +}:
 +
-+let
-+  inherit (lib) cmakeBool cmakeFeature;
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
++buildPythonPackage {
 +  pname = "openvino-tokenizers";
-+  version = "2026.2.0.0";
++  inherit (openvino-tokenizers-native) version;
++  pyproject = false;
 +
-+  __structuredAttrs = true;
++  src = openvino-tokenizers-native.src;
 +
-+  src =
-+    assert lib.hasPrefix openvino.version finalAttrs.version;
-+    fetchFromGitHub {
-+      owner = "openvinotoolkit";
-+      repo = "openvino_tokenizers";
-+      tag = finalAttrs.version;
-+      hash = "sha256-J138ungdkkq1qa5/eEQTgKKtGyx9KHCrQwUsIGkf3mI=";
-+    };
++  dependencies = [ openvino ];
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  buildInputs = [
-+    onetbb
-+    openvino
-+    pcre2
-+  ];
++    target=$out/${python.sitePackages}/openvino_tokenizers
++    mkdir -p $target/lib
++    cp -r python/openvino_tokenizers/. $target/
 +
-+  strictDeps = true;
++    # __version__.py ships with a placeholder; py-build-cmake normally rewrites
++    # it at configure time. We're not using py-build-cmake, so substitute here.
++    substituteInPlace $target/__version__.py \
++      --replace-fail '0.0.0.0' '${openvino-tokenizers-native.version}'
 +
-+  patches = [
-+    # Use system pcre2 via pkg-config rather than FetchContent, and add
-+    # sentencepiece's binary dir to the include path so cmake-generated config.h
-+    # is found at compile time.
-+    ./use-system-pcre2-and-sentencepiece-binary-dir.patch
-+  ];
++    # Place the extension where __init__.py looks for it
++    # (<site-packages>/openvino_tokenizers/lib/libopenvino_tokenizers.so).
++    cp ${openvino-tokenizers-native}/lib/libopenvino_tokenizers.so $target/lib/
 +
-+  cmakeFlags = [
-+    (cmakeFeature "OpenVINO_DIR" "${openvino}/runtime/cmake")
-+    # Supply FetchContent source so nothing is downloaded at build time.
-+    (cmakeFeature "FETCHCONTENT_SOURCE_DIR_SENTENCEPIECE" "${sentencepiece.src}")
-+    # Install library to standard lib/ rather than runtime/lib/<arch>/
-+    (cmakeFeature "OPENVINO_TOKENIZERS_INSTALL_LIBDIR" "lib")
-+    (cmakeFeature "OPENVINO_TOKENIZERS_INSTALL_BINDIR" "bin")
-+    (cmakeBool "BUILD_CPP_EXTENSION" true)
-+    (cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
-+  ];
++    runHook postInstall
++  '';
 +
-+  enableParallelBuilding = true;
-+
-+  passthru.updateScript = nix-update-script { };
++  pythonImportsCheck = [ "openvino_tokenizers" ];
 +
 +  meta = {
-+    description = "OpenVINO Tokenizers - text tokenisation extensions for OpenVINO";
++    description = "OpenVINO Tokenizers Python API";
 +    homepage = "https://github.com/openvinotoolkit/openvino_tokenizers";
-+    changelog = "https://github.com/openvinotoolkit/openvino_tokenizers/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ jpds ];
 +  };
-+})
-diff --git a/pkgs/by-name/op/openvino-tokenizers/use-system-pcre2-and-sentencepiece-binary-dir.patch b/pkgs/by-name/op/openvino-tokenizers/use-system-pcre2-and-sentencepiece-binary-dir.patch
-new file mode 100644
-index 000000000000..1a20d5dc5462
---- /dev/null
-+++ b/pkgs/by-name/op/openvino-tokenizers/use-system-pcre2-and-sentencepiece-binary-dir.patch
-@@ -0,0 +1,40 @@
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -156,6 +156,7 @@
-+         "${_sp_src}/third_party/protobuf-lite" # for "google/protobuf/port_def.inc"
-+         "${_sp_src}/third_party/" # for "absl/strings/string_view.h" and "darts_clone/darts.h"
-+         "${_sp_src}" # for "third_party/absl/strings/string_view.h"
-++        "${sentencepiece_BINARY_DIR}" # for "config.h"
-+         )
-+     else()
-+       target_include_directories(${TARGET_NAME} SYSTEM PRIVATE
-+@@ -180,27 +181,9 @@
-+ endfunction()
-+ 
-+ function(ov_tokenizers_link_pcre2 TARGET_NAME)
-+-  FetchContent_Declare(
-+-      pcre2
-+-      URL https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.46/pcre2-10.46.zip
-+-      URL_HASH SHA256=d872153b2d2338f7bc7b6e9bcc2f7f0c8a529c34fe48c538fea0b3a4e062f046
-+-  )
-+-  FetchContent_GetProperties(pcre2)
-+-  if(NOT pcre2_POPULATED)
-+-    FetchContent_Populate(pcre2)
-+-
-+-    set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
-+-    set(CMAKE_POLICY_DEFAULT_CMP0126 NEW)
-+-    set(PCRE2_SUPPORT_JIT ON)
-+-    set(PCRE2_STATIC_PIC ON)
-+-    set(PCRE2_BUILD_TESTS OFF)
-+-    set(PCRE2_BUILD_PCRE2GREP OFF)
-+-
-+-    add_subdirectory(${pcre2_SOURCE_DIR} ${pcre2_BINARY_DIR} EXCLUDE_FROM_ALL)
-+-  endif()
-+-
-+-  target_include_directories(${TARGET_NAME} SYSTEM PRIVATE ${pcre2_BINARY_DIR})
-+-  target_link_libraries(${TARGET_NAME} PRIVATE pcre2-8)
-++  find_package(PkgConfig REQUIRED)
-++  pkg_check_modules(PCRE2_8 REQUIRED IMPORTED_TARGET libpcre2-8)
-++  target_link_libraries(${TARGET_NAME} PRIVATE PkgConfig::PCRE2_8)
-+   target_compile_definitions(${TARGET_NAME} PRIVATE PCRE2_CODE_UNIT_WIDTH=8)
-+ endfunction()
-\ No newline at end of file
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 49e7df282144..3571f2e25550 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12032,6 +12032,10 @@ self: super: with self; {
+     openvino-native = pkgs.openvino.override { python3Packages = self; };
+   };
+ 
++  openvino-tokenizers = callPackage ../development/python-modules/openvino-tokenizers {
++    openvino-tokenizers-native = pkgs.openvino-tokenizers;
++  };
++
+   openwebifpy = callPackage ../development/python-modules/openwebifpy { };
+ 
+   openwrt-luci-rpc = callPackage ../development/python-modules/openwrt-luci-rpc { };
