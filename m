@@ -1,17 +1,28 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] trurl: fix tests with libcurl 8.20.0 uppercase hex
-Date: Wed, 27 May 2026 09:23:17 +0000
-Message-ID: <524751.r4371135920@nixpkgs.nixlore.dev>
-In-Reply-To: <524751@nixpkgs.nixlore.dev>
-References: <524751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitogen: 0.3.47 -> 0.3.48
+Date: Wed, 27 May 2026 09:24:59 +0000
+Message-ID: <524722.c4553241064@nixpkgs.nixlore.dev>
+In-Reply-To: <524722@nixpkgs.nixlore.dev>
+References: <524722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524751#pullrequestreview-4371135920
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524722#issuecomment-4553241064
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524722`
+Commit: `f860e264ea9871c2c96d45640d2b8cb352c5a2d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.mitogen
+- python314Packages.mitogen
