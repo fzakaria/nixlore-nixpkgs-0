@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "u3kkasha" <u3kkasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meta.donationPage: add and set for a few projects
-Date: Wed, 27 May 2026 15:53:05 +0000
-Message-ID: <524711.r4373877925@nixpkgs.nixlore.dev>
-In-Reply-To: <524711@nixpkgs.nixlore.dev>
-References: <524711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity-cli: Update to 1.0.3 and adding additonal maintainer
+Date: Wed, 27 May 2026 15:53:41 +0000
+Message-ID: <524900.r4373882124@nixpkgs.nixlore.dev>
+In-Reply-To: <524900@nixpkgs.nixlore.dev>
+References: <524900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524711#pullrequestreview-4373877925
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524900#pullrequestreview-4373882124
+X-GitHub-Login: u3kkasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Thanks mate! 🙂
+
+Reviewed-by: u3kkasha <u3kkasha@users.noreply.github.com>
