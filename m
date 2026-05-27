@@ -1,31 +1,27 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: set structuredAttrs
-Date: Wed, 27 May 2026 17:11:47 +0000
-Message-ID: <524930.patch.9ea380a822df@nixpkgs.nixlore.dev>
-In-Reply-To: <524930@nixpkgs.nixlore.dev>
-References: <524930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: Disable node20 runtime by default
+Date: Wed, 27 May 2026 17:12:10 +0000
+Message-ID: <524856.rc3312522745@nixpkgs.nixlore.dev>
+In-Reply-To: <524856.rc3311348506@nixpkgs.nixlore.dev>
+References: <524856@nixpkgs.nixlore.dev> <524856.rc3311348506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524930/commits/9ea380a822df127898e92ebe6c5af1b8c8cff4e0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524856#discussion_r3312522745
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 160ca6558e44577004c7660a41e6cf50557d7661)
----
- pkgs/by-name/cu/curlMinimal/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
+> @@ -17,7 +17,8 @@
+>    runtimeShell,
+>    # List of Node.js runtimes the package should support
+>    nodeRuntimes ? [
+> -    "node20"
+> +    # Node.js 20.x has reached EOL and is marked as insecure in Nixpkgs
+> +    # "node20"
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 3bc05f122f6e..37ebfe7398bf 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -115,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   env = {
-     CXX = "${stdenv.cc.targetPrefix}c++";
+Then at least do
+```suggestion
+    # Node.js 20.x has reached EOL and is marked as insecure in Nixpkgs
+```
