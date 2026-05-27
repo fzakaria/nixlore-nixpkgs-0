@@ -1,8 +1,8 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] inconsolata-lgc: 1.3 -> 2.200, modernize
-Date: Wed, 27 May 2026 08:10:31 +0000
-Message-ID: <523106.closed.1779869431@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 08:10:36 +0000
+Message-ID: <523106.reopened.1779869436@nixpkgs.nixlore.dev>
 In-Reply-To: <523106@nixpkgs.nixlore.dev>
 References: <523106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
