@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
-Date: Wed, 27 May 2026 14:07:29 +0000
-Message-ID: <522126.r4373003247@nixpkgs.nixlore.dev>
-In-Reply-To: <522126@nixpkgs.nixlore.dev>
-References: <522126@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.05.00_=E2=86=92_8.05.01?=
+Date: Wed, 27 May 2026 14:13:01 +0000
+Message-ID: <522480.c4555323962@nixpkgs.nixlore.dev>
+In-Reply-To: <522480@nixpkgs.nixlore.dev>
+References: <522480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#pullrequestreview-4373003247
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522480#issuecomment-4555323962
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+prooftree failure due to gtksourceview, i'll try fixing this in a separate pr
