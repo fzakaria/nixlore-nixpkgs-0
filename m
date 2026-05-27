@@ -1,17 +1,17 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasmtime: 44.0.1 -> 45.0.0
-Date: Wed, 27 May 2026 07:10:48 +0000
-Message-ID: <522774.c4552274422@nixpkgs.nixlore.dev>
-In-Reply-To: <522774@nixpkgs.nixlore.dev>
-References: <522774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.51
+Date: Wed, 27 May 2026 08:42:43 +0000
+Message-ID: <522591.r4370828711@nixpkgs.nixlore.dev>
+In-Reply-To: <522591@nixpkgs.nixlore.dev>
+References: <522591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774#issuecomment-4552274422
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522591#pullrequestreview-4370828711
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM after a commit cleanup, keeping the two commits separate with no merge commit. Thanks!
+Approved.
 
-Should be tidy now!
+Reviewed-by: codgician <codgician@users.noreply.github.com>
