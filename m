@@ -1,43 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] gitoxide: 0.52.1 -> 0.53.0
-Date: Wed, 27 May 2026 15:18:26 +0000
-Message-ID: <524891.patch.e9651e2fd468@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] gitoxide: 0.53.0 -> 0.54.0
+Date: Wed, 27 May 2026 15:18:27 +0000
+Message-ID: <524891.patch.88d3a55756b8@nixpkgs.nixlore.dev>
 In-Reply-To: <524891@nixpkgs.nixlore.dev>
 References: <524891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524891/commits/e9651e2fd46844c539057769c2b261d0d05bed26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524891/commits/88d3a55756b87dffbef8003971f5a621b21de0a5
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b27780780a780c5f4c2461983f961d63edcb35e)
+(cherry picked from commit 1aac3e5113cad165fef919f3051c839b52d94f04)
 ---
  pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-index 3ad33e30d2da..6988a6080c37 100644
+index 6988a6080c37..b857ac360b24 100644
 --- a/pkgs/by-name/gi/gitoxide/package.nix
 +++ b/pkgs/by-name/gi/gitoxide/package.nix
 @@ -18,16 +18,16 @@ let
  in
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "gitoxide";
--  version = "0.52.1";
-+  version = "0.53.0";
+-  version = "0.53.0";
++  version = "0.54.0";
  
    src = fetchFromGitHub {
      owner = "GitoxideLabs";
      repo = "gitoxide";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-PcRX5k4rqi61VnEpbKR2avChLBhPNSEsUjvul2myWOY=";
-+    hash = "sha256-fg5Y2WYlDqcV2OIVHUWMMP2e/gz2FNBUd0AmZzKUVx8=";
+-    hash = "sha256-fg5Y2WYlDqcV2OIVHUWMMP2e/gz2FNBUd0AmZzKUVx8=";
++    hash = "sha256-MkOmxvACroJAB1nQZT1pcJ/Fn9gWNFwKiwVNb9iUlgY=";
    };
  
--  cargoHash = "sha256-zeT+2gIJbRqVtAiulccRoczd+xdYBkcWWYzbk/bRtXA=";
-+  cargoHash = "sha256-i48mE6PJTDeT+xOwljKxXZiSDvHPON+ysMptm8obIUU=";
+-  cargoHash = "sha256-i48mE6PJTDeT+xOwljKxXZiSDvHPON+ysMptm8obIUU=";
++  cargoHash = "sha256-bYgGQa8Gym4dzkuTrOSu3NwUhYdZNtq7ACwVwhdKQRI=";
  
    nativeBuildInputs = [
      cmake
