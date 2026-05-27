@@ -1,22 +1,44 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harfbuzz: 13.2.1 -> 14.5.0
-Date: Wed, 27 May 2026 00:04:59 +0000
-Message-ID: <524641.r4368409407@nixpkgs.nixlore.dev>
-In-Reply-To: <524641@nixpkgs.nixlore.dev>
-References: <524641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.brother-ql: 0.11.2 -> 0.12.0
+Date: Wed, 27 May 2026 00:08:28 +0000
+Message-ID: <524630.c4550087862@nixpkgs.nixlore.dev>
+In-Reply-To: <524630@nixpkgs.nixlore.dev>
+References: <524630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524641#pullrequestreview-4368409407
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524630#issuecomment-4550087862
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 270 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 76f0b0304ecd59e88dec3913299b338cbef01756 8d386ec7e4292655d9a7bb5217ca0dcd28744ba1
-  git push --force-with-lease
-  ```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524630`
+Commit: [`c89e4ac28282eff340bca61956b170f0de7d0bae`](https://github.com/NixOS/nixpkgs/commit/c89e4ac28282eff340bca61956b170f0de7d0bae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c89e4ac28282eff340bca61956b170f0de7d0bae..pull/524630/head))
+Merge: [`2e4f0c3eee91b9d08fc0b3534efb7be68846b55c`](https://github.com/NixOS/nixpkgs/commit/2e4f0c3eee91b9d08fc0b3534efb7be68846b55c)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/26482393955
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.brother-ql
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.brother-ql
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.brother-ql
