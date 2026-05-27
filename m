@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqxp: 0.0.2 -> 0.0.3
-Date: Wed, 27 May 2026 02:43:37 +0000
-Message-ID: <524669.patch.2059d0775940@nixpkgs.nixlore.dev>
-In-Reply-To: <524669@nixpkgs.nixlore.dev>
-References: <524669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainflow: 5.22.1 -> 5.22.2
+Date: Wed, 27 May 2026 02:59:18 +0000
+Message-ID: <524623.r4369051352@nixpkgs.nixlore.dev>
+In-Reply-To: <524623@nixpkgs.nixlore.dev>
+References: <524623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524669/commits/2059d07759407db2cca25fe8a32477381d33a33d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524623#pullrequestreview-4369051352
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libqxp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libqxp/package.nix b/pkgs/by-name/li/libqxp/package.nix
-index 284ff72b3930..1e464cece4f0 100644
---- a/pkgs/by-name/li/libqxp/package.nix
-+++ b/pkgs/by-name/li/libqxp/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libqxp";
--  version = "0.0.2";
-+  version = "0.0.3";
- 
-   src = fetchzip {
-     url = "https://dev-www.libreoffice.org/src/libqxp/libqxp-${finalAttrs.version}.tar.xz";
--    hash = "sha256-5AcZDdmowFbsl9xJ/CPXAUL5zSNu90HgX3V0V8Pt/Rw=";
-+    hash = "sha256-cdf9URJUXANhTIbpmeBycaicmNb6YS4sOZc2u1lshUc=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Mostly bug fixes and some dependency updates it seems
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
