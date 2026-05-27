@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panache: 2.47.0 -> 2.49.0
-Date: Wed, 27 May 2026 21:56:40 +0000
-Message-ID: <525029.patch.6a714410caa2@nixpkgs.nixlore.dev>
-In-Reply-To: <525029@nixpkgs.nixlore.dev>
-References: <525029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openai-whisper: cleanup
+Date: Wed, 27 May 2026 21:57:15 +0000
+Message-ID: <524946.c4558984528@nixpkgs.nixlore.dev>
+In-Reply-To: <524946@nixpkgs.nixlore.dev>
+References: <524946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525029/commits/6a714410caa2b15d74fb2709590ead924d952c7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524946#issuecomment-4558984528
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
-index c4ef1ee3026c..16e2e3165873 100644
---- a/pkgs/by-name/pa/panache/package.nix
-+++ b/pkgs/by-name/pa/panache/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "panache";
--  version = "2.47.0";
-+  version = "2.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "jolars";
-     repo = "panache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZwTUEjzSeHvzAkRjqO136UxPC/il2wRm+QxZiOQIoyY=";
-+    hash = "sha256-7IrlArMcr1Ja7jQl4nMLtsPhfoCRTp9Vsap7aD/lyDs=";
-   };
- 
--  cargoHash = "sha256-bWRQNmOIBhEE++Pc4/GW9+Ck4U7cQQvYkW2XxE93lwU=";
-+  cargoHash = "sha256-/D1yiuTtxQ/NAjqXUAPHWkHsw/+cpiBlYy1UwJOyD+Q=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524946 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `99cfc03f72efe65b07a1ce1dd548d05fc202a91a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- alpaca
+- convertx
+- lacus
+- markitdown-mcp
+- newelle
+- openai-whisper (python313Packages.openai-whisper)
+- python313Packages.lacuscore
+- python313Packages.markitdown
+- python313Packages.pypasser
+- python313Packages.speechrecognition
+- python313Packages.tami4edgeapi
+- python314Packages.lacuscore
+- python314Packages.markitdown
+- python314Packages.openai-whisper
+- python314Packages.pypasser
+- python314Packages.speechrecognition
+- python314Packages.tami4edgeapi
+- tests.home-assistant-components.tami4
