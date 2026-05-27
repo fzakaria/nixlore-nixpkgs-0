@@ -1,27 +1,17 @@
-From: "jerivl" <jerivl@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pierrejo: init at 0-unstable-2026-05-25
-Date: Wed, 27 May 2026 21:21:21 +0000
-Message-ID: <524378.rc3313915673@nixpkgs.nixlore.dev>
-In-Reply-To: <524378.rc3304198307@nixpkgs.nixlore.dev>
-References: <524378@nixpkgs.nixlore.dev> <524378.rc3304198307@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wrangler on aarch64-darwin
+Date: Wed, 27 May 2026 21:23:33 +0000
+Message-ID: <524440.c4558784887@nixpkgs.nixlore.dev>
+In-Reply-To: <524440@nixpkgs.nixlore.dev>
+References: <524440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524378#discussion_r3313915673
-X-GitHub-Login: jerivl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524440#issuecomment-4558784887
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pierrejo/package.nix b/pkgs/by-name/pi/pierrejo/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +        ];
-> +      });
-> +  };
-> +
-> +  meta = {
-> +    description = "Pierre diffs integration layer for Forgejo";
-> +    homepage = "https://github.com/harivansh-afk/pierrejo";
-> +    license = lib.licenses.unfree;
+Yeah, that's Node.js 24.14.1 (working) vs. 24.15.0 (failing). Both are using the same pnpm version (10.33.4).
 
-It seems that upstream has added Apache-2.0 as [LICENSE](https://git.harivan.sh/harivansh-afk/pierrejo/src/branch/main/LICENSE)
+@ryand56 Does your flake back this up? If you bump its Nixpkgs input to containing 24.15, can you repro the failures?
