@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyglossary: 5.3.0 -> 5.4.0
-Date: Wed, 27 May 2026 13:07:20 +0000
-Message-ID: <524659.merged.1779887240@nixpkgs.nixlore.dev>
-In-Reply-To: <524659@nixpkgs.nixlore.dev>
-References: <524659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cole-nvim: init at 0-unstable-2026-05-27
+Date: Wed, 27 May 2026 13:07:55 +0000
+Message-ID: <524664.r4372553883@nixpkgs.nixlore.dev>
+In-Reply-To: <524664@nixpkgs.nixlore.dev>
+References: <524664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524659
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524664#pullrequestreview-4372553883
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcc46d8413a3813a0a95f27d21e22fd2a7dd2c89.
+Approved.
+
+PR (and commit) name should be `...: init at 0-unstable-2026-05-27`, but otherwise LGTM
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
