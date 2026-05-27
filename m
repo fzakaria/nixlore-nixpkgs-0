@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-hub: init at 2.0.6
-Date: Wed, 27 May 2026 11:33:25 +0000
-Message-ID: <524661.c4554141168@nixpkgs.nixlore.dev>
-In-Reply-To: <524661@nixpkgs.nixlore.dev>
-References: <524661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
+Date: Wed, 27 May 2026 11:34:59 +0000
+Message-ID: <524799.c4554151280@nixpkgs.nixlore.dev>
+In-Reply-To: <524799@nixpkgs.nixlore.dev>
+References: <524799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524661#issuecomment-4554141168
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#issuecomment-4554151280
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the mandatory commit guidance. https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6965
