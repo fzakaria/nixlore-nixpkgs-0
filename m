@@ -1,23 +1,50 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statix: 0-unstable-2026-05-14 -> 0.5.8-unstable-2026-06-13
+Subject: [PATCH 1/5] openvino: fix install layout with OV_CPACK_* variables
 Date: Wed, 27 May 2026 16:52:38 +0000
-Message-ID: <524695.rc3312417209@nixpkgs.nixlore.dev>
-In-Reply-To: <524695.rc3308782740@nixpkgs.nixlore.dev>
-References: <524695@nixpkgs.nixlore.dev> <524695.rc3308782740@nixpkgs.nixlore.dev>
+Message-ID: <524922.patch.d83549d3fd14@nixpkgs.nixlore.dev>
+In-Reply-To: <524922@nixpkgs.nixlore.dev>
+References: <524922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524695#discussion_r3312417209
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524922/commits/d83549d3fd145cf240f1b1ed325ef6e96028e702
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/statix/package.nix b/pkgs/by-name/st/statix/package.nix
-> @@ -8,16 +8,16 @@
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "statix";
-> -  version = "0-unstable-2026-05-14";
-> +  version = "0.5.8-unstable-2026-05-26";
+---
+ pkgs/by-name/op/openvino/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Still suggesting that you stick to stricter SemVer-tag versioning: it does not break your idea of always-stable `master`, but simplifies changes tracking which is especially important given that you've already had some observable breaking changes such as this one: cachix/git-hooks.nix#715
+diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
+index 801f928048cf..70cf64898fde 100644
+--- a/pkgs/by-name/op/openvino/package.nix
++++ b/pkgs/by-name/op/openvino/package.nix
+@@ -34,6 +34,7 @@
+ let
+   inherit (lib)
+     cmakeBool
++    cmakeFeature
+     getLib
+     ;
+ 
+@@ -98,6 +99,19 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DProtobuf_LIBRARIES=${getLib protobuf}/lib/libprotobuf${stdenv.hostPlatform.extensions.sharedLibrary}"
+     "-DPython_EXECUTABLE=${python.interpreter}"
+ 
++    # OV_CPACK_* variables are normally set by packaging macros that only run
++    # when CPACK_GENERATOR matches a known type to upstream.
++    # Without one, all vars remain undefined and install() destinations are empty,
++    # putting files in $out/ root or producing absolute paths. Set them directly
++    # here so the build produces a standard layout.
++    (cmakeFeature "OV_CPACK_LIBRARYDIR" "lib")
++    (cmakeFeature "OV_CPACK_RUNTIMEDIR" "lib")
++    (cmakeFeature "OV_CPACK_ARCHIVEDIR" "lib")
++    (cmakeFeature "OV_CPACK_INCLUDEDIR" "include")
++    (cmakeFeature "OV_CPACK_OPENVINO_CMAKEDIR" "lib/cmake/OpenVINO")
++    (cmakeFeature "OV_CPACK_PYTHONDIR" "python")
++    (cmakeFeature "OV_CPACK_PLUGINSDIR" "lib")
++
+     (cmakeBool "CMAKE_VERBOSE_MAKEFILE" true)
+     (cmakeBool "NCC_SYLE" false)
+     (cmakeBool "BUILD_TESTING" false)
