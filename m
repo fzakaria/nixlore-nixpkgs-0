@@ -1,28 +1,15 @@
 From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.labgrid: add pytest to dependencies for cross-compilation
-Date: Wed, 27 May 2026 18:19:29 +0000
-Message-ID: <519550.c4557370939@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 18:25:08 +0000
+Message-ID: <519550.merged.1779906308@nixpkgs.nixlore.dev>
 In-Reply-To: <519550@nixpkgs.nixlore.dev>
 References: <519550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519550#issuecomment-4557370939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519550
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519550`
-Commit: `808e223b1f9e0af3c9c9f229ff78e31c8c9bfaa2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.labgrid
-- python314Packages.labgrid
+Merged into master as d5851db6df177a94c391d9d72e65636b6713187a.
