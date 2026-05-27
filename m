@@ -1,26 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statix: 0-unstable-2026-05-14 -> 0.5.8-unstable-2026-06-13
-Date: Wed, 27 May 2026 09:29:42 +0000
-Message-ID: <524695.rc3309878858@nixpkgs.nixlore.dev>
-In-Reply-To: <524695.rc3308782740@nixpkgs.nixlore.dev>
-References: <524695@nixpkgs.nixlore.dev> <524695.rc3308782740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] trurl: fix tests with libcurl 8.20.0 uppercase hex
+Date: Wed, 27 May 2026 09:31:01 +0000
+Message-ID: <524751.merged.1779874261@nixpkgs.nixlore.dev>
+In-Reply-To: <524751@nixpkgs.nixlore.dev>
+References: <524751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524695#discussion_r3309878858
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524751
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/statix/package.nix b/pkgs/by-name/st/statix/package.nix
-> @@ -8,16 +8,16 @@
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "statix";
-> -  version = "0-unstable-2026-05-14";
-> +  version = "0.5.8-unstable-2026-05-26";
-
-I think it's this:
-https://github.com/Mic92/nix-update/issues/597
-
-So we just wait it out, or do we close this one or what?
+Merged into release-26.05 as 74fe587af7fd50ba5d54c3e18b6d1fde82ca7abf.
