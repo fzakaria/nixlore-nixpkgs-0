@@ -1,27 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.133.0 -> 0.134.0
-Date: Wed, 27 May 2026 09:31:11 +0000
-Message-ID: <524612.c4553287594@nixpkgs.nixlore.dev>
-In-Reply-To: <524612@nixpkgs.nixlore.dev>
-References: <524612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] halide: backport upstream simd_op_check_x86 zen4/zen5 fix
+Date: Wed, 27 May 2026 09:32:34 +0000
+Message-ID: <524754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524612#issuecomment-4553287594
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #521633.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 524612`
-Commit: `1ae180a454f1238342d0d93f162e5fd5d5c7a515`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex
+GitHub: https://github.com/NixOS/nixpkgs/pull/524754
+base-commit: 74fe587af7fd50ba5d54c3e18b6d1fde82ca7abf
