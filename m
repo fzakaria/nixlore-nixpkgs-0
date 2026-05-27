@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.mistune: 3.2.0 -> 3.2.1
-Date: Wed, 27 May 2026 18:35:23 +0000
-Message-ID: <524952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mistune: 3.2.0 -> 3.2.1
+Date: Wed, 27 May 2026 18:35:24 +0000
+Message-ID: <524952.patch.70c873b54906@nixpkgs.nixlore.dev>
+In-Reply-To: <524952@nixpkgs.nixlore.dev>
+References: <524952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524952/commits/70c873b54906f9d82f329a6f6e5679ca180e0933
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #524933.
+Diff: https://github.com/lepture/mistune/compare/v3.2.0...v3.2.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/lepture/mistune/blob/v3.2.1/docs/changes.rst
+(cherry picked from commit efdf5458bd1bbff0bb38dba4b05ac1766ecd9590)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524952
-base-commit: 439601f5b47ac1eb83f2a8dc4fd1373330b4f3ac
+ pkgs/development/python-modules/mistune/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
+index a130857e1a71..8cdfa4023ded 100644
+--- a/pkgs/development/python-modules/mistune/default.nix
++++ b/pkgs/development/python-modules/mistune/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mistune";
+-  version = "3.2.0";
++  version = "3.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lepture";
+     repo = "mistune";
+     tag = "v${version}";
+-    hash = "sha256-rUEZNVuMT5+GsMakrkK6rshKSKtTTN72kK92AmQ8bl8=";
++    hash = "sha256-8AEEh/SWAk/Esq0jAoZGLw1FIQUw6C5Xq8CgnI2fjv0=";
+   };
+ 
+   build-system = [ setuptools ];
