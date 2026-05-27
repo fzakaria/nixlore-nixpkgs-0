@@ -1,17 +1,27 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.twscrape: 0.17.0 -> 0.18.1
-Date: Wed, 27 May 2026 15:44:00 +0000
-Message-ID: <524810.r4373805280@nixpkgs.nixlore.dev>
-In-Reply-To: <524810@nixpkgs.nixlore.dev>
-References: <524810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
+Date: Wed, 27 May 2026 15:45:39 +0000
+Message-ID: <524799.rc3311997172@nixpkgs.nixlore.dev>
+In-Reply-To: <524799.patch.2391734f4f4c@nixpkgs.nixlore.dev>
+References: <524799@nixpkgs.nixlore.dev> <524799.patch.2391734f4f4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524810#pullrequestreview-4373805280
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#discussion_r3311997172
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/project-graph/package.nix b/pkgs/by-name/pr/project-graph/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    description = "Node-based visual tool for organizing thoughts and notes";
+> +    homepage = "https://graphif.dev";
+> +    license = [
+> +      lib.licenses.mit
+> +      lib.licenses.gpl3Plus
 
-Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
+Could you link me where those licenses came from? I can't find them in their github repo.
