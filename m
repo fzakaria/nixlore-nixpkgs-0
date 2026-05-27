@@ -1,27 +1,27 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] zellijPlugins.choose-tree: init at 0.4.2
-Date: Wed, 27 May 2026 19:49:40 +0000
-Message-ID: <524984.patch.33d7bc3c1ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] zellijPlugins.datetime: init at 0.21.0
+Date: Wed, 27 May 2026 19:49:41 +0000
+Message-ID: <524984.patch.da454cb10f60@nixpkgs.nixlore.dev>
 In-Reply-To: <524984@nixpkgs.nixlore.dev>
 References: <524984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/33d7bc3c1ef4fda7942f22a3170cff683edc6e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/da454cb10f60ae38bd9c8d8d1b997aba7eab41e5
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ze/zellij/plugins/rust/choose-tree.nix    | 25 +++++++++++++++++++
+ .../ze/zellij/plugins/rust/datetime.nix       | 25 +++++++++++++++++++
  1 file changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/choose-tree.nix
+ create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/datetime.nix
 
-diff --git a/pkgs/by-name/ze/zellij/plugins/rust/choose-tree.nix b/pkgs/by-name/ze/zellij/plugins/rust/choose-tree.nix
+diff --git a/pkgs/by-name/ze/zellij/plugins/rust/datetime.nix b/pkgs/by-name/ze/zellij/plugins/rust/datetime.nix
 new file mode 100644
-index 000000000000..81a796085adb
+index 000000000000..d9fe6ef855cd
 --- /dev/null
-+++ b/pkgs/by-name/ze/zellij/plugins/rust/choose-tree.nix
++++ b/pkgs/by-name/ze/zellij/plugins/rust/datetime.nix
 @@ -0,0 +1,25 @@
 +{
 +  lib,
@@ -29,22 +29,22 @@ index 000000000000..81a796085adb
 +  fetchFromGitHub,
 +}:
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zellij-choose-tree";
-+  version = "0.4.2";
++  pname = "zellij-datetime";
++  version = "0.21.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "laperlej";
-+    repo = "zellij-choose-tree";
++    owner = "h1romas4";
++    repo = "zellij-datetime";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-g6R+LfSN7IgRPWr7sf3mLIn6c2xP/oaFO/MsxX7oB0s=";
++    hash = "sha256-hMkzhP+4r6PLeJBOr6AZlvC+qn2HOiwQYdakOr8bkHE=";
 +  };
 +
-+  cargoHash = "sha256-CPw+9dnlJi/5CFZNlYu3DTHvku5p8dAYh48awQ20ncs=";
++  cargoHash = "sha256-ZakKWSS/lUXafLJtVwQfOMAOyqs45n9xe+V7Bp4e/Qg=";
 +
 +  meta = {
-+    description = "Quickly switch between sessions";
-+    homepage = "https://github.com/laperlej/zellij-choose-tree";
-+    changelog = "https://github.com/laperlej/zellij-choose-tree/releases/tag/${finalAttrs.src.tag}";
++    description = "Add a date and time pane to Zellij";
++    homepage = "https://github.com/h1romas4/zellij-datetime";
++    changelog = "https://github.com/h1romas4/zellij-datetime/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +  };
 +})
