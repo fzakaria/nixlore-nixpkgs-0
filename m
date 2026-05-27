@@ -1,17 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.15.10 -> 1.15.11
-Date: Wed, 27 May 2026 05:29:12 +0000
-Message-ID: <524685.r4369635442@nixpkgs.nixlore.dev>
-In-Reply-To: <524685@nixpkgs.nixlore.dev>
-References: <524685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itgmaniaPackages.arrowcloud-theme: 20260424 -> 20260525
+Date: Wed, 27 May 2026 05:31:53 +0000
+Message-ID: <524631.merged.1779859913@nixpkgs.nixlore.dev>
+In-Reply-To: <524631@nixpkgs.nixlore.dev>
+References: <524631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524685#pullrequestreview-4369635442
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524631
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: graham33 <graham33@users.noreply.github.com>
+Merged into master as 70295805c8f159f4f67b10b77133fe4f1d282847.
