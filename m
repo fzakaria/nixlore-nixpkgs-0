@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin1887" <Martin1887@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole-web: 6.4.1 -> 6.5
-Date: Tue, 26 May 2026 16:30:11 +0000
-Message-ID: <506373.c4546220394@nixpkgs.nixlore.dev>
-In-Reply-To: <506373@nixpkgs.nixlore.dev>
-References: <506373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: 1.2.0-unstable-2025-10-01 -> 1.2.0-unstable-2026-03-31
+Date: Wed, 27 May 2026 11:06:31 +0000
+Message-ID: <506387.c4553953490@nixpkgs.nixlore.dev>
+In-Reply-To: <506387@nixpkgs.nixlore.dev>
+References: <506387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506373#issuecomment-4546220394
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506387#issuecomment-4553953490
+X-GitHub-Login: Martin1887
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-506373-to-release-26.05 origin/release-26.05
-cd .worktree/backport-506373-to-release-26.05
-git switch --create backport-506373-to-release-26.05
-git cherry-pick -x d12f36bf2189015c0874459ae42f4c1a1f1d51ea
-```
+This update is necessary for NixOS 26.05 because it comes with GNOME 50 and this extension cannot be enabled until this change. Thanks!
