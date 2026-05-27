@@ -1,50 +1,61 @@
-From: "NTBBloodbath" <NTBBloodbath@users.noreply.github.com>
+From: "NTBBloodbath" <bloodbathalchemist@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] penpot-desktop: 0.23.0 -> 0.23.1
-Date: Wed, 27 May 2026 02:28:00 +0000
-Message-ID: <524666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] penpot-desktop: 0.23.0 -> 0.23.1
+Date: Wed, 27 May 2026 02:28:01 +0000
+Message-ID: <524666.patch.599cef92f59f@nixpkgs.nixlore.dev>
+In-Reply-To: <524666@nixpkgs.nixlore.dev>
+References: <524666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524666/commits/599cef92f59fa5548d11140f7fab72ea4f97efd1
 X-GitHub-Login: NTBBloodbath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump version to the latest available version, pin electron version to 41. See #521305
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524666
-base-commit: 0c6db2b5d257d845bbee67a38dee43bbca3bd462
+ pkgs/by-name/pe/penpot-desktop/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/pe/penpot-desktop/package.nix b/pkgs/by-name/pe/penpot-desktop/package.nix
+index d0ef0a17bc81..664a74686731 100644
+--- a/pkgs/by-name/pe/penpot-desktop/package.nix
++++ b/pkgs/by-name/pe/penpot-desktop/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildNpmPackage,
+   copyDesktopItems,
+-  electron_39,
++  electron_41,
+   fetchFromGitHub,
+   jq,
+   makeDesktopItem,
+@@ -15,17 +15,17 @@ let
+   description = "Unofficial desktop application for the open-source design tool, Penpot";
+   icon = "penpot";
+   nodejs = nodejs_24;
+-  electron = electron_39;
++  electron = electron_41;
+ in
+ buildNpmPackage rec {
+   pname = "penpot-desktop";
+-  version = "0.23.0";
++  version = "0.23.1";
+ 
+   src = fetchFromGitHub {
+     owner = "author-more";
+     repo = "penpot-desktop";
+     tag = "v${version}";
+-    hash = "sha256-2thLD8ECfHZMD3Yw/lQgnCqqEGxCE1AXsHGP9JKof+Q=";
++    hash = "sha256-/vRF5eqtjdmd2Qmb+OAgKfLJmh78S0WrLWA94SeOJQA=";
+   };
+ 
+   makeCacheWritable = true;
+@@ -33,7 +33,7 @@ buildNpmPackage rec {
+     "--engine-strict"
+     "--legacy-peer-deps"
+   ];
+-  npmDepsHash = "sha256-uyt9gmmytDwSCnXk9HUBwJoPMcqMt2wLwHHmY2Kx0yk=";
++  npmDepsHash = "sha256-hu2v2Dw2SRs4Egmsi5hb81vgnZDjQahLXyAYm/uaMao=";
+   # Do not run the default build script as it leads to errors caused by the electron-builder configuration
+   dontNpmBuild = true;
+ 
