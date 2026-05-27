@@ -1,17 +1,15 @@
-From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-prompt: 1.27.0 -> 1.28.0
-Date: Wed, 27 May 2026 18:38:10 +0000
-Message-ID: <522255.c4557535940@nixpkgs.nixlore.dev>
-In-Reply-To: <522255@nixpkgs.nixlore.dev>
-References: <522255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.4.1 -> 3.4.3
+Date: Wed, 27 May 2026 18:44:20 +0000
+Message-ID: <522245.merged.1779907460@nixpkgs.nixlore.dev>
+In-Reply-To: <522245@nixpkgs.nixlore.dev>
+References: <522245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522255#issuecomment-4557535940
-X-GitHub-Login: PlasmaPower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522245
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.28.1 is already out. Based on https://nixpkgs-update-logs.nix-community.org/~supervisor/queue.html I think r-ryantm is about a day and a half out from updating this PR with it. If that's right I think we might as well just wait for that.
-
-Btw, should we backport this to release-26.05? I don't see any breaking changes in the delta.
+Merged into staging as b1cbd6ae061278fef4c3a5b7ae76744d14491d93.
