@@ -1,25 +1,48 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.cole-nvim: init at 0-unstable-2026-05-27
-Date: Wed, 27 May 2026 07:52:28 +0000
-Message-ID: <524664.rc3309309643@nixpkgs.nixlore.dev>
-In-Reply-To: <524664.patch.de3d8c59b500@nixpkgs.nixlore.dev>
-References: <524664@nixpkgs.nixlore.dev> <524664.patch.de3d8c59b500@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 07:53:54 +0000
+Message-ID: <524664.c4552575874@nixpkgs.nixlore.dev>
+In-Reply-To: <524664@nixpkgs.nixlore.dev>
+References: <524664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524664#discussion_r3309309643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524664#issuecomment-4552575874
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-> @@ -259,6 +259,8 @@ https://github.com/mrjones2014/codesettings.nvim/,,
->  https://github.com/gorbit99/codewindow.nvim/,,
->  https://github.com/johnseth97/codex.nvim/,,
->  https://github.com/metakirby5/codi.vim/,,
-> +https://github.com/thekylehuang/cole.nvim/,,
-> +https://github.com/thekylehuang/cole.nvim/,,
+## `nixpkgs-review` result
 
-```suggestion
-https://github.com/thekylehuang/cole.nvim/,,
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524664 --package vimPlugins.cole-nvim`
+Commit: `27ed3945ba666519ed497569eca6af69905ed007`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cole-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cole-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cole-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cole-nvim
