@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
-Date: Wed, 27 May 2026 17:38:35 +0000
-Message-ID: <522126.r4374654156@nixpkgs.nixlore.dev>
-In-Reply-To: <522126@nixpkgs.nixlore.dev>
-References: <522126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixinsight: 1.9.3-20250402 -> 1.9.4-20260522
+Date: Wed, 27 May 2026 18:15:41 +0000
+Message-ID: <522180.c4557338457@nixpkgs.nixlore.dev>
+In-Reply-To: <522180@nixpkgs.nixlore.dev>
+References: <522180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#pullrequestreview-4374654156
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522180#issuecomment-4557338457
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://pixinsight.net/dev/index.php?ams/pixinsight-1-9-4-lockhart-build-1693-released.16/
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+I hope they are not releasing a rebuild again every two weeks like a few versions ago ...
