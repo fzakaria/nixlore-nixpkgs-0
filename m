@@ -1,26 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] filezilla: 3.69.6 -> 3.70.5
-Date: Wed, 27 May 2026 19:19:59 +0000
-Message-ID: <524601.rc3313284282@nixpkgs.nixlore.dev>
-In-Reply-To: <524601.rc3311748811@nixpkgs.nixlore.dev>
-References: <524601@nixpkgs.nixlore.dev> <524601.rc3311748811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamMinimal27Packages.erlang: fix build failure from ignored DOC_TARGETS
+Date: Wed, 27 May 2026 19:20:28 +0000
+Message-ID: <524970.c4557910725@nixpkgs.nixlore.dev>
+In-Reply-To: <524970@nixpkgs.nixlore.dev>
+References: <524970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524601#discussion_r3313284282
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524970#issuecomment-4557910725
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/filezilla/package.nix b/pkgs/by-name/fi/filezilla/package.nix
-> @@ -22,7 +22,7 @@
->  
->  stdenv.mkDerivation {
->    pname = "filezilla";
-> -  version = "3.69.6";
-> +  version = "3.70.5";
->  
->    src = fetchsvn {
->      url = "https://svn.filezilla-project.org/svn/FileZilla3/trunk";
-
-Oops
+Can confirm akkoma builds with this.
