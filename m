@@ -1,23 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] switch-to-configuration-ng: harden user-unit migration second pass
-Date: Wed, 27 May 2026 09:19:07 +0000
-Message-ID: <524575.c4553195497@nixpkgs.nixlore.dev>
-In-Reply-To: <524575@nixpkgs.nixlore.dev>
-References: <524575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.stim: fix build with pybind11 3.0
+Date: Wed, 27 May 2026 09:19:11 +0000
+Message-ID: <524749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524575#issuecomment-4553195497
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524749
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ramses ***@***.***> writes:
+Bot-based backport to `release-26.05`, triggered by a label in #523367.
 
-> @NixOS/linux-kernel can we merge this when the next kernel bump is merged to stable? I'll keep an eye out myself, but I wanted to give a heads up still.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-It's usually on Fridays, in case that's helpful.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> Would be nice to have an equivalent to staging-nixos for the release branches.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Agreed.  Just needs someone to make it happen.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524749
+base-commit: 1a76d54453a30140e5c0aa5b6b4885a331d93d7a
