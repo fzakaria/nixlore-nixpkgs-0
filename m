@@ -1,27 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
-Date: Mon, 25 May 2026 19:28:20 +0000
-Message-ID: <487711.rc3299678220@nixpkgs.nixlore.dev>
-In-Reply-To: <487711.rc3296596975@nixpkgs.nixlore.dev>
-References: <487711@nixpkgs.nixlore.dev> <487711.rc3296596975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphonePackages.linphone-desktop-bin: init at 6.1.2
+Date: Wed, 27 May 2026 14:36:49 +0000
+Message-ID: <487595.c4555536184@nixpkgs.nixlore.dev>
+In-Reply-To: <487595@nixpkgs.nixlore.dev>
+References: <487595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r3299678220
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487595#issuecomment-4555536184
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/electron-wrap.section.md b/doc/hooks/electron-wrap.section.md
-> @@ -0,0 +1,149 @@
-> [...]
-> +  };
-> +
-> +  npmConfigHook = pnpmConfigHook;
-> +
-> +  # Must be in buildInputs since the Electron is the
-> +  # Electron running on the host machine
-> +  buildInputs = [
-> +    electron.electronWrapHook
+## `nixpkgs-review` result for [#487595](https://github.com/NixOS/nixpkgs/pull/487595)
 
-`pnpm` is used at build-time and `electron` is used at runtime, so they're not comparable. I was initially wary of this approach, but the alternatives are worse. If you want electron from `PATH`, you'd need `targetPkgs.electron` or such - most packages would be liable to get it wrong, and we need proper education on dependencies and cross-compilation before we start enforcing stuff like that.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487595`
+Commit: [`ebe591f60e10179649fbf43834a4c34a59528232`](https://github.com/NixOS/nixpkgs/commit/ebe591f60e10179649fbf43834a4c34a59528232) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ebe591f60e10179649fbf43834a4c34a59528232..pull/487595/head))
+Merge: [`3b63c1df628e48fe4d7ab3b8dade154328349acd`](https://github.com/NixOS/nixpkgs/commit/3b63c1df628e48fe4d7ab3b8dade154328349acd)
+
+Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/26517846412
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- linphonePackages.linphone-desktop-bin
