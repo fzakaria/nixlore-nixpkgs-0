@@ -1,111 +1,52 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authelia: 4.39.19 -> 4.39.20
-Date: Wed, 27 May 2026 18:47:31 +0000
-Message-ID: <524958.patch.f70c0a4cbbff@nixpkgs.nixlore.dev>
-In-Reply-To: <524958@nixpkgs.nixlore.dev>
-References: <524958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 595.71.05 -> 595.80
+Date: Wed, 27 May 2026 18:48:19 +0000
+Message-ID: <524959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524958/commits/f70c0a4cbbffa2a91f1408a9a44bd524d777c2e2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524959
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 85a19d4995ca2f6743e9f4dc383d8ed6362bf6a0)
----
- pkgs/by-name/au/authelia/package.nix | 15 +++++----------
- pkgs/by-name/au/authelia/sources.nix |  8 ++++----
- pkgs/by-name/au/authelia/web.nix     |  4 ++--
- 3 files changed, 11 insertions(+), 16 deletions(-)
+- Minor bug fixes and improvements
 
-diff --git a/pkgs/by-name/au/authelia/package.nix b/pkgs/by-name/au/authelia/package.nix
-index 3b51064cd4a7..fff57cfd7e5c 100644
---- a/pkgs/by-name/au/authelia/package.nix
-+++ b/pkgs/by-name/au/authelia/package.nix
-@@ -4,9 +4,9 @@
-   nodejs,
-   fetchPnpmDeps,
-   pnpmConfigHook,
--  pnpm_10,
-+  pnpm_11,
-   fetchFromGitHub,
--  buildGo125Module,
-+  buildGo126Module,
-   installShellFiles,
-   callPackage,
-   nixosTests,
-@@ -15,16 +15,16 @@
-       nodejs
-       fetchPnpmDeps
-       pnpmConfigHook
--      pnpm_10
-+      pnpm_11
-       fetchFromGitHub
-       ;
-   },
- }:
- 
- let
--  pnpm = pnpm_10;
-+  pnpm = pnpm_11;
- 
--  buildGoModule = buildGo125Module;
-+  buildGoModule = buildGo126Module;
- 
-   inherit (import ./sources.nix { inherit fetchFromGitHub; })
-     pname
-@@ -66,11 +66,6 @@ buildGoModule (finalAttrs: {
-       "-X ${p}.BuildExtra=nixpkgs"
-     ];
- 
--  # It is required to set this to avoid a change in the
--  # handling of sync map in go 1.24+
--  # Upstream issue: https://github.com/authelia/authelia/issues/8980
--  env.GOEXPERIMENT = "nosynchashtriemap";
--
-   # several tests with networking and several that want chromium
-   doCheck = false;
- 
-diff --git a/pkgs/by-name/au/authelia/sources.nix b/pkgs/by-name/au/authelia/sources.nix
-index cd9372cc2662..d234fad15cfa 100644
---- a/pkgs/by-name/au/authelia/sources.nix
-+++ b/pkgs/by-name/au/authelia/sources.nix
-@@ -1,14 +1,14 @@
- { fetchFromGitHub }:
- rec {
-   pname = "authelia";
--  version = "4.39.19";
-+  version = "4.39.20";
- 
-   src = fetchFromGitHub {
-     owner = "authelia";
-     repo = "authelia";
-     rev = "v${version}";
--    hash = "sha256-wMOurdgdjykFekn0Pej3meM6WSzq9tJ+kZV9sVDvRwM=";
-+    hash = "sha256-JjpfNQsqtmSKXj14fQUJsiTgfkAlSHDfqUC/x+bE+fc=";
-   };
--  vendorHash = "sha256-ZDsLRMip2B8PPZu8VxW+91FVvwC2rXzohhAZFifT26g=";
--  pnpmDepsHash = "sha256-HMrC5V+Ak2dF1uPtbh8kgFc8kZI2FPMmZHJciWRYx9w=";
-+  vendorHash = "sha256-dZjsYqw/ABEn1y6tZgSjbmqamO4U20Ljj/dQMFruVjU=";
-+  pnpmDepsHash = "sha256-syfPg62JrTh496xi39xW/CnIwpJYo+iU5sCPP3bD2Ys=";
- }
-diff --git a/pkgs/by-name/au/authelia/web.nix b/pkgs/by-name/au/authelia/web.nix
-index 3f5336adfca7..ca8a276e5e31 100644
---- a/pkgs/by-name/au/authelia/web.nix
-+++ b/pkgs/by-name/au/authelia/web.nix
-@@ -3,12 +3,12 @@
-   nodejs,
-   fetchPnpmDeps,
-   pnpmConfigHook,
--  pnpm_10,
-+  pnpm_11,
-   fetchFromGitHub,
- }:
- 
- let
--  pnpm = pnpm_10;
-+  pnpm = pnpm_11;
- 
-   inherit (import ./sources.nix { inherit fetchFromGitHub; })
-     pname
+:point_up: amazing details
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524959
+base-commit: fba0443803108b7fd81928777af938b2710628cb
