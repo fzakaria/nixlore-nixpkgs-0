@@ -1,19 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] systemd: fix tmpfiles errors when mount is noatime
-Date: Wed, 27 May 2026 06:51:03 +0000
-Message-ID: <524702.r4370044553@nixpkgs.nixlore.dev>
-In-Reply-To: <524702@nixpkgs.nixlore.dev>
-References: <524702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] switch-to-configuration-ng: harden user-unit migration second pass
+Date: Wed, 27 May 2026 06:51:35 +0000
+Message-ID: <524575.c4552140531@nixpkgs.nixlore.dev>
+In-Reply-To: <524575@nixpkgs.nixlore.dev>
+References: <524575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524702#pullrequestreview-4370044553
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524575#issuecomment-4552140531
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/linux-kernel can we merge this when the next kernel bump is merged to stable? I'll keep an eye out myself, but I wanted to give a heads up still.
 
-The PR's base branch is set to `release-26.05`, but this PR causes 24533 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.05`).
+Would be nice to have an equivalent to staging-nixos for the release branches.
