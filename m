@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] happy-coder: 0.11.2 -> 0.13.0
-Date: Wed, 27 May 2026 16:27:32 +0000
-Message-ID: <524613.c4556491889@nixpkgs.nixlore.dev>
-In-Reply-To: <524613@nixpkgs.nixlore.dev>
-References: <524613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sandhole: 0.9.4 -> 0.9.5
+Date: Wed, 27 May 2026 16:27:59 +0000
+Message-ID: <524913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524613#issuecomment-4556491889
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like https://github.com/slopus/happy-cli is archived and has been merged into https://github.com/slopus/happy with more recent releases there
+Bot-based backport to `release-26.05`, triggered by a label in #524376.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524913
+base-commit: 31f8371c17e02c6481c720502581c93426c51b9c
