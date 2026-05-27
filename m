@@ -1,37 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liferea: 1.16.9 -> 1.16.10
-Date: Wed, 27 May 2026 20:45:56 +0000
-Message-ID: <525008.patch.7a5669f0f2df@nixpkgs.nixlore.dev>
-In-Reply-To: <525008@nixpkgs.nixlore.dev>
-References: <525008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: download crates from static.crates.io
+Date: Wed, 27 May 2026 20:46:06 +0000
+Message-ID: <524985.c4558531004@nixpkgs.nixlore.dev>
+In-Reply-To: <524985@nixpkgs.nixlore.dev>
+References: <524985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525008/commits/7a5669f0f2dfe5c5cc70e262c5b8fa5ac23d4ede
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524985#issuecomment-4558531004
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/lwindolf/liferea/releases/tag/v1.16.10
----
- pkgs/by-name/li/liferea/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/liferea/package.nix b/pkgs/by-name/li/liferea/package.nix
-index da8adc78009e..494f4b65d837 100644
---- a/pkgs/by-name/li/liferea/package.nix
-+++ b/pkgs/by-name/li/liferea/package.nix
-@@ -26,11 +26,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liferea";
--  version = "1.16.9";
-+  version = "1.16.10";
- 
-   src = fetchurl {
-     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-c4ySTlAfL1Ebs1+pLZd5KidO3UcF9HKhV/RpGLRSlcY=";
-+    hash = "sha256-4cprlrp/vCaoUN4HwZFa+H1DW1S5q/byQcd+g/g427g=";
-   };
- 
-   nativeBuildInputs = [
+Ah, I read the policy as requiring disclosure, not a specific form of disclosure. In this case, it's me making the commits, Claude doing the investigation as to what the crates.io boundary are. I think I'm in bounds.
