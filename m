@@ -1,17 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vinz: init at 1.0.0
-Date: Wed, 27 May 2026 19:28:07 +0000
-Message-ID: <524929.rc3313330276@nixpkgs.nixlore.dev>
-In-Reply-To: <524929.r4375426140@nixpkgs.nixlore.dev>
-References: <524929@nixpkgs.nixlore.dev> <524929.r4375426140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pretix: patch CVE-2026-9712
+Date: Wed, 27 May 2026 19:28:10 +0000
+Message-ID: <524971.merged.1779910090@nixpkgs.nixlore.dev>
+In-Reply-To: <524971@nixpkgs.nixlore.dev>
+References: <524971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524929#discussion_r3313330276
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524971
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyyardian/default.nix b/pkgs/development/python-modules/pyyardian/default.nix
-
-Same with this package update.
+Merged into release-25.11 as 5e44c82aeebb60c471d85495bbd9bc0bfb35e9fe.
