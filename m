@@ -1,29 +1,24 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
-Date: Wed, 27 May 2026 20:25:10 +0000
-Message-ID: <524984.rc3313636515@nixpkgs.nixlore.dev>
-In-Reply-To: <524984@nixpkgs.nixlore.dev>
-References: <524984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-authentication-service: 1.16.0 -> 1.17.0
+Date: Wed, 27 May 2026 20:27:13 +0000
+Message-ID: <524994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#discussion_r3313636515
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/tab-bar-indexed/default.nix b/pkgs/by-name/ze/zellij/plugins/rust/tab-bar-indexed/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    # https://github.com/ivoronin/zellij-tab-bar-indexed/pull/5
-> +    ln -s ${./Cargo.lock} Cargo.lock
-> +  '';
-> +  cargoLock.lockFile = ./Cargo.lock;
-> +
-> +  cargoBuildFlags = [ "--bin=${_binary}" ];
+Bot-based backport to `release-25.11`, triggered by a label in #524849.
 
-```suggestion
-  cargoBuildFlags = [ "--bin=tab-bar" ];
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524994
+base-commit: c767db50e209f33ffce3c18165b36101079d367d
