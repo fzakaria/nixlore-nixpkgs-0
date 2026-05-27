@@ -1,15 +1,17 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: remove unnecessary bwrap wrapper
-Date: Wed, 27 May 2026 21:02:45 +0000
-Message-ID: <524488.c4558644647@nixpkgs.nixlore.dev>
-In-Reply-To: <524488@nixpkgs.nixlore.dev>
-References: <524488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-backup: 2.6.43 -> 2.7.0
+Date: Wed, 27 May 2026 21:51:58 +0000
+Message-ID: <524496.r4376291087@nixpkgs.nixlore.dev>
+In-Reply-To: <524496@nixpkgs.nixlore.dev>
+References: <524496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524488#issuecomment-4558644647
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524496#pullrequestreview-4376291087
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, could tests be added so that we wouldn't need to do a runtime check? also see https://github.com/NixOS/nixpkgs/issues/523427#issuecomment-4526138321
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>
