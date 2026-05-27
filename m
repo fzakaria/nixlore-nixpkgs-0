@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcelemental: 0.50.0rc3 -> 0.50.1
-Date: Wed, 27 May 2026 18:28:06 +0000
-Message-ID: <507579.c4557448664@nixpkgs.nixlore.dev>
-In-Reply-To: <507579@nixpkgs.nixlore.dev>
-References: <507579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Modelio: init at 5.4.1
+Date: Wed, 27 May 2026 19:21:25 +0000
+Message-ID: <508042.c4557917209@nixpkgs.nixlore.dev>
+In-Reply-To: <508042@nixpkgs.nixlore.dev>
+References: <508042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507579#issuecomment-4557448664
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508042#issuecomment-4557917209
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sheepforce wants to merge this PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: sheepforce is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+https://discourse.nixos.org/t/50-bounty-for-modelio/76502/19
