@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-05-22 -> 2026-05-27
-Date: Wed, 27 May 2026 17:36:25 +0000
-Message-ID: <524918.merged.1779903385@nixpkgs.nixlore.dev>
-In-Reply-To: <524918@nixpkgs.nixlore.dev>
-References: <524918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity-cli: Update to 1.0.3 and adding additonal maintainer
+Date: Wed, 27 May 2026 17:38:04 +0000
+Message-ID: <524900.c4557032105@nixpkgs.nixlore.dev>
+In-Reply-To: <524900@nixpkgs.nixlore.dev>
+References: <524900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524918
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524900#issuecomment-4557032105
+X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2e23884aaa176a1e5acde0e94adb68c43643d00.
+@drupol  you reviewed my PR last time. But this PR changes away from using the auto-updater URL which would auto-update the binary within the same commit hash. 
+
+This switches it to a simple bash script since we only really need curl and tar, and updates the version.
