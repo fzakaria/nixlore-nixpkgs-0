@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMozillaMach: fix darwin build for 140.x
-Date: Wed, 27 May 2026 02:01:34 +0000
-Message-ID: <524663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: fix darwin build
+Date: Wed, 27 May 2026 02:01:35 +0000
+Message-ID: <524663.patch.c19203e06fb6@nixpkgs.nixlore.dev>
+In-Reply-To: <524663@nixpkgs.nixlore.dev>
+References: <524663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524663/commits/c19203e06fb6eeb001c41fa1ab38c9a83bef7a94
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,39 +27,50 @@ profiler Rust API. They are not used in the actual build.
 Note: Mozilla 144 updated vendored bindgen via:
 https://bugzilla.mozilla.org/show_bug.cgi?id=1985509
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex gpt-5.5 xhigh
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524663
-base-commit: e72228aec30dca6a1b5f88e9e1317ae2c4b1b8ca
+ .../140-bindgen-string-view.patch                 | 15 +++++++++++++++
+ pkgs/build-support/build-mozilla-mach/default.nix |  8 ++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/build-support/build-mozilla-mach/140-bindgen-string-view.patch
+
+diff --git a/pkgs/build-support/build-mozilla-mach/140-bindgen-string-view.patch b/pkgs/build-support/build-mozilla-mach/140-bindgen-string-view.patch
+new file mode 100644
+index 000000000000..c67dd36f95a4
+--- /dev/null
++++ b/pkgs/build-support/build-mozilla-mach/140-bindgen-string-view.patch
+@@ -0,0 +1,15 @@
++diff --git a/tools/profiler/rust-api/build.rs b/tools/profiler/rust-api/build.rs
++index 9bb27eb83e5e..3f09f7f01bcb 100644
++--- a/tools/profiler/rust-api/build.rs
+++++ b/tools/profiler/rust-api/build.rs
++@@ -88,6 +88,10 @@ fn generate_bindings() {
++         // successfully. Otherwise, it fails to build because MarkerSchema has
++         // some std::strings as its fields.
++         .opaque_type("std::string")
+++        .blocklist_type(".*basic_string_view.*")
+++        .opaque_type(".*basic_string_view.*")
+++        .blocklist_type(".*basic_string___self_view.*")
+++        .opaque_type(".*basic_string___self_view.*")
++         // std::vector needs to be converted to an opaque type because, if it's
++         // not an opaque type, bindgen can't find its size properly and
++         // MarkerSchema's total size reduces. That causes a heap buffer overflow.
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index 3363d89fa7b1..4b036b558c45 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -332,6 +332,14 @@ buildStdenv.mkDerivation {
+       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
+       ./139-wayland-drag-animation.patch
+     ]
++    ++ lib.optionals (lib.versionAtLeast version "140" && lib.versionOlder version "144") [
++      # Versions before 144 vendor bindgen 0.69. On Darwin, libc++ 21 changed
++      # basic_string::__self_view from a typedef to an attributed using alias;
++      # bindgen then emits it without its template parameter, producing invalid
++      # Rust. Vendored bindgen was updated in:
++      # https://bugzilla.mozilla.org/show_bug.cgi?id=1985509
++      ./140-bindgen-string-view.patch
++    ]
+     ++ extraPatches;
+ 
+   postPatch = ''
