@@ -1,15 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sandhole: 0.9.4 -> 0.9.5
-Date: Wed, 27 May 2026 18:12:50 +0000
-Message-ID: <524913.c4557314659@nixpkgs.nixlore.dev>
-In-Reply-To: <524913@nixpkgs.nixlore.dev>
-References: <524913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-hub: init at 2.0.6
+Date: Wed, 27 May 2026 18:14:37 +0000
+Message-ID: <524661.c4557329377@nixpkgs.nixlore.dev>
+In-Reply-To: <524661@nixpkgs.nixlore.dev>
+References: <524661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524913#issuecomment-4557314659
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524661#issuecomment-4557329377
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> Please follow the mandatory commit guidance. https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency
+
+Okay my mistake. For some reason I thought that only applied if the LLM made the commits
