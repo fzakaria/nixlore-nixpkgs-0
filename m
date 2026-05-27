@@ -1,32 +1,43 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] gitoxide: add hythera as maintainer
-Date: Wed, 27 May 2026 15:18:24 +0000
-Message-ID: <524891.patch.5bc7529fb835@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] gitoxide: 0.52.0 -> 0.52.1
+Date: Wed, 27 May 2026 15:18:25 +0000
+Message-ID: <524891.patch.9d72afdcadad@nixpkgs.nixlore.dev>
 In-Reply-To: <524891@nixpkgs.nixlore.dev>
 References: <524891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524891/commits/5bc7529fb8359552ccf9d9633656a5f2b5a18749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524891/commits/9d72afdcadad80ada143b08a9cc3d1f9d42fe42c
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13f55e7bdd59d09482def68a1d2c1a563650786c)
+(cherry picked from commit c126268cb458f052d59a68d69dec30199823e573)
 ---
- pkgs/by-name/gi/gitoxide/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-index faf95b3ccc90..c92640cb6bcd 100644
+index c92640cb6bcd..3ad33e30d2da 100644
 --- a/pkgs/by-name/gi/gitoxide/package.nix
 +++ b/pkgs/by-name/gi/gitoxide/package.nix
-@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       mit # or
-       asl20
-     ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ hythera ];
-     # NB: `ein` is also provided by this package, but `nix run
-     # nixpkgs#gitoxide` doesn't work at all without this set.
-     mainProgram = "gix";
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gitoxide";
+-  version = "0.52.0";
++  version = "0.52.1";
+ 
+   src = fetchFromGitHub {
+     owner = "GitoxideLabs";
+     repo = "gitoxide";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nOpe+w0ILxS2f7EdDo1gg31eaESobKHdQ1F4pzpxsfE=";
++    hash = "sha256-PcRX5k4rqi61VnEpbKR2avChLBhPNSEsUjvul2myWOY=";
+   };
+ 
+-  cargoHash = "sha256-z/aytFu8b23cVsZuIBcjbNUhsvoWi5saQKVgrCEq5+s=";
++  cargoHash = "sha256-zeT+2gIJbRqVtAiulccRoczd+xdYBkcWWYzbk/bRtXA=";
+ 
+   nativeBuildInputs = [
+     cmake
