@@ -1,43 +1,48 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] cosmic-settings: 1.0.13 -> 1.0.14
-Date: Wed, 27 May 2026 13:57:47 +0000
-Message-ID: <524857.patch.32999f798706@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] cosmic-settings-daemon: 1.0.13 -> 1.0.14
+Date: Wed, 27 May 2026 13:57:48 +0000
+Message-ID: <524857.patch.5e693d51d482@nixpkgs.nixlore.dev>
 In-Reply-To: <524857@nixpkgs.nixlore.dev>
 References: <524857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524857/commits/32999f798706c2678868d402b678fd07c658cae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524857/commits/5e693d51d48205fd6e31059d0f8b2b83d7f1c437
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-settings/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-settings-daemon/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
-index 661104987af5..6beec6f1eaff 100644
---- a/pkgs/by-name/co/cosmic-settings/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings/package.nix
-@@ -27,17 +27,17 @@ let
- in
+diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
+index ce5c26914cce..8808aa9db0e0 100644
+--- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
++++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
+@@ -16,14 +16,14 @@
+ 
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings";
+   pname = "cosmic-settings-daemon";
 -  version = "1.0.13";
 +  version = "1.0.14";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-settings";
+     repo = "cosmic-settings-daemon";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-idENXrYf92iVuw2Gb+8725nXfSNKoFMraDRaC+KcE0o=";
-+    hash = "sha256-q6X1LSQx3+1j+fgMyX0t0jD8gukhp5oct29cs057+X0=";
+-    hash = "sha256-CKJcVYLuLJNqvmgDM+ugVojgzmG7WAVEAGmEkUyTs3c=";
++    hash = "sha256-A+nOAadFWU+KRW54dP2WW6P6fabIs4z1AqC37LSZjUI=";
    };
  
--  cargoHash = "sha256-O6d47H+vcSn9G6EIMpSshfL+cBJWZMYXHHKsu2n/huk=";
-+  cargoHash = "sha256-0ULwV2muS8kAP91IsmmoVnJw2OlQaJpZURuGRifgAoE=";
+   postPatch = ''
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '/usr/share/themes/adw-gtk3' '${adw-gtk3}/share/themes/adw-gtk3'
+   '';
+ 
+-  cargoHash = "sha256-pvoCqFvMVqNTfdU5WidGijfFNsC9i2XNuNV33F8aKZw=";
++  cargoHash = "sha256-bz+JasI3WE30sKKgjofVO/42Ml4YY9Dw3JxnZmZVQk4=";
  
    separateDebugInfo = true;
    __structuredAttrs = true;
