@@ -1,51 +1,50 @@
-From: "jamesarch" <han.shan@live.cn>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_createrepo-rs:_fix_nixpkgs-vet_compliance_=E2=80=94?= =?utf-8?q?_structuredAttrs,_formatting?=
-Date: Wed, 27 May 2026 09:43:54 +0000
-Message-ID: <524765.patch.94de11fe5ffa@nixpkgs.nixlore.dev>
-In-Reply-To: <524765@nixpkgs.nixlore.dev>
-References: <524765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.webdriver-manager: 4.0.2 -> 4.1.1
+Date: Wed, 27 May 2026 09:44:00 +0000
+Message-ID: <524766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524765/commits/94de11fe5ffae73bdd3d519925164bcaf455d2cd
-X-GitHub-Login: jamesarch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524766
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add __structuredAttrs = true; fix treefmt formatting (multi-line args,
-maintainers = [ ];).
----
- pkgs/by-name/cr/createrepo-rs/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Changelog: https://github.com/SergeyPirogov/webdriver_manager/blob/4.1.1/CHANGELOG.md
 
-diff --git a/pkgs/by-name/cr/createrepo-rs/package.nix b/pkgs/by-name/cr/createrepo-rs/package.nix
-index 8f31cca59bf1..301eec7ae782 100644
---- a/pkgs/by-name/cr/createrepo-rs/package.nix
-+++ b/pkgs/by-name/cr/createrepo-rs/package.nix
-@@ -1,4 +1,8 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "createrepo-rs";
-@@ -13,13 +17,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-70KuriwRVWSRKpGMYF5kY0e1PA4lL7YSU5j8p7ojdgA=";
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Pure Rust RPM repository metadata generator — dnf/yum-compatible, zero FFI";
-     homepage = "https://github.com/jamesarch/createrepo_rs";
-     changelog = "https://github.com/jamesarch/createrepo_rs/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl2Plus;
-     mainProgram = "createrepo_rs";
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = [ ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524766
+base-commit: 6173d6d5a5c5013781eb218c7fc4675ba42bf7b8
