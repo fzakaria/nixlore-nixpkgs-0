@@ -1,40 +1,51 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Magi3r" <Magi3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vkbasalt: migrate to by-name
-Date: Wed, 27 May 2026 23:27:07 +0000
-Message-ID: <525061.c4559510566@nixpkgs.nixlore.dev>
-In-Reply-To: <525061@nixpkgs.nixlore.dev>
-References: <525061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webwormhole: 0-unstable-2023-11-15 -> 0-unstable-2025-12-22
+Date: Wed, 27 May 2026 23:27:17 +0000
+Message-ID: <525064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525061#issuecomment-4559510566
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525064
+X-GitHub-Login: Magi3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updated webwormhole to the latest revision from 2025-12-22.
+The default signal server changed from https://webwormhole.io to https://webwormhole.com, so the old version did not work anymore without changing the signal server explicitly.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 525061`
-Commit: [`5fb8102c19ad35cb905e9a39c08873dbfc234fe6`](https://github.com/NixOS/nixpkgs/commit/5fb8102c19ad35cb905e9a39c08873dbfc234fe6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fb8102c19ad35cb905e9a39c08873dbfc234fe6..pull/525061/head))
-Merge: [`0b799c995fa5d3806187f4b6f64904ccd62c61c8`](https://github.com/NixOS/nixpkgs/commit/0b799c995fa5d3806187f4b6f64904ccd62c61c8)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26544569352
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/525064
+base-commit: 345d05a2ff6a3a50193639a1fc548f549740cf2f
