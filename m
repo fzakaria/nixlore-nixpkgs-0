@@ -1,15 +1,19 @@
-From: "onatustun" <onatustun@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spell-cli: init at 0-unstable-2026-05-17
-Date: Wed, 27 May 2026 07:18:48 +0000
-Message-ID: <521276.closed.1779866328@nixpkgs.nixlore.dev>
-In-Reply-To: <521276@nixpkgs.nixlore.dev>
-References: <521276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto-rng: fix tests on x86_64-darwin
+Date: Wed, 27 May 2026 09:29:40 +0000
+Message-ID: <521056.r4371192172@nixpkgs.nixlore.dev>
+In-Reply-To: <521056@nixpkgs.nixlore.dev>
+References: <521056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521276
-X-GitHub-Login: onatustun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521056#pullrequestreview-4371192172
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Let's merge it now and wait for the upstream fix after release.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
