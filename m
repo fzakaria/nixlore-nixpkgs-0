@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ovmf: refactor variants into package set
-Date: Wed, 27 May 2026 14:41:31 +0000
-Message-ID: <522698.closed.1779892891@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 14:41:33 +0000
+Message-ID: <522698.reopened.1779892893@nixpkgs.nixlore.dev>
 In-Reply-To: <522698@nixpkgs.nixlore.dev>
 References: <522698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
