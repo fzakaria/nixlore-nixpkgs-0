@@ -1,21 +1,31 @@
-From: "inomish" <inomish@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lufus: move icon to spec-compliant location, cleanup
-Date: Wed, 27 May 2026 14:24:05 +0000
-Message-ID: <524163.c4555422566@nixpkgs.nixlore.dev>
-In-Reply-To: <524163@nixpkgs.nixlore.dev>
-References: <524163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-policyinsights: 1.0.0 -> 1.0.1
+Date: Wed, 27 May 2026 14:25:40 +0000
+Message-ID: <524179.c4555437417@nixpkgs.nixlore.dev>
+In-Reply-To: <524179@nixpkgs.nixlore.dev>
+References: <524179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524163#issuecomment-4555422566
-X-GitHub-Login: inomish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524179#issuecomment-4555437417
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I really can't be bothered to have this conversation at all, this is such a silly conversation. The package maintainer already approved, what "other voices" could possibly matter for changes that are all a handful of lines of code? (rhetorical question)
-> 
-> Until there's documentation on _exactly_ how to arrange commits, then I think this is a silly line of reasoning, it's not like the presence of one extra commit versus putting a comma in between the two points harms anything. And this isn't the case of a ton of "pkg: fix" "pkg: more fixes" "pkg: fmt" "pkg: fix again", these are reasonable commits.
-> 
-> Closing this because I simply am too tired for these things right now.
+## `nixpkgs-review` result
 
-It may be easier if you open 2 PR's
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524179`
+Commit: `a2ee061db7a9a353cb44cb77eba8f2137c4add9a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- aks-mcp-server
+- azure-cli
+- python313Packages.azure-mgmt-policyinsights
+- python314Packages.azure-mgmt-policyinsights
+- vscode-extensions.ms-azuretools.vscode-bicep
