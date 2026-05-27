@@ -1,31 +1,15 @@
-From: "Tom Oostveen" <tomoostveen.06@gmail.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pandora-launcher-unwrapped: fix darwin build
-Date: Wed, 27 May 2026 18:55:36 +0000
-Message-ID: <524962.patch.3a86ce673d4a@nixpkgs.nixlore.dev>
-In-Reply-To: <524962@nixpkgs.nixlore.dev>
-References: <524962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] rsync: 3.4.1 -> 3.4.3
+Date: Wed, 27 May 2026 18:55:40 +0000
+Message-ID: <524957.merged.1779908140@nixpkgs.nixlore.dev>
+In-Reply-To: <524957@nixpkgs.nixlore.dev>
+References: <524957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524962/commits/3a86ce673d4a245803c71c833016a823f95c5622
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524957
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-index d0d2314ed177..3a989632150c 100644
---- a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-@@ -74,8 +74,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     apple-sdk_15
-   ];
- 
--  buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [ "gpui/runtime_shaders" ];
--
-   doCheck = false; # there aren't any tests
- 
-   env.OPENSSL_NO_VENDOR = true;
+Merged into staging-26.05 as 9a9700d1b93ec06294450bb385aa0600bd0f822d.
