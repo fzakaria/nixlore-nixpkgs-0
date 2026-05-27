@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] e2fsprogs: 1.47.3 -> 1.47.4
-Date: Wed, 27 May 2026 17:07:55 +0000
-Message-ID: <524925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: 1.47.3 -> 1.47.4
+Date: Wed, 27 May 2026 17:07:56 +0000
+Message-ID: <524925.patch.4940e8201b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <524925@nixpkgs.nixlore.dev>
+References: <524925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524925/commits/4940e8201b0b1a632f629256a28637d89764f39f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #524234.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://e2fsprogs.sourceforge.net/e2fsprogs-release.html#1.47.4
+(cherry picked from commit ec681ffc8f0d1277b5f5a19ad844c5a7d3fda2b1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524925
-base-commit: 822ce43c172d89f4f0c237fcef38ad02c1c1959d
+ pkgs/by-name/e2/e2fsprogs/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
+index ceb394b1c433..970ea64682c5 100644
+--- a/pkgs/by-name/e2/e2fsprogs/package.nix
++++ b/pkgs/by-name/e2/e2fsprogs/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPackages,
+   fetchurl,
+-  fetchpatch,
+   pkg-config,
+   libuuid,
+   gettext,
+@@ -20,25 +19,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "e2fsprogs";
+-  version = "1.47.3";
++  version = "1.47.4";
+ 
+   __structuredAttrs = true;
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/tytso/e2fsprogs/v${version}/e2fsprogs-${version}.tar.xz";
+-    hash = "sha256-hX5u+AD+qiu0V4+8gQIUvl08iLBy6lPFOEczqWVzcyk=";
++    hash = "sha256-/VvziMvb4Aaj07MY2YOylIOCRArMhah/Hn0QhlPo2ws=";
+   };
+ 
+-  patches = [
+-    # Upstream patch that fixes musl build (and probably others).
+-    # Should be included in next release after 1.47.3.
+-    (fetchpatch {
+-      name = "stdio-portability.patch";
+-      url = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git/patch/?id=f79abd8554e600eacc2a7c864a8332b670c9e262";
+-      hash = "sha256-zZ7zmSMTwGyS3X3b/D/mVG0bV2ul5xtY5DJx9YUvQO8=";
+-    })
+-  ];
+-
+   # fuse2fs adds 14mb of dependencies
+   outputs = [
+     "bin"
