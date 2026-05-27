@@ -1,15 +1,15 @@
-From: "TheColorman" <TheColorman@users.noreply.github.com>
+From: "u3kkasha" <u3kkasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] speed-cloudflare-cli: 2.0.3-unstable-2024-05-15 -> 2.0.3-unstable-2025-07-31
-Date: Wed, 27 May 2026 16:10:13 +0000
-Message-ID: <524884.c4556357362@nixpkgs.nixlore.dev>
-In-Reply-To: <524884@nixpkgs.nixlore.dev>
-References: <524884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity-cli: Update to 1.0.3 and adding additonal maintainer
+Date: Wed, 27 May 2026 16:10:37 +0000
+Message-ID: <524900.c4556360485@nixpkgs.nixlore.dev>
+In-Reply-To: <524900@nixpkgs.nixlore.dev>
+References: <524900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524884#issuecomment-4556357362
-X-GitHub-Login: TheColorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524900#issuecomment-4556360485
+X-GitHub-Login: u3kkasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@AdrielVelazquez Pardon me if I'm mistaken but in this version will the update script automatically discover the new download urls once Google updates the binary?
