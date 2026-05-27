@@ -1,17 +1,24 @@
-From: "adam-tj" <adam-tj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-art-manager: 3.12.1 -> 3.13.0
-Date: Wed, 27 May 2026 19:32:37 +0000
-Message-ID: <524968.c4558005558@nixpkgs.nixlore.dev>
-In-Reply-To: <524968@nixpkgs.nixlore.dev>
-References: <524968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pretix: 2026.4.1 -> 2026.4.2
+Date: Wed, 27 May 2026 19:32:46 +0000
+Message-ID: <524974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524968#issuecomment-4558005558
-X-GitHub-Login: adam-tj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524974
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package isn't working properly for me. This includes the official AppImage and the .deb package installed in a Distrobox container.
+Bot-based backport to `release-26.05`, triggered by a label in #524965.
 
-Could anyone else be kind enough to test this?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524974
+base-commit: da06ce0147e60515a665705ca6b476cd9489bfd7
