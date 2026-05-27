@@ -1,54 +1,66 @@
-From: "three" <three@users.noreply.github.com>
+From: "Eric Roberts" <eric@ericroberts.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karakeep: 0.31.0 -> 0.32.0
-Date: Wed, 27 May 2026 11:02:49 +0000
-Message-ID: <524809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karakeep: 0.31.0 -> 0.32.0
+Date: Wed, 27 May 2026 11:02:50 +0000
+Message-ID: <524809.patch.4dc5ccb246ee@nixpkgs.nixlore.dev>
+In-Reply-To: <524809@nixpkgs.nixlore.dev>
+References: <524809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524809/commits/4dc5ccb246ee1718497b1c2caccef06b1005e252
 X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade Karakeep to 0.32.0
-
-Changelog: https://github.com/karakeep-app/karakeep/releases/tag/v0.32.0
-
-Related: https://github.com/NixOS/nixpkgs/issues/524781
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524809
-base-commit: f8290e0a1ec30ba8e8eae152cc7a12287c8fbff8
+ pkgs/by-name/ka/karakeep/package.nix                      | 6 +++---
+ .../ka/karakeep/patches/dont-lock-pnpm-version.patch      | 8 +-------
+ 2 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+index c4c19194f9ef..31c3823c1ff2 100644
+--- a/pkgs/by-name/ka/karakeep/package.nix
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -18,13 +18,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "karakeep";
+-  version = "0.31.0";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "karakeep-app";
+     repo = "karakeep";
+     tag = "cli/v${finalAttrs.version}";
+-    hash = "sha256-++aNTkLOkwgkzRxg/WdrHfchXQwUUir0qqmb7WfdZJ0=";
++    hash = "sha256-P88DQi0T7tmBH7cjs8/Hz77bU0oG7u67XPoLsdePNhI=";
+   };
+ 
+   patches = [
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+ 
+     fetcherVersion = 3;
+-    hash = "sha256-+MbKG0h3cD0kZua0OkdQsUeTjAY4ysK41KXUSaOSKHA=";
++    hash = "sha256-aT4JPx3iYw4kw8GHXKWMnelSVT0q2S3PK8DgSCQCyKQ=";
+   };
+   buildPhase = ''
+     runHook preBuild
+diff --git a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+index 43a546386af8..b9e5609b33f0 100644
+--- a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
++++ b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+@@ -5,12 +5,6 @@ requirement.
+ ---
+ --- a/package.json
+ +++ b/package.json
+-@@ -32,7 +32,7 @@
+-     "turbo": "^2.1.2"
+-   },
+-   "prettier": "@karakeep/prettier-config",
++@@ -40 +40 @@
+ -  "packageManager": "pnpm@9.15.9",
+ +  "packageManager": "pnpm",
+-   "pnpm": {
+-     "patchedDependencies": {
+-       "xcode@3.0.1": "patches/xcode@3.0.1.patch"
