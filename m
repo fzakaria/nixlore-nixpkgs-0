@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] harfbuzz: 13.2.1 -> 14.5.0
-Date: Wed, 27 May 2026 00:58:57 +0000
-Message-ID: <524641.closed.1779843537@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 00:59:04 +0000
+Message-ID: <524641.reopened.1779843544@nixpkgs.nixlore.dev>
 In-Reply-To: <524641@nixpkgs.nixlore.dev>
 References: <524641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
